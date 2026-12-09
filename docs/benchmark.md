@@ -1,0 +1,7 @@
+# Starry Night benchmark
+
+On December 9, 2026, the reviewer opened Rockeymen’s live scene in desktop Chrome at 1240 × 858, closed the reference panel, pressed D for about 1.45 seconds, held W for 2.2 seconds and pressed R. The cypress moved across the left edge during the sidestep. The lit windows and church grew during the approach while the large spiral remained high in the same part of the sky. R brought the cypress, church and spiral back into the opening composition. The reference panel could be hidden and reopened. [Walk through The Starry Night](https://painting3d.rockeymen.xyz/starry-night/?lang=en)
+
+Paris uses the near lamp and couple, middle-distance pedestrians and distant wedge to test those same depth relationships. Both routes start at the painter’s viewpoint. Walking around the pair should reveal the underside of the umbrella and the backs of the coats. The collection credits and links to the creator-hosted Starry Night scene.
+
+The upstream README, directional concepts, component inventory and world acceptance were reviewed at revision `01fe169ea27fd59cc54d41110c6088d8d9840dfa`. The scripts and their MIT license are vendored verbatim. In its supplied valid fixture, strict upstream validation returned zero errors with lighting missing and with lighting explicitly failed. Setting sky to failed produced the expected rejection. The local lighting test covers those omissions. [Pinned workflow](https://github.com/rockeymen/painting-3d-world/tree/01fe169ea27fd59cc54d41110c6088d8d9840dfa)

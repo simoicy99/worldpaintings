@@ -1,0 +1,520 @@
+import * as THREE from 'three';
+import { Controls, KEY_PITCH_RADIANS_PER_S, KEY_TURN_RADIANS_PER_S, WALK_SPEED } from './controls';
+import { FrameTimer, disposeSceneGraph, summariseScene, type FrameSummary, type SceneSummary } from './diagnostics';
+import { assertWalkableWorld, type WalkableWorld, type WorldFactory } from './world';
+
+export type ViewerStatus = 'idle' | 'loading' | 'ready' | 'error';
+
+export interface ViewerOptions {
+  /** Element whose size the canvas fills; receives drag look and focus. */
+  view: HTMLElement;
+  joystick: HTMLElement | null;
+  /** Maximum device pixel ratio. */
+  pixelRatioCap: number;
+  onStatus(status: ViewerStatus, error?: unknown): void;
+  onTouchSeen?(): void;
+}
+
+const DEG = Math.PI / 180;
+const PITCH_LIMIT = 89 * DEG;
+/** Longest simulated step; avoids jumps after a stalled tab or debugger pause. */
+const MAX_FRAME_SECONDS = 0.1;
+/** Collision sub-step so thin obstacles are not skipped at high speed or low fps. */
+const MAX_STEP_METRES = 0.05;
+/** How quickly eye height follows kerbs and steps (per second). */
+const GROUND_FOLLOW_RATE = 14;
+
+export interface LandmarkReading {
+  name: string;
+  world: [number, number, number];
+  /** Top-left normalised position on the canvas. */
+  uv: [number, number];
+  /** Same, relative to the centred frame at `start.aspect` (the painting crop at reset). */
+  frameUv: [number, number];
+  inFront: boolean;
+  /** In front of the camera and inside the canvas. */
+  onCanvas: boolean;
+}
+
+export interface ViewerReading {
+  status: ViewerStatus;
+  error: string | null;
+  position: [number, number, number];
+  /** Degrees, same convention as WalkableWorld.start. */
+  yaw: number;
+  pitch: number;
+  /** Vertical field of view in use, degrees (widened when the canvas is narrower than start.aspect). */
+  fov: number;
+  eyeHeight: number | null;
+  ground: { y: number | null; canStand: boolean } | null;
+  start: WalkableWorld['start'] | null;
+  canvas: { cssWidth: number; cssHeight: number; pixelWidth: number; pixelHeight: number; pixelRatio: number; aspect: number };
+  landmarks: LandmarkReading[];
+  renderer: { drawCalls: number; trianglesDrawn: number; geometries: number; textures: number; programs: number };
+  scene: SceneSummary | null;
+  frames: FrameSummary;
+  loadMs: number | null;
+}
+
+function round(value: number, digits = 4): number {
+  const f = 10 ** digits;
+  return Math.round(value * f) / f;
+}
+
+function message(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
+}
+
+export class Viewer {
+  readonly renderer: THREE.WebGLRenderer;
+  readonly camera = new THREE.PerspectiveCamera(50, 1, 0.05, 4000);
+  readonly controls: Controls;
+
+  private status: ViewerStatus = 'idle';
+  private error: unknown = null;
+  private scene: THREE.Scene | null = null;
+  private world: WalkableWorld | null = null;
+  private sceneSummary: SceneSummary | null = null;
+  private loadToken = 0;
+  private loadStarted = 0;
+  private loadMs: number | null = null;
+
+  private yaw = 0;
+  private pitch = 0;
+  private readonly position = new THREE.Vector3();
+  private eyeHeight = 1.6;
+  private warnedSceneError = false;
+
+  private frameHandle = 0;
+  private lastFrame: number | null = null;
+  private running = false;
+  private visible = true;
+  private readonly timer = new FrameTimer();
+  private readonly resizeObserver: ResizeObserver;
+  private readonly intersectionObserver: IntersectionObserver;
+  private readonly abort = new AbortController();
+  private cssWidth = 1;
+  private cssHeight = 1;
+
+  constructor(private readonly options: ViewerOptions) {
+    // Throws if WebGL is unavailable; the page reports that.
+    this.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    this.renderer.outputColorSpace = THREE.SRGBColorSpace;
+    this.renderer.toneMapping = THREE.NoToneMapping;
+    this.renderer.shadowMap.enabled = true;
+    // three r187 removed PCFSoftShadowMap; PCFShadowMap is now the soft (Vogel disk) filter.
+    this.renderer.shadowMap.type = THREE.PCFShadowMap;
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, options.pixelRatioCap));
+    this.renderer.setClearColor(0xd9d2c3, 1);
+    this.camera.rotation.order = 'YXZ';
+
+    const canvas = this.renderer.domElement;
+    canvas.className = 'stage-canvas';
+    canvas.setAttribute('aria-hidden', 'true');
+    options.view.prepend(canvas);
+    canvas.addEventListener('webglcontextlost', (e) => {
+      e.preventDefault();
+      this.fail(new Error('The graphics context was lost.'));
+    }, { signal: this.abort.signal });
+
+    this.controls = new Controls({
+      lookSurface: options.view,
+      joystick: options.joystick,
+      onReset: () => this.reset(),
+      ...(options.onTouchSeen ? { onTouchSeen: options.onTouchSeen } : {}),
+    });
+
+    this.resizeObserver = new ResizeObserver(() => this.resize());
+    this.resizeObserver.observe(options.view);
+    this.intersectionObserver = new IntersectionObserver((entries) => {
+      this.visible = entries.some((entry) => entry.isIntersecting);
+      this.updateLoop();
+    });
+    this.intersectionObserver.observe(options.view);
+    document.addEventListener('visibilitychange', () => this.updateLoop(), { signal: this.abort.signal });
+    window.addEventListener('pageshow', () => this.updateLoop(), { signal: this.abort.signal });
+    this.resize();
+  }
+
+  get currentStatus(): ViewerStatus {
+    return this.status;
+  }
+
+  /**
+   * Builds a world into a fresh scene. Safe to call again (retry/re-enter):
+   * an earlier load still in flight is discarded and cleaned up when it lands.
+   */
+  async load(getFactory: () => Promise<WorldFactory>): Promise<void> {
+    const token = ++this.loadToken;
+    this.unloadWorld();
+    this.loadStarted = performance.now();
+    this.setStatus('loading');
+    const scene = new THREE.Scene();
+    let world: WalkableWorld | null = null;
+    const stale = () => token !== this.loadToken;
+    try {
+      const factory = await getFactory();
+      if (stale()) return disposeSceneGraph(scene);
+      const built: unknown = await factory(scene);
+      if (stale()) {
+        (built as Partial<WalkableWorld> | null)?.dispose?.();
+        return disposeSceneGraph(scene);
+      }
+      assertWalkableWorld(built);
+      world = built;
+
+      const [x, y, z] = world.start.position;
+      const ground = world.groundY(x, z);
+      if (!Number.isFinite(ground)) throw new Error('groundY at the start position is not a finite number.');
+      this.scene = scene;
+      this.world = world;
+      this.eyeHeight = y - ground;
+      this.warnedSceneError = false;
+      this.reset();
+      // Compile shaders before revealing so the first movement does not stutter.
+      await this.renderer.compileAsync(scene, this.camera);
+      if (stale()) return; // unloadWorld() already released this scene
+      this.sceneSummary = summariseScene(scene);
+      this.loadMs = performance.now() - this.loadStarted;
+      this.timer.reset();
+      this.setStatus('ready');
+    } catch (error) {
+      if (stale()) return;
+      if (this.world === world) {
+        this.world = null;
+        this.scene = null;
+      }
+      try {
+        world?.dispose?.();
+      } finally {
+        disposeSceneGraph(scene);
+      }
+      this.fail(error);
+    }
+  }
+
+  /** Returns to the exact start crop. */
+  reset(): void {
+    const world = this.world;
+    if (!world) return;
+    const [x, y, z] = world.start.position;
+    this.position.set(x, y, z);
+    this.yaw = world.start.yaw * DEG;
+    this.pitch = THREE.MathUtils.clamp(world.start.pitch * DEG, -PITCH_LIMIT, PITCH_LIMIT);
+    this.controls.consumeLook();
+    this.applyCamera();
+    this.renderNow();
+  }
+
+  /** Rotates in place only (degrees). For fixed directional review captures. */
+  setLook(yawDegrees: number, pitchDegrees: number): void {
+    if (!Number.isFinite(yawDegrees) || !Number.isFinite(pitchDegrees)) {
+      throw new TypeError('setLook expects finite degrees.');
+    }
+    this.yaw = yawDegrees * DEG;
+    this.pitch = THREE.MathUtils.clamp(pitchDegrees * DEG, -PITCH_LIMIT, PITCH_LIMIT);
+    this.applyCamera();
+    this.renderNow();
+  }
+
+  /**
+   * Renders the start pose and returns it cropped to `start.aspect`, so it can
+   * be compared with the original at the painting's true proportions.
+   */
+  captureStartFrame(): HTMLCanvasElement | null {
+    const world = this.world;
+    if (!world || !this.scene || this.status !== 'ready') return null;
+    const saved = { position: this.position.clone(), yaw: this.yaw, pitch: this.pitch };
+    const [x, y, z] = world.start.position;
+    this.position.set(x, y, z);
+    this.yaw = world.start.yaw * DEG;
+    this.pitch = world.start.pitch * DEG;
+    this.applyCamera();
+    this.renderer.render(this.scene, this.camera);
+
+    const source = this.renderer.domElement;
+    const frame = this.frameRect(source.width, source.height, world.start.aspect);
+    const out = document.createElement('canvas');
+    out.width = Math.max(1, Math.round(frame.width));
+    out.height = Math.max(1, Math.round(frame.height));
+    // Read in the same task as render(), so preserveDrawingBuffer is not needed.
+    out.getContext('2d')?.drawImage(source, frame.x, frame.y, frame.width, frame.height, 0, 0, out.width, out.height);
+
+    this.position.copy(saved.position);
+    this.yaw = saved.yaw;
+    this.pitch = saved.pitch;
+    this.applyCamera();
+    this.renderNow();
+    return out;
+  }
+
+  read(): ViewerReading {
+    const canvas = this.renderer.domElement;
+    const world = this.world;
+    let ground: ViewerReading['ground'] = null;
+    if (world) {
+      const y = this.safeGround(this.position.x, this.position.z);
+      ground = { y: y === null ? null : round(y), canStand: this.safeCanStand(this.position.x, this.position.z) };
+    }
+    const info = this.renderer.info;
+    return {
+      status: this.status,
+      error: this.error === null ? null : message(this.error),
+      position: [round(this.position.x), round(this.position.y), round(this.position.z)],
+      yaw: round(this.yaw / DEG, 3),
+      pitch: round(this.pitch / DEG, 3),
+      fov: round(this.camera.fov, 3),
+      eyeHeight: world ? round(this.eyeHeight) : null,
+      ground,
+      start: world ? structuredClone(world.start) : null,
+      canvas: {
+        cssWidth: this.cssWidth,
+        cssHeight: this.cssHeight,
+        pixelWidth: canvas.width,
+        pixelHeight: canvas.height,
+        pixelRatio: this.renderer.getPixelRatio(),
+        aspect: round(this.cssWidth / this.cssHeight),
+      },
+      landmarks: this.readLandmarks(),
+      renderer: {
+        drawCalls: info.render.calls,
+        trianglesDrawn: info.render.triangles,
+        geometries: info.memory.geometries,
+        textures: info.memory.textures,
+        programs: info.programs?.length ?? 0,
+      },
+      scene: this.sceneSummary,
+      frames: this.timer.summary(),
+      loadMs: this.loadMs === null ? null : Math.round(this.loadMs),
+    };
+  }
+
+  dispose(): void {
+    this.loadToken += 1;
+    this.stopLoop();
+    this.unloadWorld();
+    this.controls.dispose();
+    this.resizeObserver.disconnect();
+    this.intersectionObserver.disconnect();
+    this.abort.abort();
+    this.renderer.dispose();
+    this.renderer.domElement.remove();
+    this.status = 'idle';
+  }
+
+  private unloadWorld(): void {
+    const world = this.world;
+    const scene = this.scene;
+    this.world = null;
+    this.scene = null;
+    this.sceneSummary = null;
+    this.loadMs = null;
+    this.error = null;
+    this.controls.releaseAll();
+    if (world || scene) {
+      try {
+        world?.dispose?.();
+      } catch (error) {
+        console.error('World dispose failed', error);
+      }
+      if (scene) disposeSceneGraph(scene);
+      this.renderer.renderLists.dispose();
+    }
+    this.updateLoop();
+  }
+
+  private fail(error: unknown): void {
+    console.error(error);
+    this.error = error;
+    this.setStatus('error');
+  }
+
+  private setStatus(status: ViewerStatus): void {
+    this.status = status;
+    this.updateLoop();
+    this.options.onStatus(status, status === 'error' ? this.error : undefined);
+  }
+
+  private resize(): void {
+    const rect = this.options.view.getBoundingClientRect();
+    const width = Math.max(1, Math.round(rect.width));
+    const height = Math.max(1, Math.round(rect.height));
+    if (width === this.cssWidth && height === this.cssHeight) return;
+    this.cssWidth = width;
+    this.cssHeight = height;
+    this.renderer.setSize(width, height, false);
+    this.applyCamera();
+    this.renderNow();
+  }
+
+  /**
+   * Fits the start crop inside any canvas: the vertical fov is the scene's
+   * when the canvas is at least as wide as start.aspect, and is widened to
+   * keep the same horizontal field when the canvas is narrower.
+   */
+  private applyCamera(): void {
+    const aspect = this.cssWidth / this.cssHeight;
+    const start = this.world?.start;
+    let fov = start?.fov ?? 50;
+    if (start && aspect < start.aspect) {
+      const halfHeight = Math.tan((fov * DEG) / 2) * (start.aspect / aspect);
+      fov = (2 * Math.atan(halfHeight)) / DEG;
+    }
+    this.camera.aspect = aspect;
+    this.camera.fov = fov;
+    this.camera.updateProjectionMatrix();
+    this.camera.position.copy(this.position);
+    this.camera.rotation.set(this.pitch, this.yaw, 0, 'YXZ');
+    this.camera.updateMatrixWorld(true);
+  }
+
+  private frameRect(width: number, height: number, frameAspect: number) {
+    const aspect = width / height;
+    if (aspect >= frameAspect) {
+      const w = height * frameAspect;
+      return { x: (width - w) / 2, y: 0, width: w, height };
+    }
+    const h = width / frameAspect;
+    return { x: 0, y: (height - h) / 2, width, height: h };
+  }
+
+  private readLandmarks(): LandmarkReading[] {
+    const world = this.world;
+    if (!world) return [];
+    const aspect = this.cssWidth / this.cssHeight;
+    const frameAspect = world.start.aspect;
+    const fw = aspect >= frameAspect ? frameAspect / aspect : 1;
+    const fh = aspect >= frameAspect ? 1 : aspect / frameAspect;
+    const out: LandmarkReading[] = [];
+    const worldPos = new THREE.Vector3();
+    const viewPos = new THREE.Vector3();
+    for (const [name, object] of Object.entries(world.landmarks)) {
+      object.updateWorldMatrix(true, false);
+      object.getWorldPosition(worldPos);
+      viewPos.copy(worldPos).applyMatrix4(this.camera.matrixWorldInverse);
+      const ndc = worldPos.clone().project(this.camera);
+      const u = (ndc.x + 1) / 2;
+      const v = (1 - ndc.y) / 2;
+      const inFront = viewPos.z < 0;
+      out.push({
+        name,
+        world: [round(worldPos.x), round(worldPos.y), round(worldPos.z)],
+        uv: [round(u), round(v)],
+        frameUv: [round((u - (1 - fw) / 2) / fw), round((v - (1 - fh) / 2) / fh)],
+        inFront,
+        onCanvas: inFront && u >= 0 && u <= 1 && v >= 0 && v <= 1,
+      });
+    }
+    return out;
+  }
+
+  private safeCanStand(x: number, z: number): boolean {
+    try {
+      return this.world?.canStand(x, z) === true;
+    } catch (error) {
+      this.warnSceneError(error);
+      return false;
+    }
+  }
+
+  private safeGround(x: number, z: number): number | null {
+    try {
+      const y = this.world?.groundY(x, z);
+      return typeof y === 'number' && Number.isFinite(y) ? y : null;
+    } catch (error) {
+      this.warnSceneError(error);
+      return null;
+    }
+  }
+
+  private warnSceneError(error: unknown): void {
+    if (this.warnedSceneError) return;
+    this.warnedSceneError = true;
+    console.error('Scene canStand/groundY threw', error);
+  }
+
+  private update(dt: number): void {
+    const look = this.controls.consumeLook();
+    const turn = this.controls.turnIntent();
+    this.yaw += look.yaw + turn.yaw * KEY_TURN_RADIANS_PER_S * dt;
+    this.pitch = THREE.MathUtils.clamp(
+      this.pitch + look.pitch + turn.pitch * KEY_PITCH_RADIANS_PER_S * dt,
+      -PITCH_LIMIT,
+      PITCH_LIMIT,
+    );
+    // Keep yaw readable in (-180°, 180°].
+    this.yaw = Math.atan2(Math.sin(this.yaw), Math.cos(this.yaw));
+
+    const intent = this.controls.moveIntent();
+    if (intent.forward !== 0 || intent.strafe !== 0) {
+      const sin = Math.sin(this.yaw);
+      const cos = Math.cos(this.yaw);
+      // Forward is (-sin, -cos); right is (cos, -sin) on the XZ plane.
+      const dx = (-sin * intent.forward + cos * intent.strafe) * WALK_SPEED * dt;
+      const dz = (-cos * intent.forward - sin * intent.strafe) * WALK_SPEED * dt;
+      const steps = Math.max(1, Math.ceil(Math.hypot(dx, dz) / MAX_STEP_METRES));
+      for (let i = 0; i < steps; i += 1) {
+        if (!this.step(dx / steps, dz / steps)) break;
+      }
+    }
+
+    const ground = this.safeGround(this.position.x, this.position.z);
+    if (ground !== null) {
+      const target = ground + this.eyeHeight;
+      this.position.y += (target - this.position.y) * (1 - Math.exp(-GROUND_FOLLOW_RATE * dt));
+    }
+    this.applyCamera();
+  }
+
+  /** Moves if possible, otherwise slides along whichever axis stays walkable. */
+  private step(dx: number, dz: number): boolean {
+    const { x, z } = this.position;
+    if (this.safeCanStand(x + dx, z + dz)) {
+      this.position.x = x + dx;
+      this.position.z = z + dz;
+      return true;
+    }
+    const axes: Array<[number, number]> = Math.abs(dx) >= Math.abs(dz) ? [[dx, 0], [0, dz]] : [[0, dz], [dx, 0]];
+    for (const [ax, az] of axes) {
+      if ((ax !== 0 || az !== 0) && this.safeCanStand(x + ax, z + az)) {
+        this.position.x = x + ax;
+        this.position.z = z + az;
+        return true;
+      }
+    }
+    return false;
+  }
+
+  private renderNow(): void {
+    if (this.scene && this.status !== 'error') this.renderer.render(this.scene, this.camera);
+  }
+
+  private updateLoop(): void {
+    const shouldRun = this.status === 'ready' && this.visible && document.visibilityState === 'visible';
+    if (shouldRun && !this.running) {
+      this.running = true;
+      this.lastFrame = null;
+      this.frameHandle = requestAnimationFrame((t) => this.frame(t));
+    } else if (!shouldRun) {
+      this.stopLoop();
+      if (this.status !== 'ready') this.controls.releaseAll();
+    }
+  }
+
+  private stopLoop(): void {
+    this.running = false;
+    cancelAnimationFrame(this.frameHandle);
+  }
+
+  private frame(time: number): void {
+    if (!this.running || !this.scene) return;
+    const interval = this.lastFrame === null ? null : time - this.lastFrame;
+    this.lastFrame = time;
+    const dt = Math.min((interval ?? 16.7) / 1000, MAX_FRAME_SECONDS);
+    const begin = performance.now();
+    this.update(dt);
+    this.renderer.render(this.scene, this.camera);
+    this.timer.record(interval, performance.now() - begin);
+    this.frameHandle = requestAnimationFrame((t) => this.frame(t));
+  }
+}
