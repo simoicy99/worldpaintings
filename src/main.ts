@@ -2,7 +2,7 @@ import './styles.css';
 import { catalog, searchCatalog, type CatalogEntry } from './catalog';
 import { installReviewApi } from './review';
 import { Viewer, type ViewerStatus } from './viewer';
-import { WorldUnavailableError, loadParisFactory } from './world';
+import { loadParisFactory } from './world';
 
 const params = new URLSearchParams(location.search);
 /** ?review=1 — chrome-free evidence mode with window.__paintingReview. */
@@ -53,11 +53,8 @@ function showStatus(status: ViewerStatus, error?: unknown): void {
   statusActions.hidden = status !== 'error';
   if (status === 'loading' || status === 'idle') statusText.textContent = 'Opening the world…';
   if (status === 'error') {
-    statusText.textContent =
-      error instanceof WorldUnavailableError
-        ? 'This world is not in this build yet.'
-        : 'The world could not be opened.';
-    $('retry').hidden = error instanceof WorldUnavailableError;
+    statusText.textContent = 'The world could not be opened.';
+    $('retry').hidden = false;
   }
 }
 

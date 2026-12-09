@@ -14,7 +14,7 @@ Three.js + TypeScript + Vite. `npm run dev` · `npm run typecheck` · `npm run b
 
 ## Scene contract
 
-`src/scenes/paris/index.ts` exports `createParisWorld(scene: THREE.Scene): WalkableWorld | Promise<WalkableWorld>` (interface in `src/world.ts`). It is loaded through `import.meta.glob`, so the site type-checks and builds before the scene exists. Without it, the stage says "This world is not in this build yet".
+`src/scenes/paris/index.ts` exports `createParisWorld(scene: THREE.Scene): WalkableWorld | Promise<WalkableWorld>` (interface in `src/world.ts`). It is loaded with a static-path lazy `import('./scenes/paris/index')` (a code-split chunk), so type check and build fail if the scene is missing rather than silently omitting the painting.
 
 - Metres. Yaw 0 looks toward −Z, positive yaw turns left, positive pitch looks up (Three.js camera, Euler `YXZ`). `start.yaw`, `start.pitch` and `start.fov` (vertical) are in degrees.
 - Eye height = `start.position[1] − groundY(start x, z)`, kept constant. The camera eases over changes in `groundY` (rate 14/s); R snaps exactly to the start pose.

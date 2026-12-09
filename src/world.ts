@@ -30,28 +30,12 @@ export interface WalkableWorld {
 
 export type WorldFactory = (scene: THREE.Scene) => WalkableWorld | Promise<WalkableWorld>;
 
-interface ParisModule {
-  createParisWorld?: WorldFactory;
-}
-
-/** Raised when the scene module has not landed in this checkout. */
-export class WorldUnavailableError extends Error {
-  override name = 'WorldUnavailableError';
-}
-
 /**
- * Lazy import of './scenes/paris/index'. A glob is used instead of a bare
- * import() so the site still type-checks and builds before the scene exists;
- * once the file is present it becomes an ordinary code-split chunk.
+ * Lazy, code-split import of the sole painting scene. The path is static so
+ * the build fails if the module is missing instead of silently omitting it.
  */
-const parisModules = import.meta.glob<ParisModule>('./scenes/paris/index.{ts,js}');
-
 export async function loadParisFactory(): Promise<WorldFactory> {
-  const loader = parisModules['./scenes/paris/index.ts'] ?? parisModules['./scenes/paris/index.js'];
-  if (!loader) {
-    throw new WorldUnavailableError('src/scenes/paris/index is not present in this build.');
-  }
-  const module = await loader();
+  const module: { createParisWorld?: WorldFactory } = await import('./scenes/paris/index');
   if (typeof module.createParisWorld !== 'function') {
     throw new Error('src/scenes/paris/index does not export createParisWorld(scene).');
   }
