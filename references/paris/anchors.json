@@ -1,0 +1,79 @@
+{
+  "crop": {
+    "image": "public/art/paris/original.jpg",
+    "museum": "Art Institute of Chicago",
+    "object": 20684,
+    "accession": "1964.336",
+    "region": "full",
+    "rotation": 0,
+    "size": [
+      1686,
+      1309
+    ],
+    "sha256": "2b5b34eeee43dbc6d08b4f0ed4c17c2577b29a3809aa0761781531b1ee7a3952",
+    "url": "https://www.artic.edu/iiif/2/f8fd76e9-c396-5678-36ed-6a348c904d27/full/1686,/0/default.jpg"
+  },
+  "coordinates": "Continuous image coordinates, origin top left; u=x/1686, v=y/1309. Measured on the finished JPEG before authoring geometry.",
+  "anchors": [
+    {
+      "id": "wedge",
+      "description": "Left bend of the upper cornice on the wedge’s narrow face, immediately below the slate dormer",
+      "pixel": [
+        452,
+        152
+      ],
+      "uv": [
+        0.26809,
+        0.116119
+      ]
+    },
+    {
+      "id": "lamp",
+      "description": "Foot of the foreground green lamp, at the stone contact",
+      "pixel": [
+        823,
+        973
+      ],
+      "uv": [
+        0.488138,
+        0.743316
+      ]
+    },
+    {
+      "id": "hat",
+      "description": "Middle of the upper crown contour of the man’s black top hat",
+      "pixel": [
+        1004,
+        446
+      ],
+      "uv": [
+        0.595492,
+        0.340718
+      ]
+    },
+    {
+      "id": "umbrella",
+      "description": "Tip of the ferrule above the couple’s shared blue-grey umbrella",
+      "pixel": [
+        1127,
+        270
+      ],
+      "uv": [
+        0.668446,
+        0.206264
+      ]
+    },
+    {
+      "id": "curb",
+      "description": "Street-side edge of the curb on the bottom image row",
+      "pixel": [
+        657,
+        1308
+      ],
+      "uv": [
+        0.38968,
+        0.999236
+      ]
+    }
+  ]
+}

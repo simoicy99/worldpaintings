@@ -1,0 +1,38 @@
+PARIS STREET; RAINY DAY   /   OVERHEAD DESIGN
+Plan view. Each label identifies a block or object, not a separate view copy.
+Diagram is schematic. Positions below are camera-relative metres before fitting.
+
+                       FRONT   -Z   north on this drawing
+                                   ↑
+              left receding road          right receding road
+       west façades  ╲     ╲─────────╱           far façades
+           ║          ╲     ╲ WEDGE ╱           ╱
+           ║ ROAD      ╲     ╲_____╱           ╱
+           ║            ╲    near nose        ╱
+           ║                A ↑              ╱  distant right block
+           ║                  ·
+           ║ carriage    · · ·                 cross street
+  WEST -X  ║            ·                  ┌──────────────── EAST +X
+ left view ║           ·            B  ↶   │
+           ║          ·         lamp ● ·   │ russet/green corner shop
+           ║         ·        curb ╱   ·   │ with shop glass and door
+           ║        ·             ╱   ○○   │
+           ║       A · · · ·     ╱  ·  pair│ cropped passerby
+           ║                 ·  ╱  ·       │
+           ║                  ·   ↑ spawn  │ right view looks into shop
+           ║                  ╱            │
+           ║   wet street    ╱    sidewalk │ contiguous southern front
+           ║                ╱      • lamp  │
+           ║               ╱     walkers   │
+                                   ↓
+                            BACK   +Z   south
+
+Spawn (0,0) in X,Z. Plan camera height about 1.7 m above source sidewalk.
+Wedge nose around (-10,-38), facing the observer; wings recede away to both sides.
+Hero lamp around (0,-5). Man and woman in front-right at 2–3 m depth.
+Near wall runs along +X side. The curb reaches the bottom of the painted frame
+left of center; it passes beside the lamp on its way into the intersection.
+A crosses the curb westward and approaches the near wedge. B stays on the
+sidewalk, passes beside the pair, then turns to look south. During fitting,
+preserve these adjacencies if distances need to change.
+
