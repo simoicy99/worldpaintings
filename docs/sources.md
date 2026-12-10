@@ -58,3 +58,7 @@ The streets beyond the painted frame are imagined. They are not a survey of the 
 ## Paris scene assets
 
 The bake script traces and cleans local details from the saved museum image for the registered fronts of the figures, umbrellas, buildings, ground and sky. The unseen sides use painted colour plates and modelled surfaces. The shop glass and door incorporate small crops from the generated right-hand elevation. The three directional studies are identified individually above. The source masks, geometry profiles and texture bake are included with the [scene](../src/scenes/paris). The [browser evidence](../evidence/paris/REVIEW.md) shows the result from one movable camera.
+
+## Viewer typography
+
+Baskervville and Instrument Sans are served with the viewer. Each family’s SIL Open Font License is included beside the Latin WOFF2 files. [Baskervville licence](../public/fonts/OFL-Baskervville.txt) · [Instrument Sans licence](../public/fonts/OFL-InstrumentSans.txt).
