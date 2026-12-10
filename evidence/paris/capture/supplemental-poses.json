@@ -1,0 +1,44 @@
+{
+  "couple-close": {
+    "input": "A 225 ms, W 370 ms, drag (−142,+39) CSS px",
+    "position": [
+      -0.6299,
+      1.6671,
+      -0.9901
+    ],
+    "yaw": -31.95,
+    "pitch": 5.215,
+    "viewport": [
+      1300,
+      1010
+    ]
+  },
+  "umbrella-underside": {
+    "input": "R, A 65 ms, W 1600 ms, D 340 ms, W 330 ms, Q 2000 ms, drag (+9,+58) CSS px",
+    "position": [
+      0.7652,
+      1.7,
+      -5.2199
+    ],
+    "yaw": -177.984,
+    "pitch": 9.49,
+    "viewport": [
+      1300,
+      1010
+    ]
+  },
+  "wet-pavement": {
+    "input": "R, A 440 ms, W 820 ms, drag (+90,−40) CSS px",
+    "position": [
+      -1.1699,
+      1.58,
+      -2.2496
+    ],
+    "yaw": 20.25,
+    "pitch": -12.56,
+    "viewport": [
+      1300,
+      1010
+    ]
+  }
+}

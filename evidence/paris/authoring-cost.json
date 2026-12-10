@@ -1,0 +1,147 @@
+{
+  "basis": "USD estimates reported by the Claude CLI for these sessions on a subscription, not invoiced charges. Parallel worker times overlap.",
+  "items": [
+    {
+      "work": "Fable, main Paris scene",
+      "usd": 36.859436,
+      "worker_minutes": 96.69,
+      "models": [
+        "claude-fable-5-2"
+      ]
+    },
+    {
+      "work": "Fable, far crowd",
+      "usd": 4.550808,
+      "worker_minutes": 8.87,
+      "models": [
+        "claude-fable-5-2"
+      ]
+    },
+    {
+      "work": "Shared viewer",
+      "usd": 3.498411,
+      "worker_minutes": 13.63,
+      "models": [
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "work": "Browser capture and evidence tooling",
+      "usd": 5.41417,
+      "worker_minutes": 17.57,
+      "models": [
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "work": "Fable availability check",
+      "usd": 0.06261,
+      "worker_minutes": 0.01,
+      "models": [
+        "claude-fable-5-2"
+      ]
+    },
+    {
+      "work": "Reference graphics",
+      "usd": 0.077139,
+      "worker_minutes": 0.19,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "work": "Scene loading",
+      "usd": 0.110626,
+      "worker_minutes": 0.23,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "work": "Lighting evidence rules",
+      "usd": 0.138732,
+      "worker_minutes": 0.42,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "work": "Walk recording",
+      "usd": 0.071043,
+      "worker_minutes": 0.15,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "work": "Touch timing and capture refinements",
+      "usd": 0.169913,
+      "worker_minutes": 0.44,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "work": "Walk calibration",
+      "usd": 0.061899,
+      "worker_minutes": 0.1,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "work": "Walk destination checks",
+      "usd": 0.14691,
+      "worker_minutes": 0.45,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "work": "Reload and disposal",
+      "usd": 0.180821,
+      "worker_minutes": 0.53,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "work": "Expanded portrait garments",
+      "usd": 0.180699,
+      "worker_minutes": 0.53,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "work": "Wedge shopfront",
+      "usd": 0.131431,
+      "worker_minutes": 0.43,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "work": "Scene integration",
+      "usd": 0.09393,
+      "worker_minutes": 0.25,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "work": "Local viewer fonts",
+      "usd": 0.129577,
+      "worker_minutes": 0.43,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    }
+  ],
+  "total_reported_usd": 51.8782,
+  "image_generations": 3,
+  "image_generation_charge": "Unavailable",
+  "coordinator_charge": "Unavailable",
+  "actual_billed_total": "Unavailable",
+  "model_calls_at_playback": 0
+}

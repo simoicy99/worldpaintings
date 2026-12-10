@@ -1,0 +1,78 @@
+{
+  "master": "walks.mp4",
+  "source": "Continuous recording of browser keyboard and pointer input. Each excerpt is cut at the recorded start and finish of its route.",
+  "routes": [
+    {
+      "file": "walk-to-wedge.mp4",
+      "start_in_master_seconds": 0.25,
+      "end_in_master_seconds": 20.64,
+      "straight_line_metres": 41.928,
+      "start": {
+        "position": [
+          0,
+          1.7,
+          0
+        ],
+        "yaw": 0,
+        "pitch": -3.56,
+        "fov": 54.72,
+        "eyeHeight": 1.7,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "end": {
+        "position": [
+          -14.1283,
+          1.58,
+          -39.4756
+        ],
+        "yaw": 1.494,
+        "pitch": 15.565,
+        "fov": 54.72,
+        "eyeHeight": 1.7,
+        "ground": {
+          "y": -0.12,
+          "canStand": true
+        }
+      }
+    },
+    {
+      "file": "walk-past-couple.mp4",
+      "start_in_master_seconds": 20.59,
+      "end_in_master_seconds": 27.19,
+      "straight_line_metres": 6.162,
+      "start": {
+        "position": [
+          0,
+          1.7,
+          0
+        ],
+        "yaw": 0,
+        "pitch": -3.56,
+        "fov": 54.72,
+        "eyeHeight": 1.7,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "end": {
+        "position": [
+          0.7196,
+          1.7,
+          -6.1201
+        ],
+        "yaw": -178.515,
+        "pitch": -3.56,
+        "fov": 54.72,
+        "eyeHeight": 1.7,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      }
+    }
+  ]
+}

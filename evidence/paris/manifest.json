@@ -1,0 +1,229 @@
+{
+  "worlds": [
+    {
+      "id": "paris",
+      "revision": "baf2f6ccd388e344ab3c5fcf40ecdd3bfa94d8fa",
+      "status": "passed",
+      "sky_mode": "outdoor",
+      "issues": [],
+      "plan": {
+        "front": "At Caillebotte’s 1877 viewpoint the lamp separates the near couple and right passerby from the broad crossing. A pale triangular block sits beyond the pedestrians and carriages. Road left, raised flags right. See the pre-authoring inventory and the five pixel measurements.",
+        "left": "West across the open wet crossing to a run of buff shops, with vehicles and pedestrians around the junction. Keep the curb and lane connected through the turn.",
+        "right": "The same near shop seen behind the passerby faces the camera on the quarter-turn. Red timber, a broad glazed bay, separate door and green base belong to one physical corner building.",
+        "back": "Continue the raised sidewalk south, shop on the left and crossing on the right, with additional façades, lamps and walkers at increasing depths.",
+        "up": "A pale, softly varied overcast ceiling surrounds the whole block. Near roof edges and the high floors of the corner shop can enter the upward frame."
+      },
+      "hero_features": [
+        {
+          "feature": "The wedge at the fork",
+          "source_basis": "A narrow buff corner, slate roof, balcony bands and two long oblique cornices meet in the left half of the painting. The graphite drawing establishes the receding street lines.",
+          "implementation": "Separate walls, bays, projecting balconies and roof surfaces form an occupied block. Walk A reaches its cool-blue shop entrance.",
+          "passed": true
+        },
+        {
+          "feature": "The green gas lamp",
+          "source_basis": "A thin green post bisects the pavement, with a stepped foot, glass lantern and small side bracket.",
+          "implementation": "A shaped shaft, machined collars, glass housing and side bracket occupy a point about five metres away. A sidestep separates them from the far cornice.",
+          "passed": true
+        },
+        {
+          "feature": "The couple and cropped passerby",
+          "source_basis": "The man and woman walk arm in arm under an overlapping blue-grey canopy. A second figure and plum underside enter at the right.",
+          "implementation": "Closed volumes carry painted faces, coats, hats and sleeves. Separate umbrella crowns, shafts and underside ribs can be inspected from the other side.",
+          "passed": true
+        },
+        {
+          "feature": "Wet roadway and curb",
+          "source_basis": "Irregular warm-grey setts carry soft patches of sky between dark clothes. A pale sidewalk cuts diagonally up the composition.",
+          "implementation": "One continuous street and raised sidewalk meet at a low curb. Surface-bound colour and broken reflections follow both walking routes.",
+          "passed": true
+        }
+      ],
+      "captures": [
+        {
+          "view": "front",
+          "file": "capture/dir-front.jpg",
+          "position": [
+            0,
+            1.7,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -3.56,
+          "viewport": [
+            1686,
+            1309
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The green lamp divides the pale crossing and the near couple. The man’s hat, overlapping canopies, clipped passerby, distant pointed façade and curb are all visible at the museum proportions."
+        },
+        {
+          "view": "left",
+          "file": "capture/dir-left.jpg",
+          "position": [
+            0,
+            1.7,
+            0
+          ],
+          "yaw": 90,
+          "pitch": -3.56,
+          "viewport": [
+            1686,
+            1309
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Across the wet setts, the opposite block has distinct shopfronts, windows, balcony rails and more distant street edges. The turn looks more squarely at this row than the left concept."
+        },
+        {
+          "view": "right",
+          "file": "capture/dir-right.jpg",
+          "position": [
+            0,
+            1.7,
+            0
+          ],
+          "yaw": -90,
+          "pitch": -3.56,
+          "viewport": [
+            1686,
+            1309
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The eye is close to the same shop. Mullions interrupt reflected glass, with painted wood and the green base at the margin. Only a portion of the elevation fits at this distance."
+        },
+        {
+          "view": "back",
+          "file": "capture/dir-back.jpg",
+          "position": [
+            0,
+            1.7,
+            0
+          ],
+          "yaw": 180,
+          "pitch": -3.56,
+          "viewport": [
+            1686,
+            1309
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The near shop and flags run away on the left. Wet setts, a long block of stone façades, lamp posts and small walkers give the return street depth."
+        },
+        {
+          "view": "up",
+          "file": "capture/dir-up.jpg",
+          "position": [
+            0,
+            1.7,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 62,
+          "viewport": [
+            1686,
+            1309
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Looking above the starting point exposes the warm grey ceiling beside the upper courses and rails of the near shop. Subtle cloud colour continues to the roof edges."
+        },
+        {
+          "view": "zenith",
+          "file": "capture/dir-zenith.jpg",
+          "position": [
+            0,
+            1.7,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 84,
+          "viewport": [
+            1686,
+            1309
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Near vertical, the close cornice and dark ironwork occupy one edge. The open area remains softly mottled, with no visible panorama seam."
+        }
+      ],
+      "routes": [
+        {
+          "purpose": "Leave the sidewalk westward across the curb, pass the hero lamp on its left and approach the nose of the wedge (>= 20 m); the near lamp should sweep past faster than the distant cornice.",
+          "input": "Real input from paris.json: R reset, then hold KeyA 650 ms; snapshot route-1-parallax; hold KeyA 180 ms; hold KeyW 7000 ms; hold KeyQ 320 ms; hold KeyW 8800 ms; hold KeyE 320 ms; stop 350 ms; snapshot route-1-wedge-approach; mouse drag (+0, +85) px over 600 ms; stop 550 ms",
+          "start": [
+            0,
+            1.7,
+            0
+          ],
+          "end": [
+            -14.1283,
+            1.58,
+            -39.4756
+          ],
+          "file": "capture/route-1-wedge.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "The sidestep opens a clear sightline past the lamp. I crossed the low curb, passed the near pedestrians and walked up to the wedge. Its shop door and windows, the depth of the cornice and the individual street figures are visible at the destination."
+        },
+        {
+          "purpose": "Stay on the continuous sidewalk, pass beside the couple, get behind their umbrella and turn back toward the painter to see their backs, the sidewalk, the shop front and the south block.",
+          "input": "Real input from paris.json: R reset, then hold KeyA 65 ms; hold KeyW 1600 ms; hold KeyD 340 ms; hold KeyW 650 ms; hold KeyQ 2000 ms; stop 420 ms; snapshot route-2-pair-turned; stop 650 ms",
+          "start": [
+            0,
+            1.7,
+            0
+          ],
+          "end": [
+            0.7196,
+            1.7,
+            -6.1201
+          ],
+          "file": "capture/route-2-pair.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "I passed the couple on the sidewalk and turned toward the starting point. The underside of the umbrellas, shafts and coat backs are visible. The green shop base, uninterrupted footway and opposite façades carry through the turn."
+        }
+      ],
+      "checks": {
+        "composition": {
+          "passed": true,
+          "note": "The side-by-side uses the entire museum crop. The five source marks have median Euclidean UV error 0.00547 and maximum 0.00702. I also compared the visible lamp, brim, canopy, wedge and curb at their plotted positions."
+        },
+        "sky": {
+          "passed": true,
+          "note": "Ivory and grey sky stays behind the lantern and roofs through sidestepping, turning, and the 62° and 84° upward looks. The high sky is quieter than the hand-painted sky at the horizon."
+        },
+        "surroundings": {
+          "passed": true,
+          "note": "Both quarter-turns, the reverse street and two different reached endpoints use the same street, shops and curb. The western row is more repetitive and the right-hand street elevation is seen in a tighter crop than in the concept paintings."
+        },
+        "hero_detail": {
+          "passed": true,
+          "note": "Faces, clothes, hat bands, shafts and umbrella fabric identify the near group from the painter’s position. Walking behind exposes ribs and separate coat backs. Lamp collars and lantern, near curb, wedge cornices and the door surround remain legible on approach."
+        },
+        "runtime": {
+          "passed": true,
+          "note": "Both measured route endpoints were reached with real keyboard and pointer input. Reset restored the opening camera. The production capture reported 0 browser errors. Independent geometry checks cover finite transforms and attributes, valid indices, reload and disposal."
+        },
+        "mobile": {
+          "passed": true,
+          "note": "Chrome touch emulation at 390 × 844 CSS pixels preserves the full painting crop in the embedded stage. Two simultaneous contacts move and look. Reset, expanded framing and the comparison slider work. The p95 active frame interval was 16.7 ms on an Apple M5 Mac. Physical handset performance is unmeasured.",
+          "file": "capture/mobile-emulated-initial.jpg",
+          "viewport": [
+            390,
+            844
+          ]
+        },
+        "lighting": {
+          "passed": true,
+          "note": "At reset the pale overcast sky softly lights the buff stone while leaving coat fronts and umbrella undersides dark. The road catches broken pale reflections between setts. Behind the couple the undersides and soft contact at their feet stay darker than the flags around them. The wet highlights remain on the street as the camera moves.",
+          "file": "capture/dir-front.jpg",
+          "moved_file": "capture/route-2-pair.jpg"
+        }
+      }
+    }
+  ]
+}

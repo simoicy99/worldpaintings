@@ -1,0 +1,200 @@
+{
+  "method": "Fresh simultaneous scene instances in Chrome WebGL. Test a 0.8 m walkability grid across their shared range. Inspect all mesh transforms, numeric attributes and indices. Render the actual model with a north-up orthographic camera for the plan. Hide sky and fog in the plan to expose streets.",
+  "first": {
+    "meshes": 111,
+    "unique_geometries": 80,
+    "unique_materials": 61,
+    "groups": [
+      "paris",
+      "ground",
+      "",
+      "blocks",
+      "figures",
+      "man",
+      "woman",
+      "passerby",
+      "walker",
+      "pair",
+      "cwoman",
+      "ff4",
+      "ff1",
+      "ff2",
+      "ff3",
+      "ff5",
+      "women",
+      "ff6",
+      "ff7",
+      "ff8",
+      "ff9",
+      "umbrellas",
+      "umbrella:man",
+      "umbrella:passerby",
+      "umbrella:walker",
+      "umbrella:pair",
+      "umbrella:cwoman",
+      "lamps",
+      "extras",
+      "cab",
+      "driver",
+      "walker-south",
+      "walker-east",
+      "pair-south",
+      "lady-south",
+      "lady-north",
+      "cab-far"
+    ],
+    "invalid": []
+  },
+  "second": {
+    "meshes": 111,
+    "unique_geometries": 80,
+    "unique_materials": 61,
+    "invalid": []
+  },
+  "walkability_disagreements": 0,
+  "same_named_groups": true,
+  "walkable_spot_checks": [
+    {
+      "x": 0,
+      "z": 0,
+      "canStand": true,
+      "groundY": 0
+    },
+    {
+      "x": 0.34,
+      "z": -2.75,
+      "canStand": false,
+      "groundY": 0
+    },
+    {
+      "x": -0.08,
+      "z": -5.24,
+      "canStand": false,
+      "groundY": 0
+    },
+    {
+      "x": -2.24,
+      "z": -12,
+      "canStand": true,
+      "groundY": -0.12
+    },
+    {
+      "x": -14,
+      "z": -40,
+      "canStand": true,
+      "groundY": -0.12
+    },
+    {
+      "x": 0.75,
+      "z": -6.1,
+      "canStand": true,
+      "groundY": 0
+    }
+  ],
+  "disposing_one_leaves_second_walkable": true,
+  "disposed_root_removed": true,
+  "disposed_sky_material": true,
+  "component_groups": {
+    "ground": [
+      "road",
+      "sidewalks",
+      "curb",
+      ""
+    ],
+    "blocks": [
+      "shop:wall",
+      "shop:panes",
+      "shop:glass",
+      "shop:doors",
+      "shop:rails",
+      "wedge:wall",
+      "wedge:panes",
+      "wedge:glass",
+      "wedge:doors",
+      "wedge:rails",
+      "west:wall",
+      "west:panes",
+      "west:glass",
+      "west:doors",
+      "west:rails",
+      "right:wall",
+      "right:panes",
+      "right:glass",
+      "right:doors",
+      "right:rails",
+      "mid:wall",
+      "mid:panes",
+      "mid:glass",
+      "mid:doors",
+      "mid:rails",
+      "east:wall",
+      "east:panes",
+      "east:glass",
+      "east:doors",
+      "east:rails",
+      "south:wall",
+      "south:panes",
+      "south:glass",
+      "south:doors",
+      "south:rails"
+    ],
+    "figures": [
+      "man",
+      "woman",
+      "passerby",
+      "walker",
+      "pair",
+      "cwoman",
+      "ff4",
+      "ff1",
+      "ff2",
+      "ff3",
+      "ff5",
+      "women",
+      "ff6",
+      "ff7",
+      "ff8",
+      "ff9"
+    ],
+    "umbrellas": [
+      "umbrella:man",
+      "umbrella:passerby",
+      "umbrella:walker",
+      "umbrella:pair",
+      "umbrella:cwoman"
+    ],
+    "lamps": [
+      "lamp",
+      "lamp:1",
+      "lamp:2",
+      "lamp:3",
+      "lamp:4",
+      "lamp:5",
+      "lamp:6",
+      "lamp:7",
+      "lamp:8"
+    ],
+    "extras": [
+      "cab",
+      "walker-south",
+      "walker-east",
+      "pair-south",
+      "lady-south",
+      "lady-north",
+      "cab-far"
+    ]
+  },
+  "overhead": {
+    "dimensions": [
+      1152,
+      1104
+    ],
+    "centre_xz": [
+      -5,
+      -19
+    ],
+    "horizontal_extent_m": 110,
+    "vertical_extent_m": 105.42,
+    "orientation": "negative Z at top; positive X to the right"
+  }
+}
