@@ -72,6 +72,7 @@ export class Controls {
   private joystickPointer: number | null = null;
   private joystickVector = { strafe: 0, forward: 0 };
   private readonly abort = new AbortController();
+  private enabled = true;
 
   constructor(private readonly options: ControlsOptions) {
     const signal = this.abort.signal;
@@ -163,7 +164,18 @@ export class Controls {
     this.abort.abort();
   }
 
+  /**
+   * Input only belongs to the walk while the stage is on screen. When the
+   * page shows something else (the gallery), keys scroll and type normally.
+   */
+  setEnabled(enabled: boolean): void {
+    if (enabled === this.enabled) return;
+    this.enabled = enabled;
+    if (!enabled) this.releaseAll();
+  }
+
   private ignoreKeyEvent(e: KeyboardEvent): boolean {
+    if (!this.enabled) return true;
     if (isTextEntry(e.target)) return true;
     // Keys belong to an open modal (collection, compare, original), not the walk.
     if (e.target instanceof Element && e.target.closest('dialog[open]')) return true;
@@ -195,6 +207,7 @@ export class Controls {
 
   private onLookDown(e: PointerEvent): void {
     if (e.pointerType === 'touch') this.options.onTouchSeen?.();
+    if (!this.enabled) return;
     if (this.lookPointer !== null) return; // one look pointer at a time
     if (e.pointerType === 'mouse' && e.button !== 0) return;
     const rate = e.pointerType === 'touch' ? TOUCH_LOOK_RADIANS_PER_PX : MOUSE_LOOK_RADIANS_PER_PX;
@@ -228,7 +241,7 @@ export class Controls {
 
   private onStickDown(e: PointerEvent): void {
     if (e.pointerType === 'touch') this.options.onTouchSeen?.();
-    if (this.joystickPointer !== null || !this.options.joystick) return;
+    if (!this.enabled || this.joystickPointer !== null || !this.options.joystick) return;
     if (e.pointerType === 'mouse' && e.button !== 0) return;
     this.joystickPointer = e.pointerId;
     this.options.joystick.setPointerCapture(e.pointerId);

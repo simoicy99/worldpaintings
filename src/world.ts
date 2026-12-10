@@ -1,4 +1,6 @@
 import type * as THREE from 'three';
+// Runtime imports in this module must stay free of three.js: the gallery
+// imports hasScene() from here before any world is opened.
 
 /**
  * Contract between the shared viewer and a painting scene.
@@ -30,16 +32,53 @@ export interface WalkableWorld {
 
 export type WorldFactory = (scene: THREE.Scene) => WalkableWorld | Promise<WalkableWorld>;
 
-/**
- * Lazy, code-split import of the sole painting scene. The path is static so
- * the build fails if the module is missing instead of silently omitting it.
- */
-export async function loadParisFactory(): Promise<WorldFactory> {
-  const module: { createParisWorld?: WorldFactory } = await import('./scenes/paris/index');
-  if (typeof module.createParisWorld !== 'function') {
-    throw new Error('src/scenes/paris/index does not export createParisWorld(scene).');
+/** A world whose module is not part of this build (still being authored). */
+export class MissingSceneError extends Error {
+  constructor(readonly id: string) {
+    super(`src/scenes/${id}/index.ts is not part of this build.`);
+    this.name = 'MissingSceneError';
   }
-  return module.createParisWorld;
+}
+
+type SceneModule = Record<string, unknown>;
+type SceneLoader = () => Promise<SceneModule>;
+
+/**
+ * Scene registry. Every scene is its own lazily loaded chunk.
+ *
+ * Paris keeps a static-path import so type check and build fail if it is
+ * missing. The other worlds are discovered at build time with
+ * import.meta.glob, which works while their artists are still adding files:
+ * a world without src/scenes/<id>/index.ts throws MissingSceneError when
+ * opened, and `hasScene(id)` reports it to the gallery up front.
+ */
+const discovered = import.meta.glob<SceneModule>(['./scenes/*/index.ts', '!./scenes/paris/index.ts']);
+
+const loaders: Record<string, SceneLoader> = {
+  paris: () => import('./scenes/paris/index'),
+};
+for (const [path, load] of Object.entries(discovered)) {
+  const id = /^\.\/scenes\/([^/]+)\/index\.ts$/.exec(path)?.[1];
+  if (id) loaders[id] = load;
+}
+
+/** Named export expected from each scene module. Paris predates the shared name. */
+const EXPORT_NAMES: Record<string, string> = { paris: 'createParisWorld' };
+
+export function hasScene(id: string): boolean {
+  return Object.hasOwn(loaders, id);
+}
+
+export async function loadWorldFactory(id: string): Promise<WorldFactory> {
+  const load = loaders[id];
+  if (!load) throw new MissingSceneError(id);
+  const module = await load();
+  const name = EXPORT_NAMES[id] ?? 'createWorld';
+  const factory = module[name] ?? module.createWorld;
+  if (typeof factory !== 'function') {
+    throw new Error(`src/scenes/${id}/index.ts does not export ${name}(scene).`);
+  }
+  return factory as WorldFactory;
 }
 
 function finite(value: unknown): value is number {

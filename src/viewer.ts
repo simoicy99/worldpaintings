@@ -193,6 +193,17 @@ export class Viewer {
     }
   }
 
+  /**
+   * Releases the current world (and discards any load still in flight)
+   * without destroying the renderer, so the next world can reuse it.
+   */
+  unload(): void {
+    this.loadToken += 1;
+    this.unloadWorld();
+    this.renderer.clear();
+    this.setStatus('idle');
+  }
+
   /** Returns to the exact start crop. */
   reset(): void {
     const world = this.world;
