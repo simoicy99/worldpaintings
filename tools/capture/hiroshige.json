@@ -1,0 +1,67 @@
+{
+  "_about": "Declarative capture plan for tools/capture/capture.py. Routes use only real input: held keys (durations in ms), mouse drags and stops, each starting with a real R reset. Steps were tuned against the as-built navigation with src/scenes/hiroshige/tools/plan.mjs (same stepping rules as the viewer). Walk speed 2.7 m/s, Q/E 90 deg/s, yaw 0 faces -Z.",
+  "world": "hiroshige",
+  "original": "public/art/hiroshige/original.jpg",
+  "anchors": "references/hiroshige/anchors.json",
+  "sky_mode": "outdoor",
+  "settle_ms": 700,
+  "limits": {
+    "max_route_seconds": 40,
+    "max_walk_video_seconds": 80,
+    "max_mobile_video_seconds": 40
+  },
+  "directions": [
+    { "view": "front", "yaw_offset": 0, "pitch": "start" },
+    { "view": "left", "yaw_offset": 90, "pitch": "start" },
+    { "view": "right", "yaw_offset": -90, "pitch": "start" },
+    { "view": "back", "yaw_offset": 180, "pitch": "start" },
+    { "view": "up", "yaw_offset": 0, "pitch": 62 },
+    { "view": "zenith", "yaw_offset": 0, "pitch": 84 }
+  ],
+  "routes": [
+    {
+      "id": "route-1-deck",
+      "purpose": "Leave the lookout by its stair, cross the quay to the bridgehead and climb onto the cambered deck until the pair under the dark parasols is a few steps ahead.",
+      "end_region": { "centre": [-3.9, -11.5], "radius": 1.2 },
+      "steps": [
+        { "hold": ["KeyQ"], "ms": 1000 },
+        { "hold": ["KeyW"], "ms": 4900 },
+        { "snapshot": "route-1-stair-foot" },
+        { "hold": ["KeyE"], "ms": 1430 },
+        { "hold": ["KeyW"], "ms": 5500 },
+        { "hold": ["KeyE"], "ms": 200 },
+        { "wait": 350 },
+        { "snapshot": "route-1-toward-parasols" },
+        { "wait": 500 }
+      ]
+    },
+    {
+      "id": "route-2-landing",
+      "purpose": "From the stair foot pass the waiting shelter, cross the quay upstream of the bridge, go down the timber boat ramp to the landing at the water and turn back to see the trestles and underside of the bridge across the river surface.",
+      "end_region": { "centre": [-17.2, -31.4], "radius": 1.5 },
+      "steps": [
+        { "hold": ["KeyQ"], "ms": 1000 },
+        { "hold": ["KeyW"], "ms": 4900 },
+        { "hold": ["KeyE"], "ms": 1100 },
+        { "hold": ["KeyW"], "ms": 7600 },
+        { "snapshot": "route-2-ramp-head" },
+        { "hold": ["KeyQ"], "ms": 470 },
+        { "hold": ["KeyW"], "ms": 4900 },
+        { "hold": ["KeyQ"], "ms": 2000 },
+        { "wait": 400 },
+        { "snapshot": "route-2-bridge-from-landing" },
+        { "wait": 500 }
+      ]
+    }
+  ],
+  "mobile": {
+    "viewport": [390, 844],
+    "device_scale_factor": 3,
+    "screenshot_scale": "device",
+    "joystick_vector": [0, -0.85],
+    "joystick_ms": 1600,
+    "drag_px": [-140, 0],
+    "drag_ms": 700,
+    "together_ms": 1200
+  }
+}
