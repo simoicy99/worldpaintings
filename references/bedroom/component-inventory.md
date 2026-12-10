@@ -31,4 +31,4 @@ The front column records Van Gogh's canvas. The left, right and rear columns are
 
 ## Built scene
 
-About 6,900 triangles in 15 meshes sharing 5 materials. Three textures: the museum image as the paint atlas (1686×1320 WebP), a 1024×1536 floor (the visible boards rectified to plan, furniture painted out, continued as painted planks in the canvas's floor colours) and a 256×512 plaster stroke tile tinted per wall. One 1024 shadow map. All five landmark nodes are children of the objects they name and project onto their measured anchors to within one pixel (`tools/check.mjs`). As-built plan: `overhead.png`, `overhead.txt`.
+The room contains 17 meshes, 7,699 triangles, five materials and four scene textures. The raised pillows and inset footboard sit above the floorboards. Painted strokes soften the side walls as you turn toward the blue entrance. Each measured landmark belongs to the object it marks. All five project to within one source-image pixel at the easel. [Geometry reading](../../evidence/bedroom/geometry.json) · [Measured comparison](../../evidence/bedroom/anchor-check.jpg) · [Overhead plan](overhead.png).

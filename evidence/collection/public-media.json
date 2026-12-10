@@ -1,0 +1,175 @@
+{
+  "github_pages_revision": "130117608d5c7d0450758a06f7b99a94a95d2ad1",
+  "files": [
+    {
+      "world": "vermeer",
+      "file": "compare-front.jpg",
+      "url": "https://simoicy99.github.io/worldpaintings/review/vermeer/compare-front.jpg",
+      "bytes": 295398,
+      "sha256": "62d5a81c364162c945a9b85f4ef3f8974e34e1b8ac44d6d46ecf6a69f7925432",
+      "content_type": "image/jpeg"
+    },
+    {
+      "world": "vermeer",
+      "file": "walks.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/vermeer/walks.mp4",
+      "bytes": 3155642,
+      "sha256": "440990b5a49da590d5bdc3658088aaff0f55944e7ffeb7bda6601f40f4756b35",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "vermeer",
+      "file": "mobile.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/vermeer/mobile.mp4",
+      "bytes": 282094,
+      "sha256": "4b50c3bdc1ec875526a07d29ac3ee412a1f3128b59c5e8a99baec95b7c15403f",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "hiroshige",
+      "file": "compare-front.jpg",
+      "url": "https://simoicy99.github.io/worldpaintings/review/hiroshige/compare-front.jpg",
+      "bytes": 346675,
+      "sha256": "f53ea408c03d553e5db08294bb6387df73217faf929846b18aae5bc620687289",
+      "content_type": "image/jpeg"
+    },
+    {
+      "world": "hiroshige",
+      "file": "walks.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/hiroshige/walks.mp4",
+      "bytes": 9019046,
+      "sha256": "82a18d59c47134fa648b03566699755c2ee3090a5828aa741d2862401101aa3c",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "hiroshige",
+      "file": "mobile.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/hiroshige/mobile.mp4",
+      "bytes": 658381,
+      "sha256": "4c605cba769899ce1c15fe5a7acb89e1d5484cce9accb9fbc20e6576fa4570db",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "bedroom",
+      "file": "compare-front.jpg",
+      "url": "https://simoicy99.github.io/worldpaintings/review/bedroom/compare-front.jpg",
+      "bytes": 598837,
+      "sha256": "46333a49e5053a866266bc3085b28a5d63a5088c513796610f96a833e886a483",
+      "content_type": "image/jpeg"
+    },
+    {
+      "world": "bedroom",
+      "file": "walks.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/bedroom/walks.mp4",
+      "bytes": 3472747,
+      "sha256": "5187f9193724c7729a9b32870ae07ab00729618982dedb4ae0a87556a8403d9f",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "bedroom",
+      "file": "mobile.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/bedroom/mobile.mp4",
+      "bytes": 516769,
+      "sha256": "0d824ac5f28cb67da28742a05d56b2d9f0bf9e00f6bfcb51fb6207f051bd71bb",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "giverny",
+      "file": "compare-front.jpg",
+      "url": "https://simoicy99.github.io/worldpaintings/review/giverny/compare-front.jpg",
+      "bytes": 733686,
+      "sha256": "60bb78c8f24f3f80f50cab136408ae2429f8800b57a056005bb7760d537d27b9",
+      "content_type": "image/jpeg"
+    },
+    {
+      "world": "giverny",
+      "file": "walks.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/giverny/walks.mp4",
+      "bytes": 16114529,
+      "sha256": "ad02ed1dc8ba276e38c5cfd25b2802a364f4f09ec10321ee2394907172ab1a2e",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "giverny",
+      "file": "mobile.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/giverny/mobile.mp4",
+      "bytes": 931966,
+      "sha256": "7bdfc6bca661519602e2f182cca09a8a39518fd80d53b66338c589c90722379f",
+      "content_type": "video/mp4"
+    }
+  ],
+  "playback": [
+    {
+      "world": "vermeer",
+      "file": "walks.mp4",
+      "seconds": 16.56,
+      "width": 1466,
+      "height": 1650,
+      "playhead": 1.3528,
+      "decoded": 35
+    },
+    {
+      "world": "vermeer",
+      "file": "mobile.mp4",
+      "seconds": 7.08,
+      "width": 390,
+      "height": 844,
+      "playhead": 1.3514,
+      "decoded": 35
+    },
+    {
+      "world": "hiroshige",
+      "file": "walks.mp4",
+      "seconds": 41.8,
+      "width": 1074,
+      "height": 1650,
+      "playhead": 1.3523,
+      "decoded": 34
+    },
+    {
+      "world": "hiroshige",
+      "file": "mobile.mp4",
+      "seconds": 10.24,
+      "width": 390,
+      "height": 844,
+      "playhead": 1.3524,
+      "decoded": 35
+    },
+    {
+      "world": "bedroom",
+      "file": "walks.mp4",
+      "seconds": 11.24,
+      "width": 1686,
+      "height": 1320,
+      "playhead": 1.3522,
+      "decoded": 34
+    },
+    {
+      "world": "bedroom",
+      "file": "mobile.mp4",
+      "seconds": 7.84,
+      "width": 390,
+      "height": 844,
+      "playhead": 1.352,
+      "decoded": 34
+    },
+    {
+      "world": "giverny",
+      "file": "walks.mp4",
+      "seconds": 25.12,
+      "width": 1600,
+      "height": 1290,
+      "playhead": 1.3518,
+      "decoded": 35
+    },
+    {
+      "world": "giverny",
+      "file": "mobile.mp4",
+      "seconds": 10,
+      "width": 390,
+      "height": 844,
+      "playhead": 1.3512,
+      "decoded": 34
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "scene": "giverny",
+  "opening": {
+    "position": [
+      0,
+      1.5,
+      0
+    ],
+    "yaw": 0,
+    "pitch": -10.702392806389906,
+    "fov": 34.30175334319102,
+    "aspect": 1.2403100775193798
+  },
+  "geometry_count": 25,
+  "drawable_count": 29,
+  "instanced_objects": 10128,
+  "materials": 13,
+  "invalid": [],
+  "walkable_0_5m_samples_within_8m": 317,
+  "sampled_ground_range": [
+    -0.017849508622643836,
+    0.024294790637483868
+  ],
+  "start_walkable": true,
+  "anchors": [
+    {
+      "id": "rail-crown",
+      "world": [
+        0.0647,
+        2.371838374903475,
+        -10
+      ],
+      "in_scene": true,
+      "parent": "bridge"
+    },
+    {
+      "id": "left-post",
+      "world": [
+        -3.104,
+        0.904999382239382,
+        -10
+      ],
+      "in_scene": true,
+      "parent": "bridge"
+    },
+    {
+      "id": "right-post",
+      "world": [
+        2.428,
+        1.049386718146718,
+        -10
+      ],
+      "in_scene": true,
+      "parent": "bridge"
+    },
+    {
+      "id": "near-pad",
+      "world": [
+        0.27048926348135666,
+        -0.288,
+        -3.6276045371714796
+      ],
+      "in_scene": true,
+      "parent": "pond"
+    },
+    {
+      "id": "iris",
+      "world": [
+        3.469431050693279,
+        0.49036374459517496,
+        -13.3
+      ],
+      "in_scene": true,
+      "parent": "planting"
+    }
+  ],
+  "checked_at": "2026-12-10T09:00:15.558938+00:00"
+}

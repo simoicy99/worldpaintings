@@ -1,0 +1,67 @@
+[
+  {
+    "world": "paris",
+    "viewport": [
+      1686,
+      1309
+    ],
+    "rgb_mean_absolute_difference_0_255": [
+      1.468,
+      1.168,
+      1.597
+    ],
+    "live_landmarks": 5
+  },
+  {
+    "world": "vermeer",
+    "viewport": [
+      1467,
+      1650
+    ],
+    "rgb_mean_absolute_difference_0_255": [
+      0.091,
+      0.085,
+      0.102
+    ],
+    "live_landmarks": 5
+  },
+  {
+    "world": "hiroshige",
+    "viewport": [
+      1075,
+      1650
+    ],
+    "rgb_mean_absolute_difference_0_255": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "live_landmarks": 5
+  },
+  {
+    "world": "bedroom",
+    "viewport": [
+      1686,
+      1320
+    ],
+    "rgb_mean_absolute_difference_0_255": [
+      0.387,
+      0.35,
+      0.432
+    ],
+    "live_landmarks": 5
+  },
+  {
+    "world": "giverny",
+    "viewport": [
+      1600,
+      1290
+    ],
+    "rgb_mean_absolute_difference_0_255": [
+      0.861,
+      0.781,
+      0.906
+    ],
+    "live_landmarks": 5
+  }
+]

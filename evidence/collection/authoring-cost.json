@@ -1,0 +1,134 @@
+{
+  "scope": "Gallery redesign and four additional worlds. The earlier Paris release has its own ledger.",
+  "basis": "Claude Code reported these USD usage estimates for completed subscription sessions. The account did not provide invoiced charges for this work. Durations overlap.",
+  "jobs": [
+    {
+      "work": "Gallery and viewer implementation",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "usd_estimate": 4.373047,
+      "worker_minutes": 13.58
+    },
+    {
+      "work": "Desktop grid and mobile layout",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "usd_estimate": 0.975153,
+      "worker_minutes": 2.61
+    },
+    {
+      "work": "Museum credits and gallery copy",
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "usd_estimate": 0.074435,
+      "worker_minutes": 0.23
+    },
+    {
+      "work": "Generalized recording and validation harness",
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "usd_estimate": 2.182881,
+      "worker_minutes": 13.37
+    },
+    {
+      "work": "Route trace and Paris touch regression",
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "usd_estimate": 0.25069,
+      "worker_minutes": 2.48
+    },
+    {
+      "work": "Delft scene and references",
+      "models": [
+        "claude-fable-5-2"
+      ],
+      "usd_estimate": 9.24198,
+      "worker_minutes": 30.01
+    },
+    {
+      "work": "Edo scene and references",
+      "models": [
+        "claude-fable-5-2"
+      ],
+      "usd_estimate": 10.379097,
+      "worker_minutes": 27.2
+    },
+    {
+      "work": "Arles scene and references",
+      "models": [
+        "claude-fable-5-2"
+      ],
+      "usd_estimate": 13.900727,
+      "worker_minutes": 35.8
+    },
+    {
+      "work": "Giverny scene and references",
+      "models": [
+        "claude-fable-5-2"
+      ],
+      "usd_estimate": 10.654747,
+      "worker_minutes": 27.44
+    },
+    {
+      "work": "Delft glazing, doorway and light",
+      "models": [
+        "claude-fable-5-2"
+      ],
+      "usd_estimate": 5.988839,
+      "worker_minutes": 13.49
+    },
+    {
+      "work": "Edo storm, water and ink",
+      "models": [
+        "claude-fable-5-2"
+      ],
+      "usd_estimate": 2.234965,
+      "worker_minutes": 3.74
+    },
+    {
+      "work": "Arles bedding and side walls",
+      "models": [
+        "claude-fable-5-2"
+      ],
+      "usd_estimate": 5.594406,
+      "worker_minutes": 11.6
+    },
+    {
+      "work": "Giverny brushwork and lilies",
+      "models": [
+        "claude-fable-5-2"
+      ],
+      "usd_estimate": 4.12405,
+      "worker_minutes": 11.52
+    },
+    {
+      "work": "Delft and Edo route framing",
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "usd_estimate": 0.281585,
+      "worker_minutes": 2.22
+    },
+    {
+      "work": "Record simultaneous movement and look in the Arles aisle",
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "usd_estimate": 0.062859,
+      "worker_minutes": 0.17
+    }
+  ],
+  "claude_usage_estimate_usd": 70.3195,
+  "image_generation": {
+    "selected_studies": 12,
+    "generated_outputs": 14,
+    "price_available": false
+  },
+  "codex_usage_cost_available": false,
+  "hosting_charge_verified": false
+}

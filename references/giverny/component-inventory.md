@@ -23,7 +23,7 @@ The front column records Monet's canvas. The left, right and rear columns record
 | Boat | 1 | 0 (outside the frame) | 0 | 0 | 0 | Green rowing boat moored in the west bay at (-4.15, -3.75); seen from the west bank and the deck. |
 | Far trees and sky | 1 ring, 1 dome | 0 | above the hedge | above the hedge | above the lawn | Ring of foliage at 27 m, 15 m high; pale warm dome seen through the canopy openings. |
 
-Counts are the build's own numbers read from the running scene (about 330,000 triangles, 14 materials, 5 textures, one cached shadow pass). They are budgets for this version, not a claim about the canvas.
+At the painter’s position, the browser drew 294,625 triangles in 28 calls. The full garden has 29 meshes, including 18 instanced groups, 294,705 triangles, 13 materials and seven scene textures. Layered leaf clusters and petals give the roses their broken silhouette along the paths. [Geometry reading](../../evidence/giverny/geometry.json) · [View from the bridgehead](../../evidence/giverny/capture/route-1-east-bank.jpg).
 
 ## Study conflicts settled in the plan
 

@@ -1,0 +1,78 @@
+{
+  "scene": "bedroom",
+  "opening": {
+    "position": [
+      0,
+      1.25,
+      0
+    ],
+    "yaw": 0,
+    "pitch": -17.382388881227914,
+    "fov": 59.704152538365356,
+    "aspect": 1.2772727272727273
+  },
+  "geometry_count": 17,
+  "drawable_count": 17,
+  "instanced_objects": 0,
+  "materials": 5,
+  "invalid": [],
+  "walkable_0_5m_samples_within_8m": 39,
+  "sampled_ground_range": [
+    0,
+    0
+  ],
+  "start_walkable": true,
+  "anchors": [
+    {
+      "id": "window",
+      "world": [
+        -1.0870159074900139,
+        0.978227823713588,
+        -4.09986916799071
+      ],
+      "in_scene": true,
+      "parent": "window"
+    },
+    {
+      "id": "landscape",
+      "world": [
+        -0.4324456398940674,
+        1.9156399983705512,
+        -4.410877919637206
+      ],
+      "in_scene": true,
+      "parent": "landscape"
+    },
+    {
+      "id": "bedpost",
+      "world": [
+        0.32182221982963993,
+        0,
+        -1.547724602072428
+      ],
+      "in_scene": true,
+      "parent": "bed"
+    },
+    {
+      "id": "chair",
+      "world": [
+        -0.4601796225058256,
+        0.9592020628355519,
+        -3.6557971014492754
+      ],
+      "in_scene": true,
+      "parent": "far-chair"
+    },
+    {
+      "id": "washstand",
+      "world": [
+        -0.6438067238075424,
+        0.724068902923515,
+        -2.938589249678958
+      ],
+      "in_scene": true,
+      "parent": "washstand"
+    }
+  ],
+  "checked_at": "2026-12-10T09:06:55.601362+00:00"
+}

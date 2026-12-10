@@ -1,0 +1,81 @@
+{
+  "base": "https://simoicy99.github.io/worldpaintings/",
+  "screens": {
+    "gallery-desktop": "gallery-desktop.jpg",
+    "gallery-phone": "gallery-phone.jpg"
+  },
+  "errors": [],
+  "responses": [],
+  "navigation": {
+    "initial": [
+      "paris",
+      "bedroom",
+      "vermeer",
+      "hiroshige",
+      "giverny"
+    ],
+    "gallery_downloads": [
+      "baskervville-latin-400.woff2",
+      "index-DH6tPIUF.js",
+      "index-ep-yjzvz.css",
+      "instrument-sans-latin-400.woff2",
+      "baskervville-italic-latin-400.woff2",
+      "instrument-sans-latin-600.woff2",
+      "thumb.webp",
+      "thumb.webp",
+      "thumb.webp",
+      "thumb.webp",
+      "thumb.webp",
+      "favicon.svg"
+    ],
+    "Ohashi": [
+      "/worldpaintings/?world=hiroshige"
+    ],
+    "Monet": [
+      "/worldpaintings/?world=giverny"
+    ],
+    "Vermeer": [
+      "/worldpaintings/?world=vermeer"
+    ],
+    "Van Gogh": [
+      "/worldpaintings/?world=bedroom"
+    ],
+    "Caillebotte": [
+      "/worldpaintings/?world=paris"
+    ],
+    "back_forward": true,
+    "legacy_paris": true,
+    "legacy_review": true
+  },
+  "worlds": {
+    "paris": {
+      "title": "Paris Street; Rainy Day",
+      "controls": true
+    },
+    "vermeer": {
+      "title": "Young Woman with a Water Pitcher",
+      "controls": true
+    },
+    "hiroshige": {
+      "title": "Sudden Shower over Shin-Ōhashi Bridge and Atake",
+      "controls": true
+    },
+    "bedroom": {
+      "title": "The Bedroom",
+      "controls": true
+    },
+    "giverny": {
+      "title": "The Japanese Footbridge",
+      "controls": true
+    }
+  },
+  "phone_worlds_opened_with_visible_joystick": [
+    "paris",
+    "vermeer",
+    "hiroshige",
+    "bedroom",
+    "giverny"
+  ],
+  "device": "Chrome desktop and iPhone 13 touch emulation",
+  "github_pages_revision": "130117608d5c7d0450758a06f7b99a94a95d2ad1"
+}

@@ -1,0 +1,78 @@
+{
+  "scene": "hiroshige",
+  "opening": {
+    "position": [
+      0,
+      12,
+      0
+    ],
+    "yaw": 0,
+    "pitch": -13,
+    "fov": 60,
+    "aspect": 0.6515151515151515
+  },
+  "geometry_count": 46,
+  "drawable_count": 46,
+  "instanced_objects": 636,
+  "materials": 11,
+  "invalid": [],
+  "walkable_0_5m_samples_within_8m": 549,
+  "sampled_ground_range": [
+    4.8,
+    10.4
+  ],
+  "start_walkable": true,
+  "anchors": [
+    {
+      "id": "raftsman",
+      "world": [
+        -11.715506454750068,
+        1.6199999999999999,
+        -45.395325251717
+      ],
+      "in_scene": true,
+      "parent": "figure:raftsman"
+    },
+    {
+      "id": "parasol",
+      "world": [
+        -2.8019358567032175,
+        6.798142505510668,
+        -12.16204867884648
+      ],
+      "in_scene": true,
+      "parent": "figure:parasol"
+    },
+    {
+      "id": "far-bank",
+      "world": [
+        28.979982825189744,
+        0,
+        -78.25910320930775
+      ],
+      "in_scene": true,
+      "parent": "river-frame"
+    },
+    {
+      "id": "straw-cape",
+      "world": [
+        3.5069908065110447,
+        7.06474600470506,
+        -16.938299542915637
+      ],
+      "in_scene": true,
+      "parent": "figure:straw-cape"
+    },
+    {
+      "id": "pier",
+      "world": [
+        0.10579524438660126,
+        0,
+        -13.561349028404384
+      ],
+      "in_scene": true,
+      "parent": "bridge"
+    }
+  ],
+  "checked_at": "2026-12-10T09:06:56.957694+00:00"
+}

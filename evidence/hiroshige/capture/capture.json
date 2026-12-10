@@ -1,0 +1,3866 @@
+{
+  "tool": "tools/capture/capture.py",
+  "warning": "Raw capture record. Nothing here is a visual judgment; inspect every image and video.",
+  "started": "2026-12-10T09:06:53+00:00",
+  "world": "hiroshige",
+  "sky_mode": "outdoor",
+  "plan_file": "tools/capture/hiroshige.json",
+  "plan_sha256": "f2494e961c9db86c9498fe9896a72e33e0a16a1396b081050e2cf4af05d0a102",
+  "painting": {
+    "original": "public/art/hiroshige/original.jpg",
+    "size": [
+      1075,
+      1650
+    ],
+    "aspect": 0.65152,
+    "orientation": "portrait",
+    "source_json": "references/hiroshige/source.json",
+    "mismatches": [],
+    "caption": "Utagawa Hiroshige, Sudden Shower over Shin-Ōhashi Bridge and Atake (1857). The Metropolitan Museum of Art, JP3174."
+  },
+  "viewport": {
+    "size_spec": "native",
+    "css": [
+      1075,
+      1650
+    ],
+    "aspect": 0.65152,
+    "aspect_error_vs_painting": 0.0
+  },
+  "served": {
+    "dist": "dist",
+    "url": "http://127.0.0.1:56196/",
+    "mode": "local-dist",
+    "index_sha256": "868edd71eb9108cd23f1159b7c6ed0b843b3e22e9fea76b9f62be637b47cf38c",
+    "note": "Local uncompressed static server (no gzip/brotli); GitHub Pages compresses text."
+  },
+  "urls": {
+    "public": "http://127.0.0.1:56196/?world=hiroshige",
+    "diagnostic": "http://127.0.0.1:56196/?world=hiroshige&review=1"
+  },
+  "git": {
+    "head": "5892ad61c212130b985d439f30f1d52dc67447c7",
+    "dirty_paths": 4,
+    "describe": "5892ad6"
+  },
+  "environment": {
+    "browser": "chrome",
+    "browser_version": "159.0.8154.58",
+    "headless": true,
+    "playwright": "1.65.3",
+    "python": "3.12.14",
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "chrome_flags": [
+      "--disable-background-timer-throttling",
+      "--disable-backgrounding-occluded-windows",
+      "--disable-renderer-backgrounding"
+    ],
+    "gpu": {
+      "vendor": "Google Inc. (Apple)",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+  },
+  "cold_load": {
+    "context": "fresh browser context (empty cache), desktop diagnostic page at the painting aspect",
+    "ready_seconds_wall": 0.91,
+    "viewer_load_ms": 739,
+    "resource_timing_same_origin": {
+      "count": 13,
+      "transfer_bytes": 1706317,
+      "navigation": {
+        "transferSize": 7726,
+        "encodedBodySize": 7426,
+        "domContentLoadedMs": 79,
+        "loadMs": 138
+      },
+      "resources": [
+        {
+          "name": "http://127.0.0.1:56196/fonts/baskervville-latin-400.woff2",
+          "type": "link",
+          "transferSize": 19052,
+          "encodedBodySize": 18752,
+          "decodedBodySize": 18752,
+          "durationMs": 27
+        },
+        {
+          "name": "http://127.0.0.1:56196/assets/index-ep-yjzvz.css",
+          "type": "link",
+          "transferSize": 18890,
+          "encodedBodySize": 18590,
+          "decodedBodySize": 18590,
+          "durationMs": 24
+        },
+        {
+          "name": "http://127.0.0.1:56196/assets/index-DH6tPIUF.js",
+          "type": "script",
+          "transferSize": 21380,
+          "encodedBodySize": 21080,
+          "decodedBodySize": 21080,
+          "durationMs": 24
+        },
+        {
+          "name": "http://127.0.0.1:56196/assets/viewer-D6-_uNZW.js",
+          "type": "script",
+          "transferSize": 369279,
+          "encodedBodySize": 368979,
+          "decodedBodySize": 368979,
+          "durationMs": 15
+        },
+        {
+          "name": "http://127.0.0.1:56196/assets/three.core-BZT__aU3.js",
+          "type": "script",
+          "transferSize": 204386,
+          "encodedBodySize": 204086,
+          "decodedBodySize": 204086,
+          "durationMs": 9
+        },
+        {
+          "name": "http://127.0.0.1:56196/art/paris/thumb.webp",
+          "type": "img",
+          "transferSize": 58860,
+          "encodedBodySize": 58560,
+          "decodedBodySize": 58560,
+          "durationMs": 14
+        },
+        {
+          "name": "http://127.0.0.1:56196/art/bedroom/thumb.webp",
+          "type": "img",
+          "transferSize": 97490,
+          "encodedBodySize": 97190,
+          "decodedBodySize": 97190,
+          "durationMs": 15
+        },
+        {
+          "name": "http://127.0.0.1:56196/art/hiroshige/original.jpg",
+          "type": "img",
+          "transferSize": 754686,
+          "encodedBodySize": 754386,
+          "decodedBodySize": 754386,
+          "durationMs": 16
+        },
+        {
+          "name": "http://127.0.0.1:56196/art/hiroshige/thumb.webp",
+          "type": "img",
+          "transferSize": 112470,
+          "encodedBodySize": 112170,
+          "decodedBodySize": 112170,
+          "durationMs": 15
+        },
+        {
+          "name": "http://127.0.0.1:56196/assets/review-CEorfTRw.js",
+          "type": "script",
+          "transferSize": 813,
+          "encodedBodySize": 513,
+          "decodedBodySize": 513,
+          "durationMs": 13
+        },
+        {
+          "name": "http://127.0.0.1:56196/assets/hiroshige-e2EcJhtw.js",
+          "type": "script",
+          "transferSize": 40636,
+          "encodedBodySize": 40336,
+          "decodedBodySize": 40336,
+          "durationMs": 4
+        },
+        {
+          "name": "http://127.0.0.1:56196/favicon.svg",
+          "type": "other",
+          "transferSize": 649,
+          "encodedBodySize": 349,
+          "decodedBodySize": 349,
+          "durationMs": 2
+        }
+      ]
+    },
+    "cross_origin_requests": [],
+    "server_bytes_total": 1702417,
+    "server_requests": [
+      {
+        "path": "/?world=hiroshige&review=1",
+        "status": 200,
+        "bytes": 7426
+      },
+      {
+        "path": "/fonts/baskervville-latin-400.woff2",
+        "status": 200,
+        "bytes": 18752
+      },
+      {
+        "path": "/assets/index-ep-yjzvz.css",
+        "status": 200,
+        "bytes": 18590
+      },
+      {
+        "path": "/assets/index-DH6tPIUF.js",
+        "status": 200,
+        "bytes": 21080
+      },
+      {
+        "path": "/assets/three.core-BZT__aU3.js",
+        "status": 200,
+        "bytes": 204086
+      },
+      {
+        "path": "/art/paris/thumb.webp",
+        "status": 200,
+        "bytes": 58560
+      },
+      {
+        "path": "/art/bedroom/thumb.webp",
+        "status": 200,
+        "bytes": 97190
+      },
+      {
+        "path": "/art/hiroshige/thumb.webp",
+        "status": 200,
+        "bytes": 112170
+      },
+      {
+        "path": "/assets/review-CEorfTRw.js",
+        "status": 200,
+        "bytes": 513
+      },
+      {
+        "path": "/assets/viewer-D6-_uNZW.js",
+        "status": 200,
+        "bytes": 368979
+      },
+      {
+        "path": "/art/hiroshige/original.jpg",
+        "status": 200,
+        "bytes": 754386
+      },
+      {
+        "path": "/assets/hiroshige-e2EcJhtw.js",
+        "status": 200,
+        "bytes": 40336
+      },
+      {
+        "path": "/favicon.svg",
+        "status": 200,
+        "bytes": 349
+      }
+    ]
+  },
+  "identity": {
+    "checked": true,
+    "anchor_ids": [
+      "far-bank",
+      "parasol",
+      "pier",
+      "raftsman",
+      "straw-cape"
+    ],
+    "landmark_names": [
+      "far-bank",
+      "parasol",
+      "pier",
+      "raftsman",
+      "straw-cape"
+    ],
+    "shared": [
+      "far-bank",
+      "parasol",
+      "pier",
+      "raftsman",
+      "straw-cape"
+    ],
+    "start_aspect": 0.6515151515151515,
+    "start_aspect_vs_painting": -1e-05
+  },
+  "page_overlays_diagnostic": [
+    {
+      "selector": ".hud",
+      "present": true,
+      "shown": true,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        1075,
+        1650
+      ]
+    },
+    {
+      "selector": "#stage-status",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#stage-poster",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": ".stage-poster",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#source",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#joystick",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#controls-help",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#open-compare",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "[data-reset]",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "dialog[open]",
+      "present": false
+    }
+  ],
+  "clean_capture": {
+    "method": "WebGL canvas read in the same task as an in-place re-render (setLook with the pose just read, which rounds yaw/pitch to 0.001 degree); no screenshot of the page",
+    "why": "page overlays (HUD, pad, caption, original thumbnail) cannot appear in these images",
+    "viewport_css": [
+      1075,
+      1650
+    ],
+    "device_pixel_ratio": 1
+  },
+  "start_reading": {
+    "status": "ready",
+    "error": null,
+    "position": [
+      0,
+      12,
+      0
+    ],
+    "yaw": 0,
+    "pitch": -13,
+    "fov": 60,
+    "eyeHeight": 1.6,
+    "ground": {
+      "y": 10.4,
+      "canStand": true
+    },
+    "start": {
+      "position": [
+        0,
+        12,
+        0
+      ],
+      "yaw": 0,
+      "pitch": -13,
+      "fov": 60,
+      "aspect": 0.6515151515151515
+    },
+    "canvas": {
+      "cssWidth": 1075,
+      "cssHeight": 1650,
+      "pixelWidth": 1075,
+      "pixelHeight": 1650,
+      "pixelRatio": 1,
+      "aspect": 0.6515
+    },
+    "landmarks": [
+      {
+        "name": "raftsman",
+        "world": [
+          -11.7155,
+          1.62,
+          -45.3953
+        ],
+        "uv": [
+          0.1656,
+          0.4982
+        ],
+        "frameUv": [
+          0.1656,
+          0.4982
+        ],
+        "inFront": true,
+        "onCanvas": true
+      },
+      {
+        "name": "parasol",
+        "world": [
+          -2.8019,
+          6.7981,
+          -12.162
+        ],
+        "uv": [
+          0.214,
+          0.6552
+        ],
+        "frameUv": [
+          0.214,
+          0.6552
+        ],
+        "inFront": true,
+        "onCanvas": true
+      },
+      {
+        "name": "far-bank",
+        "world": [
+          28.98,
+          0,
+          -78.2591
+        ],
+        "uv": [
+          0.9879,
+          0.4352
+        ],
+        "frameUv": [
+          0.9879,
+          0.4352
+        ],
+        "inFront": true,
+        "onCanvas": true
+      },
+      {
+        "name": "straw-cape",
+        "world": [
+          3.507,
+          7.0647,
+          -16.9383
+        ],
+        "uv": [
+          0.7647,
+          0.5491
+        ],
+        "frameUv": [
+          0.7647,
+          0.5491
+        ],
+        "inFront": true,
+        "onCanvas": true
+      },
+      {
+        "name": "pier",
+        "world": [
+          0.1058,
+          0,
+          -13.5613
+        ],
+        "uv": [
+          0.5088,
+          0.9703
+        ],
+        "frameUv": [
+          0.5088,
+          0.9703
+        ],
+        "inFront": true,
+        "onCanvas": true
+      }
+    ],
+    "renderer": {
+      "drawCalls": 37,
+      "trianglesDrawn": 98318,
+      "geometries": 36,
+      "textures": 6,
+      "programs": 9
+    },
+    "scene": {
+      "objects": 90,
+      "meshes": 30,
+      "instancedMeshes": 2,
+      "triangles": 101382,
+      "materials": 9,
+      "textures": 6,
+      "lights": {},
+      "shadowCastingLights": 0,
+      "shadowCastingMeshes": 0,
+      "fog": {
+        "type": "FogExp2",
+        "color": "#809697",
+        "density": 0.0017
+      },
+      "background": "#809697",
+      "bounds": {
+        "min": [
+          -1900,
+          -1900,
+          -1900
+        ],
+        "max": [
+          1900,
+          1900,
+          1900
+        ]
+      }
+    },
+    "frames": {
+      "frames": 50,
+      "sampleSize": 49,
+      "fps": 61.3,
+      "intervalMs": {
+        "mean": 16.32,
+        "p50": 16.7,
+        "p95": 16.7,
+        "max": 16.7
+      },
+      "renderCpuMs": {
+        "mean": 0.25,
+        "p50": 0.2,
+        "p95": 0.4,
+        "max": 0.6
+      },
+      "longFrames": 0
+    },
+    "loadMs": 739
+  },
+  "directions": {
+    "front": {
+      "file": "dir-front.jpg",
+      "pixels": [
+        1075,
+        1650
+      ],
+      "bytes": 369695,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": 0.0,
+      "requested": {
+        "yaw": 0,
+        "pitch": -13
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          12,
+          0
+        ],
+        "yaw": 0,
+        "pitch": -13,
+        "fov": 60,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 10.4,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        1075,
+        1650
+      ],
+      "renderer": {
+        "drawCalls": 37,
+        "trianglesDrawn": 98318,
+        "geometries": 36,
+        "textures": 6,
+        "programs": 9
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          12,
+          0
+        ],
+        "yaw": 0,
+        "pitch": -13,
+        "fov": 60,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 10.4,
+          "canStand": true
+        },
+        "start": {
+          "position": [
+            0,
+            12,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -13,
+          "fov": 60,
+          "aspect": 0.6515151515151515
+        },
+        "canvas": {
+          "cssWidth": 1075,
+          "cssHeight": 1650,
+          "pixelWidth": 1075,
+          "pixelHeight": 1650,
+          "pixelRatio": 1,
+          "aspect": 0.6515
+        },
+        "landmarks": [
+          {
+            "name": "raftsman",
+            "world": [
+              -11.7155,
+              1.62,
+              -45.3953
+            ],
+            "uv": [
+              0.1656,
+              0.4982
+            ],
+            "frameUv": [
+              0.1656,
+              0.4982
+            ],
+            "inFront": true,
+            "onCanvas": true
+          },
+          {
+            "name": "parasol",
+            "world": [
+              -2.8019,
+              6.7981,
+              -12.162
+            ],
+            "uv": [
+              0.214,
+              0.6552
+            ],
+            "frameUv": [
+              0.214,
+              0.6552
+            ],
+            "inFront": true,
+            "onCanvas": true
+          },
+          {
+            "name": "far-bank",
+            "world": [
+              28.98,
+              0,
+              -78.2591
+            ],
+            "uv": [
+              0.9879,
+              0.4352
+            ],
+            "frameUv": [
+              0.9879,
+              0.4352
+            ],
+            "inFront": true,
+            "onCanvas": true
+          },
+          {
+            "name": "straw-cape",
+            "world": [
+              3.507,
+              7.0647,
+              -16.9383
+            ],
+            "uv": [
+              0.7647,
+              0.5491
+            ],
+            "frameUv": [
+              0.7647,
+              0.5491
+            ],
+            "inFront": true,
+            "onCanvas": true
+          },
+          {
+            "name": "pier",
+            "world": [
+              0.1058,
+              0,
+              -13.5613
+            ],
+            "uv": [
+              0.5088,
+              0.9703
+            ],
+            "frameUv": [
+              0.5088,
+              0.9703
+            ],
+            "inFront": true,
+            "onCanvas": true
+          }
+        ],
+        "renderer": {
+          "drawCalls": 37,
+          "trianglesDrawn": 98318,
+          "geometries": 36,
+          "textures": 6,
+          "programs": 9
+        },
+        "scene": {
+          "objects": 90,
+          "meshes": 30,
+          "instancedMeshes": 2,
+          "triangles": 101382,
+          "materials": 9,
+          "textures": 6,
+          "lights": {},
+          "shadowCastingLights": 0,
+          "shadowCastingMeshes": 0,
+          "fog": {
+            "type": "FogExp2",
+            "color": "#809697",
+            "density": 0.0017
+          },
+          "background": "#809697",
+          "bounds": {
+            "min": [
+              -1900,
+              -1900,
+              -1900
+            ],
+            "max": [
+              1900,
+              1900,
+              1900
+            ]
+          }
+        },
+        "frames": {
+          "frames": 68,
+          "sampleSize": 67,
+          "fps": 60.9,
+          "intervalMs": {
+            "mean": 16.42,
+            "p50": 16.7,
+            "p95": 16.7,
+            "max": 16.7
+          },
+          "renderCpuMs": {
+            "mean": 0.24,
+            "p50": 0.2,
+            "p95": 0.4,
+            "max": 0.6
+          },
+          "longFrames": 0
+        },
+        "loadMs": 739
+      }
+    },
+    "left": {
+      "file": "dir-left.jpg",
+      "pixels": [
+        1075,
+        1650
+      ],
+      "bytes": 196669,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": 0.0,
+      "requested": {
+        "yaw": 90,
+        "pitch": -13
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          12,
+          0
+        ],
+        "yaw": 90,
+        "pitch": -13,
+        "fov": 60,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 10.4,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        1075,
+        1650
+      ],
+      "renderer": {
+        "drawCalls": 26,
+        "trianglesDrawn": 87558,
+        "geometries": 42,
+        "textures": 6,
+        "programs": 9
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          12,
+          0
+        ],
+        "yaw": 90,
+        "pitch": -13,
+        "fov": 60,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 10.4,
+          "canStand": true
+        },
+        "start": {
+          "position": [
+            0,
+            12,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -13,
+          "fov": 60,
+          "aspect": 0.6515151515151515
+        },
+        "canvas": {
+          "cssWidth": 1075,
+          "cssHeight": 1650,
+          "pixelWidth": 1075,
+          "pixelHeight": 1650,
+          "pixelRatio": 1,
+          "aspect": 0.6515
+        },
+        "landmarks": [
+          {
+            "name": "raftsman",
+            "world": [
+              -11.7155,
+              1.62,
+              -45.3953
+            ],
+            "uv": [
+              4.8884,
+              0.971
+            ],
+            "frameUv": [
+              4.8884,
+              0.971
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "parasol",
+            "world": [
+              -2.8019,
+              6.7981,
+              -12.162
+            ],
+            "uv": [
+              4.6449,
+              1.4855
+            ],
+            "frameUv": [
+              4.6449,
+              1.4855
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "far-bank",
+            "world": [
+              28.98,
+              0,
+              -78.2591
+            ],
+            "uv": [
+              -3.5734,
+              -0.1176
+            ],
+            "frameUv": [
+              -3.5734,
+              -0.1176
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "straw-cape",
+            "world": [
+              3.507,
+              7.0647,
+              -16.9383
+            ],
+            "uv": [
+              -9.2599,
+              -1.6014
+            ],
+            "frameUv": [
+              -9.2599,
+              -1.6014
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "pier",
+            "world": [
+              0.1058,
+              0,
+              -13.5613
+            ],
+            "uv": [
+              7.443,
+              4.408
+            ],
+            "frameUv": [
+              7.443,
+              4.408
+            ],
+            "inFront": true,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 26,
+          "trianglesDrawn": 87558,
+          "geometries": 42,
+          "textures": 6,
+          "programs": 9
+        },
+        "scene": {
+          "objects": 90,
+          "meshes": 30,
+          "instancedMeshes": 2,
+          "triangles": 101382,
+          "materials": 9,
+          "textures": 6,
+          "lights": {},
+          "shadowCastingLights": 0,
+          "shadowCastingMeshes": 0,
+          "fog": {
+            "type": "FogExp2",
+            "color": "#809697",
+            "density": 0.0017
+          },
+          "background": "#809697",
+          "bounds": {
+            "min": [
+              -1900,
+              -1900,
+              -1900
+            ],
+            "max": [
+              1900,
+              1900,
+              1900
+            ]
+          }
+        },
+        "frames": {
+          "frames": 91,
+          "sampleSize": 90,
+          "fps": 60,
+          "intervalMs": {
+            "mean": 16.67,
+            "p50": 16.7,
+            "p95": 16.7,
+            "max": 33.4
+          },
+          "renderCpuMs": {
+            "mean": 0.22,
+            "p50": 0.2,
+            "p95": 0.4,
+            "max": 0.6
+          },
+          "longFrames": 0
+        },
+        "loadMs": 739
+      }
+    },
+    "right": {
+      "file": "dir-right.jpg",
+      "pixels": [
+        1075,
+        1650
+      ],
+      "bytes": 165810,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": 0.0,
+      "requested": {
+        "yaw": -90,
+        "pitch": -13
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          12,
+          0
+        ],
+        "yaw": -90,
+        "pitch": -13,
+        "fov": 60,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 10.4,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        1075,
+        1650
+      ],
+      "renderer": {
+        "drawCalls": 22,
+        "trianglesDrawn": 89422,
+        "geometries": 42,
+        "textures": 6,
+        "programs": 9
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          12,
+          0
+        ],
+        "yaw": -90,
+        "pitch": -13,
+        "fov": 60,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 10.4,
+          "canStand": true
+        },
+        "start": {
+          "position": [
+            0,
+            12,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -13,
+          "fov": 60,
+          "aspect": 0.6515151515151515
+        },
+        "canvas": {
+          "cssWidth": 1075,
+          "cssHeight": 1650,
+          "pixelWidth": 1075,
+          "pixelHeight": 1650,
+          "pixelRatio": 1,
+          "aspect": 0.6515
+        },
+        "landmarks": [
+          {
+            "name": "raftsman",
+            "world": [
+              -11.7155,
+              1.62,
+              -45.3953
+            ],
+            "uv": [
+              7.1454,
+              -0.716
+            ],
+            "frameUv": [
+              7.1454,
+              -0.716
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "parasol",
+            "world": [
+              -2.8019,
+              6.7981,
+              -12.162
+            ],
+            "uv": [
+              10.8633,
+              -2.6638
+            ],
+            "frameUv": [
+              10.8633,
+              -2.6638
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "far-bank",
+            "world": [
+              28.98,
+              0,
+              -78.2591
+            ],
+            "uv": [
+              -2.8625,
+              0.6448
+            ],
+            "frameUv": [
+              -2.8625,
+              0.6448
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "straw-cape",
+            "world": [
+              3.507,
+              7.0647,
+              -16.9383
+            ],
+            "uv": [
+              -4.4732,
+              1.269
+            ],
+            "frameUv": [
+              -4.4732,
+              1.269
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "pier",
+            "world": [
+              0.1058,
+              0,
+              -13.5613
+            ],
+            "uv": [
+              -5.9323,
+              4.1058
+            ],
+            "frameUv": [
+              -5.9323,
+              4.1058
+            ],
+            "inFront": true,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 22,
+          "trianglesDrawn": 89422,
+          "geometries": 42,
+          "textures": 6,
+          "programs": 9
+        },
+        "scene": {
+          "objects": 90,
+          "meshes": 30,
+          "instancedMeshes": 2,
+          "triangles": 101382,
+          "materials": 9,
+          "textures": 6,
+          "lights": {},
+          "shadowCastingLights": 0,
+          "shadowCastingMeshes": 0,
+          "fog": {
+            "type": "FogExp2",
+            "color": "#809697",
+            "density": 0.0017
+          },
+          "background": "#809697",
+          "bounds": {
+            "min": [
+              -1900,
+              -1900,
+              -1900
+            ],
+            "max": [
+              1900,
+              1900,
+              1900
+            ]
+          }
+        },
+        "frames": {
+          "frames": 114,
+          "sampleSize": 113,
+          "fps": 60,
+          "intervalMs": {
+            "mean": 16.67,
+            "p50": 16.7,
+            "p95": 16.7,
+            "max": 33.4
+          },
+          "renderCpuMs": {
+            "mean": 0.21,
+            "p50": 0.2,
+            "p95": 0.4,
+            "max": 0.6
+          },
+          "longFrames": 0
+        },
+        "loadMs": 739
+      }
+    },
+    "back": {
+      "file": "dir-back.jpg",
+      "pixels": [
+        1075,
+        1650
+      ],
+      "bytes": 156349,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": 0.0,
+      "requested": {
+        "yaw": 180,
+        "pitch": -13
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          12,
+          0
+        ],
+        "yaw": 180,
+        "pitch": -13,
+        "fov": 60,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 10.4,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        1075,
+        1650
+      ],
+      "renderer": {
+        "drawCalls": 23,
+        "trianglesDrawn": 90286,
+        "geometries": 43,
+        "textures": 6,
+        "programs": 9
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          12,
+          0
+        ],
+        "yaw": 180,
+        "pitch": -13,
+        "fov": 60,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 10.4,
+          "canStand": true
+        },
+        "start": {
+          "position": [
+            0,
+            12,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -13,
+          "fov": 60,
+          "aspect": 0.6515151515151515
+        },
+        "canvas": {
+          "cssWidth": 1075,
+          "cssHeight": 1650,
+          "pixelWidth": 1075,
+          "pixelHeight": 1650,
+          "pixelRatio": 1,
+          "aspect": 0.6515
+        },
+        "landmarks": [
+          {
+            "name": "raftsman",
+            "world": [
+              -11.7155,
+              1.62,
+              -45.3953
+            ],
+            "uv": [
+              0.1283,
+              0.0799
+            ],
+            "frameUv": [
+              0.1283,
+              0.0799
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "parasol",
+            "world": [
+              -2.8019,
+              6.7981,
+              -12.162
+            ],
+            "uv": [
+              0.1513,
+              -0.1328
+            ],
+            "frameUv": [
+              0.1513,
+              -0.1328
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "far-bank",
+            "world": [
+              28.98,
+              0,
+              -78.2591
+            ],
+            "uv": [
+              1.0237,
+              0.1551
+            ],
+            "frameUv": [
+              1.0237,
+              0.1551
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "straw-cape",
+            "world": [
+              3.507,
+              7.0647,
+              -16.9383
+            ],
+            "uv": [
+              0.8028,
+              0.0151
+            ],
+            "frameUv": [
+              0.8028,
+              0.0151
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "pier",
+            "world": [
+              0.1058,
+              0,
+              -13.5613
+            ],
+            "uv": [
+              0.5134,
+              -0.7143
+            ],
+            "frameUv": [
+              0.5134,
+              -0.7143
+            ],
+            "inFront": false,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 23,
+          "trianglesDrawn": 90286,
+          "geometries": 43,
+          "textures": 6,
+          "programs": 9
+        },
+        "scene": {
+          "objects": 90,
+          "meshes": 30,
+          "instancedMeshes": 2,
+          "triangles": 101382,
+          "materials": 9,
+          "textures": 6,
+          "lights": {},
+          "shadowCastingLights": 0,
+          "shadowCastingMeshes": 0,
+          "fog": {
+            "type": "FogExp2",
+            "color": "#809697",
+            "density": 0.0017
+          },
+          "background": "#809697",
+          "bounds": {
+            "min": [
+              -1900,
+              -1900,
+              -1900
+            ],
+            "max": [
+              1900,
+              1900,
+              1900
+            ]
+          }
+        },
+        "frames": {
+          "frames": 136,
+          "sampleSize": 135,
+          "fps": 60,
+          "intervalMs": {
+            "mean": 16.67,
+            "p50": 16.7,
+            "p95": 16.7,
+            "max": 33.4
+          },
+          "renderCpuMs": {
+            "mean": 0.21,
+            "p50": 0.2,
+            "p95": 0.4,
+            "max": 0.6
+          },
+          "longFrames": 0
+        },
+        "loadMs": 739
+      }
+    },
+    "up": {
+      "file": "dir-up.jpg",
+      "pixels": [
+        1075,
+        1650
+      ],
+      "bytes": 67427,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": 0.0,
+      "requested": {
+        "yaw": 0,
+        "pitch": 62
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          12,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 62,
+        "fov": 60,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 10.4,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        1075,
+        1650
+      ],
+      "renderer": {
+        "drawCalls": 22,
+        "trianglesDrawn": 89422,
+        "geometries": 43,
+        "textures": 6,
+        "programs": 9
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          12,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 62,
+        "fov": 60,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 10.4,
+          "canStand": true
+        },
+        "start": {
+          "position": [
+            0,
+            12,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -13,
+          "fov": 60,
+          "aspect": 0.6515151515151515
+        },
+        "canvas": {
+          "cssWidth": 1075,
+          "cssHeight": 1650,
+          "pixelWidth": 1075,
+          "pixelHeight": 1650,
+          "pixelRatio": 1,
+          "aspect": 0.6515
+        },
+        "landmarks": [
+          {
+            "name": "raftsman",
+            "world": [
+              -11.7155,
+              1.62,
+              -45.3953
+            ],
+            "uv": [
+              -0.782,
+              3.7051
+            ],
+            "frameUv": [
+              -0.782,
+              3.7051
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "parasol",
+            "world": [
+              -2.8019,
+              6.7981,
+              -12.162
+            ],
+            "uv": [
+              -2.835,
+              10.7212
+            ],
+            "frameUv": [
+              -2.835,
+              10.7212
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "far-bank",
+            "world": [
+              28.98,
+              0,
+              -78.2591
+            ],
+            "uv": [
+              1.9734,
+              2.9754
+            ],
+            "frameUv": [
+              1.9734,
+              2.9754
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "straw-cape",
+            "world": [
+              3.507,
+              7.0647,
+              -16.9383
+            ],
+            "uv": [
+              1.7969,
+              4.6615
+            ],
+            "frameUv": [
+              1.7969,
+              4.6615
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "pier",
+            "world": [
+              0.1058,
+              0,
+              -13.5613
+            ],
+            "uv": [
+              0.4667,
+              -3.106
+            ],
+            "frameUv": [
+              0.4667,
+              -3.106
+            ],
+            "inFront": false,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 22,
+          "trianglesDrawn": 89422,
+          "geometries": 43,
+          "textures": 6,
+          "programs": 9
+        },
+        "scene": {
+          "objects": 90,
+          "meshes": 30,
+          "instancedMeshes": 2,
+          "triangles": 101382,
+          "materials": 9,
+          "textures": 6,
+          "lights": {},
+          "shadowCastingLights": 0,
+          "shadowCastingMeshes": 0,
+          "fog": {
+            "type": "FogExp2",
+            "color": "#809697",
+            "density": 0.0017
+          },
+          "background": "#809697",
+          "bounds": {
+            "min": [
+              -1900,
+              -1900,
+              -1900
+            ],
+            "max": [
+              1900,
+              1900,
+              1900
+            ]
+          }
+        },
+        "frames": {
+          "frames": 157,
+          "sampleSize": 156,
+          "fps": 60,
+          "intervalMs": {
+            "mean": 16.67,
+            "p50": 16.7,
+            "p95": 16.7,
+            "max": 33.4
+          },
+          "renderCpuMs": {
+            "mean": 0.21,
+            "p50": 0.2,
+            "p95": 0.4,
+            "max": 0.6
+          },
+          "longFrames": 0
+        },
+        "loadMs": 739
+      }
+    },
+    "zenith": {
+      "file": "dir-zenith.jpg",
+      "pixels": [
+        1075,
+        1650
+      ],
+      "bytes": 50475,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": 0.0,
+      "requested": {
+        "yaw": 0,
+        "pitch": 84
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          12,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 84,
+        "fov": 60,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 10.4,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        1075,
+        1650
+      ],
+      "renderer": {
+        "drawCalls": 22,
+        "trianglesDrawn": 89422,
+        "geometries": 43,
+        "textures": 6,
+        "programs": 9
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          12,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 84,
+        "fov": 60,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 10.4,
+          "canStand": true
+        },
+        "start": {
+          "position": [
+            0,
+            12,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -13,
+          "fov": 60,
+          "aspect": 0.6515151515151515
+        },
+        "canvas": {
+          "cssWidth": 1075,
+          "cssHeight": 1650,
+          "pixelWidth": 1075,
+          "pixelHeight": 1650,
+          "pixelRatio": 1,
+          "aspect": 0.6515
+        },
+        "landmarks": [
+          {
+            "name": "raftsman",
+            "world": [
+              -11.7155,
+              1.62,
+              -45.3953
+            ],
+            "uv": [
+              3.2918,
+              -6.6778
+            ],
+            "frameUv": [
+              3.2918,
+              -6.6778
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "parasol",
+            "world": [
+              -2.8019,
+              6.7981,
+              -12.162
+            ],
+            "uv": [
+              1.4545,
+              -2.3051
+            ],
+            "frameUv": [
+              1.4545,
+              -2.3051
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "far-bank",
+            "world": [
+              28.98,
+              0,
+              -78.2591
+            ],
+            "uv": [
+              -9.7616,
+              -17.7446
+            ],
+            "frameUv": [
+              -9.7616,
+              -17.7446
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "straw-cape",
+            "world": [
+              3.507,
+              7.0647,
+              -16.9383
+            ],
+            "uv": [
+              -0.9857,
+              -4.2919
+            ],
+            "frameUv": [
+              -0.9857,
+              -4.2919
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "pier",
+            "world": [
+              0.1058,
+              0,
+              -13.5613
+            ],
+            "uv": [
+              0.4866,
+              -0.7139
+            ],
+            "frameUv": [
+              0.4866,
+              -0.7139
+            ],
+            "inFront": false,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 22,
+          "trianglesDrawn": 89422,
+          "geometries": 43,
+          "textures": 6,
+          "programs": 9
+        },
+        "scene": {
+          "objects": 90,
+          "meshes": 30,
+          "instancedMeshes": 2,
+          "triangles": 101382,
+          "materials": 9,
+          "textures": 6,
+          "lights": {},
+          "shadowCastingLights": 0,
+          "shadowCastingMeshes": 0,
+          "fog": {
+            "type": "FogExp2",
+            "color": "#809697",
+            "density": 0.0017
+          },
+          "background": "#809697",
+          "bounds": {
+            "min": [
+              -1900,
+              -1900,
+              -1900
+            ],
+            "max": [
+              1900,
+              1900,
+              1900
+            ]
+          }
+        },
+        "frames": {
+          "frames": 179,
+          "sampleSize": 178,
+          "fps": 59.7,
+          "intervalMs": {
+            "mean": 16.76,
+            "p50": 16.7,
+            "p95": 16.7,
+            "max": 33.4
+          },
+          "renderCpuMs": {
+            "mean": 0.2,
+            "p50": 0.2,
+            "p95": 0.4,
+            "max": 0.6
+          },
+          "longFrames": 0
+        },
+        "loadMs": 739
+      }
+    }
+  },
+  "reset_after_directions": {
+    "pose": {
+      "position": [
+        0,
+        12,
+        0
+      ],
+      "yaw": 0,
+      "pitch": -13,
+      "fov": 60,
+      "eyeHeight": 1.6,
+      "ground": {
+        "y": 10.4,
+        "canStand": true
+      }
+    },
+    "position_delta_m": 0.0,
+    "yaw_delta_deg": 0,
+    "pitch_delta_deg": 0
+  },
+  "projection_front": {
+    "anchors_file": "references/hiroshige/anchors.json",
+    "painting_size": [
+      1075,
+      1650
+    ],
+    "camera": {
+      "position": [
+        0,
+        12,
+        0
+      ],
+      "target": [
+        0.0,
+        11.775048945656135,
+        -0.9743700647852352
+      ],
+      "fov": 60,
+      "aspect": 0.6515
+    },
+    "landmarks": [
+      {
+        "id": "raftsman",
+        "world": [
+          -11.7155,
+          1.62,
+          -45.3953
+        ],
+        "viewer_uv": [
+          0.1656,
+          0.4982
+        ],
+        "viewer_frame_uv": [
+          0.1656,
+          0.4982
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.165581,
+          0.498182
+        ],
+        "source_pixel": [
+          178,
+          822
+        ],
+        "frame_error_uv": 3e-05,
+        "frame_error_painting_px": 0.0,
+        "upstream_canvas_uv": [
+          0.16557,
+          0.49818
+        ],
+        "upstream_vs_viewer_uv": 3e-05
+      },
+      {
+        "id": "parasol",
+        "world": [
+          -2.8019,
+          6.7981,
+          -12.162
+        ],
+        "viewer_uv": [
+          0.214,
+          0.6552
+        ],
+        "viewer_frame_uv": [
+          0.214,
+          0.6552
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.213953,
+          0.655152
+        ],
+        "source_pixel": [
+          230,
+          1081
+        ],
+        "frame_error_uv": 7e-05,
+        "frame_error_painting_px": 0.1,
+        "upstream_canvas_uv": [
+          0.21395,
+          0.65516
+        ],
+        "upstream_vs_viewer_uv": 7e-05
+      },
+      {
+        "id": "far-bank",
+        "world": [
+          28.98,
+          0,
+          -78.2591
+        ],
+        "viewer_uv": [
+          0.9879,
+          0.4352
+        ],
+        "viewer_frame_uv": [
+          0.9879,
+          0.4352
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.987907,
+          0.435152
+        ],
+        "source_pixel": [
+          1062,
+          718
+        ],
+        "frame_error_uv": 5e-05,
+        "frame_error_painting_px": 0.1,
+        "upstream_canvas_uv": [
+          0.98792,
+          0.43515
+        ],
+        "upstream_vs_viewer_uv": 5e-05
+      },
+      {
+        "id": "straw-cape",
+        "world": [
+          3.507,
+          7.0647,
+          -16.9383
+        ],
+        "viewer_uv": [
+          0.7647,
+          0.5491
+        ],
+        "viewer_frame_uv": [
+          0.7647,
+          0.5491
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.764651,
+          0.549091
+        ],
+        "source_pixel": [
+          822,
+          906
+        ],
+        "frame_error_uv": 5e-05,
+        "frame_error_painting_px": 0.1,
+        "upstream_canvas_uv": [
+          0.76466,
+          0.54909
+        ],
+        "upstream_vs_viewer_uv": 4e-05
+      },
+      {
+        "id": "pier",
+        "world": [
+          0.1058,
+          0,
+          -13.5613
+        ],
+        "viewer_uv": [
+          0.5088,
+          0.9703
+        ],
+        "viewer_frame_uv": [
+          0.5088,
+          0.9703
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.508837,
+          0.970303
+        ],
+        "source_pixel": [
+          547,
+          1601
+        ],
+        "frame_error_uv": 4e-05,
+        "frame_error_painting_px": 0.0,
+        "upstream_canvas_uv": [
+          0.50884,
+          0.97031
+        ],
+        "upstream_vs_viewer_uv": 4e-05
+      }
+    ],
+    "anchors_without_world_landmark": [],
+    "note": "frame_error compares frameUv (start.aspect frame) with the measured painting uv. Numbers only; composition is judged by looking at compare-front.jpg."
+  },
+  "frames_directions_viewer": {
+    "frames": 187,
+    "sampleSize": 186,
+    "fps": 59.7,
+    "intervalMs": {
+      "mean": 16.76,
+      "p50": 16.7,
+      "p95": 16.7,
+      "max": 33.4
+    },
+    "renderCpuMs": {
+      "mean": 0.2,
+      "p50": 0.2,
+      "p95": 0.4,
+      "max": 0.6
+    },
+    "longFrames": 0
+  },
+  "compare_front": {
+    "file": "evidence/hiroshige/capture/compare-front.jpg",
+    "size": [
+      1360,
+      1066
+    ],
+    "original_aspect": 0.65152,
+    "render_aspect": 0.65152,
+    "original_caption": "Utagawa Hiroshige, Sudden Shower over Shin-Ōhashi Bridge and Atake (1857). The Metropolitan Museum of Art, JP3174."
+  },
+  "walk_video": {
+    "file": "walks.mp4",
+    "start_s": 1.1,
+    "duration_s": 41.82,
+    "bytes": 9019046,
+    "codec": "h264 (libx264 crf 27), no audio",
+    "source": "Playwright screencast recording (about 25 fps); use capture.json for frame timings"
+  },
+  "routes": [
+    {
+      "id": "route-1-deck",
+      "purpose": "Leave the lookout by its stair, cross the quay to the bridgehead and climb onto the cambered deck until the pair under the dark parasols is a few steps ahead.",
+      "steps": [
+        {
+          "hold": [
+            "KeyQ"
+          ],
+          "ms": 1000
+        },
+        {
+          "hold": [
+            "KeyW"
+          ],
+          "ms": 4900
+        },
+        {
+          "snapshot": "route-1-stair-foot"
+        },
+        {
+          "hold": [
+            "KeyE"
+          ],
+          "ms": 1430
+        },
+        {
+          "hold": [
+            "KeyW"
+          ],
+          "ms": 5500
+        },
+        {
+          "hold": [
+            "KeyE"
+          ],
+          "ms": 200
+        },
+        {
+          "wait": 350
+        },
+        {
+          "snapshot": "route-1-toward-parasols"
+        },
+        {
+          "hold": [
+            "KeyS"
+          ],
+          "ms": 350
+        },
+        {
+          "hold": [
+            "KeyE"
+          ],
+          "ms": 78
+        },
+        {
+          "drag": [
+            0,
+            36
+          ],
+          "ms": 300
+        },
+        {
+          "wait": 400
+        }
+      ],
+      "input": "Real input from hiroshige.json: R reset, then hold KeyQ 1000 ms; hold KeyW 4900 ms; snapshot route-1-stair-foot; hold KeyE 1430 ms; hold KeyW 5500 ms; hold KeyE 200 ms; stop 350 ms; snapshot route-1-toward-parasols; hold KeyS 350 ms; hold KeyE 78 ms; mouse drag (+0, +36) px over 300 ms; stop 400 ms",
+      "start_pose": {
+        "position": [
+          0,
+          12,
+          0
+        ],
+        "yaw": 0,
+        "pitch": -13,
+        "fov": 60,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 10.4,
+          "canStand": true
+        }
+      },
+      "snapshots": [
+        {
+          "file": "route-1-stair-foot.jpg",
+          "pixels": [
+            1075,
+            1650
+          ],
+          "bytes": 113033,
+          "source": "webgl canvas",
+          "overlays_in_image": false,
+          "aspect_error_vs_painting": 0.0,
+          "pose": {
+            "position": [
+              -13.2295,
+              6.4001,
+              0
+            ],
+            "yaw": 90,
+            "pitch": -13,
+            "fov": 60,
+            "eyeHeight": 1.6,
+            "ground": {
+              "y": 4.8,
+              "canStand": true
+            }
+          },
+          "landmarks": [
+            {
+              "name": "raftsman",
+              "world": [
+                -11.7155,
+                1.62,
+                -45.3953
+              ],
+              "uv": [
+                -150.4098,
+                -10.3254
+              ],
+              "frameUv": [
+                -150.4098,
+                -10.3254
+              ],
+              "inFront": false,
+              "onCanvas": false
+            },
+            {
+              "name": "parasol",
+              "world": [
+                -2.8019,
+                6.7981,
+                -12.162
+              ],
+              "uv": [
+                -1.0772,
+                0.3346
+              ],
+              "frameUv": [
+                -1.0772,
+                0.3346
+              ],
+              "inFront": false,
+              "onCanvas": false
+            },
+            {
+              "name": "far-bank",
+              "world": [
+                28.98,
+                0,
+                -78.2591
+              ],
+              "uv": [
+                -2.1211,
+                0.1567
+              ],
+              "frameUv": [
+                -2.1211,
+                0.1567
+              ],
+              "inFront": false,
+              "onCanvas": false
+            },
+            {
+              "name": "straw-cape",
+              "world": [
+                3.507,
+                7.0647,
+                -16.9383
+              ],
+              "uv": [
+                -0.8681,
+                0.336
+              ],
+              "frameUv": [
+                -0.8681,
+                0.336
+              ],
+              "inFront": false,
+              "onCanvas": false
+            },
+            {
+              "name": "pier",
+              "world": [
+                0.1058,
+                0,
+                -13.5613
+              ],
+              "uv": [
+                -1.0602,
+                -0.1923
+              ],
+              "frameUv": [
+                -1.0602,
+                -0.1923
+              ],
+              "inFront": false,
+              "onCanvas": false
+            }
+          ]
+        },
+        {
+          "file": "route-1-toward-parasols.jpg",
+          "pixels": [
+            1075,
+            1650
+          ],
+          "bytes": 156905,
+          "source": "webgl canvas",
+          "overlays_in_image": false,
+          "aspect_error_vs_painting": 0.0,
+          "pose": {
+            "position": [
+              -3.885,
+              6.6441,
+              -11.5407
+            ],
+            "yaw": -56.997,
+            "pitch": -13,
+            "fov": 60,
+            "eyeHeight": 1.6,
+            "ground": {
+              "y": 5.0441,
+              "canStand": true
+            }
+          },
+          "landmarks": [
+            {
+              "name": "raftsman",
+              "world": [
+                -11.7155,
+                1.62,
+                -45.3953
+              ],
+              "uv": [
+                -2.9184,
+                0.6517
+              ],
+              "frameUv": [
+                -2.9184,
+                0.6517
+              ],
+              "inFront": true,
+              "onCanvas": false
+            },
+            {
+              "name": "parasol",
+              "world": [
+                -2.8019,
+                6.7981,
+                -12.162
+              ],
+              "uv": [
+                0.5775,
+                0.184
+              ],
+              "frameUv": [
+                0.5775,
+                0.184
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "far-bank",
+              "world": [
+                28.98,
+                0,
+                -78.2591
+              ],
+              "uv": [
+                -0.2933,
+                0.3927
+              ],
+              "frameUv": [
+                -0.2933,
+                0.3927
+              ],
+              "inFront": true,
+              "onCanvas": false
+            },
+            {
+              "name": "straw-cape",
+              "world": [
+                3.507,
+                7.0647,
+                -16.9383
+              ],
+              "uv": [
+                0.4245,
+                0.2576
+              ],
+              "frameUv": [
+                0.4245,
+                0.2576
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "pier",
+              "world": [
+                0.1058,
+                0,
+                -13.5613
+              ],
+              "uv": [
+                0.6093,
+                1.3133
+              ],
+              "frameUv": [
+                0.6093,
+                1.3133
+              ],
+              "inFront": true,
+              "onCanvas": false
+            }
+          ]
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "what": "hold KeyQ 1000 ms",
+          "position": [
+            0,
+            12,
+            0
+          ],
+          "yaw": 90,
+          "pitch": -13,
+          "can_stand": true,
+          "obstructed": false,
+          "moved_m": 0.0,
+          "expected_m": null,
+          "ratio": null
+        },
+        {
+          "step": 1,
+          "what": "hold KeyW 4900 ms",
+          "position": [
+            -13.2295,
+            6.4001,
+            0
+          ],
+          "yaw": 90,
+          "pitch": -13,
+          "can_stand": true,
+          "obstructed": false,
+          "moved_m": 13.229,
+          "expected_m": 13.23,
+          "ratio": 1.0
+        },
+        {
+          "step": 3,
+          "what": "hold KeyE 1430 ms",
+          "position": [
+            -13.2295,
+            6.4,
+            0
+          ],
+          "yaw": -38.997,
+          "pitch": -13,
+          "can_stand": true,
+          "obstructed": false,
+          "moved_m": 0.0,
+          "expected_m": null,
+          "ratio": null
+        },
+        {
+          "step": 4,
+          "what": "hold KeyW 5500 ms",
+          "position": [
+            -3.885,
+            6.62,
+            -11.5407
+          ],
+          "yaw": -38.997,
+          "pitch": -13,
+          "can_stand": true,
+          "obstructed": false,
+          "moved_m": 14.849,
+          "expected_m": 14.85,
+          "ratio": 1.0
+        },
+        {
+          "step": 5,
+          "what": "hold KeyE 200 ms",
+          "position": [
+            -3.885,
+            6.6429,
+            -11.5407
+          ],
+          "yaw": -56.997,
+          "pitch": -13,
+          "can_stand": true,
+          "obstructed": false,
+          "moved_m": 0.0,
+          "expected_m": null,
+          "ratio": null
+        },
+        {
+          "step": 8,
+          "what": "hold KeyS 350 ms",
+          "position": [
+            -4.6773,
+            6.5176,
+            -11.0261
+          ],
+          "yaw": -56.997,
+          "pitch": -13,
+          "can_stand": true,
+          "obstructed": false,
+          "moved_m": 0.945,
+          "expected_m": 0.945,
+          "ratio": 1.0
+        },
+        {
+          "step": 9,
+          "what": "hold KeyE 78 ms",
+          "position": [
+            -4.6773,
+            6.5021,
+            -11.0261
+          ],
+          "yaw": -64.485,
+          "pitch": -13,
+          "can_stand": true,
+          "obstructed": false,
+          "moved_m": 0.0,
+          "expected_m": null,
+          "ratio": null
+        },
+        {
+          "step": 10,
+          "what": "mouse drag (+0, +36) px over 300 ms",
+          "position": [
+            -4.6773,
+            6.4951,
+            -11.0261
+          ],
+          "yaw": -64.485,
+          "pitch": -4.9,
+          "can_stand": true,
+          "obstructed": false,
+          "moved_m": 0.0,
+          "expected_m": null,
+          "ratio": null
+        }
+      ],
+      "obstructions": [],
+      "walk_seconds_wall": 15.02,
+      "end_pose": {
+        "position": [
+          -4.6773,
+          6.4951,
+          -11.0261
+        ],
+        "yaw": -64.485,
+        "pitch": -4.9,
+        "fov": 60,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 4.8951,
+          "canStand": true
+        }
+      },
+      "straight_line_m": 11.977,
+      "path_length_m": 29.024,
+      "frames_raf": {
+        "frames": 901,
+        "mean_ms": 16.67,
+        "fps": 60.0,
+        "p50_ms": 16.7,
+        "p95_ms": 16.7,
+        "p99_ms": 16.8,
+        "max_ms": 16.8,
+        "over_50ms": 0,
+        "over_100ms": 0
+      },
+      "frames_viewer": {
+        "frames": 989,
+        "sampleSize": 240,
+        "fps": 60,
+        "intervalMs": {
+          "mean": 16.67,
+          "p50": 16.7,
+          "p95": 16.8,
+          "max": 16.8
+        },
+        "renderCpuMs": {
+          "mean": 0.17,
+          "p50": 0.2,
+          "p95": 0.3,
+          "max": 0.3
+        },
+        "longFrames": 0
+      },
+      "endpoint": {
+        "file": "route-1-deck.jpg",
+        "pixels": [
+          1075,
+          1650
+        ],
+        "bytes": 192423,
+        "source": "webgl canvas",
+        "overlays_in_image": false,
+        "aspect_error_vs_painting": 0.0
+      },
+      "endpoint_landmarks": [
+        {
+          "name": "raftsman",
+          "world": [
+            -11.7155,
+            1.62,
+            -45.3953
+          ],
+          "uv": [
+            -4.6209,
+            0.9052
+          ],
+          "frameUv": [
+            -4.6209,
+            0.9052
+          ],
+          "inFront": true,
+          "onCanvas": false
+        },
+        {
+          "name": "parasol",
+          "world": [
+            -2.8019,
+            6.7981,
+            -12.162
+          ],
+          "uv": [
+            0.3655,
+            0.3031
+          ],
+          "frameUv": [
+            0.3655,
+            0.3031
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "far-bank",
+          "world": [
+            28.98,
+            0,
+            -78.2591
+          ],
+          "uv": [
+            -0.5286,
+            0.5204
+          ],
+          "frameUv": [
+            -0.5286,
+            0.5204
+          ],
+          "inFront": true,
+          "onCanvas": false
+        },
+        {
+          "name": "straw-cape",
+          "world": [
+            3.507,
+            7.0647,
+            -16.9383
+          ],
+          "uv": [
+            0.2557,
+            0.3755
+          ],
+          "frameUv": [
+            0.2557,
+            0.3755
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "pier",
+          "world": [
+            0.1058,
+            0,
+            -13.5613
+          ],
+          "uv": [
+            0.4491,
+            1.3756
+          ],
+          "frameUv": [
+            0.4491,
+            1.3756
+          ],
+          "inFront": true,
+          "onCanvas": false
+        }
+      ],
+      "end_region": {
+        "centre": [
+          -4.66,
+          -11.03
+        ],
+        "radius": 1.2,
+        "measured_xz": [
+          -4.6773,
+          -11.0261
+        ],
+        "distance_m": 0.018,
+        "inside": true
+      },
+      "video_window_s": [
+        1.4,
+        17.23
+      ]
+    },
+    {
+      "id": "route-2-landing",
+      "purpose": "From the stair foot pass the waiting shelter, cross the quay upstream of the bridge, go down the timber boat ramp to the landing at the water and turn back to see the trestles and underside of the bridge across the river surface.",
+      "steps": [
+        {
+          "hold": [
+            "KeyQ"
+          ],
+          "ms": 1000
+        },
+        {
+          "hold": [
+            "KeyW"
+          ],
+          "ms": 4900
+        },
+        {
+          "hold": [
+            "KeyE"
+          ],
+          "ms": 1100
+        },
+        {
+          "hold": [
+            "KeyW"
+          ],
+          "ms": 7600
+        },
+        {
+          "snapshot": "route-2-ramp-head"
+        },
+        {
+          "hold": [
+            "KeyQ"
+          ],
+          "ms": 470
+        },
+        {
+          "hold": [
+            "KeyW"
+          ],
+          "ms": 4900
+        },
+        {
+          "hold": [
+            "KeyQ"
+          ],
+          "ms": 2000
+        },
+        {
+          "hold": [
+            "KeyQ"
+          ],
+          "ms": 390
+        },
+        {
+          "drag": [
+            0,
+            67
+          ],
+          "ms": 400
+        },
+        {
+          "wait": 400
+        },
+        {
+          "snapshot": "route-2-bridge-from-landing"
+        },
+        {
+          "wait": 500
+        }
+      ],
+      "input": "Real input from hiroshige.json: R reset, then hold KeyQ 1000 ms; hold KeyW 4900 ms; hold KeyE 1100 ms; hold KeyW 7600 ms; snapshot route-2-ramp-head; hold KeyQ 470 ms; hold KeyW 4900 ms; hold KeyQ 2000 ms; hold KeyQ 390 ms; mouse drag (+0, +67) px over 400 ms; stop 400 ms; snapshot route-2-bridge-from-landing; stop 500 ms",
+      "start_pose": {
+        "position": [
+          0,
+          12,
+          0
+        ],
+        "yaw": 0,
+        "pitch": -13,
+        "fov": 60,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 10.4,
+          "canStand": true
+        }
+      },
+      "snapshots": [
+        {
+          "file": "route-2-ramp-head.jpg",
+          "pixels": [
+            1075,
+            1650
+          ],
+          "bytes": 150549,
+          "source": "webgl canvas",
+          "overlays_in_image": false,
+          "aspect_error_vs_painting": 0.0,
+          "pose": {
+            "position": [
+              -10.0093,
+              6.3795,
+              -20.3127
+            ],
+            "yaw": -9.009,
+            "pitch": -13,
+            "fov": 60,
+            "eyeHeight": 1.6,
+            "ground": {
+              "y": 4.7513,
+              "canStand": true
+            }
+          },
+          "landmarks": [
+            {
+              "name": "raftsman",
+              "world": [
+                -11.7155,
+                1.62,
+                -45.3953
+              ],
+              "uv": [
+                0.201,
+                0.4696
+              ],
+              "frameUv": [
+                0.201,
+                0.4696
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "parasol",
+              "world": [
+                -2.8019,
+                6.7981,
+                -12.162
+              ],
+              "uv": [
+                -1.1318,
+                0.3545
+              ],
+              "frameUv": [
+                -1.1318,
+                0.3545
+              ],
+              "inFront": false,
+              "onCanvas": false
+            },
+            {
+              "name": "far-bank",
+              "world": [
+                28.98,
+                0,
+                -78.2591
+              ],
+              "uv": [
+                1.1196,
+                0.3899
+              ],
+              "frameUv": [
+                1.1196,
+                0.3899
+              ],
+              "inFront": true,
+              "onCanvas": false
+            },
+            {
+              "name": "straw-cape",
+              "world": [
+                3.507,
+                7.0647,
+                -16.9383
+              ],
+              "uv": [
+                -13.2747,
+                0.7548
+              ],
+              "frameUv": [
+                -13.2747,
+                0.7548
+              ],
+              "inFront": false,
+              "onCanvas": false
+            },
+            {
+              "name": "pier",
+              "world": [
+                0.1058,
+                0,
+                -13.5613
+              ],
+              "uv": [
+                -3.6733,
+                -1.3113
+              ],
+              "frameUv": [
+                -3.6733,
+                -1.3113
+              ],
+              "inFront": false,
+              "onCanvas": false
+            }
+          ]
+        },
+        {
+          "file": "route-2-bridge-from-landing.jpg",
+          "pixels": [
+            1075,
+            1650
+          ],
+          "bytes": 218748,
+          "source": "webgl canvas",
+          "overlays_in_image": false,
+          "aspect_error_vs_painting": 0.0,
+          "pose": {
+            "position": [
+              -17.2134,
+              2.25,
+              -31.4086
+            ],
+            "yaw": -112.518,
+            "pitch": 2.075,
+            "fov": 60,
+            "eyeHeight": 1.6,
+            "ground": {
+              "y": 0.65,
+              "canStand": true
+            }
+          },
+          "landmarks": [
+            {
+              "name": "raftsman",
+              "world": [
+                -11.7155,
+                1.62,
+                -45.3953
+              ],
+              "uv": [
+                66.9825,
+                -1.2859
+              ],
+              "frameUv": [
+                66.9825,
+                -1.2859
+              ],
+              "inFront": false,
+              "onCanvas": false
+            },
+            {
+              "name": "parasol",
+              "world": [
+                -2.8019,
+                6.7981,
+                -12.162
+              ],
+              "uv": [
+                1.2822,
+                0.3422
+              ],
+              "frameUv": [
+                1.2822,
+                0.3422
+              ],
+              "inFront": true,
+              "onCanvas": false
+            },
+            {
+              "name": "far-bank",
+              "world": [
+                28.98,
+                0,
+                -78.2591
+              ],
+              "uv": [
+                -2.7903,
+                0.6105
+              ],
+              "frameUv": [
+                -2.7903,
+                0.6105
+              ],
+              "inFront": true,
+              "onCanvas": false
+            },
+            {
+              "name": "straw-cape",
+              "world": [
+                3.507,
+                7.0647,
+                -16.9383
+              ],
+              "uv": [
+                0.7907,
+                0.3634
+              ],
+              "frameUv": [
+                0.7907,
+                0.3634
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "pier",
+              "world": [
+                0.1058,
+                0,
+                -13.5613
+              ],
+              "uv": [
+                1.0761,
+                0.6171
+              ],
+              "frameUv": [
+                1.0761,
+                0.6171
+              ],
+              "inFront": true,
+              "onCanvas": false
+            }
+          ]
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "what": "hold KeyQ 1000 ms",
+          "position": [
+            0,
+            12,
+            0
+          ],
+          "yaw": 89.991,
+          "pitch": -13,
+          "can_stand": true,
+          "obstructed": false,
+          "moved_m": 0.0,
+          "expected_m": null,
+          "ratio": null
+        },
+        {
+          "step": 1,
+          "what": "hold KeyW 4900 ms",
+          "position": [
+            -13.2295,
+            6.4002,
+            -0.0021
+          ],
+          "yaw": 89.991,
+          "pitch": -13,
+          "can_stand": true,
+          "obstructed": false,
+          "moved_m": 13.23,
+          "expected_m": 13.23,
+          "ratio": 1.0
+        },
+        {
+          "step": 2,
+          "what": "hold KeyE 1100 ms",
+          "position": [
+            -13.2295,
+            6.4,
+            -0.0021
+          ],
+          "yaw": -9.009,
+          "pitch": -13,
+          "can_stand": true,
+          "obstructed": false,
+          "moved_m": 0.0,
+          "expected_m": null,
+          "ratio": null
+        },
+        {
+          "step": 3,
+          "what": "hold KeyW 7600 ms",
+          "position": [
+            -10.0093,
+            6.3795,
+            -20.3127
+          ],
+          "yaw": -9.009,
+          "pitch": -13,
+          "can_stand": true,
+          "obstructed": false,
+          "moved_m": 20.564,
+          "expected_m": 20.52,
+          "ratio": 1.002
+        },
+        {
+          "step": 5,
+          "what": "hold KeyQ 470 ms",
+          "position": [
+            -10.0093,
+            6.3513,
+            -20.3127
+          ],
+          "yaw": 32.994,
+          "pitch": -13,
+          "can_stand": true,
+          "obstructed": false,
+          "moved_m": 0.0,
+          "expected_m": null,
+          "ratio": null
+        },
+        {
+          "step": 6,
+          "what": "hold KeyW 4900 ms",
+          "position": [
+            -17.2134,
+            2.25,
+            -31.4086
+          ],
+          "yaw": 32.994,
+          "pitch": -13,
+          "can_stand": true,
+          "obstructed": false,
+          "moved_m": 13.229,
+          "expected_m": 13.23,
+          "ratio": 1.0
+        },
+        {
+          "step": 7,
+          "what": "hold KeyQ 2000 ms",
+          "position": [
+            -17.2134,
+            2.25,
+            -31.4086
+          ],
+          "yaw": -147.015,
+          "pitch": -13,
+          "can_stand": true,
+          "obstructed": false,
+          "moved_m": 0.0,
+          "expected_m": null,
+          "ratio": null
+        },
+        {
+          "step": 8,
+          "what": "hold KeyQ 390 ms",
+          "position": [
+            -17.2134,
+            2.25,
+            -31.4086
+          ],
+          "yaw": -112.518,
+          "pitch": -13,
+          "can_stand": true,
+          "obstructed": false,
+          "moved_m": 0.0,
+          "expected_m": null,
+          "ratio": null
+        },
+        {
+          "step": 9,
+          "what": "mouse drag (+0, +67) px over 400 ms",
+          "position": [
+            -17.2134,
+            2.25,
+            -31.4086
+          ],
+          "yaw": -112.518,
+          "pitch": 2.075,
+          "can_stand": true,
+          "obstructed": false,
+          "moved_m": 0.0,
+          "expected_m": null,
+          "ratio": null
+        }
+      ],
+      "obstructions": [],
+      "walk_seconds_wall": 24.35,
+      "end_pose": {
+        "position": [
+          -17.2134,
+          2.25,
+          -31.4086
+        ],
+        "yaw": -112.518,
+        "pitch": 2.075,
+        "fov": 60,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0.65,
+          "canStand": true
+        }
+      },
+      "straight_line_m": 35.816,
+      "path_length_m": 47.023,
+      "frames_raf": {
+        "frames": 1461,
+        "mean_ms": 16.67,
+        "fps": 60.0,
+        "p50_ms": 16.7,
+        "p95_ms": 16.8,
+        "p99_ms": 16.8,
+        "max_ms": 16.8,
+        "over_50ms": 0,
+        "over_100ms": 0
+      },
+      "frames_viewer": {
+        "frames": 2499,
+        "sampleSize": 240,
+        "fps": 60,
+        "intervalMs": {
+          "mean": 16.67,
+          "p50": 16.7,
+          "p95": 16.7,
+          "max": 16.8
+        },
+        "renderCpuMs": {
+          "mean": 0.15,
+          "p50": 0.1,
+          "p95": 0.2,
+          "max": 0.3
+        },
+        "longFrames": 0
+      },
+      "endpoint": {
+        "file": "route-2-landing.jpg",
+        "pixels": [
+          1075,
+          1650
+        ],
+        "bytes": 218748,
+        "source": "webgl canvas",
+        "overlays_in_image": false,
+        "aspect_error_vs_painting": 0.0
+      },
+      "endpoint_landmarks": [
+        {
+          "name": "raftsman",
+          "world": [
+            -11.7155,
+            1.62,
+            -45.3953
+          ],
+          "uv": [
+            66.9825,
+            -1.2859
+          ],
+          "frameUv": [
+            66.9825,
+            -1.2859
+          ],
+          "inFront": false,
+          "onCanvas": false
+        },
+        {
+          "name": "parasol",
+          "world": [
+            -2.8019,
+            6.7981,
+            -12.162
+          ],
+          "uv": [
+            1.2822,
+            0.3422
+          ],
+          "frameUv": [
+            1.2822,
+            0.3422
+          ],
+          "inFront": true,
+          "onCanvas": false
+        },
+        {
+          "name": "far-bank",
+          "world": [
+            28.98,
+            0,
+            -78.2591
+          ],
+          "uv": [
+            -2.7903,
+            0.6105
+          ],
+          "frameUv": [
+            -2.7903,
+            0.6105
+          ],
+          "inFront": true,
+          "onCanvas": false
+        },
+        {
+          "name": "straw-cape",
+          "world": [
+            3.507,
+            7.0647,
+            -16.9383
+          ],
+          "uv": [
+            0.7907,
+            0.3634
+          ],
+          "frameUv": [
+            0.7907,
+            0.3634
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "pier",
+          "world": [
+            0.1058,
+            0,
+            -13.5613
+          ],
+          "uv": [
+            1.0761,
+            0.6171
+          ],
+          "frameUv": [
+            1.0761,
+            0.6171
+          ],
+          "inFront": true,
+          "onCanvas": false
+        }
+      ],
+      "end_region": {
+        "centre": [
+          -17.2,
+          -31.4
+        ],
+        "radius": 1.5,
+        "measured_xz": [
+          -17.2134,
+          -31.4086
+        ],
+        "distance_m": 0.016,
+        "inside": true
+      },
+      "video_window_s": [
+        17.23,
+        42.42
+      ]
+    }
+  ],
+  "reached": {
+    "min_travel_m": 0.3,
+    "min_endpoint_separation_m": 0.3,
+    "floors_note": "defaults are the upstream validator floors (0.3 m); small rooms are not asked for more",
+    "endpoint_gap_m": {
+      "route-1-deck/route-2-landing": 24.303
+    }
+  },
+  "public_desktop": {
+    "label": "real public page, desktop Chrome, 1440x900 CSS, mouse and keyboard",
+    "url": "http://127.0.0.1:56196/?world=hiroshige",
+    "viewport": [
+      1440,
+      900
+    ],
+    "shots": {
+      "initial": {
+        "file": "public-desktop-initial.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 260013,
+        "source": "page screenshot",
+        "note": "Public page at load, before any input"
+      },
+      "walked": {
+        "file": "public-desktop-walked.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 218719,
+        "source": "page screenshot",
+        "note": "After real key holds W 900 ms and E 500 ms"
+      },
+      "compare": {
+        "file": "public-desktop-compare.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 113217,
+        "source": "page screenshot",
+        "note": "Compare dialog opened with the mouse"
+      },
+      "original": {
+        "file": "public-desktop-original.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 131901,
+        "source": "page screenshot",
+        "note": "Original inspector opened with the mouse"
+      },
+      "reset": {
+        "file": "public-desktop-reset.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 260068,
+        "source": "page screenshot",
+        "note": "After clicking Reset"
+      }
+    },
+    "review_api_absent_on_public_page": true,
+    "layout": {
+      "inner": [
+        1440,
+        900
+      ],
+      "document": [
+        1440,
+        900
+      ],
+      "hasTouchClass": false,
+      "pointerCoarse": false,
+      "title": "Sudden Shower over Shin-Ōhashi Bridge and Atake"
+    },
+    "difference_from_initial": {
+      "walked": 25.11,
+      "reset": 0.03
+    },
+    "has_touch_class_after_mouse_use": false
+  },
+  "mobile": {
+    "label": {
+      "emulated": true,
+      "real_device": false,
+      "method": "Desktop chrome with Playwright device emulation: 390x844 CSS viewport, DPR 3, touch, mobile user agent (Pixel 7 string). Touch via CDP Input.dispatchTouchEvent."
+    },
+    "url": "http://127.0.0.1:56196/?world=hiroshige",
+    "shots": {
+      "initial": {
+        "file": "mobile-emulated-initial.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 341128,
+        "source": "page screenshot",
+        "note": "Public page at load, before any input"
+      },
+      "joystick": {
+        "file": "mobile-emulated-joystick.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 341327,
+        "source": "page screenshot",
+        "note": "After holding the touch pad at [0, -0.85] of travel for 1600 ms"
+      },
+      "drag": {
+        "file": "mobile-emulated-drag.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 277996,
+        "source": "page screenshot",
+        "note": "After a one-finger touch drag of (-140, +0) CSS px on the stage"
+      },
+      "together": {
+        "file": "mobile-emulated-together.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 343130,
+        "source": "page screenshot",
+        "note": "Pad held with one finger while a second finger drags the opposite way"
+      },
+      "compare": {
+        "file": "mobile-emulated-compare.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 387586,
+        "source": "page screenshot",
+        "note": "Compare dialog opened by tapping Compare"
+      },
+      "original": {
+        "file": "mobile-emulated-original.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 532981,
+        "source": "page screenshot",
+        "note": "Original inspector opened by tapping the original thumbnail"
+      },
+      "reset": {
+        "file": "mobile-emulated-reset.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 341940,
+        "source": "page screenshot",
+        "note": "After tapping Reset"
+      }
+    },
+    "viewport": [
+      390,
+      844
+    ],
+    "device_scale_factor": 3,
+    "review_api_absent_on_public_page": true,
+    "layout": {
+      "inner": [
+        390,
+        844
+      ],
+      "document": [
+        390,
+        844
+      ],
+      "hasTouchClass": false,
+      "pointerCoarse": true,
+      "title": "Sudden Shower over Shin-Ōhashi Bridge and Atake"
+    },
+    "control_boxes_css_before_touch": {
+      "joystick": {
+        "x": 14.390625,
+        "y": 725.609375,
+        "width": 104,
+        "height": 104
+      },
+      "compare_open": {
+        "x": 211.015625,
+        "y": 89.84375,
+        "width": 90.859375,
+        "height": 44
+      },
+      "reset": {
+        "x": 309.875,
+        "y": 89.84375,
+        "width": 68.125,
+        "height": 44
+      },
+      "original_open": {
+        "x": 240.109375,
+        "y": 584.453125,
+        "width": 131.890625,
+        "height": 202.546875
+      }
+    },
+    "stage_box_css": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844
+    },
+    "joystick_visible": true,
+    "has_touch_class": false,
+    "look_start_css": [
+      253.5,
+      337.6
+    ],
+    "joystick_box_css": {
+      "x": 14.390625,
+      "y": 725.609375,
+      "width": 104,
+      "height": 104
+    },
+    "touch_frames": {
+      "label": "desktop Chrome touch emulation (CDP touch events), not a real device",
+      "method": "passive touch listeners + requestAnimationFrame; only intervals with a contact down at both ends",
+      "frames_total": 602,
+      "sample_count": 370,
+      "active_seconds": 6.17,
+      "mean_fps": 60.0,
+      "mean_ms": 16.67,
+      "p50_ms": 16.7,
+      "p95_ms": 16.8
+    },
+    "two_touch_proof": {
+      "method": "passive touch + pointer listeners in the page; every animation frame stamped with the number of live contacts",
+      "max_contacts_whole_run": 2,
+      "pointerdowns_whole_run": 9,
+      "window": "together",
+      "frames_in_window": 154,
+      "frames_with_two_contacts": 152,
+      "max_contacts_in_window": 2,
+      "distinct_pointer_ids": [
+        4,
+        5
+      ],
+      "pointer_types": [
+        "touch"
+      ],
+      "pointer_targets": [
+        "joystick",
+        "stage-view"
+      ],
+      "genuine_two_touch": true
+    },
+    "difference_from_initial": {
+      "joystick": 8.59,
+      "drag": 20.25,
+      "together": 13.87,
+      "reset": 0.15
+    },
+    "difference_note": "Mean absolute grey difference (0-255) against the initial screenshot; raw numbers, not a pass/fail threshold.",
+    "video": {
+      "file": "mobile.mp4",
+      "start_s": 1.31,
+      "duration_s": 10.24,
+      "bytes": 658381,
+      "codec": "h264 (libx264 crf 27), no audio",
+      "source": "Playwright screencast recording (about 25 fps); use capture.json for frame timings"
+    }
+  },
+  "mobile_readings": {
+    "label": "phone emulation on the diagnostic page; camera read after each real touch gesture",
+    "url": "http://127.0.0.1:56196/?world=hiroshige&review=1&joystick=1",
+    "stage_box_css": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844
+    },
+    "joystick_visible": true,
+    "has_touch_class": false,
+    "look_start_css": [
+      253.5,
+      337.6
+    ],
+    "joystick_box_css": {
+      "x": 14.390625,
+      "y": 725.609375,
+      "width": 104,
+      "height": 104
+    },
+    "two_touch_proof": {
+      "method": "passive touch + pointer listeners in the page; every animation frame stamped with the number of live contacts",
+      "max_contacts_whole_run": 2,
+      "pointerdowns_whole_run": 4,
+      "window": "together",
+      "frames_in_window": 230,
+      "frames_with_two_contacts": 226,
+      "max_contacts_in_window": 2,
+      "distinct_pointer_ids": [
+        4,
+        5
+      ],
+      "pointer_types": [
+        "touch"
+      ],
+      "pointer_targets": [
+        "joystick",
+        "stage-view"
+      ],
+      "genuine_two_touch": true
+    },
+    "poses": {
+      "start": {
+        "position": [
+          0,
+          12,
+          0
+        ],
+        "yaw": 0,
+        "pitch": -13,
+        "fov": 78.293,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 10.4,
+          "canStand": true
+        }
+      },
+      "joystick": {
+        "position": [
+          0,
+          12,
+          -0.2853
+        ],
+        "yaw": 0,
+        "pitch": -13,
+        "fov": 78.293,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 10.4,
+          "canStand": true
+        },
+        "note": "After holding the touch pad at [0, -0.85] of travel for 1600 ms"
+      },
+      "drag": {
+        "position": [
+          0,
+          12,
+          -0.2853
+        ],
+        "yaw": -50.4,
+        "pitch": -13,
+        "fov": 78.293,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 10.4,
+          "canStand": true
+        },
+        "note": "After a one-finger touch drag of (-140, +0) CSS px on the stage"
+      },
+      "together": {
+        "position": [
+          2.6997,
+          12,
+          -0.2991
+        ],
+        "yaw": 0,
+        "pitch": -13,
+        "fov": 78.293,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 10.4,
+          "canStand": true
+        },
+        "note": "Pad held with one finger while a second finger drags the opposite way"
+      }
+    },
+    "effects": {
+      "joystick_moved_m": 0.285,
+      "drag_turned_deg": 50.4,
+      "together_moved_m": 2.7,
+      "together_turned_deg": 50.4
+    },
+    "status": "done"
+  },
+  "finished": "2026-12-10T09:08:20+00:00",
+  "status": "complete",
+  "browser_errors": [],
+  "failures": [],
+  "files": [
+    "compare-front.jpg",
+    "dir-back.jpg",
+    "dir-front.jpg",
+    "dir-left.jpg",
+    "dir-right.jpg",
+    "dir-up.jpg",
+    "dir-zenith.jpg",
+    "manifest.skeleton.json",
+    "mobile-emulated-compare.jpg",
+    "mobile-emulated-drag.jpg",
+    "mobile-emulated-initial.jpg",
+    "mobile-emulated-joystick.jpg",
+    "mobile-emulated-original.jpg",
+    "mobile-emulated-reset.jpg",
+    "mobile-emulated-together.jpg",
+    "mobile.mp4",
+    "public-desktop-compare.jpg",
+    "public-desktop-initial.jpg",
+    "public-desktop-original.jpg",
+    "public-desktop-reset.jpg",
+    "public-desktop-walked.jpg",
+    "route-1-deck.jpg",
+    "route-1-stair-foot.jpg",
+    "route-1-toward-parasols.jpg",
+    "route-2-bridge-from-landing.jpg",
+    "route-2-landing.jpg",
+    "route-2-ramp-head.jpg",
+    "walks.mp4"
+  ],
+  "total_output_bytes": 15636419
+}

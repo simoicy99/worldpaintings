@@ -1,0 +1,4208 @@
+{
+  "tool": "tools/capture/capture.py",
+  "warning": "Raw capture record. Nothing here is a visual judgment; inspect every image and video.",
+  "started": "2026-12-10T09:00:14+00:00",
+  "world": "giverny",
+  "sky_mode": "canopy",
+  "plan_file": "tools/capture/giverny.json",
+  "plan_sha256": "bc4655f1d39da6bc7f3f511527ae84d8236e102e858426a2f7d12a0ea77c6a6f",
+  "painting": {
+    "original": "public/art/giverny/original.jpg",
+    "size": [
+      1600,
+      1290
+    ],
+    "aspect": 1.24031,
+    "orientation": "landscape",
+    "source_json": "references/giverny/source.json",
+    "mismatches": [],
+    "caption": "Claude Monet, The Japanese Footbridge (1899). National Gallery of Art, Washington, 1992.9.1."
+  },
+  "viewport": {
+    "size_spec": "native",
+    "css": [
+      1600,
+      1290
+    ],
+    "aspect": 1.24031,
+    "aspect_error_vs_painting": 0.0
+  },
+  "served": {
+    "dist": "/private/tmp/worldpaintings-four/giverny-prod",
+    "url": "http://127.0.0.1:55276/",
+    "mode": "local-dist",
+    "index_sha256": "dc436de7c6d23a61071b231c0f6eb3075c59213dd70981923658bf23937ffe91",
+    "note": "Local uncompressed static server (no gzip/brotli); GitHub Pages compresses text."
+  },
+  "urls": {
+    "public": "http://127.0.0.1:55276/?world=giverny",
+    "diagnostic": "http://127.0.0.1:55276/?world=giverny&review=1"
+  },
+  "git": {
+    "head": "aad22a431f617f0fc55c8746708db7cee577f1be",
+    "dirty_paths": 11,
+    "describe": "aad22a4"
+  },
+  "environment": {
+    "browser": "chrome",
+    "browser_version": "159.0.8154.58",
+    "headless": true,
+    "playwright": "1.65.3",
+    "python": "3.12.14",
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "chrome_flags": [
+      "--disable-background-timer-throttling",
+      "--disable-backgrounding-occluded-windows",
+      "--disable-renderer-backgrounding"
+    ],
+    "gpu": {
+      "vendor": "Google Inc. (Apple)",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+  },
+  "cold_load": {
+    "context": "fresh browser context (empty cache), desktop diagnostic page at the painting aspect",
+    "ready_seconds_wall": 0.54,
+    "viewer_load_ms": 406,
+    "resource_timing_same_origin": {
+      "count": 21,
+      "transfer_bytes": 2642834,
+      "navigation": {
+        "transferSize": 7726,
+        "encodedBodySize": 7426,
+        "domContentLoadedMs": 43,
+        "loadMs": 61
+      },
+      "resources": [
+        {
+          "name": "http://127.0.0.1:55276/fonts/baskervville-latin-400.woff2",
+          "type": "link",
+          "transferSize": 19052,
+          "encodedBodySize": 18752,
+          "decodedBodySize": 18752,
+          "durationMs": 6
+        },
+        {
+          "name": "http://127.0.0.1:55276/assets/index-ep-yjzvz.css",
+          "type": "link",
+          "transferSize": 18890,
+          "encodedBodySize": 18590,
+          "decodedBodySize": 18590,
+          "durationMs": 6
+        },
+        {
+          "name": "http://127.0.0.1:55276/assets/index-Dq1odKKL.js",
+          "type": "script",
+          "transferSize": 21380,
+          "encodedBodySize": 21080,
+          "decodedBodySize": 21080,
+          "durationMs": 11
+        },
+        {
+          "name": "http://127.0.0.1:55276/fonts/instrument-sans-latin-400.woff2",
+          "type": "css",
+          "transferSize": 17552,
+          "encodedBodySize": 17252,
+          "decodedBodySize": 17252,
+          "durationMs": 20
+        },
+        {
+          "name": "http://127.0.0.1:55276/fonts/baskervville-italic-latin-400.woff2",
+          "type": "css",
+          "transferSize": 20188,
+          "encodedBodySize": 19888,
+          "decodedBodySize": 19888,
+          "durationMs": 21
+        },
+        {
+          "name": "http://127.0.0.1:55276/fonts/instrument-sans-latin-600.woff2",
+          "type": "css",
+          "transferSize": 18088,
+          "encodedBodySize": 17788,
+          "decodedBodySize": 17788,
+          "durationMs": 21
+        },
+        {
+          "name": "http://127.0.0.1:55276/assets/three.core-BZT__aU3.js",
+          "type": "script",
+          "transferSize": 204386,
+          "encodedBodySize": 204086,
+          "decodedBodySize": 204086,
+          "durationMs": 11
+        },
+        {
+          "name": "http://127.0.0.1:55276/assets/viewer-CvsY69ST.js",
+          "type": "script",
+          "transferSize": 369279,
+          "encodedBodySize": 368979,
+          "decodedBodySize": 368979,
+          "durationMs": 17
+        },
+        {
+          "name": "http://127.0.0.1:55276/art/paris/thumb.webp",
+          "type": "img",
+          "transferSize": 58860,
+          "encodedBodySize": 58560,
+          "decodedBodySize": 58560,
+          "durationMs": 9
+        },
+        {
+          "name": "http://127.0.0.1:55276/art/bedroom/thumb.webp",
+          "type": "img",
+          "transferSize": 97490,
+          "encodedBodySize": 97190,
+          "decodedBodySize": 97190,
+          "durationMs": 15
+        },
+        {
+          "name": "http://127.0.0.1:55276/assets/review-CEorfTRw.js",
+          "type": "script",
+          "transferSize": 813,
+          "encodedBodySize": 513,
+          "decodedBodySize": 513,
+          "durationMs": 15
+        },
+        {
+          "name": "http://127.0.0.1:55276/art/giverny/original.jpg",
+          "type": "img",
+          "transferSize": 858556,
+          "encodedBodySize": 858256,
+          "decodedBodySize": 858256,
+          "durationMs": 16
+        },
+        {
+          "name": "http://127.0.0.1:55276/art/giverny/thumb.webp",
+          "type": "img",
+          "transferSize": 141304,
+          "encodedBodySize": 141004,
+          "decodedBodySize": 141004,
+          "durationMs": 18
+        },
+        {
+          "name": "http://127.0.0.1:55276/assets/giverny-BAFKC3pq.js",
+          "type": "script",
+          "transferSize": 36921,
+          "encodedBodySize": 36621,
+          "decodedBodySize": 36621,
+          "durationMs": 2
+        },
+        {
+          "name": "http://127.0.0.1:55276/favicon.svg",
+          "type": "other",
+          "transferSize": 649,
+          "encodedBodySize": 349,
+          "decodedBodySize": 349,
+          "durationMs": 2
+        },
+        {
+          "name": "http://127.0.0.1:55276/assets/plate-DhbsIpyQ.webp",
+          "type": "img",
+          "transferSize": 157332,
+          "encodedBodySize": 157032,
+          "decodedBodySize": 157032,
+          "durationMs": 7
+        },
+        {
+          "name": "http://127.0.0.1:55276/assets/water-DKpNSl96.webp",
+          "type": "img",
+          "transferSize": 360884,
+          "encodedBodySize": 360584,
+          "decodedBodySize": 360584,
+          "durationMs": 7
+        },
+        {
+          "name": "http://127.0.0.1:55276/assets/bridge-BXGSOIxb.webp",
+          "type": "img",
+          "transferSize": 54958,
+          "encodedBodySize": 54658,
+          "decodedBodySize": 54658,
+          "durationMs": 5
+        },
+        {
+          "name": "http://127.0.0.1:55276/assets/leaves-NYNSL8_0.webp",
+          "type": "img",
+          "transferSize": 98598,
+          "encodedBodySize": 98298,
+          "decodedBodySize": 98298,
+          "durationMs": 5
+        },
+        {
+          "name": "http://127.0.0.1:55276/assets/brush-_mjiRRqQ.jpg",
+          "type": "img",
+          "transferSize": 79928,
+          "encodedBodySize": 79628,
+          "decodedBodySize": 79628,
+          "durationMs": 7
+        }
+      ]
+    },
+    "cross_origin_requests": [],
+    "server_bytes_total": 2636534,
+    "server_requests": [
+      {
+        "path": "/?world=giverny&review=1",
+        "status": 200,
+        "bytes": 7426
+      },
+      {
+        "path": "/fonts/baskervville-latin-400.woff2",
+        "status": 200,
+        "bytes": 18752
+      },
+      {
+        "path": "/assets/index-ep-yjzvz.css",
+        "status": 200,
+        "bytes": 18590
+      },
+      {
+        "path": "/assets/index-Dq1odKKL.js",
+        "status": 200,
+        "bytes": 21080
+      },
+      {
+        "path": "/fonts/instrument-sans-latin-400.woff2",
+        "status": 200,
+        "bytes": 17252
+      },
+      {
+        "path": "/fonts/instrument-sans-latin-600.woff2",
+        "status": 200,
+        "bytes": 17788
+      },
+      {
+        "path": "/fonts/baskervville-italic-latin-400.woff2",
+        "status": 200,
+        "bytes": 19888
+      },
+      {
+        "path": "/art/paris/thumb.webp",
+        "status": 200,
+        "bytes": 58560
+      },
+      {
+        "path": "/assets/three.core-BZT__aU3.js",
+        "status": 200,
+        "bytes": 204086
+      },
+      {
+        "path": "/assets/review-CEorfTRw.js",
+        "status": 200,
+        "bytes": 513
+      },
+      {
+        "path": "/art/bedroom/thumb.webp",
+        "status": 200,
+        "bytes": 97190
+      },
+      {
+        "path": "/assets/viewer-CvsY69ST.js",
+        "status": 200,
+        "bytes": 368979
+      },
+      {
+        "path": "/art/giverny/original.jpg",
+        "status": 200,
+        "bytes": 858256
+      },
+      {
+        "path": "/art/giverny/thumb.webp",
+        "status": 200,
+        "bytes": 141004
+      },
+      {
+        "path": "/assets/giverny-BAFKC3pq.js",
+        "status": 200,
+        "bytes": 36621
+      },
+      {
+        "path": "/favicon.svg",
+        "status": 200,
+        "bytes": 349
+      },
+      {
+        "path": "/assets/leaves-NYNSL8_0.webp",
+        "status": 200,
+        "bytes": 98298
+      },
+      {
+        "path": "/assets/bridge-BXGSOIxb.webp",
+        "status": 200,
+        "bytes": 54658
+      },
+      {
+        "path": "/assets/plate-DhbsIpyQ.webp",
+        "status": 200,
+        "bytes": 157032
+      },
+      {
+        "path": "/assets/water-DKpNSl96.webp",
+        "status": 200,
+        "bytes": 360584
+      },
+      {
+        "path": "/assets/brush-_mjiRRqQ.jpg",
+        "status": 200,
+        "bytes": 79628
+      }
+    ]
+  },
+  "identity": {
+    "checked": true,
+    "anchor_ids": [
+      "iris",
+      "left-post",
+      "near-pad",
+      "rail-crown",
+      "right-post"
+    ],
+    "landmark_names": [
+      "iris",
+      "left-post",
+      "near-pad",
+      "rail-crown",
+      "right-post"
+    ],
+    "shared": [
+      "iris",
+      "left-post",
+      "near-pad",
+      "rail-crown",
+      "right-post"
+    ],
+    "start_aspect": 1.2403100775193798,
+    "start_aspect_vs_painting": 0.0
+  },
+  "page_overlays_diagnostic": [
+    {
+      "selector": ".hud",
+      "present": true,
+      "shown": true,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        1600,
+        1290
+      ]
+    },
+    {
+      "selector": "#stage-status",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#stage-poster",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": ".stage-poster",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#source",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#joystick",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#controls-help",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#open-compare",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "[data-reset]",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "dialog[open]",
+      "present": false
+    }
+  ],
+  "clean_capture": {
+    "method": "WebGL canvas read in the same task as an in-place re-render (setLook with the pose just read, which rounds yaw/pitch to 0.001 degree); no screenshot of the page",
+    "why": "page overlays (HUD, pad, caption, original thumbnail) cannot appear in these images",
+    "viewport_css": [
+      1600,
+      1290
+    ],
+    "device_pixel_ratio": 1
+  },
+  "start_reading": {
+    "status": "ready",
+    "error": null,
+    "position": [
+      0,
+      1.5,
+      0
+    ],
+    "yaw": 0,
+    "pitch": -10.702,
+    "fov": 34.302,
+    "eyeHeight": 1.5,
+    "ground": {
+      "y": 0,
+      "canStand": true
+    },
+    "start": {
+      "position": [
+        0,
+        1.5,
+        0
+      ],
+      "yaw": 0,
+      "pitch": -10.702392806389906,
+      "fov": 34.30175334319102,
+      "aspect": 1.2403100775193798
+    },
+    "canvas": {
+      "cssWidth": 1600,
+      "cssHeight": 1290,
+      "pixelWidth": 1600,
+      "pixelHeight": 1290,
+      "pixelRatio": 1,
+      "aspect": 1.2403
+    },
+    "landmarks": [
+      {
+        "name": "rail-crown",
+        "world": [
+          0.0647,
+          2.3718,
+          -10
+        ],
+        "uv": [
+          0.5087,
+          0.0451
+        ],
+        "frameUv": [
+          0.5087,
+          0.0451
+        ],
+        "inFront": true,
+        "onCanvas": true
+      },
+      {
+        "name": "left-post",
+        "world": [
+          -3.104,
+          0.905,
+          -10
+        ],
+        "uv": [
+          0.092,
+          0.2925
+        ],
+        "frameUv": [
+          0.092,
+          0.2925
+        ],
+        "inFront": true,
+        "onCanvas": true
+      },
+      {
+        "name": "right-post",
+        "world": [
+          2.428,
+          1.0494,
+          -10
+        ],
+        "uv": [
+          0.82,
+          0.2688
+        ],
+        "frameUv": [
+          0.82,
+          0.2688
+        ],
+        "inFront": true,
+        "onCanvas": true
+      },
+      {
+        "name": "near-pad",
+        "world": [
+          0.2705,
+          -0.288,
+          -3.6276
+        ],
+        "uv": [
+          0.5907,
+          0.9504
+        ],
+        "frameUv": [
+          0.5907,
+          0.9504
+        ],
+        "inFront": true,
+        "onCanvas": true
+      },
+      {
+        "name": "iris",
+        "world": [
+          3.4694,
+          0.4904,
+          -13.3
+        ],
+        "uv": [
+          0.8419,
+          0.3194
+        ],
+        "frameUv": [
+          0.8419,
+          0.3194
+        ],
+        "inFront": true,
+        "onCanvas": true
+      }
+    ],
+    "renderer": {
+      "drawCalls": 28,
+      "trianglesDrawn": 294625,
+      "geometries": 25,
+      "textures": 9,
+      "programs": 11
+    },
+    "scene": {
+      "objects": 41,
+      "meshes": 29,
+      "instancedMeshes": 18,
+      "triangles": 294705,
+      "materials": 13,
+      "textures": 7,
+      "lights": {
+        "HemisphereLight": 1,
+        "DirectionalLight": 1
+      },
+      "shadowCastingLights": 1,
+      "shadowCastingMeshes": 16,
+      "fog": {
+        "type": "FogExp2",
+        "color": "#b3c79e",
+        "density": 0.011
+      },
+      "background": "#b3c79e",
+      "bounds": {
+        "min": [
+          -90,
+          -90,
+          -90
+        ],
+        "max": [
+          90,
+          90,
+          90
+        ]
+      }
+    },
+    "frames": {
+      "frames": 55,
+      "sampleSize": 54,
+      "fps": 61.1,
+      "intervalMs": {
+        "mean": 16.36,
+        "p50": 16.7,
+        "p95": 16.7,
+        "max": 16.8
+      },
+      "renderCpuMs": {
+        "mean": 0.23,
+        "p50": 0.2,
+        "p95": 0.3,
+        "max": 0.4
+      },
+      "longFrames": 0
+    },
+    "loadMs": 406
+  },
+  "directions": {
+    "front": {
+      "file": "dir-front.jpg",
+      "pixels": [
+        1600,
+        1290
+      ],
+      "bytes": 528217,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": 0.0,
+      "requested": {
+        "yaw": 0,
+        "pitch": -10.702392806389906
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.5,
+          0
+        ],
+        "yaw": 0,
+        "pitch": -10.702,
+        "fov": 34.302,
+        "eyeHeight": 1.5,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        1600,
+        1290
+      ],
+      "renderer": {
+        "drawCalls": 28,
+        "trianglesDrawn": 294625,
+        "geometries": 25,
+        "textures": 9,
+        "programs": 11
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.5,
+          0
+        ],
+        "yaw": 0,
+        "pitch": -10.702,
+        "fov": 34.302,
+        "eyeHeight": 1.5,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "start": {
+          "position": [
+            0,
+            1.5,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -10.702392806389906,
+          "fov": 34.30175334319102,
+          "aspect": 1.2403100775193798
+        },
+        "canvas": {
+          "cssWidth": 1600,
+          "cssHeight": 1290,
+          "pixelWidth": 1600,
+          "pixelHeight": 1290,
+          "pixelRatio": 1,
+          "aspect": 1.2403
+        },
+        "landmarks": [
+          {
+            "name": "rail-crown",
+            "world": [
+              0.0647,
+              2.3718,
+              -10
+            ],
+            "uv": [
+              0.5087,
+              0.0451
+            ],
+            "frameUv": [
+              0.5087,
+              0.0451
+            ],
+            "inFront": true,
+            "onCanvas": true
+          },
+          {
+            "name": "left-post",
+            "world": [
+              -3.104,
+              0.905,
+              -10
+            ],
+            "uv": [
+              0.092,
+              0.2925
+            ],
+            "frameUv": [
+              0.092,
+              0.2925
+            ],
+            "inFront": true,
+            "onCanvas": true
+          },
+          {
+            "name": "right-post",
+            "world": [
+              2.428,
+              1.0494,
+              -10
+            ],
+            "uv": [
+              0.82,
+              0.2688
+            ],
+            "frameUv": [
+              0.82,
+              0.2688
+            ],
+            "inFront": true,
+            "onCanvas": true
+          },
+          {
+            "name": "near-pad",
+            "world": [
+              0.2705,
+              -0.288,
+              -3.6276
+            ],
+            "uv": [
+              0.5907,
+              0.9504
+            ],
+            "frameUv": [
+              0.5907,
+              0.9504
+            ],
+            "inFront": true,
+            "onCanvas": true
+          },
+          {
+            "name": "iris",
+            "world": [
+              3.4694,
+              0.4904,
+              -13.3
+            ],
+            "uv": [
+              0.8419,
+              0.3194
+            ],
+            "frameUv": [
+              0.8419,
+              0.3194
+            ],
+            "inFront": true,
+            "onCanvas": true
+          }
+        ],
+        "renderer": {
+          "drawCalls": 28,
+          "trianglesDrawn": 294625,
+          "geometries": 25,
+          "textures": 9,
+          "programs": 11
+        },
+        "scene": {
+          "objects": 41,
+          "meshes": 29,
+          "instancedMeshes": 18,
+          "triangles": 294705,
+          "materials": 13,
+          "textures": 7,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 16,
+          "fog": {
+            "type": "FogExp2",
+            "color": "#b3c79e",
+            "density": 0.011
+          },
+          "background": "#b3c79e",
+          "bounds": {
+            "min": [
+              -90,
+              -90,
+              -90
+            ],
+            "max": [
+              90,
+              90,
+              90
+            ]
+          }
+        },
+        "frames": {
+          "frames": 73,
+          "sampleSize": 72,
+          "fps": 60.9,
+          "intervalMs": {
+            "mean": 16.43,
+            "p50": 16.7,
+            "p95": 16.7,
+            "max": 16.8
+          },
+          "renderCpuMs": {
+            "mean": 0.23,
+            "p50": 0.2,
+            "p95": 0.3,
+            "max": 0.4
+          },
+          "longFrames": 0
+        },
+        "loadMs": 406
+      }
+    },
+    "left": {
+      "file": "dir-left.jpg",
+      "pixels": [
+        1600,
+        1290
+      ],
+      "bytes": 449738,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": 0.0,
+      "requested": {
+        "yaw": 90,
+        "pitch": -10.702392806389906
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.5,
+          0
+        ],
+        "yaw": 90,
+        "pitch": -10.702,
+        "fov": 34.302,
+        "eyeHeight": 1.5,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        1600,
+        1290
+      ],
+      "renderer": {
+        "drawCalls": 25,
+        "trianglesDrawn": 289092,
+        "geometries": 25,
+        "textures": 9,
+        "programs": 11
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.5,
+          0
+        ],
+        "yaw": 90,
+        "pitch": -10.702,
+        "fov": 34.302,
+        "eyeHeight": 1.5,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "start": {
+          "position": [
+            0,
+            1.5,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -10.702392806389906,
+          "fov": 34.30175334319102,
+          "aspect": 1.2403100775193798
+        },
+        "canvas": {
+          "cssWidth": 1600,
+          "cssHeight": 1290,
+          "pixelWidth": 1600,
+          "pixelHeight": 1290,
+          "pixelRatio": 1,
+          "aspect": 1.2403
+        },
+        "landmarks": [
+          {
+            "name": "rail-crown",
+            "world": [
+              0.0647,
+              2.3718,
+              -10
+            ],
+            "uv": [
+              -57.433,
+              6.5693
+            ],
+            "frameUv": [
+              -57.433,
+              6.5693
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "left-post",
+            "world": [
+              -3.104,
+              0.905,
+              -10
+            ],
+            "uv": [
+              4.633,
+              0.5042
+            ],
+            "frameUv": [
+              4.633,
+              0.5042
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "right-post",
+            "world": [
+              2.428,
+              1.0494,
+              -10
+            ],
+            "uv": [
+              -5.1742,
+              -0.1289
+            ],
+            "frameUv": [
+              -5.1742,
+              -0.1289
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "near-pad",
+            "world": [
+              0.2705,
+              -0.288,
+              -3.6276
+            ],
+            "uv": [
+              72.0267,
+              44.6945
+            ],
+            "frameUv": [
+              72.0267,
+              44.6945
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "iris",
+            "world": [
+              3.4694,
+              0.4904,
+              -13.3
+            ],
+            "uv": [
+              -4.8927,
+              -0.3229
+            ],
+            "frameUv": [
+              -4.8927,
+              -0.3229
+            ],
+            "inFront": false,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 25,
+          "trianglesDrawn": 289092,
+          "geometries": 25,
+          "textures": 9,
+          "programs": 11
+        },
+        "scene": {
+          "objects": 41,
+          "meshes": 29,
+          "instancedMeshes": 18,
+          "triangles": 294705,
+          "materials": 13,
+          "textures": 7,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 16,
+          "fog": {
+            "type": "FogExp2",
+            "color": "#b3c79e",
+            "density": 0.011
+          },
+          "background": "#b3c79e",
+          "bounds": {
+            "min": [
+              -90,
+              -90,
+              -90
+            ],
+            "max": [
+              90,
+              90,
+              90
+            ]
+          }
+        },
+        "frames": {
+          "frames": 101,
+          "sampleSize": 100,
+          "fps": 59.4,
+          "intervalMs": {
+            "mean": 16.83,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 50
+          },
+          "renderCpuMs": {
+            "mean": 0.23,
+            "p50": 0.2,
+            "p95": 0.3,
+            "max": 0.4
+          },
+          "longFrames": 0
+        },
+        "loadMs": 406
+      }
+    },
+    "right": {
+      "file": "dir-right.jpg",
+      "pixels": [
+        1600,
+        1290
+      ],
+      "bytes": 386024,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": 0.0,
+      "requested": {
+        "yaw": -90,
+        "pitch": -10.702392806389906
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.5,
+          0
+        ],
+        "yaw": -90,
+        "pitch": -10.702,
+        "fov": 34.302,
+        "eyeHeight": 1.5,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        1600,
+        1290
+      ],
+      "renderer": {
+        "drawCalls": 25,
+        "trianglesDrawn": 289092,
+        "geometries": 25,
+        "textures": 9,
+        "programs": 11
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.5,
+          0
+        ],
+        "yaw": -90,
+        "pitch": -10.702,
+        "fov": 34.302,
+        "eyeHeight": 1.5,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "start": {
+          "position": [
+            0,
+            1.5,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -10.702392806389906,
+          "fov": 34.30175334319102,
+          "aspect": 1.2403100775193798
+        },
+        "canvas": {
+          "cssWidth": 1600,
+          "cssHeight": 1290,
+          "pixelWidth": 1600,
+          "pixelHeight": 1290,
+          "pixelRatio": 1,
+          "aspect": 1.2403
+        },
+        "landmarks": [
+          {
+            "name": "rail-crown",
+            "world": [
+              0.0647,
+              2.3718,
+              -10
+            ],
+            "uv": [
+              133.3481,
+              14.8136
+            ],
+            "frameUv": [
+              133.3481,
+              14.8136
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "left-post",
+            "world": [
+              -3.104,
+              0.905,
+              -10
+            ],
+            "uv": [
+              4.9438,
+              -0.1399
+            ],
+            "frameUv": [
+              4.9438,
+              -0.1399
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "right-post",
+            "world": [
+              2.428,
+              1.0494,
+              -10
+            ],
+            "uv": [
+              -4.7896,
+              0.4947
+            ],
+            "frameUv": [
+              -4.7896,
+              0.4947
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "near-pad",
+            "world": [
+              0.2705,
+              -0.288,
+              -3.6276
+            ],
+            "uv": [
+              -7.4264,
+              5.1253
+            ],
+            "frameUv": [
+              -7.4264,
+              5.1253
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "iris",
+            "world": [
+              3.4694,
+              0.4904,
+              -13.3
+            ],
+            "uv": [
+              -4.3305,
+              0.6567
+            ],
+            "frameUv": [
+              -4.3305,
+              0.6567
+            ],
+            "inFront": true,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 25,
+          "trianglesDrawn": 289092,
+          "geometries": 25,
+          "textures": 9,
+          "programs": 11
+        },
+        "scene": {
+          "objects": 41,
+          "meshes": 29,
+          "instancedMeshes": 18,
+          "triangles": 294705,
+          "materials": 13,
+          "textures": 7,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 16,
+          "fog": {
+            "type": "FogExp2",
+            "color": "#b3c79e",
+            "density": 0.011
+          },
+          "background": "#b3c79e",
+          "bounds": {
+            "min": [
+              -90,
+              -90,
+              -90
+            ],
+            "max": [
+              90,
+              90,
+              90
+            ]
+          }
+        },
+        "frames": {
+          "frames": 129,
+          "sampleSize": 128,
+          "fps": 58.2,
+          "intervalMs": {
+            "mean": 17.19,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 66.7
+          },
+          "renderCpuMs": {
+            "mean": 0.22,
+            "p50": 0.2,
+            "p95": 0.3,
+            "max": 0.4
+          },
+          "longFrames": 1
+        },
+        "loadMs": 406
+      }
+    },
+    "back": {
+      "file": "dir-back.jpg",
+      "pixels": [
+        1600,
+        1290
+      ],
+      "bytes": 473954,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": 0.0,
+      "requested": {
+        "yaw": 180,
+        "pitch": -10.702392806389906
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.5,
+          0
+        ],
+        "yaw": 180,
+        "pitch": -10.702,
+        "fov": 34.302,
+        "eyeHeight": 1.5,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        1600,
+        1290
+      ],
+      "renderer": {
+        "drawCalls": 25,
+        "trianglesDrawn": 289092,
+        "geometries": 25,
+        "textures": 9,
+        "programs": 11
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.5,
+          0
+        ],
+        "yaw": 180,
+        "pitch": -10.702,
+        "fov": 34.302,
+        "eyeHeight": 1.5,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "start": {
+          "position": [
+            0,
+            1.5,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -10.702392806389906,
+          "fov": 34.30175334319102,
+          "aspect": 1.2403100775193798
+        },
+        "canvas": {
+          "cssWidth": 1600,
+          "cssHeight": 1290,
+          "pixelWidth": 1600,
+          "pixelHeight": 1290,
+          "pixelRatio": 1,
+          "aspect": 1.2403
+        },
+        "landmarks": [
+          {
+            "name": "rail-crown",
+            "world": [
+              0.0647,
+              2.3718,
+              -10
+            ],
+            "uv": [
+              0.5085,
+              0.3377
+            ],
+            "frameUv": [
+              0.5085,
+              0.3377
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "left-post",
+            "world": [
+              -3.104,
+              0.905,
+              -10
+            ],
+            "uv": [
+              0.0827,
+              0.0928
+            ],
+            "frameUv": [
+              0.0827,
+              0.0928
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "right-post",
+            "world": [
+              2.428,
+              1.0494,
+              -10
+            ],
+            "uv": [
+              0.8255,
+              0.1175
+            ],
+            "frameUv": [
+              0.8255,
+              0.1175
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "near-pad",
+            "world": [
+              0.2705,
+              -0.288,
+              -3.6276
+            ],
+            "uv": [
+              0.6093,
+              -0.7182
+            ],
+            "frameUv": [
+              0.6093,
+              -0.7182
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "iris",
+            "world": [
+              3.4694,
+              0.4904,
+              -13.3
+            ],
+            "uv": [
+              0.8518,
+              0.0646
+            ],
+            "frameUv": [
+              0.8518,
+              0.0646
+            ],
+            "inFront": false,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 25,
+          "trianglesDrawn": 289092,
+          "geometries": 25,
+          "textures": 9,
+          "programs": 11
+        },
+        "scene": {
+          "objects": 41,
+          "meshes": 29,
+          "instancedMeshes": 18,
+          "triangles": 294705,
+          "materials": 13,
+          "textures": 7,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 16,
+          "fog": {
+            "type": "FogExp2",
+            "color": "#b3c79e",
+            "density": 0.011
+          },
+          "background": "#b3c79e",
+          "bounds": {
+            "min": [
+              -90,
+              -90,
+              -90
+            ],
+            "max": [
+              90,
+              90,
+              90
+            ]
+          }
+        },
+        "frames": {
+          "frames": 153,
+          "sampleSize": 152,
+          "fps": 57.7,
+          "intervalMs": {
+            "mean": 17.32,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 66.7
+          },
+          "renderCpuMs": {
+            "mean": 0.22,
+            "p50": 0.2,
+            "p95": 0.3,
+            "max": 0.4
+          },
+          "longFrames": 1
+        },
+        "loadMs": 406
+      }
+    },
+    "up": {
+      "file": "dir-up.jpg",
+      "pixels": [
+        1600,
+        1290
+      ],
+      "bytes": 196988,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": 0.0,
+      "requested": {
+        "yaw": 0,
+        "pitch": 62
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.5,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 62,
+        "fov": 34.302,
+        "eyeHeight": 1.5,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        1600,
+        1290
+      ],
+      "renderer": {
+        "drawCalls": 26,
+        "trianglesDrawn": 290584,
+        "geometries": 25,
+        "textures": 9,
+        "programs": 11
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.5,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 62,
+        "fov": 34.302,
+        "eyeHeight": 1.5,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "start": {
+          "position": [
+            0,
+            1.5,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -10.702392806389906,
+          "fov": 34.30175334319102,
+          "aspect": 1.2403100775193798
+        },
+        "canvas": {
+          "cssWidth": 1600,
+          "cssHeight": 1290,
+          "pixelWidth": 1600,
+          "pixelHeight": 1290,
+          "pixelRatio": 1,
+          "aspect": 1.2403
+        },
+        "landmarks": [
+          {
+            "name": "rail-crown",
+            "world": [
+              0.0647,
+              2.3718,
+              -10
+            ],
+            "uv": [
+              0.5155,
+              2.9965
+            ],
+            "frameUv": [
+              0.5155,
+              2.9965
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "left-post",
+            "world": [
+              -3.104,
+              0.905,
+              -10
+            ],
+            "uv": [
+              -0.4725,
+              4.0396
+            ],
+            "frameUv": [
+              -0.4725,
+              4.0396
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "right-post",
+            "world": [
+              2.428,
+              1.0494,
+              -10
+            ],
+            "uv": [
+              1.2381,
+              3.909
+            ],
+            "frameUv": [
+              1.2381,
+              3.909
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "near-pad",
+            "world": [
+              0.2705,
+              -0.288,
+              -3.6276
+            ],
+            "uv": [
+              3.3415,
+              53.1697
+            ],
+            "frameUv": [
+              3.3415,
+              53.1697
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "iris",
+            "world": [
+              3.4694,
+              0.4904,
+              -13.3
+            ],
+            "uv": [
+              1.3467,
+              4.198
+            ],
+            "frameUv": [
+              1.3467,
+              4.198
+            ],
+            "inFront": true,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 26,
+          "trianglesDrawn": 290584,
+          "geometries": 25,
+          "textures": 9,
+          "programs": 11
+        },
+        "scene": {
+          "objects": 41,
+          "meshes": 29,
+          "instancedMeshes": 18,
+          "triangles": 294705,
+          "materials": 13,
+          "textures": 7,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 16,
+          "fog": {
+            "type": "FogExp2",
+            "color": "#b3c79e",
+            "density": 0.011
+          },
+          "background": "#b3c79e",
+          "bounds": {
+            "min": [
+              -90,
+              -90,
+              -90
+            ],
+            "max": [
+              90,
+              90,
+              90
+            ]
+          }
+        },
+        "frames": {
+          "frames": 178,
+          "sampleSize": 177,
+          "fps": 57.4,
+          "intervalMs": {
+            "mean": 17.42,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 66.7
+          },
+          "renderCpuMs": {
+            "mean": 0.21,
+            "p50": 0.2,
+            "p95": 0.3,
+            "max": 0.4
+          },
+          "longFrames": 1
+        },
+        "loadMs": 406
+      }
+    },
+    "upper-connection": {
+      "file": "dir-upper-connection.jpg",
+      "pixels": [
+        1600,
+        1290
+      ],
+      "bytes": 321776,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": 0.0,
+      "requested": {
+        "yaw": 75,
+        "pitch": 58
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.5,
+          0
+        ],
+        "yaw": 75,
+        "pitch": 58,
+        "fov": 34.302,
+        "eyeHeight": 1.5,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        1600,
+        1290
+      ],
+      "renderer": {
+        "drawCalls": 25,
+        "trianglesDrawn": 289092,
+        "geometries": 25,
+        "textures": 9,
+        "programs": 11
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.5,
+          0
+        ],
+        "yaw": 75,
+        "pitch": 58,
+        "fov": 34.302,
+        "eyeHeight": 1.5,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "start": {
+          "position": [
+            0,
+            1.5,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -10.702392806389906,
+          "fov": 34.30175334319102,
+          "aspect": 1.2403100775193798
+        },
+        "canvas": {
+          "cssWidth": 1600,
+          "cssHeight": 1290,
+          "pixelWidth": 1600,
+          "pixelHeight": 1290,
+          "pixelRatio": 1,
+          "aspect": 1.2403
+        },
+        "landmarks": [
+          {
+            "name": "rail-crown",
+            "world": [
+              0.0647,
+              2.3718,
+              -10
+            ],
+            "uv": [
+              6.5831,
+              1.8099
+            ],
+            "frameUv": [
+              6.5831,
+              1.8099
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "left-post",
+            "world": [
+              -3.104,
+              0.905,
+              -10
+            ],
+            "uv": [
+              5.2105,
+              3.8336
+            ],
+            "frameUv": [
+              5.2105,
+              3.8336
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "right-post",
+            "world": [
+              2.428,
+              1.0494,
+              -10
+            ],
+            "uv": [
+              -52.5293,
+              -2.3438
+            ],
+            "frameUv": [
+              -52.5293,
+              -2.3438
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "near-pad",
+            "world": [
+              0.2705,
+              -0.288,
+              -3.6276
+            ],
+            "uv": [
+              -3.5343,
+              -1.6311
+            ],
+            "frameUv": [
+              -3.5343,
+              -1.6311
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "iris",
+            "world": [
+              3.4694,
+              0.4904,
+              -13.3
+            ],
+            "uv": [
+              -21.7217,
+              -0.7277
+            ],
+            "frameUv": [
+              -21.7217,
+              -0.7277
+            ],
+            "inFront": false,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 25,
+          "trianglesDrawn": 289092,
+          "geometries": 25,
+          "textures": 9,
+          "programs": 11
+        },
+        "scene": {
+          "objects": 41,
+          "meshes": 29,
+          "instancedMeshes": 18,
+          "triangles": 294705,
+          "materials": 13,
+          "textures": 7,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 16,
+          "fog": {
+            "type": "FogExp2",
+            "color": "#b3c79e",
+            "density": 0.011
+          },
+          "background": "#b3c79e",
+          "bounds": {
+            "min": [
+              -90,
+              -90,
+              -90
+            ],
+            "max": [
+              90,
+              90,
+              90
+            ]
+          }
+        },
+        "frames": {
+          "frames": 200,
+          "sampleSize": 199,
+          "fps": 57.7,
+          "intervalMs": {
+            "mean": 17.34,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 66.7
+          },
+          "renderCpuMs": {
+            "mean": 0.22,
+            "p50": 0.2,
+            "p95": 0.3,
+            "max": 0.7
+          },
+          "longFrames": 1
+        },
+        "loadMs": 406
+      }
+    },
+    "zenith": {
+      "file": "dir-zenith.jpg",
+      "pixels": [
+        1600,
+        1290
+      ],
+      "bytes": 249774,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": 0.0,
+      "requested": {
+        "yaw": 0,
+        "pitch": 84
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.5,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 84,
+        "fov": 34.302,
+        "eyeHeight": 1.5,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        1600,
+        1290
+      ],
+      "renderer": {
+        "drawCalls": 25,
+        "trianglesDrawn": 289092,
+        "geometries": 25,
+        "textures": 9,
+        "programs": 11
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.5,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 84,
+        "fov": 34.302,
+        "eyeHeight": 1.5,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "start": {
+          "position": [
+            0,
+            1.5,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -10.702392806389906,
+          "fov": 34.30175334319102,
+          "aspect": 1.2403100775193798
+        },
+        "canvas": {
+          "cssWidth": 1600,
+          "cssHeight": 1290,
+          "pixelWidth": 1600,
+          "pixelHeight": 1290,
+          "pixelRatio": 1,
+          "aspect": 1.2403
+        },
+        "landmarks": [
+          {
+            "name": "rail-crown",
+            "world": [
+              0.0647,
+              2.3718,
+              -10
+            ],
+            "uv": [
+              0.5442,
+              8.8485
+            ],
+            "frameUv": [
+              0.5442,
+              8.8485
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "left-post",
+            "world": [
+              -3.104,
+              0.905,
+              -10
+            ],
+            "uv": [
+              -8.4398,
+              36.2486
+            ],
+            "frameUv": [
+              -8.4398,
+              36.2486
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "right-post",
+            "world": [
+              2.428,
+              1.0494,
+              -10
+            ],
+            "uv": [
+              5.8113,
+              27.6111
+            ],
+            "frameUv": [
+              5.8113,
+              27.6111
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "near-pad",
+            "world": [
+              0.2705,
+              -0.288,
+              -3.6276
+            ],
+            "uv": [
+              0.2474,
+              -3.8944
+            ],
+            "frameUv": [
+              0.2474,
+              -3.8944
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "iris",
+            "world": [
+              3.4694,
+              0.4904,
+              -13.3
+            ],
+            "uv": [
+              12.237,
+              56.4433
+            ],
+            "frameUv": [
+              12.237,
+              56.4433
+            ],
+            "inFront": true,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 25,
+          "trianglesDrawn": 289092,
+          "geometries": 25,
+          "textures": 9,
+          "programs": 11
+        },
+        "scene": {
+          "objects": 41,
+          "meshes": 29,
+          "instancedMeshes": 18,
+          "triangles": 294705,
+          "materials": 13,
+          "textures": 7,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 16,
+          "fog": {
+            "type": "FogExp2",
+            "color": "#b3c79e",
+            "density": 0.011
+          },
+          "background": "#b3c79e",
+          "bounds": {
+            "min": [
+              -90,
+              -90,
+              -90
+            ],
+            "max": [
+              90,
+              90,
+              90
+            ]
+          }
+        },
+        "frames": {
+          "frames": 223,
+          "sampleSize": 222,
+          "fps": 57.4,
+          "intervalMs": {
+            "mean": 17.42,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 66.7
+          },
+          "renderCpuMs": {
+            "mean": 0.21,
+            "p50": 0.2,
+            "p95": 0.3,
+            "max": 0.7
+          },
+          "longFrames": 1
+        },
+        "loadMs": 406
+      }
+    }
+  },
+  "reset_after_directions": {
+    "pose": {
+      "position": [
+        0,
+        1.5,
+        0
+      ],
+      "yaw": 0,
+      "pitch": -10.702,
+      "fov": 34.302,
+      "eyeHeight": 1.5,
+      "ground": {
+        "y": 0,
+        "canStand": true
+      }
+    },
+    "position_delta_m": 0.0,
+    "yaw_delta_deg": 0,
+    "pitch_delta_deg": 0.0
+  },
+  "projection_front": {
+    "anchors_file": "references/giverny/anchors.json",
+    "painting_size": [
+      1600,
+      1290
+    ],
+    "camera": {
+      "position": [
+        0,
+        1.5,
+        0
+      ],
+      "target": [
+        0.0,
+        1.3142990850704006,
+        -0.9826063149574755
+      ],
+      "fov": 34.302,
+      "aspect": 1.2403
+    },
+    "landmarks": [
+      {
+        "id": "rail-crown",
+        "world": [
+          0.0647,
+          2.3718,
+          -10
+        ],
+        "viewer_uv": [
+          0.5087,
+          0.0451
+        ],
+        "viewer_frame_uv": [
+          0.5087,
+          0.0451
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.50875,
+          0.044961
+        ],
+        "source_pixel": [
+          814,
+          58
+        ],
+        "frame_error_uv": 0.00015,
+        "frame_error_painting_px": 0.2,
+        "upstream_canvas_uv": [
+          0.50875,
+          0.04507
+        ],
+        "upstream_vs_viewer_uv": 5e-05
+      },
+      {
+        "id": "left-post",
+        "world": [
+          -3.104,
+          0.905,
+          -10
+        ],
+        "viewer_uv": [
+          0.092,
+          0.2925
+        ],
+        "viewer_frame_uv": [
+          0.092,
+          0.2925
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.091875,
+          0.292248
+        ],
+        "source_pixel": [
+          147,
+          377
+        ],
+        "frame_error_uv": 0.00028,
+        "frame_error_painting_px": 0.4,
+        "upstream_canvas_uv": [
+          0.09195,
+          0.29254
+        ],
+        "upstream_vs_viewer_uv": 7e-05
+      },
+      {
+        "id": "right-post",
+        "world": [
+          2.428,
+          1.0494,
+          -10
+        ],
+        "viewer_uv": [
+          0.82,
+          0.2688
+        ],
+        "viewer_frame_uv": [
+          0.82,
+          0.2688
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.82,
+          0.268992
+        ],
+        "source_pixel": [
+          1312,
+          347
+        ],
+        "frame_error_uv": 0.00019,
+        "frame_error_painting_px": 0.2,
+        "upstream_canvas_uv": [
+          0.82005,
+          0.26878
+        ],
+        "upstream_vs_viewer_uv": 5e-05
+      },
+      {
+        "id": "near-pad",
+        "world": [
+          0.2705,
+          -0.288,
+          -3.6276
+        ],
+        "viewer_uv": [
+          0.5907,
+          0.9504
+        ],
+        "viewer_frame_uv": [
+          0.5907,
+          0.9504
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.590625,
+          0.955039
+        ],
+        "source_pixel": [
+          945,
+          1232
+        ],
+        "frame_error_uv": 0.00464,
+        "frame_error_painting_px": 6.0,
+        "upstream_canvas_uv": [
+          0.59068,
+          0.95041
+        ],
+        "upstream_vs_viewer_uv": 2e-05
+      },
+      {
+        "id": "iris",
+        "world": [
+          3.4694,
+          0.4904,
+          -13.3
+        ],
+        "viewer_uv": [
+          0.8419,
+          0.3194
+        ],
+        "viewer_frame_uv": [
+          0.8419,
+          0.3194
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.841875,
+          0.31938
+        ],
+        "source_pixel": [
+          1347,
+          412
+        ],
+        "frame_error_uv": 3e-05,
+        "frame_error_painting_px": 0.0,
+        "upstream_canvas_uv": [
+          0.84187,
+          0.31939
+        ],
+        "upstream_vs_viewer_uv": 3e-05
+      }
+    ],
+    "anchors_without_world_landmark": [],
+    "note": "frame_error compares frameUv (start.aspect frame) with the measured painting uv. Numbers only; composition is judged by looking at compare-front.jpg."
+  },
+  "frames_directions_viewer": {
+    "frames": 232,
+    "sampleSize": 231,
+    "fps": 57.3,
+    "intervalMs": {
+      "mean": 17.46,
+      "p50": 16.7,
+      "p95": 16.8,
+      "max": 66.7
+    },
+    "renderCpuMs": {
+      "mean": 0.21,
+      "p50": 0.2,
+      "p95": 0.3,
+      "max": 0.7
+    },
+    "longFrames": 1
+  },
+  "compare_front": {
+    "file": "evidence/giverny/capture/compare-front.jpg",
+    "size": [
+      2536,
+      1066
+    ],
+    "original_aspect": 1.24031,
+    "render_aspect": 1.24031,
+    "original_caption": "Claude Monet, The Japanese Footbridge (1899). National Gallery of Art, Washington, 1992.9.1."
+  },
+  "walk_video": {
+    "file": "walks.mp4",
+    "start_s": 0.72,
+    "duration_s": 25.11,
+    "bytes": 16114529,
+    "codec": "h264 (libx264 crf 27), no audio",
+    "source": "Playwright screencast recording (about 25 fps); use capture.json for frame timings"
+  },
+  "routes": [
+    {
+      "id": "route-1-east-bank",
+      "purpose": "From the painter's landing step right along the near bank path, then walk the east bank beside the iris margin with the pond on the left, and turn at the east bridgehead to look along the deck between the two rails (about 18 m). Reeds and the near rail should slide across the far willow curtain.",
+      "steps": [
+        {
+          "hold": [
+            "KeyD"
+          ],
+          "ms": 2500
+        },
+        {
+          "snapshot": "route-1-bank-corner"
+        },
+        {
+          "hold": [
+            "KeyW"
+          ],
+          "ms": 2000
+        },
+        {
+          "snapshot": "route-1-east-bank"
+        },
+        {
+          "hold": [
+            "KeyW"
+          ],
+          "ms": 2040
+        },
+        {
+          "hold": [
+            "KeyQ"
+          ],
+          "ms": 1000
+        },
+        {
+          "hold": [
+            "KeyW"
+          ],
+          "ms": 280
+        },
+        {
+          "wait": 400
+        },
+        {
+          "snapshot": "route-1-bridge-entry"
+        },
+        {
+          "wait": 500
+        }
+      ],
+      "input": "Real input from giverny.json: R reset, then hold KeyD 2500 ms; snapshot route-1-bank-corner; hold KeyW 2000 ms; snapshot route-1-east-bank; hold KeyW 2040 ms; hold KeyQ 1000 ms; hold KeyW 280 ms; stop 400 ms; snapshot route-1-bridge-entry; stop 500 ms",
+      "start_pose": {
+        "position": [
+          0,
+          1.5,
+          0
+        ],
+        "yaw": 0,
+        "pitch": -10.702,
+        "fov": 34.302,
+        "eyeHeight": 1.5,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "snapshots": [
+        {
+          "file": "route-1-bank-corner.jpg",
+          "pixels": [
+            1600,
+            1290
+          ],
+          "bytes": 486189,
+          "source": "webgl canvas",
+          "overlays_in_image": false,
+          "aspect_error_vs_painting": 0.0,
+          "pose": {
+            "position": [
+              6.7497,
+              1.5146,
+              0
+            ],
+            "yaw": 0,
+            "pitch": -10.702,
+            "fov": 34.302,
+            "eyeHeight": 1.5,
+            "ground": {
+              "y": 0.0144,
+              "canStand": true
+            }
+          },
+          "landmarks": [
+            {
+              "name": "rail-crown",
+              "world": [
+                0.0647,
+                2.3718,
+                -10
+              ],
+              "uv": [
+                -0.4033,
+                0.0476
+              ],
+              "frameUv": [
+                -0.4033,
+                0.0476
+              ],
+              "inFront": true,
+              "onCanvas": false
+            },
+            {
+              "name": "left-post",
+              "world": [
+                -3.104,
+                0.905,
+                -10
+              ],
+              "uv": [
+                -0.795,
+                0.2949
+              ],
+              "frameUv": [
+                -0.795,
+                0.2949
+              ],
+              "inFront": true,
+              "onCanvas": false
+            },
+            {
+              "name": "right-post",
+              "world": [
+                2.428,
+                1.0494,
+                -10
+              ],
+              "uv": [
+                -0.0695,
+                0.2712
+              ],
+              "frameUv": [
+                -0.0695,
+                0.2712
+              ],
+              "inFront": true,
+              "onCanvas": false
+            },
+            {
+              "name": "near-pad",
+              "world": [
+                0.2705,
+                -0.288,
+                -3.6276
+              ],
+              "uv": [
+                -1.6705,
+                0.9561
+              ],
+              "frameUv": [
+                -1.6705,
+                0.9561
+              ],
+              "inFront": true,
+              "onCanvas": false
+            },
+            {
+              "name": "iris",
+              "world": [
+                3.4694,
+                0.4904,
+                -13.3
+              ],
+              "uv": [
+                0.1768,
+                0.3212
+              ],
+              "frameUv": [
+                0.1768,
+                0.3212
+              ],
+              "inFront": true,
+              "onCanvas": true
+            }
+          ]
+        },
+        {
+          "file": "route-1-east-bank.jpg",
+          "pixels": [
+            1600,
+            1290
+          ],
+          "bytes": 438613,
+          "source": "webgl canvas",
+          "overlays_in_image": false,
+          "aspect_error_vs_painting": 0.0,
+          "pose": {
+            "position": [
+              6.7497,
+              1.4845,
+              -5.3997
+            ],
+            "yaw": 0,
+            "pitch": -10.702,
+            "fov": 34.302,
+            "eyeHeight": 1.5,
+            "ground": {
+              "y": -0.016,
+              "canStand": true
+            }
+          },
+          "landmarks": [
+            {
+              "name": "rail-crown",
+              "world": [
+                0.0647,
+                2.3718,
+                -10
+              ],
+              "uv": [
+                -1.5049,
+                -0.1421
+              ],
+              "frameUv": [
+                -1.5049,
+                -0.1421
+              ],
+              "inFront": true,
+              "onCanvas": false
+            },
+            {
+              "name": "left-post",
+              "world": [
+                -3.104,
+                0.905,
+                -10
+              ],
+              "uv": [
+                -2.2813,
+                0.4003
+              ],
+              "frameUv": [
+                -2.2813,
+                0.4003
+              ],
+              "inFront": true,
+              "onCanvas": false
+            },
+            {
+              "name": "right-post",
+              "world": [
+                2.428,
+                1.0494,
+                -10
+              ],
+              "uv": [
+                -0.7269,
+                0.3497
+              ],
+              "frameUv": [
+                -0.7269,
+                0.3497
+              ],
+              "inFront": true,
+              "onCanvas": false
+            },
+            {
+              "name": "near-pad",
+              "world": [
+                0.2705,
+                -0.288,
+                -3.6276
+              ],
+              "uv": [
+                6.4934,
+                -1.8758
+              ],
+              "frameUv": [
+                6.4934,
+                -1.8758
+              ],
+              "inFront": false,
+              "onCanvas": false
+            },
+            {
+              "name": "iris",
+              "world": [
+                3.4694,
+                0.4904,
+                -13.3
+              ],
+              "uv": [
+                -0.0392,
+                0.4001
+              ],
+              "frameUv": [
+                -0.0392,
+                0.4001
+              ],
+              "inFront": true,
+              "onCanvas": false
+            }
+          ]
+        },
+        {
+          "file": "route-1-bridge-entry.jpg",
+          "pixels": [
+            1600,
+            1290
+          ],
+          "bytes": 408252,
+          "source": "webgl canvas",
+          "overlays_in_image": false,
+          "aspect_error_vs_painting": 0.0,
+          "pose": {
+            "position": [
+              5.9848,
+              1.7079,
+              -10.9346
+            ],
+            "yaw": 89.991,
+            "pitch": -10.702,
+            "fov": 34.302,
+            "eyeHeight": 1.5,
+            "ground": {
+              "y": 0.208,
+              "canStand": true
+            }
+          },
+          "landmarks": [
+            {
+              "name": "rail-crown",
+              "world": [
+                0.0647,
+                2.3718,
+                -10
+              ],
+              "uv": [
+                0.2854,
+                0.0016
+              ],
+              "frameUv": [
+                0.2854,
+                0.0016
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "left-post",
+              "world": [
+                -3.104,
+                0.905,
+                -10
+              ],
+              "uv": [
+                0.3653,
+                0.3396
+              ],
+              "frameUv": [
+                0.3653,
+                0.3396
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "right-post",
+              "world": [
+                2.428,
+                1.0494,
+                -10
+              ],
+              "uv": [
+                0.1623,
+                0.494
+              ],
+              "frameUv": [
+                0.1623,
+                0.494
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "near-pad",
+              "world": [
+                0.2705,
+                -0.288,
+                -3.6276
+              ],
+              "uv": [
+                -1.0951,
+                0.7437
+              ],
+              "frameUv": [
+                -1.0951,
+                0.7437
+              ],
+              "inFront": true,
+              "onCanvas": false
+            },
+            {
+              "name": "iris",
+              "world": [
+                3.4694,
+                0.4904,
+                -13.3
+              ],
+              "uv": [
+                1.645,
+                0.9379
+              ],
+              "frameUv": [
+                1.645,
+                0.9379
+              ],
+              "inFront": true,
+              "onCanvas": false
+            }
+          ]
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "what": "hold KeyD 2500 ms",
+          "position": [
+            6.7497,
+            1.5146,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -10.702,
+          "can_stand": true,
+          "obstructed": false,
+          "moved_m": 6.75,
+          "expected_m": 6.75,
+          "ratio": 1.0
+        },
+        {
+          "step": 2,
+          "what": "hold KeyW 2000 ms",
+          "position": [
+            6.7497,
+            1.4846,
+            -5.3997
+          ],
+          "yaw": 0,
+          "pitch": -10.702,
+          "can_stand": true,
+          "obstructed": false,
+          "moved_m": 5.4,
+          "expected_m": 5.4,
+          "ratio": 1.0
+        },
+        {
+          "step": 4,
+          "what": "hold KeyW 2040 ms",
+          "position": [
+            6.7497,
+            1.6188,
+            -10.9345
+          ],
+          "yaw": 0,
+          "pitch": -10.702,
+          "can_stand": true,
+          "obstructed": false,
+          "moved_m": 5.535,
+          "expected_m": 5.508,
+          "ratio": 1.005
+        },
+        {
+          "step": 5,
+          "what": "hold KeyQ 1000 ms",
+          "position": [
+            6.7497,
+            1.6161,
+            -10.9345
+          ],
+          "yaw": 89.991,
+          "pitch": -10.702,
+          "can_stand": true,
+          "obstructed": false,
+          "moved_m": 0.0,
+          "expected_m": null,
+          "ratio": null
+        },
+        {
+          "step": 6,
+          "what": "hold KeyW 280 ms",
+          "position": [
+            5.9848,
+            1.691,
+            -10.9346
+          ],
+          "yaw": 89.991,
+          "pitch": -10.702,
+          "can_stand": true,
+          "obstructed": false,
+          "moved_m": 0.765,
+          "expected_m": 0.756,
+          "ratio": 1.012
+        }
+      ],
+      "obstructions": [],
+      "walk_seconds_wall": 9.23,
+      "end_pose": {
+        "position": [
+          5.9848,
+          1.708,
+          -10.9346
+        ],
+        "yaw": 89.991,
+        "pitch": -10.702,
+        "fov": 34.302,
+        "eyeHeight": 1.5,
+        "ground": {
+          "y": 0.208,
+          "canStand": true
+        }
+      },
+      "straight_line_m": 12.465,
+      "path_length_m": 18.449,
+      "frames_raf": {
+        "frames": 547,
+        "mean_ms": 16.88,
+        "fps": 59.2,
+        "p50_ms": 16.7,
+        "p95_ms": 16.8,
+        "p99_ms": 16.8,
+        "max_ms": 66.6,
+        "over_50ms": 1,
+        "over_100ms": 0
+      },
+      "frames_viewer": {
+        "frames": 637,
+        "sampleSize": 240,
+        "fps": 59.5,
+        "intervalMs": {
+          "mean": 16.81,
+          "p50": 16.7,
+          "p95": 16.8,
+          "max": 50
+        },
+        "renderCpuMs": {
+          "mean": 0.17,
+          "p50": 0.2,
+          "p95": 0.3,
+          "max": 0.3
+        },
+        "longFrames": 0
+      },
+      "endpoint": {
+        "file": "route-1-east-bank.jpg",
+        "pixels": [
+          1600,
+          1290
+        ],
+        "bytes": 408184,
+        "source": "webgl canvas",
+        "overlays_in_image": false,
+        "aspect_error_vs_painting": 0.0
+      },
+      "endpoint_landmarks": [
+        {
+          "name": "rail-crown",
+          "world": [
+            0.0647,
+            2.3718,
+            -10
+          ],
+          "uv": [
+            0.2854,
+            0.0016
+          ],
+          "frameUv": [
+            0.2854,
+            0.0016
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "left-post",
+          "world": [
+            -3.104,
+            0.905,
+            -10
+          ],
+          "uv": [
+            0.3653,
+            0.3396
+          ],
+          "frameUv": [
+            0.3653,
+            0.3396
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "right-post",
+          "world": [
+            2.428,
+            1.0494,
+            -10
+          ],
+          "uv": [
+            0.1623,
+            0.494
+          ],
+          "frameUv": [
+            0.1623,
+            0.494
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "near-pad",
+          "world": [
+            0.2705,
+            -0.288,
+            -3.6276
+          ],
+          "uv": [
+            -1.0951,
+            0.7437
+          ],
+          "frameUv": [
+            -1.0951,
+            0.7437
+          ],
+          "inFront": true,
+          "onCanvas": false
+        },
+        {
+          "name": "iris",
+          "world": [
+            3.4694,
+            0.4904,
+            -13.3
+          ],
+          "uv": [
+            1.645,
+            0.9379
+          ],
+          "frameUv": [
+            1.645,
+            0.9379
+          ],
+          "inFront": true,
+          "onCanvas": false
+        }
+      ],
+      "end_region": {
+        "centre": [
+          6.0,
+          -10.9
+        ],
+        "radius": 1.2,
+        "measured_xz": [
+          5.9848,
+          -10.9346
+        ],
+        "distance_m": 0.038,
+        "inside": true
+      },
+      "video_window_s": [
+        1.02,
+        11.1
+      ]
+    },
+    {
+      "id": "route-2-deck",
+      "purpose": "Take the opposite, west bank under the rose arch, climb the west bridgehead onto the boards, stop on the crown of the arch and turn to look back down the pond at the painter's bank from above the water (about 24 m, 1.3 m of climb).",
+      "steps": [
+        {
+          "hold": [
+            "KeyA"
+          ],
+          "ms": 2500
+        },
+        {
+          "hold": [
+            "KeyW"
+          ],
+          "ms": 4040
+        },
+        {
+          "hold": [
+            "KeyE"
+          ],
+          "ms": 1000
+        },
+        {
+          "snapshot": "route-2-west-bridgehead"
+        },
+        {
+          "hold": [
+            "KeyW"
+          ],
+          "ms": 2500
+        },
+        {
+          "hold": [
+            "KeyE"
+          ],
+          "ms": 1000
+        },
+        {
+          "wait": 400
+        },
+        {
+          "snapshot": "route-2-pond-from-deck"
+        },
+        {
+          "drag": [
+            0,
+            -60
+          ],
+          "ms": 500
+        },
+        {
+          "wait": 500
+        }
+      ],
+      "input": "Real input from giverny.json: R reset, then hold KeyA 2500 ms; hold KeyW 4040 ms; hold KeyE 1000 ms; snapshot route-2-west-bridgehead; hold KeyW 2500 ms; hold KeyE 1000 ms; stop 400 ms; snapshot route-2-pond-from-deck; mouse drag (+0, -60) px over 500 ms; stop 500 ms",
+      "start_pose": {
+        "position": [
+          0,
+          1.5,
+          0
+        ],
+        "yaw": 0,
+        "pitch": -10.702,
+        "fov": 34.302,
+        "eyeHeight": 1.5,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "snapshots": [
+        {
+          "file": "route-2-west-bridgehead.jpg",
+          "pixels": [
+            1600,
+            1290
+          ],
+          "bytes": 409046,
+          "source": "webgl canvas",
+          "overlays_in_image": false,
+          "aspect_error_vs_painting": 0.0,
+          "pose": {
+            "position": [
+              -6.7495,
+              1.6163,
+              -10.9345
+            ],
+            "yaw": -91.503,
+            "pitch": -10.702,
+            "fov": 34.302,
+            "eyeHeight": 1.5,
+            "ground": {
+              "y": 0.1163,
+              "canStand": true
+            }
+          },
+          "landmarks": [
+            {
+              "name": "rail-crown",
+              "world": [
+                0.0647,
+                2.3718,
+                -10
+              ],
+              "uv": [
+                0.65,
+                0.0044
+              ],
+              "frameUv": [
+                0.65,
+                0.0044
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "left-post",
+              "world": [
+                -3.104,
+                0.905,
+                -10
+              ],
+              "uv": [
+                0.7931,
+                0.5077
+              ],
+              "frameUv": [
+                0.7931,
+                0.5077
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "right-post",
+              "world": [
+                2.428,
+                1.0494,
+                -10
+              ],
+              "uv": [
+                0.5991,
+                0.296
+              ],
+              "frameUv": [
+                0.5991,
+                0.296
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "near-pad",
+              "world": [
+                0.2705,
+                -0.288,
+                -3.6276
+              ],
+              "uv": [
+                1.7505,
+                0.616
+              ],
+              "frameUv": [
+                1.7505,
+                0.616
+              ],
+              "inFront": true,
+              "onCanvas": false
+            },
+            {
+              "name": "iris",
+              "world": [
+                3.4694,
+                0.4904,
+                -13.3
+              ],
+              "uv": [
+                0.1624,
+                0.3761
+              ],
+              "frameUv": [
+                0.1624,
+                0.3761
+              ],
+              "inFront": true,
+              "onCanvas": true
+            }
+          ]
+        },
+        {
+          "file": "route-2-pond-from-deck.jpg",
+          "pixels": [
+            1600,
+            1290
+          ],
+          "bytes": 547900,
+          "source": "webgl canvas",
+          "overlays_in_image": false,
+          "aspect_error_vs_painting": 0.0,
+          "pose": {
+            "position": [
+              -0.0023,
+              2.777,
+              -10.7574
+            ],
+            "yaw": 178.497,
+            "pitch": -10.702,
+            "fov": 34.302,
+            "eyeHeight": 1.5,
+            "ground": {
+              "y": 1.277,
+              "canStand": true
+            }
+          },
+          "landmarks": [
+            {
+              "name": "rail-crown",
+              "world": [
+                0.0647,
+                2.3718,
+                -10
+              ],
+              "uv": [
+                0.3612,
+                1.011
+              ],
+              "frameUv": [
+                0.3612,
+                1.011
+              ],
+              "inFront": true,
+              "onCanvas": false
+            },
+            {
+              "name": "left-post",
+              "world": [
+                -3.104,
+                0.905,
+                -10
+              ],
+              "uv": [
+                3.9349,
+                2.8284
+              ],
+              "frameUv": [
+                3.9349,
+                2.8284
+              ],
+              "inFront": true,
+              "onCanvas": false
+            },
+            {
+              "name": "right-post",
+              "world": [
+                2.428,
+                1.0494,
+                -10
+              ],
+              "uv": [
+                -2.6925,
+                3.0362
+              ],
+              "frameUv": [
+                -2.6925,
+                3.0362
+              ],
+              "inFront": true,
+              "onCanvas": false
+            },
+            {
+              "name": "near-pad",
+              "world": [
+                0.2705,
+                -0.288,
+                -3.6276
+              ],
+              "uv": [
+                0.4206,
+                0.8618
+              ],
+              "frameUv": [
+                0.4206,
+                0.8618
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "iris",
+              "world": [
+                3.4694,
+                0.4904,
+                -13.3
+              ],
+              "uv": [
+                2.5562,
+                -1.5498
+              ],
+              "frameUv": [
+                2.5562,
+                -1.5498
+              ],
+              "inFront": false,
+              "onCanvas": false
+            }
+          ]
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "what": "hold KeyA 2500 ms",
+          "position": [
+            -6.7495,
+            1.4854,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -10.702,
+          "can_stand": true,
+          "obstructed": false,
+          "moved_m": 6.75,
+          "expected_m": 6.75,
+          "ratio": 1.0
+        },
+        {
+          "step": 1,
+          "what": "hold KeyW 4040 ms",
+          "position": [
+            -6.7495,
+            1.6137,
+            -10.9345
+          ],
+          "yaw": 0,
+          "pitch": -10.702,
+          "can_stand": true,
+          "obstructed": false,
+          "moved_m": 10.934,
+          "expected_m": 10.908,
+          "ratio": 1.002
+        },
+        {
+          "step": 2,
+          "what": "hold KeyE 1000 ms",
+          "position": [
+            -6.7495,
+            1.6163,
+            -10.9345
+          ],
+          "yaw": -91.503,
+          "pitch": -10.702,
+          "can_stand": true,
+          "obstructed": false,
+          "moved_m": 0.0,
+          "expected_m": null,
+          "ratio": null
+        },
+        {
+          "step": 4,
+          "what": "hold KeyW 2500 ms",
+          "position": [
+            -0.0023,
+            2.7744,
+            -10.7574
+          ],
+          "yaw": -91.503,
+          "pitch": -10.702,
+          "can_stand": true,
+          "obstructed": false,
+          "moved_m": 6.75,
+          "expected_m": 6.75,
+          "ratio": 1.0
+        },
+        {
+          "step": 5,
+          "what": "hold KeyE 1000 ms",
+          "position": [
+            -0.0023,
+            2.777,
+            -10.7574
+          ],
+          "yaw": 178.497,
+          "pitch": -10.702,
+          "can_stand": true,
+          "obstructed": false,
+          "moved_m": 0.0,
+          "expected_m": null,
+          "ratio": null
+        },
+        {
+          "step": 8,
+          "what": "mouse drag (+0, -60) px over 500 ms",
+          "position": [
+            -0.0023,
+            2.777,
+            -10.7574
+          ],
+          "yaw": 178.497,
+          "pitch": -24.202,
+          "can_stand": true,
+          "obstructed": false,
+          "moved_m": 0.0,
+          "expected_m": null,
+          "ratio": null
+        }
+      ],
+      "obstructions": [],
+      "walk_seconds_wall": 13.37,
+      "end_pose": {
+        "position": [
+          -0.0023,
+          2.777,
+          -10.7574
+        ],
+        "yaw": 178.497,
+        "pitch": -24.202,
+        "fov": 34.302,
+        "eyeHeight": 1.5,
+        "ground": {
+          "y": 1.277,
+          "canStand": true
+        }
+      },
+      "straight_line_m": 10.757,
+      "path_length_m": 24.434,
+      "frames_raf": {
+        "frames": 798,
+        "mean_ms": 16.75,
+        "fps": 59.7,
+        "p50_ms": 16.7,
+        "p95_ms": 16.7,
+        "p99_ms": 16.8,
+        "max_ms": 50.1,
+        "over_50ms": 1,
+        "over_100ms": 0
+      },
+      "frames_viewer": {
+        "frames": 1485,
+        "sampleSize": 240,
+        "fps": 59.5,
+        "intervalMs": {
+          "mean": 16.8,
+          "p50": 16.7,
+          "p95": 16.7,
+          "max": 50.1
+        },
+        "renderCpuMs": {
+          "mean": 0.16,
+          "p50": 0.2,
+          "p95": 0.2,
+          "max": 0.3
+        },
+        "longFrames": 1
+      },
+      "endpoint": {
+        "file": "route-2-deck.jpg",
+        "pixels": [
+          1600,
+          1290
+        ],
+        "bytes": 390919,
+        "source": "webgl canvas",
+        "overlays_in_image": false,
+        "aspect_error_vs_painting": 0.0
+      },
+      "endpoint_landmarks": [
+        {
+          "name": "rail-crown",
+          "world": [
+            0.0647,
+            2.3718,
+            -10
+          ],
+          "uv": [
+            0.3673,
+            0.6134
+          ],
+          "frameUv": [
+            0.3673,
+            0.6134
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "left-post",
+          "world": [
+            -3.104,
+            0.905,
+            -10
+          ],
+          "uv": [
+            3.1263,
+            1.9419
+          ],
+          "frameUv": [
+            3.1263,
+            1.9419
+          ],
+          "inFront": true,
+          "onCanvas": false
+        },
+        {
+          "name": "right-post",
+          "world": [
+            2.428,
+            1.0494,
+            -10
+          ],
+          "uv": [
+            -1.8864,
+            2.0607
+          ],
+          "frameUv": [
+            -1.8864,
+            2.0607
+          ],
+          "inFront": true,
+          "onCanvas": false
+        },
+        {
+          "name": "near-pad",
+          "world": [
+            0.2705,
+            -0.288,
+            -3.6276
+          ],
+          "uv": [
+            0.4225,
+            0.4742
+          ],
+          "frameUv": [
+            0.4225,
+            0.4742
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "iris",
+          "world": [
+            3.4694,
+            0.4904,
+            -13.3
+          ],
+          "uv": [
+            3.5372,
+            -3.0027
+          ],
+          "frameUv": [
+            3.5372,
+            -3.0027
+          ],
+          "inFront": false,
+          "onCanvas": false
+        }
+      ],
+      "end_region": {
+        "centre": [
+          0.0,
+          -10.9
+        ],
+        "radius": 1.0,
+        "measured_xz": [
+          -0.0023,
+          -10.7574
+        ],
+        "distance_m": 0.143,
+        "inside": true
+      },
+      "video_window_s": [
+        11.1,
+        25.33
+      ]
+    }
+  ],
+  "reached": {
+    "min_travel_m": 0.3,
+    "min_endpoint_separation_m": 0.3,
+    "floors_note": "defaults are the upstream validator floors (0.3 m); small rooms are not asked for more",
+    "endpoint_gap_m": {
+      "route-1-east-bank/route-2-deck": 6.084
+    }
+  },
+  "public_desktop": {
+    "label": "real public page, desktop Chrome, 1440x900 CSS, mouse and keyboard",
+    "url": "http://127.0.0.1:55276/?world=giverny",
+    "viewport": [
+      1440,
+      900
+    ],
+    "shots": {
+      "initial": {
+        "file": "public-desktop-initial.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 303250,
+        "source": "page screenshot",
+        "note": "Public page at load, before any input"
+      },
+      "walked": {
+        "file": "public-desktop-walked.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 284077,
+        "source": "page screenshot",
+        "note": "After real key holds W 900 ms and E 500 ms"
+      },
+      "compare": {
+        "file": "public-desktop-compare.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 194191,
+        "source": "page screenshot",
+        "note": "Compare dialog opened with the mouse"
+      },
+      "original": {
+        "file": "public-desktop-original.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 229655,
+        "source": "page screenshot",
+        "note": "Original inspector opened with the mouse"
+      },
+      "reset": {
+        "file": "public-desktop-reset.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 303284,
+        "source": "page screenshot",
+        "note": "After clicking Reset"
+      }
+    },
+    "review_api_absent_on_public_page": true,
+    "layout": {
+      "inner": [
+        1440,
+        900
+      ],
+      "document": [
+        1440,
+        900
+      ],
+      "hasTouchClass": false,
+      "pointerCoarse": false,
+      "title": "The Japanese Footbridge"
+    },
+    "difference_from_initial": {
+      "walked": 25.01,
+      "reset": 0.03
+    },
+    "has_touch_class_after_mouse_use": false
+  },
+  "mobile": {
+    "label": {
+      "emulated": true,
+      "real_device": false,
+      "method": "Desktop chrome with Playwright device emulation: 390x844 CSS viewport, DPR 3, touch, mobile user agent (Pixel 7 string). Touch via CDP Input.dispatchTouchEvent."
+    },
+    "url": "http://127.0.0.1:55276/?world=giverny",
+    "shots": {
+      "initial": {
+        "file": "mobile-emulated-initial.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 434039,
+        "source": "page screenshot",
+        "note": "Public page at load, before any input"
+      },
+      "joystick": {
+        "file": "mobile-emulated-joystick.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 432941,
+        "source": "page screenshot",
+        "note": "After holding the touch pad at [0, -0.85] of travel for 1600 ms"
+      },
+      "drag": {
+        "file": "mobile-emulated-drag.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 400555,
+        "source": "page screenshot",
+        "note": "After a one-finger touch drag of (-140, +0) CSS px on the stage"
+      },
+      "together": {
+        "file": "mobile-emulated-together.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 431192,
+        "source": "page screenshot",
+        "note": "Pad held with one finger while a second finger drags the opposite way"
+      },
+      "compare": {
+        "file": "mobile-emulated-compare.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 284954,
+        "source": "page screenshot",
+        "note": "Compare dialog opened by tapping Compare"
+      },
+      "original": {
+        "file": "mobile-emulated-original.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 410332,
+        "source": "page screenshot",
+        "note": "Original inspector opened by tapping the original thumbnail"
+      },
+      "reset": {
+        "file": "mobile-emulated-reset.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 434425,
+        "source": "page screenshot",
+        "note": "After tapping Reset"
+      }
+    },
+    "viewport": [
+      390,
+      844
+    ],
+    "device_scale_factor": 3,
+    "review_api_absent_on_public_page": true,
+    "layout": {
+      "inner": [
+        390,
+        844
+      ],
+      "document": [
+        390,
+        844
+      ],
+      "hasTouchClass": false,
+      "pointerCoarse": true,
+      "title": "The Japanese Footbridge"
+    },
+    "control_boxes_css_before_touch": {
+      "joystick": {
+        "x": 14.390625,
+        "y": 725.609375,
+        "width": 104,
+        "height": 104
+      },
+      "compare_open": {
+        "x": 211.015625,
+        "y": 70.65625,
+        "width": 90.859375,
+        "height": 44
+      },
+      "reset": {
+        "x": 309.875,
+        "y": 70.65625,
+        "width": 68.125,
+        "height": 44
+      },
+      "original_open": {
+        "x": 239.40625,
+        "y": 680.0625,
+        "width": 132.59375,
+        "height": 106.9375
+      }
+    },
+    "stage_box_css": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844
+    },
+    "joystick_visible": true,
+    "has_touch_class": false,
+    "look_start_css": [
+      253.5,
+      337.6
+    ],
+    "joystick_box_css": {
+      "x": 14.390625,
+      "y": 725.609375,
+      "width": 104,
+      "height": 104
+    },
+    "touch_frames": {
+      "label": "desktop Chrome touch emulation (CDP touch events), not a real device",
+      "method": "passive touch listeners + requestAnimationFrame; only intervals with a contact down at both ends",
+      "frames_total": 590,
+      "sample_count": 360,
+      "active_seconds": 6.0,
+      "mean_fps": 60.0,
+      "mean_ms": 16.67,
+      "p50_ms": 16.7,
+      "p95_ms": 16.7
+    },
+    "two_touch_proof": {
+      "method": "passive touch + pointer listeners in the page; every animation frame stamped with the number of live contacts",
+      "max_contacts_whole_run": 2,
+      "pointerdowns_whole_run": 9,
+      "window": "together",
+      "frames_in_window": 154,
+      "frames_with_two_contacts": 152,
+      "max_contacts_in_window": 2,
+      "distinct_pointer_ids": [
+        4,
+        5
+      ],
+      "pointer_types": [
+        "touch"
+      ],
+      "pointer_targets": [
+        "joystick",
+        "stage-view"
+      ],
+      "genuine_two_touch": true
+    },
+    "difference_from_initial": {
+      "joystick": 21.22,
+      "drag": 23.92,
+      "together": 22.86,
+      "reset": 0.12
+    },
+    "difference_note": "Mean absolute grey difference (0-255) against the initial screenshot; raw numbers, not a pass/fail threshold.",
+    "video": {
+      "file": "mobile.mp4",
+      "start_s": 0.77,
+      "duration_s": 10.04,
+      "bytes": 931966,
+      "codec": "h264 (libx264 crf 27), no audio",
+      "source": "Playwright screencast recording (about 25 fps); use capture.json for frame timings"
+    }
+  },
+  "mobile_readings": {
+    "label": "phone emulation on the diagnostic page; camera read after each real touch gesture",
+    "url": "http://127.0.0.1:55276/?world=giverny&review=1&joystick=1",
+    "stage_box_css": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844
+    },
+    "joystick_visible": true,
+    "has_touch_class": false,
+    "look_start_css": [
+      253.5,
+      337.6
+    ],
+    "joystick_box_css": {
+      "x": 14.390625,
+      "y": 725.609375,
+      "width": 104,
+      "height": 104
+    },
+    "two_touch_proof": {
+      "method": "passive touch + pointer listeners in the page; every animation frame stamped with the number of live contacts",
+      "max_contacts_whole_run": 2,
+      "pointerdowns_whole_run": 4,
+      "window": "together",
+      "frames_in_window": 233,
+      "frames_with_two_contacts": 229,
+      "max_contacts_in_window": 2,
+      "distinct_pointer_ids": [
+        4,
+        5
+      ],
+      "pointer_types": [
+        "touch"
+      ],
+      "pointer_targets": [
+        "joystick",
+        "stage-view"
+      ],
+      "genuine_two_touch": true
+    },
+    "poses": {
+      "start": {
+        "position": [
+          0,
+          1.5,
+          0
+        ],
+        "yaw": 0,
+        "pitch": -10.702,
+        "fov": 79.274,
+        "eyeHeight": 1.5,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "joystick": {
+        "position": [
+          0,
+          1.4971,
+          -0.9785
+        ],
+        "yaw": 0,
+        "pitch": -10.702,
+        "fov": 79.274,
+        "eyeHeight": 1.5,
+        "ground": {
+          "y": -0.0029,
+          "canStand": true
+        },
+        "note": "After holding the touch pad at [0, -0.85] of travel for 1600 ms"
+      },
+      "drag": {
+        "position": [
+          0,
+          1.4971,
+          -0.9785
+        ],
+        "yaw": -50.4,
+        "pitch": -10.702,
+        "fov": 79.274,
+        "eyeHeight": 1.5,
+        "ground": {
+          "y": -0.0029,
+          "canStand": true
+        },
+        "note": "After a one-finger touch drag of (-140, +0) CSS px on the stage"
+      },
+      "together": {
+        "position": [
+          3.1999,
+          1.5151,
+          -0.9977
+        ],
+        "yaw": 0,
+        "pitch": -10.702,
+        "fov": 79.274,
+        "eyeHeight": 1.5,
+        "ground": {
+          "y": 0.0151,
+          "canStand": true
+        },
+        "note": "Pad held with one finger while a second finger drags the opposite way"
+      }
+    },
+    "effects": {
+      "joystick_moved_m": 0.979,
+      "drag_turned_deg": 50.4,
+      "together_moved_m": 3.2,
+      "together_turned_deg": 50.4
+    },
+    "status": "done"
+  },
+  "finished": "2026-12-10T09:01:20+00:00",
+  "status": "complete",
+  "browser_errors": [],
+  "failures": [],
+  "files": [
+    "compare-front.jpg",
+    "dir-back.jpg",
+    "dir-front.jpg",
+    "dir-left.jpg",
+    "dir-right.jpg",
+    "dir-up.jpg",
+    "dir-upper-connection.jpg",
+    "dir-zenith.jpg",
+    "manifest.skeleton.json",
+    "mobile-emulated-compare.jpg",
+    "mobile-emulated-drag.jpg",
+    "mobile-emulated-initial.jpg",
+    "mobile-emulated-joystick.jpg",
+    "mobile-emulated-original.jpg",
+    "mobile-emulated-reset.jpg",
+    "mobile-emulated-together.jpg",
+    "mobile.mp4",
+    "public-desktop-compare.jpg",
+    "public-desktop-initial.jpg",
+    "public-desktop-original.jpg",
+    "public-desktop-reset.jpg",
+    "public-desktop-walked.jpg",
+    "route-1-bank-corner.jpg",
+    "route-1-bridge-entry.jpg",
+    "route-1-east-bank.jpg",
+    "route-2-deck.jpg",
+    "route-2-pond-from-deck.jpg",
+    "route-2-west-bridgehead.jpg",
+    "walks.mp4"
+  ],
+  "total_output_bytes": 27185975
+}

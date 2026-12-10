@@ -1,0 +1,223 @@
+{
+  "worlds": [
+    {
+      "id": "hiroshige",
+      "revision": "5892ad61c212130b985d439f30f1d52dc67447c7",
+      "status": "passed",
+      "sky_mode": "outdoor",
+      "issues": [],
+      "plan": {
+        "front": "Place the timber bridge on an oblique axis below an elevated observer, with a slim raft on the broad river and a dark, sloping far bank.",
+        "left": "The near rail opens onto the lookout stair. It descends to sheltered buildings and the Edo bridgehead.",
+        "right": "Continue the river under the same rain, with a low opposite shore and willows. The corner rail belongs to the lookout.",
+        "back": "Shelter the back of the platform with timber posts, roof eaves and a bench overlooking the town.",
+        "up": "Let the dark printed gradient deepen overhead. Fine rain and softened grey pigment continue across directions."
+      },
+      "hero_features": [
+        {
+          "feature": "Timber bridge and trestles",
+          "source_basis": "The print cuts across the lower half with railings, a pale deck and dark crossed supports.",
+          "implementation": "The cambered deck, parapets, crossbraces and piles share one physical bridge from bank to bank.",
+          "passed": true
+        },
+        {
+          "feature": "Umbrella carriers and capes",
+          "source_basis": "Dark parasols and yellow straw interrupt the silhouette of the wooden crossing.",
+          "implementation": "Separate people and umbrellas stand on the deck. The canopy ribs and garment profiles can be examined along the crossing.",
+          "passed": true
+        },
+        {
+          "feature": "Raft, distant shore and rain",
+          "source_basis": "A narrow raft crosses pale green water below a grey bank and diagonally streaked sky.",
+          "implementation": "A small physical raft and boatman stand offshore. Two families of fine rain strokes sit in the same space as the river and treeline.",
+          "passed": true
+        }
+      ],
+      "captures": [
+        {
+          "view": "front",
+          "file": "capture/dir-front.jpg",
+          "position": [
+            0,
+            12,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -13,
+          "viewport": [
+            1075,
+            1650
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The pale deck cuts upward across bands of indigo water, muted celadon and dark shore. Both dark parasols, the raft and the crossed trestles are visible."
+        },
+        {
+          "view": "left",
+          "file": "capture/dir-left.jpg",
+          "position": [
+            0,
+            12,
+            0
+          ],
+          "yaw": 90,
+          "pitch": -13,
+          "viewport": [
+            1075,
+            1650
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Looking left meets the descending stair, its twin handrails, timber houses and the open area at the bridgehead."
+        },
+        {
+          "view": "right",
+          "file": "capture/dir-right.jpg",
+          "position": [
+            0,
+            12,
+            0
+          ],
+          "yaw": -90,
+          "pitch": -13,
+          "viewport": [
+            1075,
+            1650
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The near platform rail stays in the foreground while the opposite shore and two green willows sit across the river."
+        },
+        {
+          "view": "back",
+          "file": "capture/dir-back.jpg",
+          "position": [
+            0,
+            12,
+            0
+          ],
+          "yaw": 180,
+          "pitch": -13,
+          "viewport": [
+            1075,
+            1650
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Eaves, a timber rail and the wet sheltered floor enclose the back of the lookout. A thin part of the distant bank remains visible through the opening."
+        },
+        {
+          "view": "up",
+          "file": "capture/dir-up.jpg",
+          "position": [
+            0,
+            12,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 62,
+          "viewport": [
+            1075,
+            1650
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Overhead, muted charcoal bands soften into an uneven field of storm pigment. The circular banding from the first pass is gone."
+        },
+        {
+          "view": "zenith",
+          "file": "capture/dir-zenith.jpg",
+          "position": [
+            0,
+            12,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 84,
+          "viewport": [
+            1075,
+            1650
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The almost vertical view holds a dark, gently mottled sky without a visible centre or join."
+        }
+      ],
+      "routes": [
+        {
+          "purpose": "Leave the lookout by its stair, cross the quay to the bridgehead and climb onto the cambered deck until the pair under the dark parasols is a few steps ahead.",
+          "input": "Real input from hiroshige.json: R reset, then hold KeyQ 1000 ms; hold KeyW 4900 ms; snapshot route-1-stair-foot; hold KeyE 1430 ms; hold KeyW 5500 ms; hold KeyE 200 ms; stop 350 ms; snapshot route-1-toward-parasols; hold KeyS 350 ms; hold KeyE 78 ms; mouse drag (+0, +36) px over 300 ms; stop 400 ms",
+          "start": [
+            0,
+            12,
+            0
+          ],
+          "end": [
+            -4.6773,
+            6.4951,
+            -11.0261
+          ],
+          "file": "capture/route-1-deck.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "I descended from the lookout, crossed the quay and entered the deck. The dark parasols grew larger, and the rails on either side carried the view beyond the walkers."
+        },
+        {
+          "purpose": "From the stair foot pass the waiting shelter, cross the quay upstream of the bridge, go down the timber boat ramp to the landing at the water and turn back to see the trestles and underside of the bridge across the river surface.",
+          "input": "Real input from hiroshige.json: R reset, then hold KeyQ 1000 ms; hold KeyW 4900 ms; hold KeyE 1100 ms; hold KeyW 7600 ms; snapshot route-2-ramp-head; hold KeyQ 470 ms; hold KeyW 4900 ms; hold KeyQ 2000 ms; hold KeyQ 390 ms; mouse drag (+0, +67) px over 400 ms; stop 400 ms; snapshot route-2-bridge-from-landing; stop 500 ms",
+          "start": [
+            0,
+            12,
+            0
+          ],
+          "end": [
+            -17.2134,
+            2.25,
+            -31.4086
+          ],
+          "file": "capture/route-2-landing.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "I walked past the shelter and down the ramp to the river. Turning from the landing exposed the row of wet piles and diagonal braces below the deck across the green water."
+        }
+      ],
+      "checks": {
+        "composition": {
+          "passed": true,
+          "note": "The full vertical crop retains the bridge diagonal, green river, narrow raft, dark bank and groups of travelers. The cartouches remain in the museum image."
+        },
+        "sky": {
+          "passed": true,
+          "note": "The high and nearly vertical views retain a subtle storm gradient and soft cloud pigment. The camera turn no longer exposes concentric rings."
+        },
+        "surroundings": {
+          "passed": true,
+          "note": "The inland stair, near-bank buildings and downriver shore belong to a continuous setting. From the lookout I could descend to either the bridge or the low river landing."
+        },
+        "hero_detail": {
+          "passed": true,
+          "note": "The deck has planks, rails, separate braces and real piles. Dark umbrella rims and individual clothing colours read from the bridgehead. These close figures are simpler than the original cutting of the woodblock."
+        },
+        "runtime": {
+          "passed": true,
+          "note": "Both route endpoints were reached using the keyboard and mouse. The diagnostic run reported zero browser errors and finite geometry for the bridge, people and river."
+        },
+        "mobile": {
+          "passed": true,
+          "note": "A real emulated pad gesture moved on the lookout. A drag brought the bridge lengthwise into view, and simultaneous contacts translated and turned the camera. Compare, the full source and Reset worked.",
+          "file": "capture/mobile-emulated-initial.jpg",
+          "viewport": [
+            390,
+            844
+          ]
+        },
+        "lighting": {
+          "passed": true,
+          "note": "The warm deck reads against the cooler crossbraces and blue near-water shadow from the lookout. At river level the underside stays muted and the piles meet the water with subdued blue contact marks.",
+          "file": "capture/dir-front.jpg",
+          "moved_file": "capture/route-2-landing.jpg"
+        }
+      }
+    }
+  ]
+}

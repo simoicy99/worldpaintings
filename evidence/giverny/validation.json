@@ -1,0 +1,18 @@
+{
+  "mode": "require-passed",
+  "upstream_checker": "vendor/painting-3d-world/scripts/validate-world-evidence.py",
+  "evidence_structure_valid": true,
+  "local_gates_valid": true,
+  "visual_judgment": "Human inspection required; these tools do not assess image content.",
+  "worlds": [
+    {
+      "id": "giverny",
+      "status": "passed",
+      "evidence_valid": true,
+      "local_gates_valid": true,
+      "lighting_passed": true
+    }
+  ],
+  "errors": [],
+  "local_errors": []
+}

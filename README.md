@@ -24,7 +24,7 @@ The Paris scene also uses Caillebotte’s [preparatory drawing](https://www.arti
 | **Original** or **Compare** | Enlarge the source or move a divider across the source and render |
 | **Gallery** or Escape from the world | Return to the collection |
 
-Each work’s [reference folder](references) holds the camera crop details, five marked points, three generated direction studies and an overhead plan. Its [evidence folder](evidence) holds the browser captures, two walked routes, the touch recording and a lighting observation made before and after moving.
+Each work’s [reference folder](references) holds the camera crop details, five marked points, three generated direction studies and an overhead plan. Its [evidence folder](evidence) holds the browser captures, two walked routes, the touch recording and a lighting observation made before and after moving. [Collection review, public checks and cost](evidence/collection/REVIEW.md).
 
 ## Run locally
 

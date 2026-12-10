@@ -30,9 +30,9 @@ The front column records Vermeer's canvas. Left, right and rear describe the thr
 - **Dark block under the leaf.** Read as a thicker lower wall (sill ledge), which also matches the left study.
 - **Second chair.** The right study puts it near a corner; it stands mid-wall at z=0.60 so the quarter-turn right contains it and both routes keep clear floor.
 - **Door and bench.** Door toward the window side, bench east of it, as the rear study; the bench is moved in so part of it shares the narrow frame.
-- **Light.** No real-time lights: window shade is baked into vertices and textures. Light patches are quiet and diffuse; the rear study's strong sun patch beside the door is not built because the same window cannot cast it.
+- **Light.** Baked shade follows the window side of the room. A soft patch reaches the plaster above the chair and a narrow wash falls beside the rear door. [Chair and wall](../../evidence/vermeer/capture/dir-right.jpg) · [Door and bench](../../evidence/vermeer/capture/dir-back.jpg).
 - **Woman's depth.** She stands at 2.45 m, behind the basin and at the table's rear-left corner, so skirt, basin and carpet do not intersect.
 
 ## Built counts
 
-Draw calls: 5 baked planes, 11 window lights, casement frame and pane, window wall, oak kit, skirting, and 6 paint meshes (table, basin, pitcher, chairs/cloth/box, map, woman) sharing one shader and the 1467 x 1650 canvas texture. Ten JPEG textures, about 0.85 MB transferred.
+The room contains 33 meshes, 16,578 triangles, 15 materials and 15 scene textures. At reset the browser drew 12,764 triangles in 23 calls. The glazed bays, Delft skirting and panelled oak entry continue around the player. The woman’s near forearm and white shoulder cloth show their facets at close range. [Geometry reading](../../evidence/vermeer/geometry.json) · [Approach to the basin](../../evidence/vermeer/capture/route-1-basin.jpg).

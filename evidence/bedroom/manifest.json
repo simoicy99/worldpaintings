@@ -1,0 +1,223 @@
+{
+  "worlds": [
+    {
+      "id": "bedroom",
+      "revision": "e3856d6886f662a8fffde3b38d0030c17d72bf58",
+      "status": "passed",
+      "sky_mode": "interior",
+      "issues": [],
+      "plan": {
+        "front": "Set the honey-coloured bed on the right of the Arles room. Keep the green shutters, two rush chairs, washstand and framed pictures on their measured sight lines.",
+        "left": "Continue the blue plaster wall past the side door and striped hanging towel.",
+        "right": "Continue along the side of the same bed to the pictures and the opposite door.",
+        "back": "Return the plank floor to a closed blue door, peg rail, hanging cloth and small stool.",
+        "up": "Close the upper walls with a cool painted ceiling and narrow dark molding. Use the green window as the principal source of diffuse daylight."
+      },
+      "hero_features": [
+        {
+          "feature": "Yellow bed and red cover",
+          "source_basis": "The nearly full-height footboard, two pale pillows and red cover occupy the right of the museum canvas.",
+          "implementation": "A paneled footboard, side rails, raised pillows and bedcover occupy one walkable room. A sidestep reveals their order.",
+          "passed": true
+        },
+        {
+          "feature": "Green shutters and washstand",
+          "source_basis": "The bright green window sits over blue vessels and a narrow wood table.",
+          "implementation": "The shutter leaves, water jug, basin and tabletop have their own surfaces. Their overlap changes from the aisle.",
+          "passed": true
+        },
+        {
+          "feature": "Skewed planks, chairs and wall pictures",
+          "source_basis": "Pink and mint floorboards draw the eye between two yellow chairs to the framed landscape.",
+          "implementation": "A continuous painted floor runs between the solid furniture. Framed pieces sit at angles on the walls.",
+          "passed": true
+        }
+      ],
+      "captures": [
+        {
+          "view": "front",
+          "file": "capture/dir-front.jpg",
+          "position": [
+            0,
+            1.25,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -17.382,
+          "viewport": [
+            1686,
+            1320
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The two light pillows now rise above the red blanket behind the large yellow footboard. Green shutters, the washstand and the two yellow chairs balance it on the left."
+        },
+        {
+          "view": "left",
+          "file": "capture/dir-left.jpg",
+          "position": [
+            0,
+            1.25,
+            0
+          ],
+          "yaw": 90,
+          "pitch": -17.382,
+          "viewport": [
+            1686,
+            1320
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The hanging striped towel stands off the violet wall. The door edge, skirting and floor enter near the bottom; the broad patch of plaster remains spare."
+        },
+        {
+          "view": "right",
+          "file": "capture/dir-right.jpg",
+          "position": [
+            0,
+            1.25,
+            0
+          ],
+          "yaw": -90,
+          "pitch": -17.382,
+          "viewport": [
+            1686,
+            1320
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Two crooked, pale-framed pictures hang above the narrow strip of skirting and floor. The wall has a cool blue cast."
+        },
+        {
+          "view": "back",
+          "file": "capture/dir-back.jpg",
+          "position": [
+            0,
+            1.25,
+            0
+          ],
+          "yaw": 180,
+          "pitch": -17.382,
+          "viewport": [
+            1686,
+            1320
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "A blue paneled door and a small ochre knob are visible beside a peg rail, hanging cloth and the near edge of a stool."
+        },
+        {
+          "view": "up",
+          "file": "capture/dir-up.jpg",
+          "position": [
+            0,
+            1.25,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 62,
+          "viewport": [
+            1686,
+            1320
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "A narrow run of molding links the bluish ceiling to the top of the wall. The strokes continue over the ceiling surface."
+        },
+        {
+          "view": "zenith",
+          "file": "capture/dir-zenith.jpg",
+          "position": [
+            0,
+            1.25,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 84,
+          "viewport": [
+            1686,
+            1320
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "A continuous cool, mottled ceiling fills the straight-up view."
+        }
+      ],
+      "routes": [
+        {
+          "purpose": "Walk up the open aisle between the near chair and the bed, sidestep left until the left wall's clearance stops you, then walk forward until the washstand stops you: jug, basin and bottles at arm's length under the green window, the left door and towel at your shoulder. The near chair and bedpost should slide past faster than the window.",
+          "input": "Real input from bedroom.json: R reset, then hold KeyA 150 ms; hold KeyW 420 ms; snapshot route-1-aisle-parallax; hold KeyW 430 ms; hold KeyA 560 ms; hold KeyW 330 ms; stop 350 ms; snapshot route-1-washstand; mouse drag (+0, +70) px over 600 ms; stop 500 ms",
+          "start": [
+            0,
+            1.25,
+            0
+          ],
+          "end": [
+            -1.4402,
+            1.25,
+            -2.6546
+          ],
+          "file": "capture/route-1-washstand.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "I passed between the chair and the bed toward the washstand. The jug, basin, towel and opened shutters grew larger and separated as I approached."
+        },
+        {
+          "purpose": "Pass the near bedpost and go on along the bed's side rail to the far chair, then turn left through the window, washstand and left door until the view looks back down the room: side rail and red cover on the left, the near chair from behind on the right, the entrance door and stool beyond.",
+          "input": "Real input from bedroom.json: R reset, then hold KeyA 110 ms; hold KeyW 1020 ms; stop 250 ms; snapshot route-2-beside-bed; hold KeyQ 1850 ms; stop 400 ms; snapshot route-2-turned-to-entrance; stop 500 ms",
+          "start": [
+            0,
+            1.25,
+            0
+          ],
+          "end": [
+            -0.27,
+            1.25,
+            -2.7451
+          ],
+          "file": "capture/route-2-bedpost.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "I passed the front bedpost and pillows, then turned toward the entry. The yellow chair, blue panel door and the long, clear strip of painted floor were visible together."
+        }
+      ],
+      "checks": {
+        "composition": {
+          "passed": true,
+          "note": "The fitted crop preserves the main yellow bed and red cover, green shutters and recessive plank floor. The drawn angles of the furniture and the two pale pillows remain legible at reset."
+        },
+        "sky": {
+          "passed": true,
+          "note": "This interior closes at a painted ceiling. The upward and near-vertical captures show a continuous surface with a dark boundary at the wall."
+        },
+        "surroundings": {
+          "passed": true,
+          "note": "The towel and pictures on the side walls agree with the furniture seen from the aisle. Turning from beside the bed brings the blue entrance and an open stretch of floor into view."
+        },
+        "hero_detail": {
+          "passed": true,
+          "note": "Both pillows are visible above the blanket, and a walk beside them reveals a bed with depth and a separate frame. At the washstand the window leaves, jug, bowl and table stand apart."
+        },
+        "runtime": {
+          "passed": true,
+          "note": "The normal-input walks reached separate points at the washstand and beside the bed. Geometry inspection found finite attributes, and the browser completed the capture without errors."
+        },
+        "mobile": {
+          "passed": true,
+          "note": "The forward pad gesture entered the open aisle. Drag turned toward the bed, then simultaneous pad and drag input moved back across the floor while turning. The source comparison and Reset both worked.",
+          "file": "capture/mobile-emulated-initial.jpg",
+          "viewport": [
+            390,
+            844
+          ]
+        },
+        "lighting": {
+          "passed": true,
+          "note": "The warm bedding and painted footboard stand out against the cool wall in the opening view. As the player approaches the green shutters, a softer shadow stays beneath the washstand and the blue vessels retain their shaded sides.",
+          "file": "capture/dir-front.jpg",
+          "moved_file": "capture/route-1-washstand.jpg"
+        }
+      }
+    }
+  ]
+}

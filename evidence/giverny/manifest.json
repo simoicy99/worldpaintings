@@ -1,0 +1,241 @@
+{
+  "worlds": [
+    {
+      "id": "giverny",
+      "revision": "aad22a431f617f0fc55c8746708db7cee577f1be",
+      "status": "passed",
+      "sky_mode": "canopy",
+      "issues": [],
+      "plan": {
+        "front": "Stand at the near edge of a planted pond south of the footbridge. Place pale pads in the foreground, reeds along the edges and the shallow turquoise arch against a screen of willows.",
+        "left": "A bank path runs around the west edge past irises and shrubs to one end of the bridge.",
+        "right": "The opposite bank connects to the other bridgehead through tall reeds, small flowering shrubs and the tree line.",
+        "back": "A dappled path leads inland to a green wicket gate, with low planting on both sides.",
+        "up": "Willow leaves and branches frame a bright opening above the pond. Diffuse daylight leaves the bridge underside cooler than its rail tops."
+      },
+      "hero_features": [
+        {
+          "feature": "Shallow arched bridge",
+          "source_basis": "The blue-green deck and its uprights span the upper third of the museum canvas.",
+          "implementation": "A continuous crowned deck joins two modeled bridgeheads. Posts, rails, planks and the underside remain visible from the bank and deck.",
+          "passed": true
+        },
+        {
+          "feature": "Layered water lilies",
+          "source_basis": "Pink, cream and pale green strokes form bands across the green water.",
+          "implementation": "Irregular painted pads and scattered blossoms sit on the water surface. Their spacing changes when moving along either bank.",
+          "passed": true
+        },
+        {
+          "feature": "Enclosed water garden",
+          "source_basis": "Willow foliage fills the background, and reflected foliage and a warm curved reflection appear in the lower pond.",
+          "implementation": "The banks carry reed and iris clumps, shrubs and a high canopy. Reflected colour is attached to the water.",
+          "passed": true
+        }
+      ],
+      "captures": [
+        {
+          "view": "front",
+          "file": "capture/dir-front.jpg",
+          "position": [
+            0,
+            1.5,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -10.702,
+          "viewport": [
+            1600,
+            1290
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The arch spans the width of the native crop above horizontal lily bands. The near pad and brown reflection sit along the lower edge. The bridge reads a little heavier than in the painting."
+        },
+        {
+          "view": "left",
+          "file": "capture/dir-left.jpg",
+          "position": [
+            0,
+            1.5,
+            0
+          ],
+          "yaw": 90,
+          "pitch": -10.702,
+          "viewport": [
+            1600,
+            1290
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The path bends past yellow iris strokes. Fine, broken greenery now shapes the two flowering shrubs along this side."
+        },
+        {
+          "view": "right",
+          "file": "capture/dir-right.jpg",
+          "position": [
+            0,
+            1.5,
+            0
+          ],
+          "yaw": -90,
+          "pitch": -10.702,
+          "viewport": [
+            1600,
+            1290
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "A trunk, shadow crossing the path and pointed leaves mark the opposite bank. The mass of reeds obscures most of the water from this position."
+        },
+        {
+          "view": "back",
+          "file": "capture/dir-back.jpg",
+          "position": [
+            0,
+            1.5,
+            0
+          ],
+          "yaw": 180,
+          "pitch": -10.702,
+          "viewport": [
+            1600,
+            1290
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The same path runs to a green wicket gate beneath a leafy arch. Patches of ochre light cross between the planted borders."
+        },
+        {
+          "view": "up",
+          "file": "capture/dir-up.jpg",
+          "position": [
+            0,
+            1.5,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 62,
+          "viewport": [
+            1600,
+            1290
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Pale daylight shows through a broad gap. Leaves and small dark twigs break its edge on two sides."
+        },
+        {
+          "view": "upper-connection",
+          "file": "capture/dir-upper-connection.jpg",
+          "position": [
+            0,
+            1.5,
+            0
+          ],
+          "yaw": 75,
+          "pitch": 58,
+          "viewport": [
+            1600,
+            1290
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "A gap between two crowns exposes the light sky. Individual leaf masses overlap the opening at several depths."
+        },
+        {
+          "view": "zenith",
+          "file": "capture/dir-zenith.jpg",
+          "position": [
+            0,
+            1.5,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 84,
+          "viewport": [
+            1600,
+            1290
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The almost vertical view has an irregular leafy boundary and pale sky beyond it. Individual canopy marks become angular at this distance."
+        }
+      ],
+      "routes": [
+        {
+          "purpose": "From the painter's landing step right along the near bank path, then walk the east bank beside the iris margin with the pond on the left, and turn at the east bridgehead to look along the deck between the two rails (about 18 m). Reeds and the near rail should slide across the far willow curtain.",
+          "input": "Real input from giverny.json: R reset, then hold KeyD 2500 ms; snapshot route-1-bank-corner; hold KeyW 2000 ms; snapshot route-1-east-bank; hold KeyW 2040 ms; hold KeyQ 1000 ms; hold KeyW 280 ms; stop 400 ms; snapshot route-1-bridge-entry; stop 500 ms",
+          "start": [
+            0,
+            1.5,
+            0
+          ],
+          "end": [
+            5.9848,
+            1.708,
+            -10.9346
+          ],
+          "file": "capture/route-1-east-bank.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "I followed the east bank, saw the rail against the reeds and turned at the bridgehead. The slatted deck rises through the two railings and meets the path."
+        },
+        {
+          "purpose": "Take the opposite, west bank under the rose arch, climb the west bridgehead onto the boards, stop on the crown of the arch and turn to look back down the pond at the painter's bank from above the water (about 24 m, 1.3 m of climb).",
+          "input": "Real input from giverny.json: R reset, then hold KeyA 2500 ms; hold KeyW 4040 ms; hold KeyE 1000 ms; snapshot route-2-west-bridgehead; hold KeyW 2500 ms; hold KeyE 1000 ms; stop 400 ms; snapshot route-2-pond-from-deck; mouse drag (+0, -60) px over 500 ms; stop 500 ms",
+          "start": [
+            0,
+            1.5,
+            0
+          ],
+          "end": [
+            -0.0023,
+            2.777,
+            -10.7574
+          ],
+          "file": "capture/route-2-deck.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "I followed the west bank, entered the opposite bridgehead and crossed to the crown. Looking over the foreground rail reveals the lilies, the near bank, the bench and the gate beyond."
+        }
+      ],
+      "checks": {
+        "composition": {
+          "passed": true,
+          "note": "In the full-canvas comparison the rail crown and both posts line up with the source. The low band of lily reflections and pink flowers makes the pond recognizable. The modeled bridge is thicker and more regular."
+        },
+        "sky": {
+          "passed": true,
+          "note": "The upward, overhead and canopy-edge captures show the same pale sky with irregular leaf boundaries. There is an open patch above the standing position."
+        },
+        "surroundings": {
+          "passed": true,
+          "note": "The left and right paths lead around the actual pond to opposite bridgeheads. The gate seen behind the starting spot is visible across the water from the deck."
+        },
+        "hero_detail": {
+          "passed": true,
+          "note": "Both sides of the arched deck, individual planks, upright posts, pointed reeds and small patterned lily pads remain distinct when approaching."
+        },
+        "runtime": {
+          "passed": true,
+          "note": "Both declared destinations were reached using normal input. The capture reported zero browser errors, and the independent mesh and ground-height checks found finite geometry."
+        },
+        "mobile": {
+          "passed": true,
+          "note": "The pad moved along the bank and the second contact turned the view across the reeds. The combined gesture moved 3.20 m. Opening Compare, enlarging the source and resetting all worked.",
+          "file": "capture/mobile-emulated-initial.jpg",
+          "viewport": [
+            390,
+            844
+          ]
+        },
+        "lighting": {
+          "passed": true,
+          "note": "The sunlit upper rail is pale turquoise against its darker lower edge at reset. From the bridgehead the balusters and planks carry alternating brighter and shaded paint, and patches of light stay on the path behind them as the camera turns.",
+          "file": "capture/dir-front.jpg",
+          "moved_file": "capture/route-1-east-bank.jpg"
+        }
+      }
+    }
+  ]
+}

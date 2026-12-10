@@ -1,0 +1,78 @@
+{
+  "scene": "vermeer",
+  "opening": {
+    "position": [
+      0,
+      1.2,
+      0
+    ],
+    "yaw": 0,
+    "pitch": -1.7852645022302165,
+    "fov": 39.30764811610662,
+    "aspect": 0.889090909090909
+  },
+  "geometry_count": 33,
+  "drawable_count": 33,
+  "instanced_objects": 0,
+  "materials": 15,
+  "invalid": [],
+  "walkable_0_5m_samples_within_8m": 73,
+  "sampled_ground_range": [
+    0,
+    0
+  ],
+  "start_walkable": true,
+  "anchors": [
+    {
+      "id": "casement",
+      "world": [
+        -0.5937626292170026,
+        1.857471200968102,
+        -2.55
+      ],
+      "in_scene": true,
+      "parent": "casement"
+    },
+    {
+      "id": "hood",
+      "world": [
+        0.036080049505124244,
+        1.6181163646602177,
+        -2.43
+      ],
+      "in_scene": true,
+      "parent": "woman"
+    },
+    {
+      "id": "map-roller",
+      "world": [
+        0.2108869053247459,
+        1.406457586598791,
+        -2.865
+      ],
+      "in_scene": true,
+      "parent": "map"
+    },
+    {
+      "id": "pitcher",
+      "world": [
+        0.20756278801843275,
+        0.9705819361500188,
+        -2.065
+      ],
+      "in_scene": true,
+      "parent": "pitcher"
+    },
+    {
+      "id": "basin",
+      "world": [
+        -0.03427487915064068,
+        0.8035179422512388,
+        -2.1
+      ],
+      "in_scene": true,
+      "parent": "basin"
+    }
+  ],
+  "checked_at": "2026-12-10T09:06:56.222799+00:00"
+}
