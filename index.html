@@ -3,152 +3,148 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Paris Street; Rainy Day | Painting Worlds</title>
-    <meta name="description" content="Walk into Gustave Caillebotte’s Paris Street; Rainy Day (1877)." />
-    <meta name="theme-color" content="#f2ece0" />
+    <title>Painting Worlds</title>
+    <meta name="description" content="Five paintings you can walk into, each beside its original." />
+    <meta name="theme-color" content="#f3ede1" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <script type="module" crossorigin src="./assets/index-CC6PsmUb.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CrA35F98.css">
+    <link rel="preload" href="./fonts/baskervville-latin-400.woff2" as="font" type="font/woff2" crossorigin />
+    <script type="module" crossorigin src="./assets/index-DH6tPIUF.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-ep-yjzvz.css">
   </head>
   <body>
-    <a class="skip-link" href="#stage-view">Skip to the world</a>
+    <!-- Gallery: plain HTML and images, no WebGL. -->
+    <div class="gallery" id="gallery">
+      <a class="skip-link" href="#works">Skip to the works</a>
 
-    <header class="site-header">
-      <a class="wordmark" href="./" aria-label="Painting Worlds, home">
-        <span class="wordmark-frame" aria-hidden="true"></span>
-        <span class="wordmark-text">Painting <em>Worlds</em></span>
-      </a>
-      <button class="btn btn-quiet" type="button" id="open-collection" aria-haspopup="dialog">
-        <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" /><path d="m13 13 4.5 4.5" /></svg>
-        Collection
-      </button>
-    </header>
+      <header class="masthead">
+        <h1 class="masthead-title">Painting Worlds</h1>
+        <p class="masthead-lede">Walk into four paintings and a woodblock print.</p>
+        <form class="finder" role="search" id="finder">
+          <label class="finder-label" for="search">Search</label>
+          <input class="finder-input" type="search" id="search" placeholder="Title, artist, year, museum" autocomplete="off" spellcheck="false" aria-describedby="search-count" />
+          <p class="finder-count" id="search-count" role="status" aria-live="polite"></p>
+        </form>
+      </header>
 
-    <main class="layout">
-      <section class="stage" id="stage" aria-label="World">
-        <div
-          class="stage-view"
-          id="stage-view"
-          tabindex="0"
-          role="application"
-          aria-roledescription="walkable scene"
-          aria-label="World: Paris Street; Rainy Day"
-          aria-describedby="controls-help"
-        ></div>
-        <p class="stage-label" aria-hidden="true">World</p>
+      <main class="contents">
+        <h2 class="sr-only">The works</h2>
+        <ul class="works" id="works"></ul>
 
-        <div class="stage-status" id="stage-status" role="status" aria-live="polite">
-          <div class="stage-status-inner">
-            <p class="stage-status-text" id="stage-status-text">Opening the world…</p>
-            <div class="stage-status-actions" id="stage-status-actions" hidden>
-              <button class="btn" type="button" id="retry">Try again</button>
-              <button class="btn btn-quiet" type="button" data-open-original>View the original</button>
-            </div>
+        <div class="finder-empty" id="search-empty" hidden>
+          <p>Nothing in the collection matches “<span id="search-query"></span>”.</p>
+          <button class="ink-button" type="button" id="search-clear">Clear the search</button>
+        </div>
+
+        <section class="elsewhere" id="elsewhere" aria-labelledby="elsewhere-title">
+          <h2 class="elsewhere-title" id="elsewhere-title">Elsewhere</h2>
+          <ul class="elsewhere-list" id="elsewhere-list"></ul>
+        </section>
+      </main>
+
+      <footer class="colophon">
+        <p>Images of the originals are public domain, from the museums named with each work. The worlds are independent reconstructions; what lies beyond each frame is imagined. <a href="https://github.com/simoicy99/worldpaintings#painting-worlds">Sources and recorded walks</a></p>
+      </footer>
+    </div>
+
+    <!-- World: full viewport, entered from the gallery or ?world=<id>. -->
+    <section class="stage" id="stage" aria-labelledby="world-title" data-status="idle" hidden>
+      <img class="stage-poster" id="stage-poster" alt="" decoding="async" />
+      <div
+        class="stage-view"
+        id="stage-view"
+        tabindex="0"
+        role="application"
+        aria-roledescription="walkable scene"
+        aria-label="World"
+        aria-describedby="controls-help"
+      ></div>
+
+      <div class="stage-status" id="stage-status" role="status" aria-live="polite">
+        <p class="stage-status-text" id="stage-status-text">Opening the world…</p>
+        <div class="stage-status-actions" id="stage-status-actions" hidden>
+          <button class="plate-button" type="button" id="retry">Try again</button>
+          <button class="plate-button" type="button" data-open-original>View the original</button>
+        </div>
+      </div>
+
+      <div class="hud">
+        <div class="hud-top">
+        <div class="hud-head">
+          <button class="plate-button plate-back" type="button" id="back" aria-keyshortcuts="Escape">
+            <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" /></svg>
+            <span class="back-label">Gallery</span>
+          </button>
+          <div class="hud-title">
+            <h2 class="hud-title-name" id="world-title"></h2>
+            <p class="hud-title-by" id="world-by"></p>
           </div>
         </div>
+
+        <div class="hud-tools" role="group" aria-label="World">
+          <button class="plate-button" type="button" id="open-compare" aria-haspopup="dialog" disabled>Compare</button>
+          <button class="plate-button" type="button" data-reset aria-keyshortcuts="R" disabled>Reset</button>
+        </div>
+        </div>
+
+        <figure class="source" id="source">
+          <button class="source-image" type="button" data-open-original aria-haspopup="dialog">
+            <img id="source-thumb" alt="" decoding="async" />
+            <span class="sr-only">Enlarge the original</span>
+          </button>
+          <figcaption class="source-caption">
+            <span class="source-label">Original</span>
+            <button class="source-hide" type="button" id="source-hide" aria-controls="source">Hide</button>
+          </figcaption>
+        </figure>
+        <button class="plate-button source-show" type="button" id="source-show" aria-controls="source" hidden>Original</button>
+
+        <p class="hud-help" id="controls-help">
+          <span class="for-keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> walk · drag to look · <kbd>Q</kbd><kbd>E</kbd> turn · <kbd>R</kbd> reset · <kbd>Esc</kbd> gallery</span>
+          <span class="for-touch">Hold the pad to walk · drag with another finger to look</span>
+        </p>
 
         <div class="joystick" id="joystick" role="group" aria-label="Walk pad: drag to walk" aria-describedby="controls-help">
           <span class="joystick-knob" aria-hidden="true"></span>
         </div>
-
-        <div class="expanded-bar">
-          <button class="btn btn-on-stage" type="button" data-reset>Reset</button>
-          <button class="btn btn-on-stage" type="button" id="collapse">Close <span class="key" aria-hidden="true">Esc</span></button>
-        </div>
-      </section>
-
-      <aside class="rail" aria-label="About this painting">
-        <button class="original-thumb" type="button" data-open-original aria-haspopup="dialog">
-          <img id="original-thumb" alt="" width="1686" height="1309" decoding="async" />
-          <span class="original-thumb-label"><span class="tag">Original</span> <span>Enlarge</span></span>
-        </button>
-
-        <h1 class="art-title">Paris Street; Rainy Day</h1>
-        <p class="art-artist">Gustave Caillebotte, 1877</p>
-        <p class="art-meta">
-          Oil on canvas, 212.2 × 276.2 cm.<br />
-          The Art Institute of Chicago, Charles H. and Mary&nbsp;F.&nbsp;S. Worcester Collection, 1964.336
-        </p>
-
-        <div class="actions" role="group" aria-label="World">
-          <button class="btn" type="button" data-reset aria-keyshortcuts="R" disabled>Reset view</button>
-          <button class="btn" type="button" id="expand" aria-expanded="false" disabled>Expand</button>
-          <button class="btn" type="button" id="open-compare" aria-haspopup="dialog" disabled>Compare</button>
-        </div>
-
-        <dl class="controls" id="controls-help">
-          <div class="for-keys"><dt>Walk</dt><dd><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrow keys</dd></div>
-          <div class="for-keys"><dt>Look</dt><dd>Drag the scene · <kbd>Q</kbd><kbd>E</kbd> turn · <kbd>Page&nbsp;Up</kbd><kbd>Page&nbsp;Down</kbd></dd></div>
-          <div class="for-keys"><dt>Reset</dt><dd><kbd>R</kbd></dd></div>
-          <div class="for-touch"><dt>Walk</dt><dd>Hold the pad, lower left</dd></div>
-          <div class="for-touch"><dt>Look</dt><dd>Drag anywhere else, with a second finger while walking</dd></div>
-        </dl>
-
-        <p class="note">
-          Inside the frame the world follows the painting and Caillebotte’s perspective study.
-          The streets beyond the frame are imagined.
-        </p>
-
-        <ul class="sources" aria-label="Sources">
-          <li><a href="https://www.artic.edu/artworks/20684" target="_blank" rel="noopener">The painting<span class="sr-only"> (opens in a new tab)</span></a> <span class="muted">Art Institute of Chicago</span></li>
-          <li><a href="https://www.artic.edu/artworks/210484" target="_blank" rel="noopener">Study for <i>Paris Street; Rainy Day</i><span class="sr-only"> (opens in a new tab)</span></a> <span class="muted">graphite, 1877, 2011.420</span></li>
-        </ul>
-      </aside>
-    </main>
-
-    <dialog class="dialog drawer" id="collection" aria-labelledby="collection-title">
-      <div class="dialog-head">
-        <h2 class="dialog-title" id="collection-title">Collection</h2>
-        <button class="btn btn-quiet" type="button" data-close>Close</button>
       </div>
-      <label class="search">
-        <span class="sr-only">Search the collection</span>
-        <input type="search" id="collection-search" placeholder="Title, artist or museum" autocomplete="off" spellcheck="false" />
-      </label>
-      <p class="sr-only" id="collection-count" role="status" aria-live="polite"></p>
-      <ul class="results" id="collection-results"></ul>
-      <div class="empty" id="collection-empty" hidden>
-        <p>Nothing matches “<span id="collection-query"></span>”.</p>
-        <p class="muted">Try a title, an artist or a museum.</p>
-        <button class="btn" type="button" id="collection-clear">Clear search</button>
-      </div>
-    </dialog>
+    </section>
 
-    <dialog class="dialog dialog-wide" id="original" aria-labelledby="original-title">
-      <div class="dialog-head">
-        <h2 class="dialog-title" id="original-title"><span class="tag">Original</span> Paris Street; Rainy Day</h2>
-        <div class="dialog-tools">
-          <button class="btn btn-quiet" type="button" id="original-zoom" aria-pressed="false">Actual size</button>
-          <button class="btn btn-quiet" type="button" data-close>Close</button>
+    <dialog class="sheet" id="original" aria-labelledby="original-title">
+      <div class="sheet-head">
+        <h2 class="sheet-title" id="original-title">Original</h2>
+        <div class="sheet-tools">
+          <button class="ink-button" type="button" id="original-zoom" aria-pressed="false">Actual size</button>
+          <button class="ink-button" type="button" data-close>Close</button>
         </div>
       </div>
       <div class="original-scroll" id="original-scroll">
-        <img id="original-image" alt="Gustave Caillebotte, Paris Street; Rainy Day, 1877: a wide, wet cobbled Paris crossroads under grey sky; a couple under one umbrella walks toward the viewer beside a green lamp post." width="1686" height="1309" />
+        <img id="original-image" alt="" decoding="async" />
       </div>
-      <p class="dialog-foot muted">
-        Gustave Caillebotte, 1877. The Art Institute of Chicago, public domain.
-        <a href="https://www.artic.edu/artworks/20684" target="_blank" rel="noopener">Museum page<span class="sr-only"> (opens in a new tab)</span></a>
-      </p>
+      <div class="sheet-foot" id="original-credits"></div>
     </dialog>
 
-    <dialog class="dialog dialog-wide" id="compare" aria-labelledby="compare-title">
-      <div class="dialog-head">
-        <h2 class="dialog-title" id="compare-title">Original and world</h2>
-        <button class="btn btn-quiet" type="button" data-close>Close</button>
+    <dialog class="sheet" id="compare" aria-labelledby="compare-title">
+      <div class="sheet-head">
+        <h2 class="sheet-title" id="compare-title">Original and world</h2>
+        <div class="sheet-tools">
+          <button class="ink-button" type="button" data-close>Close</button>
+        </div>
       </div>
-      <div class="compare-frame" id="compare-frame" style="--split: 50%">
-        <div class="compare-world" id="compare-world"></div>
-        <img class="compare-original" id="compare-original" alt="" width="1686" height="1309" />
-        <span class="compare-label compare-label-original"><span class="tag">Original</span></span>
-        <span class="compare-label compare-label-world"><span class="tag tag-world">World</span></span>
-        <span class="compare-divider" aria-hidden="true"></span>
+      <div class="compare-fit">
+        <div class="compare-frame" id="compare-frame" style="--split: 50%">
+          <div class="compare-world" id="compare-world"></div>
+          <img class="compare-original" id="compare-original" alt="" decoding="async" />
+          <span class="compare-label compare-label-original" aria-hidden="true">Original</span>
+          <span class="compare-label compare-label-world" aria-hidden="true">World</span>
+          <span class="compare-divider" aria-hidden="true"></span>
+        </div>
       </div>
       <label class="compare-range">
-        <span class="muted">Original</span>
+        <span>Original</span>
         <input type="range" id="compare-split" min="0" max="100" value="50" aria-label="Divide: original on the left, world on the right" />
-        <span class="muted">World</span>
+        <span>World</span>
       </label>
-      <p class="dialog-foot muted">The world is shown from its reset view, cropped to the painting’s proportions.</p>
+      <p class="sheet-foot">The world at its starting view, cropped to the painting’s own proportions. Drag across the image or use the slider.</p>
     </dialog>
 
   </body>
