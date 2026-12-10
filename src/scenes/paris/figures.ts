@@ -72,13 +72,6 @@ export interface FigureSet {
   /** registered templates that extras.ts re-poses elsewhere in the block */
   templates: Record<string, THREE.Object3D>;
   hatTop: THREE.Vector3;
-  /** where the canvas shows distant walkers (road level) */
-  farSpots: FarSpot[];
-}
-export interface FarSpot {
-  name: string;
-  x: number;
-  z: number;
 }
 
 export function buildFigures(tex: Textures, ground: GroundBuild, { addObstacle }: Navigation): FigureSet {
@@ -86,7 +79,6 @@ export function buildFigures(tex: Textures, ground: GroundBuild, { addObstacle }
   group.name = 'figures';
   const materials: THREE.Material[] = [];
   const templates: Record<string, THREE.Object3D> = {};
-  const farSpots: FarSpot[] = [];
 
   const tile = (name: string): { plate: THREE.Texture; box: number[] } => ({ plate: tex[name as TexName], box: TILES[name].box });
   const mesh = (g: Geo, mat: THREE.Material, name: string, parent: THREE.Object3D = group): THREE.Mesh => {
@@ -230,7 +222,7 @@ export function buildFigures(tex: Textures, ground: GroundBuild, { addObstacle }
 
   const hat = partsOf('man').find((p) => p.name === 'hat')!;
   const hatTop = ray(1004, hat.rows[0][0], hat.d);
-  return { group, materials, templates, hatTop, farSpots };
+  return { group, materials, templates, hatTop };
 }
 
 /** A plain leather shoe: toe along (dx, dz). */

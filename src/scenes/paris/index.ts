@@ -68,7 +68,7 @@ export async function createParisWorld(scene: THREE.Scene): Promise<WalkableWorl
   root.add(umbrellas.group);
   const lamps = buildLamps(tex, ground, nav);
   root.add(lamps.group);
-  const extras = buildExtras(tex, ground, figures.templates, umbrellas.templates, figures.farSpots, nav);
+  const extras = buildExtras(tex, ground, figures.templates, umbrellas.templates, nav);
   root.add(extras.group);
 
   // ---- measured anchors, each fixed to the surface feature it names ----------------

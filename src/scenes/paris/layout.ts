@@ -141,7 +141,21 @@ const WEDGE_BLOCK: Block = {
   mansard: 1.7,
   win: [150, 60, 852, 625],
   paint: 0.82,
-  faces: { 0: { detail: 'full' }, 1: { detail: 'flat' }, 2: { detail: 'full' }, 3: { detail: 'full' } },
+  faces: { 0: { detail: 'full' }, 1: { detail: 'flat' }, 2: { detail: 'full' },
+    3: {
+      detail: 'full',
+      // the nose (NR -> NL) is 5.119 m: explicit run so no generic shop substitutes a blank pier
+      ground: [
+        { kind: 'pier', len: 0.55, style: 5 },
+        { kind: 'glass', len: 1.45, style: 5 },
+        { kind: 'pier', len: 0.24, style: 5 },
+        { kind: 'door', len: 1.1, style: 5 },
+        { kind: 'pier', len: 0.24, style: 5 },
+        { kind: 'glass', len: 1.0, style: 5 },
+        { kind: 'pier', len: 0.539, style: 5 },
+      ],
+    },
+  },
   seed: 11,
   shopStyles: [5, 5, 6, 5],
   stone: [156, 155, 146],

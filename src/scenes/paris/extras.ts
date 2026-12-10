@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { ROAD_Y, rgb } from './calib';
 import { Geo } from './geo';
-import { type FarSpot, registered } from './figures';
+import { registered } from './figures';
 import { type Navigation, groundY } from './layout';
 import { paintMaterial } from './paint';
 import type { GroundBuild } from './ground';
@@ -58,12 +58,14 @@ function horse(g: Geo, x: number, z: number, col: THREE.Color): void {
   g.tube([P(-0.84, 1.08), P(-0.78, 1.62)], [0.27, 0.2], dark, 10, false, false, 0.75);
 }
 
+/** fitted standby position of the far cab's horse (road level) */
+const HORSE_STANDBY: readonly [number, number] = [-8.4, -40.1];
+
 export function buildExtras(
   tex: Textures,
   ground: GroundBuild,
   figures: Record<string, THREE.Object3D>,
   umbrellas: Record<string, THREE.Object3D>,
-  farSpots: FarSpot[],
   { addObstacle, canStand }: Navigation,
 ): ExtrasSet {
   const group = new THREE.Group();
@@ -113,19 +115,9 @@ export function buildExtras(
     hm.castShadow = true;
     cab.add(hm);
     // the driver (lofted from the canvas) rides on the seat
+    // the coachman (streetfolk.ts) rides on the seat
     const driver = figures.driver;
-    if (driver) {
-      cab.add(driver);
-      // the pair's umbrella hides him below the chest on the canvas: lap, legs and box coat are authored
-      const gd = new Geo();
-      const coat = rgb([34, 40, 50]);
-      gd.blobby(new THREE.Vector3(-9.1, 1.66, -15.56), 0.2, 0.3, 0.21, coat, 10, 6);
-      gd.tube([new THREE.Vector3(-9.12, 1.5, -15.46), new THREE.Vector3(-9.5, 1.46, -15.44), new THREE.Vector3(-9.56, 1.0, -15.44)], [0.1, 0.085, 0.07], coat, 8);
-      gd.tube([new THREE.Vector3(-9.12, 1.5, -15.68), new THREE.Vector3(-9.5, 1.46, -15.7), new THREE.Vector3(-9.56, 1.0, -15.7)], [0.1, 0.085, 0.07], coat, 8);
-      const dm = new THREE.Mesh(registered(gd.build()), plain);
-      dm.name = 'cab:driver-lap';
-      cab.add(dm);
-    }
+    if (driver) cab.add(driver);
     group.add(cab);
     ground.blob(-8.4, z0 + w / 2, 1.5, 1.0, 0.5, ROAD_Y);
     ground.blob(-11.9, z0 + w / 2, 1.2, 0.6, 0.42, ROAD_Y);
@@ -182,22 +174,9 @@ export function buildExtras(
     copy(lady, [-4.95, -16.58], [-24, -40], 140, 'lady-west');
     copy(lady, [-4.95, -16.58], [15.5, -18], -120, 'lady-north');
   }
-  // the canvas's distant walkers: nearer figures re-posed on the measured spots
-  const turns = [150, 25, -105, 70, 205, -35, 120, -160, 60, 0, -80, 170, 95];
-  let horseSpot: FarSpot | undefined;
-  farSpots.forEach((f, i) => {
-    if (f.name === 'horse') {
-      horseSpot = f;
-      return;
-    }
-    const src = f.name === 'women' || i % 3 === 1 ? lady : walker;
-    const pivot: [number, number] = src === lady ? [-4.95, -16.58] : [-1.02, -6.12];
-    if (src.length) copy(src, pivot, [f.x, f.z], turns[i % turns.length], 'far-' + f.name + '-' + i, 0.42, 0.4);
-  });
   // a second cab crosses in front of the wedge where the canvas shows a horse and a cab body
   {
-    const hx = horseSpot?.x ?? -8.4;
-    const hz = horseSpot?.z ?? -40.1;
+    const [hx, hz] = HORSE_STANDBY;
     const far = new THREE.Group();
     far.name = 'cab-far';
     cab.traverse((o) => {

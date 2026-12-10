@@ -154,6 +154,13 @@ function head(b: Body, hc: number, o: HeadOpt): void {
   b.ball([0, hc, 0.01], 0.075, 0.105, 0.09, o.skin, 10, 7);
   b.ball([0, hc - 0.012, 0.094], 0.013, 0.022, 0.017, o.skin.clone().multiplyScalar(0.93), 5, 3);
   b.ball([0, hc + 0.014, -0.024], 0.08, 0.104, 0.085, o.hair, 9, 6);
+  const dark = o.hair.clone().multiplyScalar(0.6);
+  for (const sd of [-1, 1]) {
+    b.ball([sd * 0.03, hc + 0.012, 0.087], 0.0115, 0.008, 0.008, dark, 5, 3); // eyes under the brow
+    b.ball([sd * 0.03, hc + 0.03, 0.084], 0.019, 0.006, 0.008, o.hair, 5, 3); // brows
+    b.ball([sd * 0.075, hc - 0.008, 0.004], 0.011, 0.026, 0.017, o.skin.clone().multiplyScalar(0.95), 5, 3); // ears
+  }
+  b.ball([0, hc - 0.058, 0.078], 0.022, 0.006, 0.01, o.skin.clone().lerp(new THREE.Color(0.45, 0.2, 0.18), 0.45), 5, 3); // mouth
   if (o.moustache) b.ball([0, hc - 0.043, 0.082], 0.036, 0.011, 0.016, o.hair, 6, 3);
   if (o.bun) b.ball([0, hc + 0.02, -0.105], 0.05, 0.05, 0.045, o.hair, 7, 5);
 }
@@ -313,12 +320,12 @@ function umbrella(b: Body, hand: L3, u: Umb): void {
   }
   // ribs under the cloth, stretchers to the runner, tips
   const steel = u.under.clone().multiplyScalar(0.55);
-  const runner = hub.clone().addScaledVector(A, -(sag + 0.13 * s));
+  const runner = hub.clone().addScaledVector(A, -sag * 0.92);
   const rr = 0.0055 * s;
   for (let k = 0; k < n; k++) {
     const a = k * step + 1e-5;
     g.tube([point(a, 0.04, 0.012 * s), point(a, 0.35, 0.012 * s), point(a, 0.7, 0.01 * s), point(a, 1.0, 0.004 * s)], rr, steel, 4, false, true);
-    g.tube([runner, point(a, 0.56, 0.014 * s)], rr * 0.85, steel, 4, false, false);
+    g.tube([runner, point(a, 0.5, 0.014 * s)], rr * 0.85, steel, 4, false, false);
   }
   // stick: crook below the hand, runner, ferrule above the cloth
   const wood = u.under.clone().lerp(new THREE.Color(0.24, 0.17, 0.11), 0.6);
@@ -423,7 +430,7 @@ function gent(b: Body, o: Gent): void {
     umbrella(b, h, o.umbrella);
   } else if (o.ladder) {
     // a ladder on the right shoulder, steadied by the raised hand
-    arm(b, [0.205, 1.43, 0], [0.27, 1.3, 0.2], [0.235, 1.56, 0.36], o.coat, hand);
+    arm(b, [0.205, 1.43, 0], [0.275, 1.3, 0.16], [0.238, 1.585, 0.3], o.coat, hand);
     const wood = o.ladder;
     const dir: L3 = [0, Math.sin(0.42), Math.cos(0.42)];
     const at = (t: number, upShift: number): L3 => [0.235, 1.5 + dir[1] * t + upShift, dir[2] * t];
@@ -970,4 +977,3 @@ export function buildStreetfolk(mat: THREE.Material, ground: GroundBuild): Recor
   }
   return out;
 }
-

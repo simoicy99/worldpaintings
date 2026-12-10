@@ -392,6 +392,19 @@ def authored(tile, seed, blur=6.0):
     return out
 
 
+def cloth_from(strip_box, out_h, out_w, seed):
+    """Painted cloth for a surface the painter never saw: one of his own strips of that
+    cloth, mirrored side to side until it spans the width (brushwork kept, drawing lost)."""
+    x0, y0, x1, y1 = strip_box
+    strip = img[y0:y1, x0:x1].astype(np.float32)
+    strip = cv2.resize(strip, (x1 - x0, out_h), interpolation=cv2.INTER_CUBIC)
+    reps = [strip if i % 2 == 0 else strip[:, ::-1] for i in range(out_w // (x1 - x0) + 2)]
+    wide = np.concatenate(reps, axis=1)[:, :out_w]
+    # keep the strokes, flatten the strip's own light so the repeat does not band
+    low = cv2.GaussianBlur(wide, (0, 0), 28)
+    return wide - low + low.reshape(-1, 3).mean(axis=0) + brush_noise(out_h, out_w, seed, 3)[..., None]
+
+
 def fill_poly(a, pts, box, col_bgr, soft=3.0, alpha=1.0):
     x0, y0 = box[0], box[1]
     m = np.zeros(a.shape[:2], np.uint8)
@@ -425,27 +438,52 @@ save_jpg('fig_hand.jpg', hand_t, 90)
 
 mb = authored(man_front, 11, 5.0)
 coat, lit, trou = np.array(rgb(P['coat']), np.float32), np.array(rgb(P['coatLit']), np.float32), np.array(rgb(P['trouser']), np.float32)
-# coat back: one continuous cloth from collar to hem, lit from the painter's left
-coat_poly = [(820, 648), (960, 640), (1045, 640), (1240, 700), (1240, 870), (1140, 880), (1140, 1222), (820, 1222)]
 x0, y0 = man_box[0], man_box[1]
 hh, ww = mb.shape[:2]
-gx = np.clip((np.arange(ww)[None, :] + x0 - 840) / 300.0, 0, 1)
-shade = (lit * 0.75 + coat * 0.25)[None, None, :] * (1 - gx[..., None]) + (coat * 0.9)[None, None, :] * gx[..., None]
-shade = np.broadcast_to(shade, mb.shape).copy() + brush_noise(hh, ww, 12, 7)[..., None]
+# coat back: his own lit coat cloth (canvas x 838-918), one continuous length from collar to hem
+coat_poly = [(820, 648), (960, 640), (1045, 640), (1240, 700), (1240, 870), (1140, 880), (1140, 1222), (820, 1222)]
+cloth = cloth_from((838, 700, 918, 1190), hh, ww, 12)
+gx = np.clip((np.arange(ww)[None, :] + x0 - 850) / 290.0, 0, 1)[..., None]
+cloth = cloth * (1.06 - 0.3 * gx)                       # lit from the painter's left, as the front is
 cm = np.zeros((hh, ww), np.uint8)
 cv2.fillPoly(cm, [np.array([(x - x0, y - y0) for x, y in coat_poly], np.int32)], 255)
 cw = cv2.GaussianBlur(cm.astype(np.float32) / 255, (0, 0), 3)[..., None]
-mb = mb * (1 - cw) + shade * cw
-stroke(mb, [(985, 660), (982, 900), (980, 1215)], man_box, coat * 0.55, 3, 1.5, 0.8)          # centre seam
-stroke(mb, [(900, 905), (1062, 905)], man_box, coat * 0.6, 2, 1.5, 0.6)                          # waist seam
-for bx in (952, 1010):
-    cv2.circle(mb, (bx - x0, 905 - y0), 4, (coat * 0.4).tolist(), -1, cv2.LINE_AA)
-stroke(mb, [(981, 1000), (981, 1215)], man_box, coat * 0.4, 4, 2.0, 0.6)                         # vent
-# back of the head: hair, a strip of neck, the white collar
-fill_poly(mb, [(950, 553), (1058, 553), (1058, 612), (1046, 632), (962, 632), (950, 605)], man_box, (30, 38, 52), 2.5)
-fill_poly(mb, [(966, 622), (1042, 622), (1040, 638), (968, 638)], man_box, (120, 142, 178), 2.0)
-fill_poly(mb, [(940, 648), (1066, 648), (1085, 672), (925, 672)], man_box, (coat * 0.8).tolist(), 2.5)   # coat collar
-mb += brush_noise(hh, ww, 13, 5)[..., None]
+mb = mb * (1 - cw) + cloth * cw
+dk = coat * 0.5
+# tailoring: yoke, shaped side-back seams, centre seam, waist seam with two buttons, vent, skirt folds
+stroke(mb, [(905, 700), (960, 688), (1010, 686), (1060, 690), (1105, 704)], man_box, dk, 3, 2.0, 0.45)
+stroke(mb, [(985, 660), (983, 900), (981, 1000)], man_box, dk, 3, 1.5, 0.8)
+stroke(mb, [(912, 716), (930, 800), (948, 905)], man_box, dk, 3, 1.8, 0.6)
+stroke(mb, [(1070, 716), (1048, 800), (1020, 905)], man_box, dk, 3, 1.8, 0.6)
+stroke(mb, [(900, 905), (1062, 905)], man_box, dk, 3, 1.5, 0.6)
+for bx in (950, 1014):
+    cv2.circle(mb, (bx - x0, 905 - y0), 5, (coat * 0.35).tolist(), -1, cv2.LINE_AA)
+    cv2.circle(mb, (bx - 1 - x0, 904 - y0), 2, (lit * 1.5).tolist(), -1, cv2.LINE_AA)
+stroke(mb, [(981, 1000), (980, 1218)], man_box, coat * 0.35, 5, 2.0, 0.75)
+for fx, top, a_ in ((905, 930, 0.4), (940, 960, 0.3), (1030, 950, 0.35), (1075, 925, 0.45), (1105, 980, 0.3)):
+    stroke(mb, [(fx, top), (fx - 6 if fx < 985 else fx + 6, 1090), (fx - 10 if fx < 985 else fx + 10, 1216)], man_box, dk, 5, 3.5, a_)
+    stroke(mb, [(fx + 9, top + 20), (fx + 4 if fx < 985 else fx + 15, 1210)], man_box, lit * 1.15, 4, 3.5, a_ * 0.5)
+# sleeves hang beside the body: a shadow where each meets it, and the cuff
+stroke(mb, [(872, 720), (862, 900), (866, 1010)], man_box, dk, 5, 3.0, 0.6)
+stroke(mb, [(1104, 716), (1118, 800), (1128, 860)], man_box, dk, 5, 3.0, 0.6)
+stroke(mb, [(826, 1214), (1136, 1214)], man_box, coat * 0.4, 5, 2.5, 0.7)           # hem shadow
+# trousers and shoes below the hem are his own paint
+mb[1222 - y0:, :] = man_front[1222 - y0:, :]
+# back of the head: hair with the painter's dark strokes, ears, neck, a line of linen, coat collar
+hair = cloth_from((968, 462, 1040, 514), 90, 124, 14) * 0.9 + np.array((34, 44, 60), np.float32) * 0.35
+hm_ = np.zeros((hh, ww), np.uint8)
+cv2.fillPoly(hm_, [np.array([(x - x0, y - y0) for x, y in [(950, 553), (1058, 553), (1060, 606), (1046, 630), (962, 630), (948, 606)]], np.int32)], 255)
+hw_ = cv2.GaussianBlur(hm_.astype(np.float32) / 255, (0, 0), 2.5)[..., None]
+patch = np.zeros_like(mb)
+patch[548 - y0:548 - y0 + 90, 942 - x0:942 - x0 + 124] = hair
+mb = mb * (1 - hw_) + patch * hw_
+for ex in (951, 1056):
+    fill_poly(mb, [(ex - 5, 578), (ex + 5, 578), (ex + 5, 604), (ex - 5, 604)], man_box, (126, 148, 186), 2.0, 0.85)   # ears
+fill_poly(mb, [(968, 620), (1040, 620), (1038, 634), (970, 634)], man_box, (120, 142, 178), 2.0)                    # neck
+fill_poly(mb, [(964, 632), (1044, 632), (1045, 640), (963, 640)], man_box, (214, 218, 220), 1.2, 0.9)               # linen
+fill_poly(mb, [(940, 640), (1066, 640), (1090, 676), (920, 676)], man_box, (coat * 0.78).tolist(), 2.5)             # coat collar
+stroke(mb, [(922, 676), (1005, 668), (1088, 676)], man_box, dk, 3, 1.5, 0.6)
+mb += brush_noise(hh, ww, 13, 4)[..., None]
 save_jpg('fig_man_back.jpg', np.clip(mb, 0, 255).astype(np.uint8), 88)
 baked['tiles']['fig_man_back'] = {'file': 'fig_man_back.jpg', 'box': list(man_box)}
 
@@ -467,14 +505,43 @@ wom_front, _ = fig_tile('fig_woman', M['woman'], wom_box)
 save_jpg('fig_woman.jpg', wom_front, 90)
 wb = authored(wom_front, 21, 7.0)
 dress, ddark = np.array(rgb(P['dress']), np.float32), np.array(rgb(P['dressDark']), np.float32)
-fill_poly(wb, [(1226, 548), (1352, 548), (1354, 600), (1344, 646), (1250, 650), (1228, 612)], wom_box, (26, 30, 44), 3.0)   # hair
-fill_poly(wb, [(1262, 560), (1336, 556), (1340, 600), (1300, 618), (1262, 604)], wom_box, (34, 40, 60), 4.0, 0.8)          # chignon
+wx0, wy0 = wom_box[0], wom_box[1]
+wh, ww2 = wb.shape[:2]
+# the skirt's own painted folds, turned about her axis, serve the back; the bodice is her own cloth
+AXW = 1300
+flip = wom_front[:, ::-1].astype(np.float32)
+shift = int(round(2 * (AXW - wx0) - ww2))
+flip = np.roll(flip, shift, axis=1)
+wb[1000 - wy0:, :] = flip[1000 - wy0:, :]
+bod = cloth_from((1246, 720, 1332, 940), wh, ww2, 23)
+bm = np.zeros((wh, ww2), np.uint8)
+cv2.fillPoly(bm, [np.array([(x - wx0, y - wy0) for x, y in [(1168, 668), (1420, 668), (1440, 1010), (1160, 1010)]], np.int32)], 255)
+bw_ = cv2.GaussianBlur(bm.astype(np.float32) / 255, (0, 0), 6)[..., None]
+wb = wb * (1 - bw_) + bod * bw_
+dkw = dress * 0.55
+stroke(wb, [(1296, 676), (1297, 860), (1300, 1010)], wom_box, dkw, 3, 1.5, 0.75)                     # centre-back closing
+for i_ in range(14):
+    cv2.circle(wb, (1297 - wx0, 690 + i_ * 23 - wy0), 3, (dress * 0.35).tolist(), -1, cv2.LINE_AA)   # its buttons
+stroke(wb, [(1248, 690), (1262, 800), (1282, 930)], wom_box, dkw, 3, 2.0, 0.55)                      # princess seams
+stroke(wb, [(1346, 690), (1332, 800), (1314, 930)], wom_box, dkw, 3, 2.0, 0.55)
+stroke(wb, [(1215, 700), (1206, 820), (1196, 940)], wom_box, dkw, 5, 3.0, 0.5)                       # sleeves against the body
+stroke(wb, [(1378, 700), (1390, 820), (1402, 940)], wom_box, dkw, 5, 3.0, 0.5)
+fill_poly(wb, [(1190, 950), (1410, 950), (1440, 1040), (1168, 1040)], wom_box, (ddark * 0.8).tolist(), 9.0, 0.55)   # gathered overskirt
+for i in range(6):   # bustle folds over the painted skirt
+    xx = 1222 + i * 34
+    stroke(wb, [(xx + 14, 1010), (xx + 4, 1120), (xx, 1250)], wom_box, ddark * 0.5, 5, 3.5, 0.4)
+fill_poly(wb, [(1226, 548), (1352, 548), (1354, 600), (1344, 646), (1250, 650), (1228, 612)], wom_box, (28, 34, 50), 3.0)   # hair
+hairw = cloth_from((1256, 500, 1330, 556), 110, 130, 24) * 0.85
+hmw = np.zeros((wh, ww2), np.uint8)
+cv2.fillPoly(hmw, [np.array([(x - wx0, y - wy0) for x, y in [(1232, 500), (1350, 500), (1354, 600), (1340, 640), (1250, 642), (1228, 606)]], np.int32)], 255)
+hww = cv2.GaussianBlur(hmw.astype(np.float32) / 255, (0, 0), 3)[..., None] * 0.8
+patchw = np.zeros_like(wb)
+patchw[495 - wy0:495 - wy0 + 110, 1226 - wx0:1226 - wx0 + 130] = hairw
+patchw[605 - wy0:605 - wy0 + 45, 1226 - wx0:1226 - wx0 + 130] = hairw[:45]
+wb = wb * (1 - hww) + patchw * hww
+fill_poly(wb, [(1262, 566), (1336, 562), (1340, 606), (1300, 626), (1262, 610)], wom_box, (40, 48, 70), 5.0, 0.6)          # chignon catching light
 fill_poly(wb, [(1232, 640), (1342, 638), (1356, 672), (1222, 676)], wom_box, (30, 34, 46), 3.0)                            # fur collar
-stroke(wb, [(1290, 676), (1292, 860), (1296, 1010)], wom_box, dress * 0.6, 3, 1.5, 0.7)
-for i in range(7):   # bustle folds
-    xx = 1215 + i * 42
-    stroke(wb, [(xx + 30, 1050), (xx + 8, 1180), (xx, 1320)], wom_box, ddark * 0.55, 5, 3.0, 0.55)
-wb += brush_noise(wb.shape[0], wb.shape[1], 22, 5)[..., None]
+wb += brush_noise(wh, ww2, 22, 4)[..., None]
 save_jpg('fig_woman_back.jpg', np.clip(wb, 0, 255).astype(np.uint8), 88)
 baked['tiles']['fig_woman_back'] = {'file': 'fig_woman_back.jpg', 'box': list(wom_box)}
 
