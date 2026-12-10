@@ -1,0 +1,84 @@
+THE JAPANESE FOOTBRIDGE  /  AS-BUILT OVERHEAD
+Plan view of src/scenes/giverny/layout.ts. overhead.png is drawn from the same numbers by
+src/scenes/giverny/tools/sim.mjs + overhead.py (walkable cells are canStand sampled every 0.2 m).
+Metres. +X right (east), -Z forward (north on this sheet). Each label is one object, not a view copy.
+
+                              FRONT  -Z
+                                 ^
+        hedge carrying the canvas, z -18.7, 4.7 m ===============================
+        willow-far-left      far path  z -16.2        willow-far-right
+          (-8.9,-15.4)   .-------------------------.     (9.0,-14.2)
+                        /    far bank grass, iris +  \
+                       /         (3.47,-13.3)         \
+        west          |   ___ pond tip z -13.5 ___     |          east
+        bridgehead ===#===============================#=== bridgehead
+        (-5.2,-10.9)  |   BRIDGE deck z -10..-11.8     |  (5.2,-10.9)
+                      |   crown (0,-10.9) y 1.28        |
+           willow     |  reeds |              | russet  |   poplars
+           west bank  |  lobe  |   water      | reeds   |   (9.1,-4.4) (8.9,-8.6)
+          (-9.3,-5.8) |  x-2.8 |  [sky gap]   | x 2.2   |
+   WEST               | (  west bay     east bay  )     |              EAST
+   -X    rose arch ---|-- boat (-4.15,-3.75)            |               +X
+        (-6.8,-3.4)   |    \___ near edge z -1.75 ___/  |
+                      |          + near pad (0.27,-3.63)|
+                       \________ start (0,0) ^ ________/   bench (3.05,1.85)
+                                    |  near bank path z 0.1
+              willow-inland         |  inland path          lime-inland
+               (-4.6,4.6)           |                        (3.9,5.4)
+                              rose arch + wicket gate (0.5,9.0)
+        hedge z 10.7 =======     sunlit lawn (not walkable)     ======= hedge
+                                 v
+                              BACK  +Z
+
+CAMERA (from the canvas, 1600 x 1290, aspect 1.2403)
+  focal 2090 px -> vertical fov 34.30 deg; painted horizon at row 250 -> pitch -10.70 deg.
+  eye 1.5 m over the bank (y 0); water y -0.30.
+  Scale is set by the rail: 1.095 m from deck to rail top spans rows 298..58 at 10 m.
+  Bridge arc: deck top y = 1.277 - x^2 / (2 * 12.95), fitted through the two post anchors and the
+  painted crown; front faces of the near posts, rails and stringer lie on z = -10.
+
+LANDMARK NODES (children of the meshes they name)
+  rail-crown  (0.065, 2.372, -10.0)   top front edge of the near top rail
+  left-post   (-3.104, 0.905, -10.0)  foot of the second near post on the deck edge
+  right-post  (2.428, 1.049, -10.0)   foot of the fifth near post on the deck edge
+  near-pad    (0.270, -0.288, -3.628) the first lily pad of the pad mesh
+  iris        (3.469, 0.490, -13.3)   crown bloom of one iris clump on the far bank
+  Projected from the start pose in the running viewer they land within 0.0005 uv of anchors.json.
+
+WALKABLE (continuous, no teleport)
+  pond-ring path, 1.1 m either side of its centre line:
+    (0,0.1) (5.8,0.1) (6.8,-0.9) (6.8,-13.6) (5.2,-16.2) (-5.2,-16.2) (-6.8,-13.6) (-6.8,-0.9) (-5.8,0.1)
+  bridgehead spurs (+-6.8,-10.9) -> (+-5.2,-10.9), rising 0.23 m on a low mound
+  deck: |x| <= 5.2, 0.68 m either side of z -10.9, between the rails; ground follows the arc to 1.28 m
+  inland path (0,0.1) (0.6,3) (-0.5,6) (0.5,9.2), closed by the wicket gate at z 9.0 (bound z 8.8)
+  Closed: water and a 0.55 m reed margin, planting off the paths, nine trunks, bench, arch uprights,
+  everything under and beside the bridge except the deck, bounds x +-10.4, z -17.6..8.8.
+
+ROUTES (tools/capture/giverny.json; 2.7 m/s, Q/E 90 deg/s)
+  route-1-east-bank  D 2.5 s -> (6.75,0); W 4.04 s north along the east bank -> (6.75,-10.9);
+                     Q 1.0 s to face west; W 0.28 s -> (5.99,-10.91), ground 0.21. Target (6.0,-10.9) r 1.2.
+  route-2-deck       A 2.5 s -> (-6.75,0); W 4.04 s north under the rose arch -> (-6.75,-10.9);
+                     E 1.0 s to face east; W 2.5 s up the boards -> (0,-10.9), ground 1.28;
+                     E 1.0 s to face back down the pond. Target (0,-10.9) r 1.0.
+  Replayed at 30, 45, 60 and 120 fps with +-35 ms hold error: worst miss 0.15 m (route 1) and 0.27 m
+  (route 2), no blocked step. In the real viewer the two ends read (5.98,-10.93) and (0.04,-10.76).
+
+CONSCIOUS GEOMETRY DECISIONS AGAINST THE THREE STUDIES
+  1. One bridge only. left-90 and right-90 each show a bridge tip to the side; both cannot hold with
+     the canvas, where the bridge is straight ahead. From the start the bridge is in the front view
+     only; a quarter turn looks along the near bank path.
+  2. Compact pond. The studies paint a broad sheet of water beside the painter. The calibrated canvas
+     puts the bridge 10 m away and the far bank at 13.5 m, so the pond is about 11 x 11 m with two
+     bays (x +-5.5 at z -3.7) and a 5 m neck where the canvas shows the left reeds and the right
+     russet reeds. At 34 deg fov the quarter-turn views therefore show path, iris border, shrubs and
+     hedge rather than open water; the water enters a wider window from the right/left edge.
+  3. Kept from the studies: ochre dappled paths with violet shade, iris and reed borders on both
+     sides, a rose arch over the west bank path (left-90), close trunks east of the east path
+     (right-90), willow curtains, flowering shrubs, and the inland path to a sunlit lawn (back-180).
+     The lawn is seen through the gate arch, not entered.
+  4. Rails. The canvas shows a top rail, one middle rail and the deck stringer on each side; the
+     build follows that (two rails plus stringer) rather than adding a third rail.
+  5. Nothing taller than 0.15 m stands in the wedge in front of the painter (z > -3.9, |x| < 2.3..3):
+     the canvas opens on water at its bottom edge.
+  6. Canopy: closed leaf roof at 7.4-12 m with two deliberate openings, over the water (0.4,-6.2)
+     r 2.5 and up-left of the painter (-5.0,-1.4) r 2.1; pale warm sky beyond, no blue field.
