@@ -130,6 +130,13 @@ def load_plan(path: Path) -> dict:
         if not isinstance(rid, str) or not rid or rid in ids or not rid.replace('-', '').isalnum():
             problems.append('route ids must be unique, simple names: %r' % rid)
         ids.add(rid)
+        region = route.get('end_region')
+        if region is not None:
+            c = region.get('centre') if isinstance(region, dict) else None
+            r = region.get('radius') if isinstance(region, dict) else None
+            if not (isinstance(c, list) and len(c) == 2 and all(isinstance(x, (int, float)) for x in c)
+                    and isinstance(r, (int, float)) and r > 0):
+                problems.append('%s: end_region needs centre [x, z] and radius > 0 (metres)' % rid)
         seconds = 0.0
         for step in route.get('steps', []):
             kinds = [k for k in ('hold', 'drag', 'wait', 'snapshot') if k in step]
@@ -575,7 +582,7 @@ class Runner:
             self.wait_ready(page)
             page.bring_to_front()
             page.wait_for_timeout(self.settle)
-            routes, marks = [], []
+            routes, marks, misses = [], [], []
             for route in self.plan['routes']:
                 self.check_time(route['id'])
                 t_start = time.monotonic() - video_t0
@@ -599,6 +606,22 @@ class Runner:
                 record['frames_viewer'] = end.get('frames')
                 record['endpoint'] = self.jpeg(page, '%s.jpg' % route['id'])
                 record['endpoint_landmarks'] = end.get('landmarks')
+                region = route.get('end_region')
+                if region:
+                    pos = end['position']
+                    dist = math.hypot(pos[0] - region['centre'][0], pos[2] - region['centre'][1])
+                    ok = dist <= region['radius']
+                    record['end_region'] = {'centre': region['centre'], 'radius': region['radius'],
+                                            'measured_xz': [pos[0], pos[2]], 'distance_m': round(dist, 3),
+                                            'inside': ok}
+                    if not ok:
+                        misses.append('%s ended at (%.2f, %.2f), %.2f m from end_region centre (%g, %g), '
+                                      'radius %g m; start (%.2f, %.2f), walked %.2f m straight line; '
+                                      'full pose and %s kept' % (
+                                          route['id'], pos[0], pos[2], dist, region['centre'][0],
+                                          region['centre'][1], region['radius'], start['position'][0],
+                                          start['position'][2], record['straight_line_m'],
+                                          record['endpoint']))
                 record['video_window_s'] = [round(t_start, 2), round(time.monotonic() - video_t0, 2)]
                 routes.append(record)
                 marks.append(record['video_window_s'])
@@ -612,6 +635,8 @@ class Runner:
                                                   self.plan['limits']['max_walk_video_seconds'])
             self.files.append(self.result['walk_video']['file'])
         self.result['routes'] = routes
+        if misses:
+            raise CaptureError('route end outside planned region: ' + ' | '.join(misses))
 
     @staticmethod
     def describe(step):

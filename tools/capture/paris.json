@@ -21,14 +21,15 @@
     {
       "id": "route-1-wedge",
       "purpose": "Leave the sidewalk westward across the curb, pass the hero lamp on its left and approach the nose of the wedge (>= 20 m); the near lamp should sweep past faster than the distant cornice.",
+      "end_region": { "centre": [-14, -40], "radius": 5 },
       "steps": [
         { "hold": ["KeyA"], "ms": 650 },
         { "snapshot": "route-1-parallax" },
-        { "hold": ["KeyA"], "ms": 550 },
-        { "hold": ["KeyW"], "ms": 4000 },
-        { "hold": ["KeyQ"], "ms": 220 },
-        { "hold": ["KeyW"], "ms": 11500 },
-        { "hold": ["KeyE"], "ms": 230 },
+        { "hold": ["KeyA"], "ms": 180 },
+        { "hold": ["KeyW"], "ms": 7000 },
+        { "hold": ["KeyQ"], "ms": 320 },
+        { "hold": ["KeyW"], "ms": 8800 },
+        { "hold": ["KeyE"], "ms": 320 },
         { "wait": 350 },
         { "snapshot": "route-1-wedge-approach" },
         { "drag": [0, 85], "ms": 600 },
@@ -38,6 +39,7 @@
     {
       "id": "route-2-pair",
       "purpose": "Stay on the continuous sidewalk, pass beside the couple, get behind their umbrella and turn back toward the painter to see their backs, the sidewalk, the shop front and the south block.",
+      "end_region": { "centre": [0.75, -6.1], "radius": 1.1 },
       "steps": [
         { "hold": ["KeyA"], "ms": 65 },
         { "hold": ["KeyW"], "ms": 1600 },
