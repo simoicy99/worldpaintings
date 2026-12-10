@@ -310,7 +310,7 @@ P['haze'] = bgr_mean(region(170, 470, 300, 540))
 # --------------------------------------------------------------------------
 # 4. figure plates + loft profiles
 # --------------------------------------------------------------------------
-def fig_tile(name, mask, box, mirror_x=None, inset=3):
+def fig_tile(name, mask, box, mirror_x=None, inset=3, rim=0, fill_gaps=None):
     """Front plate: figure colours padded outward so loft edges never show background."""
     x0, y0, x1, y1 = box
     sub = crop_ext(img, box)
@@ -325,7 +325,31 @@ def fig_tile(name, mask, box, mirror_x=None, inset=3):
     # stay a few pixels inside the silhouette (its rim is mixed with background) and pad
     # outward with the local interior colour, so the lofted sides never show a streak
     core = cv2.erode(m, K(inset))
+    if rim:
+        # a segmentation rim that is much lighter than the cloth just inside it is wet
+        # pavement, not the figure: leave it to the fill
+        deep = cv2.erode(m, K(rim))
+        expect = smooth_fill(sub, deep, (4, 9, 20, 45, 100, 300)).astype(np.float32).sum(axis=2)
+        lum = sub.astype(np.float32).sum(axis=2)
+        stray = ((lum - expect > 54) & (deep == 0)).astype(np.uint8) * 255
+        core &= cv2.bitwise_not(cv2.dilate(stray, K(2)))
+    if fill_gaps is not None:
+        # pavement seen between the legs would wrap onto the single lofted volume:
+        # the gap takes the shadowed cloth of the legs beside it
+        gy0, col = fill_gaps
+        gm = np.zeros(m.shape[:2], np.uint8)
+        lum3 = sub.astype(np.int32).sum(axis=2)
+        for r_ in range(max(gy0 - y0, 0), m.shape[0]):
+            xs = np.where(m[r_] > 0)[0]
+            if len(xs) > 8:
+                seg = slice(xs[0], xs[-1] + 1)
+                gm[r_, seg] = ((m[r_, seg] == 0) | (lum3[r_, seg] > 590)) * 255
+        gm = cv2.dilate(gm, K(2))
+        core &= cv2.bitwise_not(gm)
     out = smooth_fill(sub, core, (2.5, 5, 10, 22, 50, 120, 300))
+    if fill_gaps is not None:
+        gw = cv2.GaussianBlur(gm.astype(np.float32) / 255, (0, 0), 1.5)[..., None]
+        out = np.clip(out * (1 - gw) + np.array(col, np.float32) * gw, 0, 255).astype(np.uint8)
     baked['tiles'][name] = {'file': name + '.jpg', 'box': list(box)}
     return out, m
 
@@ -398,7 +422,7 @@ def cloth_from(strip_box, out_h, out_w, seed, gain=1.0):
     it neither repeats nor carries the strip's drawing.  Zero-mean; add it to a colour."""
     x0, y0, x1, y1 = strip_box
     strip = img[y0:y1, x0:x1].astype(np.float32)
-    hp = strip - cv2.GaussianBlur(strip, (0, 0), 9)
+    hp = np.clip(strip - cv2.GaussianBlur(strip, (0, 0), 9), -16, 16)   # strokes, never a drawn edge
     h, w = hp.shape[:2]
     r = np.random.default_rng(seed)
     out = np.zeros((out_h, out_w, 3), np.float32)
@@ -437,7 +461,7 @@ MAN_D, WOMAN_D, PASS_D = 2.75, 2.85, 2.15
 man_box = (800, 420, 1250, 1350)
 hand_poly = [(1080, 736), (1110, 733), (1116, 760), (1113, 802), (1100, 817), (1084, 806), (1079, 770)]
 no_hand = M['man'] & ~cv2.dilate(MK.poly(hand_poly) | M['shaft1'] | MK.poly([(1076, 770), (1102, 770), (1102, 808), (1076, 808)]), K(3))
-man_front, _ = fig_tile('fig_man', no_hand, man_box)
+man_front, _ = fig_tile('fig_man', no_hand, man_box, rim=9, fill_gaps=(1000, (40, 42, 44)))
 save_jpg('fig_man.jpg', man_front, 90)
 hand_box = (1060, 715, 1135, 835)
 hand_t, _ = fig_tile('fig_hand', MK.poly(hand_poly) & M['man'], hand_box, inset=2)
@@ -511,7 +535,7 @@ part('man', 'hand', mm, hand_poly, MAN_D, 'fig_hand', 0.8, 0.2, 0.02, 0.04)
 
 # ---- the woman -------------------------------------------------------------
 wom_box = (1140, 470, 1560, 1330)
-wom_front, _ = fig_tile('fig_woman', M['woman'], wom_box)
+wom_front, _ = fig_tile('fig_woman', M['woman'], wom_box, rim=9)
 save_jpg('fig_woman.jpg', wom_front, 90)
 wb = authored(wom_front, 21, 7.0)
 dress, ddark = np.array(rgb(P['dress']), np.float32), np.array(rgb(P['dressDark']), np.float32)
@@ -530,7 +554,7 @@ for r_ in range(1000 - wy0, wm.shape[0]):
 ramp = np.clip((np.arange(wh)[:, None] + wy0 - 1000) / 40.0, 0, 1)[..., None]
 wb = wb * (1 - ramp) + flipped * ramp
 bod = dress * (1.05 - 0.12 * np.clip((np.arange(wh)[:, None] + wy0 - 680) / 320.0, 0, 1)[..., None]) \
-    + cloth_from((1318, 760, 1362, 920), wh, ww2, 23, 1.2)
+    + cloth_from((1236, 790, 1278, 900), wh, ww2, 23, 1.2)
 bm = np.zeros((wh, ww2), np.uint8)
 cv2.fillPoly(bm, [np.array([(x - wx0, y - wy0) for x, y in [(1150, 668), (1440, 668), (1470, 1000), (1150, 1000)]], np.int32)], 255)
 bw_ = cv2.GaussianBlur(bm.astype(np.float32) / 255, (0, 0), 10)[..., None]
@@ -547,12 +571,13 @@ fill_poly(wb, [(1190, 950), (1410, 950), (1440, 1040), (1168, 1040)], wom_box, (
 for i in range(6):   # bustle folds over the painted skirt
     xx = 1222 + i * 34
     stroke(wb, [(xx + 14, 1010), (xx + 4, 1120), (xx, 1250)], wom_box, ddark * 0.5, 5, 3.5, 0.4)
-fill_poly(wb, [(1226, 548), (1352, 548), (1354, 600), (1344, 646), (1250, 650), (1228, 612)], wom_box, (28, 34, 50), 3.0)   # hair
+fill_poly(wb, [(1226, 548), (1352, 548), (1354, 600), (1344, 646), (1250, 650), (1228, 612)], wom_box, (26, 29, 38), 3.0)   # hair
+fill_poly(wb, [(1222, 486), (1356, 486), (1360, 572), (1220, 572)], wom_box, (30, 28, 27), 4.0)                              # fur toque
 hmw = np.zeros((wh, ww2), np.uint8)
 cv2.fillPoly(hmw, [np.array([(x - wx0, y - wy0) for x, y in [(1232, 500), (1350, 500), (1354, 600), (1340, 640), (1250, 642), (1228, 606)]], np.int32)], 255)
 hww = cv2.GaussianBlur(hmw.astype(np.float32) / 255, (0, 0), 3)[..., None]
-wb = wb + cloth_from((1318, 760, 1362, 920), wh, ww2, 24, 0.9) * hww
-fill_poly(wb, [(1262, 566), (1336, 562), (1340, 606), (1300, 626), (1262, 610)], wom_box, (40, 48, 70), 5.0, 0.6)          # chignon catching light
+wb = wb + cloth_from((1236, 790, 1278, 900), wh, ww2, 24, 0.9) * hww
+fill_poly(wb, [(1262, 566), (1336, 562), (1340, 606), (1300, 626), (1262, 610)], wom_box, (38, 43, 56), 5.0, 0.6)          # chignon catching light
 fill_poly(wb, [(1232, 640), (1342, 638), (1356, 672), (1222, 676)], wom_box, (30, 34, 46), 3.0)                            # fur collar
 wb += brush_noise(wh, ww2, 22, 4)[..., None]
 save_jpg('fig_woman_back.jpg', np.clip(wb, 0, 255).astype(np.uint8), 88)
@@ -570,7 +595,7 @@ part('woman', 'armL', wm, [(1165, 690), (1222, 690), (1222, 812), (1150, 812), (
 
 # ---- the cropped passerby (seen from behind; his front is authored) ---------
 pas_box = (1420, 410, 1960, 1380)
-pas_front, _ = fig_tile('fig_passerby', M['passerby'], pas_box, mirror_x=1690)
+pas_front, _ = fig_tile('fig_passerby', M['passerby'], pas_box, mirror_x=1690, rim=9)
 save_jpg('fig_passerby.jpg', pas_front, 90)
 pb = authored(pas_front, 31, 6.0)
 pc = np.array(rgb(P['passerCoat']), np.float32)
@@ -817,9 +842,9 @@ for nm, msk, hub_px, hand_px, dep in (('walker', M['walker_umb'], (726, 512), (6
 lamp_box = (760, 0, 940, 990)
 lamp_m = M['lamp'].copy()
 b_, g_, r_ = [img[..., i].astype(np.int32) for i in range(3)]
-iron = ((g_ - r_ > 3) & (g_ + r_ + b_ < 440)).astype(np.uint8) * 255
+iron = ((g_ - r_ > 3) & (g_ - b_ > -9) & (g_ + r_ + b_ < 440)).astype(np.uint8) * 255
 lamp_m[160:] &= cv2.dilate(iron, K(1))[160:]          # below the lantern only cast iron counts (umbrellas cross the post)
-lamp_t, _ = fig_tile('lamp', lamp_m, lamp_box, inset=2)
+lamp_t, _ = fig_tile('lamp', lamp_m, lamp_box, inset=2, rim=4)
 save_jpg('lamp.jpg', lamp_t, 90)
 b_, g_, r_ = [img[..., i].astype(np.int32) for i in range(3)]
 greenish = ((g_ - r_ > 4) & (g_ + r_ + b_ < 430)).astype(np.uint8) * 255
