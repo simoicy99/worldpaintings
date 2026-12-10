@@ -1,0 +1,296 @@
+{
+  "url": "https://simoicy99.github.io/worldpaintings/",
+  "time_utc": "2026-12-10T01:12:07.127137+00:00",
+  "browser": "159.0.8154.58",
+  "page_title": "Paris Street; Rainy Day | Painting Worlds",
+  "cold_ready_seconds_wall": 1.306,
+  "cold_network": {
+    "method": "Chrome fresh desktop profile, cache disabled. Sum same-origin navigation and resource transferSize until first scene is ready and the network is idle. Includes response headers.",
+    "requests": 34,
+    "transferred_bytes": 1990850,
+    "encoded_body_bytes": 1980650,
+    "decoded_body_bytes": 2501689,
+    "responses": [
+      {
+        "file": "index.html",
+        "type": "navigation",
+        "bytes": 2855,
+        "encoded": 2555,
+        "uncompressed": 8427
+      },
+      {
+        "file": "index-CC6PsmUb.js",
+        "type": "script",
+        "bytes": 145969,
+        "encoded": 145669,
+        "uncompressed": 572957
+      },
+      {
+        "file": "index-CrA35F98.css",
+        "type": "link",
+        "bytes": 4029,
+        "encoded": 3729,
+        "uncompressed": 13330
+      },
+      {
+        "file": "instrument-sans-latin-400.woff2",
+        "type": "css",
+        "bytes": 17552,
+        "encoded": 17252,
+        "uncompressed": 17252
+      },
+      {
+        "file": "baskervville-italic-latin-400.woff2",
+        "type": "css",
+        "bytes": 20188,
+        "encoded": 19888,
+        "uncompressed": 19888
+      },
+      {
+        "file": "baskervville-latin-400.woff2",
+        "type": "css",
+        "bytes": 19052,
+        "encoded": 18752,
+        "uncompressed": 18752
+      },
+      {
+        "file": "instrument-sans-latin-500.woff2",
+        "type": "css",
+        "bytes": 17972,
+        "encoded": 17672,
+        "uncompressed": 17672
+      },
+      {
+        "file": "instrument-sans-latin-600.woff2",
+        "type": "css",
+        "bytes": 18088,
+        "encoded": 17788,
+        "uncompressed": 17788
+      },
+      {
+        "file": "original.jpg",
+        "type": "img",
+        "bytes": 659298,
+        "encoded": 658998,
+        "uncompressed": 658998
+      },
+      {
+        "file": "paris-C1V2JvcR.js",
+        "type": "script",
+        "bytes": 49258,
+        "encoded": 48958,
+        "uncompressed": 127098
+      },
+      {
+        "file": "plate_build-DpOV4rka.webp",
+        "type": "img",
+        "bytes": 93606,
+        "encoded": 93306,
+        "uncompressed": 93306
+      },
+      {
+        "file": "plate_ground-BE6BSVEt.webp",
+        "type": "img",
+        "bytes": 98526,
+        "encoded": 98226,
+        "uncompressed": 98226
+      },
+      {
+        "file": "fig_man-6XuPyhMl.jpg",
+        "type": "img",
+        "bytes": 41770,
+        "encoded": 41470,
+        "uncompressed": 41470
+      },
+      {
+        "file": "fig_man_back-B_rbQJSy.jpg",
+        "type": "img",
+        "bytes": 44743,
+        "encoded": 44443,
+        "uncompressed": 44443
+      },
+      {
+        "file": "fig_woman-DKvzBU3K.jpg",
+        "type": "img",
+        "bytes": 32926,
+        "encoded": 32626,
+        "uncompressed": 32626
+      },
+      {
+        "file": "fig_woman_back-Bb0XlAQ7.jpg",
+        "type": "img",
+        "bytes": 38223,
+        "encoded": 37923,
+        "uncompressed": 37923
+      },
+      {
+        "file": "fig_passerby-DDPHkg0a.jpg",
+        "type": "img",
+        "bytes": 45773,
+        "encoded": 45473,
+        "uncompressed": 45473
+      },
+      {
+        "file": "fig_mid-DrIQC54F.jpg",
+        "type": "img",
+        "bytes": 46895,
+        "encoded": 46595,
+        "uncompressed": 46595
+      },
+      {
+        "file": "umb2_top-BbyEDZcd.jpg",
+        "type": "img",
+        "bytes": 14362,
+        "encoded": 14062,
+        "uncompressed": 14062
+      },
+      {
+        "file": "fig_passerby_back-SscQAa0M.jpg",
+        "type": "img",
+        "bytes": 46336,
+        "encoded": 46036,
+        "uncompressed": 46036
+      },
+      {
+        "file": "fig_midumb-Y6-qAbvo.jpg",
+        "type": "img",
+        "bytes": 27982,
+        "encoded": 27682,
+        "uncompressed": 27682
+      },
+      {
+        "file": "brush-tqpamQAV.jpg",
+        "type": "img",
+        "bytes": 59509,
+        "encoded": 59209,
+        "uncompressed": 59209
+      },
+      {
+        "file": "setts-CpuGweB1.jpg",
+        "type": "img",
+        "bytes": 134560,
+        "encoded": 134260,
+        "uncompressed": 134260
+      },
+      {
+        "file": "umb2_under-DpPlDQYe.jpg",
+        "type": "img",
+        "bytes": 13191,
+        "encoded": 12891,
+        "uncompressed": 12891
+      },
+      {
+        "file": "umb1-CGZElSfD.jpg",
+        "type": "img",
+        "bytes": 18270,
+        "encoded": 17970,
+        "uncompressed": 17970
+      },
+      {
+        "file": "sky-DOjZuZCL.jpg",
+        "type": "img",
+        "bytes": 50077,
+        "encoded": 49777,
+        "uncompressed": 49777
+      },
+      {
+        "file": "lamp-Bp7_vPv6.jpg",
+        "type": "img",
+        "bytes": 18024,
+        "encoded": 17724,
+        "uncompressed": 17724
+      },
+      {
+        "file": "flags-IbqDAweP.jpg",
+        "type": "img",
+        "bytes": 78061,
+        "encoded": 77761,
+        "uncompressed": 77761
+      },
+      {
+        "file": "setts_wet-Bn_NPImq.jpg",
+        "type": "img",
+        "bytes": 39525,
+        "encoded": 39225,
+        "uncompressed": 39225
+      },
+      {
+        "file": "windows-BCD3CHaS.jpg",
+        "type": "img",
+        "bytes": 15373,
+        "encoded": 15073,
+        "uncompressed": 15073
+      },
+      {
+        "file": "shop_glass-tOkrE282.jpg",
+        "type": "img",
+        "bytes": 36431,
+        "encoded": 36131,
+        "uncompressed": 36131
+      },
+      {
+        "file": "shop_door-sInrXhae.jpg",
+        "type": "img",
+        "bytes": 22501,
+        "encoded": 22201,
+        "uncompressed": 22201
+      },
+      {
+        "file": "rail-WZW4Hma6.png",
+        "type": "img",
+        "bytes": 19414,
+        "encoded": 19114,
+        "uncompressed": 19114
+      },
+      {
+        "file": "favicon.svg",
+        "type": "other",
+        "bytes": 511,
+        "encoded": 211,
+        "uncompressed": 349
+      }
+    ]
+  },
+  "no_review_api_on_public": true,
+  "movement_luma_rgb_mean_difference_0_to_255": 45.23,
+  "reset_difference": 0.0,
+  "comparison_wipe_percent": "72",
+  "original_image_px": [
+    1686,
+    1309
+  ],
+  "paris_search_result": "Paris Street; Rainy Day\nGustave Caillebotte, 1877\nThe Art Institute of Chicago\nWalk here",
+  "starry_search_result": {
+    "text": "The Starry Night\nVincent van Gogh, 1889\nThe Museum of Modern Art, New York\nWorld by Rockeymen \u2197\n(external site, opens in a new tab)",
+    "destination": "https://painting3d.rockeymen.xyz/starry-night/?lang=en"
+  },
+  "desktop_expand_css": {
+    "x": 0,
+    "y": 0,
+    "width": 1440,
+    "height": 900
+  },
+  "error_console": [],
+  "failed_resources": [],
+  "mobile_public": {
+    "viewport_css": [
+      390,
+      844
+    ],
+    "emulated": true,
+    "stage_css": {
+      "x": 12,
+      "y": 60,
+      "width": 366,
+      "height": 284.15625
+    },
+    "expanded_stage_css": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844
+    },
+    "compare_open": true,
+    "pad_visible": true
+  }
+}

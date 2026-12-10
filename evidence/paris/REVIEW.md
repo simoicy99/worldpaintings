@@ -37,7 +37,7 @@ I checked **390 × 844 CSS pixels** in Chrome 159.0.8154.58 with emulated touch 
 
 The browser capture reported 0 errors. Independent inspection found 111 meshes and 80 distinct geometries, all with finite attributes and valid indices. Two simultaneous loads produced matching navigation and named groups. A clean install and build reproduced the release files byte for byte. [Capture and timing data](capture/capture.json) · [Geometry and reload checks](capture/geometry.json) · [Clean-build checksums](build.json).
 
-Public delivery is checked separately from local frame timings.
+A fresh browser session fetched **1.99 MB** from the public site across 34 same-origin responses, including headers, and reached the ready state in 1.31 seconds on the review connection. The desktop reset screenshot matched its starting image with a mean RGB difference of 0.00/255. The museum-number and Starry Night searches, original and comparison dialogs, full-screen controls and touch layout worked on the published URL. [Public browser measurements](public-check.json) · [Video playback checks](public-media.json).
 
 ## Largest remaining mismatch
 

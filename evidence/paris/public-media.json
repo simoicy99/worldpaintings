@@ -1,0 +1,99 @@
+{
+  "url": "https://simoicy99.github.io/worldpaintings/",
+  "time_utc": "2026-12-10T01:12:13.550970+00:00",
+  "release_source_revision": "baf2f6ccd388e344ab3c5fcf40ecdd3bfa94d8fa",
+  "fonts_ready": {
+    "serif": true,
+    "sans": true
+  },
+  "media": {
+    "walk-to-wedge.mp4": {
+      "http_status": 200,
+      "content_type": "video/mp4",
+      "width": 1686,
+      "height": 1308,
+      "duration_s": 20.36,
+      "played_time_s": 0.3087
+    },
+    "walk-past-couple.mp4": {
+      "http_status": 200,
+      "content_type": "video/mp4",
+      "width": 1686,
+      "height": 1308,
+      "duration_s": 6.6,
+      "played_time_s": 0.3395
+    },
+    "walks.mp4": {
+      "http_status": 200,
+      "content_type": "video/mp4",
+      "width": 1686,
+      "height": 1308,
+      "duration_s": 27.72,
+      "played_time_s": 0.3413
+    },
+    "mobile.mp4": {
+      "http_status": 200,
+      "content_type": "video/mp4",
+      "width": 390,
+      "height": 844,
+      "duration_s": 9.48,
+      "played_time_s": 0.3863
+    },
+    "compare-front.jpg": {
+      "http_status": 200,
+      "content_type": "image/jpeg",
+      "image_px": [
+        2632,
+        1066
+      ]
+    },
+    "couple-close.jpg": {
+      "http_status": 200,
+      "content_type": "image/jpeg",
+      "image_px": [
+        1300,
+        1010
+      ]
+    },
+    "umbrella-underside.jpg": {
+      "http_status": 200,
+      "content_type": "image/jpeg",
+      "image_px": [
+        1300,
+        1010
+      ]
+    },
+    "wet-pavement.jpg": {
+      "http_status": 200,
+      "content_type": "image/jpeg",
+      "image_px": [
+        1300,
+        1010
+      ]
+    },
+    "mobile-emulated-page.jpg": {
+      "http_status": 200,
+      "content_type": "image/jpeg",
+      "image_px": [
+        390,
+        885
+      ]
+    },
+    "phone-expanded.jpg": {
+      "http_status": 200,
+      "content_type": "image/jpeg",
+      "image_px": [
+        390,
+        844
+      ]
+    },
+    "overhead-render.jpg": {
+      "http_status": 200,
+      "content_type": "image/jpeg",
+      "image_px": [
+        1152,
+        1104
+      ]
+    }
+  }
+}
