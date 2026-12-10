@@ -39,7 +39,9 @@ Walkable  x -0.41..3.15, z -2.62..3.02, minus: the table/woman/chair block (x < 
           a 0.61 m circle about the woman, the second chair (x > 2.70, |z-0.60| < 0.43),
           the bench (0.40 < x < 1.74, z > 2.71).
 
-Route A   route-1-basin: W 480 ms to the carpet, D 600 ms along the table front, W 360 ms into the
+Route A   route-1-basin: W 480 ms to the carpet, D 600 ms along the table front (mid-walk look: Q 500 ms
+          and a slight downward drag of 25 px to see the woman, box and carpet, then undone with the
+          opposite drag and E 500 ms before walking on), W 360 ms into the
           gap east of the table, Q 1000 ms to face the window across basin and pitcher. End (1.62,-2.25).
 Route B   route-2-entrance: E 2000 ms to face the door, W 850 ms, A 600 ms past the bench end,
           E 1770 ms to look back down the room. End (1.62, 2.30).  Ends are 4.5 m apart.

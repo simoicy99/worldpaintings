@@ -1,0 +1,62 @@
+THE BEDROOM   /   AS-BUILT OVERHEAD
+Plan view of the scene in src/scenes/bedroom, measured from the scene code
+(layout.ts via tools/dump-layout.mjs, build.ts via tools/check.mjs, routes
+replayed by tools/walk-sim.mjs). Drawing: overhead.png. Metres. +X right (east),
+-Z forward from the easel (north on the plan), +Z back toward the entrance.
+
+                    FRONT  -Z  north on the plan
+                               ^
+     (-2.59,-4.17) ____window____landscape_pegs____ (1.55,-4.68)   back wall 4.17 m
+        left door /   o mirror, towel      | head |
+      (blue) ->  /   [washstand]  [far     |      |  portraits, prints on the
+                /      1        2  chair]  | BED  |  back and right walls
+     left wall /       |        |          |      |
+     3.55 m   /        |________|__        | foot |
+             /   [near chair]   |  |       |______|  | <- right door (blue)
+  (-1.21,-0.9)\                 |  |          bedpost |
+     kink      |                |  |                 |  right wall 6.43 m
+   short towel |                +--S  start (0,0)    |  two prints (imagined)
+   hat, jacket |                   yaw 0 faces -Z    |
+   on pegs     |                                     |
+   (imagined)  |                           [stool]   |
+ (-1.40,1.75)  |___entrance door____pegs+smock_______| (1.60,1.75)   rear wall 3.00 m
+                               v
+                    BACK  +Z  south, entrance (imagined)
+
+Camera: eye 1.25 m at (0,0), yaw 0, pitch -17.38 deg, vertical FOV 59.70 deg,
+aspect 1686/1320. Frame bottom meets the floor 1.15 m ahead.
+
+Room: five walls, floor corners (x,z): (-2.59,-4.17) (1.55,-4.68) (1.60,1.75)
+(-1.40,1.75) (-1.21,-0.90). Walls lean inward: left and left-near 5 deg, right
+7 deg, back and rear upright. Ceiling one tilted plane, 2.18 m over the bed
+corner to 2.53 m at the entrance, three joists.
+
+Furniture footprints (floor contacts, x,z):
+  bed         foot (0.32,-1.55) (1.25,-1.78)  head (-0.06,-4.25) (1.07,-4.39)
+              0.96 m wide at the foot, 1.14 m at the head, 2.7 m long
+  near chair  (-1.36,-1.66) (-1.34,-1.81) (-1.04,-1.80) (-0.97,-1.51)
+  far chair   (-0.67,-3.50) (-0.50,-3.66) (-0.19,-3.73) (-0.32,-3.03)
+  washstand   legs (-1.24,-2.70) (-0.82,-2.94) (-1.16,-3.50) (-1.68,-3.29); top 0.72-0.80 m
+  stool       0.34 m square at (1.13,1.28)
+  window      opening x -1.60..-0.68 on the back wall, sill 1.0 m, leaves swung 0.25 m in
+  doors       left (-2.20,-3.24)-(-2.59,-4.17); right z -2.39..-1.49; entrance x -0.12..-0.97
+
+Landmark nodes (x,y,z), each a child of the object it names:
+  window     (-1.09,0.98,-4.10)  bottom corner where the two leaves meet
+  chair      (-0.46,0.96,-3.66)  top of the far chair's right back post
+  bedpost    ( 0.32,0.00,-1.55)  floor contact of the near-left footboard post
+  landscape  (-0.43,1.92,-4.41)  top-left corner of the landscape frame
+  washstand  (-0.64,0.72,-2.94)  right tip of the tabletop
+
+Walking: body clearance 0.20 m from wall feet plus the wall's lean at eye height,
+0.20 m round the bed, 0.14-0.15 m round chairs, washstand top and stool. The
+aisle between near chair and bed is 0.95 m wide; the entrance half is open floor.
+
+Route 1 (blue), route-1-washstand: A 150 ms, W 420 + 430 ms, A 560 ms (stopped by
+the left wall clearance), W 330 ms (stopped by the washstand). Ends (-1.44,-2.69).
+End region centre (-1.40,-2.63), radius 0.30 m.
+Route 2 (magenta), route-2-bedpost: A 110 ms, W 1020 ms past the bedpost along the
+side rail, Q 1850 ms to look back at rail, near chair and entrance. Ends
+(-0.30,-2.75) facing yaw 167 deg. End region centre (-0.30,-2.77), radius 0.35 m.
+Endpoints are 1.14 m apart; with every hold 50 ms short or long the replays stay
+within 0.21 m of their centres.

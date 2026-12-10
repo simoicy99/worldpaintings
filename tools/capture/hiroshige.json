@@ -22,7 +22,7 @@
     {
       "id": "route-1-deck",
       "purpose": "Leave the lookout by its stair, cross the quay to the bridgehead and climb onto the cambered deck until the pair under the dark parasols is a few steps ahead.",
-      "end_region": { "centre": [-3.9, -11.5], "radius": 1.2 },
+      "end_region": { "centre": [-4.66, -11.03], "radius": 1.2 },
       "steps": [
         { "hold": ["KeyQ"], "ms": 1000 },
         { "hold": ["KeyW"], "ms": 4900 },
@@ -32,7 +32,10 @@
         { "hold": ["KeyE"], "ms": 200 },
         { "wait": 350 },
         { "snapshot": "route-1-toward-parasols" },
-        { "wait": 500 }
+        { "hold": ["KeyS"], "ms": 350 },
+        { "hold": ["KeyE"], "ms": 78 },
+        { "drag": [0, 36], "ms": 300 },
+        { "wait": 400 }
       ]
     },
     {
@@ -48,6 +51,8 @@
         { "hold": ["KeyQ"], "ms": 470 },
         { "hold": ["KeyW"], "ms": 4900 },
         { "hold": ["KeyQ"], "ms": 2000 },
+        { "hold": ["KeyQ"], "ms": 390 },
+        { "drag": [0, 67], "ms": 400 },
         { "wait": 400 },
         { "snapshot": "route-2-bridge-from-landing" },
         { "wait": 500 }

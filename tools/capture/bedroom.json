@@ -1,0 +1,174 @@
+{
+  "_about": "Declarative capture plan for tools/capture/capture.py. Routes use only real input: held keys (durations in ms), mouse drags and stops, each starting with a real R reset. Steps were replayed against the as-built walk mask with src/scenes/bedroom/tools/walk-sim.mjs (each hold also 50 ms short and long); positions are in references/bedroom/overhead.txt. Walk speed 2.7 m/s, Q/E 90 deg/s, mouse drag pi rad per 800 px (drag right turns left, drag down looks up). The room is small, so holds are short.",
+  "world": "bedroom",
+  "original": "public/art/bedroom/original.jpg",
+  "anchors": "references/bedroom/anchors.json",
+  "sky_mode": "interior",
+  "settle_ms": 700,
+  "limits": {
+    "max_route_seconds": 40,
+    "max_walk_video_seconds": 80,
+    "max_mobile_video_seconds": 40
+  },
+  "directions": [
+    {
+      "view": "front",
+      "yaw_offset": 0,
+      "pitch": "start"
+    },
+    {
+      "view": "left",
+      "yaw_offset": 90,
+      "pitch": "start"
+    },
+    {
+      "view": "right",
+      "yaw_offset": -90,
+      "pitch": "start"
+    },
+    {
+      "view": "back",
+      "yaw_offset": 180,
+      "pitch": "start"
+    },
+    {
+      "view": "up",
+      "yaw_offset": 0,
+      "pitch": 62
+    },
+    {
+      "view": "zenith",
+      "yaw_offset": 0,
+      "pitch": 84
+    }
+  ],
+  "routes": [
+    {
+      "id": "route-1-washstand",
+      "purpose": "Walk up the open aisle between the near chair and the bed, sidestep left until the left wall's clearance stops you, then walk forward until the washstand stops you: jug, basin and bottles at arm's length under the green window, the left door and towel at your shoulder. The near chair and bedpost should slide past faster than the window.",
+      "end_region": {
+        "centre": [
+          -1.4,
+          -2.63
+        ],
+        "radius": 0.3
+      },
+      "steps": [
+        {
+          "hold": [
+            "KeyA"
+          ],
+          "ms": 150
+        },
+        {
+          "hold": [
+            "KeyW"
+          ],
+          "ms": 420
+        },
+        {
+          "snapshot": "route-1-aisle-parallax"
+        },
+        {
+          "hold": [
+            "KeyW"
+          ],
+          "ms": 430
+        },
+        {
+          "hold": [
+            "KeyA"
+          ],
+          "ms": 560
+        },
+        {
+          "hold": [
+            "KeyW"
+          ],
+          "ms": 330
+        },
+        {
+          "wait": 350
+        },
+        {
+          "snapshot": "route-1-washstand"
+        },
+        {
+          "drag": [
+            0,
+            70
+          ],
+          "ms": 600
+        },
+        {
+          "wait": 500
+        }
+      ]
+    },
+    {
+      "id": "route-2-bedpost",
+      "purpose": "Pass the near bedpost and go on along the bed's side rail to the far chair, then turn left through the window, washstand and left door until the view looks back down the room: side rail and red cover on the left, the near chair from behind on the right, the entrance door and stool beyond.",
+      "end_region": {
+        "centre": [
+          -0.3,
+          -2.77
+        ],
+        "radius": 0.35
+      },
+      "steps": [
+        {
+          "hold": [
+            "KeyA"
+          ],
+          "ms": 110
+        },
+        {
+          "hold": [
+            "KeyW"
+          ],
+          "ms": 1020
+        },
+        {
+          "wait": 250
+        },
+        {
+          "snapshot": "route-2-beside-bed"
+        },
+        {
+          "hold": [
+            "KeyQ"
+          ],
+          "ms": 1850
+        },
+        {
+          "wait": 400
+        },
+        {
+          "snapshot": "route-2-turned-to-entrance"
+        },
+        {
+          "wait": 500
+        }
+      ]
+    }
+  ],
+  "mobile": {
+    "viewport": [
+      390,
+      844
+    ],
+    "device_scale_factor": 3,
+    "screenshot_scale": "device",
+    "joystick_vector": [
+      0,
+      -0.85
+    ],
+    "joystick_ms": 1600,
+    "drag_px": [
+      -140,
+      0
+    ],
+    "drag_ms": 700,
+    "together_ms": 1200
+  }
+}

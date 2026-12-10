@@ -1,0 +1,596 @@
+import * as THREE from 'three';
+import { Builder, quadTex, rectTex, seen, v3, type Rect, type UVFn } from './geo';
+import * as L from './layout';
+import { makeBed, panelDoor } from './detail';
+import { add, atZ, mix, mul, norm, sub, cross, type Px, type V3 } from './layout';
+
+export interface BedroomTextures { painting: THREE.Texture; floor: THREE.Texture; wall: THREE.Texture }
+export interface Bedroom {
+  root: THREE.Group;
+  landmarks: Record<string, THREE.Object3D>;
+  materials: THREE.Material[];
+  textures: THREE.Texture[];
+  light: THREE.DirectionalLight;
+  /** As-built plan segments (floor points) for the overhead drawing. */
+  plan: Record<string, V3[]>;
+}
+
+/** Colour masses measured on the canvas by tools/bake.py (sRGB 0-255). */
+const PAL = {
+  wallBack: [117, 143, 172], wallRight: [131, 153, 179], wallLeft: [120, 145, 174],
+  wallLilac: [134, 144, 186], ceiling: [140, 150, 158], tileMean: 200,
+};
+
+/** Strips and fields of paint reused on faces the painter could not see (canvas pixels). */
+const SW: Record<string, Rect> = {
+  chair: [209, 890, 246, 1100], bedPost: [1008, 480, 1044, 1090], bedPlank: [1100, 560, 1460, 840],
+  tableLeg: [353, 570, 374, 790], green: [520, 40, 540, 330], ink: [128, 100, 134, 560],
+  skirting: [480, 629, 600, 637], pegRail: [702, 296, 728, 314], landFrame: [722, 226, 910, 238],
+  mirrorFrame: [263, 160, 270, 290], rush: [80, 760, 250, 860], doorR: [1556, 8, 1680, 860],
+  jambL: [134, 20, 160, 500], jambR: [1522, 20, 1548, 400], panes: [418, 40, 512, 330], box: [470, 472, 548, 506],
+};
+const UP: V3 = [0, 1, 0];
+
+export function buildBedroom(tex: BedroomTextures): Bedroom {
+  const root = new THREE.Group();
+  root.name = 'bedroom';
+  const paint = new THREE.MeshLambertMaterial({ map: tex.painting, side: THREE.DoubleSide });
+  const plaster = new THREE.MeshLambertMaterial({ map: tex.wall, vertexColors: true, side: THREE.DoubleSide });
+  const boards = new THREE.MeshLambertMaterial({ map: tex.floor, side: THREE.DoubleSide });
+  const glow = new THREE.MeshBasicMaterial({ map: tex.painting, color: new THREE.Color(1.12, 1.12, 1.0) });
+  const landmarks: Record<string, THREE.Object3D> = {};
+  const plan: Record<string, V3[]> = {};
+
+  const parts: Array<{ g: THREE.Group; b: Builder }> = [];
+  const part = (name: string): { g: THREE.Group; b: Builder } => {
+    const g = new THREE.Group();
+    g.name = name;
+    root.add(g);
+    const p = { g, b: new Builder() };
+    parts.push(p);
+    return p;
+  };
+  const mark = (id: string, parent: THREE.Group, p: V3): void => {
+    const o = new THREE.Object3D();
+    o.name = 'landmark:' + id;
+    o.position.copy(v3(p));
+    parent.add(o);
+    landmarks[id] = o;
+  };
+
+  // ================================================================ shell
+  const shell = new THREE.Group();
+  shell.name = 'shell';
+  root.add(shell);
+  const wb = new Builder();
+  const lin = (c: number[], gain = 1): V3 => {
+    const k = new THREE.Color().setRGB(c[0] / 255, c[1] / 255, c[2] / 255, THREE.SRGBColorSpace);
+    const t = new THREE.Color().setRGB(PAL.tileMean / 255, PAL.tileMean / 255, PAL.tileMean / 255, THREE.SRGBColorSpace).r;
+    return [(k.r / t) * gain, (k.g / t) * gain, (k.b / t) * gain];
+  };
+  const wallTint: Record<string, V3> = {
+    back: lin(PAL.wallBack, 1.04), right: lin(PAL.wallRight),
+    rear: lin(PAL.wallLilac, 0.98), leftNear: lin(PAL.wallLilac, 1.02), left: lin(PAL.wallLeft),
+  };
+  const wallUV = (w: L.Wall): UVFn => (p) => {
+    const r = sub(p, w.a);
+    return [L.dot(r, w.along) / 1.4, L.dot(r, w.up) / 2.8];
+  };
+  const wallCol = (w: L.Wall) => (p: V3): V3 => mul(wallTint[w.name], 0.95 + 0.07 * Math.min(1, p[1] / 2.2));
+
+  const back = L.wall('back');
+  const onBack = (p: Px, o = 0): V3 => L.rayPlane(p, L.offsetPlane(back.plane, o));
+  // window opening in the back wall, from the painted casing
+  const HOLE: Px[] = [[402, 368], [660, 372], [658, -4], [398, -4]]; // BL, BR, TR, TL
+  const hole = HOLE.map((p) => onBack(p));
+  for (const w of L.WALLS) {
+    const uv = wallUV(w);
+    const col = wallCol(w);
+    if (w.name !== 'back') {
+      wb.patch(w.a, w.b, w.top[1], w.top[0], 8, 6, uv, undefined, col);
+      continue;
+    }
+    wb.patch(w.a, hole[0], hole[3], w.top[0], 4, 6, uv, undefined, col);
+    wb.patch(w.a, w.b, hole[1], hole[0], 8, 3, uv, undefined, col);
+    wb.patch(hole[1], w.b, w.top[1], hole[2], 6, 6, uv, undefined, col);
+    wb.patch(hole[3], hole[2], w.top[1], w.top[0], 6, 1, uv, undefined, col);
+  }
+  // ceiling: one crooked plane meeting every wall top
+  {
+    const c: V3 = [0, L.ceilingY(0, -1.5), -1.5];
+    const tint = lin(PAL.ceiling);
+    const cuv = (p: V3): [number, number] => [p[2] / 1.4, p[0] / 2.8];
+    const ci = wb.vert(c, cuv(c), tint);
+    const ring = L.WALLS.map((w) => wb.vert(w.top[0], cuv(w.top[0]), mul(tint, 0.93)));
+    for (let i = 0; i < ring.length; i += 1) wb.tri(ci, ring[i], ring[(i + 1) % ring.length]);
+  }
+  const walls = wb.mesh(plaster, 'walls-ceiling');
+  walls.receiveShadow = true;
+  shell.add(walls);
+
+  const fb = new Builder();
+  {
+    const [x0, z0, x1, z1] = L.FLOOR_BOUNDS;
+    const fuv: UVFn = (p) => [(p[0] - x0) / (x1 - x0), 1 - (p[2] - z0) / (z1 - z0)];
+    fb.patch([x0, 0, z1], [x1, 0, z1], [x1, 0, z0], [x0, 0, z0], 1, 1, fuv);
+  }
+  const floor = fb.mesh(boards, 'floor');
+  floor.receiveShadow = true;
+  shell.add(floor);
+
+  // dark painted contours where the planes meet, a red-brown line at the floor, three ceiling joists
+  const trim = part('contours');
+  for (const w of L.WALLS) {
+    const lift: V3 = add(mul(w.plane.n, 0.012), [0, 0.03, 0]);
+    trim.b.bar(add(w.a, lift), add(w.b, lift), 0.02, 0.06, SW.skirting, UP);
+    trim.b.bar(w.a, w.top[0], 0.035, 0.035, SW.ink, w.along);
+    trim.b.bar(add(w.top[0], [0, -0.015, 0]), add(w.top[1], [0, -0.015, 0]), 0.03, 0.03, SW.ink, UP);
+  }
+  for (const z of [-3.1, -1.2, 0.7]) {
+    trim.b.bar([-2.7, L.ceilingY(-2.7, z) - 0.05, z], [1.7, L.ceilingY(1.7, z) - 0.05, z], 0.09, 0.1, SW.jambL, UP);
+  }
+
+  // ================================================================ window
+  const win = part('window');
+  const winGlow = new Builder();
+  {
+    const out = mul(back.plane.n, -0.2);
+    const deep = hole.map((p) => add(p, out));
+    for (let i = 0; i < 4; i += 1) {
+      const j = (i + 1) % 4;
+      win.b.patch(hole[i], hole[j], deep[j], deep[i], 1, 1, rectTex(SW.green)); // reveal
+      win.b.bar(add(hole[i], mul(back.plane.n, 0.015)), add(hole[j], mul(back.plane.n, 0.015)), 0.06, 0.035, SW.green, back.plane.n); // casing
+    }
+    // closed outer shutters with the sun on them: the light the panes are painted with
+    winGlow.patch(deep[0], deep[1], deep[2], deep[3], 1, 1, rectTex(SW.panes, true));
+    for (let k = 1; k < 9; k += 1) {
+      const a = mix(deep[0], deep[3], k / 9);
+      const b = mix(deep[1], deep[2], k / 9);
+      win.b.bar(add(a, mul(back.plane.n, 0.02)), add(b, mul(back.plane.n, 0.02)), 0.022, 0.012, SW.green, back.plane.n);
+    }
+    // sill
+    win.b.bar(add(hole[0], mul(back.plane.n, 0.03)), add(hole[1], mul(back.plane.n, 0.03)), 0.035, 0.09, SW.green, UP);
+    // the two glazed leaves swung into the room; free edges nearly meet in front of the opening
+    const leaf = (hingeX: [number, number], freeTop: Px, freeBottom: Px, hingeBottomY: number, swing: number, valid: Rect): V3 => {
+      const hT = onBack([hingeX[0], -4], 0.03);
+      const hB = onBack([hingeX[1], hingeBottomY], 0.03);
+      const fT = onBack(freeTop, swing);
+      const fB = onBack(freeBottom, swing);
+      win.b.patch(hB, fB, fT, hT, 6, 12, seen(valid));
+      const edge = (a: V3, b: V3): void => win.b.bar(a, b, 0.03, 0.04, SW.green, back.plane.n);
+      edge(hB, fB);
+      edge(fB, fT);
+      edge(fT, hT);
+      edge(hT, hB);
+      return fB;
+    };
+    const junction = leaf([407, 407], [524, -4], [530, 382], 350, 0.25, [408, 3, 527, 380]);
+    leaf([653, 656], [538, -4], [534, 384], 354, 0.235, [537, 3, 651, 380]);
+    mark('window', win.g, junction);
+    plan.window = [hole[0], hole[1], junction];
+  }
+  win.g.add(winGlow.mesh(glow, 'window:outer-shutters'));
+
+  // ================================================================ things on the back wall
+  const framed = (p: { g: THREE.Group; b: Builder }, on: (p: Px, o?: number) => V3, q: Px[], strip: Rect, valid?: Rect, cord?: Px[]): V3[] => {
+    // q = TL, TR, BR, BL canvas corners
+    const c = q.map((x) => on(x, 0.022));
+    p.b.patch(c[3], c[2], c[1], c[0], 4, 4, seen(valid));
+    const n = norm(cross(sub(c[1], c[0]), sub(c[3], c[0])));
+    for (let i = 0; i < 4; i += 1) {
+      const a = c[i];
+      const b = c[(i + 1) % 4];
+      p.b.bar(a, b, 0.028, 0.034, strip, n);
+    }
+    if (cord) {
+      const apex = on(cord[1], 0.012);
+      p.b.bar(on(cord[0], 0.02), apex, 0.007, 0.007, SW.ink);
+      p.b.bar(on(cord[2], 0.02), apex, 0.007, 0.007, SW.ink);
+      p.b.bar(on(cord[1], 0), on(cord[1], 0.035), 0.012, 0.012, SW.mirrorFrame, UP);
+    }
+    return c;
+  };
+  const wallThings = part('mirror-towel-pegs');
+  framed(wallThings, onBack, [[262, 138], [370, 138], [372, 298], [260, 298]], SW.mirrorFrame, undefined, [[272, 140], [309, 68], [346, 140]]);
+  const TOWEL: Px[] = [[183, 115], [188, 154], [202, 254], [223, 369], [250, 462], [252, 531], [231, 569], [194, 662], [185, 585], [163, 462], [162, 369], [165, 231]];
+  const SMOCK: Px[] = [[770, 290], [790, 310], [798, 360], [800, 430], [790, 495], [765, 500], [752, 470], [735, 440], [730, 400], [742, 330]];
+  const JACKET: Px[] = [[850, 285], [880, 280], [905, 290], [915, 330], [900, 352], [860, 350], [845, 340], [845, 300]];
+  const HAT: Px[] = [[925, 270], [960, 265], [985, 290], [985, 325], [950, 335], [915, 330], [905, 300]];
+  const offBack = (p: Px, lift: number): V3 => onBack(p, 0.012 + lift);
+  wallThings.b.blob(TOWEL, offBack, 0.05);
+  wallThings.b.bar(onBack([183, 113], 0), onBack([183, 113], 0.05), 0.014, 0.014, SW.mirrorFrame, UP); // nail
+  {
+    const a = onBack([700, 305], 0.022);
+    const b = onBack([992, 303], 0.022);
+    wallThings.b.bar(a, b, 0.055, 0.03, SW.pegRail, back.plane.n);
+    for (const x of [762, 832, 905, 968]) {
+      const p0 = onBack([x, 299], 0.03);
+      wallThings.b.bar(p0, add(onBack([x, 299], 0.11), [0, 0.025, 0]), 0.026, 0.026, SW.pegRail);
+    }
+    wallThings.b.blob(SMOCK, offBack, 0.09);
+    wallThings.b.blob(JACKET, offBack, 0.08);
+    wallThings.b.blob(HAT, offBack, 0.07);
+  }
+  const land = part('landscape');
+  const landCorners = framed(land, onBack, [[719, 100], [915, 100], [915, 240], [719, 240]], SW.landFrame, undefined, [[730, 100], [805, 45], [905, 98]]);
+  mark('landscape', land.g, landCorners[0]);
+
+  // ================================================================ pictures over the bed
+  // The painter drew these four larger and flatter than a wall seen this obliquely allows.  Each keeps its
+  // painted centre on the wall the ray reaches first and its painted size at that depth, then lies on the wall.
+  const pics = part('pictures');
+  const PICS: Array<{ q: Px[]; strip: Rect | null }> = [
+    { q: [[1035, 27], [1123, 3], [1181, 119], [1104, 158]], strip: SW.landFrame },
+    { q: [[1200, 3], [1310, 3], [1373, 81], [1262, 115]], strip: SW.landFrame },
+    { q: [[1135, 231], [1200, 204], [1246, 335], [1181, 358]], strip: null },
+    { q: [[1304, 265], [1438, 231], [1469, 338], [1338, 362]], strip: null },
+  ];
+  for (const pic of PICS) {
+    const centre: Px = [(pic.q[0][0] + pic.q[2][0]) / 2, (pic.q[0][1] + pic.q[2][1]) / 2];
+    const d = L.dir(centre);
+    let w = back;
+    let bt = Infinity;
+    for (const cand of [back, L.wall('right')]) {
+      const den = L.dot(cand.plane.n, d);
+      const t = (cand.plane.d - cand.plane.n[1] * L.CAL.EYE) / den;
+      if (den < 0 && t > 0 && t < bt) {
+        bt = t;
+        w = cand;
+      }
+    }
+    const hit: V3 = [bt * d[0], L.CAL.EYE + bt * d[1], bt * d[2]];
+    // metres per canvas pixel at the picture; image right runs along the wall, image up along its lean
+    const k = Math.hypot(hit[0], hit[1] - L.CAL.EYE, hit[2]) / L.CAL.F;
+    let c = pic.q.map((x) => add(add(add(hit, mul(w.along, (x[0] - centre[0]) * k)), mul(w.up, -(x[1] - centre[1]) * k)), mul(w.plane.n, 0.024)));
+    const along = c.map((p) => L.dot(sub(p, w.a), w.along));
+    const shift = Math.max(0, 0.07 - Math.min(...along)) - Math.max(0, Math.max(...along) - (w.length - 0.07));
+    c = c.map((p) => add(p, mul(w.along, shift)));
+    pics.b.patch(c[3], c[2], c[1], c[0], 4, 4, quadTex([pic.q[3], pic.q[2], pic.q[1], pic.q[0]]));
+    if (pic.strip) for (let i = 0; i < 4; i += 1) pics.b.bar(c[i], c[(i + 1) % 4], 0.028, 0.034, pic.strip, w.plane.n);
+    else pics.b.patch(c[3].map((v, i) => v - w.plane.n[i] * 0.012) as V3, c[2].map((v, i) => v - w.plane.n[i] * 0.012) as V3, c[1].map((v, i) => v - w.plane.n[i] * 0.012) as V3, c[0].map((v, i) => v - w.plane.n[i] * 0.012) as V3, 1, 1, rectTex(SW.mirrorFrame));
+  }
+
+  // ================================================================ doors
+  const doors = part('doors');
+  const solveS = (w: L.Wall, t: number, targetX: number, lo: number, hi: number): number => {
+    const f = (s: number): number => L.project(L.onWall(w, s, t))[0] - targetX;
+    const flo = f(lo);
+    for (let i = 0; i < 40; i += 1) {
+      const m = (lo + hi) / 2;
+      if (f(m) * flo > 0) lo = m;
+      else hi = m;
+    }
+    return (lo + hi) / 2;
+  };
+  // Panelled leaves in the measured door blues, brushed with the wall tile along each member; the casing and
+  // every drawn line are the canvas's own paint.  Positions are unchanged: each painted door keeps its far jamb.
+  const doorWood = new Builder();
+  const DOOR_LINES: Rect[] = [SW.ink, [234, 40, 240, 320], [74, 60, 80, 290]];
+  {
+    const left = L.wall('left');
+    const far = solveS(left, 1.3, 130, 0, left.length);
+    panelDoor(doorWood, doors.b, {
+      wall: left, s0: far - 1.0, s1: far, h: 1.98, rows: [{ t0: 0.16, t1: 1.06, cols: 1 }, { t0: 1.24, t1: 1.82, cols: 1 }],
+      tint: lin([106, 134, 162], 1.03), knob: 0.08, casing: SW.jambL, lines: DOOR_LINES, knobPaint: SW.ink, seed: 1,
+    });
+    const right = L.wall('right');
+    const farR = solveS(right, 1.1, 1552, 0, 4.2);
+    panelDoor(doorWood, doors.b, {
+      wall: right, s0: farR, s1: farR + 0.9, h: 1.95, rows: [{ t0: 0.14, t1: 0.74, cols: 1 }, { t0: 1.12, t1: 1.72, cols: 1 }],
+      tint: lin([114, 132, 148], 1.05), knob: 0.085, casing: SW.jambR, lines: DOOR_LINES, knobPaint: SW.ink, seed: 2,
+    });
+    const rear = L.wall('rear');
+    panelDoor(doorWood, doors.b, {
+      wall: rear, s0: 1.72, s1: 2.57, h: 1.95, rows: [{ t0: 0.16, t1: 0.92, cols: 2 }, { t0: 1.12, t1: 1.78, cols: 1 }],
+      tint: lin([106, 134, 162], 1.0), knob: 0.08, casing: SW.jambL, lines: DOOR_LINES, knobPaint: SW.pegRail, seed: 3,
+    });
+  }
+  {
+    const m = doorWood.mesh(plaster, 'doors:wood');
+    m.receiveShadow = true;
+    doors.g.add(m);
+  }
+
+  // ================================================================ bed
+  const bed = part('bed');
+  {
+    const b = L.PX.bed;
+    const { fl, fr, hl, hr } = L.BED;
+    const flT = atZ(b.footLTop, fl[2]);
+    const frT = atZ(b.footRTop, fr[2]);
+    const hlT = atZ(b.headLTop, hl[2]);
+    const hrT = atZ([b.headRTopX, b.headRTopY], hr[2]);
+    const lengthways = norm(sub(hl, fl));
+    for (const [foot, top] of [[fl, flT], [fr, frT], [hl, hlT], [hr, hrT]] as Array<[V3, V3]>) {
+      bed.b.bar(foot, top, 0.085, 0.085, SW.bedPost, lengthways);
+    }
+    mark('bedpost', bed.g, fl);
+
+    const board = (bl: V3, br: V3, tr: V3, tl: V3, arch: number, tex: UVFn, backTex: UVFn, thick: V3): void => {
+      const rise = (p: V3, u: number, v: number): V3 => [p[0], p[1] + arch * Math.pow(Math.sin(Math.PI * u), 1.1) * v, p[2]];
+      bed.b.patch(bl, br, tr, tl, 14, 8, tex, rise);
+      bed.b.patch(add(bl, thick), add(br, thick), add(tr, thick), add(tl, thick), 14, 8, backTex, rise);
+      bed.b.patch(tl, tr, add(tr, thick), add(tl, thick), 14, 1, rectTex(SW.bedPost), (p, u) => rise(p, u, 1));
+    };
+    // footboard: the painted panel itself, arch and lower rail included
+    const pBL = atZ(b.panelBL, fl[2]);
+    const pBR = atZ(b.panelBR, fr[2]);
+    const pTR = atZ(b.panelTR, fr[2]);
+    const pTL = atZ(b.panelTL, fl[2]);
+    const archM = (b.arch * Math.abs(fl[2])) / L.CAL.F / Math.cos(L.PITCH);
+    const footTex = quadTex([b.panelBL, b.panelBR, b.panelTR, b.panelTL]);
+    board(pBL, pBR, pTR, pTL, archM, seen([1052, 398, 1490, 996]), footTex, mul(lengthways, 0.04));
+    // headboard: same joinery, carried by its own posts
+    const hBL = mix(hl, hlT, 0.3);
+    const hBR = mix(hr, hrT, 0.3);
+    const hTL = mix(hl, hlT, 0.9);
+    const hTR = mix(hr, hrT, 0.9);
+    board(hBL, hBR, hTR, hTL, 0.1, footTex, footTex, mul(lengthways, 0.04));
+
+    // side rails
+    const r0b = atZ(b.rail[0], fl[2]);
+    const r1b = atZ(b.rail[1], hl[2]);
+    const r1t = atZ(b.rail[2], hl[2]);
+    const r0t = atZ(b.rail[3], fl[2]);
+    const across = norm(sub(fr, fl));
+    const inL = mul(across, 0.04);
+    const railTex = quadTex(b.rail);
+    bed.b.patch(r0b, r1b, r1t, r0t, 10, 2, seen());
+    bed.b.patch(add(r0b, inL), add(r1b, inL), add(r1t, inL), add(r0t, inL), 10, 2, railTex);
+    bed.b.patch(r0t, r1t, add(r1t, inL), add(r0t, inL), 10, 1, railTex);
+    const q0b: V3 = [fr[0] - 0.02, r0b[1], fr[2]];
+    const q1b: V3 = [hr[0] - 0.02, r1b[1], hr[2]];
+    const q1t: V3 = [hr[0] - 0.04, r1t[1], hr[2]];
+    const q0t: V3 = [fr[0] - 0.06, r0t[1], fr[2]];
+    bed.b.patch(q0b, q1b, q1t, q0t, 10, 2, railTex);
+    bed.b.patch(sub(q0b, inL), sub(q1b, inL), sub(q1t, inL), sub(q0t, inL), 10, 2, railTex);
+
+    // bedding: level mattress lapping over the rails, red cover, turned-down sheet, two pillows against the headboard
+    makeBed(bed.b, {
+      railL: [r0t, r1t], railR: [q0t, q1t], lengthways, across, top: 0.62,
+      headTop: mix(mix(hl, hlT, 0.86), mix(hr, hrT, 0.86), 0.5),
+    });
+  }
+
+  // ================================================================ chairs
+  const chair = (p: { g: THREE.Group; b: Builder }, data: { feet: Px[]; seat: Px[]; tops: Px[] }, seatValid: Rect): V3[] => {
+    const F = data.feet.map((x) => L.onLevel(x));
+    const S = data.seat.map((x, i) => atZ(x, F[i][2]));
+    const T = data.tops.map((x, i) => atZ(x, F[i][2]));
+    const sq = 0.045;
+    p.b.bar(F[0], T[0], sq, sq, SW.chair);
+    p.b.bar(F[1], T[1], sq, sq, SW.chair);
+    p.b.bar(F[2], add(S[2], [0, 0.015, 0]), sq, sq, SW.chair);
+    p.b.bar(F[3], add(S[3], [0, 0.015, 0]), sq, sq, SW.chair);
+    // rush seat
+    const mid = mul(add(add(S[0], S[1]), add(S[2], S[3])), 0.25);
+    const E = S.map((s) => add(mid, mul(sub(s, mid), 1.07)));
+    const dome = (q: V3, u: number, v: number): V3 => [q[0], q[1] + 0.022 * Math.sin(Math.PI * u) * Math.sin(Math.PI * v), q[2]];
+    p.b.patch(E[0], E[1], E[2], E[3], 6, 6, seen(seatValid), dome);
+    const low = E.map((e) => add(e, [0, -0.05, 0]));
+    p.b.patch(low[0], low[1], low[2], low[3], 1, 1, rectTex(SW.rush));
+    for (let i = 0; i < 4; i += 1) {
+      const j = (i + 1) % 4;
+      p.b.patch(low[i], low[j], E[j], E[i], 1, 1, rectTex(SW.rush));
+      // stretchers
+      const levels = i === 2 ? [0.3, 0.6] : i === 0 ? [0.45] : [0.38, 0.68];
+      for (const t of levels) p.b.bar(mix(F[i], S[i], t), mix(F[j], S[j], t), 0.024, 0.024, SW.chair, UP);
+    }
+    // ladder back
+    const axis = norm(sub(T[1], T[0]));
+    const flat = norm(cross(axis, UP));
+    for (const t of [0.28, 0.58, 0.9]) {
+      p.b.bar(mix(S[0], T[0], t), mix(S[1], T[1], t), 0.065, 0.02, SW.chair, flat);
+    }
+    return T;
+  };
+  const nearChair = part('near-chair');
+  chair(nearChair, L.PX.nearChair, [46, 748, 262, 860]);
+  const farChair = part('far-chair');
+  const farTops = chair(farChair, L.PX.farChair, [642, 536, 790, 584]);
+  mark('chair', farChair.g, farTops[1]);
+
+  // ================================================================ washstand
+  const stand = part('washstand');
+  {
+    const t = L.PX.table;
+    const F = L.TABLE.feet; // FL, FR, BR, BL
+    const top = L.TABLE.top; // left tip, front corner, right tip, far right
+    const leanL = sub(atZ(t.legTopFL, F[0][2]), F[0]);
+    const leanR = sub(atZ(t.legTopFR, F[1][2]), F[1]);
+    const under = [top[1], top[2], top[3], top[0]]; // slab corner above each foot
+    const legTop = F.map((f, i) => {
+      const lean = i === 0 || i === 3 ? leanL : leanR;
+      const h = under[i][1] - 0.035;
+      return add(f, mul(lean, h / lean[1]));
+    });
+    for (let i = 0; i < 4; i += 1) stand.b.bar(F[i], legTop[i], 0.055, 0.055, SW.tableLeg);
+    const apron = quadTex(t.apron);
+    for (let i = 0; i < 4; i += 1) {
+      const j = (i + 1) % 4;
+      const drop = (p: V3, f: V3): V3 => mix(p, f, 0.2);
+      stand.b.patch(drop(legTop[i], F[i]), drop(legTop[j], F[j]), legTop[j], legTop[i], 2, 1, i === 0 ? seen([352, 534, 553, 602]) : apron);
+    }
+    const slabLow = top.map((p) => add(p, [0, -0.035, 0]));
+    stand.b.patch(top[0], top[1], top[2], top[3], 4, 4, apron);
+    stand.b.patch(slabLow[0], slabLow[1], slabLow[2], slabLow[3], 1, 1, apron);
+    for (let i = 0; i < 4; i += 1) {
+      const j = (i + 1) % 4;
+      stand.b.patch(slabLow[i], slabLow[j], top[j], top[i], 1, 1, rectTex(SW.tableLeg));
+    }
+    mark('washstand', stand.g, top[2]);
+
+    // toilet things, each turned from its own painted patch
+    // Each stands on the tabletop at the spot whose canvas position is nearest its painted foot.  (The top
+    // tips toward the painter, so a ray through a foot painted near the back edge would overshoot the table.)
+    const spot = (u: number, v: number): V3 => mix(mix(top[0], top[1], u), mix(top[3], top[2], u), v);
+    const on = (p: Px): V3 => {
+      let best = spot(0.5, 0.5);
+      let err = Infinity;
+      for (let i = 0; i <= 24; i += 1) {
+        for (let j = 0; j <= 24; j += 1) {
+          const q = spot(0.1 + (0.8 * i) / 24, 0.08 + (0.84 * j) / 24);
+          const e = L.project(q);
+          const d = Math.hypot(e[0] - p[0], e[1] - p[1]);
+          if (d < err) {
+            err = d;
+            best = q;
+          }
+        }
+      }
+      return best;
+    };
+    const scale = (p: V3): number => Math.hypot(p[0], p[1] - L.CAL.EYE, p[2]) / L.CAL.F;
+    const turned = (base: Px, prof: Array<[number, number]>, valid: Rect, liftPx = 0): void => {
+      const o = on(base);
+      const k = scale(o);
+      stand.b.lathe(add(o, [0, liftPx * k, 0]), prof.map(([r, h]) => [r * k, h * k] as [number, number]), 12, seen(valid));
+    };
+    turned([306, 453], [[0, 0], [15, 0], [21, 18], [23, 38], [14, 56], [9, 66], [15, 80]], [287, 376, 326, 452]); // tall jug
+    turned([398, 486], [[0, 4], [30, 4], [52, 16], [66, 34]], [334, 450, 460, 490]); // basin
+    turned([389, 474], [[0, 0], [20, 0], [36, 16], [40, 34], [26, 54], [22, 66], [32, 80]], [350, 390, 428, 456], 6); // pitcher
+    turned([321, 495], [[0, 0], [14, 0], [16, 36], [17, 37]], [304, 460, 336, 494]); // glass
+    turned([477, 464], [[0, 0], [6, 0], [6.5, 34], [3, 44], [2.5, 58], [4, 60]], [471, 402, 483, 460]);
+    turned([503, 466], [[0, 0], [6.5, 0], [7, 36], [3, 46], [2.5, 62], [4.5, 64]], [496, 400, 509, 462]);
+    const b0 = add(on([474, 498]), [0, 0.03, 0]);
+    const b1 = add(on([548, 494]), [0, 0.03, 0]);
+    stand.b.bar(b0, b1, 0.1, 0.055, SW.box, UP);
+  }
+
+  // ================================================================ entrance wall (imagined from the rear study)
+  const entry = part('entrance-stool-pegs');
+  {
+    const c = L.STOOL.c;
+    const r = L.STOOL.r;
+    const h = 0.44;
+    const corners: V3[] = [[-1, 0, -1], [1, 0, -1], [1, 0, 1], [-1, 0, 1]].map(([x, , z]) => [c[0] + x * r, 0, c[2] + z * r] as V3);
+    const tops = corners.map((p) => [c[0] + (p[0] - c[0]) * 0.8, h, c[2] + (p[2] - c[2]) * 0.8] as V3);
+    for (let i = 0; i < 4; i += 1) {
+      const j = (i + 1) % 4;
+      entry.b.bar(corners[i], tops[i], 0.042, 0.042, SW.chair);
+      entry.b.bar(mix(corners[i], tops[i], 0.4), mix(corners[j], tops[j], 0.4), 0.022, 0.022, SW.chair, UP);
+    }
+    const seat = tops.map((p) => [c[0] + (p[0] - c[0]) * 1.25, h + 0.03, c[2] + (p[2] - c[2]) * 1.25] as V3);
+    const low = seat.map((p) => add(p, [0, -0.05, 0]));
+    entry.b.patch(seat[0], seat[1], seat[2], seat[3], 4, 4, rectTex(SW.rush), (p, u, v) => [p[0], p[1] + 0.02 * Math.sin(Math.PI * u) * Math.sin(Math.PI * v), p[2]]);
+    for (let i = 0; i < 4; i += 1) entry.b.patch(low[i], low[(i + 1) % 4], seat[(i + 1) % 4], seat[i], 1, 1, rectTex(SW.rush));
+    const rear = L.wall('rear');
+    entry.b.bar(L.onWall(rear, 0.35, 1.52, 0.022), L.onWall(rear, 1.25, 1.52, 0.022), 0.055, 0.03, SW.pegRail, rear.plane.n);
+    for (const s of [0.5, 0.8, 1.1]) entry.b.bar(L.onWall(rear, s, 1.53, 0.03), L.onWall(rear, s, 1.555, 0.11), 0.026, 0.026, SW.pegRail);
+    // a second smock on the middle peg, in the same paint as the one by the bed
+    const k = 0.0034;
+    entry.b.blob(SMOCK, (p, lift) => L.onWall(rear, 0.8 + (p[0] - 770) * k, 1.52 - (p[1] - 292) * k, 0.012 + lift), 0.09);
+  }
+
+  // ================================================================ near walls beside the easel (imagined from the side studies)
+  const beside = part('near-wall-prints-towel');
+  {
+    const hung = (w: L.Wall, sc: number, tc: number, wide: number, high: number, tilt: number, q: Px[]): void => {
+      const cx = (q[0][0] + q[1][0] + q[2][0] + q[3][0]) / 4;
+      const cy = (q[0][1] + q[1][1] + q[2][1] + q[3][1]) / 4;
+      const inset = q.map((p) => [cx + (p[0] - cx) * 0.9, cy + (p[1] - cy) * 0.9] as Px);
+      const c = [[-1, 1], [1, 1], [1, -1], [-1, -1]].map(([x, y]) => {
+        const a = (x * wide) / 2;
+        const u = (y * high) / 2;
+        return L.onWall(w, sc + a * Math.cos(tilt) - u * Math.sin(tilt), tc + a * Math.sin(tilt) + u * Math.cos(tilt), 0.024);
+      }); // TL, TR, BR, BL
+      beside.b.patch(c[3], c[2], c[1], c[0], 2, 2, quadTex([inset[3], inset[2], inset[1], inset[0]]));
+      for (let i = 0; i < 4; i += 1) beside.b.bar(c[i], c[(i + 1) % 4], 0.026, 0.03, SW.landFrame, w.plane.n);
+      const nail = L.onWall(w, sc, tc + high / 2 + 0.16, 0.012);
+      beside.b.bar(c[0], nail, 0.006, 0.006, SW.ink);
+      beside.b.bar(c[1], nail, 0.006, 0.006, SW.ink);
+    };
+    // two modest prints on the right wall, between the right door and the entrance
+    const right = L.wall('right');
+    const zToS = (z: number): number => (z - right.a[2]) / right.along[2];
+    hung(right, zToS(-0.45), 1.42, 0.44, 0.33, 0.05, [[1304, 265], [1438, 231], [1469, 338], [1338, 362]]);
+    hung(right, zToS(0.55), 1.46, 0.3, 0.42, -0.04, [[1135, 231], [1200, 204], [1246, 335], [1181, 358]]);
+    // a short towel on a nail on the left wall, the cloth of the one by the door
+    const near = L.wall('leftNear');
+    const s0 = (0.1 - near.a[2]) / near.along[2];
+    const kt = 0.0021;
+    beside.b.blob(TOWEL, (p, lift) => L.onWall(near, s0 + (p[0] - 205) * kt, 1.62 - (p[1] - 115) * kt, 0.012 + lift), 0.045);
+    beside.b.bar(L.onWall(near, s0 - 22 * kt, 1.625, 0), L.onWall(near, s0 - 22 * kt, 1.625, 0.05), 0.014, 0.014, SW.mirrorFrame, UP);
+    // and the straw hat and a jacket on two pegs further in, as on the rail by the bed
+    const kh = 0.0036;
+    beside.b.bar(L.onWall(near, s0 + 0.5, 1.56, 0.022), L.onWall(near, s0 + 1.05, 1.56, 0.022), 0.055, 0.03, SW.pegRail, near.plane.n);
+    for (const [ds, shape, cx] of [[0.63, HAT, 948], [0.92, JACKET, 880]] as Array<[number, Px[], number]>) {
+      beside.b.bar(L.onWall(near, s0 + ds, 1.57, 0.03), L.onWall(near, s0 + ds, 1.595, 0.11), 0.026, 0.026, SW.pegRail);
+      beside.b.blob(shape, (p, lift) => L.onWall(near, s0 + ds + (p[0] - cx) * kh, 1.6 - (p[1] - 270) * kh, 0.012 + lift), 0.07);
+    }
+  }
+
+  // ================================================================ finish
+  for (const p of parts) {
+    if (p.b.empty) continue;
+    const m = p.b.mesh(paint, p.g.name + ':paint');
+    m.castShadow = p.g.name !== 'contours' && p.g.name !== 'doors';
+    m.receiveShadow = p.g.name === 'bed';
+    p.g.add(m);
+  }
+
+  // quiet contact shadows painted on the boards
+  const shadowTex = contactTexture();
+  const shade = new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false, opacity: 0.42, color: 0x2b2440 });
+  const sb = new Builder();
+  const plain: UVFn = (_p, u, v) => [u, v];
+  const pool = (poly: V3[], grow: number): void => {
+    const m = mul(add(add(poly[0], poly[1]), add(poly[2], poly[3])), 0.25);
+    const q = poly.map((p) => [m[0] + (p[0] - m[0]) * grow, 0.006, m[2] + (p[2] - m[2]) * grow] as V3);
+    sb.patch(q[0], q[1], q[2], q[3], 1, 1, plain);
+  };
+  pool([L.BED.fl, L.BED.fr, L.BED.hr, L.BED.hl], 1.22);
+  pool(L.NEAR_CHAIR, 2.0);
+  pool(L.FAR_CHAIR, 2.0);
+  pool(L.TABLE.feet, 1.9);
+  pool([[-1, 0, -1], [1, 0, -1], [1, 0, 1], [-1, 0, 1]].map(([x, , z]) => [L.STOOL.c[0] + x * L.STOOL.r, 0, L.STOOL.c[2] + z * L.STOOL.r] as V3), 2.1);
+  const pools = sb.mesh(shade, 'contact-shadows');
+  pools.renderOrder = 2;
+  root.add(pools);
+
+  // ================================================================ light: soft, mostly ambient, a little from the window
+  const hemi = new THREE.HemisphereLight(new THREE.Color(1.0, 1.0, 0.98), new THREE.Color(0.86, 0.86, 0.9), Math.PI * 0.96);
+  root.add(hemi);
+  const light = new THREE.DirectionalLight(new THREE.Color(1.0, 0.98, 0.9), Math.PI * 0.13);
+  const from = mul(add(hole[2], hole[3]), 0.5);
+  light.position.set(from[0], from[1] + 1.2, from[2] + 0.4);
+  light.target.position.set(0.1, 0, -1.6);
+  light.castShadow = true;
+  light.shadow.mapSize.set(1024, 1024);
+  const cam = light.shadow.camera;
+  cam.left = -3.6;
+  cam.right = 3.6;
+  cam.top = 3.6;
+  cam.bottom = -3.6;
+  cam.near = 0.3;
+  cam.far = 10;
+  light.shadow.bias = -0.0012;
+  light.shadow.normalBias = 0.03;
+  light.shadow.radius = 5;
+  root.add(light, light.target);
+
+  root.updateMatrixWorld(true);
+  return { root, landmarks, materials: [paint, plaster, boards, glow, shade], textures: [shadowTex], light, plan };
+}
+
+function contactTexture(): THREE.DataTexture {
+  const n = 64;
+  const data = new Uint8Array(n * n * 4);
+  for (let y = 0; y < n; y += 1) {
+    for (let x = 0; x < n; x += 1) {
+      const dx = Math.abs(x + 0.5 - n / 2) / (n / 2);
+      const dy = Math.abs(y + 0.5 - n / 2) / (n / 2);
+      // rounded-box falloff: full under the body, fading over the outer third
+      const d = Math.pow(Math.pow(dx, 4) + Math.pow(dy, 4), 0.25);
+      const a = Math.max(0, Math.min(1, (1 - d) / 0.42));
+      const i = (y * n + x) * 4;
+      data[i] = data[i + 1] = data[i + 2] = 255;
+      data[i + 3] = Math.round(255 * a * a * (3 - 2 * a));
+    }
+  }
+  const t = new THREE.DataTexture(data, n, n, THREE.RGBAFormat);
+  t.magFilter = THREE.LinearFilter;
+  t.minFilter = THREE.LinearFilter;
+  t.needsUpdate = true;
+  return t;
+}
