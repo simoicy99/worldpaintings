@@ -68,6 +68,17 @@ FRAME_SAMPLER_START = """() => {
   requestAnimationFrame(tick);
 }"""
 FRAME_SAMPLER_STOP = """() => { const s = window.__captureFrames; if (!s) return []; s.on = false; return s.t; }"""
+# Passive, observe-only: counts live touch contacts and stamps every animation frame with the count.
+TOUCH_SAMPLER_START = """() => {
+  const s = (window.__captureTouch = { n: 0, frames: [], on: true });
+  const sync = (e) => { s.n = e.touches.length; };
+  for (const type of ['touchstart', 'touchmove', 'touchend', 'touchcancel']) {
+    window.addEventListener(type, sync, { passive: true, capture: true });
+  }
+  const tick = (t) => { if (!s.on) return; s.frames.push([t, s.n]); requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+}"""
+TOUCH_SAMPLER_STOP = """() => { const s = window.__captureTouch; if (!s) return []; s.on = false; return s.frames; }"""
 RESOURCES = """() => {
   const nav = performance.getEntriesByType('navigation')[0];
   const rows = performance.getEntriesByType('resource').map((r) => ({
@@ -234,6 +245,37 @@ def interval_stats(times):
     return {'frames': len(times), 'mean_ms': round(mean, 2), 'fps': round(1000 / mean, 1) if mean else None,
             'p50_ms': q(0.5), 'p95_ms': q(0.95), 'p99_ms': q(0.99), 'max_ms': round(deltas[-1], 2),
             'over_50ms': sum(d > 50 for d in deltas), 'over_100ms': sum(d > 100 for d in deltas)}
+
+
+def touch_interval_stats(frames):
+    """Frame intervals whose two bounding frames both had at least one contact DOWN."""
+    deltas = sorted(b[0] - a[0] for a, b in zip(frames, frames[1:]) if a[1] > 0 and b[1] > 0)
+    out = {'label': 'desktop Chrome touch emulation (CDP touch events), not a real device',
+           'method': 'passive touch listeners + requestAnimationFrame; only intervals with a contact down at both ends',
+           'frames_total': len(frames), 'sample_count': len(deltas)}
+    if not deltas:
+        return out
+    active = sum(deltas)
+    def q(p):
+        return round(deltas[min(len(deltas) - 1, int(p * len(deltas)))], 2)
+    out.update(active_seconds=round(active / 1000, 2),
+               mean_fps=round(1000 * len(deltas) / active, 1) if active else None,
+               mean_ms=round(active / len(deltas), 2), p50_ms=q(0.5), p95_ms=q(0.95))
+    return out
+
+
+def repo_relative(value):
+    """Rewrite repo-root absolute paths inside strings to repo-relative; numbers and structure untouched."""
+    if isinstance(value, str):
+        root = str(ROOT)
+        if value == root:
+            return '.'
+        return value.replace(root + '/', '')
+    if isinstance(value, list):
+        return [repo_relative(v) for v in value]
+    if isinstance(value, dict):
+        return {k: repo_relative(v) for k, v in value.items()}
+    return value
 
 
 def image_difference(a: Path, b: Path) -> float:
@@ -519,7 +561,7 @@ class Runner:
         elif 'snapshot' in step:
             reading = self.read(page)
             shot = self.jpeg(page, '%s.jpg' % step['snapshot'])
-            record['snapshots'].append({**shot, 'pose': self.pose(reading)})
+            record['snapshots'].append({**shot, 'pose': self.pose(reading), 'landmarks': reading.get('landmarks')})
 
     def walks(self, browser, base):
         self.check_time('walks')
@@ -608,6 +650,7 @@ class Runner:
             t_video_start = time.monotonic() - video_t0
             cdp = ctx.new_cdp_session(page)
             shots = record['shots']
+            page.evaluate(TOUCH_SAMPLER_START)
 
             def shot(name, note):
                 page.evaluate('() => window.scrollTo(0, 0)')
@@ -691,6 +734,7 @@ class Runner:
             reset.tap()
             shot('reset', 'After tapping Reset view')
             page.wait_for_timeout(400)
+            record['touch_frames'] = touch_interval_stats(page.evaluate(TOUCH_SAMPLER_STOP))
             t_video_end = time.monotonic() - video_t0
             video = page.video
             ctx.close()
@@ -747,7 +791,7 @@ class Runner:
         self.result['total_output_bytes'] = sum((self.out / f).stat().st_size for f in self.result['files']
                                                 if (self.out / f).exists())
         self.out.mkdir(parents=True, exist_ok=True)
-        (self.out / 'capture.json').write_text(json.dumps(self.result, indent=2, ensure_ascii=False) + '\n')
+        (self.out / 'capture.json').write_text(json.dumps(repo_relative(self.result), indent=2, ensure_ascii=False) + '\n')
 
 
 def lerp(a, b, t):
@@ -791,7 +835,7 @@ def main(argv=None):
         print('capture incomplete: %s\nsee %s' % (runner.result['failure'], args.out / 'capture.json'), file=sys.stderr)
         return 1
     runner.write('complete')
-    print(json.dumps({'out': str(args.out), 'files': runner.result['files'],
+    print(json.dumps({'out': repo_relative(str(args.out)), 'files': runner.result['files'],
                       'total_output_bytes': runner.result['total_output_bytes'],
                       'browser_errors': len(runner.errors),
                       'next': 'Inspect every file, then write the manifest from manifest.skeleton.json and run '
