@@ -56,8 +56,8 @@
     "viewport": [390, 844],
     "device_scale_factor": 3,
     "screenshot_scale": "device",
-    "joystick_vector": [0, -0.85],
-    "joystick_ms": 1600,
+    "joystick_vector": [-0.8, -0.3],
+    "joystick_ms": 1000,
     "drag_px": [-140, 0],
     "drag_ms": 700,
     "together_ms": 1200
