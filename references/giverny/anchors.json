@@ -1,0 +1,84 @@
+{
+  "crop": {
+    "image": "public/art/giverny/original.jpg",
+    "museum": "National Gallery of Art, Washington",
+    "object": 74796,
+    "accession": "1992.9.1",
+    "region": [
+      0,
+      0,
+      1600,
+      1290
+    ],
+    "rotation": 0,
+    "size": [
+      1600,
+      1290
+    ],
+    "sha256": "9539bce1d13717ec2b62a397b4a01e11a0c56c2b1a1a66d27403b699d29aa931",
+    "url": "https://api.nga.gov/iiif/0b9cefb5-1ee4-401a-8154-8d4039191a28/full/!1600,1600/0/default.jpg"
+  },
+  "coordinates": "Origin top left in the fitted JPEG, u=x/1600, v=y/1290. Measured before building the scene.",
+  "anchors": [
+    {
+      "id": "rail-crown",
+      "description": "Top edge of the bridge rail at its high central stretch",
+      "pixel": [
+        814,
+        58
+      ],
+      "uv": [
+        0.50875,
+        0.044961
+      ]
+    },
+    {
+      "id": "left-post",
+      "description": "Joint at the first clearly visible left upright and deck edge",
+      "pixel": [
+        147,
+        377
+      ],
+      "uv": [
+        0.091875,
+        0.292248
+      ]
+    },
+    {
+      "id": "right-post",
+      "description": "Joint of the large right upright with the deck",
+      "pixel": [
+        1312,
+        347
+      ],
+      "uv": [
+        0.82,
+        0.268992
+      ]
+    },
+    {
+      "id": "near-pad",
+      "description": "Centre of the isolated pale-lilac near pad at bottom centre-right",
+      "pixel": [
+        945,
+        1232
+      ],
+      "uv": [
+        0.590625,
+        0.955039
+      ]
+    },
+    {
+      "id": "iris",
+      "description": "Crown of ochre iris cluster immediately below the right side of the bridge",
+      "pixel": [
+        1347,
+        412
+      ],
+      "uv": [
+        0.841875,
+        0.31938
+      ]
+    }
+  ]
+}

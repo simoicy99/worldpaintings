@@ -1,0 +1,47 @@
+[
+  {
+    "direction": "left-90",
+    "prompt": "Generate one original imagined off-canvas view conditioned on the supplied museum woodblock print: a sudden shower at the wooden Shin-Ōhashi bridge in Edo in 1857. First reference is the painter's forward view, additional references are earlier turns from one standing position. A 90-degree turn left, looking upriver along the broad celadon Sumida to a low timber shoreline in layers of flat grey-blue silhouettes. The far edge of the elevated timber landing enters at the edge. One small boat well away. Printed wood grain, delicate parallel diagonal rain, storm-dark grey bokashi sky, restrained jade and Prussian-blue water, ink silhouettes and soft printed paper grain. Horizontal landscape study, edge-to-edge. No lettering, frames, labels or cartouches. A single physically coherent river, bank and bridge with the same weather and eye height.",
+    "reference_paths": [
+      "public/art/hiroshige/original.jpg"
+    ],
+    "file": "left-90.png",
+    "kind": "Generated imagined off-canvas direction study",
+    "sha256": "c208f2af6ef53ad7b3bb832afa834e7a097a194ad26953829180e088dc08af20",
+    "size": [
+      1774,
+      887
+    ]
+  },
+  {
+    "direction": "right-90",
+    "prompt": "Generate one original imagined off-canvas view conditioned on the supplied museum woodblock print: a sudden shower at the wooden Shin-Ōhashi bridge in Edo in 1857. First reference is the painter's forward view, additional references are earlier turns from one standing position. A 90-degree turn to the right, looking downstream across a different stretch of green water to a receding built embankment and willows. The existing bridge may just clip one side. Printed wood grain, delicate parallel diagonal rain, storm-dark grey bokashi sky, restrained jade and Prussian-blue water, ink silhouettes and soft printed paper grain. Horizontal landscape study, edge-to-edge. No lettering, frames, labels or cartouches. A single physically coherent river, bank and bridge with the same weather and eye height.",
+    "reference_paths": [
+      "public/art/hiroshige/original.jpg",
+      "references/hiroshige/concepts/left-90.png"
+    ],
+    "file": "right-90.png",
+    "kind": "Generated imagined off-canvas direction study",
+    "sha256": "d917567abb4def5eecd934c482b60e3a9a587c5b4bb3908909e42f51035e93d8",
+    "size": [
+      1774,
+      887
+    ]
+  },
+  {
+    "direction": "back-180",
+    "prompt": "Generate one original imagined off-canvas view conditioned on the supplied museum woodblock print: a sudden shower at the wooden Shin-Ōhashi bridge in Edo in 1857. First reference is the painter's forward view, additional references are earlier turns from one standing position. A 180-degree turn landward from the same elevated landing, looking back to an Edo roofed approach and a timber ramp descending from the riverbank. Small dark wooden buildings, a few sheltered townspeople. Printed wood grain, delicate parallel diagonal rain, storm-dark grey bokashi sky, restrained jade and Prussian-blue water, ink silhouettes and soft printed paper grain. Horizontal landscape study, edge-to-edge. No lettering, frames, labels or cartouches. A single physically coherent river, bank and bridge with the same weather and eye height.",
+    "reference_paths": [
+      "public/art/hiroshige/original.jpg",
+      "references/hiroshige/concepts/left-90.png",
+      "references/hiroshige/concepts/right-90.png"
+    ],
+    "file": "back-180.png",
+    "kind": "Generated imagined off-canvas direction study",
+    "sha256": "00fad6fe09730227baf5adf42ef06d6d525aca331e3f9435b83f1d62439d37b9",
+    "size": [
+      1774,
+      887
+    ]
+  }
+]

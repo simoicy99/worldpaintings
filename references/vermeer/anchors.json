@@ -1,0 +1,84 @@
+{
+  "crop": {
+    "image": "public/art/vermeer/original.jpg",
+    "museum": "The Metropolitan Museum of Art",
+    "object": 437881,
+    "accession": "89.15.21",
+    "region": [
+      0,
+      0,
+      3437,
+      3866
+    ],
+    "rotation": 0,
+    "size": [
+      1467,
+      1650
+    ],
+    "sha256": "3626f68f076bf6cdb2af251dd3d52ff0f5827648e17e4e7443bfbb275a0afe43",
+    "url": "https://images.metmuseum.org/CRDImages/ep/original/DP353257.jpg"
+  },
+  "coordinates": "Origin top left in the fitted JPEG, u=x/1467, v=y/1650. Measured before building the scene.",
+  "anchors": [
+    {
+      "id": "casement",
+      "description": "Top free corner of the opened dark wooden casement",
+      "pixel": [
+        191,
+        152
+      ],
+      "uv": [
+        0.130198,
+        0.092121
+      ]
+    },
+    {
+      "id": "hood",
+      "description": "Crown of the woman's linen hood",
+      "pixel": [
+        768,
+        353
+      ],
+      "uv": [
+        0.523517,
+        0.213939
+      ]
+    },
+    {
+      "id": "map-roller",
+      "description": "Left-hand finial of the map's lower roller",
+      "pixel": [
+        904,
+        586
+      ],
+      "uv": [
+        0.616224,
+        0.355152
+      ]
+    },
+    {
+      "id": "pitcher",
+      "description": "Top rim of the brass water pitcher",
+      "pixel": [
+        965,
+        1009
+      ],
+      "uv": [
+        0.657805,
+        0.611515
+      ]
+    },
+    {
+      "id": "basin",
+      "description": "Leftmost edge of the brass basin",
+      "pixel": [
+        696,
+        1187
+      ],
+      "uv": [
+        0.474438,
+        0.719394
+      ]
+    }
+  ]
+}

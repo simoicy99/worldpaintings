@@ -1,0 +1,30 @@
+{
+  "id": "hiroshige",
+  "image_url": "https://images.metmuseum.org/CRDImages/as/original/DP123602.jpg",
+  "original_dimensions": [
+    2515,
+    3828
+  ],
+  "source_sha256": "42460b32c73fa7fab2afadd642131f9cefe9ade1fcb0218cd68ca9ab1557b455",
+  "preparation": "Inner printed composition cropped from the museum scan, then resized. Coordinates use half-open bounds. The uncropped sheet is also available.",
+  "size": [
+    1075,
+    1650
+  ],
+  "sha256": "774966eb60e660f9b99f746dad77518723cc378068d64098d9f32140a29aa317",
+  "crop_source_pixels": [
+    197,
+    271,
+    2386,
+    3631
+  ],
+  "full_sheet": "public/art/hiroshige/sheet.jpg",
+  "full_sheet_sha256": "3012c875561689b54c4e6524524b64badea8e722b41a08af9068c4e4ed08a5bc",
+  "museum": "The Metropolitan Museum of Art",
+  "object": 37386,
+  "accession": "JP3174",
+  "record": "https://www.metmuseum.org/art/collection/search/37386",
+  "rights": "Public domain. Museum open access.",
+  "rights_url": "https://www.metmuseum.org/hubs/open-access",
+  "credit_line": "Gift of Mr. and Mrs. A. I. Sherr, 1956"
+}

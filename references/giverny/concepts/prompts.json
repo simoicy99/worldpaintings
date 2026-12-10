@@ -1,0 +1,47 @@
+[
+  {
+    "direction": "left-90",
+    "prompt": "Create one landscape-format direction study for a historical painted world. First reference is the museum original facing forward; any further references are earlier turns in the same imagined space. Claude Monet's Giverny water garden, 1899 Washington canvas, in summer: thick broken paint of moss, sage, viridian and ochre foliage, muted teal wooden bridge, pink-white floating water lilies, quiet olive reflections. The painter stands on a bank looking at one gently arched footbridge. Same bank position and eye height. Turn ninety degrees LEFT down the pond edge. A damp ochre garden path follows a sloping reed bank toward one end of the teal footbridge, clusters of lilies in patterned reflected water to one side, willow foliage. Let the bridge go out of frame except for a possible distant tip. Present a full edge-to-edge artwork in that painting's medium, aligned with the new direction. No labels, typography, frames, diagrams or contact sheet. This is an imagined off-canvas design reference.",
+    "reference_paths": [
+      "public/art/giverny/original.jpg"
+    ],
+    "file": "left-90.png",
+    "kind": "Generated imagined off-canvas direction study",
+    "sha256": "67b27e4a35f13262e05a00b45497b5bb16fa7aec3f3814ace90911a71eb05877",
+    "size": [
+      1672,
+      941
+    ]
+  },
+  {
+    "direction": "right-90",
+    "prompt": "Paint the opposite bank-path direction at Monet's water garden, from the fixed eye position. Reference 1 is the original front-facing 1899 National Gallery Monet. Reference 2 is the LEFT turn with a path on the left and water on the right. This new study looks 90 degrees RIGHT from the original, directly opposite reference 2. Put an expansive lily pond and distant overhanging teal footbridge tip on the LEFT half, right up to the lower LEFT corner. A narrow umber garden path curves away from the lower RIGHT corner along the RIGHT side. Right edge has a sloping bank of iris blades and tall close trunks, upper left opens to the water. Make this an opposite eye-level landscape composition with left-side water. Horizontal canvas and broken late nineteenth-century painted colour. No lettering.",
+    "reference_paths": [
+      "public/art/giverny/original.jpg",
+      "references/giverny/concepts/left-90.png"
+    ],
+    "file": "right-90.png",
+    "kind": "Generated imagined off-canvas direction study",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "42eee88caa55f6fcd3cb9d4974c00d12eae1d200e7e99bed8b323b95afb98772"
+  },
+  {
+    "direction": "back-180",
+    "prompt": "An imagined 180-degree turn away from Monet’s 1899 footbridge canvas. First image is the original forward view, the two further images are the opposite side-turns from this same spot. The player is now looking inland, away from the pond, through an airy opening in the willow trees down the near garden path, leafy canopy and warm light. Edge-to-edge impressionist painted garden, no bridge or pond at center, no text.",
+    "reference_paths": [
+      "public/art/giverny/original.jpg",
+      "references/giverny/concepts/left-90.png",
+      "references/giverny/concepts/right-90.png"
+    ],
+    "file": "back-180.png",
+    "kind": "Generated imagined off-canvas direction study",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "a095c33a32f4bfb3bf2ff6f8f378ef6061cc342e4d44ea3ace2c2ab1f0cde2ce"
+  }
+]

@@ -1,0 +1,47 @@
+[
+  {
+    "direction": "left-90",
+    "prompt": "Create one landscape-format direction study for a historical painted world. First reference is the museum original facing forward; any further references are earlier turns in the same imagined space. Van Gogh’s Arles bedroom, using Chicago's 1889 version as color and geometry reference. Slanted walls painted lilac-periwinkle and cornflower blue, rose and mint plank floor, angular dark outlines, yellow ochre wood and visible directional paint. One bed and one green shuttered window. Fixed standing position just inside the room. Turn ninety degrees LEFT to look straight at the left wall. A blue panel door beyond the yellow rush-seat chair, a hanging warm straw towel, strong strokes on bare lilac plaster, floorboards. The painting's one bed is behind the viewer's right shoulder. Present a full edge-to-edge artwork in that painting's medium, aligned with the new direction. No labels, typography, frames, diagrams or contact sheet. This is an imagined off-canvas design reference.",
+    "reference_paths": [
+      "public/art/bedroom/original.jpg"
+    ],
+    "file": "left-90.png",
+    "kind": "Generated imagined off-canvas direction study",
+    "sha256": "096b9c8e356057be856e5d5b1cdd2ce425a65bea9cb804b4617d83bf17286d57",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  {
+    "direction": "right-90",
+    "prompt": "Create one landscape-format direction study for a historical painted world. First reference is the museum original facing forward; any further references are earlier turns in the same imagined space. Van Gogh’s Arles bedroom, using Chicago's 1889 version as color and geometry reference. Slanted walls painted lilac-periwinkle and cornflower blue, rose and mint plank floor, angular dark outlines, yellow ochre wood and visible directional paint. One bed and one green shuttered window. Fixed standing position just inside the room. Turn ninety degrees RIGHT to look across the side of the honey-yellow bed towards the wall above it, the simple rail, pale pillows, vermilion bedcover, two modest framed prints on the blue wall, the right door at the edge. Keep the same bed; no other beds or windows. Present a full edge-to-edge artwork in that painting's medium, aligned with the new direction. No labels, typography, frames, diagrams or contact sheet. This is an imagined off-canvas design reference.",
+    "reference_paths": [
+      "public/art/bedroom/original.jpg",
+      "references/bedroom/concepts/left-90.png"
+    ],
+    "file": "right-90.png",
+    "kind": "Generated imagined off-canvas direction study",
+    "sha256": "65e9b220dde76aa506973c8bd8125fa577d2e6deff13784a346cdf26d626449f",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  {
+    "direction": "back-180",
+    "prompt": "Create one landscape-format direction study for a historical painted world. First reference is the museum original facing forward; any further references are earlier turns in the same imagined space. Van Gogh’s Arles bedroom, using Chicago's 1889 version as color and geometry reference. Slanted walls painted lilac-periwinkle and cornflower blue, rose and mint plank floor, angular dark outlines, yellow ochre wood and visible directional paint. One bed and one green shuttered window. Fixed standing position just inside the room. Turn one hundred eighty degrees to the opposite entrance wall. Blue closed panel door, simple coat hooks or a small stool, skewed lilac-blue walls and pink-green floorboards. No bed, washstand or second window in the centre. Present a full edge-to-edge artwork in that painting's medium, aligned with the new direction. No labels, typography, frames, diagrams or contact sheet. This is an imagined off-canvas design reference.",
+    "reference_paths": [
+      "public/art/bedroom/original.jpg",
+      "references/bedroom/concepts/left-90.png",
+      "references/bedroom/concepts/right-90.png"
+    ],
+    "file": "back-180.png",
+    "kind": "Generated imagined off-canvas direction study",
+    "sha256": "712d87bd418a1029e11023465ff9ee0dfc4ff638692eb4eb37e95fad6990b2f1",
+    "size": [
+      1536,
+      1024
+    ]
+  }
+]

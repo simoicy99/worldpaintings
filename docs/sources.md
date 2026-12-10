@@ -62,3 +62,18 @@ The bake script traces and cleans local details from the saved museum image for 
 ## Viewer typography
 
 Baskervville and Instrument Sans are served with the viewer. Each family’s SIL Open Font License is included beside the Latin WOFF2 files. [Baskervville licence](../public/fonts/OFL-Baskervville.txt) · [Instrument Sans licence](../public/fonts/OFL-InstrumentSans.txt).
+
+## Four more works
+
+Each linked record includes the museum's own title, date and credit. Each local source file records the downloaded image URL, image dimensions, pixel crop and SHA-256 of the exact camera reference.
+
+| Work | Museum record | Image and crop |
+| --- | --- | --- |
+| Johannes Vermeer, *Young Woman with a Water Pitcher*, ca. 1662 | [The Metropolitan Museum of Art, 89.15.21](https://www.metmuseum.org/art/collection/search/437881) | [Full canvas, resized](../references/vermeer/source.json) |
+| Utagawa Hiroshige, *Sudden Shower over Shin-Ōhashi Bridge and Atake*, 1857 | [The Metropolitan Museum of Art, JP3174](https://www.metmuseum.org/art/collection/search/37386) | [Exact printed-area crop](../references/hiroshige/source.json) and [full sheet with margins](../public/art/hiroshige/sheet.jpg) |
+| Vincent van Gogh, *The Bedroom*, 1889 | [Art Institute of Chicago, 1926.417](https://www.artic.edu/artworks/28560/the-bedroom) | [Chicago's 1889 canvas, full image](../references/bedroom/source.json) |
+| Claude Monet, *The Japanese Footbridge*, 1899 | [National Gallery of Art, Washington, 1992.9.1](https://www.nga.gov/artworks/74796-japanese-footbridge) | [Washington's canvas, full image](../references/giverny/source.json) |
+
+The Met and Chicago identify these objects as public domain and provide their reproductions through Open Access. Washington states that its media for this work are in the public domain. [Met Open Access](https://www.metmuseum.org/hubs/open-access) · [Chicago Open Access](https://www.artic.edu/open-access/open-access-images) · [National Gallery of Art image terms](https://www.nga.gov/terms-and-notices).
+
+Each work has three generated direction studies. They imagine what a player might see when turning away from the original. The prompt records name the original and the preceding studies supplied for each generation. [Delft studies](../references/vermeer/concepts) · [Edo studies](../references/hiroshige/concepts) · [Arles studies](../references/bedroom/concepts) · [Giverny studies](../references/giverny/concepts).

@@ -1,0 +1,47 @@
+[
+  {
+    "direction": "left-90",
+    "prompt": "Create one landscape-format direction study for a historical painted world. First reference is the museum original facing forward; any further references are earlier turns in the same imagined space. Johannes Vermeer’s small Delft room, painted with soft warm-grey plaster, cobalt shadows, buttery leaded-window light, ochre wood, a few black-and-white stone floor tiles. Eye height at the painter's standing spot. Only one woman, one table and one window assembly in this room. Turn ninety degrees to the LEFT, facing the window wall. Intimate oblique pale leaded-glass windows, tile baseboard and a short length of sunlit floor, partial edge of near casement on the right, the woman out of frame. Present a full edge-to-edge artwork in that painting's medium, aligned with the new direction. No labels, typography, frames, diagrams or contact sheet. This is an imagined off-canvas design reference.",
+    "reference_paths": [
+      "public/art/vermeer/original.jpg"
+    ],
+    "file": "left-90.png",
+    "kind": "Generated imagined off-canvas direction study",
+    "sha256": "a8803d3419cfc256756f0f6ed23be005d1b29da36e818f9013aaf4394bc0174c",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  {
+    "direction": "right-90",
+    "prompt": "Create one landscape-format direction study for a historical painted world. First reference is the museum original facing forward; any further references are earlier turns in the same imagined space. Johannes Vermeer’s small Delft room, painted with soft warm-grey plaster, cobalt shadows, buttery leaded-window light, ochre wood, a few black-and-white stone floor tiles. Eye height at the painter's standing spot. Only one woman, one table and one window assembly in this room. Turn ninety degrees to the RIGHT, facing the dim return wall. Dutch plaster, skirting, one quiet dark wooden chair, warm tile, corner of tapestry table at far left if visible. Light still enters from the same original left window. Present a full edge-to-edge artwork in that painting's medium, aligned with the new direction. No labels, typography, frames, diagrams or contact sheet. This is an imagined off-canvas design reference.",
+    "reference_paths": [
+      "public/art/vermeer/original.jpg",
+      "references/vermeer/concepts/left-90.png"
+    ],
+    "file": "right-90.png",
+    "kind": "Generated imagined off-canvas direction study",
+    "sha256": "5f3ec7ee22ab02b6a752a10c09a014cb8c123fae2cf789f3c91f229e69a3217f",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  {
+    "direction": "back-180",
+    "prompt": "Create one landscape-format direction study for a historical painted world. First reference is the museum original facing forward; any further references are earlier turns in the same imagined space. Johannes Vermeer’s small Delft room, painted with soft warm-grey plaster, cobalt shadows, buttery leaded-window light, ochre wood, a few black-and-white stone floor tiles. Eye height at the painter's standing spot. Only one woman, one table and one window assembly in this room. Turn one hundred eighty degrees, facing the entrance wall behind the painter. An ordinary closed oak door, a small bench, plaster, floor pattern to the door, daylight grazing from the right. No duplicated window or woman. Present a full edge-to-edge artwork in that painting's medium, aligned with the new direction. No labels, typography, frames, diagrams or contact sheet. This is an imagined off-canvas design reference.",
+    "reference_paths": [
+      "public/art/vermeer/original.jpg",
+      "references/vermeer/concepts/left-90.png",
+      "references/vermeer/concepts/right-90.png"
+    ],
+    "file": "back-180.png",
+    "kind": "Generated imagined off-canvas direction study",
+    "sha256": "abb9f4986832908ef92b085c6dd6db0118e8dd18d386fec70a0a327690246874",
+    "size": [
+      1536,
+      1024
+    ]
+  }
+]

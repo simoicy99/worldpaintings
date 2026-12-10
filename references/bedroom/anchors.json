@@ -1,0 +1,84 @@
+{
+  "crop": {
+    "image": "public/art/bedroom/original.jpg",
+    "museum": "Art Institute of Chicago",
+    "object": 28560,
+    "accession": "1926.417",
+    "region": [
+      0,
+      0,
+      1686,
+      1320
+    ],
+    "rotation": 0,
+    "size": [
+      1686,
+      1320
+    ],
+    "sha256": "7b0cb3c2514181a95a15706c5863bf6a9602d52d7d844259475a98434d0ae556",
+    "url": "https://www.artic.edu/iiif/2/6644829f-f292-c5c4-a73c-0356a6fdbf0d/full/1686,/0/default.jpg"
+  },
+  "coordinates": "Origin top left in the fitted JPEG, u=x/1686, v=y/1320. Measured before building the scene.",
+  "anchors": [
+    {
+      "id": "window",
+      "description": "Bottom junction of the central green shutter leaves",
+      "pixel": [
+        530,
+        382
+      ],
+      "uv": [
+        0.314353,
+        0.289394
+      ]
+    },
+    {
+      "id": "chair",
+      "description": "Top-right crest of the far yellow rush chair",
+      "pixel": [
+        695,
+        398
+      ],
+      "uv": [
+        0.412218,
+        0.301515
+      ]
+    },
+    {
+      "id": "bedpost",
+      "description": "Contact of near left footboard post with floor",
+      "pixel": [
+        1043,
+        1114
+      ],
+      "uv": [
+        0.618624,
+        0.843939
+      ]
+    },
+    {
+      "id": "landscape",
+      "description": "Top-left corner of brown centre landscape frame",
+      "pixel": [
+        719,
+        100
+      ],
+      "uv": [
+        0.426453,
+        0.075758
+      ]
+    },
+    {
+      "id": "washstand",
+      "description": "Right tip of the ochre washstand tabletop",
+      "pixel": [
+        593,
+        514
+      ],
+      "uv": [
+        0.35172,
+        0.389394
+      ]
+    }
+  ]
+}

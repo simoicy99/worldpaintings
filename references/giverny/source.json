@@ -1,0 +1,34 @@
+{
+  "id": "giverny",
+  "image_url": "https://api.nga.gov/iiif/0b9cefb5-1ee4-401a-8154-8d4039191a28/full/!1600,1600/0/default.jpg",
+  "original_dimensions": [
+    1600,
+    1290
+  ],
+  "source_sha256": "9539bce1d13717ec2b62a397b4a01e11a0c56c2b1a1a66d27403b699d29aa931",
+  "crop_source_pixels": [
+    0,
+    0,
+    1600,
+    1290
+  ],
+  "preparation": "Complete museum IIIF image at the recorded width. Original JPEG bytes preserved.",
+  "museum": "National Gallery of Art, Washington",
+  "object": 74796,
+  "accession": "1992.9.1",
+  "record": "https://www.nga.gov/artworks/74796-japanese-footbridge",
+  "rights": "Public domain. Museum open access.",
+  "rights_url": "https://www.nga.gov/terms-and-notices",
+  "size": [
+    1600,
+    1290
+  ],
+  "sha256": "9539bce1d13717ec2b62a397b4a01e11a0c56c2b1a1a66d27403b699d29aa931",
+  "credit_line": "Gift of Victoria Nebeker Coberly, in memory of her son John W. Mudd, and Walter H. and Leonore Annenberg",
+  "museum_master_dimensions": [
+    29700,
+    23942
+  ],
+  "museum_image_id": "0b9cefb5-1ee4-401a-8154-8d4039191a28",
+  "open_data": "https://github.com/NationalGalleryOfArt/opendata/blob/main/data/published_images.csv"
+}

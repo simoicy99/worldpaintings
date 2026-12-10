@@ -1,0 +1,84 @@
+{
+  "crop": {
+    "image": "public/art/hiroshige/original.jpg",
+    "museum": "The Metropolitan Museum of Art",
+    "object": 37386,
+    "accession": "JP3174",
+    "region": [
+      197,
+      271,
+      2386,
+      3631
+    ],
+    "rotation": 0,
+    "size": [
+      1075,
+      1650
+    ],
+    "sha256": "774966eb60e660f9b99f746dad77518723cc378068d64098d9f32140a29aa317",
+    "url": "https://images.metmuseum.org/CRDImages/as/original/DP123602.jpg"
+  },
+  "coordinates": "Origin top left in the fitted JPEG, u=x/1075, v=y/1650. Measured before building the scene.",
+  "anchors": [
+    {
+      "id": "raftsman",
+      "description": "Head of lone figure guiding the long slim raft",
+      "pixel": [
+        178,
+        822
+      ],
+      "uv": [
+        0.165581,
+        0.498182
+      ]
+    },
+    {
+      "id": "parasol",
+      "description": "Apex of the near dark umbrella on the bridge",
+      "pixel": [
+        230,
+        1081
+      ],
+      "uv": [
+        0.213953,
+        0.655152
+      ]
+    },
+    {
+      "id": "far-bank",
+      "description": "Edge where the distant bank meets river on the right",
+      "pixel": [
+        1062,
+        718
+      ],
+      "uv": [
+        0.987907,
+        0.435152
+      ]
+    },
+    {
+      "id": "straw-cape",
+      "description": "Highest point of the ochre straw cape at right",
+      "pixel": [
+        822,
+        906
+      ],
+      "uv": [
+        0.764651,
+        0.549091
+      ]
+    },
+    {
+      "id": "pier",
+      "description": "Bottom tip of the short visible rectangular pier near x=0.51",
+      "pixel": [
+        547,
+        1601
+      ],
+      "uv": [
+        0.508837,
+        0.970303
+      ]
+    }
+  ]
+}
