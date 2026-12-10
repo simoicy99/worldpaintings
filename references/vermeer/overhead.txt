@@ -1,0 +1,45 @@
+YOUNG WOMAN WITH A WATER PITCHER   /   AS-BUILT OVERHEAD
+Plan view in metres, measured from src/scenes/vermeer (see overhead.png).
+Each label is one object, not a per-view copy.
+
+                 FRONT  -Z  (north on this drawing, start heading, yaw 0)
+                                  ^
+  z=-2.90  +----------[ map + roller ]------------------------------+
+           |cas\  (woman)  [chair+blue cloth]                        |
+  window   |ement\ o  +--------------+                               |
+  range    | hinge    |(basin)(box)  |   . A end (1.62,-2.25)        |
+  6 bays   |          +--table-------+   .   faces -X, yaw 90        |
+  x=-0.84  | ledge     . . . . . . . . . .                           |  dim
+           | to        .  A: W 1.30 m, D 1.62 m, W 0.95 m, Q 90      |  right
+  WEST -X  | x=-0.66   S start (0,0), eye 1.20                       |  wall
+           |           :                                   [chair 2] |  x=3.40
+           |           :  B: E 180, W 2.30 m, A 1.62 m, E 159        |
+           |           :                                             |
+           |           : . . . . . . . B end (1.62,2.30) yaw 21      |
+           |                               looks back to the window  |
+  z=+3.30  +---[ oak door ]----[ bench ]-----------------------------+
+          x=-0.80                  v                              x=3.40
+                         BACK  +Z  (entrance wall)
+
+Room      x -0.80..3.40, z -2.90..3.30, ceiling 2.85 with five oak beams across X.
+Window    west wall, six bays of 0.48 m from z=-2.60 to z=0.68, lower lights 0.84..1.87,
+          upper lights 1.95..2.50, glass set 0.07 m into a 0.30 m wall.  Bay 1 lower is open.
+Casement  hinge (-0.84,-2.114), free top corner (-0.594, 1.858, -2.55) = anchor.
+Ledge     thicker wall below the sill, face at x=-0.66, top 0.80, full length of the west wall.
+Table     x -0.03..1.15, z -2.50..-1.84, top 0.764; carpet hangs to 0.06.
+Basin     centre (0.185,-2.10), radius 0.219, rim 0.804; leftmost rim point = anchor.
+Pitcher   centre (0.175,-2.105), rim 0.971; rim point toward the painter = anchor.
+Woman     stands at (-0.07,-2.45), crown (0.036, 1.618, -2.43) = anchor;
+          right hand on the casement stile, left hand on the pitcher handle.
+Map       on the north wall x 0.29..0.95, y 1.42..2.14; left roller finial (0.211, 1.407, -2.865) = anchor.
+Chairs    one behind the table at (0.63,-2.53); one on the east wall at (3.10, 0.60).
+Entrance  oak door x -0.45..0.35 on the south wall; bench x 0.62..1.52, z 2.93..3.22.
+
+Walkable  x -0.41..3.15, z -2.62..3.02, minus: the table/woman/chair block (x < 1.37 and z < -1.60),
+          a 0.61 m circle about the woman, the second chair (x > 2.70, |z-0.60| < 0.43),
+          the bench (0.40 < x < 1.74, z > 2.71).
+
+Route A   route-1-basin: W 480 ms to the carpet, D 600 ms along the table front, W 360 ms into the
+          gap east of the table, Q 1000 ms to face the window across basin and pitcher. End (1.62,-2.25).
+Route B   route-2-entrance: E 2000 ms to face the door, W 850 ms, A 600 ms past the bench end,
+          E 1770 ms to look back down the room. End (1.62, 2.30).  Ends are 4.5 m apart.

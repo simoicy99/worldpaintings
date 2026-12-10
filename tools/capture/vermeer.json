@@ -1,0 +1,66 @@
+{
+  "_about": "Declarative capture plan for tools/capture/capture.py. Routes use only real input: held keys (durations in ms), mouse drags and stops, each starting with a real R reset. Steps follow references/vermeer/overhead.txt. Walk speed 2.7 m/s, Q/E 90 deg/s, mouse drag pi rad per 800 px (drag right turns left, drag down looks up). The room is compact, so holds are short; endpoint radii allow for one or two frames of hold jitter (about 0.05 m per frame).",
+  "world": "vermeer",
+  "original": "public/art/vermeer/original.jpg",
+  "anchors": "references/vermeer/anchors.json",
+  "sky_mode": "interior",
+  "settle_ms": 700,
+  "limits": {
+    "max_route_seconds": 40,
+    "max_walk_video_seconds": 80,
+    "max_mobile_video_seconds": 40
+  },
+  "directions": [
+    { "view": "front", "yaw_offset": 0, "pitch": "start" },
+    { "view": "left", "yaw_offset": 90, "pitch": "start" },
+    { "view": "right", "yaw_offset": -90, "pitch": "start" },
+    { "view": "back", "yaw_offset": 180, "pitch": "start" },
+    { "view": "up", "yaw_offset": 0, "pitch": 62 },
+    { "view": "zenith", "yaw_offset": 0, "pitch": 84 }
+  ],
+  "routes": [
+    {
+      "id": "route-1-basin",
+      "purpose": "Walk from the painter's spot up to the carpet, along the table's front edge past the basin and box, step in beside the table's far end and turn back toward the window so the daylight falls across the basin, pitcher and the woman's side.",
+      "end_region": { "centre": [1.62, -2.27], "radius": 0.5 },
+      "steps": [
+        { "hold": ["KeyW"], "ms": 480 },
+        { "wait": 250 },
+        { "hold": ["KeyD"], "ms": 600 },
+        { "snapshot": "route-1-table-edge" },
+        { "hold": ["KeyW"], "ms": 360 },
+        { "hold": ["KeyQ"], "ms": 1000 },
+        { "wait": 300 },
+        { "snapshot": "route-1-basin-window" },
+        { "drag": [0, -55], "ms": 500 },
+        { "wait": 500 }
+      ]
+    },
+    {
+      "id": "route-2-entrance",
+      "purpose": "Turn round to the oak door and bench, walk to the entrance end of the room, sidestep clear of the bench and turn back to look down the whole room past the second chair to the table, the woman and the window.",
+      "end_region": { "centre": [1.62, 2.3], "radius": 0.5 },
+      "steps": [
+        { "hold": ["KeyE"], "ms": 2000 },
+        { "wait": 250 },
+        { "snapshot": "route-2-door" },
+        { "hold": ["KeyW"], "ms": 850 },
+        { "hold": ["KeyA"], "ms": 600 },
+        { "hold": ["KeyE"], "ms": 1770 },
+        { "wait": 400 },
+        { "snapshot": "route-2-look-back" },
+        { "wait": 500 }
+      ]
+    }
+  ],
+  "mobile": {
+    "viewport": [390, 844],
+    "device_scale_factor": 3,
+    "screenshot_scale": "device",
+    "joystick_vector": [0, -0.85],
+    "joystick_ms": 420,
+    "drag_px": [-140, 0],
+    "drag_ms": 700,
+    "together_ms": 350
+  }
+}
