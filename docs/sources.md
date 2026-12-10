@@ -54,3 +54,7 @@ The streets beyond the painted frame are imagined. They are not a survey of the 
 
 - The Paris scene, shared viewer and tools are original, independent work by the Painting Worlds contributors. They are released under the MIT licence in [`LICENSE`](../LICENSE).
 - Runtime dependencies keep their own licences: three.js (MIT) and Vite (MIT). The capture tools use Playwright (Apache-2.0), Pillow (MIT-CMU) and imageio-ffmpeg (BSD-2-Clause, bundling an FFmpeg build under its own licence).
+
+## Paris scene assets
+
+The bake script traces and cleans local details from the saved museum image for the registered fronts of the figures, umbrellas, buildings, ground and sky. The unseen sides use painted colour plates and modelled surfaces. The shop glass and door incorporate small crops from the generated right-hand elevation. The three directional studies are identified individually above. The source masks, geometry profiles and texture bake are included with the [scene](../src/scenes/paris). The [browser evidence](../evidence/paris/REVIEW.md) shows the result from one movable camera.

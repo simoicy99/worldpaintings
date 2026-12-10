@@ -1,51 +1,54 @@
 # Painting Worlds
 
-Walk into a painting. This repository holds a walkable Three.js world built on Gustave Caillebotte's *Paris Street; Rainy Day* (1877, Art Institute of Chicago). Inside the painted frame the world follows the canvas and Caillebotte's perspective study. The streets beyond the frame are imagined.
+Walk into Gustave Caillebotte’s *Paris Street; Rainy Day* (1877). Start where the artist stood, cross the wet street to the wedge-shaped building, or pass the couple and turn around beneath their umbrellas. Use **Compare** to line up the world with the original canvas. [Play in your browser](https://simoicy99.github.io/worldpaintings/).
 
-The Paris scene and the shared viewer are original, independent work by this project. Acceptance is recorded only in `evidence/paris/manifest.json` after a visual review of real renders. This README makes no claim about it.
+The first release contains one original world. The painting and its preparatory drawing come from the Art Institute of Chicago. The side streets and surfaces beyond the canvas are imagined. Searching for *The Starry Night* opens Rockeymen’s credited, creator-hosted world. [Museum painting](https://www.artic.edu/artworks/20684) · [Perspective study](https://www.artic.edu/artworks/210484) · [Benchmark notes](docs/benchmark.md).
 
-## Run and build
+## Look at the reconstruction
 
-```bash
-npm ci            # install
-npm run dev       # local preview at the printed URL
-npm run typecheck
-npm run build     # type check, then dist/ (relative base, works from any GitHub Pages sub-path)
-npm run preview   # serve dist/
-```
+| | |
+| --- | --- |
+| Original and reset view | [Same-crop comparison](https://simoicy99.github.io/worldpaintings/review/paris/compare-front.jpg) |
+| Walk across the street | [Approach the wedge](https://simoicy99.github.io/worldpaintings/review/paris/walk-to-wedge.mp4) |
+| Walk along the sidewalk | [Pass the couple and look back](https://simoicy99.github.io/worldpaintings/review/paris/walk-past-couple.mp4) |
+| Touch controls | [Phone-sized touch walkthrough](https://simoicy99.github.io/worldpaintings/review/paris/mobile.mp4) |
+| How it was built and checked | [Visual review, measured anchors and remaining differences](evidence/paris/REVIEW.md) · [Three directional concepts, overhead plan and frozen brief](references/paris) |
 
-Add `?review=1` to the URL for the chrome-free review mode used by the capture tools. See [`docs/viewer.md`](docs/viewer.md) for the review API and the other toggles.
-
-## Walking
+## Walk and compare
 
 | Input | Action |
 | --- | --- |
-| W A S D or arrow keys | walk and strafe (2.7 m/s) |
-| Drag the scene | look around |
-| Q / E | turn left / right |
-| Page Up / Page Down | look up / down |
-| R or Reset view | back to the painting's exact view |
-| Touch pad, lower left | walk on phones; drag elsewhere with a second finger to look |
+| W A S D or arrow keys | Walk and sidestep |
+| Drag the scene | Look around |
+| Q / E | Turn left / right |
+| Page Up / Page Down | Look up / down |
+| R or **Reset view** | Return to the painter’s viewpoint |
+| Touch pad at lower left | Walk on a phone. Drag the scene with a second finger to look around. |
+| **Expand** and **Compare** | Fill the screen, or inspect the original and the reset view with a comparison slider. |
 
-## Validate evidence
+## Run locally
 
-```bash
-python3 -m pip install pillow
-python3 tools/validate.py evidence/paris/manifest.json --require-passed
-python3 tools/test_validate.py
+```sh
+npm ci
+npm run dev
+npm run typecheck
+npm run build
+npm run preview
 ```
 
-The validator runs the pinned upstream checker unchanged, then adds this project's lighting and evidence-file gates. Browser capture runs from the declarative plan in `tools/capture/paris.json`. Setup for another machine, the plan format and every output are described in [`tools/README.md`](tools/README.md).
+The production build in `dist/` uses relative asset URLs and can live in a subdirectory on a static host. Visitors play a prebuilt scene. The viewer API and its optional `?review=1` mode are documented in [the viewer notes](docs/viewer.md).
 
-## Credits
+## Reproduce the checks
 
-- Painting: Gustave Caillebotte, *Paris Street; Rainy Day*, 1877, The Art Institute of Chicago, 1964.336 (public domain, CC0 image).
-- Drawing: *Study for Paris Street; Rainy Day*, 1877, 2011.420 (public domain, CC0 image).
-- Workflow: [rockeymen/painting-3d-world](https://github.com/rockeymen/painting-3d-world) at `01fe169ea27fd59cc54d41110c6088d8d9840dfa`. Its scripts are vendored verbatim under MIT in `vendor/painting-3d-world/`.
-- Benchmark: [*The Starry Night* walkable world by Rockeymen](https://painting3d.rockeymen.xyz/starry-night/?lang=en). It is linked from the collection; nothing from it is copied. Notes are in [`docs/benchmark.md`](docs/benchmark.md).
+```sh
+python3 -m pip install -r tools/requirements.txt
+python3 vendor/painting-3d-world/scripts/test_world_evidence.py
+python3 tools/test_validate.py
+python3 tools/validate.py evidence/paris/manifest.json --require-passed
+```
 
-Sources, URLs and checksums are in [`docs/sources.md`](docs/sources.md).
+The local validator runs the pinned upstream checker, then requires a lighting observation tied to two inspected screenshots, one at a fixed direction and one after moving. The [capture guide](tools/README.md) describes how to re-record the camera, both routes and touch input from a production build.
 
-## Licence
+## Credits and rights
 
-Code in this repository: MIT, see [`LICENSE`](LICENSE). The vendored upstream scripts keep their own MIT licence. Image rights are listed separately in `docs/sources.md`.
+The viewer and Paris reconstruction are independent work. The implementation uses the MIT licence. Rockeymen’s unchanged workflow scripts retain their own MIT licence at the pinned [upstream revision](https://github.com/rockeymen/painting-3d-world/tree/01fe169ea27fd59cc54d41110c6088d8d9840dfa). The Art Institute of Chicago publishes the two public-domain museum images under CC0. Image sources, credits, checksums and design-reference provenance are in [Sources](docs/sources.md). See the [project licence](LICENSE).
