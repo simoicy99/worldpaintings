@@ -1,0 +1,190 @@
+{
+  "anchors_file": "references/paris/anchors.json",
+  "painting_size": [
+    1686,
+    1309
+  ],
+  "camera": {
+    "position": [
+      0,
+      1.7,
+      0
+    ],
+    "target": [
+      0.0,
+      1.6379062498131158,
+      -0.9980703212638521
+    ],
+    "fov": 54.72,
+    "aspect": 1.288
+  },
+  "landmarks": [
+    {
+      "id": "wedge",
+      "world": [
+        -17.1082,
+        19.7708,
+        -55
+      ],
+      "viewer_uv": [
+        0.2613,
+        0.1145
+      ],
+      "viewer_frame_uv": [
+        0.2613,
+        0.1145
+      ],
+      "in_front": true,
+      "on_canvas": true,
+      "source_uv": [
+        0.26809,
+        0.116119
+      ],
+      "source_pixel": [
+        452,
+        152
+      ],
+      "frame_error_uv": 0.00698,
+      "frame_error_painting_px": 11.6,
+      "upstream_canvas_uv": [
+        0.26132,
+        0.11454
+      ],
+      "upstream_vs_viewer_uv": 4e-05
+    },
+    {
+      "id": "lamp",
+      "world": [
+        -0.0833,
+        0,
+        -5.2375
+      ],
+      "viewer_uv": [
+        0.4883,
+        0.7485
+      ],
+      "viewer_frame_uv": [
+        0.4883,
+        0.7485
+      ],
+      "in_front": true,
+      "on_canvas": true,
+      "source_uv": [
+        0.488138,
+        0.743316
+      ],
+      "source_pixel": [
+        823,
+        973
+      ],
+      "frame_error_uv": 0.00519,
+      "frame_error_painting_px": 6.8,
+      "upstream_canvas_uv": [
+        0.48828,
+        0.7485
+      ],
+      "upstream_vs_viewer_uv": 2e-05
+    },
+    {
+      "id": "hat",
+      "world": [
+        0.3522,
+        1.9647,
+        -2.75
+      ],
+      "viewer_uv": [
+        0.5969,
+        0.346
+      ],
+      "viewer_frame_uv": [
+        0.5969,
+        0.346
+      ],
+      "in_front": true,
+      "on_canvas": true,
+      "source_uv": [
+        0.595492,
+        0.340718
+      ],
+      "source_pixel": [
+        1004,
+        446
+      ],
+      "frame_error_uv": 0.00547,
+      "frame_error_painting_px": 7.3,
+      "upstream_canvas_uv": [
+        0.59684,
+        0.34596
+      ],
+      "upstream_vs_viewer_uv": 7e-05
+    },
+    {
+      "id": "umbrella",
+      "world": [
+        0.5836,
+        2.3062,
+        -2.583
+      ],
+      "viewer_uv": [
+        0.6723,
+        0.2089
+      ],
+      "viewer_frame_uv": [
+        0.6723,
+        0.2089
+      ],
+      "in_front": true,
+      "on_canvas": true,
+      "source_uv": [
+        0.668446,
+        0.206264
+      ],
+      "source_pixel": [
+        1127,
+        270
+      ],
+      "frame_error_uv": 0.00467,
+      "frame_error_painting_px": 7.4,
+      "upstream_canvas_uv": [
+        0.67234,
+        0.20887
+      ],
+      "upstream_vs_viewer_uv": 5e-05
+    },
+    {
+      "id": "curb",
+      "world": [
+        -0.4256,
+        0,
+        -2.876
+      ],
+      "viewer_uv": [
+        0.3927,
+        0.9929
+      ],
+      "viewer_frame_uv": [
+        0.3927,
+        0.9929
+      ],
+      "in_front": true,
+      "on_canvas": true,
+      "source_uv": [
+        0.38968,
+        0.999236
+      ],
+      "source_pixel": [
+        657,
+        1308
+      ],
+      "frame_error_uv": 0.00702,
+      "frame_error_painting_px": 9.7,
+      "upstream_canvas_uv": [
+        0.39271,
+        0.99291
+      ],
+      "upstream_vs_viewer_uv": 2e-05
+    }
+  ],
+  "anchors_without_world_landmark": [],
+  "note": "frame_error compares frameUv (start.aspect frame) with the measured painting uv. Numbers only; composition is judged by looking at compare-front.jpg."
+}
