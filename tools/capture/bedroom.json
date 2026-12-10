@@ -161,14 +161,18 @@
     "screenshot_scale": "device",
     "joystick_vector": [
       0,
-      -0.85
+      -0.70
     ],
-    "joystick_ms": 1600,
+    "joystick_ms": 520,
     "drag_px": [
       -140,
       0
     ],
     "drag_ms": 700,
-    "together_ms": 1200
+    "together_vector": [
+      0,
+      0.75
+    ],
+    "together_ms": 650
   }
 }
