@@ -1,0 +1,863 @@
+{
+  "base": "https://simoicy99.github.io/worldpaintings/",
+  "approach": "Real W/Q/E keyboard and mouse drags. Pressed Space after reaching both declared walk endpoints, sampled camera and standing surface on requestAnimationFrame.",
+  "worlds": {
+    "villeneuve-bridge": [
+      {
+        "route": "route-1-strand",
+        "distance_from_endpoint_m": 0.12314617330635964,
+        "start_floor_m": 0,
+        "endpoint_floor_m": -2.1634,
+        "apex_m": 0.6,
+        "returned_m": 0.0,
+        "frames_airborne": 31,
+        "ground_samples": [
+          {
+            "t": 19,
+            "offset": 0.0731,
+            "y": -0.4904,
+            "ground": -2.1634,
+            "landed": false
+          },
+          {
+            "t": 30,
+            "offset": 0.141,
+            "y": -0.4224,
+            "ground": -2.1634,
+            "landed": false
+          },
+          {
+            "t": 49,
+            "offset": 0.2046,
+            "y": -0.3588,
+            "ground": -2.1634,
+            "landed": false
+          },
+          {
+            "t": 63,
+            "offset": 0.2631,
+            "y": -0.3003,
+            "ground": -2.1634,
+            "landed": false
+          },
+          {
+            "t": 79,
+            "offset": 0.3169,
+            "y": -0.2465,
+            "ground": -2.1634,
+            "landed": false
+          },
+          {
+            "t": 96,
+            "offset": 0.3664,
+            "y": -0.197,
+            "ground": -2.1634,
+            "landed": false
+          },
+          {
+            "t": 113,
+            "offset": 0.4111,
+            "y": -0.1523,
+            "ground": -2.1634,
+            "landed": false
+          },
+          {
+            "t": 130,
+            "offset": 0.451,
+            "y": -0.1124,
+            "ground": -2.1634,
+            "landed": false
+          },
+          {
+            "t": 146,
+            "offset": 0.4862,
+            "y": -0.0772,
+            "ground": -2.1634,
+            "landed": false
+          },
+          {
+            "t": 162,
+            "offset": 0.5167,
+            "y": -0.0467,
+            "ground": -2.1634,
+            "landed": false
+          },
+          {
+            "t": 180,
+            "offset": 0.5423,
+            "y": -0.0211,
+            "ground": -2.1634,
+            "landed": false
+          },
+          {
+            "t": 197,
+            "offset": 0.5632,
+            "y": -0.0002,
+            "ground": -2.1634,
+            "landed": false
+          },
+          {
+            "t": 213,
+            "offset": 0.5795,
+            "y": 0.0161,
+            "ground": -2.1634,
+            "landed": false
+          },
+          {
+            "t": 231,
+            "offset": 0.591,
+            "y": 0.0276,
+            "ground": -2.1634,
+            "landed": false
+          },
+          {
+            "t": 248,
+            "offset": 0.5979,
+            "y": 0.0345,
+            "ground": -2.1634,
+            "landed": false
+          },
+          {
+            "t": 262,
+            "offset": 0.6,
+            "y": 0.0366,
+            "ground": -2.1634,
+            "landed": false
+          },
+          {
+            "t": 281,
+            "offset": 0.5974,
+            "y": 0.034,
+            "ground": -2.1634,
+            "landed": false
+          },
+          {
+            "t": 297,
+            "offset": 0.59,
+            "y": 0.0266,
+            "ground": -2.1634,
+            "landed": false
+          },
+          {
+            "t": 315,
+            "offset": 0.578,
+            "y": 0.0146,
+            "ground": -2.1634,
+            "landed": false
+          },
+          {
+            "t": 330,
+            "offset": 0.5611,
+            "y": -0.0023,
+            "ground": -2.1634,
+            "landed": false
+          },
+          {
+            "t": 348,
+            "offset": 0.5396,
+            "y": -0.0238,
+            "ground": -2.1634,
+            "landed": false
+          },
+          {
+            "t": 365,
+            "offset": 0.5134,
+            "y": -0.05,
+            "ground": -2.1634,
+            "landed": false
+          },
+          {
+            "t": 381,
+            "offset": 0.4824,
+            "y": -0.081,
+            "ground": -2.1634,
+            "landed": false
+          },
+          {
+            "t": 396,
+            "offset": 0.4469,
+            "y": -0.1165,
+            "ground": -2.1634,
+            "landed": false
+          },
+          {
+            "t": 412,
+            "offset": 0.4064,
+            "y": -0.157,
+            "ground": -2.1634,
+            "landed": false
+          },
+          {
+            "t": 429,
+            "offset": 0.3612,
+            "y": -0.2022,
+            "ground": -2.1634,
+            "landed": false
+          },
+          {
+            "t": 445,
+            "offset": 0.3112,
+            "y": -0.2522,
+            "ground": -2.1634,
+            "landed": false
+          },
+          {
+            "t": 465,
+            "offset": 0.2565,
+            "y": -0.3069,
+            "ground": -2.1634,
+            "landed": false
+          },
+          {
+            "t": 479,
+            "offset": 0.1975,
+            "y": -0.3659,
+            "ground": -2.1634,
+            "landed": false
+          },
+          {
+            "t": 497,
+            "offset": 0.1337,
+            "y": -0.4297,
+            "ground": -2.1634,
+            "landed": false
+          },
+          {
+            "t": 514,
+            "offset": 0.0644,
+            "y": -0.499,
+            "ground": -2.1634,
+            "landed": false
+          },
+          {
+            "t": 530,
+            "offset": 0,
+            "y": -0.5634,
+            "ground": -2.1634,
+            "landed": true
+          },
+          {
+            "t": 547,
+            "offset": 0,
+            "y": -0.5634,
+            "ground": -2.1634,
+            "landed": true
+          },
+          {
+            "t": 564,
+            "offset": 0,
+            "y": -0.5634,
+            "ground": -2.1634,
+            "landed": true
+          },
+          {
+            "t": 580,
+            "offset": 0,
+            "y": -0.5634,
+            "ground": -2.1634,
+            "landed": true
+          },
+          {
+            "t": 597,
+            "offset": 0,
+            "y": -0.5634,
+            "ground": -2.1634,
+            "landed": true
+          },
+          {
+            "t": 615,
+            "offset": 0,
+            "y": -0.5634,
+            "ground": -2.1634,
+            "landed": true
+          },
+          {
+            "t": 630,
+            "offset": 0,
+            "y": -0.5634,
+            "ground": -2.1634,
+            "landed": true
+          },
+          {
+            "t": 648,
+            "offset": 0,
+            "y": -0.5634,
+            "ground": -2.1634,
+            "landed": true
+          },
+          {
+            "t": 666,
+            "offset": 0,
+            "y": -0.5634,
+            "ground": -2.1634,
+            "landed": true
+          },
+          {
+            "t": 680,
+            "offset": 0,
+            "y": -0.5634,
+            "ground": -2.1634,
+            "landed": true
+          },
+          {
+            "t": 697,
+            "offset": 0,
+            "y": -0.5634,
+            "ground": -2.1634,
+            "landed": true
+          },
+          {
+            "t": 714,
+            "offset": 0,
+            "y": -0.5634,
+            "ground": -2.1634,
+            "landed": true
+          },
+          {
+            "t": 731,
+            "offset": 0,
+            "y": -0.5634,
+            "ground": -2.1634,
+            "landed": true
+          },
+          {
+            "t": 746,
+            "offset": 0,
+            "y": -0.5634,
+            "ground": -2.1634,
+            "landed": true
+          },
+          {
+            "t": 765,
+            "offset": 0,
+            "y": -0.5634,
+            "ground": -2.1634,
+            "landed": true
+          },
+          {
+            "t": 779,
+            "offset": 0,
+            "y": -0.5634,
+            "ground": -2.1634,
+            "landed": true
+          },
+          {
+            "t": 797,
+            "offset": 0,
+            "y": -0.5634,
+            "ground": -2.1634,
+            "landed": true
+          },
+          {
+            "t": 813,
+            "offset": 0,
+            "y": -0.5634,
+            "ground": -2.1634,
+            "landed": true
+          },
+          {
+            "t": 830,
+            "offset": 0,
+            "y": -0.5634,
+            "ground": -2.1634,
+            "landed": true
+          },
+          {
+            "t": 845,
+            "offset": 0,
+            "y": -0.5634,
+            "ground": -2.1634,
+            "landed": true
+          },
+          {
+            "t": 863,
+            "offset": 0,
+            "y": -0.5634,
+            "ground": -2.1634,
+            "landed": true
+          },
+          {
+            "t": 880,
+            "offset": 0,
+            "y": -0.5634,
+            "ground": -2.1634,
+            "landed": true
+          },
+          {
+            "t": 899,
+            "offset": 0,
+            "y": -0.5634,
+            "ground": -2.1634,
+            "landed": true
+          },
+          {
+            "t": 915,
+            "offset": 0,
+            "y": -0.5634,
+            "ground": -2.1634,
+            "landed": true
+          },
+          {
+            "t": 930,
+            "offset": 0,
+            "y": -0.5634,
+            "ground": -2.1634,
+            "landed": true
+          },
+          {
+            "t": 947,
+            "offset": 0,
+            "y": -0.5634,
+            "ground": -2.1634,
+            "landed": true
+          },
+          {
+            "t": 966,
+            "offset": 0,
+            "y": -0.5634,
+            "ground": -2.1634,
+            "landed": true
+          },
+          {
+            "t": 982,
+            "offset": 0,
+            "y": -0.5634,
+            "ground": -2.1634,
+            "landed": true
+          },
+          {
+            "t": 997,
+            "offset": 0,
+            "y": -0.5634,
+            "ground": -2.1634,
+            "landed": true
+          }
+        ]
+      },
+      {
+        "route": "route-2-bridge-head",
+        "distance_from_endpoint_m": 0.16730630591821638,
+        "start_floor_m": 0,
+        "endpoint_floor_m": 4.7872,
+        "apex_m": 0.6,
+        "returned_m": 0.0,
+        "frames_airborne": 31,
+        "ground_samples": [
+          {
+            "t": 18,
+            "offset": 0.0726,
+            "y": 6.4598,
+            "ground": 4.7872,
+            "landed": false
+          },
+          {
+            "t": 34,
+            "offset": 0.1406,
+            "y": 6.5277,
+            "ground": 4.7872,
+            "landed": false
+          },
+          {
+            "t": 50,
+            "offset": 0.2042,
+            "y": 6.5914,
+            "ground": 4.7872,
+            "landed": false
+          },
+          {
+            "t": 67,
+            "offset": 0.2631,
+            "y": 6.6503,
+            "ground": 4.7872,
+            "landed": false
+          },
+          {
+            "t": 84,
+            "offset": 0.3173,
+            "y": 6.7044,
+            "ground": 4.7872,
+            "landed": false
+          },
+          {
+            "t": 101,
+            "offset": 0.3664,
+            "y": 6.7535,
+            "ground": 4.7872,
+            "landed": false
+          },
+          {
+            "t": 117,
+            "offset": 0.4111,
+            "y": 6.7982,
+            "ground": 4.7872,
+            "landed": false
+          },
+          {
+            "t": 133,
+            "offset": 0.451,
+            "y": 6.8382,
+            "ground": 4.7872,
+            "landed": false
+          },
+          {
+            "t": 150,
+            "offset": 0.486,
+            "y": 6.8732,
+            "ground": 4.7872,
+            "landed": false
+          },
+          {
+            "t": 168,
+            "offset": 0.5165,
+            "y": 6.9037,
+            "ground": 4.7872,
+            "landed": false
+          },
+          {
+            "t": 183,
+            "offset": 0.5423,
+            "y": 6.9295,
+            "ground": 4.7872,
+            "landed": false
+          },
+          {
+            "t": 201,
+            "offset": 0.5632,
+            "y": 6.9504,
+            "ground": 4.7872,
+            "landed": false
+          },
+          {
+            "t": 217,
+            "offset": 0.5795,
+            "y": 6.9667,
+            "ground": 4.7872,
+            "landed": false
+          },
+          {
+            "t": 234,
+            "offset": 0.5911,
+            "y": 6.9782,
+            "ground": 4.7872,
+            "landed": false
+          },
+          {
+            "t": 251,
+            "offset": 0.5979,
+            "y": 6.9851,
+            "ground": 4.7872,
+            "landed": false
+          },
+          {
+            "t": 267,
+            "offset": 0.6,
+            "y": 6.9871,
+            "ground": 4.7872,
+            "landed": false
+          },
+          {
+            "t": 284,
+            "offset": 0.5974,
+            "y": 6.9845,
+            "ground": 4.7872,
+            "landed": false
+          },
+          {
+            "t": 300,
+            "offset": 0.59,
+            "y": 6.9772,
+            "ground": 4.7872,
+            "landed": false
+          },
+          {
+            "t": 317,
+            "offset": 0.578,
+            "y": 6.9651,
+            "ground": 4.7872,
+            "landed": false
+          },
+          {
+            "t": 334,
+            "offset": 0.5613,
+            "y": 6.9484,
+            "ground": 4.7872,
+            "landed": false
+          },
+          {
+            "t": 350,
+            "offset": 0.5397,
+            "y": 6.9269,
+            "ground": 4.7872,
+            "landed": false
+          },
+          {
+            "t": 367,
+            "offset": 0.5134,
+            "y": 6.9006,
+            "ground": 4.7872,
+            "landed": false
+          },
+          {
+            "t": 384,
+            "offset": 0.4824,
+            "y": 6.8696,
+            "ground": 4.7872,
+            "landed": false
+          },
+          {
+            "t": 400,
+            "offset": 0.4467,
+            "y": 6.8338,
+            "ground": 4.7872,
+            "landed": false
+          },
+          {
+            "t": 417,
+            "offset": 0.4064,
+            "y": 6.7936,
+            "ground": 4.7872,
+            "landed": false
+          },
+          {
+            "t": 434,
+            "offset": 0.3615,
+            "y": 6.7486,
+            "ground": 4.7872,
+            "landed": false
+          },
+          {
+            "t": 451,
+            "offset": 0.3115,
+            "y": 6.6987,
+            "ground": 4.7872,
+            "landed": false
+          },
+          {
+            "t": 467,
+            "offset": 0.2569,
+            "y": 6.644,
+            "ground": 4.7872,
+            "landed": false
+          },
+          {
+            "t": 484,
+            "offset": 0.1975,
+            "y": 6.5846,
+            "ground": 4.7872,
+            "landed": false
+          },
+          {
+            "t": 500,
+            "offset": 0.1337,
+            "y": 6.5209,
+            "ground": 4.7872,
+            "landed": false
+          },
+          {
+            "t": 518,
+            "offset": 0.0649,
+            "y": 6.452,
+            "ground": 4.7872,
+            "landed": false
+          },
+          {
+            "t": 534,
+            "offset": 0,
+            "y": 6.3872,
+            "ground": 4.7872,
+            "landed": true
+          },
+          {
+            "t": 551,
+            "offset": 0,
+            "y": 6.3872,
+            "ground": 4.7872,
+            "landed": true
+          },
+          {
+            "t": 567,
+            "offset": 0,
+            "y": 6.3872,
+            "ground": 4.7872,
+            "landed": true
+          },
+          {
+            "t": 583,
+            "offset": 0,
+            "y": 6.3872,
+            "ground": 4.7872,
+            "landed": true
+          },
+          {
+            "t": 600,
+            "offset": 0,
+            "y": 6.3872,
+            "ground": 4.7872,
+            "landed": true
+          },
+          {
+            "t": 617,
+            "offset": 0,
+            "y": 6.3872,
+            "ground": 4.7872,
+            "landed": true
+          },
+          {
+            "t": 634,
+            "offset": 0,
+            "y": 6.3872,
+            "ground": 4.7872,
+            "landed": true
+          },
+          {
+            "t": 650,
+            "offset": 0,
+            "y": 6.3872,
+            "ground": 4.7872,
+            "landed": true
+          },
+          {
+            "t": 667,
+            "offset": 0,
+            "y": 6.3872,
+            "ground": 4.7872,
+            "landed": true
+          },
+          {
+            "t": 684,
+            "offset": 0,
+            "y": 6.3872,
+            "ground": 4.7872,
+            "landed": true
+          },
+          {
+            "t": 701,
+            "offset": 0,
+            "y": 6.3872,
+            "ground": 4.7872,
+            "landed": true
+          },
+          {
+            "t": 717,
+            "offset": 0,
+            "y": 6.3872,
+            "ground": 4.7872,
+            "landed": true
+          },
+          {
+            "t": 733,
+            "offset": 0,
+            "y": 6.3872,
+            "ground": 4.7872,
+            "landed": true
+          },
+          {
+            "t": 750,
+            "offset": 0,
+            "y": 6.3872,
+            "ground": 4.7872,
+            "landed": true
+          },
+          {
+            "t": 767,
+            "offset": 0,
+            "y": 6.3872,
+            "ground": 4.7872,
+            "landed": true
+          },
+          {
+            "t": 783,
+            "offset": 0,
+            "y": 6.3872,
+            "ground": 4.7872,
+            "landed": true
+          },
+          {
+            "t": 801,
+            "offset": 0,
+            "y": 6.3872,
+            "ground": 4.7872,
+            "landed": true
+          },
+          {
+            "t": 818,
+            "offset": 0,
+            "y": 6.3872,
+            "ground": 4.7872,
+            "landed": true
+          },
+          {
+            "t": 834,
+            "offset": 0,
+            "y": 6.3872,
+            "ground": 4.7872,
+            "landed": true
+          },
+          {
+            "t": 850,
+            "offset": 0,
+            "y": 6.3872,
+            "ground": 4.7872,
+            "landed": true
+          },
+          {
+            "t": 867,
+            "offset": 0,
+            "y": 6.3872,
+            "ground": 4.7872,
+            "landed": true
+          },
+          {
+            "t": 883,
+            "offset": 0,
+            "y": 6.3872,
+            "ground": 4.7872,
+            "landed": true
+          },
+          {
+            "t": 901,
+            "offset": 0,
+            "y": 6.3872,
+            "ground": 4.7872,
+            "landed": true
+          },
+          {
+            "t": 917,
+            "offset": 0,
+            "y": 6.3872,
+            "ground": 4.7872,
+            "landed": true
+          },
+          {
+            "t": 934,
+            "offset": 0,
+            "y": 6.3872,
+            "ground": 4.7872,
+            "landed": true
+          },
+          {
+            "t": 950,
+            "offset": 0,
+            "y": 6.3872,
+            "ground": 4.7872,
+            "landed": true
+          },
+          {
+            "t": 966,
+            "offset": 0,
+            "y": 6.3872,
+            "ground": 4.7872,
+            "landed": true
+          },
+          {
+            "t": 983,
+            "offset": 0,
+            "y": 6.3872,
+            "ground": 4.7872,
+            "landed": true
+          }
+        ]
+      }
+    ]
+  }
+}
