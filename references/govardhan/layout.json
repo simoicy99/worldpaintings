@@ -1,0 +1,46 @@
+{
+  "title": "Krishna Lifts Mount Govardhan: as-built plan",
+  "bounds": [-14.5, -18.5, 14.5, 14.5],
+  "painter": [0, 0],
+  "key": "Metres. +X right, -Z ahead toward Krishna. Painter at the origin, eye 1.60 m, 44 degree vertical field, pitch +15.4 degrees (horizon at 0.84 of the folio height, on Krishna's feet). Walk limit 14.5 m (the plan runs to 18.5 m ahead only so the crest plane at 16 m, beyond the walkable ground, stays on the map). Equal-size figures stand on a terraced hillside: painted planes front-men/bottom rows 5.8-6.3 m, mothers/sages/elders/white cow 6.9-7.6 m, herdsmen/near trio 7.8-7.9 m, right men/cattle 8.6-9.0 m, Krishna 9.3 m on a rock 1.6 m high, right seated 9.5 m, left tree 10.6 m. Mountain planes: left arm 6.6 m, right arm 7.0 m, rim 9.4 m (held at 3.8 m by the hand), face 12.5 m, crest 16 m. Behind the painter the mountain continues as a modelled roof (ellipse centre 0, 0.7, half-axes 9.6 x 6.5 m, underside 4.4-6.6 m) joined to the front lobe by two rock arms outside the frame edges. The far wall at 44 m carries the side and back studies.",
+  "features": [
+    { "id": "krishna", "label": "Krishna, blue-skinned in a saffron jama, standing on his rock with the red staff in his lowered hand", "at": [0.2, -9.3], "radius": 0.5 },
+    { "id": "hand", "label": "Krishna's raised hand at 3.8 m, joined to a pendant knob under the rim of the mountain", "at": [0.32, -9.3], "radius": 0.3 },
+    { "id": "krishna-rock", "label": "Krishna's flat rock, top 1.6 m, with its pale stone lip toward the painter", "at": [0.2, -9.45], "radius": 0.95 },
+    { "id": "rim", "label": "Front lobe of the lifted mountain: scalloped rose, slate and sage tiers, underside at 3.4-4.4 m", "at": [0.3, -9.4], "radius": 2.6 },
+    { "id": "peak", "label": "Crest of Govardhan with trees and deer, top at 12.3 m (painted plane at 16 m, beyond the walk limit; not walkable)", "at": [0.97, -16.0], "radius": 2.0 },
+    { "id": "left-arm", "label": "Left rock arm carrying the mountain from the rim back over the painter, underside 5.3-5.9 m", "at": [-5.0, -6.4], "radius": 1.8 },
+    { "id": "right-arm", "label": "Right rock arm, mirror of the left", "at": [5.0, -6.4], "radius": 1.8 },
+    { "id": "roof", "label": "Modelled roof of the shelter overhead: multicolour scalloped underside, edge open to the rain", "at": [0.0, 0.7], "radius": 8.0 },
+    { "id": "white-cow", "label": "White cow of the bottom row (cattle anchor)", "at": [0.37, -7.0], "radius": 0.6 },
+    { "id": "near-trio", "label": "Three villagers in pink, green and saffron on the right (villager anchor)", "at": [0.82, -7.8], "radius": 0.6 },
+    { "id": "left-tree", "label": "Leafy tree behind the left villagers, twin trunks", "at": [-1.35, -10.6], "radius": 1.3 },
+    { "id": "krishna-shelf", "label": "Raised shelf left of Krishna, 1.2 m, reached by the left ramp", "at": [-2.55, -9.65], "radius": 0.9 },
+    { "id": "right-ledge", "label": "Rock ledge of the right villagers, 3.05 m", "at": [2.1, -10.2], "radius": 1.0 },
+    { "id": "lookout", "label": "Stone lookout platform, 1.1 m, at the roof's edge", "at": [4.7, 4.9], "radius": 1.0 },
+    { "id": "stair", "label": "Five-tread stone stair from the floor up to the lookout", "at": [3.2, 3.7], "radius": 0.7 },
+    { "id": "back-herd", "label": "Huddled cattle under the rim of the roof: white bull and fawn calf lying, fawn cow, spotted calf, buffalo, cowherd with staff", "at": [-2.0, 5.0], "radius": 2.2 },
+    { "id": "rain-cows", "label": "White and fawn cows grazing out in the rain", "at": [0.7, 10.5], "radius": 2.2 },
+    { "id": "left-villagers", "label": "Five villagers seated under the left of the roof", "at": [-5.5, -3.2], "radius": 1.2 },
+    { "id": "right-villagers", "label": "Six villagers seated on the right slope, two veiled women in front", "at": [5.0, -1.5], "radius": 1.6 },
+    { "id": "twisted-tree", "label": "Twisted tree at the left edge of the roof", "at": [-7.6, 2.7], "radius": 0.6 }
+  ],
+  "routes": [
+    {
+      "id": "route-1",
+      "purpose": "Walk straight in under the arms of the mountain, up the low front rise, to stop just short of the bottom rows of cattle and men: Krishna stands 4.5 m ahead on his rock, his raised hand meeting the rim overhead, with the left tree and the right villagers to either side.",
+      "waypoints": [[-0.5, -2.4], [-0.3, -4.9]],
+      "lookAt": [0.3, 3.0, -9.3],
+      "target": "krishna"
+    },
+    {
+      "id": "route-2",
+      "purpose": "Turn round under the roof, cross the floor to the right and climb the stone stair onto the lookout at the edge of the shelter; look back across the huddled herd beneath the multicolour underside of the roof, past the seated villagers, with the rain field beyond the edge.",
+      "waypoints": [[1.3, 2.1], [2.5, 3.1], [3.5, 4.0], [4.6, 4.8]],
+      "lookAt": [-2.6, 2.7, 1.2],
+      "target": "back-herd"
+    }
+  ],
+  "sky_mode": "canopy",
+  "map_note": "Route 1 is 5.0 m: level floor, then the front rise to 0.19 m; it ends 0.9 m before the bottom-row reliefs (front-men 5.9 m, bottom men 5.8 m), clear of their blocked bases. Route 2 is 6.7 m: level floor to the stair foot (2.55, 3.05), five treads to 0.55 m at (3.5, 4.0), the lookout top at 1.1 m (x 3.75 to 5.7, z 3.85 to 5.9; its sheer sides are out of bounds except at the stair head). Both routes were walked with keyboard input in the viewer and reached their ends; a jump was taken at each end. A side trail (walk:to-shelf) climbs the left ramp (-0.6, -1.2) (-2.0, -3.4) (-3.05, -5.4) (-3.15, -7.6) (-2.6, -9.1) to the Krishna shelf at 1.2 m, under the rim. The crowd terraces in front of Krishna are blocked by the relief bases and boulders (20 strewn, 0.5-1.0 m)."
+}
