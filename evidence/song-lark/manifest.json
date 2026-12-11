@@ -1,0 +1,223 @@
+{
+  "worlds": [
+    {
+      "id": "song-lark",
+      "revision": "3f2ad5b37633417265f935cbfd1eda2a447a0383",
+      "status": "passed",
+      "sky_mode": "outdoor",
+      "issues": [],
+      "plan": {
+        "left": "Dawn sky warms above red sun and small haystacks, furrows cross the dark earth toward a line of trees.",
+        "right": "A cool margin of the field and narrow grass path parallel the rows. Blue-violet shadow pools in the stubble.",
+        "back": "Look back along the dirt path into open worked soil and low distant houses. Violet shadow, pale lilac upper sky.",
+        "front": "The reaper pauses in a field with the curved sickle low, a half sun glows red behind her at the far left. Long cool shadows, a dirt track, bare feet.",
+        "up": "Close the view overhead as recorded for sky_mode 'outdoor' in the capture plan."
+      },
+      "hero_features": [
+        {
+          "feature": "Reaper’s profile",
+          "source_basis": "She raises her face towards the sky above the white blouse.",
+          "implementation": "Her head, arm and skirt hold independent depth when the player passes her hand.",
+          "passed": true
+        },
+        {
+          "feature": "Sickle",
+          "source_basis": "The dark hooked blade hangs from the sunlit hand.",
+          "implementation": "Its handle and curved crescent separate from both the apron and the field when approached.",
+          "passed": true
+        },
+        {
+          "feature": "Field and morning light",
+          "source_basis": "The planted green strip, ricks and red sun divide the land from the sky.",
+          "implementation": "A walkable track, furrows, hedge and raised fork give the low field several distinct viewpoints.",
+          "passed": true
+        }
+      ],
+      "captures": [
+        {
+          "view": "front",
+          "file": "capture/dir-front.jpg",
+          "position": [
+            0,
+            1.2,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -5.4,
+          "viewport": [
+            849,
+            1100
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "A pale blouse and dark blue apron break the broad horizontal field. The red disc, low ricks and raised profile sit against the warm strip of sky."
+        },
+        {
+          "view": "left",
+          "file": "capture/dir-left.jpg",
+          "position": [
+            0,
+            1.2,
+            0
+          ],
+          "yaw": 90,
+          "pitch": -5.4,
+          "viewport": [
+            849,
+            1100
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Shallow furrows, stones and scattered shoots lead towards a low, dark field boundary. Orange light runs just above the horizon."
+        },
+        {
+          "view": "right",
+          "file": "capture/dir-right.jpg",
+          "position": [
+            0,
+            1.2,
+            0
+          ],
+          "yaw": -90,
+          "pitch": -5.4,
+          "viewport": [
+            849,
+            1100
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Long rows turn across the visitor’s path. A spreading tree closes the far right of the low skyline."
+        },
+        {
+          "view": "back",
+          "file": "capture/dir-back.jpg",
+          "position": [
+            0,
+            1.2,
+            0
+          ],
+          "yaw": 180,
+          "pitch": -5.4,
+          "viewport": [
+            849,
+            1100
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The sky towards the hedgerow takes on mauve and pink. A tree occupies the left edge and individual clods stand proud of the soil."
+        },
+        {
+          "view": "up",
+          "file": "capture/dir-up.jpg",
+          "position": [
+            0,
+            1.2,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 62,
+          "viewport": [
+            849,
+            1100
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Soft yellow-grey paint continues overhead, with very little contrast near the centre."
+        },
+        {
+          "view": "zenith",
+          "file": "capture/dir-zenith.jpg",
+          "position": [
+            0,
+            1.2,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 84,
+          "viewport": [
+            849,
+            1100
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The uppermost sky grades into a quiet grey-green haze without a lamp or overhead surface."
+        }
+      ],
+      "routes": [
+        {
+          "purpose": "Walk forward and left across the plough to stand at the reaper's right side, a metre from her sickle hand. From there: the fist closed round the handle, the ferrule and the curved blade, with her apron, sleeve and upturned face above.",
+          "input": "Real input from song-lark.json: R reset, then walk to (-0.45, -1.25) by W holds and stage-drag turns; walk to (-1.05, -2.75) by W holds and stage-drag turns; face (-0.25, 0.8, -3.45) by mouse drag; stop 500 ms; snapshot route-1-view; stop 300 ms",
+          "start": [
+            0,
+            1.2,
+            0
+          ],
+          "end": [
+            -0.9451,
+            1.1985,
+            -2.6252
+          ],
+          "file": "capture/route-1.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "Up close, her fist, the brown handle and the hooked blade stand clear of her apron. The outline of her arm crosses the field rows."
+        },
+        {
+          "purpose": "Turn round and follow the track behind the painter to the fork. Climb the mound in the hedge corner to stand beside the wayside cross and her basket under the elm's low bough. Look back over the plough from 0.6 m up. The reaper is seen from in front and to her left, white blouse and blue apron against the green crop and the glowing sky. The ricks are on the skyline to the right of her and the sickle hangs at her side.",
+          "input": "Real input from song-lark.json: R reset, then walk to (-0.45, 0.6) by W holds and stage-drag turns; walk to (0.5, 1.8) by W holds and stage-drag turns; walk to (1.8, 2.85) by W holds and stage-drag turns; walk to (3.3, 3.75) by W holds and stage-drag turns; walk to (4.3, 4.55) by W holds and stage-drag turns; walk to (4.85, 5.05) by W holds and stage-drag turns; face (0.13, 1.4, -3.62) by mouse drag; stop 500 ms; snapshot route-2-view; stop 300 ms",
+          "start": [
+            0,
+            1.2,
+            0
+          ],
+          "end": [
+            4.8204,
+            1.7995,
+            5.0172
+          ],
+          "file": "capture/route-2.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "From the raised fork she stands small below the ricks and a distant church spire. The white blouse and dark apron separate clearly from the broad planted strip."
+        }
+      ],
+      "checks": {
+        "composition": {
+          "passed": true,
+          "note": "A pale blouse and dark blue apron break the broad horizontal field. The red disc, low ricks and raised profile sit against the warm strip of sky. Measured landmarks project within 0.00005 of the museum image (worst: foot)."
+        },
+        "sky": {
+          "passed": true,
+          "note": "Soft yellow-grey paint continues overhead, with very little contrast near the centre. The uppermost sky grades into a quiet grey-green haze without a lamp or overhead surface."
+        },
+        "surroundings": {
+          "passed": true,
+          "note": "Shallow furrows, stones and scattered shoots lead towards a low, dark field boundary. Orange light runs just above the horizon. Long rows turn across the visitor’s path. A spreading tree closes the far right of the low skyline. The sky towards the hedgerow takes on mauve and pink. A tree occupies the left edge and individual clods stand proud of the soil."
+        },
+        "hero_detail": {
+          "passed": true,
+          "note": "Reaper’s profile: She raises her face towards the sky above the white blouse. Her head, arm and skirt hold independent depth when the player passes her hand. Sickle: The dark hooked blade hangs from the sunlit hand. Its handle and curved crescent separate from both the apron and the field when approached. Field and morning light: The planted green strip, ricks and red sun divide the land from the sky. A walkable track, furrows, hedge and raised fork give the low field several distinct viewpoints."
+        },
+        "runtime": {
+          "passed": true,
+          "note": "Finite geometry: 55 geometries (66 drawable, 44 materials), no invalid or non-finite transforms, 1045 standable samples within 8 m, start standable. route-1 ended 0.16 m from its target after 2.79 m (path 2.79 m), route-2 ended 0.04 m from its target after 6.96 m (path 7.56 m). Frame rate on the walks: 56 fps; 60 fps; long frames [1, 1]. No browser errors and no capture failures; 93 of 95 frames in the together window held two touch contacts (pointer ids [4, 5], touch)."
+        },
+        "mobile": {
+          "passed": true,
+          "note": "The full standing figure and the red sun fit the touch opening. Dragging away reveals the side of the field, and the split comparison and full original open and reset. The recorded touches changed the view (mean grey difference from the initial shot: joystick 9.15, drag 15.71, together 10.76, reset 0.09), and 93 of 95 frames in the together window held two touch contacts (pointer ids [4, 5], touch).",
+          "file": "capture/mobile-emulated-initial.jpg",
+          "viewport": [
+            390,
+            844
+          ]
+        },
+        "lighting": {
+          "passed": true,
+          "note": "The red sunrise warms the lower sky and leaves her face and feet in softer shade. Near the hand, a brighter edge separates the curved sickle from the shadow under the apron.",
+          "file": "capture/dir-front.jpg",
+          "moved_file": "capture/route-1.jpg"
+        }
+      }
+    }
+  ]
+}
