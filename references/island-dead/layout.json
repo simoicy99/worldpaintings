@@ -1,0 +1,39 @@
+{
+  "title": "Island of the Dead — the painter's quay facing the island, with mole, jetty and cypress lookout, as built",
+  "bounds": [-14.0, -32.0, 14.0, 14.5],
+  "painter": [0, 0],
+  "key": "The painter stands on a paved stone quay (top 0.4 m above the still lake, eye 2.0 m) on a small rocky islet facing the Island of the Dead. Ahead a narrow mole (2.6 m wide) runs 6 m out toward the approaching boat; the boat (stern 19.6 m out, rower, white-draped figure, garlanded coffin) is modelled solid on the water. Left of the quay a red rock mass with a cut tomb door and two steps (the left study); right an eleven-step flight climbs to a landing, turns and climbs eight more steps to a parapeted lookout terrace 4.2 m above the quay among six cypresses (the right study); behind, a paved jetty with three bollards runs 9 m into the lake (the rear study). The island's painted faces stand on their traced depths: boulders 23.6 m, front crag 25.8 m, white wall 27.3 m, upper and rear crags 29-30 m, right crag and tomb door 29-31 m, cove slope 34 m, quay and statue 40 m, cypresses 43-50 m, grove 53 m; hidden rock cores fill the island between them. The cypress anchor (3.5, -46) is off the map ahead. Circles are solid obstacles with approximate radius in metres; routes are eye-level walking lines.",
+  "features": [
+    { "id": "quay", "label": "Painter's paved quay, top 0.4 m (walkable x -4.1..3.4, z -1.4..3.2)", "at": [-0.3, 0.9], "radius": 3.6 },
+    { "id": "mole", "label": "Narrow paved mole running out toward the boat, iron mooring ring at its head", "at": [0, -4.95], "radius": 1.3 },
+    { "id": "jetty", "label": "Paved jetty behind the quay with three iron bollards", "at": [-2.25, 8.4], "radius": 1.4 },
+    { "id": "left-rock", "label": "Red rock mass left of the quay (solid, not walkable)", "at": [-8.6, 2.1], "radius": 4.0 },
+    { "id": "tomb-door", "label": "Cut tomb door with stone frame, dark opening and two steps in the left rock", "at": [-4.5, 1.6], "radius": 0.7 },
+    { "id": "stair", "label": "First stair flight, 11 steps rising east from the quay to the landing (2.6 m)", "at": [5.3, 1.0], "radius": 1.0 },
+    { "id": "landing", "label": "Stair landing at 2.6 m with parapet and newel post", "at": [7.95, 1.0], "radius": 1.0 },
+    { "id": "lookout", "label": "Parapeted lookout terrace 4.2 m above the quay, stone bench and urn on the east parapet", "at": [8.0, -3.7], "radius": 1.8 },
+    { "id": "islet-cypresses", "label": "Six modelled cypresses with bare lower limbs around the lookout and stair", "at": [10.5, 0.5], "radius": 2.5 },
+    { "id": "boat", "label": "The boat: stern anchor on the hull, rower with oars, coffin with garland", "at": [-2.5, -19.6], "radius": 2.3 },
+    { "id": "figure", "label": "White-draped standing figure in the boat", "at": [-2.14, -20.4], "radius": 0.5 },
+    { "id": "left-wall", "label": "White wall in the left crag of the island (relief at 27.3 m)", "at": [-10.85, -27.3], "radius": 2.0 },
+    { "id": "door", "label": "Tomb door in the right crag of the island, with pilasters and white terrace", "at": [11.5, -29.8], "radius": 1.0 }
+  ],
+  "routes": [
+    {
+      "id": "out-along-the-mole",
+      "purpose": "Close detail: walk straight out along the narrow mole to its head and the mooring ring, and look across the last 13 m of water at the boat, the rower and the white-draped figure arriving below the island's crags.",
+      "waypoints": [[0, -3.5], [0, -6.9]],
+      "lookAt": [-2.14, 1.5, -20.4],
+      "target": "figure"
+    },
+    {
+      "id": "up-to-the-cypress-lookout",
+      "purpose": "Beside and over: cross the quay to the right, climb the eleven-step flight to the landing, turn and climb eight more steps onto the lookout terrace among the cypresses, then look out over the boat from 4.2 m up to the whole island, its crags, cypress grove and the tomb door.",
+      "waypoints": [[2.6, 1.0], [4.2, 1.0], [7.75, 1.0], [7.8, -2.2], [7.9, -4.2]],
+      "lookAt": [0, 6, -32],
+      "target": "lookout"
+    }
+  ],
+  "sky_mode": "outdoor",
+  "map_note": "Route 1 is 6.9 m on the flat quay and mole (top 0.4 m); the mole is walkable for |x| <= 0.6 out to z -7.2. Route 2 is about 13.1 m: 2.8 m across the quay, the first flight from (3.6, 1.0) at 0.4 m to (7.0, 1.0) at 2.6 m, the landing to x 8.35, then the second flight south from z 0.2 to z -2.4 rising to 4.2 m, and onto the terrace (walkable x 6.75..9.3, z -4.85..-2.5; eye 5.8). Walking is restricted to the quay, the tomb-door landing, the mole, the jetty (x -2.9..-1.6, z 3.0..12.3), the two flights, the landing and the terrace; rocks, parapets, bench and water are not walkable. Walked with real W-key presses in the build: route 1 ends at (0.0, -6.84), ground 0.4; route 2 ends at (7.9, -4.22), ground 4.2."
+}
