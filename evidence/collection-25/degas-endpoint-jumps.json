@@ -1,0 +1,877 @@
+{
+  "base": "https://simoicy99.github.io/worldpaintings/",
+  "approach": "Real W/Q/E keyboard and mouse drags. Pressed Space after reaching both declared walk endpoints, sampled camera and standing surface on requestAnimationFrame.",
+  "worlds": {
+    "dance-class": [
+      {
+        "route": "route-1-to-the-mirror",
+        "distance_from_endpoint_m": 0.11819513526368189,
+        "start_floor_m": 0,
+        "endpoint_floor_m": 0,
+        "apex_m": 0.6,
+        "returned_m": 0.0,
+        "frames_airborne": 31,
+        "ground_samples": [
+          {
+            "t": 10,
+            "offset": 0.0726,
+            "y": 1.6926,
+            "ground": 0,
+            "landed": false
+          },
+          {
+            "t": 21,
+            "offset": 0.1406,
+            "y": 1.7606,
+            "ground": 0,
+            "landed": false
+          },
+          {
+            "t": 39,
+            "offset": 0.2046,
+            "y": 1.8246,
+            "ground": 0,
+            "landed": false
+          },
+          {
+            "t": 55,
+            "offset": 0.2631,
+            "y": 1.8831,
+            "ground": 0,
+            "landed": false
+          },
+          {
+            "t": 71,
+            "offset": 0.3173,
+            "y": 1.9373,
+            "ground": 0,
+            "landed": false
+          },
+          {
+            "t": 89,
+            "offset": 0.3667,
+            "y": 1.9867,
+            "ground": 0,
+            "landed": false
+          },
+          {
+            "t": 105,
+            "offset": 0.4111,
+            "y": 2.0311,
+            "ground": 0,
+            "landed": false
+          },
+          {
+            "t": 121,
+            "offset": 0.451,
+            "y": 2.071,
+            "ground": 0,
+            "landed": false
+          },
+          {
+            "t": 138,
+            "offset": 0.4862,
+            "y": 2.1062,
+            "ground": 0,
+            "landed": false
+          },
+          {
+            "t": 155,
+            "offset": 0.5165,
+            "y": 2.1365,
+            "ground": 0,
+            "landed": false
+          },
+          {
+            "t": 172,
+            "offset": 0.5423,
+            "y": 2.1623,
+            "ground": 0,
+            "landed": false
+          },
+          {
+            "t": 188,
+            "offset": 0.5632,
+            "y": 2.1832,
+            "ground": 0,
+            "landed": false
+          },
+          {
+            "t": 204,
+            "offset": 0.5795,
+            "y": 2.1995,
+            "ground": 0,
+            "landed": false
+          },
+          {
+            "t": 222,
+            "offset": 0.591,
+            "y": 2.211,
+            "ground": 0,
+            "landed": false
+          },
+          {
+            "t": 239,
+            "offset": 0.5979,
+            "y": 2.2179,
+            "ground": 0,
+            "landed": false
+          },
+          {
+            "t": 255,
+            "offset": 0.6,
+            "y": 2.22,
+            "ground": 0,
+            "landed": false
+          },
+          {
+            "t": 271,
+            "offset": 0.5974,
+            "y": 2.2174,
+            "ground": 0,
+            "landed": false
+          },
+          {
+            "t": 288,
+            "offset": 0.59,
+            "y": 2.21,
+            "ground": 0,
+            "landed": false
+          },
+          {
+            "t": 305,
+            "offset": 0.578,
+            "y": 2.198,
+            "ground": 0,
+            "landed": false
+          },
+          {
+            "t": 322,
+            "offset": 0.5611,
+            "y": 2.1811,
+            "ground": 0,
+            "landed": false
+          },
+          {
+            "t": 337,
+            "offset": 0.5397,
+            "y": 2.1597,
+            "ground": 0,
+            "landed": false
+          },
+          {
+            "t": 355,
+            "offset": 0.5134,
+            "y": 2.1334,
+            "ground": 0,
+            "landed": false
+          },
+          {
+            "t": 372,
+            "offset": 0.4826,
+            "y": 2.1026,
+            "ground": 0,
+            "landed": false
+          },
+          {
+            "t": 388,
+            "offset": 0.4469,
+            "y": 2.0669,
+            "ground": 0,
+            "landed": false
+          },
+          {
+            "t": 404,
+            "offset": 0.4064,
+            "y": 2.0264,
+            "ground": 0,
+            "landed": false
+          },
+          {
+            "t": 422,
+            "offset": 0.3615,
+            "y": 1.9815,
+            "ground": 0,
+            "landed": false
+          },
+          {
+            "t": 437,
+            "offset": 0.3115,
+            "y": 1.9315,
+            "ground": 0,
+            "landed": false
+          },
+          {
+            "t": 455,
+            "offset": 0.2569,
+            "y": 1.8769,
+            "ground": 0,
+            "landed": false
+          },
+          {
+            "t": 472,
+            "offset": 0.1978,
+            "y": 1.8178,
+            "ground": 0,
+            "landed": false
+          },
+          {
+            "t": 487,
+            "offset": 0.1337,
+            "y": 1.7537,
+            "ground": 0,
+            "landed": false
+          },
+          {
+            "t": 505,
+            "offset": 0.0649,
+            "y": 1.6849,
+            "ground": 0,
+            "landed": false
+          },
+          {
+            "t": 521,
+            "offset": 0,
+            "y": 1.62,
+            "ground": 0,
+            "landed": true
+          },
+          {
+            "t": 538,
+            "offset": 0,
+            "y": 1.62,
+            "ground": 0,
+            "landed": true
+          },
+          {
+            "t": 555,
+            "offset": 0,
+            "y": 1.62,
+            "ground": 0,
+            "landed": true
+          },
+          {
+            "t": 572,
+            "offset": 0,
+            "y": 1.62,
+            "ground": 0,
+            "landed": true
+          },
+          {
+            "t": 589,
+            "offset": 0,
+            "y": 1.62,
+            "ground": 0,
+            "landed": true
+          },
+          {
+            "t": 605,
+            "offset": 0,
+            "y": 1.62,
+            "ground": 0,
+            "landed": true
+          },
+          {
+            "t": 620,
+            "offset": 0,
+            "y": 1.62,
+            "ground": 0,
+            "landed": true
+          },
+          {
+            "t": 638,
+            "offset": 0,
+            "y": 1.62,
+            "ground": 0,
+            "landed": true
+          },
+          {
+            "t": 655,
+            "offset": 0,
+            "y": 1.62,
+            "ground": 0,
+            "landed": true
+          },
+          {
+            "t": 671,
+            "offset": 0,
+            "y": 1.62,
+            "ground": 0,
+            "landed": true
+          },
+          {
+            "t": 688,
+            "offset": 0,
+            "y": 1.62,
+            "ground": 0,
+            "landed": true
+          },
+          {
+            "t": 705,
+            "offset": 0,
+            "y": 1.62,
+            "ground": 0,
+            "landed": true
+          },
+          {
+            "t": 722,
+            "offset": 0,
+            "y": 1.62,
+            "ground": 0,
+            "landed": true
+          },
+          {
+            "t": 738,
+            "offset": 0,
+            "y": 1.62,
+            "ground": 0,
+            "landed": true
+          },
+          {
+            "t": 755,
+            "offset": 0,
+            "y": 1.62,
+            "ground": 0,
+            "landed": true
+          },
+          {
+            "t": 770,
+            "offset": 0,
+            "y": 1.62,
+            "ground": 0,
+            "landed": true
+          },
+          {
+            "t": 788,
+            "offset": 0,
+            "y": 1.62,
+            "ground": 0,
+            "landed": true
+          },
+          {
+            "t": 805,
+            "offset": 0,
+            "y": 1.62,
+            "ground": 0,
+            "landed": true
+          },
+          {
+            "t": 822,
+            "offset": 0,
+            "y": 1.62,
+            "ground": 0,
+            "landed": true
+          },
+          {
+            "t": 838,
+            "offset": 0,
+            "y": 1.62,
+            "ground": 0,
+            "landed": true
+          },
+          {
+            "t": 855,
+            "offset": 0,
+            "y": 1.62,
+            "ground": 0,
+            "landed": true
+          },
+          {
+            "t": 870,
+            "offset": 0,
+            "y": 1.62,
+            "ground": 0,
+            "landed": true
+          },
+          {
+            "t": 888,
+            "offset": 0,
+            "y": 1.62,
+            "ground": 0,
+            "landed": true
+          },
+          {
+            "t": 905,
+            "offset": 0,
+            "y": 1.62,
+            "ground": 0,
+            "landed": true
+          },
+          {
+            "t": 921,
+            "offset": 0,
+            "y": 1.62,
+            "ground": 0,
+            "landed": true
+          },
+          {
+            "t": 938,
+            "offset": 0,
+            "y": 1.62,
+            "ground": 0,
+            "landed": true
+          },
+          {
+            "t": 955,
+            "offset": 0,
+            "y": 1.62,
+            "ground": 0,
+            "landed": true
+          },
+          {
+            "t": 971,
+            "offset": 0,
+            "y": 1.62,
+            "ground": 0,
+            "landed": true
+          },
+          {
+            "t": 988,
+            "offset": 0,
+            "y": 1.62,
+            "ground": 0,
+            "landed": true
+          },
+          {
+            "t": 1003,
+            "offset": 0,
+            "y": 1.62,
+            "ground": 0,
+            "landed": true
+          }
+        ]
+      },
+      {
+        "route": "route-2-up-the-tribune",
+        "distance_from_endpoint_m": 0.06117336021504876,
+        "start_floor_m": 0,
+        "endpoint_floor_m": 1.38,
+        "apex_m": 0.6,
+        "returned_m": 0,
+        "frames_airborne": 31,
+        "ground_samples": [
+          {
+            "t": 1,
+            "offset": 0,
+            "y": 3,
+            "ground": 1.38,
+            "landed": true
+          },
+          {
+            "t": 18,
+            "offset": 0.0731,
+            "y": 3.0731,
+            "ground": 1.38,
+            "landed": false
+          },
+          {
+            "t": 35,
+            "offset": 0.141,
+            "y": 3.141,
+            "ground": 1.38,
+            "landed": false
+          },
+          {
+            "t": 52,
+            "offset": 0.2046,
+            "y": 3.2046,
+            "ground": 1.38,
+            "landed": false
+          },
+          {
+            "t": 68,
+            "offset": 0.2634,
+            "y": 3.2634,
+            "ground": 1.38,
+            "landed": false
+          },
+          {
+            "t": 85,
+            "offset": 0.3176,
+            "y": 3.3176,
+            "ground": 1.38,
+            "landed": false
+          },
+          {
+            "t": 101,
+            "offset": 0.3667,
+            "y": 3.3667,
+            "ground": 1.38,
+            "landed": false
+          },
+          {
+            "t": 118,
+            "offset": 0.4113,
+            "y": 3.4113,
+            "ground": 1.38,
+            "landed": false
+          },
+          {
+            "t": 135,
+            "offset": 0.451,
+            "y": 3.451,
+            "ground": 1.38,
+            "landed": false
+          },
+          {
+            "t": 152,
+            "offset": 0.4862,
+            "y": 3.4862,
+            "ground": 1.38,
+            "landed": false
+          },
+          {
+            "t": 168,
+            "offset": 0.5167,
+            "y": 3.5167,
+            "ground": 1.38,
+            "landed": false
+          },
+          {
+            "t": 185,
+            "offset": 0.5424,
+            "y": 3.5424,
+            "ground": 1.38,
+            "landed": false
+          },
+          {
+            "t": 201,
+            "offset": 0.5633,
+            "y": 3.5633,
+            "ground": 1.38,
+            "landed": false
+          },
+          {
+            "t": 218,
+            "offset": 0.5796,
+            "y": 3.5796,
+            "ground": 1.38,
+            "landed": false
+          },
+          {
+            "t": 235,
+            "offset": 0.5911,
+            "y": 3.5911,
+            "ground": 1.38,
+            "landed": false
+          },
+          {
+            "t": 252,
+            "offset": 0.5979,
+            "y": 3.5979,
+            "ground": 1.38,
+            "landed": false
+          },
+          {
+            "t": 268,
+            "offset": 0.6,
+            "y": 3.6,
+            "ground": 1.38,
+            "landed": false
+          },
+          {
+            "t": 284,
+            "offset": 0.5973,
+            "y": 3.5973,
+            "ground": 1.38,
+            "landed": false
+          },
+          {
+            "t": 301,
+            "offset": 0.59,
+            "y": 3.59,
+            "ground": 1.38,
+            "landed": false
+          },
+          {
+            "t": 318,
+            "offset": 0.5779,
+            "y": 3.5779,
+            "ground": 1.38,
+            "landed": false
+          },
+          {
+            "t": 335,
+            "offset": 0.5611,
+            "y": 3.5611,
+            "ground": 1.38,
+            "landed": false
+          },
+          {
+            "t": 351,
+            "offset": 0.5396,
+            "y": 3.5396,
+            "ground": 1.38,
+            "landed": false
+          },
+          {
+            "t": 369,
+            "offset": 0.5133,
+            "y": 3.5133,
+            "ground": 1.38,
+            "landed": false
+          },
+          {
+            "t": 385,
+            "offset": 0.4822,
+            "y": 3.4822,
+            "ground": 1.38,
+            "landed": false
+          },
+          {
+            "t": 402,
+            "offset": 0.4464,
+            "y": 3.4464,
+            "ground": 1.38,
+            "landed": false
+          },
+          {
+            "t": 417,
+            "offset": 0.4062,
+            "y": 3.4062,
+            "ground": 1.38,
+            "landed": false
+          },
+          {
+            "t": 436,
+            "offset": 0.3612,
+            "y": 3.3612,
+            "ground": 1.38,
+            "landed": false
+          },
+          {
+            "t": 451,
+            "offset": 0.3112,
+            "y": 3.3112,
+            "ground": 1.38,
+            "landed": false
+          },
+          {
+            "t": 468,
+            "offset": 0.2565,
+            "y": 3.2565,
+            "ground": 1.38,
+            "landed": false
+          },
+          {
+            "t": 484,
+            "offset": 0.1975,
+            "y": 3.1975,
+            "ground": 1.38,
+            "landed": false
+          },
+          {
+            "t": 501,
+            "offset": 0.1333,
+            "y": 3.1333,
+            "ground": 1.38,
+            "landed": false
+          },
+          {
+            "t": 518,
+            "offset": 0.0644,
+            "y": 3.0644,
+            "ground": 1.38,
+            "landed": false
+          },
+          {
+            "t": 534,
+            "offset": 0,
+            "y": 3,
+            "ground": 1.38,
+            "landed": true
+          },
+          {
+            "t": 551,
+            "offset": 0,
+            "y": 3,
+            "ground": 1.38,
+            "landed": true
+          },
+          {
+            "t": 567,
+            "offset": 0,
+            "y": 3,
+            "ground": 1.38,
+            "landed": true
+          },
+          {
+            "t": 584,
+            "offset": 0,
+            "y": 3,
+            "ground": 1.38,
+            "landed": true
+          },
+          {
+            "t": 601,
+            "offset": 0,
+            "y": 3,
+            "ground": 1.38,
+            "landed": true
+          },
+          {
+            "t": 617,
+            "offset": 0,
+            "y": 3,
+            "ground": 1.38,
+            "landed": true
+          },
+          {
+            "t": 634,
+            "offset": 0,
+            "y": 3,
+            "ground": 1.38,
+            "landed": true
+          },
+          {
+            "t": 651,
+            "offset": 0,
+            "y": 3,
+            "ground": 1.38,
+            "landed": true
+          },
+          {
+            "t": 668,
+            "offset": 0,
+            "y": 3,
+            "ground": 1.38,
+            "landed": true
+          },
+          {
+            "t": 685,
+            "offset": 0,
+            "y": 3,
+            "ground": 1.38,
+            "landed": true
+          },
+          {
+            "t": 702,
+            "offset": 0,
+            "y": 3,
+            "ground": 1.38,
+            "landed": true
+          },
+          {
+            "t": 718,
+            "offset": 0,
+            "y": 3,
+            "ground": 1.38,
+            "landed": true
+          },
+          {
+            "t": 734,
+            "offset": 0,
+            "y": 3,
+            "ground": 1.38,
+            "landed": true
+          },
+          {
+            "t": 751,
+            "offset": 0,
+            "y": 3,
+            "ground": 1.38,
+            "landed": true
+          },
+          {
+            "t": 768,
+            "offset": 0,
+            "y": 3,
+            "ground": 1.38,
+            "landed": true
+          },
+          {
+            "t": 784,
+            "offset": 0,
+            "y": 3,
+            "ground": 1.38,
+            "landed": true
+          },
+          {
+            "t": 802,
+            "offset": 0,
+            "y": 3,
+            "ground": 1.38,
+            "landed": true
+          },
+          {
+            "t": 818,
+            "offset": 0,
+            "y": 3,
+            "ground": 1.38,
+            "landed": true
+          },
+          {
+            "t": 834,
+            "offset": 0,
+            "y": 3,
+            "ground": 1.38,
+            "landed": true
+          },
+          {
+            "t": 851,
+            "offset": 0,
+            "y": 3,
+            "ground": 1.38,
+            "landed": true
+          },
+          {
+            "t": 868,
+            "offset": 0,
+            "y": 3,
+            "ground": 1.38,
+            "landed": true
+          },
+          {
+            "t": 884,
+            "offset": 0,
+            "y": 3,
+            "ground": 1.38,
+            "landed": true
+          },
+          {
+            "t": 902,
+            "offset": 0,
+            "y": 3,
+            "ground": 1.38,
+            "landed": true
+          },
+          {
+            "t": 918,
+            "offset": 0,
+            "y": 3,
+            "ground": 1.38,
+            "landed": true
+          },
+          {
+            "t": 935,
+            "offset": 0,
+            "y": 3,
+            "ground": 1.38,
+            "landed": true
+          },
+          {
+            "t": 951,
+            "offset": 0,
+            "y": 3,
+            "ground": 1.38,
+            "landed": true
+          },
+          {
+            "t": 968,
+            "offset": 0,
+            "y": 3,
+            "ground": 1.38,
+            "landed": true
+          },
+          {
+            "t": 984,
+            "offset": 0,
+            "y": 3,
+            "ground": 1.38,
+            "landed": true
+          }
+        ]
+      }
+    ]
+  }
+}
