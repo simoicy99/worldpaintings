@@ -1,0 +1,520 @@
+import * as THREE from 'three';
+import { makeAtelier, type AtelierContext } from '../../atelier';
+import { bounded, height, LEDGE } from './ground';
+import * as T from './trace';
+import { join, leaves, limb, noise3, sequence, spruce, stone, tuft } from './wood';
+
+/**
+ * Caspar David Friedrich, Two Men Contemplating the Moon (ca. 1825–30).
+ *
+ * The painter stands low on a forest path and looks 3° upward. The path climbs
+ * a metre to an outlook where two cloaked men watch a sinking crescent. An old
+ * oak leans out over the drop on the right, above a boulder; a spruce stands
+ * on a mound at the left. The ground ends 9.6 m ahead.
+ *
+ * Everything painted as a separate object is traced on the museum image
+ * (trace.ts) and stands at its own distance. What the canvas cannot show is
+ * modelled here: the far sides of the men, the oak's roots, its crown above
+ * the frame and a limb behind the trunk, the spruce above the frame, the
+ * granite ledge and trail on the left, the spruce stand and the forest path
+ * behind. Modelled parts stay out of the painter's view of the canvas, or
+ * directly behind a painted object, so the opening is the painting.
+ */
+
+type P3 = [number, number, number];
+
+const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
+const C = (hex: string) => new THREE.Color(hex);
+
+// dusk palette, taken from the shaded passages of the canvas
+const OAK_BARK = C('#3e301e');
+const OAK_LIGHT = C('#5c4a2b');
+const SPRUCE_BARK = C('#2a2118');
+const NEEDLE = C('#2f3528');
+const FAR_NEEDLE = C('#4a5148');
+const GRANITE = C('#463d33');
+const MOSS = C('#3c3c20');
+const LEAF = C('#7a5a22');
+const ROOT = C('#33281a');
+
+const EYE = 1.6;
+const FOV = 44;
+const PITCH = 3;
+const FAR = 60;
+/** forward distances of the painted planes, metres */
+const D = { tall: 6.25, short: 6.45, oak: 7.4, boulder: 8.1, spruce: 5.0, snag: 4.6 };
+
+function build(a: AtelierContext): void {
+  const paint = a.material('#ffffff');
+  paint.vertexColors = true;
+  paint.roughness = 1;
+  const twoSided = a.material('#ffffff');
+  twoSided.vertexColors = true;
+  twoSided.roughness = 1;
+  twoSided.side = THREE.DoubleSide;
+
+  const add = (name: string, parts: THREE.BufferGeometry[], parent: THREE.Object3D, material = paint): THREE.Mesh => {
+    const m = new THREE.Mesh(join(parts), material);
+    m.name = name;
+    m.castShadow = true;
+    m.receiveShadow = true;
+    parent.add(m);
+    return m;
+  };
+  const at = (u: number, v: number, depth: number): P3 => {
+    const p = a.pixel(u, v, depth);
+    return [p.x, p.y, p.z];
+  };
+  /** forward distance at which the painter's ray through (u, v) meets the ground */
+  const depthAt = (u: number, v: number, lo: number, hi: number): number =>
+    Math.min(hi, Math.max(lo, -a.fromGround(u, v).z));
+  const onGround = (x: number, z: number, lift = 0) => V(x, a.ground(x, z) + lift, z);
+
+  /** true when a world point shows inside the original frame */
+  const inFrame = (p: THREE.Vector3, pad = 0.06): boolean => {
+    const q = a.project(p);
+    return !!q && q.u > -pad && q.u < 1 + pad && q.v > -pad && q.v < 1 + pad;
+  };
+  /** raises a point until it (and `hang` metres below it) clears the top of the frame */
+  const clear = (p: THREE.Vector3, hang = 0): THREE.Vector3 => {
+    const low = p.clone();
+    for (let i = 0; i < 80; i++) {
+      low.set(p.x, p.y - hang, p.z);
+      if (!inFrame(low)) break;
+      p.y += 0.15;
+    }
+    return p;
+  };
+  /** a root creeping over the ground from (x, z) toward `deg` (0 = +X, 90 = ahead) */
+  const root = (x: number, z: number, deg: number, len: number, r: number, seed: number, floor = -Infinity): THREE.BufferGeometry => {
+    const t = (deg * Math.PI) / 180;
+    const dx = Math.cos(t);
+    const dz = -Math.sin(t);
+    const pts: THREE.Vector3[] = [];
+    for (let i = 0; i <= 6; i++) {
+      const s = 0.1 + (len - 0.1) * (i / 6);
+      const sway = (noise3(seed * 1.3, i * 0.9, 0.5) - 0.5) * 0.34 * (i / 6);
+      const px = x + dx * s - dz * sway;
+      const pz = z + dz * s + dx * sway;
+      const lift = i === 0 ? r * 3.2 : i === 1 ? r * 1.5 : i === 6 ? -r : r * (0.2 + 0.7 * noise3(seed, i * 1.7, 2.5));
+      pts.push(V(px, Math.max(a.ground(px, pz), floor) + lift, pz));
+    }
+    return limb(pts, r, r * 0.22, { bark: ROOT, moss: OAK_BARK, gnarl: 0.26, radial: 6, seed });
+  };
+
+  /* ------------------------------------------------------------------ moon */
+
+  {
+    // One moon. The painted glow stays in the far sky; the crescent itself is a bright solid just in front of it.
+    const dMoon = FAR * 0.96;
+    const centre = a.pixel(T.MOON[0], T.MOON[1], dMoon);
+    const radius = a.pixel(T.MOON[0] + 0.0165, T.MOON[1], dMoon).distanceTo(centre);
+    const moon = a.group('moon');
+    moon.position.copy(centre);
+    // lit limb on the lower right, as painted
+    const arc = new THREE.TorusGeometry(radius, radius * 0.075, 6, 40, (165 * Math.PI) / 180);
+    arc.rotateZ((-138 * Math.PI) / 180);
+    arc.scale(1, 1, 0.3);
+    const crescent = new THREE.Mesh(arc, new THREE.MeshBasicMaterial({ color: '#ffe3ad', fog: false, toneMapped: false }));
+    crescent.name = 'moon:crescent';
+    moon.add(crescent);
+    a.mark('moon', moon, centre);
+  }
+
+  /* ------------------------------------------------------------------ the two men */
+
+  const SKIN = '#a67b5d';
+  const CLOAK = '#3b4843';
+  const COAT = '#35423e';
+  const tall = a.relief({ name: 'man-tall', outline: T.manTall, depth: D.tall, thickness: 0.46, color: '#1b2220', shape: 'cloth' });
+  {
+    // All of this sits just behind the painted plane: it is the far side of the figure.
+    const d = D.tall;
+    a.ellipsoid('man-tall:beret', at(0.2755, 0.366, d + 0.1), [0.13, 0.058, 0.09], '#2f3a3a', tall);
+    a.ellipsoid('man-tall:head', at(0.276, 0.386, d + 0.1), [0.084, 0.104, 0.092], SKIN, tall);
+    a.ellipsoid('man-tall:nose', at(0.276, 0.389, d + 0.2), [0.015, 0.025, 0.02], SKIN, tall);
+    a.ellipsoid('man-tall:whiskers', at(0.276, 0.398, d + 0.15), [0.066, 0.042, 0.05], '#5a4939', tall);
+    a.ellipsoid('man-tall:collar', at(0.277, 0.406, d + 0.13), [0.14, 0.05, 0.12], '#33403c', tall);
+    a.ellipsoid('man-tall:body', at(0.289, 0.515, d + 0.17), [0.22, 0.5, 0.22], CLOAK, tall);
+    a.box('man-tall:cloak-opening', at(0.288, 0.515, d + 0.385), [0.05, 0.74, 0.03], '#232824', tall);
+    a.ellipsoid('man-tall:hand', at(0.336, 0.497, d + 0.08), [0.036, 0.046, 0.04], SKIN, tall);
+    // the stick stands free of the cloak: taken off the canvas and set in his hand
+    a.erase([[0.301, 0.622], [0.316, 0.622], [0.313, 0.673], [0.299, 0.673]]);
+    a.limb('man-tall:stick', at(0.3195, 0.552, d - 0.03), at(0.3055, 0.668, d - 0.03), 0.011, 0.009, '#6a4a2a', tall);
+    a.limb('man-tall:stick-grip', at(0.334, 0.495, d + 0.08), at(0.3195, 0.552, d + 0.02), 0.012, 0.011, '#6a4a2a', tall);
+    a.limb('man-tall:leg-left', at(0.2705, 0.6, d + 0.14), at(0.2705, 0.676, d + 0.14), 0.045, 0.04, '#2c302c', tall);
+    a.limb('man-tall:leg-right', at(0.2835, 0.6, d + 0.14), at(0.2835, 0.676, d + 0.14), 0.045, 0.04, '#2c302c', tall);
+    a.ellipsoid('man-tall:boot-left', at(0.2705, 0.681, d + 0.17), [0.04, 0.034, 0.12], '#231d18', tall);
+    a.ellipsoid('man-tall:boot-right', at(0.2845, 0.681, d + 0.17), [0.04, 0.034, 0.12], '#231d18', tall);
+    a.mark('near-cap', tall, a.pixel(T.NEAR_CAP[0], T.NEAR_CAP[1], d - 0.04));
+  }
+  const short = a.relief({ name: 'man-short', outline: T.manShort, depth: D.short, thickness: 0.4, color: '#1a201e', shape: 'cloth' });
+  {
+    const d = D.short;
+    a.ellipsoid('man-short:cap', at(0.2285, 0.3775, d + 0.09), [0.105, 0.042, 0.085], '#364141', short);
+    a.box('man-short:cap-peak', at(0.2285, 0.384, d + 0.2), [0.12, 0.014, 0.08], '#1f2424', short);
+    a.ellipsoid('man-short:head', at(0.235, 0.393, d + 0.1), [0.078, 0.096, 0.088], SKIN, short);
+    a.ellipsoid('man-short:nose', at(0.235, 0.396, d + 0.195), [0.014, 0.023, 0.019], SKIN, short);
+    a.ellipsoid('man-short:collar', at(0.23, 0.412, d + 0.12), [0.1, 0.042, 0.11], '#2f3b38', short);
+    a.ellipsoid('man-short:body', at(0.205, 0.5, d + 0.15), [0.125, 0.42, 0.19], COAT, short);
+    a.limb('man-short:arm', at(0.222, 0.424, d + 0.1), at(0.262, 0.409, D.tall + 0.16), 0.05, 0.04, COAT, short);
+    a.ellipsoid('man-short:hand', at(0.264, 0.407, D.tall + 0.17), [0.038, 0.028, 0.04], SKIN, short);
+    a.limb('man-short:leg-left', at(0.2105, 0.58, d + 0.13), at(0.2135, 0.652, d + 0.13), 0.04, 0.034, '#2a2e2b', short);
+    a.limb('man-short:leg-right', at(0.2205, 0.58, d + 0.13), at(0.2215, 0.652, d + 0.13), 0.04, 0.034, '#2a2e2b', short);
+    a.ellipsoid('man-short:boot-left', at(0.2135, 0.657, d + 0.16), [0.036, 0.03, 0.11], '#231d18', short);
+    a.ellipsoid('man-short:boot-right', at(0.2215, 0.657, d + 0.16), [0.036, 0.03, 0.11], '#231d18', short);
+    a.mark('far-cap', short, a.pixel(T.FAR_CAP[0], T.FAR_CAP[1], d - 0.03));
+  }
+
+  /* ------------------------------------------------------------------ the oak */
+
+  const oak = a.group('oak');
+  // sides and backs take half their colour from the canvas, so the lit colour is kept very dark
+  const OAK_SIDE = '#130f0a';
+  const trunk = a.relief({ name: 'oak:trunk', outline: T.trunk, depth: D.oak, thickness: 0.8, color: OAK_SIDE, shape: 'rounded' });
+  oak.add(trunk);
+  a.mark('oak-fork', trunk, a.pixel(T.OAK_FORK[0], T.OAK_FORK[1], D.oak - 0.22));
+  const bough = (name: string, outline: T.Outline, depth: number, thickness: number) =>
+    oak.add(a.relief({ name: `oak:${name}`, outline, depth, thickness, color: OAK_SIDE, shape: 'rounded', base: false }));
+  // each limb at its own distance, all within the girth of the trunk they leave
+  bough('great-limb', T.greatLimb, 7.2, 0.34);
+  bough('arched-limb', T.limbArc, 7.08, 0.2);
+  bough('broken-branch', T.limbStub, 7.14, 0.2);
+  bough('upper-limb', T.limbU1, 7.6, 0.3);
+  bough('looping-limb', T.limbU2, 7.74, 0.28);
+  bough('right-limb', T.limbRight, 7.62, 0.3);
+  bough('low-limb', T.lowLimb, 7.3, 0.17);
+  {
+    // the low dead limb hangs at chest height across the rim
+    const l = a.pixel(0.356, 0.6, 7.3);
+    const r = a.pixel(0.604, 0.6, 7.3);
+    a.rectBlock(l.x, -7.42, r.x, -7.18);
+  }
+  {
+    const wood: THREE.BufferGeometry[] = [];
+    const foliage: THREE.BufferGeometry[] = [];
+    const rand = sequence(1825);
+    const barkPaint = { bark: OAK_BARK, moss: OAK_LIGHT, gnarl: 0.2 };
+
+    // leader and second stem above the frame, continuing the lean of the painted trunk
+    const top = a.pixel(0.9, 0.0, D.oak + 0.12);
+    const lean = top.clone().sub(a.pixel(0.69, 0.55, D.oak + 0.12)).normalize();
+    const above = (dx: number, dy: number, dz: number, hang = 0.45) => clear(top.clone().add(V(dx, dy, dz)), hang);
+    const leader = [
+      top.clone().addScaledVector(lean, -0.5),
+      top.clone().addScaledVector(lean, 0.35),
+      above(0.45, 1.2, -0.1),
+      above(0.6, 2.3, -0.5),
+      above(0.25, 3.5, -0.9),
+      above(0.55, 4.6, -1.2),
+    ];
+    wood.push(limb(leader, 0.3, 0.05, { ...barkPaint, radial: 10, seed: 3 }));
+    const stem2 = a.pixel(0.985, 0.0, D.oak + 0.25);
+    const spread: Array<{ from: THREE.Vector3; via: P3[]; r: number }> = [
+      // toward the painter, out over the men
+      { from: leader[2], via: [[-0.8, 1.9, 1.4], [-2.2, 2.4, 2.7], [-3.5, 2.2, 3.7]], r: 0.15 },
+      // back and left, over the rim
+      { from: leader[2], via: [[-1.1, 2.1, -1.5], [-2.5, 2.7, -2.9], [-3.6, 2.6, -3.6]], r: 0.14 },
+      // straight back over the drop
+      { from: leader[3], via: [[0.5, 2.8, -2.0], [0.6, 3.2, -3.7]], r: 0.12 },
+      // right, out over the boulder
+      { from: leader[2], via: [[1.7, 1.6, -0.4], [3.2, 2.0, -0.1], [4.5, 1.7, 0.5]], r: 0.15 },
+      // right and toward the painter
+      { from: leader[3], via: [[1.4, 2.8, 1.1], [2.5, 3.3, 2.5]], r: 0.12 },
+      // up and left
+      { from: leader[4], via: [[-0.8, 4.1, -0.4], [-1.9, 4.8, 0.3]], r: 0.1 },
+      // from the second stem at the right edge
+      { from: stem2, via: [[1.0, 1.3, -0.5], [1.7, 2.6, -1.2], [2.6, 3.4, -1.0]], r: 0.2 },
+    ];
+    let sprays = 0;
+    let masses = 0;
+    spread.forEach((s, i) => {
+      const pts = [s.from.clone(), ...s.via.map(([x, y, z]) => above(x, y, z, 0.6))];
+      wood.push(limb(pts, s.r, 0.03, { ...barkPaint, seed: 10 + i }));
+      const curve = new THREE.CatmullRomCurve3(pts, false, 'centripetal');
+      for (const t of [0.45, 0.68, 0.88, 1]) {
+        if (t < 0.5 && s.via.length < 3) continue;
+        const o = curve.getPointAt(t);
+        const along = curve.getTangentAt(t);
+        sprays++;
+        for (let k = 0; k < 3; k++) {
+          // crooked twigs: out, a kink, then on
+          const dir = V(along.x + (rand() - 0.5) * 1.6, 0.15 + rand() * 0.8, along.z + (rand() - 0.5) * 1.6).normalize();
+          const len = 0.6 + rand() * 0.6;
+          const mid = o.clone().addScaledVector(dir, len * 0.5).add(V((rand() - 0.5) * 0.25, (rand() - 0.5) * 0.2, (rand() - 0.5) * 0.25));
+          const end = clear(o.clone().addScaledVector(dir, len).add(V(0, (rand() - 0.6) * 0.3, 0)), 0.5);
+          wood.push(limb([o.clone(), mid, end], 0.024, 0.006, { bark: OAK_BARK, gnarl: 0.1, radial: 5, seed: 40 + sprays * 3 + k }));
+          // sparse late foliage: not every twig carries leaves
+          if (rand() < 0.36 && masses < 26) {
+            masses++;
+            foliage.push(leaves(clear(end.clone(), 0.5), 0.28 + rand() * 0.2, 26, 200 + masses, LEAF));
+          }
+        }
+      }
+    });
+
+    // Bark bodies for the far sides. Each runs along the middle of its painted
+    // limb, a little behind the painted plane and narrower than the contour,
+    // so the painter never sees it and every other standpoint does.
+    const body = (path: Array<[number, number]>, depth: number, r0: number, r1: number, seed: number) =>
+      wood.push(limb(path.map(([u, v]) => a.pixel(u, v, depth)), r0, r1, { ...barkPaint, radial: 11, seed }));
+    body([[0.615, 0.705], [0.652, 0.6], [0.69, 0.5], [0.73, 0.41], [0.778, 0.32], [0.83, 0.22], [0.872, 0.11], [0.9, 0.0]], D.oak + 0.27, 0.31, 0.29, 80);
+    body([[0.74, 0.335], [0.66, 0.33], [0.6, 0.322], [0.54, 0.305], [0.48, 0.276], [0.42, 0.276], [0.36, 0.29]], 7.31, 0.13, 0.035, 81);
+    body([[0.81, 0.1], [0.76, 0.085], [0.705, 0.062], [0.64, 0.062], [0.56, 0.086], [0.47, 0.095]], 7.71, 0.11, 0.035, 82);
+    body([[0.81, 0.212], [0.75, 0.212], [0.716, 0.165], [0.69, 0.134], [0.64, 0.131], [0.6, 0.15]], 7.84, 0.1, 0.05, 83);
+    body([[0.845, 0.32], [0.9, 0.307], [0.96, 0.305], [1.04, 0.314]], 7.72, 0.11, 0.08, 84);
+    body([[0.49, 0.256], [0.45, 0.19], [0.39, 0.156], [0.3, 0.138], [0.2, 0.111], [0.13, 0.088]], 7.14, 0.065, 0.02, 85);
+    body([[0.6, 0.612], [0.54, 0.59], [0.48, 0.581], [0.42, 0.598], [0.365, 0.578]], 7.35, 0.05, 0.015, 86);
+
+    // a limb behind the trunk, running straight away from the painter (hidden at the opening)
+    wood.push(
+      limb(
+        [a.pixel(0.775, 0.33, D.oak + 0.15), a.pixel(0.79, 0.31, D.oak + 1.1), a.pixel(0.805, 0.285, D.oak + 2.1), a.pixel(0.815, 0.27, D.oak + 2.9)],
+        0.17,
+        0.04,
+        { ...barkPaint, seed: 71 },
+      ),
+    );
+    {
+      const tip = a.pixel(0.815, 0.27, D.oak + 2.9);
+      foliage.push(leaves(tip, 0.3, 22, 260, LEAF));
+    }
+    // burls on the far side
+    wood.push(stone(a.pixel(0.705, 0.5, D.oak + 0.34), V(0.2, 0.26, 0.2), 5, OAK_BARK, OAK_LIGHT, 0.3));
+    wood.push(stone(a.pixel(0.66, 0.62, D.oak + 0.38), V(0.26, 0.22, 0.2), 8, OAK_BARK, OAK_LIGHT, 0.3));
+    add('oak:crown', wood, oak);
+    add('oak:leaves', foliage, oak, twoSided);
+
+    // roots on the sides the canvas does not show: behind the trunk and down the bank
+    const foot = a.pixel(0.64, 0.7, D.oak + 0.3);
+    const level = a.ground(foot.x, foot.z);
+    const roots = [
+      root(foot.x, foot.z, 48, 2.0, 0.085, 90, level - 1.4),
+      root(foot.x, foot.z, 78, 1.7, 0.075, 91),
+      root(foot.x, foot.z, 104, 1.9, 0.08, 92),
+      root(foot.x + 0.25, foot.z - 0.2, 22, 2.1, 0.08, 94, level - 1.4),
+      root(foot.x + 0.3, foot.z - 0.35, 2, 1.8, 0.07, 95, level - 1.4),
+    ];
+    add('oak:roots', roots, oak);
+  }
+
+  /* ------------------------------------------------------------------ boulder and rim stones */
+
+  const boulder = a.relief({ name: 'boulder', outline: T.boulder, depth: D.boulder, thickness: 1.7, color: '#1c1813', shape: 'hard' });
+  add('boulder:back', [stone(a.pixel(0.79, 0.705, D.boulder + 1.15), V(0.74, 0.6, 0.72), 21, GRANITE, MOSS, 0.6, 0.4)], boulder);
+  a.mark('boulder', boulder, a.pixel(T.BOULDER[0], T.BOULDER[1], D.boulder - 0.08));
+
+  const rim = a.group('rim-rocks');
+  const rimStones: THREE.BufferGeometry[] = [];
+  const rimRock = (name: string, outline: T.Outline, uMid: number, vMid: number, r: number, seed: number) => {
+    const d = depthAt(uMid, 0.692, 6.6, 7.2);
+    rim.add(a.relief({ name: `rim-rocks:${name}`, outline, depth: d, thickness: 0.55, color: '#1f1b15', shape: 'hard' }));
+    // a real stone behind each painted face closes the rim
+    rimStones.push(stone(a.pixel(uMid, vMid, d + 0.5), V(r, r * 0.8, r), seed, GRANITE, MOSS, 0.45, seed));
+  };
+  rimRock('round', T.rockRound, 0.367, 0.672, 0.17, 31);
+  rimRock('block', T.rockA, 0.426, 0.672, 0.12, 32);
+  rimRock('gable', T.rockB, 0.486, 0.668, 0.15, 33);
+  add('rim-rocks:stones', rimStones, rim);
+
+  /* ------------------------------------------------------------------ spruces */
+
+  const hero = a.group('spruce');
+  hero.add(a.relief({ name: 'spruce:trunk', outline: T.spruceTrunk, depth: D.spruce, thickness: 0.36, color: '#15110c', shape: 'rounded' }));
+  hero.add(a.relief({ name: 'spruce:boughs', outline: T.spruceBoughs, depth: D.spruce - 0.1, thickness: 0.4, color: '#1a1e17', shape: 'foliage', base: false }));
+  const wood: THREE.BufferGeometry[] = [];
+  const needles: THREE.BufferGeometry[] = [];
+  {
+    // the painted trunk goes on above the frame, with its boughs
+    const b = a.pixel(0.0725, 0.0, D.spruce + 0.06);
+    const foot = onGround(b.x, b.z);
+    const h = 11.4 - foot.y;
+    const parts = spruce({
+      foot,
+      height: h,
+      boughs: 30,
+      from: (b.y + 0.9 - foot.y) / h,
+      trunkFrom: b.y - 0.25,
+      girth: 0.135,
+      bark: SPRUCE_BARK,
+      needle: NEEDLE,
+      seed: 5,
+      fix: (p, hang) => clear(p, hang + 0.15),
+    });
+    // bark body for the far side of the painted trunk
+    parts.wood.push(
+      limb([[0.088, 0.585], [0.079, 0.42], [0.074, 0.2], [0.0725, 0.0]].map(([u, v]) => a.pixel(u, v, D.spruce + 0.1)), 0.18, 0.135, {
+        bark: SPRUCE_BARK,
+        gnarl: 0.1,
+        radial: 10,
+        seed: 58,
+      }),
+    );
+    add('spruce:upper', parts.wood, hero);
+    add('spruce:needles', parts.needles, hero, twoSided);
+    add('spruce:roots', [root(b.x - 0.15, b.z - 0.05, 185, 1.5, 0.07, 55), root(b.x - 0.1, b.z - 0.2, 235, 1.3, 0.06, 56)], hero);
+  }
+  const stand: Array<[number, number, number]> = [
+    // left, uphill
+    [-7.4, -0.4, 12], [-8.0, -3.6, 13.5], [-7.6, -7.4, 11], [-9.6, -5.6, 14], [-9.4, 1.6, 12.5],
+    // either side of the return path
+    [-2.9, 3.4, 11.5], [2.7, 4.6, 12.5], [-3.3, 7.3, 13], [3.0, 8.8, 11], [-1.4, 12.3, 12], [1.6, 12.6, 9.5],
+  ];
+  stand.forEach(([x, z, h], i) => {
+    const parts = spruce({ foot: onGround(x, z), height: h, boughs: 34, from: 0.24, bark: SPRUCE_BARK, needle: NEEDLE, seed: 20 + i });
+    wood.push(...parts.wood);
+    needles.push(...parts.needles);
+    wood.push(root(x, z, 40 + i * 67, 1.2, 0.07, 500 + i), root(x, z, 170 + i * 67, 1.0, 0.06, 520 + i), root(x, z, 290 + i * 67, 1.1, 0.06, 540 + i));
+    a.block(x, z, 0.022 * h + 0.05);
+  });
+  // firs on the slope below, pale in the haze like the painted ones at the right edge
+  const firs: Array<[number, number, number]> = [
+    [7.6, -2.5, 6], [9.6, -5.0, 7], [8.3, 1.6, 6.5], [11.6, -1.0, 8], [10.6, -8.6, 7],
+    [12.6, -5.6, 8], [8.9, 5.1, 7], [12.1, 3.6, 9], [7.6, -8.9, 5.5],
+  ];
+  const farWood: THREE.BufferGeometry[] = [];
+  const farNeedles: THREE.BufferGeometry[] = [];
+  firs.forEach(([x, z, h], i) => {
+    const parts = spruce({ foot: onGround(x, z), height: h, boughs: 20, from: 0.14, bark: C('#3a352f'), needle: FAR_NEEDLE, seed: 70 + i });
+    farWood.push(...parts.wood);
+    farNeedles.push(...parts.needles);
+  });
+  const forest = a.group('spruce-stand');
+  add('spruce-stand:wood', wood, forest);
+  add('spruce-stand:needles', needles, forest, twoSided);
+  const below = a.group('far-firs');
+  add('far-firs:wood', farWood, below);
+  add('far-firs:needles', farNeedles, below, twoSided);
+
+  /* ------------------------------------------------------------------ stump and snag */
+
+  const dStump = depthAt(0.205, 0.812, 3.6, 4.9);
+  const stump = a.relief({ name: 'stump', outline: T.stump, depth: dStump, thickness: 0.2, color: '#1a130c', shape: 'hard', relief: 0.3 });
+  // the pale cut face, level, where the canvas shows it
+  a.ellipsoid('stump:cut', at(0.2055, 0.741, dStump + 0.04), [0.085, 0.012, 0.08], '#9a6b3c', stump);
+
+  const snag = a.relief({ name: 'snag', outline: T.snag, depth: D.snag, thickness: 0.14, color: '#15100b', shape: 'rounded', base: false });
+  {
+    // the painted twig fan is taken off the canvas and rebuilt in depth
+    a.erase([[0.83, 0.662], [0.9, 0.655], [1, 0.655], [1, 0.8], [0.935, 0.8], [0.905, 0.71], [0.86, 0.715]]);
+    const hub = a.pixel(0.912, 0.735, D.snag);
+    const fork = a.pixel(0.87, 0.86, D.snag);
+    const twigs: Array<[THREE.Vector3, P3, P3, P3]> = [
+      [hub, [0.89, 0.722, 4.5], [0.868, 0.7, 4.38], [0.845, 0.675, 4.2]],
+      [hub, [0.902, 0.715, 4.7], [0.888, 0.695, 4.82], [0.882, 0.672, 5.0]],
+      [hub, [0.918, 0.712, 4.55], [0.93, 0.7, 4.42], [0.932, 0.678, 4.3]],
+      [hub, [0.925, 0.715, 4.72], [0.942, 0.692, 4.95], [0.948, 0.668, 5.15]],
+      [hub, [0.935, 0.722, 4.55], [0.965, 0.7, 4.45], [0.995, 0.676, 4.35]],
+      [hub, [0.935, 0.742, 4.7], [0.962, 0.735, 4.85], [0.998, 0.742, 4.95]],
+      [hub, [0.93, 0.752, 4.5], [0.955, 0.765, 4.38], [0.975, 0.792, 4.25]],
+      [fork, [0.855, 0.872, 4.5], [0.83, 0.895, 4.3], [0.8, 0.905, 4.15]],
+      [fork, [0.878, 0.878, 4.55], [0.888, 0.91, 4.45], [0.905, 0.935, 4.35]],
+    ];
+    const parts = twigs.map(([from, p1, p2, end], i) =>
+      limb([from.clone(), a.pixel(...p1), a.pixel(...p2), a.pixel(...end)], 0.011, 0.003, { bark: C('#41352a'), gnarl: 0.2, radial: 5, seed: 300 + i }),
+    );
+    add('snag:twigs', parts, snag);
+    a.block(hub.x - 0.2, hub.z, 0.45);
+  }
+
+  /* ------------------------------------------------------------------ granite beyond the frame */
+
+  const granite = a.group('granite');
+  const blocks: THREE.BufferGeometry[] = [];
+  const rocks: Array<[number, number, number, number, number, number]> = [
+    // x, z, rx, ry, rz, moss
+    [LEDGE[0] + 0.9, LEDGE[1] + 2.1, 0.75, 0.6, 0.85, 0.7], // ledge, where the trail arrives
+    [LEDGE[0] - 1.5, LEDGE[1] - 1.3, 0.9, 0.9, 0.8, 0.8], // ledge, back
+    [LEDGE[0] - 1.7, LEDGE[1] + 1.0, 0.8, 0.7, 1.0, 0.8], // ledge, uphill
+    [LEDGE[0] + 0.2, LEDGE[1] - 2.2, 0.8, 0.55, 0.7, 0.7], // ledge, toward the rim
+    [-3.7, -1.3, 0.8, 0.6, 0.65, 0.8], // beside the lateral trail
+    [-6.9, -0.9, 0.9, 0.75, 1.1, 0.9],
+    [3.7, -1.4, 0.85, 0.6, 0.7, 0.4], // edge of the fall, right
+    [4.5, 1.2, 0.7, 0.55, 0.9, 0.5],
+    [3.3, 2.9, 0.6, 0.45, 0.6, 0.5],
+    [-1.9, 5.0, 0.8, 0.7, 0.75, 0.7], // return path
+    [1.9, 6.7, 1.0, 0.85, 0.8, 0.7],
+    [-2.3, 9.1, 0.9, 0.7, 1.0, 0.8],
+    [1.5, 3.3, 0.5, 0.36, 0.45, 0.5],
+  ];
+  rocks.forEach(([x, z, rx, ry, rz, mossy], i) => {
+    blocks.push(stone(onGround(x, z, ry * 0.3), V(rx, ry, rz), 100 + i * 3, GRANITE, MOSS, mossy, i * 1.3));
+    a.block(x, z, Math.min(rx, rz) * 0.8);
+  });
+  add('granite:blocks', blocks, granite);
+
+  /* ------------------------------------------------------------------ roots across the trails */
+
+  add(
+    'trail-roots',
+    [
+      root(-3.3, -1.0, -82, 1.7, 0.05, 400), // short root across the lateral trail
+      root(-1.2, 3.45, 4, 2.5, 0.055, 401), // two across the return path
+      root(1.3, 6.3, 176, 2.5, 0.055, 402),
+    ],
+    a.scene,
+  );
+
+  /* ------------------------------------------------------------------ paths */
+
+  // Only where the canvas does not already show the ground: the painted path takes over 3 m ahead.
+  a.path('outlook-path', [[0.2, 2.4], [0, 0.6], [0, -1.4], [-0.05, -2.8]], 1.3, '#5a4d3f');
+  a.path('ledge-trail', [[-0.5, 0.35], [-1.8, 0.6], [-4.2, -0.6], [-5.8, -2.6], [LEDGE[0], LEDGE[1] + 0.7]], 0.9, '#54483a');
+  a.path('return-path', [[0.2, 2.4], [0.5, 5.0], [-0.2, 8.0], [0.3, 11.2]], 1.2, '#514532');
+
+  /* ------------------------------------------------------------------ grass */
+
+  {
+    const places: Array<{ p: THREE.Vector3; s: number; c: THREE.Color }> = [];
+    const rand = sequence(1830);
+    const ochre = C('#6a5222');
+    const olive = C('#3a3d22');
+    for (let i = 0; places.length < 260 && i < 6000; i++) {
+      const x = -8.5 + rand() * 13.5;
+      const z = -9.0 + rand() * 20.5;
+      if (!bounded(x, z)) continue;
+      // keep the three paths clear
+      if (Math.abs(x) < 0.9 && z > -3.2) continue;
+      if (x < -0.3 && x > -6.6 && Math.abs(z - (0.6 - 0.55 * Math.max(0, -x - 2))) < 0.7) continue;
+      const p = onGround(x, z);
+      // and leave the painter's view of the canvas to the painted grass
+      if (inFrame(V(p.x, p.y + 0.3, p.z), 0.02)) continue;
+      if (noise3(x * 0.6, 0, z * 0.6) < 0.38) continue;
+      places.push({ p, s: 0.14 + rand() * 0.2, c: ochre.clone().lerp(olive, rand()).multiplyScalar(0.5 + rand() * 0.5) });
+    }
+    const grass = new THREE.InstancedMesh(tuft(), twoSided, places.length);
+    grass.name = 'grass';
+    grass.receiveShadow = true;
+    const m = new THREE.Matrix4();
+    const q = new THREE.Quaternion();
+    const up = V(0, 1, 0);
+    places.forEach((g, i) => {
+      q.setFromAxisAngle(up, rand() * Math.PI * 2);
+      m.compose(g.p, q, V(g.s * 1.4, g.s, g.s * 1.4));
+      grass.setMatrixAt(i, m);
+      grass.setColorAt(i, g.c);
+    });
+    grass.instanceMatrix.needsUpdate = true;
+    if (grass.instanceColor) grass.instanceColor.needsUpdate = true;
+    a.scene.add(grass);
+  }
+}
+
+export const createWorld = makeAtelier({
+  id: 'moonwatchers',
+  eye: EYE,
+  fov: FOV,
+  pitch: PITCH,
+  kind: 'outdoor',
+  // dusk: mauve overhead, peach afterglow at the horizon, brown haze below it
+  sky: ['#6b6173', '#c8a08a', '#8a7263'],
+  floor: ['#5a4a36', '#2c241a'],
+  horizon: 0.645,
+  range: 14,
+  depth: FAR,
+  height,
+  bounded,
+  // the last light comes from the sky around the moon, ahead of the painter
+  cast: [-0.1, 0.6, -1],
+  build,
+});

@@ -1,0 +1,260 @@
+{
+  "title": "Snap the Whip — schoolyard meadow, as built",
+  "bounds": [
+    -20,
+    -48,
+    27,
+    20
+  ],
+  "painter": [
+    0,
+    0
+  ],
+  "key": "Late-summer sun from the left and a little behind the painter (toward [-0.42, 0.88, 0.2]); shadows fall to the right and slightly away, the long school wall is lit, the gable end is in shade.",
+  "features": [
+    {
+      "id": "chain",
+      "label": "Chain of seven boys (4.6-6 m deep, 4 m wide)",
+      "at": [
+        0.6,
+        -5.2
+      ],
+      "radius": 2.4
+    },
+    {
+      "id": "middle-hat",
+      "label": "Tall boy in the straw hat (boy 4)",
+      "at": [
+        -0.11,
+        -4.53
+      ],
+      "radius": 0.3
+    },
+    {
+      "id": "handclasp",
+      "label": "Handclasp of boy 4 and the stretched boy 5",
+      "at": [
+        0.55,
+        -4.8
+      ],
+      "radius": 0.2
+    },
+    {
+      "id": "leading-hat",
+      "label": "Leading pair: straw hat with feather, and the boy leaning back",
+      "at": [
+        2.3,
+        -5.25
+      ],
+      "radius": 0.5
+    },
+    {
+      "id": "fallen",
+      "label": "Two fallen boys in the grass",
+      "at": [
+        -3.2,
+        -8.45
+      ],
+      "radius": 0.8
+    },
+    {
+      "id": "foreground-boulder",
+      "label": "Foreground boulder among the wildflowers",
+      "at": [
+        0.57,
+        -3.1
+      ],
+      "radius": 0.2
+    },
+    {
+      "id": "schoolhouse",
+      "label": "Red schoolhouse, 8 x 6.4 m, turned 50 degrees; woodshed on the far gable",
+      "at": [
+        4.45,
+        -30.75
+      ],
+      "radius": 5.2
+    },
+    {
+      "id": "gate",
+      "label": "School door and stone step",
+      "at": [
+        3.81,
+        -26.44
+      ],
+      "radius": 0.6
+    },
+    {
+      "id": "school-roof",
+      "label": "Ridge end of the near gable, 5.1 m up",
+      "at": [
+        7.19,
+        -27.5
+      ],
+      "radius": 0.3
+    },
+    {
+      "id": "school-yard",
+      "label": "Trodden ochre yard and footpath",
+      "at": [
+        9,
+        -20.5
+      ],
+      "radius": 2
+    },
+    {
+      "id": "outbuilding",
+      "label": "Board outbuilding, 2.4 x 1.9 m",
+      "at": [
+        17.5,
+        -13.2
+      ],
+      "radius": 1.6
+    },
+    {
+      "id": "bushes",
+      "label": "Four bush clumps along the footpath",
+      "at": [
+        12.5,
+        -9.4
+      ],
+      "radius": 1.6
+    },
+    {
+      "id": "pasture-fence",
+      "label": "Worm fence along the pasture, x = -14.5, z -20 to 13",
+      "at": [
+        -14.5,
+        -3.5
+      ],
+      "radius": 0.7
+    },
+    {
+      "id": "rear-fence",
+      "label": "Rear worm fence along z = 13.4, x -14 to 14",
+      "at": [
+        5,
+        13.3
+      ],
+      "radius": 0.7
+    },
+    {
+      "id": "bar-way",
+      "label": "Open bar-way in the rear fence (2.85 m), bars drawn",
+      "at": [
+        -4.3,
+        13.4
+      ],
+      "radius": 1.4
+    },
+    {
+      "id": "bar-way-oak",
+      "label": "Oak on the knoll by the bar-way",
+      "at": [
+        -7,
+        11.8
+      ],
+      "radius": 3.2
+    },
+    {
+      "id": "fence-oak",
+      "label": "Second oak beyond the fence, crowns touching",
+      "at": [
+        -11.6,
+        15.6
+      ],
+      "radius": 2.9
+    },
+    {
+      "id": "knoll",
+      "label": "Knoll, rising 0.9 m between z = 5 and z = 14",
+      "at": [
+        0,
+        11
+      ],
+      "radius": 3
+    },
+    {
+      "id": "boulders-behind",
+      "label": "Boulders on the knoll",
+      "at": [
+        0.8,
+        8.5
+      ],
+      "radius": 0.5
+    },
+    {
+      "id": "school-trees",
+      "label": "Four trees behind the school",
+      "at": [
+        12,
+        -43
+      ],
+      "radius": 3
+    }
+  ],
+  "routes": [
+    {
+      "id": "route-1-handclasp",
+      "purpose": "Walk forward and right through the wildflowers, past the foreground boulder, to stand 2.5 m off the middle of the chain and see the clasped hands, the open jacket and the braces in the round while the school slides behind the boys.",
+      "waypoints": [
+        [
+          0,
+          0
+        ],
+        [
+          1.1,
+          -0.8
+        ],
+        [
+          1.9,
+          -1.7
+        ],
+        [
+          1.9,
+          -2.7
+        ]
+      ],
+      "lookAt": [
+        0.56,
+        0.98,
+        -4.8
+      ],
+      "target": "handclasp"
+    },
+    {
+      "id": "route-2-oak-bar-way",
+      "purpose": "Turn away from the game and climb the knoll behind the painter to the open bar-way under the oak, then look back over the whole field: fallen boys, chain, school, footpath and outbuilding in one view from 0.75 m higher.",
+      "waypoints": [
+        [
+          0,
+          0
+        ],
+        [
+          -0.8,
+          3.5
+        ],
+        [
+          -2.2,
+          7.5
+        ],
+        [
+          -4.0,
+          10.2
+        ],
+        [
+          -4.4,
+          11.6
+        ]
+      ],
+      "lookAt": [
+        0.4,
+        1.1,
+        -5
+      ],
+      "target": "chain"
+    }
+  ],
+  "sky_mode": "outdoor",
+  "map_note": "Positive X is right, negative Z is ahead of the painter; metres. The chain is a closed obstacle from x = -1.8 to x = 3.1 (feet and handclasps block), passable round either end; the fallen boys are a separate obstacle. The school and its woodshed are one rotated block (near corner at [4.57, -25.63], long wall running toward [-0.57, -31.76]). Both fences block except the bar-way at x -5.75 to -2.9, which is walkable through to the second oak. Walk limit is 28 m from the painter, so the school door can be reached but not entered. Route 1 is 4.0 m, route 2 is 12.5 m. The map extent includes the stand behind the school and the oak crowns along the return fence."
+}

@@ -1,0 +1,178 @@
+{
+  "_generated_by": "tools/atelier_plan.py",
+  "_about": "Generated from references/dance-class/layout.json. Routes use walk_to and face_toward: closed-loop real keyboard and pointer input, never a teleport. Run with --size native for the painting's own pixel size. Mobile pad vectors are aimed at the artist-marked first waypoint and are unverified until the capture run reads the camera. ",
+  "world": "dance-class",
+  "original": "public/art/dance-class/original.jpg",
+  "anchors": "references/dance-class/anchors.json",
+  "sky_mode": "interior",
+  "comparison_title": "The Dance Class",
+  "settle_ms": 700,
+  "limits": {
+    "max_route_seconds": 40,
+    "max_walk_video_seconds": 80,
+    "max_mobile_video_seconds": 40,
+    "obstruction_ratio": 0.35
+  },
+  "directions": [
+    {
+      "view": "front",
+      "yaw_offset": 0,
+      "pitch": "start"
+    },
+    {
+      "view": "left",
+      "yaw_offset": 90,
+      "pitch": "start"
+    },
+    {
+      "view": "right",
+      "yaw_offset": -90,
+      "pitch": "start"
+    },
+    {
+      "view": "back",
+      "yaw_offset": 180,
+      "pitch": "start"
+    },
+    {
+      "view": "up",
+      "yaw_offset": 0,
+      "pitch": 62
+    }
+  ],
+  "routes": [
+    {
+      "id": "route-1-to-the-mirror",
+      "purpose": "Close detail: pass the red-bow dancer's tutu on her right, cross in front of the master's cane, stop among the pupils under the mirror.",
+      "target": "mirror",
+      "start_xz": [
+        0,
+        0
+      ],
+      "end_region": {
+        "centre": [
+          0.15,
+          -4.5
+        ],
+        "radius": 0.6
+      },
+      "steps": [
+        {
+          "walk_to": [
+            0.8,
+            -1.6
+          ]
+        },
+        {
+          "walk_to": [
+            0.8,
+            -3.4
+          ]
+        },
+        {
+          "walk_to": [
+            0.15,
+            -4.5
+          ]
+        },
+        {
+          "face_toward": [
+            -0.25,
+            1.95,
+            -6.92
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "to-the-mirror-view"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "route-2-up-the-tribune",
+      "purpose": "View over the subject: go right past the master to the window barre, climb the stair along the window wall, walk the top row and look back down the hall at the class.",
+      "target": "red-bow-dancer",
+      "start_xz": [
+        0,
+        0
+      ],
+      "end_region": {
+        "centre": [
+          5.86,
+          -8.55
+        ],
+        "radius": 0.6
+      },
+      "steps": [
+        {
+          "walk_to": [
+            2.6,
+            -1.4
+          ]
+        },
+        {
+          "walk_to": [
+            5.56,
+            -3.48
+          ]
+        },
+        {
+          "walk_to": [
+            7.87,
+            -7.34
+          ]
+        },
+        {
+          "walk_to": [
+            5.86,
+            -8.55
+          ]
+        },
+        {
+          "face_toward": [
+            -0.2,
+            1.1,
+            -2.28
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "up-the-tribune-view"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    }
+  ],
+  "mobile": {
+    "viewport": [
+      390,
+      844
+    ],
+    "device_scale_factor": 3,
+    "screenshot_scale": "device",
+    "joystick_vector": [
+      0.38,
+      -0.76
+    ],
+    "joystick_ms": 500,
+    "drag_px": [
+      -140,
+      0
+    ],
+    "drag_ms": 700,
+    "together_vector": [
+      0.02,
+      -0.849
+    ],
+    "together_ms": 500
+  }
+}

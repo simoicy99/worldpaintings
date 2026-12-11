@@ -1,0 +1,183 @@
+{
+  "_generated_by": "tools/atelier_plan.py",
+  "_about": "Generated from references/snap-the-whip/layout.json. Routes use walk_to and face_toward: closed-loop real keyboard and pointer input, never a teleport. Run with --size native for the painting's own pixel size. Mobile pad vectors are aimed at the artist-marked first waypoint and are unverified until the capture run reads the camera. ",
+  "world": "snap-the-whip",
+  "original": "public/art/snap-the-whip/original.jpg",
+  "anchors": "references/snap-the-whip/anchors.json",
+  "sky_mode": "outdoor",
+  "comparison_title": "Snap the Whip",
+  "settle_ms": 700,
+  "limits": {
+    "max_route_seconds": 40,
+    "max_walk_video_seconds": 80,
+    "max_mobile_video_seconds": 40,
+    "obstruction_ratio": 0.35
+  },
+  "directions": [
+    {
+      "view": "front",
+      "yaw_offset": 0,
+      "pitch": "start"
+    },
+    {
+      "view": "left",
+      "yaw_offset": 90,
+      "pitch": "start"
+    },
+    {
+      "view": "right",
+      "yaw_offset": -90,
+      "pitch": "start"
+    },
+    {
+      "view": "back",
+      "yaw_offset": 180,
+      "pitch": "start"
+    },
+    {
+      "view": "up",
+      "yaw_offset": 0,
+      "pitch": 62
+    },
+    {
+      "view": "zenith",
+      "yaw_offset": 0,
+      "pitch": 84
+    }
+  ],
+  "routes": [
+    {
+      "id": "route-1-handclasp",
+      "purpose": "Walk forward and right through the wildflowers, past the foreground boulder, to stand 2.5 m off the middle of the chain and see the clasped hands, the open jacket and the braces in the round while the school slides behind the boys.",
+      "target": "handclasp",
+      "start_xz": [
+        0,
+        0
+      ],
+      "end_region": {
+        "centre": [
+          1.9,
+          -2.7
+        ],
+        "radius": 0.6
+      },
+      "steps": [
+        {
+          "walk_to": [
+            1.1,
+            -0.8
+          ]
+        },
+        {
+          "walk_to": [
+            1.9,
+            -1.7
+          ]
+        },
+        {
+          "walk_to": [
+            1.9,
+            -2.7
+          ]
+        },
+        {
+          "face_toward": [
+            0.56,
+            0.98,
+            -4.8
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "route-1-handclasp-view"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "route-2-oak-bar-way",
+      "purpose": "Turn away from the game and climb the knoll behind the painter to the open bar-way under the oak, then look back over the whole field: fallen boys, chain, school, footpath and outbuilding in one view from 0.75 m higher.",
+      "target": "chain",
+      "start_xz": [
+        0,
+        0
+      ],
+      "end_region": {
+        "centre": [
+          -4.4,
+          11.6
+        ],
+        "radius": 0.6
+      },
+      "steps": [
+        {
+          "walk_to": [
+            -0.8,
+            3.5
+          ]
+        },
+        {
+          "walk_to": [
+            -2.2,
+            7.5
+          ]
+        },
+        {
+          "walk_to": [
+            -4.0,
+            10.2
+          ]
+        },
+        {
+          "walk_to": [
+            -4.4,
+            11.6
+          ]
+        },
+        {
+          "face_toward": [
+            0.4,
+            1.1,
+            -5
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "route-2-oak-bar-way-view"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    }
+  ],
+  "mobile": {
+    "viewport": [
+      390,
+      844
+    ],
+    "device_scale_factor": 3,
+    "screenshot_scale": "device",
+    "joystick_vector": [
+      0.687,
+      -0.5
+    ],
+    "joystick_ms": 500,
+    "drag_px": [
+      -140,
+      0
+    ],
+    "drag_ms": 700,
+    "together_vector": [
+      0.409,
+      -0.745
+    ],
+    "together_ms": 500
+  }
+}
