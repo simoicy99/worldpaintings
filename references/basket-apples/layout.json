@@ -1,0 +1,41 @@
+{
+  "title": "The Basket of Apples — the still-life table at miniature scale, as built",
+  "bounds": [-3.6, -6.87, 3.6, 4.12],
+  "painter": [0, 0],
+  "key": "The visitor is a miniature on Cezanne's table (about 4.8 times life: the bottle stands 1.9 m). The painter's eye is 1.6 m above a raised plank ledge (y 0) that runs from z -1.25 back to the rear wall at z 4.12; its moulded front board drops to a trough of floor (y -1.0) under the table's broken front edge. The tabletop is at y -0.55: its left apron faces the painter at z -2.43, the right apron is set back to z -3.0 (Cezanne's broken edge), and the back wall stands at z -6.87. Two plank ramps with side rails lead from the ledge ends (|x| 2.42 to 3.6, from z -0.3) down to the tabletop at z -2.75 (left) and -3.25 (right). On the table: the tipped basket on its wooden wedge, the bottle, the plate of stacked biscuits, the white cloth thrown up into a crest in front of the bottle and falling over the front, and the loose apples. Room 7.2 m wide, ceiling 5.2 m, picture rail at 1.46 m. Circles are solid obstacles with their approximate radius in metres; routes are eye-level walking lines.",
+  "features": [
+    { "id": "basket", "label": "Tipped woven basket heaped with apples, rope handle up (anchor basket on the handle)", "at": [-1.19, -4.79], "radius": 0.95 },
+    { "id": "green-apple", "label": "Big green apple at the front of the heap (anchor green-apple)", "at": [-1.45, -4.43], "radius": 0.2 },
+    { "id": "block", "label": "Wooden wedge propping the basket", "at": [-1.95, -4.57], "radius": 0.4 },
+    { "id": "bottle", "label": "Dark green wine bottle, 1.9 m tall (anchor bottle on the mouth)", "at": [-0.08, -5.3], "radius": 0.33 },
+    { "id": "plate", "label": "Plate of crisscrossed biscuits with two leaning upright (anchor plate)", "at": [1.34, -5.91], "radius": 0.83 },
+    { "id": "cloth-crest", "label": "White cloth thrown up into a crest in front of the bottle", "at": [-0.5, -4.71], "radius": 0.3 },
+    { "id": "cloth-fall", "label": "Cloth falling over both aprons to the trough floor", "at": [0.2, -2.6], "radius": 0.9 },
+    { "id": "red-apple", "label": "Red apple on the cloth at the front (anchor red-apple)", "at": [-0.78, -3.21], "radius": 0.2 },
+    { "id": "lone-apple", "label": "Tall yellow-red apple alone at the right", "at": [1.81, -3.83], "radius": 0.2 },
+    { "id": "ledge", "label": "Painter's plank ledge with its moulded front board", "at": [0, -1.25], "radius": 0.3 },
+    { "id": "trough", "label": "Trough of floor below the table's broken front edge (y -1.0)", "at": [-1.0, -1.9], "radius": 0.5 },
+    { "id": "ramp-left", "label": "Left plank ramp down to the tabletop", "at": [-3.0, -1.5], "radius": 0.6 },
+    { "id": "ramp-right", "label": "Right plank ramp down to the tabletop", "at": [3.0, -1.75], "radius": 0.6 },
+    { "id": "cloth-tail", "label": "Striped cloth's crumpled tail on the ledge (back study)", "at": [1.9, 2.15], "radius": 0.6 },
+    { "id": "russet-apple", "label": "Spare russet apple on the ledge (back study)", "at": [-0.85, 3.3], "radius": 0.19 }
+  ],
+  "routes": [
+    {
+      "id": "down-the-right-ramp-to-the-biscuits",
+      "purpose": "Close detail: cross the ledge to the right ramp, walk down it onto the tabletop past the lone apple and stop beside the plate, looking across its rim at the biscuits in profile, the two leaning ones standing out above the stack, with the bottle behind.",
+      "waypoints": [[0, 0], [2.95, 0.05], [2.95, -1.6], [2.95, -3.6], [2.6, -5.2]],
+      "lookAt": [1.3, -0.25, -5.9],
+      "target": "plate"
+    },
+    {
+      "id": "behind-the-basket",
+      "purpose": "Behind and to the side: cross to the left ramp, walk down the corridor between the basket's wedge and the left wall, turn along the back wall behind the basket and stop behind it, looking back at its woven back and rope handle, the heap spilling over the rim, the cloth crest and the ledge beyond.",
+      "waypoints": [[0, 0], [-2.95, 0.05], [-2.95, -2.2], [-2.95, -4.6], [-2.75, -6.35], [-0.8, -6.4]],
+      "lookAt": [-1.3, 0.7, -4.8],
+      "target": "basket"
+    }
+  ],
+  "sky_mode": "interior",
+  "map_note": "Heights: ledge 0, tabletop -0.55, trough -1.0; the ramps fall 0.55 over 2.45 m (left) and 2.95 m (right). Route 1 is 8.2 m; its end keeps 0.4 m beyond body clearance from the plate (x to 2.17) and the right wall walk limit. Route 2 is 11.3 m; the left corridor (x -3.35 to -2.35) clears the wedge (x from -2.33) and the basket hull (x from -2.1), and the passage behind the basket is z -6.62 to -5.96. The trough and the table's front faces are not walkable: the visitor reaches the table only by the ramps. The basket with its hull, the wedge, the bottle, the plate, every loose apple, the cloth crest, the cloth tail and the russet apple are solid. Walk limit 7.6 m from the painter, inside the room inset by 0.25 m. Tested with real key input: both routes reach their ends."
+}
