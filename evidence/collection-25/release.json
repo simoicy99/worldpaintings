@@ -1,0 +1,33 @@
+{
+  "runtime_release": "1e48d12523139bb3b376717f862eda850357b96f",
+  "evidence_only_release": "265f8726da4accca997c5307cbf8a2db1e77c32d",
+  "verified_utc": "2026-12-11T06:05:59.956060+00:00",
+  "published_files": [
+    {
+      "url": "https://simoicy99.github.io/worldpaintings/review/index.html",
+      "bytes": 33967,
+      "sha256": "e4fc2c92e6cdc063ef5b487918ea0ca78b3826ea875d95effb7813fb1ffc98bc"
+    },
+    {
+      "url": "https://simoicy99.github.io/worldpaintings/review/jump-report.json",
+      "bytes": 26359,
+      "sha256": "c19af7c94f18107219eaf18c42c26a0fa09fe33f6ba601e4fd2c69f01ada64f6"
+    },
+    {
+      "url": "https://simoicy99.github.io/worldpaintings/review/iphone-webkit.jpg",
+      "bytes": 414578,
+      "sha256": "d3b09e8218311fc4c717f0884a3d7d8e126862b00e821d62cc066bfb37a98c26"
+    },
+    {
+      "url": "https://simoicy99.github.io/worldpaintings/review/new-worlds.jpg",
+      "bytes": 310622,
+      "sha256": "1737bf00f0017c1ad906fc988c825746dd19e22444efd02d36c74eec02417a0f"
+    },
+    {
+      "url": "https://simoicy99.github.io/worldpaintings/review/sisley-bridge-jump.jpg",
+      "bytes": 72542,
+      "sha256": "9305d5261c78ce29f49aa44b894f68d1454bffe0398e813799387b066a573df8"
+    }
+  ],
+  "timed_walk_links_on_index": 50
+}

@@ -1,0 +1,456 @@
+{
+  "base": "https://simoicy99.github.io/worldpaintings/",
+  "links": [
+    {
+      "name": "Wedge",
+      "href": "https://simoicy99.github.io/worldpaintings/review/paris/walks.mp4#t=0.30,21.13",
+      "start": 0.3,
+      "end": 21.13,
+      "playhead": 0.3411,
+      "duration": 28.4,
+      "decoded": 10
+    },
+    {
+      "name": "Pair",
+      "href": "https://simoicy99.github.io/worldpaintings/review/paris/walks.mp4#t=21.13,27.92",
+      "start": 21.13,
+      "end": 27.92,
+      "playhead": 21.1727,
+      "duration": 28.4,
+      "decoded": 53
+    },
+    {
+      "name": "Washstand",
+      "href": "https://simoicy99.github.io/worldpaintings/review/bedroom/walks.mp4#t=0.30,5.66",
+      "start": 0.3,
+      "end": 5.66,
+      "playhead": 0.3403,
+      "duration": 11.64,
+      "decoded": 11
+    },
+    {
+      "name": "Bedpost",
+      "href": "https://simoicy99.github.io/worldpaintings/review/bedroom/walks.mp4#t=5.66,11.12",
+      "start": 5.66,
+      "end": 11.12,
+      "playhead": 5.7001,
+      "duration": 11.64,
+      "decoded": 145
+    },
+    {
+      "name": "Basin",
+      "href": "https://simoicy99.github.io/worldpaintings/review/vermeer/walks.mp4#t=0.30,8.96",
+      "start": 0.3,
+      "end": 8.96,
+      "playhead": 0.3426,
+      "duration": 17,
+      "decoded": 10
+    },
+    {
+      "name": "Entrance",
+      "href": "https://simoicy99.github.io/worldpaintings/review/vermeer/walks.mp4#t=8.96,16.51",
+      "start": 8.96,
+      "end": 16.51,
+      "playhead": 9.0011,
+      "duration": 17,
+      "decoded": 93
+    },
+    {
+      "name": "Deck",
+      "href": "https://simoicy99.github.io/worldpaintings/review/hiroshige/walks.mp4#t=0.30,16.13",
+      "start": 0.3,
+      "end": 16.13,
+      "playhead": 0.3403,
+      "duration": 41.84,
+      "decoded": 11
+    },
+    {
+      "name": "Landing",
+      "href": "https://simoicy99.github.io/worldpaintings/review/hiroshige/walks.mp4#t=16.13,41.32",
+      "start": 16.13,
+      "end": 41.32,
+      "playhead": 16.1721,
+      "duration": 41.84,
+      "decoded": 53
+    },
+    {
+      "name": "East bank",
+      "href": "https://simoicy99.github.io/worldpaintings/review/giverny/walks.mp4#t=0.30,10.56",
+      "start": 0.3,
+      "end": 10.56,
+      "playhead": 0.3408,
+      "duration": 25.76,
+      "decoded": 11
+    },
+    {
+      "name": "Deck",
+      "href": "https://simoicy99.github.io/worldpaintings/review/giverny/walks.mp4#t=10.56,25.25",
+      "start": 10.56,
+      "end": 25.25,
+      "playhead": 10.6017,
+      "duration": 25.76,
+      "decoded": 69
+    },
+    {
+      "name": "Two men",
+      "href": "https://simoicy99.github.io/worldpaintings/review/moonwatchers/walks.mp4#t=0.30,4.37",
+      "start": 0.3,
+      "end": 4.37,
+      "playhead": 0.3449,
+      "duration": 13.92,
+      "decoded": 11
+    },
+    {
+      "name": "Oak",
+      "href": "https://simoicy99.github.io/worldpaintings/review/moonwatchers/walks.mp4#t=4.37,13.42",
+      "start": 4.37,
+      "end": 13.42,
+      "playhead": 4.4142,
+      "duration": 13.92,
+      "decoded": 4
+    },
+    {
+      "name": "Central tree",
+      "href": "https://simoicy99.github.io/worldpaintings/review/grande-jatte/walks.mp4#t=0.30,11.09",
+      "start": 0.3,
+      "end": 11.09,
+      "playhead": 0.3408,
+      "duration": 20.96,
+      "decoded": 11
+    },
+    {
+      "name": "Jetty",
+      "href": "https://simoicy99.github.io/worldpaintings/review/grande-jatte/walks.mp4#t=11.09,20.45",
+      "start": 11.09,
+      "end": 20.45,
+      "playhead": 11.1325,
+      "duration": 20.96,
+      "decoded": 4
+    },
+    {
+      "name": "Olive",
+      "href": "https://simoicy99.github.io/worldpaintings/review/wheat-cypresses/walks.mp4#t=0.30,6.99",
+      "start": 0.3,
+      "end": 6.99,
+      "playhead": 0.3413,
+      "duration": 22.48,
+      "decoded": 11
+    },
+    {
+      "name": "Cypress",
+      "href": "https://simoicy99.github.io/worldpaintings/review/wheat-cypresses/walks.mp4#t=6.99,21.96",
+      "start": 6.99,
+      "end": 21.96,
+      "playhead": 7.0327,
+      "duration": 22.48,
+      "decoded": 77
+    },
+    {
+      "name": "Horse",
+      "href": "https://simoicy99.github.io/worldpaintings/review/trouville/walks.mp4#t=0.30,15.27",
+      "start": 0.3,
+      "end": 15.27,
+      "playhead": 0.3424,
+      "duration": 32.96,
+      "decoded": 11
+    },
+    {
+      "name": "Hut",
+      "href": "https://simoicy99.github.io/worldpaintings/review/trouville/walks.mp4#t=15.27,32.46",
+      "start": 15.27,
+      "end": 32.46,
+      "playhead": 15.3127,
+      "duration": 32.96,
+      "decoded": 5
+    },
+    {
+      "name": "Storm tree",
+      "href": "https://simoicy99.github.io/worldpaintings/review/oxbow/walks.mp4#t=0.30,11.73",
+      "start": 0.3,
+      "end": 11.73,
+      "playhead": 0.3406,
+      "duration": 25.48,
+      "decoded": 11
+    },
+    {
+      "name": "Artist ledge",
+      "href": "https://simoicy99.github.io/worldpaintings/review/oxbow/walks.mp4#t=11.73,24.96",
+      "start": 11.73,
+      "end": 24.96,
+      "playhead": 11.7725,
+      "duration": 25.48,
+      "decoded": 4
+    },
+    {
+      "name": "Tripod",
+      "href": "https://simoicy99.github.io/worldpaintings/review/landers-peak/walks.mp4#t=0.30,12.67",
+      "start": 0.3,
+      "end": 12.67,
+      "playhead": 0.3416,
+      "duration": 23.96,
+      "decoded": 11
+    },
+    {
+      "name": "Camp council",
+      "href": "https://simoicy99.github.io/worldpaintings/review/landers-peak/walks.mp4#t=12.67,23.44",
+      "start": 12.67,
+      "end": 23.44,
+      "playhead": 12.7105,
+      "duration": 23.96,
+      "decoded": 71
+    },
+    {
+      "name": "Cross",
+      "href": "https://simoicy99.github.io/worldpaintings/review/andes/walks.mp4#t=0.30,11.82",
+      "start": 0.3,
+      "end": 11.82,
+      "playhead": 0.3407,
+      "duration": 21.48,
+      "decoded": 10
+    },
+    {
+      "name": "Falls",
+      "href": "https://simoicy99.github.io/worldpaintings/review/andes/walks.mp4#t=11.82,21.00",
+      "start": 11.82,
+      "end": 21.0,
+      "playhead": 11.8605,
+      "duration": 21.48,
+      "decoded": 48
+    },
+    {
+      "name": "Handclasp",
+      "href": "https://simoicy99.github.io/worldpaintings/review/snap-the-whip/walks.mp4#t=0.30,6.95",
+      "start": 0.3,
+      "end": 6.95,
+      "playhead": 0.3418,
+      "duration": 27.28,
+      "decoded": 10
+    },
+    {
+      "name": "Oak bar way",
+      "href": "https://simoicy99.github.io/worldpaintings/review/snap-the-whip/walks.mp4#t=6.95,26.96",
+      "start": 6.95,
+      "end": 26.96,
+      "playhead": 6.9911,
+      "duration": 27.28,
+      "decoded": 31
+    },
+    {
+      "name": "To the mirror",
+      "href": "https://simoicy99.github.io/worldpaintings/review/dance-class/walks.mp4#t=0.30,5.14",
+      "start": 0.3,
+      "end": 5.14,
+      "playhead": 0.3417,
+      "duration": 19.28,
+      "decoded": 11
+    },
+    {
+      "name": "Up the tribune",
+      "href": "https://simoicy99.github.io/worldpaintings/review/dance-class/walks.mp4#t=5.14,18.78",
+      "start": 5.14,
+      "end": 18.78,
+      "playhead": 5.1806,
+      "duration": 19.28,
+      "decoded": 132
+    },
+    {
+      "name": "Cafe verandah",
+      "href": "https://simoicy99.github.io/worldpaintings/review/winter-boulevard/walks.mp4#t=0.30,11.91",
+      "start": 0.3,
+      "end": 11.91,
+      "playhead": 0.341,
+      "duration": 23,
+      "decoded": 11
+    },
+    {
+      "name": "Centre lamp",
+      "href": "https://simoicy99.github.io/worldpaintings/review/winter-boulevard/walks.mp4#t=11.91,22.49",
+      "start": 11.91,
+      "end": 22.49,
+      "playhead": 11.9512,
+      "duration": 23,
+      "decoded": 140
+    },
+    {
+      "name": "Well left",
+      "href": "https://simoicy99.github.io/worldpaintings/review/campo-angelo/walks.mp4#t=0.30,15.01",
+      "start": 0.3,
+      "end": 15.01,
+      "playhead": 0.3421,
+      "duration": 27.04,
+      "decoded": 11
+    },
+    {
+      "name": "Campanile",
+      "href": "https://simoicy99.github.io/worldpaintings/review/campo-angelo/walks.mp4#t=15.01,26.53",
+      "start": 15.01,
+      "end": 26.53,
+      "playhead": 15.0509,
+      "duration": 27.04,
+      "decoded": 129
+    },
+    {
+      "name": "Cow",
+      "href": "https://simoicy99.github.io/worldpaintings/review/salisbury/walks.mp4#t=0.30,10.08",
+      "start": 0.3,
+      "end": 10.08,
+      "playhead": 0.3421,
+      "duration": 21.76,
+      "decoded": 11
+    },
+    {
+      "name": "Footbridge",
+      "href": "https://simoicy99.github.io/worldpaintings/review/salisbury/walks.mp4#t=10.08,21.25",
+      "start": 10.08,
+      "end": 21.25,
+      "playhead": 10.1206,
+      "duration": 21.76,
+      "decoded": 6
+    },
+    {
+      "name": "Lion",
+      "href": "https://simoicy99.github.io/worldpaintings/review/lion-repast/walks.mp4#t=0.30,5.97",
+      "start": 0.3,
+      "end": 5.97,
+      "playhead": 0.3404,
+      "duration": 15,
+      "decoded": 11
+    },
+    {
+      "name": "Lion",
+      "href": "https://simoicy99.github.io/worldpaintings/review/lion-repast/walks.mp4#t=5.97,14.47",
+      "start": 5.97,
+      "end": 14.47,
+      "playhead": 6.0109,
+      "duration": 15,
+      "decoded": 64
+    },
+    {
+      "name": "Down to the pine",
+      "href": "https://simoicy99.github.io/worldpaintings/review/sainte-victoire/walks.mp4#t=0.30,9.37",
+      "start": 0.3,
+      "end": 9.37,
+      "playhead": 0.3408,
+      "duration": 22.84,
+      "decoded": 11
+    },
+    {
+      "name": "Up to the belvedere",
+      "href": "https://simoicy99.github.io/worldpaintings/review/sainte-victoire/walks.mp4#t=9.37,22.32",
+      "start": 9.37,
+      "end": 22.32,
+      "playhead": 9.4125,
+      "duration": 22.84,
+      "decoded": 45
+    },
+    {
+      "name": "Threshold",
+      "href": "https://simoicy99.github.io/worldpaintings/review/dutch-arbor/walks.mp4#t=0.30,8.30",
+      "start": 0.3,
+      "end": 8.3,
+      "playhead": 0.341,
+      "duration": 18.4,
+      "decoded": 11
+    },
+    {
+      "name": "Green walk",
+      "href": "https://simoicy99.github.io/worldpaintings/review/dutch-arbor/walks.mp4#t=8.30,17.87",
+      "start": 8.3,
+      "end": 17.87,
+      "playhead": 8.3427,
+      "duration": 18.4,
+      "decoded": 4
+    },
+    {
+      "name": "Among the calves",
+      "href": "https://simoicy99.github.io/worldpaintings/review/calves/walks.mp4#t=0.30,5.57",
+      "start": 0.3,
+      "end": 5.57,
+      "playhead": 0.3414,
+      "duration": 16.28,
+      "decoded": 11
+    },
+    {
+      "name": "Behind the mother",
+      "href": "https://simoicy99.github.io/worldpaintings/review/calves/walks.mp4#t=5.57,15.76",
+      "start": 5.57,
+      "end": 15.76,
+      "playhead": 5.6114,
+      "duration": 16.28,
+      "decoded": 6
+    },
+    {
+      "name": "Portrait at the knee",
+      "href": "https://simoicy99.github.io/worldpaintings/review/seashore/walks.mp4#t=0.30,5.67",
+      "start": 0.3,
+      "end": 5.67,
+      "playhead": 0.3402,
+      "duration": 13.6,
+      "decoded": 10
+    },
+    {
+      "name": "Round the chair to the terrace edge",
+      "href": "https://simoicy99.github.io/worldpaintings/review/seashore/walks.mp4#t=5.67,13.11",
+      "start": 5.67,
+      "end": 13.11,
+      "playhead": 5.7118,
+      "duration": 13.6,
+      "decoded": 40
+    },
+    {
+      "name": "Empty chair",
+      "href": "https://simoicy99.github.io/worldpaintings/review/knitting/walks.mp4#t=0.30,6.68",
+      "start": 0.3,
+      "end": 6.68,
+      "playhead": 0.3409,
+      "duration": 15.96,
+      "decoded": 11
+    },
+    {
+      "name": "Sitter",
+      "href": "https://simoicy99.github.io/worldpaintings/review/knitting/walks.mp4#t=6.68,15.44",
+      "start": 6.68,
+      "end": 15.44,
+      "playhead": 6.7217,
+      "duration": 15.96,
+      "decoded": 116
+    },
+    {
+      "name": "Pitcher side",
+      "href": "https://simoicy99.github.io/worldpaintings/review/childs-bath/walks.mp4#t=0.30,5.27",
+      "start": 0.3,
+      "end": 5.27,
+      "playhead": 0.3416,
+      "duration": 12.72,
+      "decoded": 10
+    },
+    {
+      "name": "Hall doorway",
+      "href": "https://simoicy99.github.io/worldpaintings/review/childs-bath/walks.mp4#t=5.27,12.26",
+      "start": 5.27,
+      "end": 12.26,
+      "playhead": 5.3108,
+      "duration": 12.72,
+      "decoded": 48
+    },
+    {
+      "name": "Strand",
+      "href": "https://simoicy99.github.io/worldpaintings/review/villeneuve-bridge/walks.mp4#t=0.30,10.27",
+      "start": 0.3,
+      "end": 10.27,
+      "playhead": 0.3411,
+      "duration": 26.92,
+      "decoded": 10
+    },
+    {
+      "name": "Bridge head",
+      "href": "https://simoicy99.github.io/worldpaintings/review/villeneuve-bridge/walks.mp4#t=10.27,26.45",
+      "start": 10.27,
+      "end": 26.45,
+      "playhead": 10.3108,
+      "duration": 26.92,
+      "decoded": 38
+    }
+  ],
+  "errors": []
+}

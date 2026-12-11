@@ -1,0 +1,263 @@
+{
+  "base": "https://simoicy99.github.io/worldpaintings/",
+  "screens": {
+    "gallery-desktop": "gallery/gallery-desktop.jpg",
+    "paris-opening": "gallery/paris-opening.jpg",
+    "bedroom-opening": "gallery/bedroom-opening.jpg",
+    "vermeer-opening": "gallery/vermeer-opening.jpg",
+    "hiroshige-opening": "gallery/hiroshige-opening.jpg",
+    "giverny-opening": "gallery/giverny-opening.jpg",
+    "moonwatchers-opening": "gallery/moonwatchers-opening.jpg",
+    "grande-jatte-opening": "gallery/grande-jatte-opening.jpg",
+    "wheat-cypresses-opening": "gallery/wheat-cypresses-opening.jpg",
+    "trouville-opening": "gallery/trouville-opening.jpg",
+    "oxbow-opening": "gallery/oxbow-opening.jpg",
+    "landers-peak-opening": "gallery/landers-peak-opening.jpg",
+    "andes-opening": "gallery/andes-opening.jpg",
+    "snap-the-whip-opening": "gallery/snap-the-whip-opening.jpg",
+    "dance-class-opening": "gallery/dance-class-opening.jpg",
+    "winter-boulevard-opening": "gallery/winter-boulevard-opening.jpg",
+    "campo-angelo-opening": "gallery/campo-angelo-opening.jpg",
+    "salisbury-opening": "gallery/salisbury-opening.jpg",
+    "lion-repast-opening": "gallery/lion-repast-opening.jpg",
+    "sainte-victoire-opening": "gallery/sainte-victoire-opening.jpg",
+    "dutch-arbor-opening": "gallery/dutch-arbor-opening.jpg",
+    "calves-opening": "gallery/calves-opening.jpg",
+    "seashore-opening": "gallery/seashore-opening.jpg",
+    "knitting-opening": "gallery/knitting-opening.jpg",
+    "childs-bath-opening": "gallery/childs-bath-opening.jpg",
+    "villeneuve-bridge-opening": "gallery/villeneuve-bridge-opening.jpg",
+    "gallery-phone": "gallery/gallery-phone.jpg",
+    "paris-phone": "gallery/paris-phone.jpg",
+    "bedroom-phone": "gallery/bedroom-phone.jpg",
+    "vermeer-phone": "gallery/vermeer-phone.jpg",
+    "hiroshige-phone": "gallery/hiroshige-phone.jpg",
+    "giverny-phone": "gallery/giverny-phone.jpg",
+    "moonwatchers-phone": "gallery/moonwatchers-phone.jpg",
+    "grande-jatte-phone": "gallery/grande-jatte-phone.jpg",
+    "wheat-cypresses-phone": "gallery/wheat-cypresses-phone.jpg",
+    "trouville-phone": "gallery/trouville-phone.jpg",
+    "oxbow-phone": "gallery/oxbow-phone.jpg",
+    "landers-peak-phone": "gallery/landers-peak-phone.jpg",
+    "andes-phone": "gallery/andes-phone.jpg",
+    "snap-the-whip-phone": "gallery/snap-the-whip-phone.jpg",
+    "dance-class-phone": "gallery/dance-class-phone.jpg",
+    "winter-boulevard-phone": "gallery/winter-boulevard-phone.jpg",
+    "campo-angelo-phone": "gallery/campo-angelo-phone.jpg",
+    "salisbury-phone": "gallery/salisbury-phone.jpg",
+    "lion-repast-phone": "gallery/lion-repast-phone.jpg",
+    "sainte-victoire-phone": "gallery/sainte-victoire-phone.jpg",
+    "dutch-arbor-phone": "gallery/dutch-arbor-phone.jpg",
+    "calves-phone": "gallery/calves-phone.jpg",
+    "seashore-phone": "gallery/seashore-phone.jpg",
+    "knitting-phone": "gallery/knitting-phone.jpg",
+    "childs-bath-phone": "gallery/childs-bath-phone.jpg",
+    "villeneuve-bridge-phone": "gallery/villeneuve-bridge-phone.jpg"
+  },
+  "errors": [],
+  "responses": [],
+  "navigation": {
+    "initial": [
+      "paris",
+      "bedroom",
+      "vermeer",
+      "hiroshige",
+      "giverny",
+      "moonwatchers",
+      "grande-jatte",
+      "wheat-cypresses",
+      "trouville",
+      "oxbow",
+      "landers-peak",
+      "andes",
+      "snap-the-whip",
+      "dance-class",
+      "winter-boulevard",
+      "campo-angelo",
+      "salisbury",
+      "lion-repast",
+      "sainte-victoire",
+      "dutch-arbor",
+      "calves",
+      "seashore",
+      "knitting",
+      "childs-bath",
+      "villeneuve-bridge"
+    ],
+    "gallery_downloads": [
+      "baskervville-latin-400.woff2",
+      "index-CXBoUh21.js",
+      "index-YzDfVC29.css",
+      "thumb.webp",
+      "thumb.webp",
+      "thumb.webp",
+      "instrument-sans-latin-400.woff2",
+      "baskervville-italic-latin-400.woff2",
+      "instrument-sans-latin-600.woff2",
+      "thumb.webp",
+      "thumb.webp",
+      "thumb.webp",
+      "thumb.webp",
+      "thumb.webp",
+      "thumb.webp",
+      "thumb.webp",
+      "thumb.webp",
+      "thumb.webp",
+      "favicon.svg"
+    ],
+    "Ohashi": [
+      "/worldpaintings/?world=hiroshige"
+    ],
+    "Monet": [
+      "/worldpaintings/?world=giverny"
+    ],
+    "Vermeer": [
+      "/worldpaintings/?world=vermeer"
+    ],
+    "The Bedroom": [
+      "/worldpaintings/?world=bedroom"
+    ],
+    "436535": [
+      "/worldpaintings/?world=wheat-cypresses"
+    ],
+    "Cassatt": [
+      "/worldpaintings/?world=childs-bath"
+    ],
+    "Caillebotte": [
+      "/worldpaintings/?world=paris"
+    ],
+    "desktop_grid": [
+      [
+        46.078125,
+        179.109375,
+        428.15625
+      ],
+      [
+        505.90625,
+        179.109375,
+        428.171875
+      ],
+      [
+        965.75,
+        179.109375,
+        428.15625
+      ],
+      [
+        46.078125,
+        654.90625,
+        428.15625
+      ],
+      [
+        505.90625,
+        654.90625,
+        428.171875
+      ]
+    ],
+    "combined_artist_filter": true,
+    "back_forward": true,
+    "legacy_paris": true,
+    "legacy_review": true
+  },
+  "worlds": {
+    "paris": {
+      "title": "Paris Street; Rainy Day",
+      "controls": true
+    },
+    "bedroom": {
+      "title": "The Bedroom",
+      "controls": true
+    },
+    "vermeer": {
+      "title": "Young Woman with a Water Pitcher",
+      "controls": true
+    },
+    "hiroshige": {
+      "title": "Sudden Shower over Shin-\u014chashi Bridge and Atake",
+      "controls": true
+    },
+    "giverny": {
+      "title": "The Japanese Footbridge",
+      "controls": true
+    },
+    "moonwatchers": {
+      "title": "Two Men Contemplating the Moon",
+      "controls": true
+    },
+    "grande-jatte": {
+      "title": "A Sunday on La Grande Jatte",
+      "controls": true
+    },
+    "wheat-cypresses": {
+      "title": "Wheat Field with Cypresses",
+      "controls": true
+    },
+    "trouville": {
+      "title": "On the Beach at Trouville",
+      "controls": true
+    },
+    "oxbow": {
+      "title": "The Oxbow",
+      "controls": true
+    },
+    "landers-peak": {
+      "title": "The Rocky Mountains, Lander's Peak",
+      "controls": true
+    },
+    "andes": {
+      "title": "Heart of the Andes",
+      "controls": true
+    },
+    "snap-the-whip": {
+      "title": "Snap the Whip",
+      "controls": true
+    },
+    "dance-class": {
+      "title": "The Dance Class",
+      "controls": true
+    },
+    "winter-boulevard": {
+      "title": "The Boulevard Montmartre on a Winter Morning",
+      "controls": true
+    },
+    "campo-angelo": {
+      "title": "Campo Sant'Angelo, Venice",
+      "controls": true
+    },
+    "salisbury": {
+      "title": "Salisbury Cathedral from the Bishop's Grounds",
+      "controls": true
+    },
+    "lion-repast": {
+      "title": "The Repast of the Lion",
+      "controls": true
+    },
+    "sainte-victoire": {
+      "title": "Mont Sainte-Victoire and the Viaduct of the Arc River Valley",
+      "controls": true
+    },
+    "dutch-arbor": {
+      "title": "A Woman and Two Men in an Arbor",
+      "controls": true
+    },
+    "calves": {
+      "title": "Weaning the Calves",
+      "controls": true
+    },
+    "seashore": {
+      "title": "By the Seashore",
+      "controls": true
+    },
+    "knitting": {
+      "title": "Young Woman Knitting",
+      "controls": true
+    },
+    "childs-bath": {
+      "title": "The Child's Bath",
+      "controls": true
+    },
+    "villeneuve-bridge": {
+      "title": "The Bridge at Villeneuve-la-Garenne",
+      "controls": true
+    }
+  }
+}

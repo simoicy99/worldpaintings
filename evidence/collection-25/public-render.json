@@ -1,0 +1,327 @@
+[
+  {
+    "world": "paris",
+    "viewport": [
+      1686,
+      1309
+    ],
+    "rgb_mean_absolute_difference_0_255": [
+      1.367,
+      1.074,
+      1.492
+    ],
+    "live_landmarks": 5
+  },
+  {
+    "world": "bedroom",
+    "viewport": [
+      1686,
+      1320
+    ],
+    "rgb_mean_absolute_difference_0_255": [
+      0.392,
+      0.356,
+      0.44
+    ],
+    "live_landmarks": 5
+  },
+  {
+    "world": "vermeer",
+    "viewport": [
+      1467,
+      1650
+    ],
+    "rgb_mean_absolute_difference_0_255": [
+      0.093,
+      0.087,
+      0.105
+    ],
+    "live_landmarks": 5
+  },
+  {
+    "world": "hiroshige",
+    "viewport": [
+      1075,
+      1650
+    ],
+    "rgb_mean_absolute_difference_0_255": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "live_landmarks": 5
+  },
+  {
+    "world": "giverny",
+    "viewport": [
+      1600,
+      1290
+    ],
+    "rgb_mean_absolute_difference_0_255": [
+      0.864,
+      0.783,
+      0.908
+    ],
+    "live_landmarks": 5
+  },
+  {
+    "world": "moonwatchers",
+    "viewport": [
+      1100,
+      878
+    ],
+    "rgb_mean_absolute_difference_0_255": [
+      1.506,
+      0.941,
+      0.848
+    ],
+    "live_landmarks": 5
+  },
+  {
+    "world": "grande-jatte",
+    "viewport": [
+      1100,
+      737
+    ],
+    "rgb_mean_absolute_difference_0_255": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "live_landmarks": 5
+  },
+  {
+    "world": "wheat-cypresses",
+    "viewport": [
+      1100,
+      860
+    ],
+    "rgb_mean_absolute_difference_0_255": [
+      1.118,
+      1.049,
+      1.206
+    ],
+    "live_landmarks": 5
+  },
+  {
+    "world": "trouville",
+    "viewport": [
+      1100,
+      611
+    ],
+    "rgb_mean_absolute_difference_0_255": [
+      1.815,
+      1.551,
+      1.591
+    ],
+    "live_landmarks": 5
+  },
+  {
+    "world": "oxbow",
+    "viewport": [
+      1100,
+      748
+    ],
+    "rgb_mean_absolute_difference_0_255": [
+      0.655,
+      0.57,
+      0.556
+    ],
+    "live_landmarks": 5
+  },
+  {
+    "world": "landers-peak",
+    "viewport": [
+      1100,
+      659
+    ],
+    "rgb_mean_absolute_difference_0_255": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "live_landmarks": 5
+  },
+  {
+    "world": "andes",
+    "viewport": [
+      1100,
+      600
+    ],
+    "rgb_mean_absolute_difference_0_255": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "live_landmarks": 5
+  },
+  {
+    "world": "snap-the-whip",
+    "viewport": [
+      1100,
+      672
+    ],
+    "rgb_mean_absolute_difference_0_255": [
+      2.692,
+      1.869,
+      1.784
+    ],
+    "live_landmarks": 5
+  },
+  {
+    "world": "dance-class",
+    "viewport": [
+      1011,
+      1100
+    ],
+    "rgb_mean_absolute_difference_0_255": [
+      0.422,
+      0.363,
+      0.337
+    ],
+    "live_landmarks": 5
+  },
+  {
+    "world": "winter-boulevard",
+    "viewport": [
+      1100,
+      887
+    ],
+    "rgb_mean_absolute_difference_0_255": [
+      2.23,
+      1.964,
+      1.94
+    ],
+    "live_landmarks": 5
+  },
+  {
+    "world": "campo-angelo",
+    "viewport": [
+      1100,
+      663
+    ],
+    "rgb_mean_absolute_difference_0_255": [
+      0.156,
+      0.146,
+      0.178
+    ],
+    "live_landmarks": 5
+  },
+  {
+    "world": "salisbury",
+    "viewport": [
+      1100,
+      864
+    ],
+    "rgb_mean_absolute_difference_0_255": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "live_landmarks": 5
+  },
+  {
+    "world": "lion-repast",
+    "viewport": [
+      1100,
+      773
+    ],
+    "rgb_mean_absolute_difference_0_255": [
+      1.271,
+      1.186,
+      1.405
+    ],
+    "live_landmarks": 5
+  },
+  {
+    "world": "sainte-victoire",
+    "viewport": [
+      1100,
+      881
+    ],
+    "rgb_mean_absolute_difference_0_255": [
+      0.313,
+      0.273,
+      0.316
+    ],
+    "live_landmarks": 5
+  },
+  {
+    "world": "dutch-arbor",
+    "viewport": [
+      943,
+      1100
+    ],
+    "rgb_mean_absolute_difference_0_255": [
+      0.32,
+      0.272,
+      0.223
+    ],
+    "live_landmarks": 5
+  },
+  {
+    "world": "calves",
+    "viewport": [
+      1100,
+      884
+    ],
+    "rgb_mean_absolute_difference_0_255": [
+      2.467,
+      1.99,
+      1.807
+    ],
+    "live_landmarks": 5
+  },
+  {
+    "world": "seashore",
+    "viewport": [
+      870,
+      1100
+    ],
+    "rgb_mean_absolute_difference_0_255": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "live_landmarks": 5
+  },
+  {
+    "world": "knitting",
+    "viewport": [
+      1100,
+      913
+    ],
+    "rgb_mean_absolute_difference_0_255": [
+      2.138,
+      1.652,
+      1.837
+    ],
+    "live_landmarks": 5
+  },
+  {
+    "world": "childs-bath",
+    "viewport": [
+      725,
+      1100
+    ],
+    "rgb_mean_absolute_difference_0_255": [
+      0.516,
+      0.358,
+      0.3
+    ],
+    "live_landmarks": 5
+  },
+  {
+    "world": "villeneuve-bridge",
+    "viewport": [
+      1100,
+      832
+    ],
+    "rgb_mean_absolute_difference_0_255": [
+      0.796,
+      0.726,
+      0.883
+    ],
+    "live_landmarks": 5
+  }
+]

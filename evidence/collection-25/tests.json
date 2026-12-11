@@ -1,0 +1,13 @@
+{
+  "checked_source_revision": "8ebdcdfeab345649bbff044d5cd32c30f293e2fc",
+  "node": "v26.7.0",
+  "production_commands": [
+    "npm run typecheck",
+    "npm run build"
+  ],
+  "typecheck_passed": true,
+  "build_passed": true,
+  "pinned_evidence_tests": 26,
+  "project_tests": 127,
+  "atelier_browser_failures": 0
+}
