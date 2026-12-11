@@ -1505,6 +1505,7 @@ class Runner:
         tol = step.get('tol_deg', AIM_STEP_DEFAULTS['tol_deg'])
         where = '%s step %d' % (route['id'], index)
         deadline = time.monotonic() + step.get('timeout_ms', 8000) / 1000
+        pool = TURN_CREDIT_MAX_S  # real drag time (a narrow stage needs several drags for a long turn) is not slot time
         for _ in range(8):
             reading = self.read(page)
             yaw, pitch = aim_angles(reading['position'], target)
@@ -1513,7 +1514,13 @@ class Runner:
                 return reading
             if time.monotonic() > deadline:
                 break
-            self.drag_look(page, dyaw / DRAG_DEG_PER_PX, dpitch / DRAG_DEG_PER_PX, where)
+            t0 = time.monotonic()
+            try:
+                self.drag_look(page, dyaw / DRAG_DEG_PER_PX, dpitch / DRAG_DEG_PER_PX, where)
+            finally:
+                credit = min(pool, time.monotonic() - t0)
+                deadline += credit
+                pool -= credit
         reading = self.read(page)
         yaw, pitch = aim_angles(reading['position'], target)
         if abs(wrap_deg(yaw - reading['yaw'])) > tol * 2 or abs(pitch - reading['pitch']) > tol * 2:
