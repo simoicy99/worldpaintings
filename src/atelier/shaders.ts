@@ -588,16 +588,19 @@ vec3 viewPaint(sampler2D tex, vec3 d, float elev, float heading, float pitch, ve
 // long flank (the mirrored continuation past the edge is lower again, never a twin). Only the land
 // is read this way (envLand): where the read has risen into the view's sky, or lands on its sky's
 // cool or cloud-bright paint, the continuous sky stands instead of a compressed one.
-// open: x = risen clear above the range, y = how far the sinking has set in
+// The view's outer margin gives its sky up a little before the sinking starts (clear of the canvas
+// corners), so no wide-angle stretch of painted cloud is left standing beside the range.
+// open: x = risen clear above the range, y = how far the margin's sky has given way
 vec3 envSink(vec3 d, float elev, float fH, out vec2 open) {
   open = vec2(0.0);
   float az = atan(d.x, -d.z);
   float x = smoothstep(fH - 0.1, fH + 0.5, abs(az));
-  if (x <= 0.0 || elev <= uHorizonElev) return d;
+  if (elev <= uHorizonElev) return d;
+  open.y = smoothstep(max(uHalfH + 0.085, fH - 0.14), max(uHalfH + 0.2, fH - 0.02), abs(az));
+  if (x <= 0.0) return d;
   float e2 = min(uHorizonElev + (elev - uHorizonElev) * (1.0 + 3.2 * x), 1.5);
   float jo = (atFbm(d * vec3(21.0, 13.0, 21.0) + 2.6) - 0.5) * 0.1;
-  open.y = smoothstep(0.0, 0.1, x);
-  open.x = open.y * smoothstep(0.38, 0.54, e2 - uHorizonElev + jo);
+  open.x = smoothstep(0.0, 0.1, x) * smoothstep(0.38, 0.54, e2 - uHorizonElev + jo);
   return vec3(sin(az) * cos(e2), sin(e2), -cos(az) * cos(e2));
 }
 vec3 envLand(vec3 c, vec3 sky, vec2 open) {
