@@ -1,0 +1,7 @@
+world: improvisation-30
+manifest revision: 5afb5bbafdde9672c170a09e79dc9d2d0c3e743a
+capture git head: 5afb5bbafdde9672c170a09e79dc9d2d0c3e743a
+capture dirty paths: 0
+capture finished: 2026-12-11T07:47:39+00:00
+plan sha256: b3b6889e1514969379c11010246f8969f2f3266994e6b5ce254d8ebb28f56914
+validation: validation.json passed
