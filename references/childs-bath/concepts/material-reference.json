@@ -1,0 +1,45 @@
+{
+  "from": "public/art/childs-bath/original.jpg",
+  "size": [
+    1088,
+    1650
+  ],
+  "samples": [
+    {
+      "material": "floral wallpaper",
+      "source_pixels": [
+        9,
+        8,
+        261,
+        231
+      ]
+    },
+    {
+      "material": "green painted cabinet",
+      "source_pixels": [
+        800,
+        8,
+        1077,
+        261
+      ]
+    },
+    {
+      "material": "patterned rug",
+      "source_pixels": [
+        5,
+        1510,
+        680,
+        1642
+      ]
+    },
+    {
+      "material": "floral porcelain",
+      "source_pixels": [
+        753,
+        1460,
+        979,
+        1638
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+The left turn puts the cross beside the forest footpath. The right reaches the actual lip of the falls. The return view takes the path into roots and deep tree shade. A cross appears there again in the generated study. Place a single cross at the original path junction and follow the foliage and light of the return study beyond it.

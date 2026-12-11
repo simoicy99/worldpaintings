@@ -58,7 +58,7 @@
     },
     {
       "id": "horse",
-      "description": "Head of harnessed horse",
+      "description": "Blue coat on the back of the rider seated on the harnessed horse",
       "pixel": [
         951,
         611
@@ -66,7 +66,8 @@
       "uv": [
         0.566071,
         0.654877
-      ]
+      ],
+      "measurement_note": "The pixel and normalized coordinates were frozen before modeling. Close inspection identified the coat at the marked pixel."
     },
     {
       "id": "dog",

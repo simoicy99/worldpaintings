@@ -1,0 +1,1 @@
+In the left turn, the Seine and a nearer skiff occupy most of the view. The right and return show the inland path, spaced trunks and a bench in dappled shade. The studies borrow poses from the front group. Keep the woman with the dark parasol and the reclining foreground party at their original physical positions. Make other figures farther along the path distinct.
