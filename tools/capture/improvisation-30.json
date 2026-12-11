@@ -1,0 +1,189 @@
+{
+  "_generated_by": "tools/atelier_plan.py",
+  "_about": "Generated from references/improvisation-30/layout.json. Routes use walk_to and face_toward: closed-loop real keyboard and pointer input, never a teleport. Run with --size native for the painting's own pixel size. Mobile pad vectors are aimed at the artist-marked first waypoint and are unverified until the capture run reads the camera. ",
+  "world": "improvisation-30",
+  "original": "public/art/improvisation-30/original.jpg",
+  "anchors": "references/improvisation-30/anchors.json",
+  "sky_mode": "outdoor",
+  "comparison_title": "Improvisation No. 30 (Cannons)",
+  "settle_ms": 700,
+  "limits": {
+    "max_route_seconds": 40,
+    "max_walk_video_seconds": 80,
+    "max_mobile_video_seconds": 40,
+    "obstruction_ratio": 0.35
+  },
+  "directions": [
+    {
+      "view": "front",
+      "yaw_offset": 0,
+      "pitch": "start"
+    },
+    {
+      "view": "left",
+      "yaw_offset": 90,
+      "pitch": "start"
+    },
+    {
+      "view": "right",
+      "yaw_offset": -90,
+      "pitch": "start"
+    },
+    {
+      "view": "back",
+      "yaw_offset": 180,
+      "pitch": "start"
+    },
+    {
+      "view": "up",
+      "yaw_offset": 0,
+      "pitch": 62
+    },
+    {
+      "view": "zenith",
+      "yaw_offset": 0,
+      "pitch": 84
+    }
+  ],
+  "routes": [
+    {
+      "id": "route-1",
+      "purpose": "Close detail. Walk right of the wheel and the gun carriage, past their trail poles in the turquoise basin. Stop at the ultramarine mound's right flank, where the rust cannon lines leave the carriage and climb over and round the mound toward the lantern and the onion loop.",
+      "target": "blue",
+      "start_xz": [
+        0,
+        0
+      ],
+      "end_region": {
+        "centre": [
+          2.5,
+          -10.2
+        ],
+        "radius": 0.6
+      },
+      "steps": [
+        {
+          "walk_to": [
+            2.4,
+            -2.4
+          ]
+        },
+        {
+          "walk_to": [
+            3.4,
+            -5.6
+          ]
+        },
+        {
+          "walk_to": [
+            3.5,
+            -8.0
+          ]
+        },
+        {
+          "walk_to": [
+            2.5,
+            -10.2
+          ]
+        },
+        {
+          "face_toward": [
+            -0.4,
+            2.2,
+            -12.6
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "route-1-view"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "route-2",
+      "purpose": "Elevated view over the scene. Walk left round the stake thicket to the bastion and climb both flights of steps to the upper tier beside the pagoda. Look back down over the mound, at eye height 4.2 m, to the gun carriage, the white burst, the thicket, the yellow terraces with their sails, and the white folds behind the painter, with the cannon lines running past like rails to the pagoda.",
+      "target": "lookout",
+      "start_xz": [
+        0,
+        0
+      ],
+      "end_region": {
+        "centre": [
+          -5.0,
+          -13.6
+        ],
+        "radius": 0.6
+      },
+      "steps": [
+        {
+          "walk_to": [
+            -6.15,
+            -5.3
+          ]
+        },
+        {
+          "walk_to": [
+            -6.15,
+            -9.2
+          ]
+        },
+        {
+          "walk_to": [
+            -6.15,
+            -13.5
+          ]
+        },
+        {
+          "walk_to": [
+            -5.0,
+            -13.6
+          ]
+        },
+        {
+          "face_toward": [
+            2.0,
+            0.8,
+            -7.0
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "route-2-view"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    }
+  ],
+  "mobile": {
+    "viewport": [
+      390,
+      844
+    ],
+    "device_scale_factor": 3,
+    "screenshot_scale": "device",
+    "joystick_vector": [
+      0.601,
+      -0.601
+    ],
+    "joystick_ms": 732,
+    "drag_px": [
+      -140,
+      0
+    ],
+    "drag_ms": 700,
+    "together_vector": [
+      0.288,
+      -0.8
+    ],
+    "together_ms": 599
+  }
+}

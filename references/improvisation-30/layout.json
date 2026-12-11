@@ -1,0 +1,49 @@
+{
+  "title": "Improvisation No. 30 (Cannons): as-built plan",
+  "bounds": [-13, -30, 13, 17],
+  "painter": [0, 0],
+  "key": "Metres. +X right, -Z ahead. Painter at the origin, eye 1.60 m, 52 degree vertical field, pitch +3 degrees (eye level at v 0.554). Ground: a 0.42 m deep turquoise basin 4-7 m ahead, rising to 1.5 m toward the citadel at 22 m, and falling to a lower lilac plane behind. The bastion's lower tier (1.3 m) and upper tier (2.6 m) stand left of the canvas, reached by two flights of six 0.217 m steps, 1.5 m wide at x -6.9 to -5.4. Strata faces cannot be walked up or off. Walk limit 17 m.",
+  "features": [
+    { "id": "blue", "label": "Ultramarine mound (anchor blue), traced rounded relief 4 m thick, lying on its plinth", "at": [-1.1, -13.4], "radius": 2.3 },
+    { "id": "plinth", "label": "Dark blue plinth with the rust patch, traced hard relief", "at": [-1.4, -11.4], "radius": 1.4 },
+    { "id": "white", "label": "White jagged burst on its ochre bowl (anchor white), 25 modelled spikes", "at": [-0.07, -5.55], "radius": 0.7 },
+    { "id": "carriage", "label": "Brown gun carriage with trail beam and iron bands", "at": [2.0, -7.2], "radius": 0.9 },
+    { "id": "wheel", "label": "Broken black wheel: two tilted rims, spokes, three trail poles on the ground (anchor wheel)", "at": [1.8, -4.95], "radius": 0.6 },
+    { "id": "cannon-lines", "label": "Four rust cannon lines rising from the carriage over and round the mound to the pagoda", "at": [0.4, -9.4], "radius": 0.6 },
+    { "id": "arch", "label": "Salmon arch with white fringe, feet in the ground behind the mound", "at": [-0.2, -15.6], "radius": 2.3 },
+    { "id": "pagoda", "label": "Black pagoda lattice with salmon lantern and brown onion loop, on the upper tier", "at": [-5.0, -16.2], "radius": 1.2 },
+    { "id": "cloud", "label": "White cloud on three lobes resting on the upper tier", "at": [-7.4, -19.6], "radius": 2.4 },
+    { "id": "lookout", "label": "Upper-tier lookout at 2.6 m (eye 4.2 m) beside the pagoda, over the mound", "at": [-5.0, -13.6], "radius": 0.5 },
+    { "id": "stair-lower", "label": "Lower flight: six steps from the ground to the 1.3 m tier", "at": [-6.15, -7.1], "radius": 0.75 },
+    { "id": "stair-upper", "label": "Upper flight: six steps from the 1.3 m tier to the 2.6 m tier", "at": [-6.15, -11.8], "radius": 0.75 },
+    { "id": "bastion", "label": "Bastion strata (lower tier 1.3 m, upper tier 2.6 m) with a row of knobbed finials along each edge", "at": [-8.5, -13.5], "radius": 3.5 },
+    { "id": "red", "label": "Citadel red house (anchor red) on a stone pier", "at": [4.35, -21.7], "radius": 1.3 },
+    { "id": "towers", "label": "White tower, tall pale tower with cupola arches, four leaning black tower lines", "at": [6.6, -24.0], "radius": 1.6 },
+    { "id": "sun", "label": "Pale yellow sun disk (anchor sun) on the leaning mast, vermilion sail and blue halo", "at": [10.0, -27.6], "radius": 2.3 },
+    { "id": "ridges", "label": "Pink-red ridge walls with blue fins; the low one rises out of the ground at 12.5 m", "at": [4.6, -12.8], "radius": 2.6 },
+    { "id": "thicket", "label": "Thicket of twelve pale stakes with knobbed heads and four hung pennants", "at": [-1.8, -4.9], "radius": 1.0 },
+    { "id": "left-arcs", "label": "Left: four looping black arcs (two to walk under), three crimson loops, three tilted turquoise planes", "at": [-8.4, 1.0], "radius": 3.0 },
+    { "id": "terraces", "label": "Right: two walkable yellow strata terraces (0.3 m, 0.6 m) with three vermilion sails", "at": [7.6, -3.0], "radius": 2.6 },
+    { "id": "great-wheel", "label": "Right: half-sunk broken black wheel with six hanging blue strokes", "at": [10.6, -8.6], "radius": 2.5 },
+    { "id": "folds", "label": "Behind: five white folded forms with pink rims on the walkable lilac plane", "at": [0.4, 9.2], "radius": 4.2 },
+    { "id": "charcoal", "label": "Behind: three charcoal ribbons grounded at both ends, high enough to walk under in the middle", "at": [0.0, 7.0], "radius": 4.0 }
+  ],
+  "routes": [
+    {
+      "id": "route-1",
+      "purpose": "Close detail. Walk right of the wheel and the gun carriage, past their trail poles in the turquoise basin. Stop at the ultramarine mound's right flank, where the rust cannon lines leave the carriage and climb over and round the mound toward the lantern and the onion loop.",
+      "waypoints": [[2.4, -2.4], [3.4, -5.6], [3.5, -8.0], [2.5, -10.2]],
+      "lookAt": [-0.4, 2.2, -12.6],
+      "target": "blue"
+    },
+    {
+      "id": "route-2",
+      "purpose": "Elevated view over the scene. Walk left round the stake thicket to the bastion and climb both flights of steps to the upper tier beside the pagoda. Look back down over the mound, at eye height 4.2 m, to the gun carriage, the white burst, the thicket, the yellow terraces with their sails, and the white folds behind the painter, with the cannon lines running past like rails to the pagoda.",
+      "waypoints": [[-6.15, -5.3], [-6.15, -9.2], [-6.15, -13.5], [-5.0, -13.6]],
+      "lookAt": [2.0, 0.8, -7.0],
+      "target": "lookout"
+    }
+  ],
+  "sky_mode": "outdoor",
+  "map_note": "Route 1 is 11.6 m on the ground (the end is 0.02 m up). It passes 0.5 m clear of the carriage hull. Route 2 is 17.5 m and climbs 2.6 m on the two flights. Their walkable strip is x -6.6 to -5.7 because strata faces are blocked 0.3 m back from every rise over 0.45 m. Both routes were sampled every 5 cm against the built walk blocks, the relief footprints and the cliff rule, and stay walkable with 0.2 m to spare on either side. Both were walked from reset in Chrome with the W key, ending within 0.08 m of their final waypoints. Route 2 arrives with the eye at 4.2 m, and a jump was taken there. Behind the painter, the lilac plane (-0.1 m) and the yellow terraces on the right are walkable. The left black arcs and the middle charcoal ribbons can be walked under. The sun stands at (10, -28), 11.8 m up on its mast. The mountain relief stands 46 m out, beyond the plan."
+}

@@ -1,0 +1,38 @@
+{
+  "title": "Still Life with a Skull and a Writing Quill: Claesz's tabletop at visitor scale, as built",
+  "bounds": [-4.3, -6.85, 4.3, 3.8],
+  "painter": [0, 0],
+  "key": "Metres. +X right, -Z ahead toward the skull. The tabletop is the walkable ground: the still life is modelled at miniature visitor scale (about 8x life; the skull stands about 1.6 m high). Painter's eye 1.60 m over the boards, 28 degree vertical field, pitch -12 degrees, fitted to the book and papers' corners on the boards and the glass mouth's rim. Room 8.6 x 10.65 m (x -4.3 to 4.3, z -6.85 to 3.8), ceiling 5.4 m with three beams; the painted plaster wall with the PC monogram and 1628 is the back wall at z -6.85. The skull rests with its teeth on the papers at (0.52, -5.0); the roemer lies tipped against its cheek with the mouth at (0.97, 0.35, -3.37) open toward the painter's right. Light comes from a leaded window in the left wall (z -2.7 to 0.6, sill 1.15 m, head 4.7 m). Walking keeps 0.27 m from every solid and 0.32 m from the walls.",
+  "features": [
+    { "id": "skull", "label": "Human skull, no lower jaw: braincase with sutures, orbits, nasal aperture, cheekbones and free zygomatic arches, upper teeth (three lost) resting on the papers; parietal bosses, nuchal ridge and mastoids behind", "at": [0.52, -5.0], "radius": 1.05 },
+    { "id": "roemer", "label": "Tipped roemer: green-brown glass bowl with lip, hollow stem with 21 raspberry prunts, threaded foot; mouth open toward the painter's right", "at": [0.85, -3.95], "radius": 0.6 },
+    { "id": "book", "label": "Thick leather book, gilt page block toward the painter, rounded spine with five raised bands on its left end; the blue-grey pamphlet and curled leaves lie on it", "at": [0.13, -4.42], "radius": 0.95 },
+    { "id": "quill", "label": "Writing quill: bare shaft from the nib by the inkwell, white barbed vane lying across the book's front edge", "at": [0.0, -4.3], "radius": 0.9 },
+    { "id": "lamp", "label": "Glazed terracotta oil lamp on a stem and saucer: pinched spout with an ember and a thread of smoke, ring handle", "at": [-1.335, -6.0], "radius": 0.8 },
+    { "id": "inkwell", "label": "Pewter inkwell on its side with crenellated rim, its cap beside it and the cord", "at": [-0.45, -3.3], "radius": 0.35 },
+    { "id": "pen-case", "label": "Black leather pen case with pewter ferrule, lying on the boards at the left", "at": [-2.04, -4.67], "radius": 0.65 },
+    { "id": "dish", "label": "Low lead-glazed terracotta dish with a pouring lip (left study)", "at": [-3.05, -1.35], "radius": 0.5 },
+    { "id": "window", "label": "Leaded window of diamond quarries with mullion and transom in the left wall: the painting's light", "at": [-4.3, -1.05], "radius": 1.65 },
+    { "id": "closed-book", "label": "Closed leather book with banded spine on the boards by the left wall", "at": [-3.6, 0.75], "radius": 0.8 },
+    { "id": "candlestick", "label": "Pewter candlestick with drip pan and a snuffed tallow stub, right of the painter", "at": [3.15, -1.0], "radius": 0.38 },
+    { "id": "folio", "label": "Old folio stood on its tail, leaning on the panelling behind the painter, a folded letter on the boards in front", "at": [-0.9, 3.5], "radius": 0.85 }
+  ],
+  "routes": [
+    {
+      "id": "route-1-into-the-roemer",
+      "purpose": "Walk forward and right off the painter's line to stand 1.5 m off the glass's open mouth and look steeply down into the tipped roemer: the 14 mm wall and lip, the bowl's inside, and the book's gilt edge and leather board seen through the glass (about 2.9 m).",
+      "waypoints": [[0, 0], [0.9, -1.3], [1.9, -2.2]],
+      "lookAt": [0.97, 0.35, -3.37],
+      "target": "roemer"
+    },
+    {
+      "id": "route-2-behind-the-skull",
+      "purpose": "Go out along the right side of the table past the glass and the skull's turned cheek, into the back right corner by the painted wall, and look back over the back of the skull: the vault with its sagittal and lambdoid sutures, parietal boss and mastoid, the roemer's prunted stem and foot beyond, the lamp's saucer, stem and handle at the right, and the window and dish across the room (about 8.2 m).",
+      "waypoints": [[0, 0], [2.6, -1.5], [3.5, -3.6], [3.85, -6.45]],
+      "lookAt": [0.5, 0.75, -5.1],
+      "target": "skull"
+    }
+  ],
+  "sky_mode": "interior",
+  "map_note": "Everything named is solid. With body clearance included, the walk is closed by: the central group (skull, roemer, book, papers, quill, inkwell) x -0.2 to 1.8, z -6.1 to -3.1; the lamp with its saucer and the pen case x -2.8 to -0.4, z -6.5 to -3.7; the dish x -3.8 to -2.4, z -2.1 to -0.7; the closed book x -3.8 to -2.6, z 0.5 to 2.3; the candlestick x 2.8 to 3.8, z -1.5 to -0.5; the folio x -2.0 to 0.0, z 3.1 to 3.5. A 0.4 m aisle runs behind the skull along the painted wall (z -6.5 to -6.2) from x 0.0 to 3.98; the right side of the table (x 1.9 to 3.98) is open from the painter to the back wall. The letter is a flat sheet and can be walked over."
+}

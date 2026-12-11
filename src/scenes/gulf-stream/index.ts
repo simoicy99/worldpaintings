@@ -72,9 +72,10 @@ function build(a: AtelierContext): void {
     fin: sharks.finB,
     spout,
   };
+  // the first visible surface on the ray: the transom lip is fronted by its name board
+  const search: Record<string, THREE.Object3D> = { ...parts, bow: sloop.group };
   for (const an of ANCHORS) {
-    const parent = parts[an.id];
-    a.mark(an.id, parent, hitOn(a, parent, an.uv, an.depth));
+    a.mark(an.id, parts[an.id], hitOn(a, search[an.id], an.uv, an.depth));
   }
 }
 
@@ -105,6 +106,10 @@ const atelier = makeAtelier({
 export const createWorld: WorldFactory = async (scene) => {
   const world = await atelier(scene);
   const root = scene.getObjectByName(`atelier:${ID}`) ?? undefined;
+  // open water takes no crisp cast shadow: the sea keeps the painted light; the deck, the man and the
+  // flotsam still shadow one another
+  const catcher = root?.getObjectByName('atelier:ground-shadow');
+  if (catcher) catcher.visible = false;
   let studies: THREE.Texture[] = [];
   try {
     studies = await cleanStudies(root, ID);

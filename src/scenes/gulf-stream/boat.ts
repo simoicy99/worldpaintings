@@ -483,6 +483,43 @@ export function buildSloop(a: AtelierContext, cam: Cam): Sloop {
       const sd = 0.05 + f * 0.85;
       drape.push(at(sd, -hb(sd) - 0.02, rail(sd) - 0.05 - 0.35 * Math.sin(f * Math.PI)));
     }
+    // forward of the heap the torn sail lies spread flat over the far side of the foredeck (walkable
+    // canvas, folds a few centimetres high), its loose edge rolled
+    {
+      const NS = 14;
+      const NT = 8;
+      const pos: number[] = [];
+      const idx: number[] = [];
+      const edge: THREE.Vector3[] = [];
+      for (let i = 0; i <= NS; i++) {
+        const s = 1.0 + (0.95 * i) / NS;
+        const tOut = -hb(s) + 0.06;
+        const tIn = -0.28 - 0.1 * Math.sin((i / NS) * Math.PI);
+        for (let j = 0; j <= NT; j++) {
+          const t = tOut + ((tIn - tOut) * j) / NT;
+          const fold = 0.018 * Math.sin(s * 23 + t * 9) ** 2 + 0.01 * Math.sin(s * 41 - t * 17);
+          const p = at(s, t, deckY(s) + 0.012 + Math.max(0, fold));
+          pos.push(p.x, p.y, p.z);
+        }
+        edge.push(at(s, tIn, deckY(s) + 0.03));
+      }
+      for (let i = 0; i < NS; i++) {
+        for (let j = 0; j < NT; j++) {
+          const a0 = i * (NT + 1) + j;
+          idx.push(a0, a0 + NT + 1, a0 + 1, a0 + 1, a0 + NT + 1, a0 + NT + 2);
+        }
+      }
+      const cg = new THREE.BufferGeometry();
+      cg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+      cg.setIndex(idx);
+      faceUp(cg);
+      cg.computeVertexNormals();
+      tint(cg, (q) => new THREE.Color('#d4c8aa').multiplyScalar(0.8 + 0.25 * Math.sin(q.x * 13 + q.z * 5) ** 2));
+      mesh('sloop:sail-spread', cg, sailMat, group);
+      const rg = tube(edge, 0.03, 8);
+      tint(rg, '#cdbf9f');
+      mesh('sloop:sail-roll', rg, sailMat, group);
+    }
     const dg = tube(drape, 0.12, 8, 0.03);
     tint(dg, '#cfc3a5');
     mesh('sloop:sail-drape', dg, sailMat, group);
