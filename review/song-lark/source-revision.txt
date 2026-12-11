@@ -1,0 +1,7 @@
+world: song-lark
+manifest revision: 3f2ad5b37633417265f935cbfd1eda2a447a0383
+capture git head: 3f2ad5b37633417265f935cbfd1eda2a447a0383
+capture dirty paths: 0
+capture finished: 2026-12-11T08:49:48+00:00
+plan sha256: 962db0b7fe7a0619b429b26e2fcb35adc67fa1a6a43708fe5d599e32fae649aa
+validation: validation.json passed
