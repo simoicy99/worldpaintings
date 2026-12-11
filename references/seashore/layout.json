@@ -1,0 +1,49 @@
+{
+  "title": "By the Seashore — terrace above the beach, as built",
+  "bounds": [-4, -10, 4.6, 13],
+  "painter": [0, 0],
+  "key": "Soft daylight from the landward side behind the painter's left shoulder (toward [-0.42, 0.8, 0.45]), as on the sitter's face and jabot; shadows fall ahead and to the right, toward the sea. Six shade trees keep the painter's place and the promenade in broken shade.",
+  "features": [
+    { "id": "sitter", "label": "Sitter in the wicker armchair (seat centre; chair 0.59 m wide, turned 8° toward the painter)", "at": [0.11, -1.57], "radius": 0.45 },
+    { "id": "skirt", "label": "Skirt hem and shoes in front of the chair", "at": [0.61, -1.48], "radius": 0.27 },
+    { "id": "hat", "label": "Anchor: top of the bonnet frill (1.31 m up)", "at": [-0.06, -1.53] },
+    { "id": "eye", "label": "Anchor: near eye (1.13 m up)", "at": [-0.1, -1.51] },
+    { "id": "hand", "label": "Anchor: hand on the lace work (0.60 m up)", "at": [0.25, -1.54] },
+    { "id": "chair-rail", "label": "Anchor: bend of the near arm on the back post (0.71 m up)", "at": [-0.18, -1.3] },
+    { "id": "sail", "label": "Anchor: right-hand sail, 421 m out at [89, -421]; pin set on its bearing at the edge of the plan", "at": [2.07, -9.8] },
+    { "id": "red-plant", "label": "Red-leaved plant with grass at its foot", "at": [-1.05, -3.15], "radius": 0.38 },
+    { "id": "pale-shrubs", "label": "Pale shrubs and grasses, about 1 m high", "at": [-2.3, -6.9], "radius": 1.25 },
+    { "id": "tall-shrubs", "label": "Tall shrubs closing the left of the canvas", "at": [-2.4, -9.4], "radius": 1.9 },
+    { "id": "terrace-edge", "label": "Terrace edge: grass bank falling 3 m to the beach (edge runs from [-1, -7.9] through [1.8, -5.45] and [3.35, -1.5] to [3.4, 4])", "at": [1.0, -6.2] },
+    { "id": "lookout", "label": "Lookout at the terrace edge (end of walk 2)", "at": [0.9, -5.3] },
+    { "id": "wall", "label": "Landward stone wall, 1.45 m, flowering shrubs on top (x = -3.05, z = -7.4 to 12.5)", "at": [-3.05, 2.5] },
+    { "id": "bench", "label": "Wicker bench, 1.24 m wide, facing the sea", "at": [-1.55, 2.7], "radius": 0.7 },
+    { "id": "parapet", "label": "Seaward parapet with six piers (x = 2.98, z = 1.4 to 12.2)", "at": [2.98, 3.5] },
+    { "id": "beach-steps", "label": "Opening in the parapet with steps down toward the beach", "at": [3.1, 6.35], "radius": 0.6 },
+    { "id": "tree-bank", "label": "Shade tree by the bank, 7.4 m", "at": [-2.25, -4.3], "radius": 0.3 },
+    { "id": "tree-painter", "label": "Shade tree over the painter, 8.2 m", "at": [-2.2, 1.3], "radius": 0.3 },
+    { "id": "tree-edge", "label": "Shade tree at the terrace edge, 5.8 m", "at": [2.75, -2.7], "radius": 0.3 },
+    { "id": "tree-avenue-1", "label": "Avenue tree, landward, 7.6 m", "at": [-2.05, 6.4], "radius": 0.3 },
+    { "id": "tree-avenue-2", "label": "Avenue tree, seaward, 6.6 m", "at": [2.3, 4.2], "radius": 0.3 },
+    { "id": "tree-avenue-3", "label": "Avenue tree, far, 7.2 m", "at": [2.2, 9.6], "radius": 0.3 },
+    { "id": "promenade", "label": "Promenade back from the painter's place (1.7 m wide)", "at": [0.2, 6] }
+  ],
+  "routes": [
+    {
+      "id": "portrait-at-the-knee",
+      "purpose": "Close detail and three-quarter portrait: step right and forward round the near arm of the chair to stand on the seaward side in front of the sitter's knees, 1.4 m from her, and turn back to her.",
+      "waypoints": [[0, 0], [0.75, -0.3], [1.3, -0.75], [1.5, -1.25]],
+      "lookAt": [0.0, 0.95, -1.55],
+      "target": "sitter", "notes": "The sitter from her own front: face in three-quarter view with the curls and bonnet ribbon on its far side, jabot, both hands and the needle on the lace work, the chair's far arm and arches, the wall and shrubs behind her."
+    },
+    {
+      "id": "round-the-chair-to-the-terrace-edge",
+      "purpose": "Reverse view in context: pass on the landward side behind the chair back, between it and the red-leaved plant, walk out to the edge of the terrace above the beach and turn round.",
+      "waypoints": [[0, 0], [-0.8, -0.7], [-1.0, -1.8], [-0.4, -2.75], [0.4, -4.2], [0.9, -5.3]],
+      "lookAt": [0.1, 0.9, -1.55],
+      "target": "sitter", "notes": "The sitter and armchair from the seaward side and behind: woven chair back, back of the bonnet and hair, skirt to the ground, with the painter's place, the wicker bench, the stone wall and the avenue of shade trees beyond."
+    }
+  ],
+  "sky_mode": "outdoor",
+  "map_note": "Painter at the origin, +X right (seaward), -Z ahead. Camera: eye 1.30 m, vertical lens 44°, pitch -13.4°. Walk 1 is 2.1 m, walk 2 is 6.2 m; both were checked against the scene's own collision at 4 cm steps. The walk is closed by the terrace edge (0.35 m short of it), the landward wall and a 13 m radius. Off the plan: the sea 3 m below the terrace, the blue cliff about 60 m ahead at x = -7 to 2, and three boats 300 to 420 m out."
+}

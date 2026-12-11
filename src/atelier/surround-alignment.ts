@@ -62,6 +62,10 @@ const ALIGN: Readonly<Record<string, Alignment>> = {
   // original horizon v .765 → p .633; the generated low green tree line sits at y ≈ .63 (sky/tree edge .60–.64)
   // (the cathedral and sky masking is handled separately)
   salisbury: { v: [[0.633, 0.63]] },
+  // sea horizon / headland base museum v .205 → p .311, generated .206 (the generated plate holds the coast
+  // ~.10 higher than the canvas, a second horizon above the painted one); cliff face's right edge at the
+  // horizon museum u .52 → p .510, generated .50
+  seashore: { u: [[0.51, 0.50]], v: [[0.311, 0.206]] },
   // far tree line base museum v .475 → p .49, generated .465
   'snap-the-whip': { v: [[0.49, 0.465]] },
   // sea horizon museum v .70 → p .571, generated .55
