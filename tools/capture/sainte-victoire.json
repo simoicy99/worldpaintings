@@ -1,0 +1,189 @@
+{
+  "_generated_by": "tools/atelier_plan.py",
+  "_about": "Generated from references/sainte-victoire/layout.json. Routes use walk_to and face_toward: closed-loop real keyboard and pointer input, never a teleport. Run with --size native for the painting's own pixel size. Mobile pad vectors are aimed at the artist-marked first waypoint and are unverified until the capture run reads the camera. ",
+  "world": "sainte-victoire",
+  "original": "public/art/sainte-victoire/original.jpg",
+  "anchors": "references/sainte-victoire/anchors.json",
+  "sky_mode": "outdoor",
+  "comparison_title": "Mont Sainte-Victoire and the Viaduct of the Arc River Valley",
+  "settle_ms": 700,
+  "limits": {
+    "max_route_seconds": 40,
+    "max_walk_video_seconds": 80,
+    "max_mobile_video_seconds": 40,
+    "obstruction_ratio": 0.35
+  },
+  "directions": [
+    {
+      "view": "front",
+      "yaw_offset": 0,
+      "pitch": "start"
+    },
+    {
+      "view": "left",
+      "yaw_offset": 90,
+      "pitch": "start"
+    },
+    {
+      "view": "right",
+      "yaw_offset": -90,
+      "pitch": "start"
+    },
+    {
+      "view": "back",
+      "yaw_offset": 180,
+      "pitch": "start"
+    },
+    {
+      "view": "up",
+      "yaw_offset": 0,
+      "pitch": 62
+    },
+    {
+      "view": "zenith",
+      "yaw_offset": 0,
+      "pitch": 84
+    }
+  ],
+  "routes": [
+    {
+      "id": "route-1-down-to-the-pine",
+      "purpose": "Close detail: take the footpath down the steep right-hand slope, 5.1 m below the lip, and stop under the central pine to look up its forked trunk into the separate needle masses, with the hanging bough overhead.",
+      "target": "central-pine",
+      "start_xz": [
+        0,
+        0
+      ],
+      "end_region": {
+        "centre": [
+          4.4,
+          -12.4
+        ],
+        "radius": 0.6
+      },
+      "steps": [
+        {
+          "walk_to": [
+            2.0,
+            -4.0
+          ]
+        },
+        {
+          "walk_to": [
+            3.2,
+            -8.5
+          ]
+        },
+        {
+          "walk_to": [
+            4.4,
+            -12.4
+          ]
+        },
+        {
+          "face_toward": [
+            -0.2,
+            0.0,
+            -16.0
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "down-to-the-pine-view"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "route-2-up-to-the-belvedere",
+      "purpose": "View over the subject: turn away from the valley, climb the eight stone steps onto the walled belvedere behind and to the right, pass the easel and look back over the parapet at the pines, the viaduct and the mountain from 2.25 m higher.",
+      "target": "central-pine",
+      "start_xz": [
+        0,
+        0
+      ],
+      "end_region": {
+        "centre": [
+          8.3,
+          6.7
+        ],
+        "radius": 0.6
+      },
+      "steps": [
+        {
+          "walk_to": [
+            1.2,
+            5.6
+          ]
+        },
+        {
+          "walk_to": [
+            1.9,
+            7.5
+          ]
+        },
+        {
+          "walk_to": [
+            5.4,
+            7.5
+          ]
+        },
+        {
+          "walk_to": [
+            7.4,
+            8.1
+          ]
+        },
+        {
+          "walk_to": [
+            8.3,
+            6.7
+          ]
+        },
+        {
+          "face_toward": [
+            -0.5,
+            2.4,
+            -16.0
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "up-to-the-belvedere-view"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    }
+  ],
+  "mobile": {
+    "viewport": [
+      390,
+      844
+    ],
+    "device_scale_factor": 3,
+    "screenshot_scale": "device",
+    "joystick_vector": [
+      0.38,
+      -0.76
+    ],
+    "joystick_ms": 964,
+    "drag_px": [
+      -140,
+      0
+    ],
+    "drag_ms": 700,
+    "together_vector": [
+      0.02,
+      -0.849
+    ],
+    "together_ms": 789
+  }
+}
