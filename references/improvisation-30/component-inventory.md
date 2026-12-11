@@ -48,6 +48,24 @@ The study shows white folded shapes, a lilac plane and charcoal ribbons over an 
 - 3 charcoal ribbons sweep across, grounded at both ends and high enough in the middle to walk under.
 - Far scenery: the back study.
 
+## Lateral sky (`skies.ts`)
+
+Off the axis the cleaned front plate fills the 52° field, so its canvas edges fall on the painter rays through image
+u≈0 and u≈1 and read as the two hard sides of a rectangle floating on the dome; the side studies are read with a
+triangle-wave wrap, which mirrors the plate's own warm upper sky left↔right as a bilaterally twinned red/yellow sky.
+`buildSkies` adds independently composed painterly brushwork that stands at 42–58 m (behind every form, in front of the
+dome), high in the sky, carrying only its own colour (paint 0, no projected plate), blocking nothing.
+- **Edge veils.** Clusters of big tapered strokes straddle each frame-edge ray, their soft brush sides feathering the
+  seam into the side sky. The two sides are not twins: the left (u≈0) is cool and crowded (four strokes — blue, teal,
+  green, turquoise); the right (u≈1) is warm-violet and sparse (three — magenta, lilac, lantern), bolder and more diagonal.
+- **Lateral far sweeps.** Four broad flat sweeps out over the side sky beyond the canvas (left cool and high, right warm
+  and lower, at different angles) overlay the mirror so no twinned sky stands.
+- **Cloud notes.** Six wide thin flakes scattered asymmetrically across the upper sky, each its own colour, kept clear of
+  the pagoda's pale back and the mountain crest.
+
+The central front registration stays crisp, the rich paint on the arch edges and the rounded pale backs is untouched, and
+the sculptures, the five anchors and the three routes are unaffected (all of this is non-blocking sky).
+
 ## Anchors
 
 | id | u, v | Attached to |
@@ -60,7 +78,7 @@ The study shows white folded shapes, a lilac plane and charcoal ribbons over an 
 
 ## As built (reconciled)
 
-Code is in `src/scenes/improvisation-30/` (`traces.ts`, `front.ts`, `around.ts`, `plan.ts`, `forms.ts`, `studio.ts`, `index.ts`). The build has 311 meshes and about 217k triangles.
+Code is in `src/scenes/improvisation-30/` (`traces.ts`, `front.ts`, `around.ts`, `skies.ts`, `plan.ts`, `forms.ts`, `studio.ts`, `index.ts`). The front, left, right and back masses are about 311 meshes and 217k triangles; `skies.ts` adds 13 non-blocking sky meshes (7 brush sweeps and 6 cloud flakes).
 
 - **Traces.** Outlines were read off a uniform 2 % grid laid over `original.jpg`. They were then checked by overlaying them on the original. Two first readings were off (the mound's right tip by 0.06 in u, the carriage by 0.02) and were re-traced.
 - **Front masses.** There are 18 traced reliefs:

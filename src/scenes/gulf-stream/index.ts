@@ -7,6 +7,7 @@ import { buildSpout, cleanStudies, SPOUT_DEPTH } from './far';
 import { buildFlotsam } from './flotsam';
 import { paintToward } from './geo';
 import { buildMan } from './man';
+import { buildSea } from './sea';
 import { buildSharks } from './sharks';
 import { bounded, settleBoarding, state, walkHeight } from './walk';
 
@@ -62,6 +63,8 @@ function build(a: AtelierContext): void {
   const sharks = buildSharks(a);
   buildFlotsam(a, cam);
   const spout = buildSpout(a);
+  // the open sea's own rolling surface, laid over the near and middle water all round the painter
+  buildSea(a);
 
   paintToward(a.scene, a.eye);
 

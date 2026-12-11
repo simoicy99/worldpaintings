@@ -11,6 +11,22 @@ painted far field or inferred, reconciled with the build in `src/scenes/gulf-str
 - The atelier terrain is the open sea itself (long 30 m swell plus chop); the painter stands 1.6 m above a raft on its crest.
 - All five landmarks are hit on real geometry by the painter's rays; the capture measured them at 0.0 to 0.1 painting pixels.
 
+## Sea surface (scene-local overlay, `sea.ts`)
+The shared shell lays the near ground as a small flat disc of the floor colour and hands straight to the painted
+far-field sea, so stepped forward and off the axis the handover read as an unmoving teal floor under broken whitecaps,
+and on axis the original's right frame edge cut the sea horizon. `buildSea` lays a source-independent rolling water skin
+(a 95 m polar disc, finer near the painter, following the real swell height `sea(x,z)`) over the near and middle sea all
+round, so the flat floor is never seen and the near/far transition is gradual and continuous in every direction.
+- Its own fragment shader (an extension of the kit material, `customProgramCacheKey 'gulf-stream-sea'`): broad swell of
+  several wavelengths; turquoise (`#2f8f83`) rolling up the ridges over deep green-teal troughs (`#0f3a3c`); white foam
+  (`#dde7df`) on the high crests and along long irregular slanted wakes; a Lambert term from the picture's light.
+- Atmospheric fade (`uSeaFade` 26→94 m): with distance the waves shrink, the foam thins and the colour drifts to a muted
+  grey-teal horizon tone (`#4f6b69`); its alpha melts to zero over the last ~32 m so it hands over to Homer's painted sea
+  without a seam.
+- It reads nothing from the original and blocks nothing. Transparent, `renderOrder -1` with a slight polygon offset so it
+  sits just proud of the shell's near disc and under the modelled volumes. The sloop, man, sharks, raft and flotsam keep
+  their painter-projected paint and float over it exactly as before; access and the jump across the spar bridge are unchanged.
+
 ## Front (museum crop)
 | item | count | as built |
 |---|---|---|

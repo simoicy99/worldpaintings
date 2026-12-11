@@ -3,6 +3,7 @@ import type { WorldFactory } from '../../world';
 import { buildBack, buildLeft, buildRight } from './around';
 import { buildFront } from './front';
 import { bounded, terrain, walkHeight } from './plan';
+import { buildSkies } from './skies';
 import { Studio } from './studio';
 
 /**
@@ -46,6 +47,7 @@ const spec: AtelierSpec = {
     buildLeft(s);
     buildRight(s);
     buildBack(s);
+    buildSkies(s);
     for (const id of ['blue', 'sun', 'red', 'wheel', 'white'] as const) a.mark(id, marks[id].parent, marks[id].at);
   },
 };
