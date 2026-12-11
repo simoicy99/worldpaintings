@@ -1250,9 +1250,1013 @@
         "after_landing_scene_mean_diff_0_255": 0.0
       },
       "status": "passed"
+    },
+    "harvesters": {
+      "keyboard": {
+        "height_samples_m": [
+          0.0,
+          0.2542,
+          0.4389,
+          0.5539,
+          0.5992,
+          0.5749,
+          0.481,
+          0.3175,
+          0.0843,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apex_m": 0.5992,
+        "airborne_while_walking_m": 0.5977,
+        "walked_m": 0.5184,
+        "ground_at_landing_m": -0.1329,
+        "mid_after_second_press_m": 0.5992,
+        "reset_midair": true
+      },
+      "touch": {
+        "viewport": [
+          390,
+          844
+        ],
+        "jump_button_css": {
+          "x": 155.109375,
+          "y": 744.453125,
+          "width": 66.296875,
+          "height": 66.296875
+        },
+        "airborne_scene_mean_diff_0_255": 24.342,
+        "after_landing_scene_mean_diff_0_255": 0.0
+      },
+      "status": "passed"
+    },
+    "toledo": {
+      "keyboard": {
+        "height_samples_m": [
+          0.0,
+          0.2542,
+          0.4389,
+          0.5539,
+          0.5992,
+          0.5749,
+          0.481,
+          0.3175,
+          0.0843,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apex_m": 0.5992,
+        "airborne_while_walking_m": 0.5539,
+        "walked_m": 0.5184,
+        "ground_at_landing_m": 0,
+        "mid_after_second_press_m": 0.5992,
+        "reset_midair": true
+      },
+      "touch": {
+        "viewport": [
+          390,
+          844
+        ],
+        "jump_button_css": {
+          "x": 155.109375,
+          "y": 744.453125,
+          "width": 66.296875,
+          "height": 66.296875
+        },
+        "airborne_scene_mean_diff_0_255": 2.683,
+        "after_landing_scene_mean_diff_0_255": 0.0
+      },
+      "status": "passed"
+    },
+    "delaware-crossing": {
+      "keyboard": {
+        "height_samples_m": [
+          0.0,
+          0.2542,
+          0.4389,
+          0.5539,
+          0.5992,
+          0.5749,
+          0.481,
+          0.3175,
+          0.0843,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apex_m": 0.5992,
+        "airborne_while_walking_m": 0.5539,
+        "walked_m": 0.5184,
+        "ground_at_landing_m": 0.12,
+        "mid_after_second_press_m": 0.5992,
+        "reset_midair": true
+      },
+      "touch": {
+        "viewport": [
+          390,
+          844
+        ],
+        "jump_button_css": {
+          "x": 155.109375,
+          "y": 744.453125,
+          "width": 66.296875,
+          "height": 66.296875
+        },
+        "airborne_scene_mean_diff_0_255": 15.907,
+        "after_landing_scene_mean_diff_0_255": 0.0
+      },
+      "status": "passed"
+    },
+    "socrates": {
+      "keyboard": {
+        "height_samples_m": [
+          0.0,
+          0.2542,
+          0.4389,
+          0.5539,
+          0.5992,
+          0.5749,
+          0.481,
+          0.3175,
+          0.0843,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apex_m": 0.5992,
+        "airborne_while_walking_m": 0.5539,
+        "walked_m": 0.5184,
+        "ground_at_landing_m": 0,
+        "mid_after_second_press_m": 0.5992,
+        "reset_midair": true
+      },
+      "touch": {
+        "viewport": [
+          390,
+          844
+        ],
+        "jump_button_css": {
+          "x": 155.109375,
+          "y": 744.453125,
+          "width": 66.296875,
+          "height": 66.296875
+        },
+        "airborne_scene_mean_diff_0_255": 15.844,
+        "after_landing_scene_mean_diff_0_255": 0.0
+      },
+      "status": "passed"
+    },
+    "madame-x": {
+      "keyboard": {
+        "height_samples_m": [
+          0.0,
+          0.2542,
+          0.4389,
+          0.5539,
+          0.5992,
+          0.5749,
+          0.481,
+          0.3175,
+          0.0843,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apex_m": 0.5992,
+        "airborne_while_walking_m": 0.5539,
+        "walked_m": 0.5184,
+        "ground_at_landing_m": 0,
+        "mid_after_second_press_m": 0.5992,
+        "reset_midair": true
+      },
+      "touch": {
+        "viewport": [
+          390,
+          844
+        ],
+        "jump_button_css": {
+          "x": 155.109375,
+          "y": 744.453125,
+          "width": 66.296875,
+          "height": 66.296875
+        },
+        "airborne_scene_mean_diff_0_255": 35.782,
+        "after_landing_scene_mean_diff_0_255": 0.0
+      },
+      "status": "passed"
+    },
+    "card-players": {
+      "keyboard": {
+        "height_samples_m": [
+          0.0,
+          0.2542,
+          0.4389,
+          0.5539,
+          0.5992,
+          0.5749,
+          0.481,
+          0.3175,
+          0.0843,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apex_m": 0.5992,
+        "airborne_while_walking_m": 0.5539,
+        "walked_m": 0.5184,
+        "ground_at_landing_m": 0,
+        "mid_after_second_press_m": 0.5992,
+        "reset_midair": true
+      },
+      "touch": {
+        "viewport": [
+          390,
+          844
+        ],
+        "jump_button_css": {
+          "x": 155.109375,
+          "y": 744.453125,
+          "width": 66.296875,
+          "height": 66.296875
+        },
+        "airborne_scene_mean_diff_0_255": 38.859,
+        "after_landing_scene_mean_diff_0_255": 0.0
+      },
+      "status": "passed"
+    },
+    "horse-fair": {
+      "keyboard": {
+        "height_samples_m": [
+          0.0,
+          0.2542,
+          0.4389,
+          0.5539,
+          0.5992,
+          0.5749,
+          0.481,
+          0.3175,
+          0.0843,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apex_m": 0.5992,
+        "airborne_while_walking_m": 0.5539,
+        "walked_m": 0.5184,
+        "ground_at_landing_m": 0,
+        "mid_after_second_press_m": 0.5992,
+        "reset_midair": true
+      },
+      "touch": {
+        "viewport": [
+          390,
+          844
+        ],
+        "jump_button_css": {
+          "x": 155.109375,
+          "y": 744.453125,
+          "width": 66.296875,
+          "height": 66.296875
+        },
+        "airborne_scene_mean_diff_0_255": 16.39,
+        "after_landing_scene_mean_diff_0_255": 0.0
+      },
+      "status": "passed"
+    },
+    "circus-sideshow": {
+      "keyboard": {
+        "height_samples_m": [
+          0.0,
+          0.2542,
+          0.4389,
+          0.5539,
+          0.5992,
+          0.5749,
+          0.481,
+          0.3175,
+          0.0843,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apex_m": 0.5992,
+        "airborne_while_walking_m": 0.5539,
+        "walked_m": 0.5184,
+        "ground_at_landing_m": 0,
+        "mid_after_second_press_m": 0.5992,
+        "reset_midair": true
+      },
+      "touch": {
+        "viewport": [
+          390,
+          844
+        ],
+        "jump_button_css": {
+          "x": 155.109375,
+          "y": 744.453125,
+          "width": 66.296875,
+          "height": 66.296875
+        },
+        "airborne_scene_mean_diff_0_255": 25.793,
+        "after_landing_scene_mean_diff_0_255": 0.0
+      },
+      "status": "passed"
+    },
+    "oude-kerk": {
+      "keyboard": {
+        "height_samples_m": [
+          0.0,
+          0.2542,
+          0.4389,
+          0.5539,
+          0.5992,
+          0.5749,
+          0.481,
+          0.3175,
+          0.0843,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apex_m": 0.5992,
+        "airborne_while_walking_m": 0.5539,
+        "walked_m": 0.5184,
+        "ground_at_landing_m": 0,
+        "mid_after_second_press_m": 0.5992,
+        "reset_midair": true
+      },
+      "touch": {
+        "viewport": [
+          390,
+          844
+        ],
+        "jump_button_css": {
+          "x": 155.109375,
+          "y": 744.453125,
+          "width": 66.296875,
+          "height": 66.296875
+        },
+        "airborne_scene_mean_diff_0_255": 15.614,
+        "after_landing_scene_mean_diff_0_255": 0.0
+      },
+      "status": "passed"
+    },
+    "island-dead": {
+      "keyboard": {
+        "height_samples_m": [
+          0.0,
+          0.2542,
+          0.4389,
+          0.5539,
+          0.5992,
+          0.5749,
+          0.481,
+          0.3175,
+          0.0843,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apex_m": 0.5992,
+        "airborne_while_walking_m": 0.5539,
+        "walked_m": 0.5184,
+        "ground_at_landing_m": 0.4,
+        "mid_after_second_press_m": 0.5992,
+        "reset_midair": true
+      },
+      "touch": {
+        "viewport": [
+          390,
+          844
+        ],
+        "jump_button_css": {
+          "x": 155.109375,
+          "y": 744.453125,
+          "width": 66.296875,
+          "height": 66.296875
+        },
+        "airborne_scene_mean_diff_0_255": 3.289,
+        "after_landing_scene_mean_diff_0_255": 0.0
+      },
+      "status": "passed"
+    },
+    "basket-apples": {
+      "keyboard": {
+        "height_samples_m": [
+          0.0,
+          0.2542,
+          0.4389,
+          0.5539,
+          0.5992,
+          0.5749,
+          0.481,
+          0.3175,
+          0.0843,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apex_m": 0.5992,
+        "airborne_while_walking_m": 0.5539,
+        "walked_m": 0.5184,
+        "ground_at_landing_m": 0,
+        "mid_after_second_press_m": 0.5992,
+        "reset_midair": true
+      },
+      "touch": {
+        "viewport": [
+          390,
+          844
+        ],
+        "jump_button_css": {
+          "x": 155.109375,
+          "y": 744.453125,
+          "width": 66.296875,
+          "height": 66.296875
+        },
+        "airborne_scene_mean_diff_0_255": 28.203,
+        "after_landing_scene_mean_diff_0_255": 0.0
+      },
+      "status": "passed"
+    },
+    "song-lark": {
+      "keyboard": {
+        "height_samples_m": [
+          0.0,
+          0.2542,
+          0.4389,
+          0.5539,
+          0.5992,
+          0.5749,
+          0.481,
+          0.3175,
+          0.0843,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apex_m": 0.5992,
+        "airborne_while_walking_m": 0.5539,
+        "walked_m": 0.5184,
+        "ground_at_landing_m": 0,
+        "mid_after_second_press_m": 0.5992,
+        "reset_midair": true
+      },
+      "touch": {
+        "viewport": [
+          390,
+          844
+        ],
+        "jump_button_css": {
+          "x": 155.109375,
+          "y": 744.453125,
+          "width": 66.296875,
+          "height": 66.296875
+        },
+        "airborne_scene_mean_diff_0_255": 14.218,
+        "after_landing_scene_mean_diff_0_255": 0.0
+      },
+      "status": "passed"
+    },
+    "eight-bridges": {
+      "keyboard": {
+        "height_samples_m": [
+          0.0,
+          0.2542,
+          0.4389,
+          0.5539,
+          0.5992,
+          0.5749,
+          0.481,
+          0.3175,
+          0.0843,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apex_m": 0.5992,
+        "airborne_while_walking_m": 0.5539,
+        "walked_m": 0.5184,
+        "ground_at_landing_m": 2,
+        "mid_after_second_press_m": 0.5992,
+        "reset_midair": true
+      },
+      "touch": {
+        "viewport": [
+          390,
+          844
+        ],
+        "jump_button_css": {
+          "x": 155.109375,
+          "y": 744.453125,
+          "width": 66.296875,
+          "height": 66.296875
+        },
+        "airborne_scene_mean_diff_0_255": 41.297,
+        "after_landing_scene_mean_diff_0_255": 0.0
+      },
+      "status": "passed"
+    },
+    "gulf-stream": {
+      "keyboard": {
+        "height_samples_m": [
+          0.0,
+          0.2542,
+          0.4389,
+          0.5539,
+          0.5992,
+          0.5749,
+          0.481,
+          0.3175,
+          0.0843,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apex_m": 0.5992,
+        "airborne_while_walking_m": 0.5539,
+        "walked_m": 0.5184,
+        "ground_at_landing_m": 1.157,
+        "mid_after_second_press_m": 0.5992,
+        "reset_midair": true
+      },
+      "touch": {
+        "viewport": [
+          390,
+          844
+        ],
+        "jump_button_css": {
+          "x": 155.109375,
+          "y": 744.453125,
+          "width": 66.296875,
+          "height": 66.296875
+        },
+        "airborne_scene_mean_diff_0_255": 11.26,
+        "after_landing_scene_mean_diff_0_255": 0.0
+      },
+      "status": "passed"
+    },
+    "improvisation-30": {
+      "keyboard": {
+        "height_samples_m": [
+          0.0,
+          0.2542,
+          0.4389,
+          0.5539,
+          0.5992,
+          0.5749,
+          0.481,
+          0.3175,
+          0.0843,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apex_m": 0.5992,
+        "airborne_while_walking_m": 0.5529,
+        "walked_m": 0.5184,
+        "ground_at_landing_m": 0.0022,
+        "mid_after_second_press_m": 0.5992,
+        "reset_midair": true
+      },
+      "touch": {
+        "viewport": [
+          390,
+          844
+        ],
+        "jump_button_css": {
+          "x": 155.109375,
+          "y": 744.453125,
+          "width": 66.296875,
+          "height": 66.296875
+        },
+        "airborne_scene_mean_diff_0_255": 21.886,
+        "after_landing_scene_mean_diff_0_255": 0.0
+      },
+      "status": "passed"
+    },
+    "moulin-rouge": {
+      "keyboard": {
+        "height_samples_m": [
+          0.0,
+          0.2542,
+          0.4389,
+          0.5539,
+          0.5992,
+          0.5749,
+          0.481,
+          0.3175,
+          0.0843,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apex_m": 0.5992,
+        "airborne_while_walking_m": 0.5539,
+        "walked_m": 0.3456,
+        "ground_at_landing_m": 0,
+        "mid_after_second_press_m": 0.5992,
+        "reset_midair": true
+      },
+      "touch": {
+        "viewport": [
+          390,
+          844
+        ],
+        "jump_button_css": {
+          "x": 155.109375,
+          "y": 744.453125,
+          "width": 66.296875,
+          "height": 66.296875
+        },
+        "airborne_scene_mean_diff_0_255": 23.437,
+        "after_landing_scene_mean_diff_0_255": 0.0
+      },
+      "status": "passed"
+    },
+    "flowering-orchard": {
+      "keyboard": {
+        "height_samples_m": [
+          0.0,
+          0.2542,
+          0.4389,
+          0.5539,
+          0.5992,
+          0.5749,
+          0.481,
+          0.3175,
+          0.0843,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apex_m": 0.5992,
+        "airborne_while_walking_m": 0.5539,
+        "walked_m": 0.5184,
+        "ground_at_landing_m": 0,
+        "mid_after_second_press_m": 0.5992,
+        "reset_midair": true
+      },
+      "touch": {
+        "viewport": [
+          390,
+          844
+        ],
+        "jump_button_css": {
+          "x": 155.109375,
+          "y": 744.453125,
+          "width": 66.296875,
+          "height": 66.296875
+        },
+        "airborne_scene_mean_diff_0_255": 32.274,
+        "after_landing_scene_mean_diff_0_255": 0.0
+      },
+      "status": "passed"
+    },
+    "vanitas": {
+      "keyboard": {
+        "height_samples_m": [
+          0.0,
+          0.2542,
+          0.4389,
+          0.5539,
+          0.5992,
+          0.5749,
+          0.481,
+          0.3175,
+          0.0843,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apex_m": 0.5992,
+        "airborne_while_walking_m": 0.5539,
+        "walked_m": 0.5184,
+        "ground_at_landing_m": 0,
+        "mid_after_second_press_m": 0.5992,
+        "reset_midair": true
+      },
+      "touch": {
+        "viewport": [
+          390,
+          844
+        ],
+        "jump_button_css": {
+          "x": 155.109375,
+          "y": 744.453125,
+          "width": 66.296875,
+          "height": 66.296875
+        },
+        "airborne_scene_mean_diff_0_255": 20.27,
+        "after_landing_scene_mean_diff_0_255": 0.0
+      },
+      "status": "passed"
+    },
+    "prayer-mosque": {
+      "keyboard": {
+        "height_samples_m": [
+          0.0,
+          0.2542,
+          0.4389,
+          0.5539,
+          0.5992,
+          0.5749,
+          0.481,
+          0.3175,
+          0.0843,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apex_m": 0.5992,
+        "airborne_while_walking_m": 0.5539,
+        "walked_m": 0.5184,
+        "ground_at_landing_m": 0,
+        "mid_after_second_press_m": 0.5992,
+        "reset_midair": true
+      },
+      "touch": {
+        "viewport": [
+          390,
+          844
+        ],
+        "jump_button_css": {
+          "x": 155.109375,
+          "y": 744.453125,
+          "width": 66.296875,
+          "height": 66.296875
+        },
+        "airborne_scene_mean_diff_0_255": 25.852,
+        "after_landing_scene_mean_diff_0_255": 0.0
+      },
+      "status": "passed"
+    },
+    "govardhan": {
+      "keyboard": {
+        "height_samples_m": [
+          0.0,
+          0.2542,
+          0.4389,
+          0.5539,
+          0.5992,
+          0.5749,
+          0.481,
+          0.3175,
+          0.0843,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "apex_m": 0.5992,
+        "airborne_while_walking_m": 0.5539,
+        "walked_m": 0.5184,
+        "ground_at_landing_m": 0,
+        "mid_after_second_press_m": 0.5992,
+        "reset_midair": true
+      },
+      "touch": {
+        "viewport": [
+          390,
+          844
+        ],
+        "jump_button_css": {
+          "x": 155.109375,
+          "y": 744.453125,
+          "width": 66.296875,
+          "height": 66.296875
+        },
+        "airborne_scene_mean_diff_0_255": 24.539,
+        "after_landing_scene_mean_diff_0_255": 0.0
+      },
+      "status": "passed"
     }
   },
   "errors": [],
   "desktop_method": "Real keyboard events with reproducible browser animation frames. Height measured above ground using actual viewer position.",
-  "mobile_method": "Chrome iPhone touch emulation, true touch tap on the public jump button; scene-only images sampled before, while airborne and after landing."
+  "mobile_method": "Chrome iPhone touch emulation, true touch tap on the public jump button; scene-only images sampled before, while airborne and after landing.",
+  "retried_after_navigation_timeout": {
+    "grande-jatte": "Page.goto: net::ERR_NETWORK_IO_SUSPENDED at https://simoicy99.github.io/worldpaintings/?world=grande-jatte\nCall log:\n  - navigating to \"https://simoicy99.github.io/worldpaintings/?world=grande-jatte\", waiting until \"networkidle\"\n",
+    "dutch-arbor": "Page.goto: Timeout 55000ms exceeded.\nCall log:\n  - navigating to \"https://simoicy99.github.io/worldpaintings/?world=dutch-arbor&review=1\", waiting until \"networkidle\"\n"
+  }
 }
