@@ -125,10 +125,11 @@ export async function buildRoom(a: AtelierContext, P: Paint): Promise<void> {
   rect(P, 'room:floor', g, floorMat, [xc, 0.003, zc], W, D, 'y');
 
   /* ----- walls ----- */
-  const backMat = plaster(P, new THREE.Vector3(1, 0, 0));
+  // warm Provençal plaster off the canvas: the walls return a warm swept wash, not a cold green one
+  const backMat = plaster(P, new THREE.Vector3(1, 0, 0), '#e7dcc4');
   rect(P, 'room:back-wall', g, backMat, [xc, H / 2, back], W, H, 'z');
   // left wall with the door opening
-  const leftMat = plaster(P, new THREE.Vector3(0, 0, 1), '#f2f4f2');
+  const leftMat = plaster(P, new THREE.Vector3(0, 0, 1), '#ece2cb');
   const ld = LEFT_DOOR;
   rect(P, 'room:left-wall-a', g, leftMat, [x0, H / 2, (back + ld.z0) / 2], ld.z0 - back, H, 'x');
   rect(P, 'room:left-wall-b', g, leftMat, [x0, H / 2, (ld.z1 + rear) / 2], rear - ld.z1, H, 'x');

@@ -54,18 +54,29 @@ export function buildMeadow(a: AtelierContext, src: Source, free: THREE.Material
   const onSoil = (x: number, z: number) => Math.abs(x) > 4.6 && SOIL_Z.some((s) => Math.abs(z - s - x * 0.02) < 0.5);
 
   /* ----- blades ----- */
-  // a blade is two single-sided quads back to back, both lit from above (no dark flipped backs)
+  // a blade arcs over from its root (three rows, front and back to back), so the meadow reads as
+  // soft leaning grass rather than a field of upright pickets. Its forward droop scales with height.
   const blade = new THREE.BufferGeometry();
-  const bp = [-0.5, 0, 0, 0.5, 0, 0, -0.12, 1, 0.05, 0.12, 1, 0.05];
+  const bp = [
+    -0.5, 0.0, 0.0, 0.5, 0.0, 0.0,
+    -0.32, 0.52, 0.2, 0.32, 0.52, 0.2,
+    -0.09, 0.96, 0.56, 0.09, 0.96, 0.56,
+  ];
+  const bn = [
+    0, 0.78, 0.6, 0, 0.78, 0.6,
+    0, 0.6, 0.8, 0, 0.6, 0.8,
+    0, 0.45, 0.9, 0, 0.45, 0.9,
+  ];
   blade.setAttribute('position', new THREE.Float32BufferAttribute(bp.concat(bp), 3));
-  blade.setAttribute('normal', new THREE.Float32BufferAttribute([0, 1, 0.3, 0, 1, 0.3, 0, 1, 0.3, 0, 1, 0.3, 0, 1, -0.3, 0, 1, -0.3, 0, 1, -0.3, 0, 1, -0.3], 3));
-  blade.setIndex([0, 1, 2, 1, 3, 2, 4, 6, 5, 5, 6, 7]);
+  blade.setAttribute('normal', new THREE.Float32BufferAttribute(bn.concat(bn.map((v, i) => (i % 3 === 2 ? -v : v))), 3));
+  blade.setIndex([0, 1, 3, 0, 3, 2, 2, 3, 5, 2, 5, 4, 7, 6, 9, 7, 9, 8, 9, 8, 11, 9, 11, 10]);
   painted(blade);
   const bladeMat = freePaint(a);
   bladeMat.side = THREE.FrontSide;
+  const base = new THREE.Color('#6d8a42');
   const blades: Dab[] = [];
   const R = 24;
-  for (let i = 0; i < 42000; i++) {
+  for (let i = 0; i < 46000; i++) {
     const r = R * Math.sqrt(rnd());
     const t = rnd() * Math.PI * 2;
     const x = r * Math.sin(t);
@@ -76,15 +87,20 @@ export function buildMeadow(a: AtelierContext, src: Source, free: THREE.Material
     const q = a.project(p);
     const framed = !!q && q.u > 0 && q.u < 1 && q.v > 0 && q.v < 1;
     // in the frame the blades stay short (the painted meadow shows through them from the painter)
-    let h = framed ? 0.06 + rnd() * 0.1 : 0.1 + rnd() * 0.22;
+    let h = framed ? 0.06 + rnd() * 0.11 : 0.09 + rnd() * 0.3;
     if (onSoil(x, z)) h *= 0.35;
     if (z > BANK.rise[0] && Math.abs(x) < BANK.half) h *= 1.15;
     const c = framed && q ? src.color(q.u, q.v, new THREE.Color(), 1) : grass[Math.floor(rnd() * grass.length)].clone();
-    c.multiplyScalar(0.85 + rnd() * 0.3);
+    // off the canvas, draw the reds and greens together toward a meadow green so the field is not
+    // a sharp stripe pattern; in the frame leave the painted colour alone
+    if (!framed) c.lerp(base, 0.28);
+    c.multiplyScalar(0.84 + rnd() * 0.32);
+    // a gentle prevailing lean, plus plenty of random tilt, so no two blades repeat
+    const lean = 0.18 + (rnd() - 0.5) * 0.7;
     blades.push({
       p,
-      q: new THREE.Quaternion().setFromEuler(new THREE.Euler((rnd() - 0.5) * 0.35, rnd() * Math.PI * 2, (rnd() - 0.5) * 0.35)),
-      s: new THREE.Vector3(0.012 + rnd() * 0.014, h, 1),
+      q: new THREE.Quaternion().setFromEuler(new THREE.Euler(lean, rnd() * Math.PI * 2, (rnd() - 0.5) * 0.7)),
+      s: new THREE.Vector3(0.013 + rnd() * 0.016, h, h),
       c,
     });
   }

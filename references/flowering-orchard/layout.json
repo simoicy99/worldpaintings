@@ -12,7 +12,7 @@
     { "id": "far-row", "label": "Pale far row before the warm paling fence", "at": [0.2, -22.0], "radius": 5.0 },
     { "id": "rear-lane", "label": "Cart lane with two wheel tracks between arching trees", "at": [-0.2, 7.0], "radius": 2.0 },
     { "id": "earth-bank", "label": "Earth bank (1.8 m) with cane screen, bench and three bee skeps", "at": [0.0, 16.8], "radius": 7.5 },
-    { "id": "windbreak", "label": "Poplar windbreak outside the fence", "at": [0.0, 23.3], "radius": 21.0 }
+    { "id": "windbreak", "label": "Poplar windbreak outside the fence", "at": [0.0, 23.3], "radius": 2.5 }
   ],
   "routes": [
     {

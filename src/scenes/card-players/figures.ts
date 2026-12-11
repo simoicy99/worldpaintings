@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import type { AtelierContext } from '../../atelier';
 import { merge, type Paint, type UV } from './paint';
-import { CENTER_PLAYER, LEFT_PLAYER, OBSERVER, RIGHT_PLAYER } from './plan';
+import { CENTER_PLAYER, LEFT_PLAYER, OBSERVER, RIGHT_PLAYER, TABLE } from './plan';
 import * as T from './traces';
 
 /**
@@ -27,7 +27,7 @@ const BOOT = '#241b17';
 const HAIR = '#2e231d';
 
 /** lathe hat: a felt with a pinched crown or a round bowler, brim curling at the sides */
-function hatGeometry(brim: number, crown: number, height: number, style: 'felt' | 'bowler', curl: number): THREE.BufferGeometry {
+function hatGeometry(brim: number, crown: number, height: number, style: 'felt' | 'bowler', curl: number, color: string): THREE.BufferGeometry {
   const pts: THREE.Vector2[] = [];
   pts.push(new THREE.Vector2(0.001, -0.004));
   pts.push(new THREE.Vector2(crown * 0.95, -0.004));
@@ -64,6 +64,31 @@ function hatGeometry(brim: number, crown: number, height: number, style: 'felt' 
     }
   }
   g.computeVertexNormals();
+  // felt colouring: a matte base broken into small tonal facets, with a darker band at the base
+  // of the crown, so the hat reads as worn felt turned on the walker rather than smooth plastic.
+  const base = new THREE.Color(color);
+  const bandHi = Math.min(0.055, 0.02 + height * 0.3);
+  const col = new Float32Array(p.count * 3);
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i);
+    const y = p.getY(i);
+    const z = p.getZ(i);
+    const ang = Math.atan2(z, x);
+    const r = Math.hypot(x, z);
+    const c = base.clone();
+    // dusty facets: a little lighter where the felt catches the room, darker in its hollows
+    const facet = 0.82 + 0.3 * (0.5 + 0.5 * Math.sin(ang * 5.3 + y * 46)) * (0.6 + 0.4 * Math.sin(ang * 2.1 - 3.0));
+    c.multiplyScalar(facet);
+    const warm = Math.sin(ang * 3.0 + 1.6);
+    c.r *= 1 + 0.06 * warm;
+    c.b *= 1 - 0.06 * warm;
+    // the band: a ribbon of darker felt at the foot of the crown
+    if (r < crown * 1.1 && y > 0.016 && y < bandHi) c.multiplyScalar(0.66);
+    col[i * 3] = c.r;
+    col[i * 3 + 1] = c.g;
+    col[i * 3 + 2] = c.b;
+  }
+  g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
   return g;
 }
 
@@ -82,12 +107,14 @@ function hat(
   const cw = P.at(o.crownW[1], o.crownTop[1] + 0.03, o.depth).x - P.at(o.crownW[0], o.crownTop[1] + 0.03, o.depth).x;
   const top = P.at(o.crownTop[0], o.crownTop[1], o.depth - 0.03).y;
   const height = Math.max(0.07, top - c.y);
-  const g = hatGeometry(brim, cw / 2, height, o.style, o.curl);
+  const g = hatGeometry(brim, cw / 2, height, o.style, o.curl, o.color);
   g.rotateY(o.yaw ?? 0);
   g.rotateZ(Math.atan2(R.y - L.y, R.x - L.x));
   g.translate(c.x, c.y, c.z);
   P.claim(o.owner, o.outline, o.depth - 0.12);
-  return P.mesh(name, g, P.object(o.color, 0.75, o.owner), parent);
+  const mat = P.object(o.color, 0.72, o.owner);
+  mat.roughness = 1.0; // worn felt: no plastic highlight
+  return P.mesh(name, g, mat, parent);
 }
 
 /** heavy boot on the floor, toe along `dir` (radians in the floor plane, 0 = +x) */
@@ -163,6 +190,10 @@ function head(
   const n = new THREE.Vector3();
   // the head's own frame: x across the face, z along the look
   const side = new THREE.Vector3(look.z, 0, -look.x);
+  // Cezanne builds the head from a few planes, each leaning warm or cool off the local colour
+  const warm = new THREE.Color('#c0875a');
+  const cool = new THREE.Color('#7b6a63');
+  const ruddy = new THREE.Color('#b8553a');
   for (let i = 0; i < pos.count; i++) {
     n.fromBufferAttribute(pos, i);
     // jaw narrower than the skull, back of the skull fuller
@@ -173,18 +204,34 @@ function head(
     const lz = n.z * rz * (along < 0 ? 1.08 : 1) * jaw;
     const wpos = side.clone().multiplyScalar(lx).add(new THREE.Vector3(0, ly, 0)).add(look.clone().multiplyScalar(lz));
     pos.setXYZ(i, c.x + wpos.x, c.y + wpos.y, c.z + wpos.z);
-    const toward = n.z;
-    const k = THREE.MathUtils.smoothstep(toward, -0.35, 0.3) * (1 - THREE.MathUtils.smoothstep(n.y, 0.45, 0.8));
+    const toward = n.z; // +1 toward the face, -1 the back of the skull
+    const ax = Math.abs(n.x);
+    // skin only on the forward wedge; hair covers the crown, the back and down the nape
+    const faceF = THREE.MathUtils.smoothstep(toward, 0.05, 0.42);
+    const topF = THREE.MathUtils.smoothstep(n.y, 0.3, 0.58);
+    const k = faceF * (1 - topF);
     const m = hair.clone().lerp(skin, k);
-    // the face the walker meets from the side: brow shadow and eye sockets, ruddy cheeks, moustache
-    if (n.z > 0.45) {
-      const ax = Math.abs(n.x);
-      if (n.y > 0.02 && n.y < 0.3 && ax > 0.14 && ax < 0.55) m.multiplyScalar(0.62 + 0.25 * Math.abs(n.y - 0.16) / 0.14);
-      if (n.y > 0.3 && n.y < 0.38 && ax < 0.55) m.lerp(hair, 0.55);
-      if (n.y > -0.25 && n.y < 0.05 && ax > 0.35 && ax < 0.75) m.lerp(new THREE.Color('#b8553a'), 0.3);
-      if (o.moustache && n.y > -0.42 && n.y < -0.24 && ax < 0.42 && n.z > 0.72) m.lerp(hair, 0.85);
+    // the hair is not a flat cap: it catches a little light and darkens in its hollows
+    if (k < 0.5) {
+      const hv = 0.84 + 0.26 * (0.5 + 0.5 * Math.sin(n.x * 8.6 + n.z * 6.9 + n.y * 4.2));
+      m.multiplyScalar(THREE.MathUtils.lerp(hv, 1, k * 2));
     }
-    const j = 0.94 + 0.1 * Math.sin(i * 12.9898);
+    // constructive planes across the face
+    if (k > 0.2) {
+      const facet = 0.5 * (Math.sin(n.x * 6.2 + n.y * 3.8) + Math.sin(n.z * 5.0 - n.y * 3.1));
+      m.lerp(warm, Math.max(0, facet) * 0.17 * k);
+      m.lerp(cool, Math.max(0, -facet) * 0.15 * k);
+    }
+    // the face the walker meets from the side: brow shadow, eye sockets, cheekbones, sideburns, beard
+    if (toward > 0.36) {
+      if (n.y > 0.02 && n.y < 0.3 && ax > 0.12 && ax < 0.56) m.multiplyScalar(0.6 + 0.24 * Math.abs(n.y - 0.16) / 0.14); // eye sockets
+      if (n.y > 0.3 && n.y < 0.4 && ax < 0.6) m.lerp(hair, 0.6); // brow / hairline
+      if (n.y > -0.22 && n.y < 0.06 && ax > 0.32 && ax < 0.72) m.lerp(ruddy, 0.32); // cheekbones
+      if (ax > 0.5 && n.y > -0.3 && n.y < 0.34) m.lerp(hair, 0.55); // sideburns down the side of the face
+      if (n.y > -0.58 && n.y < -0.12 && ax < 0.64) m.lerp(hair, (o.moustache ? 0.5 : 0.28) * (1 - ax / 0.9)); // stubble / beard on the jaw
+      if (o.moustache && n.y > -0.4 && n.y < -0.22 && ax < 0.42 && toward > 0.7) m.lerp(hair, 0.85); // moustache
+    }
+    const j = 0.93 + 0.12 * Math.sin(i * 12.9898);
     col.set([m.r * j, m.g * j, m.b * j], i * 3);
   }
   g.setAttribute('color', new THREE.BufferAttribute(col, 3));
@@ -193,11 +240,13 @@ function head(
   // the nose, set forward of the face along the look, tipped down
   const nose = c.clone().add(look.clone().multiplyScalar(rz * 1.0)).add(new THREE.Vector3(0, -ry * 0.08, 0));
   P.ellipsoid(name + ':nose', nose, [0.014, 0.03, 0.026], P.object(o.skin, 0.8, o.owner), parent, new THREE.Euler(0.35, Math.atan2(look.x, look.z), 0, 'YXZ'));
-  // ears on the sides of the skull
+  // ears on the sides of the skull: small, set back at the jaw hinge and carried in shadow against
+  // the hair, so from the side they read as a small form and not a pale disc stuck on
+  const earCol = new THREE.Color(o.skin).lerp(new THREE.Color(o.hair ?? HAIR), 0.4).multiplyScalar(0.72);
   for (const s of [-1, 1]) {
-    const e = c.clone().add(side.clone().multiplyScalar(s * rx * 0.97)).add(look.clone().multiplyScalar(-rz * 0.05));
-    e.y -= ry * 0.08;
-    P.ellipsoid(`${name}:ear`, e, [0.014, 0.032, 0.022], P.object(o.skin, 0.8, o.owner), parent, new THREE.Euler(0, Math.atan2(look.x, look.z), 0));
+    const e = c.clone().add(side.clone().multiplyScalar(s * rx * 0.86)).add(look.clone().multiplyScalar(-rz * 0.22));
+    e.y -= ry * 0.14;
+    P.ellipsoid(`${name}:ear`, e, [0.007, 0.021, 0.009], P.object(earCol, 0.72, o.owner), parent, new THREE.Euler(0, Math.atan2(look.x, look.z), 0.18 * s));
   }
   const neckTop = c.clone().add(new THREE.Vector3(0, -ry * 0.6, 0)).add(look.clone().multiplyScalar(-rz * 0.25));
   const neckEnd = neckTop.clone().add(new THREE.Vector3(0, -o.neck, 0)).add(look.clone().multiplyScalar(-0.03));
@@ -354,6 +403,22 @@ export function buildFigures(a: AtelierContext, P: Paint): Figures {
     const bg = new THREE.CylinderGeometry(0.014, 0.01, 0.032, 12);
     bg.translate(bowl.x + 0.004, bowl.y + 0.012, bowl.z);
     P.mesh('observer:pipe-bowl', bg, clay, obs);
+  }
+
+  /* ============================================================ contact shadows on the table */
+  // Soft shadow pools where the hands and forearms meet the top, so they read as resting on it and
+  // not floating. Each carries the canvas from the painter's eye (the opening is untouched: Cezanne
+  // already painted these shadows) and turns to its own dark table-tone once the walker moves off.
+  {
+    const sg = a.group('hand-shadows');
+    const y = TABLE.top + 0.003;
+    const shade = P.object('#8a847a', 0.62, OWNER.table);
+    const pool = (x: number, z: number, rx: number, rz: number) => P.ellipsoid('table:contact', [x, y, z], [rx, 0.002, rz], shade, sg);
+    pool(-0.1, -3.42, 0.06, 0.055); // left player's hands by the cards
+    pool(-0.25, -3.46, 0.045, 0.04); // left far hand
+    pool(0.06, -3.62, 0.07, 0.06); // middle player's hands on the cards
+    pool(0.29, -3.47, 0.045, 0.04); // right far hand
+    pool(0.42, -3.5, 0.055, 0.07); // right sleeve and hand
   }
 
   return {

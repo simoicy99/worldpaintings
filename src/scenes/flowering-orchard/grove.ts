@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import type { AtelierContext } from '../../atelier';
 import { crown, nearestUV, puff, type Wood } from './crown';
 import { BARK, limbOutline, type Hero } from './hero';
-import { Mesher, crownPaint, dabGeometry, eraseCells, instanced, paintOf, seeded, twigGeometry, vnoise, type Dab, type Source } from './paint';
+import { Mesher, crownPaint, dabGeometry, eraseCells, instanced, painted, paintOf, seeded, twigGeometry, vnoise, type Dab, type Source } from './paint';
 import {
   ANCHORS,
   FAR_ROW,
@@ -275,10 +275,10 @@ function growTree(
     const sr = r0 * (0.48 + rnd() * 0.1);
     wood.tube(pts, [sr, sr * 0.8, sr * 0.6, sr * 0.42, sr * 0.25], tone, 7, 0.18, seed + i * 7);
     tips.push(pts[4]);
-    // blossom spurs all along the scaffold's outer half
-    for (const f of [0.35, 0.6, 0.85]) {
+    // blossom spurs all along the scaffold's outer half: brushy clusters, not bare wood
+    for (const f of [0.3, 0.48, 0.66, 0.85]) {
       const at = pts[1].clone().lerp(pts[4], f);
-      puff(dabs, at, 0.22, 10, palette.bloom, rnd, 0.045, palette.leaf);
+      puff(dabs, at, 0.27, 16, palette.bloom, rnd, 0.05, palette.leaf);
     }
     // secondaries and their twigs
     const ns = 3 + Math.floor(rnd() * 2);
@@ -310,12 +310,12 @@ function growTree(
   // into a broken crown with sky through it (localised white and pink, never one opaque ball)
   for (const tp of tips) {
     const leafy = rnd() < 0.3;
-    puff(dabs, tp, 0.28 + rnd() * 0.18, 26 + Math.floor(rnd() * 12), leafy ? palette.leaf : palette.bloom, rnd, 0.05, leafy ? palette.bloom : palette.leaf.slice(0, 3));
+    puff(dabs, tp, 0.34 + rnd() * 0.2, 34 + Math.floor(rnd() * 16), leafy ? palette.leaf : palette.bloom, rnd, 0.055, leafy ? palette.bloom : palette.leaf.slice(0, 3));
   }
-  // and blossom set close along the outer wood, as on spurs
+  // and blossom set close along the outer wood, as on spurs, so the crown is a mass not a cage
   for (let i = 0; i + 1 < tips.length; i++) {
     const p = tips[i].clone().lerp(top, 0.3 + rnd() * 0.25);
-    puff(dabs, p, 0.2, 8, palette.bloom, rnd, 0.042, palette.leaf);
+    puff(dabs, p, 0.24, 12, palette.bloom, rnd, 0.048, palette.leaf);
   }
 }
 
@@ -329,6 +329,14 @@ export function buildOrchard(a: AtelierContext, free: THREE.Material, avoid: Pla
   const wood = new Mesher();
   const dabs: Dab[] = [];
   const planted: Planted[] = [];
+  // soft contact shadows the trees drop on the grass (overcast, so broad and faint), offset down
+  // the prevailing light so the orchard reads as grounded and gives the lane some depth
+  const shadowGeo = new THREE.CircleGeometry(1, 14);
+  shadowGeo.rotateX(-Math.PI / 2);
+  painted(shadowGeo);
+  const shadows: Dab[] = [];
+  const shadeCol = new THREE.Color('#44502c');
+  const noRot = new THREE.Quaternion();
   const inFrame = (p: V3) => {
     const q = a.project(p);
     return !!q && q.u > -0.04 && q.u < 1.04 && q.v > -0.04 && q.v < 1.04;
@@ -363,11 +371,20 @@ export function buildOrchard(a: AtelierContext, free: THREE.Material, avoid: Pla
       const id = `orchard-${k + 6}-${j + 4}`;
       planted.push({ id, x, z, r: 0.06 + h * 0.02 });
       a.block(x, z, 0.08 + h * 0.022);
+      // a broad faint pool of shade below the crown, offset down the light
+      const sr = 0.5 + h * 0.18;
+      shadows.push({
+        p: new THREE.Vector3(x + sr * 0.3, a.ground(x + sr * 0.3, z - sr * 0.1) + 0.02, z - sr * 0.1),
+        q: noRot,
+        s: new THREE.Vector3(sr, 1, sr * 0.82),
+        c: shadeCol.clone().multiplyScalar(0.9 + rnd() * 0.2),
+      });
       n++;
     }
   }
   addMesh(g, 'orchard:wood', wood, free);
   instanced('orchard:bloom', dabGeometry(), free, dabs, g);
+  instanced('orchard:shade', shadowGeo, free, shadows, g, false);
   return planted;
 }
 
@@ -378,36 +395,42 @@ export function buildWindbreak(a: AtelierContext, free: THREE.Material): Array<[
   const wood = new Mesher();
   const dabs: Dab[] = [];
   const spots: Array<[number, number]> = [];
-  for (let x = -20; x <= 20.1; x += 3.1) spots.push([x + (rnd() - 0.5) * 0.8, FENCE.back + 3 + rnd() * 1.6]);
-  for (let z = -22; z <= 16; z += 3.6) {
-    spots.push([FENCE.left - 2.6 - rnd() * 1.4, z + (rnd() - 0.5)]);
-    spots.push([FENCE.right + 2.6 + rnd() * 1.4, z + (rnd() - 0.5)]);
+  for (let x = -20; x <= 20.1; x += 4.6) spots.push([x + (rnd() - 0.5) * 0.9, FENCE.back + 4 + rnd() * 2]);
+  for (let z = -22; z <= 16; z += 5.2) {
+    spots.push([FENCE.left - 3.2 - rnd() * 1.6, z + (rnd() - 0.5)]);
+    spots.push([FENCE.right + 3.2 + rnd() * 1.6, z + (rnd() - 0.5)]);
   }
-  const greens = ['#4a7a42', '#5b8a4c', '#3f6b3c', '#6f9a52', '#86a85e', '#4f7f5c', '#9bb46a'].map((c) => new THREE.Color(c));
+  // muted spring greens, kept pale and grey so the windbreak reads as distant, not as cypresses
+  const greens = ['#6e8a56', '#7e9a60', '#8aa86a', '#9cb27c', '#a9b98a', '#7c9472', '#8fa878'].map((c) => new THREE.Color(c));
+  const haze = new THREE.Color('#b3ad96');
   const kept: Array<[number, number]> = [];
   for (const [x, z] of spots) {
-    const h = 9 + rnd() * 5;
+    const h = 6 + rnd() * 2.6;
     const foot = new THREE.Vector3(x, a.ground(x, z), z);
     const q = a.project(foot.clone().add(new THREE.Vector3(0, h * 0.5, 0)));
     const q2 = a.project(foot.clone().add(new THREE.Vector3(0, h, 0)));
     if ((q && q.u > -0.05 && q.u < 1.05) || (q2 && q2.u > -0.05 && q2.u < 1.05)) continue;
     kept.push([x, z]);
-    const top = foot.clone().add(new THREE.Vector3((rnd() - 0.5) * 0.4, h, (rnd() - 0.5) * 0.4));
-    wood.tube([foot.clone().add(new THREE.Vector3(0, -0.1, 0)), foot.clone().lerp(top, 0.5), top], [0.2, 0.12, 0.03], () => BARK.violet.clone().multiplyScalar(0.7), 7, 0.1, x * 3 + z);
-    // spindle: widest a third of the way up, a dark core under the strokes
-    a.ellipsoid('windbreak:core', [top.x * 0.5 + foot.x * 0.5, foot.y + h * 0.55, top.z * 0.5 + foot.z * 0.5], [0.55, h * 0.4, 0.55], '#3a5a36', g);
-    for (let i = 0; i < 700; i++) {
-      const t = 0.12 + rnd() * 0.88;
-      const w = 1.05 * Math.sin(Math.PI * Math.pow(t, 0.75)) * (1 - t * 0.35) + 0.08;
+    const top = foot.clone().add(new THREE.Vector3((rnd() - 0.5) * 0.5, h, (rnd() - 0.5) * 0.5));
+    wood.tube([foot.clone().add(new THREE.Vector3(0, -0.1, 0)), foot.clone().lerp(top, 0.5), top], [0.22, 0.14, 0.05], () => BARK.violet.clone().lerp(haze, 0.3).multiplyScalar(0.8), 7, 0.1, x * 3 + z);
+    // a soft rounded poplar: full-bodied, not a pointed spindle, with a hazed core
+    a.ellipsoid('windbreak:core', [top.x * 0.5 + foot.x * 0.5, foot.y + h * 0.5, top.z * 0.5 + foot.z * 0.5], [0.75, h * 0.42, 0.75], '#6a7c58', g);
+    for (let i = 0; i < 620; i++) {
+      const t = 0.1 + rnd() * 0.9;
+      // widest low down and rounded at the top, so the silhouette is a soft column not a needle
+      const w = 1.35 * Math.sin(Math.PI * Math.pow(t, 0.58)) * (1 - t * 0.14) + 0.18;
       const ang = rnd() * Math.PI * 2;
-      const rr = w * (0.75 + 0.25 * rnd());
+      const rr = w * (0.78 + 0.22 * rnd());
       const p = foot.clone().lerp(top, t).add(new THREE.Vector3(Math.cos(ang) * rr, 0, Math.sin(ang) * rr));
-      const k = 0.2 + rnd() * 0.18;
+      const k = 0.22 + rnd() * 0.2;
+      const c = greens[Math.floor(rnd() * greens.length)].clone().multiplyScalar(0.82 + rnd() * 0.3 + (Math.cos(ang - 2.4) > 0.5 ? 0.14 : 0));
+      // overcast haze: higher strokes fade toward the sky, so the line sits back in the air
+      c.lerp(haze, 0.26 + 0.24 * t);
       dabs.push({
         p,
-        q: new THREE.Quaternion().setFromEuler(new THREE.Euler((rnd() - 0.5) * 0.6, ang, Math.PI / 2 + (rnd() - 0.5) * 0.5)),
+        q: new THREE.Quaternion().setFromEuler(new THREE.Euler((rnd() - 0.5) * 0.7, ang, Math.PI / 2 + (rnd() - 0.5) * 0.6)),
         s: new THREE.Vector3(k * 1.4, k, k),
-        c: greens[Math.floor(rnd() * greens.length)].clone().multiplyScalar(0.8 + rnd() * 0.35 + (Math.cos(ang - 2.4) > 0.5 ? 0.15 : 0)),
+        c,
       });
     }
   }
