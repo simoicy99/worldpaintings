@@ -1,0 +1,78 @@
+{
+  "scene": "card-players",
+  "opening": {
+    "position": [
+      0,
+      1.58,
+      0
+    ],
+    "yaw": 0,
+    "pitch": -10.2,
+    "fov": 26.2,
+    "aspect": 1.2679245283018867
+  },
+  "geometry_count": 337,
+  "drawable_count": 338,
+  "instanced_objects": 0,
+  "materials": 144,
+  "invalid": [],
+  "walkable_0_5m_samples_within_8m": 88,
+  "sampled_ground_range": [
+    0,
+    0
+  ],
+  "start_walkable": true,
+  "anchors": [
+    {
+      "id": "pipe",
+      "world": [
+        -0.3062682011994243,
+        1.591630667983932,
+        -4.141922085959276
+      ],
+      "in_scene": true,
+      "parent": "observer:pipe-stem"
+    },
+    {
+      "id": "left-hat",
+      "world": [
+        -0.391999794345696,
+        1.2948360210681245,
+        -3.2259065199189543
+      ],
+      "in_scene": true,
+      "parent": "left-player:hat"
+    },
+    {
+      "id": "center-hat",
+      "world": [
+        0.07283515113817574,
+        1.2167858027355893,
+        -3.6969335151302953
+      ],
+      "in_scene": true,
+      "parent": "center-player:hat"
+    },
+    {
+      "id": "cards",
+      "world": [
+        0.05644781147407449,
+        0.744599997997284,
+        -3.3238227293657796
+      ],
+      "in_scene": true,
+      "parent": "card-table:cards"
+    },
+    {
+      "id": "drawer",
+      "world": [
+        0.012038909170008952,
+        0.6259783551709169,
+        -2.99399995803833
+      ],
+      "in_scene": true,
+      "parent": "card-table:drawer-face"
+    }
+  ],
+  "checked_at": "2026-12-11T08:33:16.095043+00:00"
+}

@@ -1,0 +1,205 @@
+{
+  "worlds": [
+    {
+      "id": "card-players",
+      "revision": "03f0dbd5c9e0e042c36345e9043e2714085ee46d",
+      "status": "passed",
+      "sky_mode": "interior",
+      "issues": [],
+      "plan": {
+        "left": "The left player's chair, rough plaster return, dark chair rungs and reddish tile floor continue into a narrow aisle.",
+        "right": "Look alongside the blue-coated player to the mustard curtain and wall corner, the nearest chair shown from its side.",
+        "back": "Empty reverse of the Provençal room, a quiet sideboard and worn chair, raking window glow on mottled plaster.",
+        "front": "A pale square card table, three seated players, a standing observer with pipe, cool blue plaster, ochre curtain. Dense blue and rust facets.",
+        "up": "Close the view overhead as recorded for sky_mode 'interior' in the capture plan."
+      },
+      "hero_features": [
+        {
+          "feature": "Pipe and cards",
+          "source_basis": "The short clay pipe lies diagonally in front of pale cards at the centre.",
+          "implementation": "Both are located on the table and become prominent as the player approaches the edge.",
+          "passed": true
+        },
+        {
+          "feature": "Four figures",
+          "source_basis": "Three seated players hunch round the cards in front of a standing observer.",
+          "implementation": "Walking to the window side reorders their shoulders and the silhouettes of the brims.",
+          "passed": true
+        },
+        {
+          "feature": "Table and curtain",
+          "source_basis": "The pale table separates the lower coats while ochre drapery closes the upper corner.",
+          "implementation": "The rim and drawer sit in front of the legs and the visitor can reach the curtained side of the group.",
+          "passed": true
+        }
+      ],
+      "captures": [
+        {
+          "view": "front",
+          "file": "capture/dir-front.jpg",
+          "position": [
+            0,
+            1.58,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -10.2,
+          "viewport": [
+            1100,
+            868
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Three brims and three differently coloured coats ring the pale tabletop. The standing man, pipe rack and ochre curtain close the composition behind them."
+        },
+        {
+          "view": "left",
+          "file": "capture/dir-left.jpg",
+          "position": [
+            0,
+            1.58,
+            0
+          ],
+          "yaw": 90,
+          "pitch": -10.2,
+          "viewport": [
+            1100,
+            868
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The blue-green plaster carries the colours of the painted wall into the side of the room."
+        },
+        {
+          "view": "right",
+          "file": "capture/dir-right.jpg",
+          "position": [
+            0,
+            1.58,
+            0
+          ],
+          "yaw": -90,
+          "pitch": -10.2,
+          "viewport": [
+            1100,
+            868
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "A window with a broad pale sill admits light at the right. Glimpses of soft green beyond the panes relate to the wall colour."
+        },
+        {
+          "view": "back",
+          "file": "capture/dir-back.jpg",
+          "position": [
+            0,
+            1.58,
+            0
+          ],
+          "yaw": 180,
+          "pitch": -10.2,
+          "viewport": [
+            1100,
+            868
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "A pale jug rests on a low brown surface across from the card table, with its handle silhouetted against the blue-green wall."
+        },
+        {
+          "view": "up",
+          "file": "capture/dir-up.jpg",
+          "position": [
+            0,
+            1.58,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 62,
+          "viewport": [
+            1100,
+            868
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "A dark near beam crosses the lighter stretch of ceiling, returning the eye to the close scale of the room."
+        }
+      ],
+      "routes": [
+        {
+          "purpose": "Close detail: walk up the left side of the floor to the table's front edge, past the left player's chair and his near sleeve, and look down at the hands, the fanned cards and the clay pipe on the table.",
+          "input": "Real input from card-players.json: R reset, then walk to (-0.35, -1.2) by W holds and stage-drag turns; walk to (-0.1, -2.05) by W holds and stage-drag turns; face (0.05, 0.76, -3.32) by mouse drag; stop 500 ms; snapshot to-the-cards-view; stop 300 ms",
+          "start": [
+            0,
+            1.58,
+            0
+          ],
+          "end": [
+            -0.0998,
+            1.58,
+            -2.0512
+          ],
+          "file": "capture/route-1-to-the-cards.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "At the table edge the blue-grey drawer and loose pipe sit below a ring of hands and sleeves. The central player’s fan of cards changes angle against the hands opposite."
+        },
+        {
+          "purpose": "Behind and to the side: go right past the window, down the right side of the room behind the right player's blue coat, and stop in the curtain corner to look back across the group at the left player's face, the middle player and the observer.",
+          "input": "Real input from card-players.json: R reset, then walk to (1.3, -1.4) by W holds and stage-drag turns; walk to (1.75, -2.9) by W holds and stage-drag turns; walk to (1.7, -4) by W holds and stage-drag turns; face (-0.3, 1, -3.6) by mouse drag; stop 500 ms; snapshot behind-the-blue-coat-view; stop 300 ms",
+          "start": [
+            0,
+            1.58,
+            0
+          ],
+          "end": [
+            1.6972,
+            1.58,
+            -4.1592
+          ],
+          "file": "capture/route-2-behind-the-blue-coat.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "After going behind the blue coat the black and brown hats overlap in a different order. The middle player’s shoulder stands in front of the opposite player and the observer."
+        }
+      ],
+      "checks": {
+        "composition": {
+          "passed": true,
+          "note": "Three brims and three differently coloured coats ring the pale tabletop. The standing man, pipe rack and ochre curtain close the composition behind them. Measured landmarks project within 0.00006 of the museum image (worst: center-hat)."
+        },
+        "sky": {
+          "passed": true,
+          "note": "A dark near beam crosses the lighter stretch of ceiling, returning the eye to the close scale of the room."
+        },
+        "surroundings": {
+          "passed": true,
+          "note": "The blue-green plaster carries the colours of the painted wall into the side of the room. A window with a broad pale sill admits light at the right. Glimpses of soft green beyond the panes relate to the wall colour. A pale jug rests on a low brown surface across from the card table, with its handle silhouetted against the blue-green wall."
+        },
+        "hero_detail": {
+          "passed": true,
+          "note": "Pipe and cards: The short clay pipe lies diagonally in front of pale cards at the centre. Both are located on the table and become prominent as the player approaches the edge. Four figures: Three seated players hunch round the cards in front of a standing observer. Walking to the window side reorders their shoulders and the silhouettes of the brims. Table and curtain: The pale table separates the lower coats while ochre drapery closes the upper corner. The rim and drawer sit in front of the legs and the visitor can reach the curtained side of the group."
+        },
+        "runtime": {
+          "passed": true,
+          "note": "Finite geometry: 337 geometries (338 drawable, 144 materials), no invalid or non-finite transforms, 88 standable samples within 8 m, start standable. route-1-to-the-cards ended 0.00 m from its target after 2.05 m (path 2.12 m), route-2-behind-the-blue-coat ended 0.16 m from its target after 4.49 m (path 5.99 m). Frame rate on the walks: 60 fps; 60 fps; long frames [2, 1]. No browser errors and no capture failures; 151 of 160 frames in the together window held two touch contacts (pointer ids [4, 5], touch)."
+        },
+        "mobile": {
+          "passed": true,
+          "note": "The opening fits the portrait screen with the floor underneath. The joystick moves towards the elbows, and the look gesture, comparison, source image and reset complete. The recorded touches changed the view (mean grey difference from the initial shot: joystick 26.16, drag 31.32, together 25.24, reset 0.16), and 151 of 160 frames in the together window held two touch contacts (pointer ids [4, 5], touch).",
+          "file": "capture/mobile-emulated-initial.jpg",
+          "viewport": [
+            390,
+            844
+          ]
+        },
+        "lighting": {
+          "passed": true,
+          "note": "The table and pale coat are considerably lighter than the blue coat and black hats. At the near edge, the lit tabletop still separates the dark pipe stem and hands.",
+          "file": "capture/dir-front.jpg",
+          "moved_file": "capture/route-1-to-the-cards.jpg"
+        }
+      }
+    }
+  ]
+}
