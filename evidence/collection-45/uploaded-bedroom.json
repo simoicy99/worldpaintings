@@ -1,0 +1,103 @@
+{
+ "bedroom": {
+  "info": {
+   "title": "original",
+   "depth": "model",
+   "depthDetail": "Depth Anything V2 (local)",
+   "kind": "enclosed",
+   "groundMeasured": true,
+   "masses": 4,
+   "triangles": 70228,
+   "walkRadius": 8,
+   "walkableArea": 189,
+   "routes": 2,
+   "buildMs": 7772,
+   "notes": [
+    "subject: 1 salient part confirmed by depth, 16% of the picture",
+    "enclosed (0.25): top band depth 0.07, far 50%, colour blue, straight verticals 34% of the height, side walls 0.18, ceiling 0.01",
+    "back layer: 32% of the picture, nearest at 5.5 m",
+    "ground plane measured from depth",
+    "subject: 1 solid, nearest at 3.4 m",
+    "key light measured from the left/right and top/bottom shading of 4 shapes"
+   ]
+  },
+  "start": {
+   "position": [
+    0,
+    1.6,
+    0
+   ],
+   "pitch": -13.196,
+   "fov": 40.48
+  },
+  "walked": [
+   2.6549,
+   1.6,
+   -3.3747
+  ],
+  "circled": [
+   1.8001,
+   1.6,
+   -3.5996
+  ],
+  "landmarks": [
+   [
+    "depth-1",
+    [
+     0,
+     0,
+     -2.6851
+    ]
+   ],
+   [
+    "depth-2",
+    [
+     0.8076,
+     0.6684,
+     -3.3165
+    ]
+   ],
+   [
+    "depth-3",
+    [
+     -1.4628,
+     0.4356,
+     -3.3705
+    ]
+   ],
+   [
+    "depth-4",
+    [
+     1.8968,
+     1.1989,
+     -4.4758
+    ]
+   ],
+   [
+    "depth-5",
+    [
+     -0.2108,
+     0.6394,
+     -5.3806
+    ]
+   ],
+   [
+    "route-1",
+    [
+     -0.8845,
+     0,
+     -4.3602
+    ]
+   ],
+   [
+    "route-2",
+    [
+     3.1453,
+     0,
+     -3.2816
+    ]
+   ]
+  ],
+  "errors": []
+ }
+}
