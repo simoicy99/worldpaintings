@@ -1,0 +1,7 @@
+world: grande-jatte
+manifest revision: fb2a46c299fe501d3b68a6ee816dec30fc111cb4
+capture git head: fb2a46c299fe501d3b68a6ee816dec30fc111cb4
+capture dirty paths: 0
+capture finished: 2026-12-11T05:39:38+00:00
+plan sha256: f6f17a11fb9aa25f61fb448ce625654c07fe679e536ba6a02a628b6ffa651dae
+validation: validation.json passed

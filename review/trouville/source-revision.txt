@@ -1,0 +1,7 @@
+world: trouville
+manifest revision: 812159301ab5f52c965e4ed98326826fdc3e68c6
+capture git head: 812159301ab5f52c965e4ed98326826fdc3e68c6
+capture dirty paths: 0
+capture finished: 2026-12-11T05:42:06+00:00
+plan sha256: 232dfc789bbee3a54810138b997437a731e9c74c0104ce39fb5abfa293079ff2
+validation: validation.json passed

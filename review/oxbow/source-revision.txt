@@ -1,0 +1,7 @@
+world: oxbow
+manifest revision: 321b194aab2d5fe62a3ed26b74587047c90a2c2e
+capture git head: 321b194aab2d5fe62a3ed26b74587047c90a2c2e
+capture dirty paths: 0
+capture finished: 2026-12-11T05:43:06+00:00
+plan sha256: ff9954c0b491a4183586113f3a6599e92fc563532cbd6ca7a6d05844d56a20bc
+validation: validation.json passed

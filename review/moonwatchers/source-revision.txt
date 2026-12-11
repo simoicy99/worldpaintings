@@ -1,0 +1,7 @@
+world: moonwatchers
+manifest revision: 588a723ef6eba093fc84290ee820394e35c27882
+capture git head: 588a723ef6eba093fc84290ee820394e35c27882
+capture dirty paths: 0
+capture finished: 2026-12-11T05:35:06+00:00
+plan sha256: 7c9bb032a1d0f2b31e4edd66958910c2b98fb18746b7281715e42488dc03ebcb
+validation: validation.json passed

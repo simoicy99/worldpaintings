@@ -1,0 +1,7 @@
+world: wheat-cypresses
+manifest revision: 321b194aab2d5fe62a3ed26b74587047c90a2c2e
+capture git head: 321b194aab2d5fe62a3ed26b74587047c90a2c2e
+capture dirty paths: 0
+capture finished: 2026-12-11T05:44:18+00:00
+plan sha256: eb2f819d65ed4bbd95ba35799e92301839e650317f1363f5013908a28e5e2241
+validation: validation.json passed
