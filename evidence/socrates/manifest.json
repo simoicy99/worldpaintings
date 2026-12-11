@@ -1,0 +1,205 @@
+{
+  "worlds": [
+    {
+      "id": "socrates",
+      "revision": "d2a081c9f54e46fc5a06ce80ce24b24c66478e71",
+      "status": "passed",
+      "sky_mode": "interior",
+      "issues": [],
+      "plan": {
+        "left": "Stone corridor turns away in shadow, with a worn step, a wall return and the far opening. Keep the floor continuous.",
+        "right": "Look along the wall at the bed end, heavy masonry blocks and a low stool in reflected warm light.",
+        "back": "Reverse wall of the prison chamber, a broad high daylight recess and a stone seat. Shadows run back to the original group.",
+        "front": "Stone-walled prison, dark left arch, low ochre bed, a red robe and pale Socrates gesturing upward. One warm side light models the faces against a dim room.",
+        "up": "Close the view overhead as recorded for sky_mode 'interior' in the capture plan."
+      },
+      "hero_features": [
+        {
+          "feature": "Cup and hands",
+          "source_basis": "The small cup occupies the gap between the red-clad attendant and Socrates’ outstretched hand.",
+          "implementation": "The forward path brings the two hands and bowl into a single close view and reveals the gap above the rim.",
+          "passed": true
+        },
+        {
+          "feature": "Prison door",
+          "source_basis": "The dark rounded entrance frames the group at the far left of the painting.",
+          "implementation": "The visitor can pass through the left arch and look back at the group in profile, with the barred window and stone bench beyond them.",
+          "passed": true
+        },
+        {
+          "feature": "Stone bed and seated figures",
+          "source_basis": "The white bedclothes and narrow bed carry the centre of the group above the grey floor.",
+          "implementation": "The bed, stone seat and people separate as the visitor passes along the passage.",
+          "passed": true
+        }
+      ],
+      "captures": [
+        {
+          "view": "front",
+          "file": "capture/dir-front.jpg",
+          "position": [
+            0,
+            1.55,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -2.627,
+          "viewport": [
+            1100,
+            732
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The red-robed attendant offers the cup to the seated Socrates. His pale torso and raised finger stand out above the muted red and blue robes on the bed’s far side."
+        },
+        {
+          "view": "left",
+          "file": "capture/dir-left.jpg",
+          "position": [
+            0,
+            1.55,
+            0
+          ],
+          "yaw": 90,
+          "pitch": -2.627,
+          "viewport": [
+            1100,
+            732
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The deeper side corridor recedes through a series of dark round arches. A small patch of amber light falls across its floor."
+        },
+        {
+          "view": "right",
+          "file": "capture/dir-right.jpg",
+          "position": [
+            0,
+            1.55,
+            0
+          ],
+          "yaw": -90,
+          "pitch": -2.627,
+          "viewport": [
+            1100,
+            732
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "A pier rises from the squared stone base of the wall. The mortar courses remain visible in the low raking light."
+        },
+        {
+          "view": "back",
+          "file": "capture/dir-back.jpg",
+          "position": [
+            0,
+            1.55,
+            0
+          ],
+          "yaw": 180,
+          "pitch": -2.627,
+          "viewport": [
+            1100,
+            732
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "A high barred opening admits daylight above the stone bench. The sill and the bench project into the room."
+        },
+        {
+          "view": "up",
+          "file": "capture/dir-up.jpg",
+          "position": [
+            0,
+            1.55,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 62,
+          "viewport": [
+            1100,
+            732
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The warm underside of a ceiling beam runs above large, darker courses of stone. There is enough light to see the courses continue out of the frame."
+        }
+      ],
+      "routes": [
+        {
+          "purpose": "Close detail: walk up the open floor between the boy and Crito to the foot of the bed, over the struck-off chain, and stop under the cup passing between the two hands.",
+          "input": "Real input from socrates.json: R reset, then walk to (0.55, -2.2) by W holds and stage-drag turns; walk to (0.3, -4.7) by W holds and stage-drag turns; face (0.13, 1.46, -5.88) by mouse drag; stop 500 ms; snapshot to-the-cup-view; stop 300 ms",
+          "start": [
+            0,
+            1.55,
+            0
+          ],
+          "end": [
+            0.3115,
+            1.55,
+            -4.5957
+          ],
+          "file": "capture/route-1-to-the-cup.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "The attendant’s thumb and bowl of the cup come forward, with space between its rim and Socrates’ fingers. The lamp and the wall stay further back."
+        },
+        {
+          "purpose": "Behind and beside the group: go along the left of the cell past Plato's feet, slip behind his back through the prison door and 3.5 m up the skewed passage, then turn and look back out through the vault's rib arch: Plato in quarter profile on his bench, the man leaning at the door and the boy beyond, and the cell with its barred window behind them.",
+          "input": "Real input from socrates.json: R reset, then walk to (-3.15, -4.2) by W holds and stage-drag turns; walk to (-2.95, -7) by W holds and stage-drag turns; walk to (-2.45, -7.3) by W holds and stage-drag turns; walk to (-2.45, -8.4) by W holds and stage-drag turns; walk to (-3.05, -11) by W holds and stage-drag turns; face (-0.95, 1.7, -6.1) by mouse drag; stop 500 ms; snapshot through-the-prison-door-view; stop 300 ms",
+          "start": [
+            0,
+            1.55,
+            0
+          ],
+          "end": [
+            -3.0214,
+            1.55,
+            -10.8684
+          ],
+          "file": "capture/route-2-through-the-prison-door.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "From inside the prison passage I could look back beside Plato’s bowed grey head, past the upraised arms at the doorway, to the light from the high barred window across the cell."
+        }
+      ],
+      "checks": {
+        "composition": {
+          "passed": true,
+          "note": "The red-robed attendant offers the cup to the seated Socrates. His pale torso and raised finger stand out above the muted red and blue robes on the bed’s far side. Measured landmarks project within 0.00006 of the museum image (worst: bed)."
+        },
+        "sky": {
+          "passed": true,
+          "note": "The warm underside of a ceiling beam runs above large, darker courses of stone. There is enough light to see the courses continue out of the frame."
+        },
+        "surroundings": {
+          "passed": true,
+          "note": "The deeper side corridor recedes through a series of dark round arches. A small patch of amber light falls across its floor. A pier rises from the squared stone base of the wall. The mortar courses remain visible in the low raking light. A high barred opening admits daylight above the stone bench. The sill and the bench project into the room."
+        },
+        "hero_detail": {
+          "passed": true,
+          "note": "Cup and hands: The small cup occupies the gap between the red-clad attendant and Socrates’ outstretched hand. The forward path brings the two hands and bowl into a single close view and reveals the gap above the rim. Prison door: The dark rounded entrance frames the group at the far left of the painting. The visitor can pass through the left arch and look back at the group in profile, with the barred window and stone bench beyond them. Stone bed and seated figures: The white bedclothes and narrow bed carry the centre of the group above the grey floor. The bed, stone seat and people separate as the visitor passes along the passage."
+        },
+        "runtime": {
+          "passed": true,
+          "note": "Finite geometry: 110 geometries (496 drawable, 104 materials), no invalid or non-finite transforms, 404 standable samples within 8 m, start standable. route-1-to-the-cup ended 0.10 m from its target after 4.61 m (path 4.68 m), route-2-through-the-prison-door ended 0.14 m from its target after 11.28 m (path 13.10 m). Frame rate on the walks: 60 fps; 60 fps; long frames [0, 0]. No browser errors and no capture failures; 112 of 119 frames in the together window held two touch contacts (pointer ids [4, 5], touch)."
+        },
+        "mobile": {
+          "passed": true,
+          "note": "The horizontal group fits below the dark ceiling in portrait. Turning brings in the projecting pier and moving while turning approaches the bed. Compare, Original and Reset all opened in the touch run. The recorded touches changed the view (mean grey difference from the initial shot: joystick 10.56, drag 11.34, together 20.47, reset 0.17), and 112 of 119 frames in the together window held two touch contacts (pointer ids [4, 5], touch).",
+          "file": "capture/mobile-emulated-initial.jpg",
+          "viewport": [
+            390,
+            844
+          ]
+        },
+        "lighting": {
+          "passed": true,
+          "note": "The light picks out the torso and bare shoulder in the crowded opening. At the cup it catches the reaching forearm and rim, with the attendant’s face turned into much deeper shadow.",
+          "file": "capture/dir-front.jpg",
+          "moved_file": "capture/route-1-to-the-cup.jpg"
+        }
+      }
+    }
+  ]
+}

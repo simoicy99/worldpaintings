@@ -1,0 +1,78 @@
+{
+  "scene": "socrates",
+  "opening": {
+    "position": [
+      0,
+      1.55,
+      0
+    ],
+    "yaw": 0,
+    "pitch": -2.626846008665528,
+    "fov": 32,
+    "aspect": 1.5026833631484795
+  },
+  "geometry_count": 110,
+  "drawable_count": 496,
+  "instanced_objects": 24,
+  "materials": 104,
+  "invalid": [],
+  "walkable_0_5m_samples_within_8m": 404,
+  "sampled_ground_range": [
+    0,
+    0
+  ],
+  "start_walkable": true,
+  "anchors": [
+    {
+      "id": "finger",
+      "world": [
+        0.9728509638373435,
+        1.922209645615835,
+        -5.95
+      ],
+      "in_scene": true,
+      "parent": "socrates"
+    },
+    {
+      "id": "cup",
+      "world": [
+        0.1296492930686591,
+        1.4613270236846096,
+        -5.880000000000001
+      ],
+      "in_scene": true,
+      "parent": "cup"
+    },
+    {
+      "id": "plato",
+      "world": [
+        -1.2017175886110072,
+        1.2990428414864594,
+        -6.16
+      ],
+      "in_scene": true,
+      "parent": "plato"
+    },
+    {
+      "id": "bed",
+      "world": [
+        0.5868691504179557,
+        0.8248420545507542,
+        -5.8100000000000005
+      ],
+      "in_scene": true,
+      "parent": "bed"
+    },
+    {
+      "id": "arch",
+      "world": [
+        -1.7476147814999643,
+        2.9707450585352864,
+        -10.399999618530275
+      ],
+      "in_scene": true,
+      "parent": "prison:passage"
+    }
+  ],
+  "checked_at": "2026-12-11T08:09:59.669183+00:00"
+}
