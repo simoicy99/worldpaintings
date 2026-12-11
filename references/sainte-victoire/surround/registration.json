@@ -1,0 +1,15 @@
+{
+  "id": "sainte-victoire",
+  "source_rect_uv": [
+    0.18,
+    0.2433333,
+    0.82,
+    0.7558333
+  ],
+  "purpose": "An extended clean background behind physically reconstructed foreground objects. The opening still uses the museum crop.",
+  "prompt": "Paint one full-bleed SQUARE continuous environmental background plate for a historically grounded walkable painting. The first reference is a position guide: the museum painting is centered at normalized rectangle [0.18, 0.2433333, 0.82, 0.7558333] on a wider square. Use the original central composition only to REGISTER horizon height, sloping terrain, lighting and brushwork. The large margins are working space, not a mat. Fill the entire square, expand naturally beyond all four edges, no border or inset, no edge of canvas; maintain the internal geometry and perspective of the guide when central occluding objects are removed. The second reference is the same museum landscape at full size, supplied for the brushwork and palette. An unoccupied Aix valley seen from the pine-covered hillside in Cézanne’s angular blocks of muted greens, ochre and blue. Remove near pine trunks, their boughs and foliage, large near shrubs, rocks and all foreground objects completely, revealing the pale blue-green sky, bluish mountain, checkerboard fields and low valley beyond. The mountain remains subordinate to the quiet haze and uses the original horizon. No new tall tree or invented giant viaduct. Continue the hillside into lower expanded space. This asset should be what the painter would see in one continuous space if the objects right in front of the painter had been physically removed. Maintain relative horizon altitude in the square guide. No lettering, text labels, diagrams or composite visible.",
+  "registered_guide_sha256": "ebb3ac583f29ed00a57d19cacebca144d92538277ab4037ddde67b716263339a",
+  "final_webp_sha256": "8e63a5692c64ad2034ce74a0e84392bca6f5942a4346d7096f9573345a3960b7",
+  "generation": "OpenAI ImageGen, source-registered edit.",
+  "review": "Small angular fields and the viaduct continue to the blue ridge under a diagonal painted sky. The foreground is clear of duplicate pines and scrub."
+}

@@ -1,0 +1,15 @@
+{
+  "id": "calves",
+  "source_rect_uv": [
+    0.18,
+    0.2425,
+    0.82,
+    0.7566667
+  ],
+  "purpose": "An extended clean background behind physically reconstructed foreground objects. The opening still uses the museum crop.",
+  "prompt": "Paint one full-bleed SQUARE continuous environmental background plate for a historically grounded walkable painting. The first reference is a position guide: the museum painting is centered at normalized rectangle [0.18, 0.2425, 0.82, 0.7566667] on a wider square. Use the original central composition only to REGISTER horizon height, sloping terrain, lighting and brushwork. The large margins are working space, not a mat. Fill the entire square, expand naturally beyond all four edges, no border or inset, no edge of canvas; maintain the internal geometry and perspective of the guide when central occluding objects are removed. The second reference is the same museum landscape at full size, supplied for the brushwork and palette. Rosa Bonheur’s warm mountain pasture, high pale sun, autumnal reddish-brown hoof-marked earth and sparse green grass below, distant alpine horseshoe ridges in dusty evening light behind. Remove all cattle, calves and herd animals, felled-tree fence, poles and hut and large foreground rock. Replace them with the natural slope, earth, meadow and quiet pale peaks. Keep the painter’s warm umber/key shadows with coherent landscape brushwork, a few tiny distant rocks. No creature or silhouettes. This asset should be what the painter would see in one continuous space if the objects right in front of the painter had been physically removed. Maintain relative horizon altitude in the square guide. No lettering, text labels, diagrams or composite visible.",
+  "registered_guide_sha256": "75c3b3d456b04421f4cf42e0e952b4fb79e29ceb297aa7dc27cb181636936f95",
+  "final_webp_sha256": "7a1084be7b912ca7c688e5ede158e3e524bb0500f0466ba03a09f7eac710dff3",
+  "generation": "OpenAI ImageGen, source-registered edit.",
+  "review": "Warm hoof-worn ground and two green slopes lead to pale peaks. No calves, fence rails or cattle repeat behind the pen."
+}

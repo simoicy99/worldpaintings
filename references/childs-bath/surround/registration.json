@@ -1,0 +1,15 @@
+{
+  "id": "childs-bath",
+  "source_rect_uv": [
+    0.2891667,
+    0.18,
+    0.7108333,
+    0.82
+  ],
+  "purpose": "An extended clean background behind physically reconstructed foreground objects. The opening still uses the museum crop.",
+  "prompt": "Paint one full-bleed SQUARE continuous environmental background plate for a historically grounded walkable painting. The first reference is a position guide: the museum painting is centered at normalized rectangle [0.2891667, 0.18, 0.7108333, 0.82] on a wider square. Use the original central composition only to REGISTER horizon height, sloping terrain, lighting and brushwork. The large margins are working space, not a mat. Fill the entire square, expand naturally beyond all four edges, no border or inset, no edge of canvas; maintain the internal geometry and perspective of the guide when central occluding objects are removed. The second reference is the same museum landscape at full size, supplied for the brushwork and palette. Empty domestic room of Mary Cassatt’s The Child’s Bath, observed at the original high angle. The red patterned oriental rug extends down into the foreground; a pale sage-green floral-decorated cabinet and soft green-grey floral wallpaper frame the far part of the room, with diffuse window light from upper left. Remove the entire adult, child, both heads and every limb, dark hair, all purple-and-green striped cloth, the basin, the pitcher and portable seating. Behind them continue the carpet pattern with perspective and the low green painted furnishings. Source colors include subdued coral reds, deep sage greens and mauve-grays. No people, flesh, dolls, pitcher, bath bowl, striped garments or broad empty wall in place of the rug. This asset should be what the painter would see in one continuous space if the objects right in front of the painter had been physically removed. Maintain relative horizon altitude in the square guide. No lettering, text labels, diagrams or composite visible.",
+  "registered_guide_sha256": "4996214a62b99b14c655e1d68167633b78cf34ba5a7067dfd719294a5997749f",
+  "final_webp_sha256": "e66189e41d1558da4c388d4e383c65d1202714fc37b37d959f32a236abe5df7c",
+  "generation": "OpenAI ImageGen, source-registered edit.",
+  "review": "The russet patterned rug wraps toward the wall with floral wallpaper and the painted green drawers. The room is empty of figures, garments, basin and pitcher."
+}

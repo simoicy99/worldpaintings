@@ -1,0 +1,15 @@
+{
+  "id": "villeneuve-bridge",
+  "source_rect_uv": [
+    0.18,
+    0.2575,
+    0.82,
+    0.7416667
+  ],
+  "purpose": "An extended clean background behind physically reconstructed foreground objects. The opening still uses the museum crop.",
+  "prompt": "Paint one full-bleed SQUARE continuous environmental background plate for a historically grounded walkable painting. The first reference is a position guide: the museum painting is centered at normalized rectangle [0.18, 0.2575, 0.82, 0.7416667] on a wider square. Use the original central composition only to REGISTER horizon height, sloping terrain, lighting and brushwork. The large margins are working space, not a mat. Fill the entire square, expand naturally beyond all four edges, no border or inset, no edge of canvas; maintain the internal geometry and perspective of the guide when central occluding objects are removed. The second reference is the same museum landscape at full size, supplied for the brushwork and palette. Alfred Sisley’s sunny reach of the Seine, pale green far bank, modest cream village buildings and sky broken by broad cotton clouds, blue-yellow glimmering reflections across the water. Remove the entire near suspension bridge, all cables, pier, towers, pylons, all boats and people. Fill the whole river continuously behind the span, matching the level of the far waterline in the guide, then reflective ripples and weeds nearer the bottom. No second bridge, dock, pier or fence, no human silhouettes. This asset should be what the painter would see in one continuous space if the objects right in front of the painter had been physically removed. Maintain relative horizon altitude in the square guide. No lettering, text labels, diagrams or composite visible.",
+  "registered_guide_sha256": "43f286b5a50daf4edbb1553f89e2055206d86bdbd8b277b85ef9edb5202a489b",
+  "final_webp_sha256": "e17c90c87121d69876bcc3362b198a6fc03010b0990aff6fb23b684d8a52e5d2",
+  "generation": "OpenAI ImageGen, source-registered edit.",
+  "review": "The far roofs and green bank are visible above an open reach of blue water. No suspension span, pier, cables or people remain in the open river."
+}
