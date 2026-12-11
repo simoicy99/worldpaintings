@@ -1,0 +1,41 @@
+{
+  "title": "The Card Players — Provençal back room, as built",
+  "bounds": [-2.4, -4.8, 2.3, 2.2],
+  "painter": [0, 0],
+  "key": "One plastered room 4.7 m wide (x -2.4 to 2.3) and 7.0 m deep (z -4.8 back wall to 2.2 rear wall), ceiling 3.0 m under beams. The card table stands 3.0 to 3.8 m in front of the painter; the left player and right player sit on ladder-back chairs at its ends, the middle player behind it, the observer stands behind him against the back wall. The ochre curtain hangs across the back-right corner. Left wall: open door into a dim passage. Right wall: casement window. Rear wall: sideboard and a doorway into a short hall. Circles are solid obstacles with their approximate radius in metres; routes are eye-level walking lines.",
+  "features": [
+    { "id": "card-table", "label": "Pale blue-grey card table, 0.83 x 0.83 m, top 0.74 m", "at": [-0.04, -3.38], "radius": 0.6 },
+    { "id": "cards", "label": "Fanned cards and the face-down pile (anchor cards)", "at": [0.056, -3.32], "radius": 0.15 },
+    { "id": "drawer", "label": "Table drawer with its knob (anchor drawer)", "at": [0.012, -2.99], "radius": 0.2 },
+    { "id": "left-player", "label": "Left player, brown coat, felt hat, on the ladder-back chair (anchor left-hat)", "at": [-0.72, -3.4], "radius": 0.45 },
+    { "id": "center-player", "label": "Middle player, cream jacket, bowler, cards in both hands (anchor center-hat)", "at": [0.07, -3.95], "radius": 0.4 },
+    { "id": "right-player", "label": "Right player, blue coat and dark felt, on his chair", "at": [0.78, -3.38], "radius": 0.5 },
+    { "id": "observer", "label": "Standing observer with the clay pipe (anchor pipe)", "at": [-0.42, -4.36], "radius": 0.3 },
+    { "id": "pipe-rack", "label": "Four clay pipes on the wall rack", "at": [0.37, -4.77], "radius": 0.2 },
+    { "id": "curtain", "label": "Ochre curtain across the back-right corner", "at": [1.45, -4.62], "radius": 0.8 },
+    { "id": "left-door", "label": "Open door and dim passage in the left wall", "at": [-2.4, -2.3], "radius": 0.45 },
+    { "id": "window", "label": "Casement window in the right wall", "at": [2.3, 0.3], "radius": 0.7 },
+    { "id": "sideboard", "label": "Sideboard with jug and bowl against the rear wall", "at": [0.4, 1.95], "radius": 0.65 },
+    { "id": "rear-doorway", "label": "Rear doorway into the short hall", "at": [-1.35, 2.2], "radius": 0.43 },
+    { "id": "spare-chair-left", "label": "Spare ladder-back chair by the left wall", "at": [-2.07, -0.95], "radius": 0.28 },
+    { "id": "spare-chair-rear", "label": "Spare ladder-back chair by the rear wall", "at": [1.55, 1.9], "radius": 0.28 }
+  ],
+  "routes": [
+    {
+      "id": "to-the-cards",
+      "purpose": "Close detail: walk up the left side of the floor to the table's front edge, past the left player's chair and his near sleeve, and look down at the hands, the fanned cards and the clay pipe on the table.",
+      "waypoints": [[0, 0], [-0.35, -1.2], [-0.1, -2.05]],
+      "lookAt": [0.05, 0.76, -3.32],
+      "target": "cards"
+    },
+    {
+      "id": "behind-the-blue-coat",
+      "purpose": "Behind and to the side: go right past the window, down the right side of the room behind the right player's blue coat, and stop in the curtain corner to look back across the group at the left player's face, the middle player and the observer.",
+      "waypoints": [[0, 0], [1.3, -1.4], [1.75, -2.9], [1.7, -4.0]],
+      "lookAt": [-0.3, 1.0, -3.6],
+      "target": "left-player"
+    }
+  ],
+  "sky_mode": "interior",
+  "map_note": "Flat floor throughout, ceiling 3.0 m. Route 1 is 2.5 m and ends 0.66 m in front of the table's walk limit. Route 2 is 4.6 m; its last two points keep 0.25 m or more beyond body clearance from the right player's block (x to 1.2), the curtain (z from -4.52) and the right wall walk limit (x 2.05). The figures, chairs, table, curtain, sideboard and spare chairs are solid. The walk is limited to 4.6 m from the painter and to the room inset by 0.25 m."
+}
