@@ -734,7 +734,135 @@ def transcode(source: Path, out: Path, start: float, duration: float, cap: float
         raise CaptureError('ffmpeg failed: ' + result.stderr[-800:])
     return {'file': out.name, 'start_s': round(start, 2), 'duration_s': round(duration, 2),
             'bytes': out.stat().st_size, 'codec': 'h264 (libx264 crf 27), no audio',
-            'source': 'Playwright screencast recording (about 25 fps); use capture.json for frame timings'}
+            'source': 'Playwright screencast recording (about 25 fps); use capture.json for frame timings',
+            'frame_check': check_film_padding(out)}
+
+
+# --- post-encode film check: the Playwright screencast padding band ---------------------------------------
+# Intermittently the headless Chrome screencast delivers frames shorter than the requested video size and
+# Playwright pads the rest with flat neutral grey (about 126). The scene is fine and so are the stills; only
+# the film shows a full-width grey rectangle at the bottom. The check below decodes a handful of frames with
+# ffmpeg and rejects ONLY that signature; it never crops or alters the recording.
+PAD_LEVEL = (120, 134)      # every channel of a padding row lies in this range
+PAD_SPREAD = 4              # and its channels differ by no more than this, within a row and across the band
+PAD_MIN_ROWS = 40           # substantial: at least this many rows ...
+PAD_MIN_FRACTION = 0.06     # ... and at least this share of the frame height
+PAD_STABLE_ROWS = 8         # the band height may wobble this much between samples (real films: 80-86, 250-252)
+PAD_SAMPLES = 7
+PAD_MIN_DECODED = 5
+PAD_MOTION = 1.0            # mean grey change (0-255) between two sampled frames above the band
+PAD_BOUNDARY = 12           # just above the band the picture must differ this much (mean) or be textured (spread)
+PAD_EDGE = 8                # ... within this many rows (encoding blurs the edge a little)
+
+
+def padding_band(image):
+    """Rows of flat neutral padding at the bottom of a frame, or None when the signature is absent.
+
+    Returns {'rows', 'height'}. Requires: full-width rows inside PAD_LEVEL, one stable colour through the whole
+    band (a gradient or dark scene fails this), and a sharp boundary to different content above it.
+    """
+    image = image.convert('RGB')
+    width, height = image.size
+    low, high = PAD_LEVEL
+    band_low, band_high, rows, means = 255, 0, 0, []
+    for y in range(height - 1, -1, -1):
+        row = image.crop((0, y, width, y + 1))
+        ext = row.getextrema()
+        lo, hi = min(e[0] for e in ext), max(e[1] for e in ext)
+        if lo < low or hi > high or hi - lo > PAD_SPREAD:
+            break
+        band_low, band_high = min(band_low, lo), max(band_high, hi)
+        if band_high - band_low > PAD_SPREAD:
+            break
+        rows += 1
+        means.append(sum(ImageStat.Stat(row).mean) / 3)
+    if rows < max(PAD_MIN_ROWS, PAD_MIN_FRACTION * height) or rows >= height:
+        return None
+    # Encoding blurs the edge by a few rows, so the sharp boundary is looked for within PAD_EDGE rows above it.
+    band_mean = sum(means) / len(means)
+    for k in range(1, PAD_EDGE + 1):
+        y = height - rows - k
+        if y < 0:
+            break
+        above = image.crop((0, y, width, y + 1))
+        ext = above.getextrema()
+        spread = max(e[1] for e in ext) - min(e[0] for e in ext)
+        jump = abs(sum(ImageStat.Stat(above).mean) / 3 - band_mean)
+        if spread >= PAD_BOUNDARY or jump >= PAD_BOUNDARY:
+            break
+    else:
+        return None
+    if y < 0:
+        return None
+    return {'rows': rows, 'height': height}
+
+
+def film_padding_verdict(frames):
+    """Decide from decoded sample frames (PIL images, in time order) whether the film has the padding band.
+
+    Rejects only when every sample (at least PAD_MIN_DECODED) has the band at a stable height AND the picture
+    above it really moves between samples. Returns a dict with 'rejected' and the raw numbers.
+    """
+    bands = [padding_band(f) for f in frames]
+    verdict = {'samples': len(frames), 'band_rows': [b['rows'] if b else 0 for b in bands], 'rejected': False}
+    if len(frames) < PAD_MIN_DECODED or not all(bands):
+        return verdict
+    rows = sorted(b['rows'] for b in bands)
+    if rows[-1] - rows[0] > PAD_STABLE_ROWS:
+        return verdict
+    top = rows[0]
+    small = []
+    for f in frames:
+        w, h = f.size
+        small.append(f.convert('L').crop((0, 0, w, h - top)).resize((64, 64), Image.BILINEAR))
+    motion = max(ImageStat.Stat(ImageChops.difference(a, b)).mean[0] for i, a in enumerate(small) for b in small[i + 1:])
+    verdict['motion'] = round(motion, 2)
+    verdict['rejected'] = motion >= PAD_MOTION
+    return verdict
+
+
+def film_duration(path: Path, exe):
+    text = subprocess.run([exe, '-hide_banner', '-i', str(path)], capture_output=True, text=True, timeout=30).stderr
+    m = re.search(r'Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)', text)
+    return int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3)) if m else None
+
+
+def check_film_padding(path: Path):
+    """Decode PAD_SAMPLES frames spread across a finished film with ffmpeg and look for the padding band.
+
+    Bounded: at most PAD_SAMPLES+1 short ffmpeg runs. Returns notes for capture.json; 'rejected' carries the
+    explanation. The film itself is never modified.
+    """
+    exe = ffmpeg_exe()
+    if not exe:
+        return {'status': 'skipped', 'note': 'ffmpeg not found'}
+    try:
+        duration = film_duration(path, exe)
+        if not duration:
+            return {'status': 'inconclusive', 'note': 'duration unreadable'}
+        frames, times = [], []
+        for i in range(PAD_SAMPLES):
+            t = duration * (0.08 + 0.84 * i / (PAD_SAMPLES - 1))
+            run = subprocess.run([exe, '-v', 'error', '-ss', '%.3f' % t, '-i', str(path), '-frames:v', '1',
+                                  '-f', 'image2pipe', '-vcodec', 'png', '-'], capture_output=True, timeout=30)
+            if run.returncode == 0 and run.stdout:
+                frames.append(Image.open(io.BytesIO(run.stdout)).convert('RGB'))
+                times.append(round(t, 2))
+    except (subprocess.SubprocessError, OSError) as exc:
+        return {'status': 'inconclusive', 'note': 'frame decode failed: %s' % exc}
+    verdict = film_padding_verdict(frames)
+    verdict['status'] = 'rejected' if verdict['rejected'] else (
+        'ok' if len(frames) >= PAD_MIN_DECODED else 'inconclusive')
+    verdict['times_s'] = times
+    if verdict['rejected']:
+        verdict['rejected'] = (
+            '%s has the Playwright screencast padding defect: a full-width flat grey (about 126) band of %d-%d rows '
+            'at the bottom of every one of %d frames sampled across the film, with moving picture above it. The '
+            'scene and the stills are not affected; the browser recorder produced short frames. Do not crop or '
+            'ship this film: delete it and run a fresh capture of this world (same command; the defect is '
+            'intermittent and a new recording normally comes out clean).'
+            % (path.name, min(verdict['band_rows']), max(verdict['band_rows']), len(frames)))
+    return verdict
 
 
 def load_upstream_projector():
@@ -876,6 +1004,12 @@ class Runner:
 
     def fail(self, text):
         self.failures.append(text)
+
+    def film_gate(self, notes):
+        """Fail the capture when the encoded film carries the Playwright padding band (see check_film_padding)."""
+        message = (notes.get('frame_check') or {}).get('rejected')
+        if message:
+            self.fail(message)
 
     def phase(self, name, fn, *args):
         """Run one phase; its failure is recorded and the others still run (a lost world or the clock ends all)."""
@@ -1417,6 +1551,7 @@ class Runner:
             self.result['walk_video'] = transcode(raw, self.out / 'walks.mp4', start_s, duration,
                                                   limits['max_walk_video_seconds'])
             self.files.append(self.result['walk_video']['file'])
+            self.film_gate(self.result['walk_video'])
         self.result['routes'] = routes
         self.result['reached'] = {
             'min_travel_m': limits['min_travel_m'], 'min_endpoint_separation_m': limits['min_endpoint_separation_m'],
@@ -1673,6 +1808,7 @@ class Runner:
                                         t_video_end - t_video_start + 0.2,
                                         self.plan['limits']['max_mobile_video_seconds'])
             self.files.append(record['video']['file'])
+            self.film_gate(record['video'])
 
     def mobile_readings(self, browser, p):
         """The same gestures on the diagnostic page with the pad forced on, reading the camera after each."""

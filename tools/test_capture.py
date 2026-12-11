@@ -430,5 +430,102 @@ class CommandTests(unittest.TestCase):
             self.assertIn('sky_mode', err.getvalue())
 
 
+def moving_frame(i, size=(200, 300), band=0, level=126, seed=0):
+    """A textured, changing 'scene' frame with an optional flat full-width band of `level` at the bottom."""
+    rng = random.Random(seed + i * 7)
+    w, h = size
+    image = Image.frombytes('RGB', (w, h), bytes(rng.randrange(40, 220) for _ in range(w * h * 3)))
+    if band:
+        image.paste((level, level, level), (0, h - band, w, h))
+    return image
+
+
+class FilmPaddingTests(unittest.TestCase):
+    def frames(self, **kw):
+        return [moving_frame(i, **kw) for i in range(7)]
+
+    def test_known_signature_is_rejected(self):
+        for band in (60, 120):
+            verdict = cap.film_padding_verdict(self.frames(band=band))
+            self.assertTrue(verdict['rejected'], band)
+            self.assertEqual(verdict['band_rows'], [band] * 7)
+
+    def test_band_height_may_wobble_a_little(self):
+        frames = [moving_frame(i, band=70 + (i % 3) * 3) for i in range(7)]
+        self.assertTrue(cap.film_padding_verdict(frames)['rejected'])
+
+    def test_clean_film_passes(self):
+        self.assertFalse(cap.film_padding_verdict(self.frames())['rejected'])
+
+    def test_small_letterbox_passes(self):
+        self.assertFalse(cap.film_padding_verdict(self.frames(band=20))['rejected'])
+
+    def test_other_greys_pass(self):
+        for level in (60, 180, 230):
+            self.assertFalse(cap.film_padding_verdict(self.frames(band=100, level=level))['rejected'], level)
+
+    def test_dark_scene_and_light_gradient_pass(self):
+        dark = [Image.new('RGB', (200, 300), (8, 8, 10)) for _ in range(7)]
+        self.assertFalse(cap.film_padding_verdict(dark)['rejected'])
+        gradient = []
+        for i in range(7):
+            image = moving_frame(i, band=0)
+            for y in range(150, 300):
+                value = 100 + round(60 * (y - 150) / 150)  # passes through 126 but never stays there
+                image.paste((value, value, value), (0, y, 200, y + 1))
+            gradient.append(image)
+        self.assertFalse(cap.film_padding_verdict(gradient)['rejected'])
+
+    def test_needs_every_sample_and_enough_of_them(self):
+        frames = self.frames(band=80)
+        frames[3] = moving_frame(3)
+        self.assertFalse(cap.film_padding_verdict(frames)['rejected'])
+        self.assertFalse(cap.film_padding_verdict(self.frames(band=80)[:3])['rejected'])
+
+    def test_static_picture_is_not_judged_by_this_check(self):
+        still = moving_frame(0, band=80)
+        self.assertFalse(cap.film_padding_verdict([still.copy() for _ in range(7)])['rejected'])
+
+    def test_unstable_band_height_passes(self):
+        frames = [moving_frame(i, band=50 + i * 12) for i in range(7)]
+        self.assertFalse(cap.film_padding_verdict(frames)['rejected'])
+
+    def test_failure_explains_and_gate_records_it(self):
+        exe = cap.ffmpeg_exe()
+        if not exe:
+            self.skipTest('ffmpeg not available')
+        import subprocess
+        with tempfile.TemporaryDirectory() as tmp:
+            bad, good = Path(tmp) / 'bad.mp4', Path(tmp) / 'good.mp4'
+            for out, vf in ((bad, 'pad=320:400:0:0:0x7e7e7e'), (good, 'null')):
+                subprocess.run([exe, '-y', '-v', 'error', '-f', 'lavfi', '-i', 'testsrc2=size=320x300:rate=25',
+                                '-t', '3', '-vf', vf, '-pix_fmt', 'yuv420p', '-c:v', 'libx264', str(out)],
+                               check=True, timeout=60)
+            verdict = cap.check_film_padding(bad)
+            self.assertEqual(verdict['status'], 'rejected')
+            self.assertIn('fresh capture', verdict['rejected'])
+            self.assertIn('bad.mp4', verdict['rejected'])
+            self.assertEqual(cap.check_film_padding(good)['status'], 'ok')
+            runner = cap.Runner.__new__(cap.Runner)
+            runner.failures = []
+            runner.film_gate({'frame_check': verdict})
+            self.assertEqual(len(runner.failures), 1)
+            runner.film_gate({'frame_check': cap.check_film_padding(good)})
+            self.assertEqual(len(runner.failures), 1)
+
+    def test_recorded_fixtures_when_present(self):
+        """The two real corrupted films (reproduction fixtures) and their healthy neighbours, if still on disk."""
+        base = Path('/tmp/painting-worlds-six/releases/d1792ea243/captures')
+        bad = ['moonwatchers/capture/mobile.mp4', 'snap-the-whip/capture/walks.mp4']
+        good = ['moonwatchers/capture/walks.mp4', 'snap-the-whip/capture/mobile.mp4',
+                'dance-class/capture/walks.mp4', 'dance-class/capture/mobile.mp4']
+        if not all((base / name).exists() for name in bad + good) or not cap.ffmpeg_exe():
+            self.skipTest('recorded fixtures not on this machine')
+        for name in bad:
+            self.assertEqual(cap.check_film_padding(base / name)['status'], 'rejected', name)
+        for name in good:
+            self.assertEqual(cap.check_film_padding(base / name)['status'], 'ok', name)
+
+
 if __name__ == '__main__':
     unittest.main()
