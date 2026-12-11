@@ -1,0 +1,94 @@
+{
+  "studies": [
+    {
+      "file": "socrates-heads.webp",
+      "pixelDimensions": [
+        1448,
+        1086
+      ],
+      "generator": "OpenAI built-in image generation",
+      "kind": "Interpretive directional and material reference for a 3D reconstruction",
+      "museumReference": "../../public/art/socrates/original.jpg",
+      "referenceObject": "https://www.metmuseum.org/art/collection/search/436105",
+      "prompt": "Use case: historical-scene. Generate a painter's turnaround sheet to texture reconstructed heads inside Jacques Louis David's The Death of Socrates. The museum painting is the reference for the figures' age, colouring, physiognomy and brushwork. A full-bleed contact sheet in a precise uniform 3-column by 4-row grid, naturalistic neoclassical oil study with extraordinarily legible anatomy at life size, landscape or near square. EVERY cell has an isolated head plus the top of the bare neck on an even, completely flat mid neutral gray background, no shoulders, clothing, panel borders, wording or captions. Centre all heads on the cell centre with equal height, crown at 8% and chin near 82% of each cell. Each row is exactly one man turned rigidly in 3 views: front, exact profile with NOSE POINTING LEFT on the page, and the BACK of his head including the nape without any face. Row 1 Socrates: elderly Greek philosopher, broad domed receding crown, thin grey-white curling hair at the temples and back, strong broad nose, tired dark-set eyes, full grey ochre beard, sunny weathered ochre flesh and impassioned brows. Row 2 the cupbearer: young lithe Greek adult man with short thick chestnut curls, clean shaven, warm tawny skin, face in sorrow, delicate nose. Row 3 Crito: middle-aged olive-skinned Greek man, dark short curling hair, dark compact beard, expressive deeply set eyes, rust/umber highlights. Row 4 old Plato: bald silvery crown, very short white hair and a thin pale classical headband around his temples, modest grey stubble, lower warm flesh tone. All four identities clearly different. Each row's 3 views have identical features, cranial proportions, hair shape and matched scale, and do not touch other cells. Use David's muted earth palette, convincing painted eyelids, nose, lips, ears, jaw and brush-worked hair, restrained warm soft directional light from upper left and readable shadow sides. No photographic gloss. This art will be sampled onto actual three-dimensional heads. Fill at highest practical resolution.",
+      "sha256": "4767edb09763cc25b7df43e9d2fb5235cea6c026c948d65c360d14f9a413741d"
+    },
+    {
+      "file": "socrates-cloth.webp",
+      "pixelDimensions": [
+        1254,
+        1254
+      ],
+      "generator": "OpenAI built-in image generation",
+      "kind": "Interpretive directional and material reference for a 3D reconstruction",
+      "museumReference": "../../public/art/socrates/original.jpg",
+      "referenceObject": "https://www.metmuseum.org/art/collection/search/436105",
+      "prompt": "Use case: historical-scene. Create a texture painter's reference sheet for the garments in this museum painting of The Death of Socrates. Four equally sized full-bleed square panels in a precise 2-by-2 grid, absolutely no frames, labels, body parts, heads, clothes hangers or background. Each panel is an edge-to-edge extreme close-up of antique woven wool/linen as painted in oils by David in the painting. Top left: the warm chalk-white and ash ivory linen hanging over Socrates's shoulder, irregular shallow diagonal folds opening into broad softly brushed planes of warm reflected grey. Top right: the young attendant's saturated earth-red vermilion chiton, the fabric pulled on the bias so the cloth drifts into organic downward fall; red ochre to warm burnt umber, distinct fabric edge folds, no black hollow. Bottom left: rich blue-green dark Prussian/turquoise mantle: weighted parallel loose folds with soft worn dark-ochre edging only in a thin vertical strip toward right. Bottom right: Crito's cinnamon, muted salmon-terracotta robe, broad interleaved soft drapes as painted in the original, gentle neutral darks. Loom grain and sparse hand-brushed strokes, fine warm threads and warm reflected colour. Physical weight and directional highlights, no glossy cg, patterns or printed motifs. Light in all panels from the upper left. Keep scale large enough that this can serve as sampled surface paint on three-dimensional sculpted drapery; the entire image is covered by the four cloth materials, no white gutters. No words, illustration only.",
+      "sha256": "0a5250912da40a972fac1742bd2a53b5adebed120cd96fc2a7a9e8d3ee810a44"
+    },
+    {
+      "file": "card-players-heads.webp",
+      "pixelDimensions": [
+        1086,
+        1448
+      ],
+      "generator": "OpenAI built-in image generation",
+      "kind": "Interpretive directional and material reference for a 3D reconstruction",
+      "museumReference": "../../public/art/card-players/original.jpg",
+      "referenceObject": "https://www.metmuseum.org/art/collection/search/435868",
+      "prompt": "Historical-scene. Source-specific surface paint for a 3D reconstruction of Cézanne's The Card Players, Met four-figure version shown. Produce a strictly 3 column, 4 row, equal cell turnaround study of the four men, front, exact side profile with nose pointing left on page, back including nape. EACH ROW yields the SAME man's head 3 times. No hats: their brim/crowns will be separately modelled; show appropriate flattened hair where each hat rests. Heads with top of neck only, entirely isolated against plain neutral medium grey; no collars, shoulders, props, pipe, clothes, borders, labels or words. Heads at consistent scale and proportions with visible ears and crown. Row 1 left seated peasant with brown hat in original: middle-aged, dark crescent moustache and short dark whiskers, ochre cheeks, downcast eyes and thoughtful bowed gaze. Row 2 center seated young man in pale jacket: smoother olive face, blunt nose, mostly clean-shaven, short dark chestnut hair, downward eyes. Row 3 right seated man with blue smock: olive ruddy, cropped brown-black hair, long nose in profile, dark moustache, darker sideburns. Row 4 standing witness with white pipe in original: dark longer moustache and olive/tawny downward face. Replicate the distinct colour planes and short parallel layered brushstrokes, colored shadows and restrained modelling of the supplied Cézanne original. Preserve distinct identities. Upper left light. No lens effects or shiny photorealism. Individually legible mouth, eyes, nose, ears and nape in each applicable view. Grid cells identical in size. No hats or accessories in this sheet.",
+      "sha256": "a50dfd8dd8a20cfc1177979570ca10c62878312f1d88af31f2c958337a4a8720"
+    },
+    {
+      "file": "madame-x-head.webp",
+      "pixelDimensions": [
+        2172,
+        724
+      ],
+      "generator": "OpenAI built-in image generation",
+      "kind": "Interpretive directional and material reference for a 3D reconstruction",
+      "museumReference": "../../public/art/madame-x/original.jpg",
+      "referenceObject": "https://www.metmuseum.org/art/collection/search/12127",
+      "prompt": "Historical-scene. Create surface artwork for a three-dimensional reconstruction of John Singer Sargent's Madame X (Virginie Gautreau), reference painting supplied. A single wide horizontal triptych, borderless, exactly three equally spaced columns of the SAME head. Left: straight front view; Middle: strict left-facing side profile (nose points left on page), exact recognizable silhouette of the museum portrait reversed; Right: back of head including her precise pinned auburn chignon, the nape and a little neck. Match the distinctive upturned nose tip over the finely shaped red lips, high sloping brow, dark arch eyebrow, pale cool subtly lavender powdered complexion with warmer ears, auburn hair sharply swept up into a small high chignon and crescent jeweled ornament, narrow neck. The subject is uncannily recognizable as Sargent's sitter, adult French-American socialite. Each head fills its cell equally crown to chin with top half of neck visible only, no bust, shoulders or dress. Orthographic portrait lighting, matching Sargent's softened ivory/rose skin modelling, cool side shadow, restrained slight luminous strokes at hairline. For head surface texturing on a real mesh, not a full composition. Flat medium neutral grey background in every cell, no lettering, dividers, captions, surroundings or accessories other than original hair ornament. The same head proportions in all three, crisp ear and jaw anatomy visible from the side, no face visible on the back of the head. Highest practical detail.",
+      "sha256": "ca48714ae62f077b1f8d79217d85df0941193cff48bd30cf33735c83d4d894d6"
+    }
+  ],
+  "drawing": {
+    "file": "crito-drapery.jpg",
+    "objectID": 334226,
+    "title": "Crito",
+    "artistDisplayName": "Jacques Louis David",
+    "objectURL": "https://www.metmuseum.org/art/collection/search/334226",
+    "primaryImage": "https://images.metmuseum.org/CRDImages/dp/original/DP213753.jpg",
+    "isPublicDomain": true,
+    "accessionNumber": "61.161.1"
+  },
+  "geometry": {
+    "asset": "MakeHuman core basemesh",
+    "source": "https://github.com/makehumancommunity/makehuman/tree/a8bc2d54ff0ac92e78ff71431b1023eda42bf482",
+    "license": "CC0 1.0",
+    "licenseReference": "https://github.com/makehumancommunity/makehuman/blob/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/LICENSE.md",
+    "inputs": [
+      {
+        "file": "makehuman/base.obj",
+        "sha256": "8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c"
+      },
+      {
+        "file": "makehuman/default.mhskel",
+        "sha256": "99f179bce0aa850b45d4191a1d0d234c5851f881c057439470ded3bddf729a24"
+      },
+      {
+        "file": "makehuman/default_weights.mhw",
+        "sha256": "0f3641d651ae3d00ad6b4ccee43142edb109d3bd909d27d9e4139ef1beed8625"
+      },
+      {
+        "file": "makehuman/LICENSE.md",
+        "sha256": "edd99571ca62698f78c943fd4fffb159a413c315fa0d4819d3cec5cadaf8b4f1"
+      },
+      {
+        "file": "makehuman/LICENSE.ASSETS.md",
+        "sha256": "f6089cba01cb570a24712b41ab8a586ccd3cc5ef53dc266ca50b95c288956d2c"
+      }
+    ]
+  }
+}

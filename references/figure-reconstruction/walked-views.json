@@ -1,0 +1,132 @@
+{
+  "sourceRevision": "40a119474fb38ae4eb24d75139a58859f504b92e",
+  "method": "Real keyboard and pointer travel from Reset. Browser animation clock controls repeatable steps. Camera samples are read-only.",
+  "viewport": [
+    1092,
+    657
+  ],
+  "registration": {
+    "method": "Scale the captured viewport to 1092x657, exclude application chrome and match SIFT features to an independent keyboard walk in the old public build. Descriptor ratio <0.72 and displacement <15 px.",
+    "matches": 168,
+    "medianPixels": 3.22,
+    "p90Pixels": 5.66,
+    "inspectionViewport": [
+      1092,
+      657
+    ]
+  },
+  "worlds": {
+    "socrates": {
+      "viewName": "right-aisle",
+      "beforeFrame": "../../evidence/figure-reconstruction/socrates-before.jpg",
+      "views": {
+        "reported": {
+          "pose": {
+            "position": [
+              3.896,
+              1.55,
+              -5.9184
+            ],
+            "yaw": 83.732,
+            "pitch": 1.005
+          },
+          "walkedThrough": [
+            [
+              0,
+              1.55,
+              0
+            ],
+            [
+              3.888,
+              1.55,
+              0
+            ],
+            [
+              3.896,
+              1.55,
+              -5.9184
+            ]
+          ]
+        }
+      }
+    },
+    "card-players": {
+      "viewName": "blue-coat",
+      "beforeFrame": "../../evidence/figure-reconstruction/card-players-before.jpg",
+      "views": {
+        "blue": {
+          "pose": {
+            "position": [
+              1.6999,
+              1.58,
+              -4.0036
+            ],
+            "yaw": 103.826,
+            "pitch": -13.966
+          },
+          "walkedThrough": [
+            [
+              0,
+              1.58,
+              0
+            ],
+            [
+              1.2934,
+              1.58,
+              -1.3929
+            ],
+            [
+              1.7443,
+              1.58,
+              -2.8813
+            ],
+            [
+              1.6999,
+              1.58,
+              -4.0036
+            ]
+          ]
+        }
+      }
+    },
+    "madame-x": {
+      "viewName": "profile",
+      "beforeFrame": "../../evidence/figure-reconstruction/madame-x-before.jpg",
+      "views": {
+        "profile": {
+          "pose": {
+            "position": [
+              1.2484,
+              1.6,
+              -4.4387
+            ],
+            "yaw": 94.899,
+            "pitch": 4.491
+          },
+          "walkedThrough": [
+            [
+              0,
+              1.6,
+              0
+            ],
+            [
+              0.8449,
+              1.6,
+              -1.9879
+            ],
+            [
+              1.295,
+              1.6,
+              -3.8791
+            ],
+            [
+              1.2484,
+              1.6,
+              -4.4387
+            ]
+          ]
+        }
+      }
+    }
+  }
+}
