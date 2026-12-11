@@ -1,0 +1,58 @@
+{
+  "title": "Campo Sant'Angelo, Venice: as-built plan",
+  "bounds": [-40, -90, 42, 36],
+  "painter": [0, 0],
+  "key": "Metres. +X right, -Z ahead down the campo. The painter stands at the origin on a stone landing 3.9 m above the paving (eye 5.6 m above the paving, 42 degree vertical field, pitch +7.0 degrees). The campo axis runs 7 degrees left of the view axis. Walk limit: 60 m ahead (short of the church and shops), the two building lines at the sides, 12.5 m behind.",
+  "features": [
+    { "id": "landing", "label": "Painter's stone landing on two piers with open flank arches, 4.8 m by 4.4 m at 3.9 m", "at": [0, 0.2], "radius": 2.4 },
+    { "id": "stair", "label": "Straight stair, 20 steps, 2.2 m wide, raked balustrades, from the landing (z -2.0) to the paving (z -8.4)", "at": [0, -5.2], "radius": 1.3 },
+    { "id": "gallery", "label": "Gallery on stone corbels along the house front, 1.5 m wide at 3.9 m, x -13 to -2.4", "at": [-7.7, 1.65], "radius": 0.75 },
+    { "id": "belvedere", "label": "Corner belvedere: timber deck on posts with pergola and vine, 3.5 m by 4 m at 3.9 m", "at": [-14.75, 0.4], "radius": 2 },
+    { "id": "painters-house", "label": "Painter's house, 26 m by 11.6 m, door onto the landing", "at": [0, 8.2], "radius": 6 },
+    { "id": "well-left", "label": "Left well-head on its plinth with leaning cover", "at": [-8.36, -37.54], "radius": 1.2 },
+    { "id": "well-right", "label": "Right well-head on two round steps, cover and pole", "at": [14.37, -36.44], "radius": 1.1 },
+    { "id": "campanile", "label": "Campanile, 4.7 m square turned 45 degrees, 42 m to the cross", "at": [-7.6, -74.4], "radius": 3.3 },
+    { "id": "church", "label": "Church of Sant'Angelo: nave, transept and domed porch chapel", "at": [-17, -73], "radius": 8 },
+    { "id": "oratory", "label": "Oratory with the pale door, curved pediment and bell-cote", "at": [5.0, -74], "radius": 3 },
+    { "id": "central-palazzo", "label": "Central palazzo with shop fronts, balustrade and flared chimneys", "at": [16.5, -80], "radius": 9 },
+    { "id": "right-palazzo", "label": "Cream palazzo, seven bays, two balconies, roof turret (anchor right-roof)", "at": [34.5, -64.5], "radius": 9 },
+    { "id": "gothic-house", "label": "Gothic house running out of the frame on the right", "at": [37, -48], "radius": 6.5 },
+    { "id": "gothic-palazzo", "label": "Gothic palazzo in shade with the timber yard at its foot", "at": [-31, -48], "radius": 9 },
+    { "id": "red-house", "label": "Red house with balcony and domed bell turret", "at": [-31, -60], "radius": 4.5 },
+    { "id": "timber-yard", "label": "Carpenter's trestle bench and leaning boards", "at": [-18.2, -42.8], "radius": 2 },
+    { "id": "blue-cloak", "label": "Man in the blue cloak; the dog walks 1.5 m to his right", "at": [0.88, -26.58], "radius": 0.5 },
+    { "id": "olive-coat", "label": "Man in the olive coat", "at": [-5.47, -26.13], "radius": 0.5 },
+    { "id": "tricorn-trio", "label": "Man in a tricorn with a woman and a boy", "at": [4.35, -25.62], "radius": 0.9 },
+    { "id": "cream-cloak", "label": "Figure in the cream cloak", "at": [9.2, -25.62], "radius": 0.5 },
+    { "id": "cream-strider", "label": "Striding man in a cream coat", "at": [-11.93, -24.96], "radius": 0.5 },
+    { "id": "workmen", "label": "Three workmen", "at": [-10.66, -27.91], "radius": 1 },
+    { "id": "well-couple", "label": "Couple beside the left well", "at": [-6.88, -37.71], "radius": 0.7 },
+    { "id": "centre-groups", "label": "Groups on the central walk (two clusters, 3 m apart)", "at": [-0.6, -38.2], "radius": 1.8 },
+    { "id": "teal-trio", "label": "Three men in teal and green", "at": [7.85, -34.81], "radius": 0.9 },
+    { "id": "fruit-shop", "label": "Fruit shop with striped awning on the sunlit side", "at": [35.5, -12], "radius": 3 },
+    { "id": "handcart", "label": "Handcart", "at": [-6.5, -12.5], "radius": 1.1 },
+    { "id": "barrels", "label": "Barrels and crates by the stair foot", "at": [5.2, -6.7], "radius": 1.3 },
+    { "id": "left-houses", "label": "Three houses continuing the shaded line toward and behind the painter", "at": [-27, -10], "radius": 5 },
+    { "id": "right-houses", "label": "Three houses continuing the sunlit line toward and behind the painter", "at": [42, -6], "radius": 5 },
+    { "id": "alley", "label": "Alley beside the painter's house with a washing line", "at": [-16.5, 7], "radius": 2.5 },
+    { "id": "reverse-houses", "label": "Two houses closing the reverse side, alley between them", "at": [10, 28.5], "radius": 4 }
+  ],
+  "routes": [
+    {
+      "id": "route-1",
+      "purpose": "Go down the twenty steps from the landing into the campo, cross the paving between the man in the olive coat and the man in the blue cloak, and stop 8 m short of the left well, with the campanile rising 37 m behind it.",
+      "waypoints": [[0, -2.2], [0, -8.9], [-2.7, -24.5], [-4.6, -30.6]],
+      "lookAt": [-8.36, 2.2, -37.5],
+      "target": "well-left"
+    },
+    {
+      "id": "route-2",
+      "purpose": "Stay at first-floor level: turn left off the landing, walk the balustraded gallery along the house front and step out under the pergola of the corner belvedere, 15 m to the left of the painter, for the oblique view over the whole campo to the campanile.",
+      "waypoints": [[-1.6, 1.6], [-12.6, 1.65], [-14.6, 0.6], [-15.4, -0.9]],
+      "lookAt": [-7.6, 16, -74.4],
+      "target": "campanile"
+    }
+  ],
+  "sky_mode": "outdoor",
+  "map_note": "Route 1 is 31.1 m: 2.2 m across the landing, 6.4 m down the stair (walkable width 1.7 m between the flank walls; the stair can only be entered at its head or foot), then 22 m of open paving passing 2.2 m from the olive coat and 4 m from the blue cloak. Route 2 is 17.2 m, level at 3.9 m; the gallery walk is 0.9 m wide between wall and balustrade, the belvedere deck is walkable for x -16.2 to -13, z -1.3 to 2.1. Both exceed the usual 15 m because nothing in the painting stands nearer than 25 m to the painter. The masonry under the landing, stair, gallery and belvedere cannot be entered from the paving. Buildings are footprints to their rear walls; the walk stops at z = -60."
+}

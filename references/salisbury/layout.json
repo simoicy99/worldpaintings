@@ -1,0 +1,47 @@
+{
+  "title": "Salisbury Cathedral from the Bishop's Grounds: as-built plan",
+  "bounds": [-24, -44, 26, 24],
+  "painter": [0, 0],
+  "key": "Metres. +X right, -Z ahead toward the cathedral. Painter at the origin beside the garden path, eye 1.75 m, 45 degree vertical field, pitch +12.3 degrees. Walk limit 30 m. The cathedral stands 244 to 280 m ahead (tower centre at x 28, z -264) and is outside these bounds; the stream is a shallow ford and can be waded.",
+  "features": [
+    { "id": "leaning-elm", "label": "Leaning elm with the kinked trunk, crown in four masses", "at": [-3.8, -22.0], "radius": 0.6 },
+    { "id": "right-elm", "label": "Ivy-clad elm framing the right", "at": [4.9, -11.9], "radius": 0.5 },
+    { "id": "small-tree", "label": "Crooked small tree behind the leaning elm", "at": [-4.0, -31.0], "radius": 0.2 },
+    { "id": "bishop", "label": "Bishop Fisher pointing with his stick", "at": [-6.9, -19.9], "radius": 0.3 },
+    { "id": "wife", "label": "His wife in bonnet and red shawl (left-man anchor)", "at": [-7.1, -19.5], "radius": 0.3 },
+    { "id": "gate", "label": "Narrow wicket leaf between its two posts", "at": [-7.2, -17.6], "radius": 0.4 },
+    { "id": "fence", "label": "Post-and-rail fence from the gateway post (-6.5, -19.3) past (-6.1, -22.0) to (-5.3, -25.5); a second run leaves the wicket to the left through (-11, -17) to (-23, -15.8)", "at": [-6.1, -22.0], "radius": 0.15 },
+    { "id": "ivy-trunk", "label": "Dark ivy trunk of the left wood", "at": [-7.1, -15.6], "radius": 0.4 },
+    { "id": "rose-bush", "label": "Rose bush, lower left of the picture", "at": [-5.2, -11.2], "radius": 0.9 },
+    { "id": "girl", "label": "Girl with blue parasol on the wood path (beyond the walk limit)", "at": [-9.6, -39.8], "radius": 0.25 },
+    { "id": "cow", "label": "Brown cow drinking in the stream (cow anchor)", "at": [1.4, -22.2], "radius": 0.8 },
+    { "id": "dark-cow", "label": "Dark cow drinking at the far bank", "at": [7.2, -22.3], "radius": 0.7 },
+    { "id": "grey-cow", "label": "Grey cow grazing", "at": [6.9, -29.2], "radius": 0.8 },
+    { "id": "stream", "label": "Stream, 6 m wide across the front (centre z -19.7, rising at x -3.4 by the elm), bending at (12.5, -16) to run back along x 13 to 15; bed 0.35 m below the banks", "at": [5, -19.7], "radius": 3.0 },
+    { "id": "footbridge", "label": "Timber footbridge, x 11.2 to 18.0 at z -5, deck 1.5 m wide and 0.5 m above the banks, plank ramp at each end", "at": [14.6, -5.0], "radius": 0.75 },
+    { "id": "willows", "label": "Two willows on the far bank (20.5, -9.5) and (21, 1.5), one on the near bank (10.5, 5.5)", "at": [20.5, -9.5], "radius": 0.4 },
+    { "id": "garden-path", "label": "Bishop's garden path, 1.9 m wide, from the rear gate past the painter toward the front gateway", "at": [-1.0, 6.0], "radius": 0.95 },
+    { "id": "oak", "label": "Old oak over the garden path with a rose bush at its foot", "at": [-5.2, 8.5], "radius": 0.8 },
+    { "id": "bench", "label": "Garden bench under the oak", "at": [-3.3, 4.6], "radius": 0.8 },
+    { "id": "back-fence", "label": "Fence along the stream side of the path, x 1.6 from z 3 to z 18", "at": [1.6, 10.5], "radius": 0.15 },
+    { "id": "rear-gate", "label": "Five-bar gate closing the path behind", "at": [-0.9, 19.5], "radius": 1.6 }
+  ],
+  "routes": [
+    {
+      "id": "route-1",
+      "purpose": "Walk down the grass between the two elms to the near bank of the stream and stand on the bank top six and a half metres from the brown cow drinking, with the leaning elm on the left and the cathedral rising over the meadow beyond.",
+      "waypoints": [[0.6, -4.0], [1.2, -9.0], [1.4, -13.0], [1.2, -15.6]],
+      "lookAt": [1.4, 0.7, -22.2],
+      "target": "cow"
+    },
+    {
+      "id": "route-2",
+      "purpose": "Turn right across the lawn to the timber footbridge, climb its plank ramp and stop at mid-span 0.5 m above the banks, looking up the reach of the stream past the cattle to the whole south side of the cathedral, clear of both framing elms.",
+      "waypoints": [[2.5, -0.5], [6.0, -2.5], [9.5, -4.6], [11.4, -5.0], [14.6, -5.0]],
+      "lookAt": [26, 22, -246],
+      "target": "footbridge"
+    }
+  ],
+  "sky_mode": "outdoor",
+  "map_note": "Route 1 is 15.7 m on level grass; it ends on the bank top, 0.35 m before the ground starts to fall to the water (edge at z -16.7), and passes 3.6 m left of the right elm. Both routes were sampled every 5 cm against the built collision and are clear; route 2 ends at ground height 0.5 m on the deck. Route 2 is 15.8 m; the bridge is entered only from its ends, the deck is walkable for z -5.5 to -4.5 between the handrails, and the ramp rises 0.5 m over 1.3 m from x 11.2. The two fence lines, both gates, the tree trunks, the three near cows and the couple in the gateway block walking; the gateway itself is closed by the Bishop and his wife. Inside the painter's frame the grass, path and water are the original paint laid on the real ground and on a level water surface; outside it the water carries the painting's own stream strip."
+}

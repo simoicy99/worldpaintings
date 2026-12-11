@@ -1,0 +1,195 @@
+{
+  "_generated_by": "tools/atelier_plan.py",
+  "_about": "Generated from references/salisbury/layout.json. Routes use walk_to and face_toward: closed-loop real keyboard and pointer input, never a teleport. Run with --size native for the painting's own pixel size. Mobile pad vectors are aimed at the artist-marked first waypoint and are unverified until the capture run reads the camera. ",
+  "world": "salisbury",
+  "original": "public/art/salisbury/original.jpg",
+  "anchors": "references/salisbury/anchors.json",
+  "sky_mode": "outdoor",
+  "comparison_title": "Salisbury Cathedral from the Bishop's Grounds",
+  "settle_ms": 700,
+  "limits": {
+    "max_route_seconds": 40,
+    "max_walk_video_seconds": 80,
+    "max_mobile_video_seconds": 40,
+    "obstruction_ratio": 0.35
+  },
+  "directions": [
+    {
+      "view": "front",
+      "yaw_offset": 0,
+      "pitch": "start"
+    },
+    {
+      "view": "left",
+      "yaw_offset": 90,
+      "pitch": "start"
+    },
+    {
+      "view": "right",
+      "yaw_offset": -90,
+      "pitch": "start"
+    },
+    {
+      "view": "back",
+      "yaw_offset": 180,
+      "pitch": "start"
+    },
+    {
+      "view": "up",
+      "yaw_offset": 0,
+      "pitch": 62
+    },
+    {
+      "view": "zenith",
+      "yaw_offset": 0,
+      "pitch": 84
+    }
+  ],
+  "routes": [
+    {
+      "id": "route-1",
+      "purpose": "Walk down the grass between the two elms to the near bank of the stream and stand on the bank top six and a half metres from the brown cow drinking, with the leaning elm on the left and the cathedral rising over the meadow beyond.",
+      "target": "cow",
+      "start_xz": [
+        0,
+        0
+      ],
+      "end_region": {
+        "centre": [
+          1.2,
+          -15.6
+        ],
+        "radius": 0.6
+      },
+      "steps": [
+        {
+          "walk_to": [
+            0.6,
+            -4.0
+          ]
+        },
+        {
+          "walk_to": [
+            1.2,
+            -9.0
+          ]
+        },
+        {
+          "walk_to": [
+            1.4,
+            -13.0
+          ]
+        },
+        {
+          "walk_to": [
+            1.2,
+            -15.6
+          ]
+        },
+        {
+          "face_toward": [
+            1.4,
+            0.7,
+            -22.2
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "route-1-view"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "route-2",
+      "purpose": "Turn right across the lawn to the timber footbridge, climb its plank ramp and stop at mid-span 0.5 m above the banks, looking up the reach of the stream past the cattle to the whole south side of the cathedral, clear of both framing elms.",
+      "target": "footbridge",
+      "start_xz": [
+        0,
+        0
+      ],
+      "end_region": {
+        "centre": [
+          14.6,
+          -5.0
+        ],
+        "radius": 0.6
+      },
+      "steps": [
+        {
+          "walk_to": [
+            2.5,
+            -0.5
+          ]
+        },
+        {
+          "walk_to": [
+            6.0,
+            -2.5
+          ]
+        },
+        {
+          "walk_to": [
+            9.5,
+            -4.6
+          ]
+        },
+        {
+          "walk_to": [
+            11.4,
+            -5.0
+          ]
+        },
+        {
+          "walk_to": [
+            14.6,
+            -5.0
+          ]
+        },
+        {
+          "face_toward": [
+            26,
+            22,
+            -246
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "route-2-view"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    }
+  ],
+  "mobile": {
+    "viewport": [
+      390,
+      844
+    ],
+    "device_scale_factor": 3,
+    "screenshot_scale": "device",
+    "joystick_vector": [
+      0.126,
+      -0.841
+    ],
+    "joystick_ms": 872,
+    "drag_px": [
+      -140,
+      0
+    ],
+    "drag_ms": 700,
+    "together_vector": [
+      -0.244,
+      -0.815
+    ],
+    "together_ms": 713
+  }
+}
