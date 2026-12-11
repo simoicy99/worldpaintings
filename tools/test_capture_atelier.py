@@ -96,7 +96,18 @@ class Atelier(unittest.TestCase):
         bad(lambda l: l['routes'][1].update(waypoints=[[-2, -3], [-5.5, -10.4]]), 'end regions')
         bad(lambda l: l['routes'][0].update(lookAt=[1, 2]), 'lookAt')
         bad(lambda l: l.update(bounds=[5, 5, 1, 1]), 'bounds')
-        bad(lambda l: l['routes'][0].update(waypoints=[[-2, -3], [-11, -19], [-11, 3], [11, 3], [11, -19]]), 'long')
+
+    def test_long_route_is_a_warning_not_an_error(self):
+        lay = copy.deepcopy(LAYOUT)
+        lay['routes'][0]['waypoints'] = [[-2, -3], [-11, -19], [-11, 3], [11, 3], [11, -19]]  # about 76 m
+        problems, warnings = [], []
+        atl.check_layout(lay, problems, warnings)
+        self.assertEqual(problems, [])
+        self.assertTrue(any('composition guideline' in w for w in warnings))
+        root = make_root(lay)
+        atl.process('demo', root, False, False)
+        plan = cap.load_plan(root / 'tools' / 'capture' / 'demo.json')  # time limits scale, so the runner accepts it
+        self.assertGreater(plan['limits']['max_route_seconds'], 40)
 
     def test_invalid_world_writes_nothing_and_handmade_plan_is_protected(self):
         lay = copy.deepcopy(LAYOUT)

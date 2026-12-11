@@ -34,7 +34,7 @@ WALK_SPEED = 2.7
 TOUCH_DEG_PER_PX = 180 / 500  # src/controls.ts TOUCH_LOOK_RADIANS_PER_PX
 DRAG_PX = -140
 END_RADIUS_M = 0.6  # walk_to tolerance is 0.2 m; the region also forgives one correction
-ROUTE_WARN_M, ROUTE_MAX_M = 15.0, 25.0
+ROUTE_WARN_M = 15.0  # composition guideline only; long authentic walks (a staircase to a parapet) are valid
 PIN_THRESHOLD = 9  # more features than this are drawn as numbered pins with a key
 PALETTE = [(213, 94, 0), (0, 114, 178), (0, 158, 115), (204, 121, 167), (230, 159, 0), (86, 120, 40)]
 INK, MUTED, GRID, PAPER = (30, 30, 30), (110, 110, 110), (222, 222, 222), (252, 251, 248)
@@ -175,11 +175,11 @@ def check_layout(layout, problems, warnings):
                 if math.dist(a, b) < 0.3:
                     problems.append('route %s has two points %s and %s under 0.3 m apart' % (rid, a, b))
             length = route_length(painter, wps)
-            if length > ROUTE_MAX_M:
-                problems.append('route %s is %.1f m long; keep routes mostly under %g m (hard limit %g)' % (
-                    rid, length, ROUTE_WARN_M, ROUTE_MAX_M))
+            if not math.isfinite(length) or length <= 0:
+                problems.append('route %s has no positive finite walking length' % rid)
             elif length > ROUTE_WARN_M:
-                warnings.append('route %s is %.1f m long (guidance: under %g m)' % (rid, length, ROUTE_WARN_M))
+                warnings.append('route %s is %.1f m long (composition guideline: under %g m; not an error)' % (
+                    rid, length, ROUTE_WARN_M))
             if math.dist(wps[-1], painter) < 0.5:
                 problems.append('route %s ends at the painter position; it must travel somewhere' % rid)
         ends.append((rid, wps[-1]))
@@ -267,7 +267,7 @@ def build_plan(world, layout, source):
             directions.append({'view': 'upper-connection', 'yaw_offset': 60, 'pitch': 40})
             notes.append('upper-connection is the engineer default (side yaw 60, pitch 40), not an artist-declared '
                          'angle: look at the render and add layout.upper_connection if it misses the join')
-    routes, total_cap = [], 0.0  # total_cap: rough seconds for both walks
+    routes, est = [], []  # est: planned seconds per route (matches the runner's own estimate)
     for index, route in enumerate(layout['routes']):
         wps = route['waypoints']
         steps = [{'walk_to': [round(x, 3), round(z, 3)]} for x, z in wps]
@@ -281,7 +281,7 @@ def build_plan(world, layout, source):
             'end_region': {'centre': [round(wps[-1][0], 3), round(wps[-1][1], 3)], 'radius': END_RADIUS_M},
             'steps': steps,
         })
-        total_cap += route_length(painter, wps) / (WALK_SPEED * 0.9) + 8
+        est.append(route_length(painter, wps) / (WALK_SPEED * 0.9) + 1.5 * (len(wps) + 1) + 1.1)
     # Phone: the pad holds toward the first leg of route 1 for a genuine displacement, then a one-finger drag
     # turns the view, then pad and second finger together. Travel is kept to ~90% of that first leg.
     first = layout['routes'][0]['waypoints'][0]
@@ -315,9 +315,10 @@ def build_plan(world, layout, source):
                    'drag_px': [DRAG_PX, 0], 'drag_ms': 700,
                    'together_vector': together, 'together_ms': together_ms},
     }
-    if total_cap > 70:
-        plan['limits']['max_walk_video_seconds'] = int(min(160, total_cap + 20))
-        plan['limits']['max_route_seconds'] = int(min(80, total_cap / 2 + 20))
+    # Time limits follow the real walk length (with 25% slack for corrections), never below the defaults.
+    plan['limits']['max_route_seconds'] = int(max(40, math.ceil(max(est) * 1.25)))
+    plan['limits']['max_walk_video_seconds'] = int(max(80, math.ceil(sum(e + 0.7 + 2 for e in est) * 1.25 + 5)))
+
     return plan
 
 
