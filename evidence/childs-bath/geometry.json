@@ -1,0 +1,78 @@
+{
+  "scene": "childs-bath",
+  "opening": {
+    "position": [
+      0,
+      1.45,
+      0
+    ],
+    "yaw": 0,
+    "pitch": -23.5,
+    "fov": 30,
+    "aspect": 0.6593939393939394
+  },
+  "geometry_count": 54,
+  "drawable_count": 386,
+  "instanced_objects": 0,
+  "materials": 58,
+  "invalid": [],
+  "walkable_0_5m_samples_within_8m": 90,
+  "sampled_ground_range": [
+    0,
+    0
+  ],
+  "start_walkable": true,
+  "anchors": [
+    {
+      "id": "mother-head",
+      "world": [
+        -0.06316694836081478,
+        0.9343169155015372,
+        -2.641667856033071
+      ],
+      "in_scene": true,
+      "parent": "mother-head"
+    },
+    {
+      "id": "child-head",
+      "world": [
+        0.1117251190779964,
+        0.9152847145946614,
+        -2.525634864947035
+      ],
+      "in_scene": true,
+      "parent": "child-head"
+    },
+    {
+      "id": "basin",
+      "world": [
+        -0.14985210730657766,
+        0.059999983132687174,
+        -2.1752521020507807
+      ],
+      "in_scene": true,
+      "parent": "wash-basin"
+    },
+    {
+      "id": "pitcher",
+      "world": [
+        0.2758484801937954,
+        0.33074210945687965,
+        -1.7888481167248846
+      ],
+      "in_scene": true,
+      "parent": "pitcher-handle"
+    },
+    {
+      "id": "foot",
+      "world": [
+        0.030538822518086636,
+        0.12026340199076979,
+        -2.050788743911912
+      ],
+      "in_scene": true,
+      "parent": "child-leg-right"
+    }
+  ],
+  "checked_at": "2026-12-11T05:29:50.978574+00:00"
+}

@@ -1,0 +1,3342 @@
+{
+  "tool": "tools/capture/capture.py",
+  "warning": "Raw capture record. Nothing here is a visual judgment; inspect every image and video.",
+  "started": "2026-12-11T05:29:59+00:00",
+  "world": "childs-bath",
+  "sky_mode": "interior",
+  "plan_file": "tools/capture/childs-bath.json",
+  "plan_sha256": "7b0043af97057e87331ce1c4c2b8171a3c0d011bdb72f491b8b7aa9c6346b376",
+  "painting": {
+    "original": "public/art/childs-bath/original.jpg",
+    "size": [
+      1088,
+      1650
+    ],
+    "aspect": 0.65939,
+    "orientation": "portrait",
+    "source_json": "references/childs-bath/source.json",
+    "mismatches": [],
+    "caption": "Mary Cassatt, The Child's Bath (1893). The Art Institute of Chicago, 1910.2."
+  },
+  "viewport": {
+    "size_spec": "long:1100",
+    "css": [
+      725,
+      1100
+    ],
+    "aspect": 0.65909,
+    "aspect_error_vs_painting": -0.00046
+  },
+  "served": {
+    "dist": "dist",
+    "url": "http://127.0.0.1:65111/",
+    "mode": "local-dist",
+    "index_sha256": "0354c65af21dfc0f2e229897f8329ded8e7702631e4d7b75be8e2a7c802314f4",
+    "note": "Local uncompressed static server (no gzip/brotli); GitHub Pages compresses text."
+  },
+  "urls": {
+    "public": "http://127.0.0.1:65111/?world=childs-bath",
+    "diagnostic": "http://127.0.0.1:65111/?world=childs-bath&review=1"
+  },
+  "git": {
+    "head": "588a723ef6eba093fc84290ee820394e35c27882",
+    "dirty_paths": 0,
+    "describe": "588a723"
+  },
+  "environment": {
+    "browser": "chrome",
+    "browser_version": "159.0.8154.58",
+    "headless": true,
+    "playwright": "1.65.3",
+    "python": "3.12.14",
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "chrome_flags": [
+      "--disable-background-timer-throttling",
+      "--disable-backgrounding-occluded-windows",
+      "--disable-renderer-backgrounding"
+    ],
+    "gpu": {
+      "vendor": "Google Inc. (Apple)",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+  },
+  "cold_load": {
+    "context": "fresh browser context (empty cache), desktop diagnostic page at the painting aspect",
+    "ready_seconds_wall": 1.33,
+    "viewer_load_ms": 1205,
+    "resource_timing_same_origin": {
+      "count": 19,
+      "transfer_bytes": 2240132,
+      "navigation": {
+        "transferSize": 8511,
+        "encodedBodySize": 8211,
+        "domContentLoadedMs": 26,
+        "loadMs": 59
+      },
+      "resources": [
+        {
+          "name": "http://127.0.0.1:65111/fonts/baskervville-latin-400.woff2",
+          "type": "link",
+          "transferSize": 19052,
+          "encodedBodySize": 18752,
+          "decodedBodySize": 18752,
+          "durationMs": 7
+        },
+        {
+          "name": "http://127.0.0.1:65111/assets/index-YzDfVC29.css",
+          "type": "link",
+          "transferSize": 19691,
+          "encodedBodySize": 19391,
+          "decodedBodySize": 19391,
+          "durationMs": 8
+        },
+        {
+          "name": "http://127.0.0.1:65111/assets/index-rWqio7of.js",
+          "type": "script",
+          "transferSize": 37412,
+          "encodedBodySize": 37112,
+          "decodedBodySize": 37112,
+          "durationMs": 8
+        },
+        {
+          "name": "http://127.0.0.1:65111/assets/viewer-5jZF9Vlg.js",
+          "type": "script",
+          "transferSize": 373170,
+          "encodedBodySize": 372870,
+          "decodedBodySize": 372870,
+          "durationMs": 7
+        },
+        {
+          "name": "http://127.0.0.1:65111/art/paris/thumb.webp",
+          "type": "img",
+          "transferSize": 58860,
+          "encodedBodySize": 58560,
+          "decodedBodySize": 58560,
+          "durationMs": 6
+        },
+        {
+          "name": "http://127.0.0.1:65111/assets/three.core-QsMSBUp-.js",
+          "type": "script",
+          "transferSize": 235550,
+          "encodedBodySize": 235250,
+          "decodedBodySize": 235250,
+          "durationMs": 5
+        },
+        {
+          "name": "http://127.0.0.1:65111/art/bedroom/thumb.webp",
+          "type": "img",
+          "transferSize": 97490,
+          "encodedBodySize": 97190,
+          "decodedBodySize": 97190,
+          "durationMs": 11
+        },
+        {
+          "name": "http://127.0.0.1:65111/art/vermeer/thumb.webp",
+          "type": "img",
+          "transferSize": 61006,
+          "encodedBodySize": 60706,
+          "decodedBodySize": 60706,
+          "durationMs": 15
+        },
+        {
+          "name": "http://127.0.0.1:65111/art/childs-bath/original.jpg",
+          "type": "img",
+          "transferSize": 660180,
+          "encodedBodySize": 659880,
+          "decodedBodySize": 659880,
+          "durationMs": 21
+        },
+        {
+          "name": "http://127.0.0.1:65111/art/childs-bath/thumb.webp",
+          "type": "img",
+          "transferSize": 46628,
+          "encodedBodySize": 46328,
+          "decodedBodySize": 46328,
+          "durationMs": 34
+        },
+        {
+          "name": "http://127.0.0.1:65111/assets/review-CEorfTRw.js",
+          "type": "script",
+          "transferSize": 813,
+          "encodedBodySize": 513,
+          "decodedBodySize": 513,
+          "durationMs": 17
+        },
+        {
+          "name": "http://127.0.0.1:65111/assets/childs-bath-C6W3_kWp.js",
+          "type": "script",
+          "transferSize": 36190,
+          "encodedBodySize": 35890,
+          "decodedBodySize": 35890,
+          "durationMs": 2
+        },
+        {
+          "name": "http://127.0.0.1:65111/assets/atelier-DE2qWqQ2.js",
+          "type": "script",
+          "transferSize": 79548,
+          "encodedBodySize": 79248,
+          "decodedBodySize": 79248,
+          "durationMs": 3
+        },
+        {
+          "name": "http://127.0.0.1:65111/art/childs-bath/left.webp",
+          "type": "img",
+          "transferSize": 73006,
+          "encodedBodySize": 72706,
+          "decodedBodySize": 72706,
+          "durationMs": 3
+        },
+        {
+          "name": "http://127.0.0.1:65111/art/childs-bath/surround.webp",
+          "type": "img",
+          "transferSize": 320952,
+          "encodedBodySize": 320652,
+          "decodedBodySize": 320652,
+          "durationMs": 4
+        },
+        {
+          "name": "http://127.0.0.1:65111/art/childs-bath/right.webp",
+          "type": "img",
+          "transferSize": 50132,
+          "encodedBodySize": 49832,
+          "decodedBodySize": 49832,
+          "durationMs": 3
+        },
+        {
+          "name": "http://127.0.0.1:65111/art/childs-bath/back.webp",
+          "type": "img",
+          "transferSize": 61292,
+          "encodedBodySize": 60992,
+          "decodedBodySize": 60992,
+          "durationMs": 4
+        },
+        {
+          "name": "http://127.0.0.1:65111/favicon.svg",
+          "type": "other",
+          "transferSize": 649,
+          "encodedBodySize": 349,
+          "decodedBodySize": 349,
+          "durationMs": 4
+        }
+      ]
+    },
+    "cross_origin_requests": [],
+    "server_bytes_total": 2234432,
+    "server_requests": [
+      {
+        "path": "/?world=childs-bath&review=1",
+        "status": 200,
+        "bytes": 8211
+      },
+      {
+        "path": "/fonts/baskervville-latin-400.woff2",
+        "status": 200,
+        "bytes": 18752
+      },
+      {
+        "path": "/assets/index-rWqio7of.js",
+        "status": 200,
+        "bytes": 37112
+      },
+      {
+        "path": "/assets/index-YzDfVC29.css",
+        "status": 200,
+        "bytes": 19391
+      },
+      {
+        "path": "/assets/three.core-QsMSBUp-.js",
+        "status": 200,
+        "bytes": 235250
+      },
+      {
+        "path": "/art/paris/thumb.webp",
+        "status": 200,
+        "bytes": 58560
+      },
+      {
+        "path": "/assets/viewer-5jZF9Vlg.js",
+        "status": 200,
+        "bytes": 372870
+      },
+      {
+        "path": "/art/bedroom/thumb.webp",
+        "status": 200,
+        "bytes": 97190
+      },
+      {
+        "path": "/art/vermeer/thumb.webp",
+        "status": 200,
+        "bytes": 60706
+      },
+      {
+        "path": "/assets/review-CEorfTRw.js",
+        "status": 200,
+        "bytes": 513
+      },
+      {
+        "path": "/art/childs-bath/original.jpg",
+        "status": 200,
+        "bytes": 659880
+      },
+      {
+        "path": "/assets/childs-bath-C6W3_kWp.js",
+        "status": 200,
+        "bytes": 35890
+      },
+      {
+        "path": "/assets/atelier-DE2qWqQ2.js",
+        "status": 200,
+        "bytes": 79248
+      },
+      {
+        "path": "/art/childs-bath/thumb.webp",
+        "status": 200,
+        "bytes": 46328
+      },
+      {
+        "path": "/art/childs-bath/right.webp",
+        "status": 200,
+        "bytes": 49832
+      },
+      {
+        "path": "/art/childs-bath/left.webp",
+        "status": 200,
+        "bytes": 72706
+      },
+      {
+        "path": "/art/childs-bath/surround.webp",
+        "status": 200,
+        "bytes": 320652
+      },
+      {
+        "path": "/art/childs-bath/back.webp",
+        "status": 200,
+        "bytes": 60992
+      },
+      {
+        "path": "/favicon.svg",
+        "status": 200,
+        "bytes": 349
+      }
+    ]
+  },
+  "identity": {
+    "checked": true,
+    "anchor_ids": [
+      "basin",
+      "child-head",
+      "foot",
+      "mother-head",
+      "pitcher"
+    ],
+    "landmark_names": [
+      "basin",
+      "child-head",
+      "foot",
+      "mother-head",
+      "pitcher"
+    ],
+    "shared": [
+      "basin",
+      "child-head",
+      "foot",
+      "mother-head",
+      "pitcher"
+    ],
+    "start_aspect": 0.6593939393939394,
+    "start_aspect_vs_painting": 1e-05
+  },
+  "page_overlays_diagnostic": [
+    {
+      "selector": ".hud",
+      "present": true,
+      "shown": true,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        725,
+        1100
+      ]
+    },
+    {
+      "selector": "#stage-status",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#stage-poster",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": ".stage-poster",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#source",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#joystick",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#controls-help",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#open-compare",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "[data-reset]",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "dialog[open]",
+      "present": false
+    }
+  ],
+  "clean_capture": {
+    "method": "WebGL canvas read in the same task as an in-place re-render (setLook with the pose just read, which rounds yaw/pitch to 0.001 degree); no screenshot of the page",
+    "why": "page overlays (HUD, pad, caption, original thumbnail) cannot appear in these images",
+    "viewport_css": [
+      725,
+      1100
+    ],
+    "device_pixel_ratio": 1
+  },
+  "start_reading": {
+    "status": "ready",
+    "error": null,
+    "position": [
+      0,
+      1.45,
+      0
+    ],
+    "yaw": 0,
+    "pitch": -23.5,
+    "fov": 30.013,
+    "eyeHeight": 1.45,
+    "ground": {
+      "y": 0,
+      "canStand": true
+    },
+    "jump": {
+      "grounded": true,
+      "offset": 0,
+      "velocity": 0,
+      "apex": 0.6,
+      "jumps": 0,
+      "headroom": null
+    },
+    "start": {
+      "position": [
+        0,
+        1.45,
+        0
+      ],
+      "yaw": 0,
+      "pitch": -23.5,
+      "fov": 30,
+      "aspect": 0.6593939393939394
+    },
+    "canvas": {
+      "cssWidth": 725,
+      "cssHeight": 1100,
+      "pixelWidth": 725,
+      "pixelHeight": 1100,
+      "pixelRatio": 1,
+      "aspect": 0.6591
+    },
+    "landmarks": [
+      {
+        "name": "mother-head",
+        "world": [
+          -0.0632,
+          0.9343,
+          -2.6417
+        ],
+        "uv": [
+          0.432,
+          0.0881
+        ],
+        "frameUv": [
+          0.432,
+          0.0879
+        ],
+        "inFront": true,
+        "onCanvas": true
+      },
+      {
+        "name": "child-head",
+        "world": [
+          0.1117,
+          0.9153,
+          -2.5256
+        ],
+        "uv": [
+          0.625,
+          0.119
+        ],
+        "frameUv": [
+          0.625,
+          0.1188
+        ],
+        "inFront": true,
+        "onCanvas": true
+      },
+      {
+        "name": "basin",
+        "world": [
+          -0.1499,
+          0.06,
+          -2.1753
+        ],
+        "uv": [
+          0.3336,
+          0.798
+        ],
+        "frameUv": [
+          0.3336,
+          0.7982
+        ],
+        "inFront": true,
+        "onCanvas": true
+      },
+      {
+        "name": "pitcher",
+        "world": [
+          0.2758,
+          0.3307,
+          -1.7888
+        ],
+        "uv": [
+          0.8741,
+          0.7799
+        ],
+        "frameUv": [
+          0.8741,
+          0.78
+        ],
+        "inFront": true,
+        "onCanvas": true
+      },
+      {
+        "name": "foot",
+        "world": [
+          0.0305,
+          0.1203,
+          -2.0508
+        ],
+        "uv": [
+          0.5358,
+          0.8108
+        ],
+        "frameUv": [
+          0.5358,
+          0.8109
+        ],
+        "inFront": true,
+        "onCanvas": true
+      }
+    ],
+    "renderer": {
+      "drawCalls": 257,
+      "trianglesDrawn": 227414,
+      "geometries": 52,
+      "textures": 12,
+      "programs": 13
+    },
+    "scene": {
+      "objects": 429,
+      "meshes": 386,
+      "instancedMeshes": 0,
+      "triangles": 161490,
+      "materials": 58,
+      "textures": 9,
+      "lights": {
+        "HemisphereLight": 1,
+        "DirectionalLight": 1
+      },
+      "shadowCastingLights": 1,
+      "shadowCastingMeshes": 188,
+      "fog": null,
+      "background": "#6b6a65",
+      "bounds": {
+        "min": [
+          -2.75,
+          -0.6,
+          -5.6
+        ],
+        "max": [
+          2.75,
+          2.76,
+          3.45
+        ]
+      }
+    },
+    "frames": {
+      "frames": 50,
+      "sampleSize": 49,
+      "fps": 60,
+      "intervalMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.7,
+        "max": 16.8
+      },
+      "renderCpuMs": {
+        "mean": 0.65,
+        "p50": 0.6,
+        "p95": 1.1,
+        "max": 1.3
+      },
+      "longFrames": 0
+    },
+    "loadMs": 1205
+  },
+  "directions": {
+    "front": {
+      "file": "dir-front.jpg",
+      "pixels": [
+        725,
+        1100
+      ],
+      "bytes": 168947,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": -0.00046,
+      "requested": {
+        "yaw": 0,
+        "pitch": -23.5
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.45,
+          0
+        ],
+        "yaw": 0,
+        "pitch": -23.5,
+        "fov": 30.013,
+        "eyeHeight": 1.45,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        725,
+        1100
+      ],
+      "renderer": {
+        "drawCalls": 257,
+        "trianglesDrawn": 227414,
+        "geometries": 52,
+        "textures": 12,
+        "programs": 13
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.45,
+          0
+        ],
+        "yaw": 0,
+        "pitch": -23.5,
+        "fov": 30.013,
+        "eyeHeight": 1.45,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.45,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -23.5,
+          "fov": 30,
+          "aspect": 0.6593939393939394
+        },
+        "canvas": {
+          "cssWidth": 725,
+          "cssHeight": 1100,
+          "pixelWidth": 725,
+          "pixelHeight": 1100,
+          "pixelRatio": 1,
+          "aspect": 0.6591
+        },
+        "landmarks": [
+          {
+            "name": "mother-head",
+            "world": [
+              -0.0632,
+              0.9343,
+              -2.6417
+            ],
+            "uv": [
+              0.432,
+              0.0881
+            ],
+            "frameUv": [
+              0.432,
+              0.0879
+            ],
+            "inFront": true,
+            "onCanvas": true
+          },
+          {
+            "name": "child-head",
+            "world": [
+              0.1117,
+              0.9153,
+              -2.5256
+            ],
+            "uv": [
+              0.625,
+              0.119
+            ],
+            "frameUv": [
+              0.625,
+              0.1188
+            ],
+            "inFront": true,
+            "onCanvas": true
+          },
+          {
+            "name": "basin",
+            "world": [
+              -0.1499,
+              0.06,
+              -2.1753
+            ],
+            "uv": [
+              0.3336,
+              0.798
+            ],
+            "frameUv": [
+              0.3336,
+              0.7982
+            ],
+            "inFront": true,
+            "onCanvas": true
+          },
+          {
+            "name": "pitcher",
+            "world": [
+              0.2758,
+              0.3307,
+              -1.7888
+            ],
+            "uv": [
+              0.8741,
+              0.7799
+            ],
+            "frameUv": [
+              0.8741,
+              0.78
+            ],
+            "inFront": true,
+            "onCanvas": true
+          },
+          {
+            "name": "foot",
+            "world": [
+              0.0305,
+              0.1203,
+              -2.0508
+            ],
+            "uv": [
+              0.5358,
+              0.8108
+            ],
+            "frameUv": [
+              0.5358,
+              0.8109
+            ],
+            "inFront": true,
+            "onCanvas": true
+          }
+        ],
+        "renderer": {
+          "drawCalls": 257,
+          "trianglesDrawn": 227414,
+          "geometries": 52,
+          "textures": 12,
+          "programs": 13
+        },
+        "scene": {
+          "objects": 429,
+          "meshes": 386,
+          "instancedMeshes": 0,
+          "triangles": 161490,
+          "materials": 58,
+          "textures": 9,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 188,
+          "fog": null,
+          "background": "#6b6a65",
+          "bounds": {
+            "min": [
+              -2.75,
+              -0.6,
+              -5.6
+            ],
+            "max": [
+              2.75,
+              2.76,
+              3.45
+            ]
+          }
+        },
+        "frames": {
+          "frames": 68,
+          "sampleSize": 67,
+          "fps": 60,
+          "intervalMs": {
+            "mean": 16.66,
+            "p50": 16.7,
+            "p95": 16.7,
+            "max": 16.8
+          },
+          "renderCpuMs": {
+            "mean": 0.62,
+            "p50": 0.6,
+            "p95": 1.1,
+            "max": 1.3
+          },
+          "longFrames": 0
+        },
+        "loadMs": 1205
+      }
+    },
+    "left": {
+      "file": "dir-left.jpg",
+      "pixels": [
+        725,
+        1100
+      ],
+      "bytes": 64815,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": -0.00046,
+      "requested": {
+        "yaw": 90,
+        "pitch": -23.5
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.45,
+          0
+        ],
+        "yaw": 90,
+        "pitch": -23.5,
+        "fov": 30.013,
+        "eyeHeight": 1.45,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        725,
+        1100
+      ],
+      "renderer": {
+        "drawCalls": 237,
+        "trianglesDrawn": 162270,
+        "geometries": 53,
+        "textures": 13,
+        "programs": 13
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.45,
+          0
+        ],
+        "yaw": 90,
+        "pitch": -23.5,
+        "fov": 30.013,
+        "eyeHeight": 1.45,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.45,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -23.5,
+          "fov": 30,
+          "aspect": 0.6593939393939394
+        },
+        "canvas": {
+          "cssWidth": 725,
+          "cssHeight": 1100,
+          "pixelWidth": 725,
+          "pixelHeight": 1100,
+          "pixelRatio": 1,
+          "aspect": 0.6591
+        },
+        "landmarks": [
+          {
+            "name": "mother-head",
+            "world": [
+              -0.0632,
+              0.9343,
+              -2.6417
+            ],
+            "uv": [
+              28.8647,
+              3.6685
+            ],
+            "frameUv": [
+              28.8647,
+              3.67
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "child-head",
+            "world": [
+              0.1117,
+              0.9153,
+              -2.5256
+            ],
+            "uv": [
+              65.0306,
+              9.508
+            ],
+            "frameUv": [
+              65.0306,
+              9.5121
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "basin",
+            "world": [
+              -0.1499,
+              0.06,
+              -2.1753
+            ],
+            "uv": [
+              9.3997,
+              3.7762
+            ],
+            "frameUv": [
+              9.3997,
+              3.7777
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "pitcher",
+            "world": [
+              0.2758,
+              0.3307,
+              -1.7888
+            ],
+            "uv": [
+              26.6842,
+              11.4635
+            ],
+            "frameUv": [
+              26.6842,
+              11.4686
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "foot",
+            "world": [
+              0.0305,
+              0.1203,
+              -2.0508
+            ],
+            "uv": [
+              12.0557,
+              5.074
+            ],
+            "frameUv": [
+              12.0557,
+              5.0761
+            ],
+            "inFront": true,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 237,
+          "trianglesDrawn": 162270,
+          "geometries": 53,
+          "textures": 13,
+          "programs": 13
+        },
+        "scene": {
+          "objects": 429,
+          "meshes": 386,
+          "instancedMeshes": 0,
+          "triangles": 161490,
+          "materials": 58,
+          "textures": 9,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 188,
+          "fog": null,
+          "background": "#6b6a65",
+          "bounds": {
+            "min": [
+              -2.75,
+              -0.6,
+              -5.6
+            ],
+            "max": [
+              2.75,
+              2.76,
+              3.45
+            ]
+          }
+        },
+        "frames": {
+          "frames": 92,
+          "sampleSize": 91,
+          "fps": 60,
+          "intervalMs": {
+            "mean": 16.66,
+            "p50": 16.7,
+            "p95": 16.7,
+            "max": 16.8
+          },
+          "renderCpuMs": {
+            "mean": 0.59,
+            "p50": 0.6,
+            "p95": 1,
+            "max": 1.3
+          },
+          "longFrames": 0
+        },
+        "loadMs": 1205
+      }
+    },
+    "right": {
+      "file": "dir-right.jpg",
+      "pixels": [
+        725,
+        1100
+      ],
+      "bytes": 87107,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": -0.00046,
+      "requested": {
+        "yaw": -90,
+        "pitch": -23.5
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.45,
+          0
+        ],
+        "yaw": -90,
+        "pitch": -23.5,
+        "fov": 30.013,
+        "eyeHeight": 1.45,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        725,
+        1100
+      ],
+      "renderer": {
+        "drawCalls": 239,
+        "trianglesDrawn": 162392,
+        "geometries": 53,
+        "textures": 13,
+        "programs": 13
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.45,
+          0
+        ],
+        "yaw": -90,
+        "pitch": -23.5,
+        "fov": 30.013,
+        "eyeHeight": 1.45,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.45,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -23.5,
+          "fov": 30,
+          "aspect": 0.6593939393939394
+        },
+        "canvas": {
+          "cssWidth": 725,
+          "cssHeight": 1100,
+          "pixelWidth": 725,
+          "pixelHeight": 1100,
+          "pixelRatio": 1,
+          "aspect": 0.6591
+        },
+        "landmarks": [
+          {
+            "name": "mother-head",
+            "world": [
+              -0.0632,
+              0.9343,
+              -2.6417
+            ],
+            "uv": [
+              -50.1139,
+              6.79
+            ],
+            "frameUv": [
+              -50.1139,
+              6.7929
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "child-head",
+            "world": [
+              0.1117,
+              0.9153,
+              -2.5256
+            ],
+            "uv": [
+              -22.1413,
+              3.1341
+            ],
+            "frameUv": [
+              -22.1413,
+              3.1353
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "basin",
+            "world": [
+              -0.1499,
+              0.06,
+              -2.1753
+            ],
+            "uv": [
+              -14.2678,
+              6.4712
+            ],
+            "frameUv": [
+              -14.2678,
+              6.4739
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "pitcher",
+            "world": [
+              0.2758,
+              0.3307,
+              -1.7888
+            ],
+            "uv": [
+              -6.7393,
+              2.9444
+            ],
+            "frameUv": [
+              -6.7393,
+              2.9455
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "foot",
+            "world": [
+              0.0305,
+              0.1203,
+              -2.0508
+            ],
+            "uv": [
+              -9.8962,
+              4.5337
+            ],
+            "frameUv": [
+              -9.8962,
+              4.5356
+            ],
+            "inFront": true,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 239,
+          "trianglesDrawn": 162392,
+          "geometries": 53,
+          "textures": 13,
+          "programs": 13
+        },
+        "scene": {
+          "objects": 429,
+          "meshes": 386,
+          "instancedMeshes": 0,
+          "triangles": 161490,
+          "materials": 58,
+          "textures": 9,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 188,
+          "fog": null,
+          "background": "#6b6a65",
+          "bounds": {
+            "min": [
+              -2.75,
+              -0.6,
+              -5.6
+            ],
+            "max": [
+              2.75,
+              2.76,
+              3.45
+            ]
+          }
+        },
+        "frames": {
+          "frames": 113,
+          "sampleSize": 112,
+          "fps": 60,
+          "intervalMs": {
+            "mean": 16.67,
+            "p50": 16.7,
+            "p95": 16.7,
+            "max": 16.8
+          },
+          "renderCpuMs": {
+            "mean": 0.57,
+            "p50": 0.5,
+            "p95": 1,
+            "max": 1.3
+          },
+          "longFrames": 0
+        },
+        "loadMs": 1205
+      }
+    },
+    "back": {
+      "file": "dir-back.jpg",
+      "pixels": [
+        725,
+        1100
+      ],
+      "bytes": 89111,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": -0.00046,
+      "requested": {
+        "yaw": 180,
+        "pitch": -23.5
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.45,
+          0
+        ],
+        "yaw": 180,
+        "pitch": -23.5,
+        "fov": 30.013,
+        "eyeHeight": 1.45,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        725,
+        1100
+      ],
+      "renderer": {
+        "drawCalls": 249,
+        "trianglesDrawn": 159996,
+        "geometries": 53,
+        "textures": 13,
+        "programs": 13
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.45,
+          0
+        ],
+        "yaw": 180,
+        "pitch": -23.5,
+        "fov": 30.013,
+        "eyeHeight": 1.45,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.45,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -23.5,
+          "fov": 30,
+          "aspect": 0.6593939393939394
+        },
+        "canvas": {
+          "cssWidth": 725,
+          "cssHeight": 1100,
+          "pixelWidth": 725,
+          "pixelHeight": 1100,
+          "pixelRatio": 1,
+          "aspect": 0.6591
+        },
+        "landmarks": [
+          {
+            "name": "mother-head",
+            "world": [
+              -0.0632,
+              0.9343,
+              -2.6417
+            ],
+            "uv": [
+              0.4194,
+              -0.7841
+            ],
+            "frameUv": [
+              0.4194,
+              -0.7847
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "child-head",
+            "world": [
+              0.1117,
+              0.9153,
+              -2.5256
+            ],
+            "uv": [
+              0.6503,
+              -0.8281
+            ],
+            "frameUv": [
+              0.6503,
+              -0.8288
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "basin",
+            "world": [
+              -0.1499,
+              0.06,
+              -2.1753
+            ],
+            "uv": [
+              0.2056,
+              -2.2734
+            ],
+            "frameUv": [
+              0.2056,
+              -2.2747
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "pitcher",
+            "world": [
+              0.2758,
+              0.3307,
+              -1.7888
+            ],
+            "uv": [
+              1.1537,
+              -2.2173
+            ],
+            "frameUv": [
+              1.1537,
+              -2.2185
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "foot",
+            "world": [
+              0.0305,
+              0.1203,
+              -2.0508
+            ],
+            "uv": [
+              0.564,
+              -2.3136
+            ],
+            "frameUv": [
+              0.564,
+              -2.3149
+            ],
+            "inFront": false,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 249,
+          "trianglesDrawn": 159996,
+          "geometries": 53,
+          "textures": 13,
+          "programs": 13
+        },
+        "scene": {
+          "objects": 429,
+          "meshes": 386,
+          "instancedMeshes": 0,
+          "triangles": 161490,
+          "materials": 58,
+          "textures": 9,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 188,
+          "fog": null,
+          "background": "#6b6a65",
+          "bounds": {
+            "min": [
+              -2.75,
+              -0.6,
+              -5.6
+            ],
+            "max": [
+              2.75,
+              2.76,
+              3.45
+            ]
+          }
+        },
+        "frames": {
+          "frames": 135,
+          "sampleSize": 134,
+          "fps": 60,
+          "intervalMs": {
+            "mean": 16.66,
+            "p50": 16.7,
+            "p95": 16.7,
+            "max": 16.8
+          },
+          "renderCpuMs": {
+            "mean": 0.55,
+            "p50": 0.5,
+            "p95": 0.9,
+            "max": 1.3
+          },
+          "longFrames": 0
+        },
+        "loadMs": 1205
+      }
+    },
+    "up": {
+      "file": "dir-up.jpg",
+      "pixels": [
+        725,
+        1100
+      ],
+      "bytes": 6116,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": -0.00046,
+      "requested": {
+        "yaw": 0,
+        "pitch": 62
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.45,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 62,
+        "fov": 30.013,
+        "eyeHeight": 1.45,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        725,
+        1100
+      ],
+      "renderer": {
+        "drawCalls": 225,
+        "trianglesDrawn": 159456,
+        "geometries": 53,
+        "textures": 13,
+        "programs": 13
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.45,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 62,
+        "fov": 30.013,
+        "eyeHeight": 1.45,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.45,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -23.5,
+          "fov": 30,
+          "aspect": 0.6593939393939394
+        },
+        "canvas": {
+          "cssWidth": 725,
+          "cssHeight": 1100,
+          "pixelWidth": 725,
+          "pixelHeight": 1100,
+          "pixelRatio": 1,
+          "aspect": 0.6591
+        },
+        "landmarks": [
+          {
+            "name": "mother-head",
+            "world": [
+              -0.0632,
+              0.9343,
+              -2.6417
+            ],
+            "uv": [
+              0.2722,
+              6.6182
+            ],
+            "frameUv": [
+              0.2722,
+              6.621
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "child-head",
+            "world": [
+              0.1117,
+              0.9153,
+              -2.5256
+            ],
+            "uv": [
+              0.9431,
+              6.9849
+            ],
+            "frameUv": [
+              0.9431,
+              6.9879
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "basin",
+            "world": [
+              -0.1499,
+              0.06,
+              -2.1753
+            ],
+            "uv": [
+              2.5578,
+              -22.7895
+            ],
+            "frameUv": [
+              2.5578,
+              -22.8002
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "pitcher",
+            "world": [
+              0.2758,
+              0.3307,
+              -1.7888
+            ],
+            "uv": [
+              -4.7591,
+              -25.9499
+            ],
+            "frameUv": [
+              -4.7591,
+              -25.962
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "foot",
+            "world": [
+              0.0305,
+              0.1203,
+              -2.0508
+            ],
+            "uv": [
+              0.091,
+              -20.994
+            ],
+            "frameUv": [
+              0.091,
+              -21.0039
+            ],
+            "inFront": false,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 225,
+          "trianglesDrawn": 159456,
+          "geometries": 53,
+          "textures": 13,
+          "programs": 13
+        },
+        "scene": {
+          "objects": 429,
+          "meshes": 386,
+          "instancedMeshes": 0,
+          "triangles": 161490,
+          "materials": 58,
+          "textures": 9,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 188,
+          "fog": null,
+          "background": "#6b6a65",
+          "bounds": {
+            "min": [
+              -2.75,
+              -0.6,
+              -5.6
+            ],
+            "max": [
+              2.75,
+              2.76,
+              3.45
+            ]
+          }
+        },
+        "frames": {
+          "frames": 157,
+          "sampleSize": 156,
+          "fps": 60,
+          "intervalMs": {
+            "mean": 16.67,
+            "p50": 16.7,
+            "p95": 16.7,
+            "max": 16.8
+          },
+          "renderCpuMs": {
+            "mean": 0.55,
+            "p50": 0.5,
+            "p95": 0.9,
+            "max": 1.3
+          },
+          "longFrames": 0
+        },
+        "loadMs": 1205
+      }
+    }
+  },
+  "reset_after_directions": {
+    "pose": {
+      "position": [
+        0,
+        1.45,
+        0
+      ],
+      "yaw": 0,
+      "pitch": -23.5,
+      "fov": 30.013,
+      "eyeHeight": 1.45,
+      "ground": {
+        "y": 0,
+        "canStand": true
+      }
+    },
+    "position_delta_m": 0.0,
+    "yaw_delta_deg": 0,
+    "pitch_delta_deg": 0.0
+  },
+  "projection_front": {
+    "anchors_file": "references/childs-bath/anchors.json",
+    "painting_size": [
+      1088,
+      1650
+    ],
+    "camera": {
+      "position": [
+        0,
+        1.45,
+        0
+      ],
+      "target": [
+        0.0,
+        1.0512509310747538,
+        -0.917060074385124
+      ],
+      "fov": 30.013,
+      "aspect": 0.6591
+    },
+    "landmarks": [
+      {
+        "id": "mother-head",
+        "world": [
+          -0.0632,
+          0.9343,
+          -2.6417
+        ],
+        "viewer_uv": [
+          0.432,
+          0.0881
+        ],
+        "viewer_frame_uv": [
+          0.432,
+          0.0879
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.431985,
+          0.087879
+        ],
+        "source_pixel": [
+          470,
+          145
+        ],
+        "frame_error_uv": 3e-05,
+        "frame_error_painting_px": 0.0,
+        "upstream_canvas_uv": [
+          0.43195,
+          0.08807
+        ],
+        "upstream_vs_viewer_uv": 6e-05
+      },
+      {
+        "id": "child-head",
+        "world": [
+          0.1117,
+          0.9153,
+          -2.5256
+        ],
+        "viewer_uv": [
+          0.625,
+          0.119
+        ],
+        "viewer_frame_uv": [
+          0.625,
+          0.1188
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.625,
+          0.118788
+        ],
+        "source_pixel": [
+          680,
+          196
+        ],
+        "frame_error_uv": 1e-05,
+        "frame_error_painting_px": 0.0,
+        "upstream_canvas_uv": [
+          0.62497,
+          0.11896
+        ],
+        "upstream_vs_viewer_uv": 5e-05
+      },
+      {
+        "id": "basin",
+        "world": [
+          -0.1499,
+          0.06,
+          -2.1753
+        ],
+        "viewer_uv": [
+          0.3336,
+          0.798
+        ],
+        "viewer_frame_uv": [
+          0.3336,
+          0.7982
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.33364,
+          0.798182
+        ],
+        "source_pixel": [
+          363,
+          1317
+        ],
+        "frame_error_uv": 4e-05,
+        "frame_error_painting_px": 0.1,
+        "upstream_canvas_uv": [
+          0.33359,
+          0.79803
+        ],
+        "upstream_vs_viewer_uv": 3e-05
+      },
+      {
+        "id": "pitcher",
+        "world": [
+          0.2758,
+          0.3307,
+          -1.7888
+        ],
+        "viewer_uv": [
+          0.8741,
+          0.7799
+        ],
+        "viewer_frame_uv": [
+          0.8741,
+          0.78
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.874081,
+          0.78
+        ],
+        "source_pixel": [
+          951,
+          1287
+        ],
+        "frame_error_uv": 2e-05,
+        "frame_error_painting_px": 0.0,
+        "upstream_canvas_uv": [
+          0.87402,
+          0.77993
+        ],
+        "upstream_vs_viewer_uv": 9e-05
+      },
+      {
+        "id": "foot",
+        "world": [
+          0.0305,
+          0.1203,
+          -2.0508
+        ],
+        "viewer_uv": [
+          0.5358,
+          0.8108
+        ],
+        "viewer_frame_uv": [
+          0.5358,
+          0.8109
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.535846,
+          0.810909
+        ],
+        "source_pixel": [
+          583,
+          1338
+        ],
+        "frame_error_uv": 5e-05,
+        "frame_error_painting_px": 0.1,
+        "upstream_canvas_uv": [
+          0.5358,
+          0.81074
+        ],
+        "upstream_vs_viewer_uv": 6e-05
+      }
+    ],
+    "anchors_without_world_landmark": [],
+    "note": "frame_error compares frameUv (start.aspect frame) with the measured painting uv. Numbers only; composition is judged by looking at compare-front.jpg."
+  },
+  "frames_directions_viewer": {
+    "frames": 162,
+    "sampleSize": 161,
+    "fps": 60,
+    "intervalMs": {
+      "mean": 16.67,
+      "p50": 16.7,
+      "p95": 16.7,
+      "max": 16.8
+    },
+    "renderCpuMs": {
+      "mean": 0.54,
+      "p50": 0.5,
+      "p95": 0.9,
+      "max": 1.3
+    },
+    "longFrames": 0
+  },
+  "compare_front": {
+    "file": "/private/tmp/painting-worlds-six/releases/588a723ef6/captures/childs-bath/capture/compare-front.jpg",
+    "size": [
+      1374,
+      1066
+    ],
+    "original_aspect": 0.65939,
+    "render_aspect": 0.65909,
+    "original_caption": "Mary Cassatt, The Child's Bath (1893). The Art Institute of Chicago, 1910.2."
+  },
+  "walk_video": {
+    "file": "walks.mp4",
+    "start_s": 1.89,
+    "duration_s": 12.76,
+    "bytes": 1649882,
+    "codec": "h264 (libx264 crf 27), no audio",
+    "source": "Playwright screencast recording (about 25 fps); use capture.json for frame timings",
+    "frame_check": {
+      "samples": 7,
+      "band_rows": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rejected": false,
+      "status": "ok",
+      "times_s": [
+        1.02,
+        2.8,
+        4.58,
+        6.36,
+        8.14,
+        9.92,
+        11.7
+      ]
+    }
+  },
+  "routes": [
+    {
+      "id": "route-1-pitcher-side",
+      "purpose": "Step out to the right of the easel line and walk down the open rug to stand 0.75 m from the pitcher on its handle side: the handle loop, the hollow mouth and the round of the basin turn in front of the skirt, with the child's feet in the water and the towel horse beyond (about 2.2 m).",
+      "steps": [
+        {
+          "walk_to": [
+            0.9,
+            -0.7
+          ]
+        },
+        {
+          "walk_to": [
+            0.95,
+            -1.7
+          ]
+        },
+        {
+          "face_toward": [
+            0.0,
+            0.2,
+            -2.0
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "route-1-pitcher-side-view"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "input": "Real input from childs-bath.json: R reset, then walk to (0.9, -0.7) by W holds and Q/E turns; walk to (0.95, -1.7) by W holds and Q/E turns; face (0, 0.2, -2) by mouse drag; stop 500 ms; snapshot route-1-pitcher-side-view; stop 300 ms",
+      "start_pose": {
+        "position": [
+          0,
+          1.45,
+          0
+        ],
+        "yaw": 0,
+        "pitch": -23.5,
+        "fov": 30.013,
+        "eyeHeight": 1.45,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "snapshots": [
+        {
+          "file": "route-1-pitcher-side-view.jpg",
+          "pixels": [
+            725,
+            1100
+          ],
+          "bytes": 148155,
+          "source": "webgl canvas",
+          "overlays_in_image": false,
+          "aspect_error_vs_painting": -0.00046,
+          "pose": {
+            "position": [
+              0.9704,
+              1.45,
+              -1.6714
+            ],
+            "yaw": 71.293,
+            "pitch": -50.661,
+            "fov": 30.013,
+            "eyeHeight": 1.45,
+            "ground": {
+              "y": 0,
+              "canStand": true
+            }
+          },
+          "landmarks": [
+            {
+              "name": "mother-head",
+              "world": [
+                -0.0632,
+                0.9343,
+                -2.6417
+              ],
+              "uv": [
+                1.8665,
+                -0.5285
+              ],
+              "frameUv": [
+                1.8665,
+                -0.529
+              ],
+              "inFront": true,
+              "onCanvas": false
+            },
+            {
+              "name": "child-head",
+              "world": [
+                0.1117,
+                0.9153,
+                -2.5256
+              ],
+              "uv": [
+                1.8695,
+                -0.3489
+              ],
+              "frameUv": [
+                1.8695,
+                -0.3493
+              ],
+              "inFront": true,
+              "onCanvas": false
+            },
+            {
+              "name": "basin",
+              "world": [
+                -0.1499,
+                0.06,
+                -2.1753
+              ],
+              "uv": [
+                0.6804,
+                0.435
+              ],
+              "frameUv": [
+                0.6804,
+                0.435
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "pitcher",
+              "world": [
+                0.2758,
+                0.3307,
+                -1.7888
+              ],
+              "uv": [
+                0.2584,
+                0.745
+              ],
+              "frameUv": [
+                0.2584,
+                0.7451
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "foot",
+              "world": [
+                0.0305,
+                0.1203,
+                -2.0508
+              ],
+              "uv": [
+                0.5981,
+                0.5674
+              ],
+              "frameUv": [
+                0.5981,
+                0.5675
+              ],
+              "inFront": true,
+              "onCanvas": true
+            }
+          ]
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "what": "walk to (0.9, -0.7) by W holds and Q/E turns",
+          "position": [
+            0.8926,
+            1.45,
+            -0.685
+          ],
+          "yaw": -52.497,
+          "pitch": -23.5,
+          "can_stand": true,
+          "moved_m": 1.125,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false
+        },
+        {
+          "step": 1,
+          "what": "walk to (0.95, -1.7) by W holds and Q/E turns",
+          "position": [
+            0.9704,
+            1.45,
+            -1.6714
+          ],
+          "yaw": -4.509,
+          "pitch": -23.5,
+          "can_stand": true,
+          "moved_m": 0.989,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false
+        },
+        {
+          "step": 2,
+          "what": "face (0, 0.2, -2) by mouse drag",
+          "position": [
+            0.9704,
+            1.45,
+            -1.6714
+          ],
+          "yaw": 71.293,
+          "pitch": -50.661,
+          "can_stand": true,
+          "moved_m": 0.0,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false
+        }
+      ],
+      "obstructions": [],
+      "walk_seconds_wall": 4.16,
+      "end_pose": {
+        "position": [
+          0.9704,
+          1.45,
+          -1.6714
+        ],
+        "yaw": 71.293,
+        "pitch": -50.661,
+        "fov": 30.013,
+        "eyeHeight": 1.45,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "straight_line_m": 1.933,
+      "path_length_m": 2.115,
+      "frames_raf": {
+        "frames": 249,
+        "mean_ms": 16.67,
+        "fps": 60.0,
+        "p50_ms": 16.7,
+        "p95_ms": 16.8,
+        "p99_ms": 16.8,
+        "max_ms": 16.8,
+        "over_50ms": 0,
+        "over_100ms": 0
+      },
+      "frames_viewer": {
+        "frames": 344,
+        "sampleSize": 240,
+        "fps": 60,
+        "intervalMs": {
+          "mean": 16.67,
+          "p50": 16.7,
+          "p95": 16.8,
+          "max": 16.8
+        },
+        "renderCpuMs": {
+          "mean": 0.52,
+          "p50": 0.5,
+          "p95": 0.9,
+          "max": 1.3
+        },
+        "longFrames": 0
+      },
+      "endpoint": {
+        "file": "route-1-pitcher-side.jpg",
+        "pixels": [
+          725,
+          1100
+        ],
+        "bytes": 148155,
+        "source": "webgl canvas",
+        "overlays_in_image": false,
+        "aspect_error_vs_painting": -0.00046
+      },
+      "endpoint_landmarks": [
+        {
+          "name": "mother-head",
+          "world": [
+            -0.0632,
+            0.9343,
+            -2.6417
+          ],
+          "uv": [
+            1.8665,
+            -0.5285
+          ],
+          "frameUv": [
+            1.8665,
+            -0.529
+          ],
+          "inFront": true,
+          "onCanvas": false
+        },
+        {
+          "name": "child-head",
+          "world": [
+            0.1117,
+            0.9153,
+            -2.5256
+          ],
+          "uv": [
+            1.8695,
+            -0.3489
+          ],
+          "frameUv": [
+            1.8695,
+            -0.3493
+          ],
+          "inFront": true,
+          "onCanvas": false
+        },
+        {
+          "name": "basin",
+          "world": [
+            -0.1499,
+            0.06,
+            -2.1753
+          ],
+          "uv": [
+            0.6804,
+            0.435
+          ],
+          "frameUv": [
+            0.6804,
+            0.435
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "pitcher",
+          "world": [
+            0.2758,
+            0.3307,
+            -1.7888
+          ],
+          "uv": [
+            0.2584,
+            0.745
+          ],
+          "frameUv": [
+            0.2584,
+            0.7451
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "foot",
+          "world": [
+            0.0305,
+            0.1203,
+            -2.0508
+          ],
+          "uv": [
+            0.5981,
+            0.5674
+          ],
+          "frameUv": [
+            0.5981,
+            0.5675
+          ],
+          "inFront": true,
+          "onCanvas": true
+        }
+      ],
+      "end_region": {
+        "centre": [
+          0.95,
+          -1.7
+        ],
+        "radius": 0.6,
+        "measured_xz": [
+          0.9704,
+          -1.6714
+        ],
+        "distance_m": 0.035,
+        "inside": true
+      },
+      "video_window_s": [
+        2.19,
+        7.16
+      ]
+    },
+    {
+      "id": "route-2-hall-doorway",
+      "purpose": "Turn away from the canvas, cross to the door behind and right of the painter, pass through the 0.9 m opening into the hall and turn round: the whole bathing group is seen in context across the room, framed by the door casing, with the chest behind and the window light from the left (about 3.3 m).",
+      "steps": [
+        {
+          "walk_to": [
+            0.68,
+            1.2
+          ]
+        },
+        {
+          "walk_to": [
+            0.68,
+            2.45
+          ]
+        },
+        {
+          "walk_to": [
+            0.62,
+            2.85
+          ]
+        },
+        {
+          "face_toward": [
+            0.0,
+            0.6,
+            -2.4
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "route-2-hall-doorway-view"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "input": "Real input from childs-bath.json: R reset, then walk to (0.68, 1.2) by W holds and Q/E turns; walk to (0.68, 2.45) by W holds and Q/E turns; walk to (0.62, 2.85) by W holds and Q/E turns; face (0, 0.6, -2.4) by mouse drag; stop 500 ms; snapshot route-2-hall-doorway-view; stop 300 ms",
+      "start_pose": {
+        "position": [
+          0,
+          1.45,
+          0
+        ],
+        "yaw": 0,
+        "pitch": -23.5,
+        "fov": 30.013,
+        "eyeHeight": 1.45,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "snapshots": [
+        {
+          "file": "route-2-hall-doorway-view.jpg",
+          "pixels": [
+            725,
+            1100
+          ],
+          "bytes": 159169,
+          "source": "webgl canvas",
+          "overlays_in_image": false,
+          "aspect_error_vs_painting": -0.00046,
+          "pose": {
+            "position": [
+              0.6248,
+              1.45,
+              2.798
+            ],
+            "yaw": 6.854,
+            "pitch": -9.222,
+            "fov": 30.013,
+            "eyeHeight": 1.45,
+            "ground": {
+              "y": 0,
+              "canStand": true
+            }
+          },
+          "landmarks": [
+            {
+              "name": "mother-head",
+              "world": [
+                -0.0632,
+                0.9343,
+                -2.6417
+              ],
+              "uv": [
+                0.4826,
+                0.3745
+              ],
+              "frameUv": [
+                0.4826,
+                0.3745
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "child-head",
+              "world": [
+                0.1117,
+                0.9153,
+                -2.5256
+              ],
+              "uv": [
+                0.5664,
+                0.3856
+              ],
+              "frameUv": [
+                0.5664,
+                0.3855
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "basin",
+              "world": [
+                -0.1499,
+                0.06,
+                -2.1753
+              ],
+              "uv": [
+                0.4042,
+                0.7035
+              ],
+              "frameUv": [
+                0.4042,
+                0.7035
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "pitcher",
+              "world": [
+                0.2758,
+                0.3307,
+                -1.7888
+              ],
+              "uv": [
+                0.6206,
+                0.6457
+              ],
+              "frameUv": [
+                0.6206,
+                0.6457
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "foot",
+              "world": [
+                0.0305,
+                0.1203,
+                -2.0508
+              ],
+              "uv": [
+                0.4936,
+                0.6962
+              ],
+              "frameUv": [
+                0.4936,
+                0.6963
+              ],
+              "inFront": true,
+              "onCanvas": true
+            }
+          ]
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "what": "walk to (0.68, 1.2) by W holds and Q/E turns",
+          "position": [
+            0.6227,
+            1.45,
+            1.1467
+          ],
+          "yaw": -151.497,
+          "pitch": -23.5,
+          "can_stand": true,
+          "moved_m": 1.305,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false
+        },
+        {
+          "step": 1,
+          "what": "walk to (0.68, 2.45) by W holds and Q/E turns",
+          "position": [
+            0.7182,
+            1.45,
+            2.358
+          ],
+          "yaw": -175.491,
+          "pitch": -23.5,
+          "can_stand": true,
+          "moved_m": 1.215,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false
+        },
+        {
+          "step": 2,
+          "what": "walk to (0.62, 2.85) by W holds and Q/E turns",
+          "position": [
+            0.6248,
+            1.45,
+            2.798
+          ],
+          "yaw": 168.012,
+          "pitch": -23.5,
+          "can_stand": true,
+          "moved_m": 0.45,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false
+        },
+        {
+          "step": 3,
+          "what": "face (0, 0.6, -2.4) by mouse drag",
+          "position": [
+            0.6248,
+            1.45,
+            2.798
+          ],
+          "yaw": 6.854,
+          "pitch": -9.222,
+          "can_stand": true,
+          "moved_m": 0.0,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false
+        }
+      ],
+      "obstructions": [],
+      "walk_seconds_wall": 6.18,
+      "end_pose": {
+        "position": [
+          0.6248,
+          1.45,
+          2.798
+        ],
+        "yaw": 6.854,
+        "pitch": -9.222,
+        "fov": 30.013,
+        "eyeHeight": 1.45,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "straight_line_m": 2.867,
+      "path_length_m": 2.97,
+      "frames_raf": {
+        "frames": 370,
+        "mean_ms": 16.71,
+        "fps": 59.8,
+        "p50_ms": 16.7,
+        "p95_ms": 16.8,
+        "p99_ms": 16.8,
+        "max_ms": 33.4,
+        "over_50ms": 0,
+        "over_100ms": 0
+      },
+      "frames_viewer": {
+        "frames": 761,
+        "sampleSize": 240,
+        "fps": 59.7,
+        "intervalMs": {
+          "mean": 16.74,
+          "p50": 16.7,
+          "p95": 16.8,
+          "max": 33.4
+        },
+        "renderCpuMs": {
+          "mean": 0.6,
+          "p50": 0.5,
+          "p95": 0.9,
+          "max": 5.5
+        },
+        "longFrames": 0
+      },
+      "endpoint": {
+        "file": "route-2-hall-doorway.jpg",
+        "pixels": [
+          725,
+          1100
+        ],
+        "bytes": 159169,
+        "source": "webgl canvas",
+        "overlays_in_image": false,
+        "aspect_error_vs_painting": -0.00046
+      },
+      "endpoint_landmarks": [
+        {
+          "name": "mother-head",
+          "world": [
+            -0.0632,
+            0.9343,
+            -2.6417
+          ],
+          "uv": [
+            0.4826,
+            0.3745
+          ],
+          "frameUv": [
+            0.4826,
+            0.3745
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "child-head",
+          "world": [
+            0.1117,
+            0.9153,
+            -2.5256
+          ],
+          "uv": [
+            0.5664,
+            0.3856
+          ],
+          "frameUv": [
+            0.5664,
+            0.3855
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "basin",
+          "world": [
+            -0.1499,
+            0.06,
+            -2.1753
+          ],
+          "uv": [
+            0.4042,
+            0.7035
+          ],
+          "frameUv": [
+            0.4042,
+            0.7035
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "pitcher",
+          "world": [
+            0.2758,
+            0.3307,
+            -1.7888
+          ],
+          "uv": [
+            0.6206,
+            0.6457
+          ],
+          "frameUv": [
+            0.6206,
+            0.6457
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "foot",
+          "world": [
+            0.0305,
+            0.1203,
+            -2.0508
+          ],
+          "uv": [
+            0.4936,
+            0.6962
+          ],
+          "frameUv": [
+            0.4936,
+            0.6963
+          ],
+          "inFront": true,
+          "onCanvas": true
+        }
+      ],
+      "end_region": {
+        "centre": [
+          0.62,
+          2.85
+        ],
+        "radius": 0.6,
+        "measured_xz": [
+          0.6248,
+          2.798
+        ],
+        "distance_m": 0.052,
+        "inside": true
+      },
+      "video_window_s": [
+        7.16,
+        14.15
+      ]
+    }
+  ],
+  "reached": {
+    "min_travel_m": 0.3,
+    "min_endpoint_separation_m": 0.3,
+    "floors_note": "defaults are the upstream validator floors (0.3 m); small rooms are not asked for more",
+    "endpoint_gap_m": {
+      "route-1-pitcher-side/route-2-hall-doorway": 4.483
+    }
+  },
+  "public_desktop": {
+    "label": "real public page, desktop Chrome, 1440x900 CSS, mouse and keyboard",
+    "url": "http://127.0.0.1:65111/?world=childs-bath",
+    "viewport": [
+      1440,
+      900
+    ],
+    "shots": {
+      "initial": {
+        "file": "public-desktop-initial.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 201604,
+        "source": "page screenshot",
+        "note": "Public page at load, before any input"
+      },
+      "walked": {
+        "file": "public-desktop-walked.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 151655,
+        "source": "page screenshot",
+        "note": "After real key holds W 900 ms and E 500 ms"
+      },
+      "compare": {
+        "file": "public-desktop-compare.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 99678,
+        "source": "page screenshot",
+        "note": "Compare dialog opened with the mouse"
+      },
+      "original": {
+        "file": "public-desktop-original.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 108218,
+        "source": "page screenshot",
+        "note": "Original inspector opened with the mouse"
+      },
+      "reset": {
+        "file": "public-desktop-reset.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 201743,
+        "source": "page screenshot",
+        "note": "After clicking Reset"
+      }
+    },
+    "review_api_absent_on_public_page": true,
+    "layout": {
+      "inner": [
+        1440,
+        900
+      ],
+      "document": [
+        1440,
+        900
+      ],
+      "hasTouchClass": false,
+      "pointerCoarse": false,
+      "title": "The Child's Bath"
+    },
+    "difference_from_initial": {
+      "walked": 24.29,
+      "reset": 0.03
+    },
+    "has_touch_class_after_mouse_use": false
+  },
+  "mobile": {
+    "label": {
+      "emulated": true,
+      "real_device": false,
+      "method": "Desktop chrome with Playwright device emulation: 390x844 CSS viewport, DPR 3, touch, mobile user agent (Pixel 7 string). Touch via CDP Input.dispatchTouchEvent."
+    },
+    "url": "http://127.0.0.1:65111/?world=childs-bath",
+    "shots": {
+      "initial": {
+        "file": "mobile-emulated-initial.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 300037,
+        "source": "page screenshot",
+        "note": "Public page at load, before any input"
+      },
+      "joystick": {
+        "file": "mobile-emulated-joystick.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 245753,
+        "source": "page screenshot",
+        "note": "After holding the touch pad at [0.671, -0.522] of travel for 500 ms"
+      },
+      "drag": {
+        "file": "mobile-emulated-drag.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 232462,
+        "source": "page screenshot",
+        "note": "After a one-finger touch drag of (-140, +0) CSS px on the stage"
+      },
+      "together": {
+        "file": "mobile-emulated-together.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 227547,
+        "source": "page screenshot",
+        "note": "Pad held with one finger while a second finger drags the opposite way"
+      },
+      "compare": {
+        "file": "mobile-emulated-compare.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 293251,
+        "source": "page screenshot",
+        "note": "Compare dialog opened by tapping Compare"
+      },
+      "original": {
+        "file": "mobile-emulated-original.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 392394,
+        "source": "page screenshot",
+        "note": "Original inspector opened by tapping the original thumbnail"
+      },
+      "reset": {
+        "file": "mobile-emulated-reset.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 300616,
+        "source": "page screenshot",
+        "note": "After tapping Reset"
+      }
+    },
+    "viewport": [
+      390,
+      844
+    ],
+    "device_scale_factor": 3,
+    "review_api_absent_on_public_page": true,
+    "layout": {
+      "inner": [
+        390,
+        844
+      ],
+      "document": [
+        390,
+        844
+      ],
+      "hasTouchClass": false,
+      "pointerCoarse": true,
+      "title": "The Child's Bath"
+    },
+    "control_boxes_css_before_touch": {
+      "joystick": {
+        "x": 14.390625,
+        "y": 725.609375,
+        "width": 104,
+        "height": 104
+      },
+      "compare_open": {
+        "x": 211.015625,
+        "y": 70.65625,
+        "width": 90.859375,
+        "height": 44
+      },
+      "reset": {
+        "x": 309.875,
+        "y": 70.65625,
+        "width": 68.125,
+        "height": 44
+      },
+      "original_open": {
+        "x": 239.40625,
+        "y": 585.75,
+        "width": 132.59375,
+        "height": 201.25
+      }
+    },
+    "stage_box_css": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844
+    },
+    "joystick_visible": true,
+    "has_touch_class": false,
+    "look_start_css": [
+      253.5,
+      337.6
+    ],
+    "joystick_box_css": {
+      "x": 14.390625,
+      "y": 725.609375,
+      "width": 104,
+      "height": 104
+    },
+    "touch_frames": {
+      "label": "desktop Chrome touch emulation (CDP touch events), not a real device",
+      "method": "passive touch listeners + requestAnimationFrame; only intervals with a contact down at both ends",
+      "frames_total": 440,
+      "sample_count": 208,
+      "active_seconds": 3.47,
+      "mean_fps": 60.0,
+      "mean_ms": 16.67,
+      "p50_ms": 16.7,
+      "p95_ms": 16.7
+    },
+    "two_touch_proof": {
+      "method": "passive touch + pointer listeners in the page; every animation frame stamped with the number of live contacts",
+      "max_contacts_whole_run": 2,
+      "pointerdowns_whole_run": 9,
+      "window": "together",
+      "frames_in_window": 66,
+      "frames_with_two_contacts": 64,
+      "max_contacts_in_window": 2,
+      "distinct_pointer_ids": [
+        4,
+        5
+      ],
+      "pointer_types": [
+        "touch"
+      ],
+      "pointer_targets": [
+        "joystick",
+        "stage-view"
+      ],
+      "genuine_two_touch": true
+    },
+    "difference_from_initial": {
+      "joystick": 25.85,
+      "drag": 21.99,
+      "together": 22.48,
+      "reset": 0.13
+    },
+    "difference_note": "Mean absolute grey difference (0-255) against the initial screenshot; raw numbers, not a pass/fail threshold.",
+    "video": {
+      "file": "mobile.mp4",
+      "start_s": 1.73,
+      "duration_s": 7.55,
+      "bytes": 395175,
+      "codec": "h264 (libx264 crf 27), no audio",
+      "source": "Playwright screencast recording (about 25 fps); use capture.json for frame timings",
+      "frame_check": {
+        "samples": 7,
+        "band_rows": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejected": false,
+        "status": "ok",
+        "times_s": [
+          0.6,
+          1.65,
+          2.71,
+          3.76,
+          4.81,
+          5.87,
+          6.92
+        ]
+      }
+    }
+  },
+  "mobile_readings": {
+    "label": "phone emulation on the diagnostic page; camera read after each real touch gesture",
+    "url": "http://127.0.0.1:65111/?world=childs-bath&review=1&joystick=1",
+    "stage_box_css": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844
+    },
+    "joystick_visible": true,
+    "has_touch_class": false,
+    "look_start_css": [
+      253.5,
+      337.6
+    ],
+    "joystick_box_css": {
+      "x": 14.390625,
+      "y": 725.609375,
+      "width": 104,
+      "height": 104
+    },
+    "two_touch_proof": {
+      "method": "passive touch + pointer listeners in the page; every animation frame stamped with the number of live contacts",
+      "max_contacts_whole_run": 2,
+      "pointerdowns_whole_run": 4,
+      "window": "together",
+      "frames_in_window": 66,
+      "frames_with_two_contacts": 64,
+      "max_contacts_in_window": 2,
+      "distinct_pointer_ids": [
+        4,
+        5
+      ],
+      "pointer_types": [
+        "touch"
+      ],
+      "pointer_targets": [
+        "joystick",
+        "stage-view"
+      ],
+      "genuine_two_touch": true
+    },
+    "poses": {
+      "start": {
+        "position": [
+          0,
+          1.45,
+          0
+        ],
+        "yaw": 0,
+        "pitch": -23.5,
+        "fov": 41.85,
+        "eyeHeight": 1.45,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "joystick": {
+        "position": [
+          1.1571,
+          1.45,
+          -0.9002
+        ],
+        "yaw": 0,
+        "pitch": -23.5,
+        "fov": 41.85,
+        "eyeHeight": 1.45,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "note": "After holding the touch pad at [0.671, -0.522] of travel for 500 ms"
+      },
+      "drag": {
+        "position": [
+          1.1571,
+          1.45,
+          -0.9002
+        ],
+        "yaw": -50.4,
+        "pitch": -23.5,
+        "fov": 41.85,
+        "eyeHeight": 1.45,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "note": "After a one-finger touch drag of (-140, +0) CSS px on the stage"
+      },
+      "together": {
+        "position": [
+          2.2499,
+          1.45,
+          -1.826
+        ],
+        "yaw": -0.0,
+        "pitch": -23.5,
+        "fov": 41.85,
+        "eyeHeight": 1.45,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "note": "Pad held with one finger while a second finger drags the opposite way"
+      }
+    },
+    "effects": {
+      "joystick_moved_m": 1.466,
+      "drag_turned_deg": 50.4,
+      "together_moved_m": 1.432,
+      "together_turned_deg": 50.4
+    },
+    "status": "done"
+  },
+  "finished": "2026-12-11T05:30:45+00:00",
+  "status": "complete",
+  "browser_errors": [],
+  "failures": [],
+  "files": [
+    "compare-front.jpg",
+    "dir-back.jpg",
+    "dir-front.jpg",
+    "dir-left.jpg",
+    "dir-right.jpg",
+    "dir-up.jpg",
+    "manifest.skeleton.json",
+    "mobile-emulated-compare.jpg",
+    "mobile-emulated-drag.jpg",
+    "mobile-emulated-initial.jpg",
+    "mobile-emulated-joystick.jpg",
+    "mobile-emulated-original.jpg",
+    "mobile-emulated-reset.jpg",
+    "mobile-emulated-together.jpg",
+    "mobile.mp4",
+    "public-desktop-compare.jpg",
+    "public-desktop-initial.jpg",
+    "public-desktop-original.jpg",
+    "public-desktop-reset.jpg",
+    "public-desktop-walked.jpg",
+    "route-1-pitcher-side-view.jpg",
+    "route-1-pitcher-side.jpg",
+    "route-2-hall-doorway-view.jpg",
+    "route-2-hall-doorway.jpg",
+    "walks.mp4"
+  ],
+  "total_output_bytes": 6126603
+}

@@ -1,0 +1,205 @@
+{
+  "worlds": [
+    {
+      "id": "childs-bath",
+      "revision": "588a723ef6eba093fc84290ee820394e35c27882",
+      "status": "passed",
+      "sky_mode": "interior",
+      "issues": [],
+      "plan": {
+        "left": "Modest chair beside a figured wall and patterned floor, cabinet and soap cloth on a side table.",
+        "right": "Side of floral pitcher and the continued warm rug, low stool and wall with period paper.",
+        "back": "Room entrance, Victorian molding and a chair rail, spare wash linen and light from a side window.",
+        "front": "Steeply looking down into a patterned domestic room, adult and child seated by a round basin. Pitcher is in front right.",
+        "up": "Close the view overhead as recorded for sky_mode 'interior' in the capture plan."
+      },
+      "hero_features": [
+        {
+          "feature": "Mother and child",
+          "source_basis": "Two dark heads lean together above a striped dress and a small white wrap.",
+          "implementation": "The shoulders, elbows, hands and feet overlap at different depths. The skirt extends around the group when seen from the side.",
+          "passed": true
+        },
+        {
+          "feature": "Basin and decorated pitcher",
+          "source_basis": "A low blue-grey basin and upright white jug occupy the lower part of the painting.",
+          "implementation": "Both vessels have rims and stand apart on the rug. The opening, handle and water can be inspected from the pitcher side.",
+          "passed": true
+        },
+        {
+          "feature": "Green chest and red rug",
+          "source_basis": "A low green chest and patterned red ground frame the figures.",
+          "implementation": "The chest stands against the wainscoted room. From the hall there is enough distance to see the rug edge and the chest behind the pair.",
+          "passed": true
+        }
+      ],
+      "captures": [
+        {
+          "view": "front",
+          "file": "capture/dir-front.jpg",
+          "position": [
+            0,
+            1.45,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -23.5,
+          "viewport": [
+            725,
+            1100
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The woman’s striped shoulder meets the dark head of the child. The tilted basin and white pitcher hold the lower corners of the red rug, matching the portrait crop."
+        },
+        {
+          "view": "left",
+          "file": "capture/dir-left.jpg",
+          "position": [
+            0,
+            1.45,
+            0
+          ],
+          "yaw": 90,
+          "pitch": -23.5,
+          "viewport": [
+            725,
+            1100
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "A low rail runs along the floral wall beneath a light green window. There is a change in level between the boards and the rug."
+        },
+        {
+          "view": "right",
+          "file": "capture/dir-right.jpg",
+          "position": [
+            0,
+            1.45,
+            0
+          ],
+          "yaw": -90,
+          "pitch": -23.5,
+          "viewport": [
+            725,
+            1100
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The legs of a small wooden table stand against the floral wall and cast distinct marks across the boards."
+        },
+        {
+          "view": "back",
+          "file": "capture/dir-back.jpg",
+          "position": [
+            0,
+            1.45,
+            0
+          ],
+          "yaw": 180,
+          "pitch": -23.5,
+          "viewport": [
+            725,
+            1100
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The paneled doorway opens beside the wall. The rail and blue-grey dado carry around the room."
+        },
+        {
+          "view": "up",
+          "file": "capture/dir-up.jpg",
+          "position": [
+            0,
+            1.45,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 62,
+          "viewport": [
+            725,
+            1100
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "A pale warm-grey plaster ceiling closes the room above the wallpaper."
+        }
+      ],
+      "routes": [
+        {
+          "purpose": "Step out to the right of the easel line and walk down the open rug to stand 0.75 m from the pitcher on its handle side: the handle loop, the hollow mouth and the round of the basin turn in front of the skirt, with the child's feet in the water and the towel horse beyond (about 2.2 m).",
+          "input": "Real input from childs-bath.json: R reset, then walk to (0.9, -0.7) by W holds and Q/E turns; walk to (0.95, -1.7) by W holds and Q/E turns; face (0, 0.2, -2) by mouse drag; stop 500 ms; snapshot route-1-pitcher-side-view; stop 300 ms",
+          "start": [
+            0,
+            1.45,
+            0
+          ],
+          "end": [
+            0.9704,
+            1.45,
+            -1.6714
+          ],
+          "file": "capture/route-1-pitcher-side.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "At the pitcher I could look down into the near rim and across its handle to the basin and the child’s feet. The near lip, leg and far hand acquired separate outlines as I approached."
+        },
+        {
+          "purpose": "Turn away from the canvas, cross to the door behind and right of the painter, pass through the 0.9 m opening into the hall and turn round: the whole bathing group is seen in context across the room, framed by the door casing, with the chest behind and the window light from the left (about 3.3 m).",
+          "input": "Real input from childs-bath.json: R reset, then walk to (0.68, 1.2) by W holds and Q/E turns; walk to (0.68, 2.45) by W holds and Q/E turns; walk to (0.62, 2.85) by W holds and Q/E turns; face (0, 0.6, -2.4) by mouse drag; stop 500 ms; snapshot route-2-hall-doorway-view; stop 300 ms",
+          "start": [
+            0,
+            1.45,
+            0
+          ],
+          "end": [
+            0.6248,
+            1.45,
+            2.798
+          ],
+          "file": "capture/route-2-hall-doorway.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "The second walk took me through the doorway. Looking back across the rug showed the seated group against the green chest, with the mother’s skirt extending in front of it."
+        }
+      ],
+      "checks": {
+        "composition": {
+          "passed": true,
+          "note": "The woman’s striped shoulder meets the dark head of the child. The tilted basin and white pitcher hold the lower corners of the red rug, matching the portrait crop. Measured landmarks project within 0.00005 of the museum image (worst: foot)."
+        },
+        "sky": {
+          "passed": true,
+          "note": "A pale warm-grey plaster ceiling closes the room above the wallpaper."
+        },
+        "surroundings": {
+          "passed": true,
+          "note": "A low rail runs along the floral wall beneath a light green window. There is a change in level between the boards and the rug. The legs of a small wooden table stand against the floral wall and cast distinct marks across the boards. The paneled doorway opens beside the wall. The rail and blue-grey dado carry around the room."
+        },
+        "hero_detail": {
+          "passed": true,
+          "note": "Mother and child: Two dark heads lean together above a striped dress and a small white wrap. The shoulders, elbows, hands and feet overlap at different depths. The skirt extends around the group when seen from the side. Basin and decorated pitcher: A low blue-grey basin and upright white jug occupy the lower part of the painting. Both vessels have rims and stand apart on the rug. The opening, handle and water can be inspected from the pitcher side. Green chest and red rug: A low green chest and patterned red ground frame the figures. The chest stands against the wainscoted room. From the hall there is enough distance to see the rug edge and the chest behind the pair."
+        },
+        "runtime": {
+          "passed": true,
+          "note": "Finite geometry: 54 geometries (386 drawable, 58 materials), no invalid or non-finite transforms, 90 standable samples within 8 m, start standable. route-1-pitcher-side ended 0.04 m from its target after 1.93 m (path 2.12 m), route-2-hall-doorway ended 0.05 m from its target after 2.87 m (path 2.97 m). Frame rate on the walks: 60 fps; 60 fps; long frames [0, 0]. No browser errors and no capture failures; 64 of 66 frames in the together window held two touch contacts (pointer ids [4, 5], touch)."
+        },
+        "mobile": {
+          "passed": true,
+          "note": "The portrait view fits the seated pair from their heads to the basin. The pad took me close to the edge of the carpet, the drag turned toward the chair rail, and pad plus drag revealed the floorboards beneath the wallpaper. Comparison, original and Reset all retained the portrait crop. The recorded touches changed the view (mean grey difference from the initial shot: joystick 25.85, drag 21.99, together 22.48, reset 0.13), and 64 of 66 frames in the together window held two touch contacts (pointer ids [4, 5], touch).",
+          "file": "capture/mobile-emulated-initial.jpg",
+          "viewport": [
+            390,
+            844
+          ]
+        },
+        "lighting": {
+          "passed": true,
+          "note": "The pitcher and basin catch a cool pale light in the opening. From the pitcher side their bright lips, the blue shaded inner bowl and the shadow under the skirt still separate from the red floor.",
+          "file": "capture/dir-front.jpg",
+          "moved_file": "capture/route-1-pitcher-side.jpg"
+        }
+      }
+    }
+  ]
+}
