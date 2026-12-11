@@ -1,0 +1,43 @@
+{
+  "title": "Irises at Yatsuhashi (Eight Bridges) — Ogata Kōrin",
+  "bounds": [-9, -19, 9, 18],
+  "painter": [0, 0],
+  "key": "Metres, as built. Painter's eye 3.6 m at (0, 0) looking -Z, pitch -24°, vertical FOV 20°: he stands 1.6 m tall on a grassy knoll 2.0 m high (centre (0.15, 0.55), walkable radius 1.75). Kōrin's gold is the water: an opaque gold surface at y 0 over a bed at y -0.4 that falls away beyond r 21 m. The eight-plank bridge is a zig-zag of walkable deck at y 0.40 (boards 6 cm thick). Span A runs from the low bank at x -3.55 to the elbow, z -6.61..-6.06. Span B is the rising diagonal from the elbow (-1.88, -6.30) to the upper turn (-1.27, -9.96). Span C runs right along z -10.7..-9.52 to x 0.71. Span D climbs off the top of the frame to the far bend (2.75, -15.97), and span E ends on the far island at x 5. Spans F, G and H zig-zag behind the painter from the rear landing (-1.35, 6.05) to the rear islet (2.45, 16.2). The same deckTop() function cuts the boards and gives the walking height, so feet stand on the drawn planks. Dikes 1.24 m wide and 2.0→0.4 m high join the knoll to the low bank (-4.15, -6.75) in front and to the rear landing behind. Water, iris beds and the right and left shoals are not walkable.",
+  "features": [
+    { "id": "knoll", "label": "Painter's grassy knoll, 2.0 m high, with stones", "at": [0.15, 0.55], "radius": 1.75 },
+    { "id": "low-bank", "label": "Low bank where span A comes ashore: staked edge, piles, iris clumps", "at": [-4.15, -6.75], "radius": 1.0 },
+    { "id": "elbow", "label": "Bridge elbow: mitred joint of spans A and B over lashed lattice bents", "at": [-1.88, -6.3], "radius": 0.45 },
+    { "id": "upper-turn", "label": "Upper turn: mitred joint of spans B and C, lattice bent beneath", "at": [-1.27, -9.96], "radius": 0.5 },
+    { "id": "far-bend", "label": "Far bend of spans D and E (beyond the frame top)", "at": [2.75, -15.97], "radius": 0.5 },
+    { "id": "far-island", "label": "Far island where span E comes ashore", "at": [6.0, -16.07], "radius": 1.3 },
+    { "id": "rear-landing", "label": "Rear landing: dike end and span F behind the painter", "at": [-1.35, 6.05], "radius": 0.85 },
+    { "id": "rear-islet", "label": "Rear islet at the end of span H", "at": [2.45, 16.2], "radius": 1.2 },
+    { "id": "iris-left-top", "label": "Iris bed left of the diagonal (painted relief + modelled fans)", "at": [-2.68, -7.6], "radius": 0.6 },
+    { "id": "iris-front-left", "label": "Front-left iris bed below span A", "at": [-1.62, -4.26], "radius": 0.4 },
+    { "id": "iris-center-front", "label": "Centre-front iris bed beside the elbow", "at": [-1.15, -5.04], "radius": 0.5 },
+    { "id": "iris-center", "label": "Central iris bed", "at": [-0.44, -5.8], "radius": 0.55 },
+    { "id": "iris-center-right", "label": "Centre-right iris bed", "at": [0.47, -6.3], "radius": 0.55 },
+    { "id": "iris-right-mid", "label": "Right-middle iris bed", "at": [1.55, -7.2], "radius": 0.6 },
+    { "id": "iris-right", "label": "Right iris bed", "at": [2.72, -7.8], "radius": 0.6 },
+    { "id": "right-marsh", "label": "Right marsh shoal with iris clumps (not walkable)", "at": [5.6, -6.2], "radius": 2.5 },
+    { "id": "left-shoal", "label": "Left shoal with iris clumps (not walkable)", "at": [-6.4, -10.0], "radius": 2.2 }
+  ],
+  "routes": [
+    {
+      "id": "onto-the-elbow",
+      "purpose": "Close detail: walk down the front dike from the knoll to the low bank, step onto the planks of span A and stop 0.9 m short of the elbow. The view is the A/B mitre at your feet, the deck edge and pile heads, the lashed lattice bent, and the diagonal climbing to the upper turn, with irises below and beside the deck.",
+      "waypoints": [[0, 0], [-2.45, -1.35], [-3.55, -3.4], [-3.75, -6.3], [-2.75, -6.33]],
+      "lookAt": [-1.3, 0.4, -9.9],
+      "target": "elbow"
+    },
+    {
+      "id": "up-the-diagonal-and-back",
+      "purpose": "Behind the beds: cross the elbow on the deck, climb span B to the upper turn behind the painted beds, then turn back down the diagonal to the elbow. The view takes in the backs and sides of the iris beds, the knoll and the dike.",
+      "waypoints": [[0, 0], [-2.45, -1.35], [-3.55, -3.4], [-3.75, -6.3], [-1.95, -6.35], [-1.3, -9.9]],
+      "lookAt": [-1.95, 0.4, -6.35],
+      "target": "upper-turn"
+    }
+  ],
+  "sky_mode": "outdoor",
+  "map_note": "Gold field to r ≈ 21 m, falling away into gold mist beyond. Walkable areas: the knoll disc, both dike crests, the low bank, the rear landing, the far island, the rear islet and the plank deck of all eight spans. Everything else is water or iris bed. Route 1 is 9.2 m and route 2 is 13.4 m. Both were walked with the W key in the review viewer and reached their last waypoint within 0.05 m. Ground reads 0.40 on the deck at the elbow and the upper turn, and a jump on the elbow lands back on the deck."
+}
