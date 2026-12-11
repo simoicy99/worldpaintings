@@ -1,0 +1,223 @@
+{
+  "worlds": [
+    {
+      "id": "grande-jatte",
+      "revision": "fb2a46c299fe501d3b68a6ee816dec30fc111cb4",
+      "status": "passed",
+      "sky_mode": "outdoor",
+      "issues": [],
+      "plan": {
+        "left": "Turn toward the Seine, a low grassy bank, sculls and a small sail; do not repeat figures standing ahead.",
+        "right": "Look inland along a lawn promenade and spaced trunks, stippled warm light, seated singles and a cast shadow.",
+        "back": "Rear portion of the park with a diagonal path, a bench and clusters of trees, cooler dapple near viewer.",
+        "front": "Pointillist summer Sunday, river to painter's left and a promenade to the right, crowds, tree shadows, afternoon sun.",
+        "up": "Close the view overhead as recorded for sky_mode 'outdoor' in the capture plan."
+      },
+      "hero_features": [
+        {
+          "feature": "Standing woman and parasol",
+          "source_basis": "A dark parasol and high skirt define the right edge of the composition.",
+          "implementation": "From the jetty the silhouette separates from the seated groups and the tree behind it.",
+          "passed": true
+        },
+        {
+          "feature": "River and boats",
+          "source_basis": "A pale strip of water and distant sails run along the island’s left shore.",
+          "implementation": "The jetty projects over the water and gives a second sightline along that shore.",
+          "passed": true
+        },
+        {
+          "feature": "Trees and seated groups",
+          "source_basis": "Slender trunks divide the figures into bright and shaded areas.",
+          "implementation": "Walking from the grass to the wooden jetty changes which groups lie behind each trunk.",
+          "passed": true
+        }
+      ],
+      "captures": [
+        {
+          "view": "front",
+          "file": "capture/dir-front.jpg",
+          "position": [
+            0,
+            1.7,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -13.41,
+          "viewport": [
+            1100,
+            737
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The brim and parasol of the woman on the right, the reclining figures and dog in the lower left, the smaller child and the bright river all align with the museum image."
+        },
+        {
+          "view": "left",
+          "file": "capture/dir-left.jpg",
+          "position": [
+            0,
+            1.7,
+            0
+          ],
+          "yaw": 90,
+          "pitch": -13.41,
+          "viewport": [
+            1100,
+            737
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "A tree borders the water and the wooden jetty. Across the river a low row of trees runs behind the boats."
+        },
+        {
+          "view": "right",
+          "file": "capture/dir-right.jpg",
+          "position": [
+            0,
+            1.7,
+            0
+          ],
+          "yaw": -90,
+          "pitch": -13.41,
+          "viewport": [
+            1100,
+            737
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "A seated figure under a russet parasol and a standing figure occupy a clearing between separate trunks."
+        },
+        {
+          "view": "back",
+          "file": "capture/dir-back.jpg",
+          "position": [
+            0,
+            1.7,
+            0
+          ],
+          "yaw": 180,
+          "pitch": -13.41,
+          "viewport": [
+            1100,
+            737
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The bank bends behind the park benches. The planked jetty enters the lower corner where the grass meets the river."
+        },
+        {
+          "view": "up",
+          "file": "capture/dir-up.jpg",
+          "position": [
+            0,
+            1.7,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 62,
+          "viewport": [
+            1100,
+            737
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Light and shade break into pieces at the edges of the overhead leaves."
+        },
+        {
+          "view": "zenith",
+          "file": "capture/dir-zenith.jpg",
+          "position": [
+            0,
+            1.7,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 84,
+          "viewport": [
+            1100,
+            737
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Looking up brings individual leaf shapes against a pale blue, softly clouded sky."
+        }
+      ],
+      "routes": [
+        {
+          "purpose": "Step right around the near couple's bustle and walk up the open lawn between the seated pair and the right-hand trio so the parasols, the promenader and the bank figures slide past one another; stop 4.3 m short of the central tree, a little to its left, and look up the lawn past it: the leaning trunk, its fork and long bough stand right of centre under their own boughs and leaves, the cadets, the lawn sitters and the couple with the baby are spread around it, and the Seine with the far quay runs down the left (about 11 m).",
+          "input": "Real input from grande-jatte.json: R reset, then walk to (2.5, -1.6) by W holds and stage-drag turns; walk to (2.5, -6.5) by W holds and stage-drag turns; walk to (1.9, -8.6) by W holds and stage-drag turns; face (0.2, 2.5, -17) by mouse drag; stop 500 ms; snapshot route-1-central-tree-view; stop 300 ms",
+          "start": [
+            0,
+            1.7,
+            0
+          ],
+          "end": [
+            1.9111,
+            1.7,
+            -8.5589
+          ],
+          "file": "capture/route-1-central-tree.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "At the central tree a branching trunk cuts across the little figures and the river. The opposite bank stays below their heads, with open sky visible through the crown."
+        },
+        {
+          "purpose": "Turn away from the canvas, pass under the bank tree behind and left of the painter and walk out along the plank jetty over the Seine; from its river end look back across the water at the whole company on the bank, the angler nearest, with the allée and promenade trees behind (about 7 m, out over the water).",
+          "input": "Real input from grande-jatte.json: R reset, then walk to (-1.2, 2) by W holds and stage-drag turns; walk to (-2.4, 3.1) by W holds and stage-drag turns; walk to (-5.2, 3.1) by W holds and stage-drag turns; face (0.3, 1, -5.5) by mouse drag; stop 500 ms; snapshot route-2-jetty-view; stop 300 ms",
+          "start": [
+            0,
+            1.7,
+            0
+          ],
+          "end": [
+            -5.0488,
+            1.7,
+            3.0953
+          ],
+          "file": "capture/route-2-jetty.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "From the planks I could see along the water to the seated groups and the standing couple. The foreground trunk moved clear of the woman and her parasol."
+        }
+      ],
+      "checks": {
+        "composition": {
+          "passed": true,
+          "note": "The brim and parasol of the woman on the right, the reclining figures and dog in the lower left, the smaller child and the bright river all align with the museum image. Measured landmarks project within 0.00006 of the museum image (worst: brim)."
+        },
+        "sky": {
+          "passed": true,
+          "note": "Light and shade break into pieces at the edges of the overhead leaves. Looking up brings individual leaf shapes against a pale blue, softly clouded sky."
+        },
+        "surroundings": {
+          "passed": true,
+          "note": "A tree borders the water and the wooden jetty. Across the river a low row of trees runs behind the boats. A seated figure under a russet parasol and a standing figure occupy a clearing between separate trunks. The bank bends behind the park benches. The planked jetty enters the lower corner where the grass meets the river."
+        },
+        "hero_detail": {
+          "passed": true,
+          "note": "Standing woman and parasol: A dark parasol and high skirt define the right edge of the composition. From the jetty the silhouette separates from the seated groups and the tree behind it. River and boats: A pale strip of water and distant sails run along the island’s left shore. The jetty projects over the water and gives a second sightline along that shore. Trees and seated groups: Slender trunks divide the figures into bright and shaded areas. Walking from the grass to the wooden jetty changes which groups lie behind each trunk."
+        },
+        "runtime": {
+          "passed": true,
+          "note": "Finite geometry: 110 geometries (116 drawable, 114 materials), no invalid or non-finite transforms, 658 standable samples within 8 m, start standable. route-1-central-tree ended 0.04 m from its target after 8.77 m (path 9.95 m), route-2-jetty ended 0.15 m from its target after 5.92 m (path 6.57 m). Frame rate on the walks: 60 fps; 60 fps; long frames [1, 1]. No browser errors and no capture failures; 75 of 77 frames in the together window held two touch contacts (pointer ids [4, 5], touch)."
+        },
+        "mobile": {
+          "passed": true,
+          "note": "The pad approached the dark parasol and the nearest figures. A drag exposed a wider strip of open grass, and pad plus drag moved along it with the scattered groups in sight. The comparison and Reset returned to the riverbank. The recorded touches changed the view (mean grey difference from the initial shot: joystick 23.40, drag 27.05, together 23.02, reset 0.12), and 75 of 77 frames in the together window held two touch contacts (pointer ids [4, 5], touch).",
+          "file": "capture/mobile-emulated-initial.jpg",
+          "viewport": [
+            390,
+            844
+          ]
+        },
+        "lighting": {
+          "passed": true,
+          "note": "The bright grass and cool blue-green band of shade at the opening persist at the central tree. The lit grass near the water and shaded face of the trunk remain distinguishable.",
+          "file": "capture/dir-front.jpg",
+          "moved_file": "capture/route-1-central-tree.jpg"
+        }
+      }
+    }
+  ]
+}

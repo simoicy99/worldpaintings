@@ -1,0 +1,78 @@
+{
+  "scene": "grande-jatte",
+  "opening": {
+    "position": [
+      0,
+      1.7,
+      0
+    ],
+    "yaw": 0,
+    "pitch": -13.41,
+    "fov": 44,
+    "aspect": 1.492007104795737
+  },
+  "geometry_count": 110,
+  "drawable_count": 116,
+  "instanced_objects": 0,
+  "materials": 114,
+  "invalid": [],
+  "walkable_0_5m_samples_within_8m": 658,
+  "sampled_ground_range": [
+    -0.3595729860107781,
+    0
+  ],
+  "start_walkable": true,
+  "anchors": [
+    {
+      "id": "parasol",
+      "world": [
+        1.3349223235903702,
+        1.9237610024530143,
+        -3.1986064097814597
+      ],
+      "in_scene": true,
+      "parent": "near-parasol"
+    },
+    {
+      "id": "hat",
+      "world": [
+        -1.186228753834061,
+        0.7494608984203982,
+        -3.4356861968912296
+      ],
+      "in_scene": true,
+      "parent": "top-hat-man"
+    },
+    {
+      "id": "brim",
+      "world": [
+        0.04053516122775821,
+        1.9711805213998241,
+        -5.871814580339897
+      ],
+      "in_scene": true,
+      "parent": "red-parasol"
+    },
+    {
+      "id": "small-child",
+      "world": [
+        -0.26643543802601555,
+        0.7862144620666609,
+        -5.478803303990505
+      ],
+      "in_scene": true,
+      "parent": "child"
+    },
+    {
+      "id": "trunk",
+      "world": [
+        1.692948214790754,
+        0.016166709887096342,
+        -12.498522966004238
+      ],
+      "in_scene": true,
+      "parent": "central-tree"
+    }
+  ],
+  "checked_at": "2026-12-11T05:36:06.688513+00:00"
+}
