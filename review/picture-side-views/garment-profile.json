@@ -1,0 +1,105 @@
+{
+  "image": "Woman with a Parasol",
+  "renderWidth": 800,
+  "renderHeight": 572,
+  "method": "Render the production mesh at camera poses recorded from a keyboard walk, with its real material discard and depth test. Draw only the dominant figure mesh in red. Hide the other masses, ground and sky so a foreground object overlapping the figure cannot be miscounted as a hole. On each scanline from 42% to 78% of the frame height with at least eight red pixels, count missing figure pixels between its leftmost and rightmost red pixel. This is a measurement of openings across the central garment at these viewpoints. It is not a whole-painting fidelity score.",
+  "previous": {
+    "opening": {
+      "coveredRows": 148,
+      "rowsWithMoreThanOneMissingPixel": 22,
+      "internalMissingPixels": 398,
+      "horizontalSpanPixels": 15677,
+      "percentMissing": 2.539,
+      "largestRowGapPixels": 40
+    },
+    "approach": {
+      "coveredRows": 206,
+      "rowsWithMoreThanOneMissingPixel": 202,
+      "internalMissingPixels": 1513,
+      "horizontalSpanPixels": 29250,
+      "percentMissing": 5.173,
+      "largestRowGapPixels": 11
+    },
+    "side": {
+      "coveredRows": 206,
+      "rowsWithMoreThanOneMissingPixel": 206,
+      "internalMissingPixels": 4638,
+      "horizontalSpanPixels": 40749,
+      "percentMissing": 11.382,
+      "largestRowGapPixels": 34
+    },
+    "around": {
+      "coveredRows": 206,
+      "rowsWithMoreThanOneMissingPixel": 98,
+      "internalMissingPixels": 1195,
+      "horizontalSpanPixels": 50748,
+      "percentMissing": 2.355,
+      "largestRowGapPixels": 21
+    }
+  },
+  "revised": {
+    "opening": {
+      "coveredRows": 152,
+      "rowsWithMoreThanOneMissingPixel": 22,
+      "internalMissingPixels": 324,
+      "horizontalSpanPixels": 16162,
+      "percentMissing": 2.005,
+      "largestRowGapPixels": 33
+    },
+    "approach": {
+      "coveredRows": 206,
+      "rowsWithMoreThanOneMissingPixel": 0,
+      "internalMissingPixels": 0,
+      "horizontalSpanPixels": 38920,
+      "percentMissing": 0.0,
+      "largestRowGapPixels": 0
+    },
+    "side": {
+      "coveredRows": 206,
+      "rowsWithMoreThanOneMissingPixel": 0,
+      "internalMissingPixels": 0,
+      "horizontalSpanPixels": 72267,
+      "percentMissing": 0.0,
+      "largestRowGapPixels": 0
+    },
+    "around": {
+      "coveredRows": 206,
+      "rowsWithMoreThanOneMissingPixel": 0,
+      "internalMissingPixels": 0,
+      "horizontalSpanPixels": 56909,
+      "percentMissing": 0.0,
+      "largestRowGapPixels": 0
+    }
+  },
+  "allForegroundLayers": {
+    "previous": {
+      "approach": {
+        "openToBackgroundPercent": 5.173,
+        "otherForegroundWithinFigureSpanPercent": 0.0
+      },
+      "side": {
+        "openToBackgroundPercent": 11.382,
+        "otherForegroundWithinFigureSpanPercent": 0.0
+      },
+      "around": {
+        "openToBackgroundPercent": 2.355,
+        "otherForegroundWithinFigureSpanPercent": 0.0
+      }
+    },
+    "revised": {
+      "approach": {
+        "openToBackgroundPercent": 0.0,
+        "otherForegroundWithinFigureSpanPercent": 1.119
+      },
+      "side": {
+        "openToBackgroundPercent": 0.0,
+        "otherForegroundWithinFigureSpanPercent": 9.314
+      },
+      "around": {
+        "openToBackgroundPercent": 0.0,
+        "otherForegroundWithinFigureSpanPercent": 3.411
+      }
+    }
+  },
+  "allForegroundMethod": "Repeat the same scanline measurement with all solid meshes drawn in distinct colours. Record actual openings to the background separately from other foreground surfaces that occlude the red mesh."
+}

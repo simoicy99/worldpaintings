@@ -1,0 +1,679 @@
+{
+  "scope": "Release build on macOS. Gallery regression ran on the unchanged authored viewer and worlds.",
+  "previousPublicPagesCommit": "e7013f0b45961f04a570104523b35954ab26e00d",
+  "gallery": {
+    "paris": {
+      "passed": true,
+      "walkedMetresDuringJump": 0.5184,
+      "keyboardApexMetres": 0.5992,
+      "touchAirbornePixelDifference": 23.709,
+      "touchLandingPixelDifference": 0.0
+    },
+    "bedroom": {
+      "passed": true,
+      "walkedMetresDuringJump": 0.5184,
+      "keyboardApexMetres": 0.5992,
+      "touchAirbornePixelDifference": 31.487,
+      "touchLandingPixelDifference": 0.0
+    },
+    "vermeer": {
+      "passed": true,
+      "walkedMetresDuringJump": 0.5184,
+      "keyboardApexMetres": 0.5992,
+      "touchAirbornePixelDifference": 35.478,
+      "touchLandingPixelDifference": 0.0
+    },
+    "hiroshige": {
+      "passed": true,
+      "walkedMetresDuringJump": 0.2592,
+      "keyboardApexMetres": 0.5992,
+      "touchAirbornePixelDifference": 19.41,
+      "touchLandingPixelDifference": 0.0
+    },
+    "giverny": {
+      "passed": true,
+      "walkedMetresDuringJump": 0.5184,
+      "keyboardApexMetres": 0.5992,
+      "touchAirbornePixelDifference": 28.879,
+      "touchLandingPixelDifference": 0.0
+    },
+    "moonwatchers": {
+      "passed": true,
+      "walkedMetresDuringJump": 0.5184,
+      "keyboardApexMetres": 0.5992,
+      "touchAirbornePixelDifference": 19.27,
+      "touchLandingPixelDifference": 0.0
+    },
+    "grande-jatte": {
+      "passed": true,
+      "walkedMetresDuringJump": 0.5184,
+      "keyboardApexMetres": 0.5992,
+      "touchAirbornePixelDifference": 24.812,
+      "touchLandingPixelDifference": 0.0
+    },
+    "wheat-cypresses": {
+      "passed": true,
+      "walkedMetresDuringJump": 0.5184,
+      "keyboardApexMetres": 0.5992,
+      "touchAirbornePixelDifference": 12.14,
+      "touchLandingPixelDifference": 0.0
+    },
+    "trouville": {
+      "passed": true,
+      "walkedMetresDuringJump": 0.5184,
+      "keyboardApexMetres": 0.5992,
+      "touchAirbornePixelDifference": 11.483,
+      "touchLandingPixelDifference": 0.0
+    },
+    "oxbow": {
+      "passed": true,
+      "walkedMetresDuringJump": 0.5184,
+      "keyboardApexMetres": 0.5992,
+      "touchAirbornePixelDifference": 5.149,
+      "touchLandingPixelDifference": 0.0
+    },
+    "landers-peak": {
+      "passed": true,
+      "walkedMetresDuringJump": 0.5184,
+      "keyboardApexMetres": 0.5992,
+      "touchAirbornePixelDifference": 3.349,
+      "touchLandingPixelDifference": 0.0
+    },
+    "andes": {
+      "passed": true,
+      "walkedMetresDuringJump": 0.5184,
+      "keyboardApexMetres": 0.5992,
+      "touchAirbornePixelDifference": 6.978,
+      "touchLandingPixelDifference": 0.0
+    },
+    "snap-the-whip": {
+      "passed": true,
+      "walkedMetresDuringJump": 0.5184,
+      "keyboardApexMetres": 0.5992,
+      "touchAirbornePixelDifference": 13.079,
+      "touchLandingPixelDifference": 0.0
+    },
+    "dance-class": {
+      "passed": true,
+      "walkedMetresDuringJump": 0.5184,
+      "keyboardApexMetres": 0.5992,
+      "touchAirbornePixelDifference": 25.585,
+      "touchLandingPixelDifference": 0.0
+    },
+    "winter-boulevard": {
+      "passed": true,
+      "walkedMetresDuringJump": 0.3888,
+      "keyboardApexMetres": 0.5992,
+      "touchAirbornePixelDifference": 10.369,
+      "touchLandingPixelDifference": 0.0
+    },
+    "campo-angelo": {
+      "passed": true,
+      "walkedMetresDuringJump": 0.5184,
+      "keyboardApexMetres": 0.5992,
+      "touchAirbornePixelDifference": 5.121,
+      "touchLandingPixelDifference": 0.0
+    },
+    "salisbury": {
+      "passed": true,
+      "walkedMetresDuringJump": 0.5184,
+      "keyboardApexMetres": 0.5992,
+      "touchAirbornePixelDifference": 14.653,
+      "touchLandingPixelDifference": 0.0
+    },
+    "lion-repast": {
+      "passed": true,
+      "walkedMetresDuringJump": 0.5184,
+      "keyboardApexMetres": 0.5992,
+      "touchAirbornePixelDifference": 17.773,
+      "touchLandingPixelDifference": 0.0
+    },
+    "sainte-victoire": {
+      "passed": true,
+      "walkedMetresDuringJump": 0.5184,
+      "keyboardApexMetres": 0.5992,
+      "touchAirbornePixelDifference": 12.347,
+      "touchLandingPixelDifference": 0.0
+    },
+    "dutch-arbor": {
+      "passed": true,
+      "walkedMetresDuringJump": 0.5184,
+      "keyboardApexMetres": 0.5992,
+      "touchAirbornePixelDifference": 18.851,
+      "touchLandingPixelDifference": 0.0
+    },
+    "calves": {
+      "passed": true,
+      "walkedMetresDuringJump": 0.5184,
+      "keyboardApexMetres": 0.5992,
+      "touchAirbornePixelDifference": 11.461,
+      "touchLandingPixelDifference": 0.0
+    },
+    "seashore": {
+      "passed": true,
+      "walkedMetresDuringJump": 0.5184,
+      "keyboardApexMetres": 0.5992,
+      "touchAirbornePixelDifference": 25.102,
+      "touchLandingPixelDifference": 0.0
+    },
+    "knitting": {
+      "passed": true,
+      "walkedMetresDuringJump": 0.5184,
+      "keyboardApexMetres": 0.5992,
+      "touchAirbornePixelDifference": 29.379,
+      "touchLandingPixelDifference": 0.0
+    },
+    "childs-bath": {
+      "passed": true,
+      "walkedMetresDuringJump": 0.5184,
+      "keyboardApexMetres": 0.5992,
+      "touchAirbornePixelDifference": 45.979,
+      "touchLandingPixelDifference": 0.0
+    },
+    "villeneuve-bridge": {
+      "passed": true,
+      "walkedMetresDuringJump": 0.5184,
+      "keyboardApexMetres": 0.5992,
+      "touchAirbornePixelDifference": 12.073,
+      "touchLandingPixelDifference": 0.0
+    },
+    "harvesters": {
+      "passed": true,
+      "walkedMetresDuringJump": 0.5184,
+      "keyboardApexMetres": 0.5992,
+      "touchAirbornePixelDifference": 24.342,
+      "touchLandingPixelDifference": 0.0
+    },
+    "toledo": {
+      "passed": true,
+      "walkedMetresDuringJump": 0.5184,
+      "keyboardApexMetres": 0.5992,
+      "touchAirbornePixelDifference": 2.683,
+      "touchLandingPixelDifference": 0.0
+    },
+    "delaware-crossing": {
+      "passed": true,
+      "walkedMetresDuringJump": 0.5184,
+      "keyboardApexMetres": 0.5992,
+      "touchAirbornePixelDifference": 15.907,
+      "touchLandingPixelDifference": 0.0
+    },
+    "socrates": {
+      "passed": true,
+      "walkedMetresDuringJump": 0.5184,
+      "keyboardApexMetres": 0.5992,
+      "touchAirbornePixelDifference": 15.844,
+      "touchLandingPixelDifference": 0.0
+    },
+    "madame-x": {
+      "passed": true,
+      "walkedMetresDuringJump": 0.5184,
+      "keyboardApexMetres": 0.5992,
+      "touchAirbornePixelDifference": 35.782,
+      "touchLandingPixelDifference": 0.0
+    },
+    "card-players": {
+      "passed": true,
+      "walkedMetresDuringJump": 0.5184,
+      "keyboardApexMetres": 0.5992,
+      "touchAirbornePixelDifference": 38.861,
+      "touchLandingPixelDifference": 0.0
+    },
+    "horse-fair": {
+      "passed": true,
+      "walkedMetresDuringJump": 0.5184,
+      "keyboardApexMetres": 0.5992,
+      "touchAirbornePixelDifference": 16.39,
+      "touchLandingPixelDifference": 0.0
+    },
+    "circus-sideshow": {
+      "passed": true,
+      "walkedMetresDuringJump": 0.5184,
+      "keyboardApexMetres": 0.5992,
+      "touchAirbornePixelDifference": 25.793,
+      "touchLandingPixelDifference": 0.0
+    },
+    "oude-kerk": {
+      "passed": true,
+      "walkedMetresDuringJump": 0.5184,
+      "keyboardApexMetres": 0.5992,
+      "touchAirbornePixelDifference": 15.614,
+      "touchLandingPixelDifference": 0.0
+    },
+    "island-dead": {
+      "passed": true,
+      "walkedMetresDuringJump": 0.5184,
+      "keyboardApexMetres": 0.5992,
+      "touchAirbornePixelDifference": 3.289,
+      "touchLandingPixelDifference": 0.0
+    },
+    "basket-apples": {
+      "passed": true,
+      "walkedMetresDuringJump": 0.5184,
+      "keyboardApexMetres": 0.5992,
+      "touchAirbornePixelDifference": 28.203,
+      "touchLandingPixelDifference": 0.0
+    },
+    "song-lark": {
+      "passed": true,
+      "walkedMetresDuringJump": 0.5184,
+      "keyboardApexMetres": 0.5992,
+      "touchAirbornePixelDifference": 14.218,
+      "touchLandingPixelDifference": 0.0
+    },
+    "eight-bridges": {
+      "passed": true,
+      "walkedMetresDuringJump": 0.5184,
+      "keyboardApexMetres": 0.5992,
+      "touchAirbornePixelDifference": 41.297,
+      "touchLandingPixelDifference": 0.0
+    },
+    "gulf-stream": {
+      "passed": true,
+      "walkedMetresDuringJump": 0.5184,
+      "keyboardApexMetres": 0.5992,
+      "touchAirbornePixelDifference": 11.26,
+      "touchLandingPixelDifference": 0.0
+    },
+    "improvisation-30": {
+      "passed": true,
+      "walkedMetresDuringJump": 0.5184,
+      "keyboardApexMetres": 0.5992,
+      "touchAirbornePixelDifference": 21.886,
+      "touchLandingPixelDifference": 0.0
+    },
+    "moulin-rouge": {
+      "passed": true,
+      "walkedMetresDuringJump": 0.3456,
+      "keyboardApexMetres": 0.5992,
+      "touchAirbornePixelDifference": 23.437,
+      "touchLandingPixelDifference": 0.0
+    },
+    "flowering-orchard": {
+      "passed": true,
+      "walkedMetresDuringJump": 0.5184,
+      "keyboardApexMetres": 0.5992,
+      "touchAirbornePixelDifference": 32.274,
+      "touchLandingPixelDifference": 0.0
+    },
+    "vanitas": {
+      "passed": true,
+      "walkedMetresDuringJump": 0.5184,
+      "keyboardApexMetres": 0.5992,
+      "touchAirbornePixelDifference": 20.27,
+      "touchLandingPixelDifference": 0.0
+    },
+    "prayer-mosque": {
+      "passed": true,
+      "walkedMetresDuringJump": 0.5184,
+      "keyboardApexMetres": 0.5992,
+      "touchAirbornePixelDifference": 25.852,
+      "touchLandingPixelDifference": 0.0
+    },
+    "govardhan": {
+      "passed": true,
+      "walkedMetresDuringJump": 0.5184,
+      "keyboardApexMetres": 0.5992,
+      "touchAirbornePixelDifference": 24.539,
+      "touchLandingPixelDifference": 0.0
+    }
+  },
+  "upstreamAndLocalLighting": {
+    "paris": {
+      "upstream": true,
+      "lighting": true
+    },
+    "bedroom": {
+      "upstream": true,
+      "lighting": true
+    },
+    "vermeer": {
+      "upstream": true,
+      "lighting": true
+    },
+    "hiroshige": {
+      "upstream": true,
+      "lighting": true
+    },
+    "giverny": {
+      "upstream": true,
+      "lighting": true
+    },
+    "moonwatchers": {
+      "upstream": true,
+      "lighting": true
+    },
+    "grande-jatte": {
+      "upstream": true,
+      "lighting": true
+    },
+    "wheat-cypresses": {
+      "upstream": true,
+      "lighting": true
+    },
+    "trouville": {
+      "upstream": true,
+      "lighting": true
+    },
+    "oxbow": {
+      "upstream": true,
+      "lighting": true
+    },
+    "landers-peak": {
+      "upstream": true,
+      "lighting": true
+    },
+    "andes": {
+      "upstream": true,
+      "lighting": true
+    },
+    "snap-the-whip": {
+      "upstream": true,
+      "lighting": true
+    },
+    "dance-class": {
+      "upstream": true,
+      "lighting": true
+    },
+    "winter-boulevard": {
+      "upstream": true,
+      "lighting": true
+    },
+    "campo-angelo": {
+      "upstream": true,
+      "lighting": true
+    },
+    "salisbury": {
+      "upstream": true,
+      "lighting": true
+    },
+    "lion-repast": {
+      "upstream": true,
+      "lighting": true
+    },
+    "sainte-victoire": {
+      "upstream": true,
+      "lighting": true
+    },
+    "dutch-arbor": {
+      "upstream": true,
+      "lighting": true
+    },
+    "calves": {
+      "upstream": true,
+      "lighting": true
+    },
+    "seashore": {
+      "upstream": true,
+      "lighting": true
+    },
+    "knitting": {
+      "upstream": true,
+      "lighting": true
+    },
+    "childs-bath": {
+      "upstream": true,
+      "lighting": true
+    },
+    "villeneuve-bridge": {
+      "upstream": true,
+      "lighting": true
+    },
+    "harvesters": {
+      "upstream": true,
+      "lighting": true
+    },
+    "toledo": {
+      "upstream": true,
+      "lighting": true
+    },
+    "delaware-crossing": {
+      "upstream": true,
+      "lighting": true
+    },
+    "socrates": {
+      "upstream": true,
+      "lighting": true
+    },
+    "madame-x": {
+      "upstream": true,
+      "lighting": true
+    },
+    "card-players": {
+      "upstream": true,
+      "lighting": true
+    },
+    "horse-fair": {
+      "upstream": true,
+      "lighting": true
+    },
+    "circus-sideshow": {
+      "upstream": true,
+      "lighting": true
+    },
+    "oude-kerk": {
+      "upstream": true,
+      "lighting": true
+    },
+    "island-dead": {
+      "upstream": true,
+      "lighting": true
+    },
+    "basket-apples": {
+      "upstream": true,
+      "lighting": true
+    },
+    "song-lark": {
+      "upstream": true,
+      "lighting": true
+    },
+    "eight-bridges": {
+      "upstream": true,
+      "lighting": true
+    },
+    "gulf-stream": {
+      "upstream": true,
+      "lighting": true
+    },
+    "improvisation-30": {
+      "upstream": true,
+      "lighting": true
+    },
+    "moulin-rouge": {
+      "upstream": true,
+      "lighting": true
+    },
+    "flowering-orchard": {
+      "upstream": true,
+      "lighting": true
+    },
+    "vanitas": {
+      "upstream": true,
+      "lighting": true
+    },
+    "prayer-mosque": {
+      "upstream": true,
+      "lighting": true
+    },
+    "govardhan": {
+      "upstream": true,
+      "lighting": true
+    }
+  },
+  "freshPhoneWebKit": {
+    "passed": true,
+    "steps": [
+      {
+        "step": "build_named",
+        "status": "passed"
+      },
+      {
+        "step": "compare",
+        "status": "passed"
+      },
+      {
+        "step": "walk",
+        "status": "passed"
+      },
+      {
+        "step": "jump",
+        "status": "passed"
+      },
+      {
+        "step": "library_reload",
+        "status": "passed"
+      },
+      {
+        "step": "upload",
+        "status": "passed"
+      },
+      {
+        "step": "upload_reload",
+        "status": "passed"
+      },
+      {
+        "step": "privacy",
+        "status": "passed"
+      }
+    ]
+  },
+  "onDeviceForeground": {
+    "chrome": {
+      "before": "subject: no foreground mask (depth only)",
+      "after": "subject: 1 salient part confirmed by depth, 15% of the picture",
+      "depth": "model",
+      "routes": 2
+    },
+    "webkit": {
+      "before": "subject: no foreground mask (depth only)",
+      "after": "subject: 1 salient part confirmed by depth, 16% of the picture",
+      "depth": "model",
+      "routes": 2
+    }
+  },
+  "coarseModelInput": [
+    1,
+    3,
+    320,
+    320
+  ],
+  "phoneWideWalk": {
+    "positions": {
+      "opening": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 3.063,
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "side": {
+        "position": [
+          8.6397,
+          1.6,
+          -9.0898
+        ],
+        "yaw": 70.996,
+        "pitch": 10.503,
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      }
+    },
+    "lookTarget": [
+      0.48,
+      3.2,
+      -11.9
+    ],
+    "walkTarget": [
+      8.6,
+      -9.04
+    ],
+    "apexMetres": 0.6,
+    "landed": true,
+    "writeRequests": [],
+    "pageErrors": []
+  },
+  "previousUploadReopened": {
+    "savedTitle": "Apollo 11 Moonwalk",
+    "originalWidth": 1280,
+    "reopenedTitle": "Apollo 11 Moonwalk",
+    "reopenedWidth": 1280,
+    "oldEntry": "./assets/index-SZpiOeyY.js",
+    "newEntry": "./assets/index-BI1sKrhS.js"
+  },
+  "bothModelsUnavailable": {
+    "blockedModels": [
+      "model_quantized.onnx",
+      "u2netp.onnx",
+      "model_quantized.onnx",
+      "u2netp.onnx"
+    ],
+    "errors": [],
+    "triangles": 31196,
+    "start": [
+      0,
+      1.6,
+      0
+    ],
+    "afterWalk": [
+      1.2601,
+      1.6,
+      -0.9898
+    ],
+    "apex": 0.6,
+    "landed": true
+  },
+  "films": {
+    "parasol": {
+      "duration": 7.29,
+      "last": {
+        "t": 5.203,
+        "position": [
+          6.5467,
+          1.6,
+          -6.4002
+        ],
+        "yaw": 82.338
+      },
+      "jumpApex": 0.6,
+      "grounded": true
+    },
+    "photo": {
+      "duration": 5.82,
+      "last": {
+        "t": 3.606,
+        "position": [
+          3.7864,
+          1.6,
+          -5.56
+        ],
+        "yaw": 103.282
+      },
+      "jumpApex": 0.6,
+      "grounded": true
+    }
+  }
+}
