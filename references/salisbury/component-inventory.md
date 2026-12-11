@@ -26,7 +26,8 @@ Camera read from the painting: vertical field 45°, pitch +12.3°, eye 1.75 m, m
 | 18 | Stream | 0.35–0.87, 0.865–0.908 | 16.7–22.7 | 1 | Real bed 0.35 m deep in the terrain with a level water surface carrying the painted water |
 | 19 | Garden wall before the cathedral | 0.537–0.633, 0.716–0.765 | 215 | 1 | Traced hard relief |
 | 20 | Cathedral: west front, nave, tower and spire, two transepts, choir, cloister front, Lady chapel | 0.308–0.858, 0.199–0.766 | 244–278 | 1 | Traced hard relief as the painted south face, in two pieces (the strip the elm hides and the bay behind the small tree are left open onto the model); behind it a continuous modelled building: nave with aisles, lean-to roof, 16 aisle and 24 clerestory lancets, choir and Lady chapel with pitched roofs, two gabled transepts, cloister front, square tower with 6 lancet recesses, octagonal spire with 3 bands, 4 tower pinnacles, 8 west spirelets, 8 buttresses with pinnacles, 7 further pinnacles, arched portal |
-| — | Sky, clouds, far trees at the right edge | — | 408–420 | — | Distant painted field; in front of it a sky backdrop that continues the painted clouds behind the elms, the left wood and the cathedral |
+| 20a | Russet thicket hiding the foot of the west front | 0.308–0.366, 0.648–0.766 | 120–125 | 1 | Traced foliage relief standing in the meadow, with two leaf masses behind it as its body |
+| — | Sky, clouds, far tree line | — | 400–420 | 1 dome | Distant painted field; inside it one sky dome centred on the easel (132° wide, horizon to 72° up, fading into the shared sky at its sides and top). From the easel it carries the painting itself. Off the easel it keeps the painting's open-sky pixels and replaces every tree, branch, leaf fringe and the cathedral (union mask of the traced silhouettes plus foliage-coloured pixels) and everything beyond the canvas with the empty landscape plate `public/art/salisbury/surround.webp` (registered rectangle 0.18, 0.2483, 0.82, 0.7508; horizon on v = 0.765); painted cloud is the fallback if the plate is missing |
 
 ## Left (inferred from the left study)
 
@@ -37,7 +38,7 @@ Camera read from the painting: vertical field 45°, pitch +12.3°, eye 1.75 m, m
 
 - The stream bends round toward the painter and runs back along the right side; level water surface the whole way.
 - Timber footbridge over it: 2 beams, 17 deck planks, 2 plank ramps, 6 posts, 4 rails. Walkable, deck 0.5 m above the banks.
-- 3 willows (2 on the far bank, 1 on the near bank), each with 9 boughs and 234 hanging fronds; 6 reed clumps.
+- 3 willows (2 on the far bank, 1 on the near bank), each with 9 boughs and 234 hanging withies of uneven length set with narrow pointed leaves (about 5 to a metre, each with its own angle, length and tone); 6 reed clumps.
 
 ## Behind (inferred from the back study)
 
@@ -57,4 +58,4 @@ Camera read from the painting: vertical field 45°, pitch +12.3°, eye 1.75 m, m
 
 ## As built
 
-Reconciled after modelling: every row above exists in `src/scenes/salisbury/` and all five anchors project back to their measured pixels within 0.0002. Changes from the first plan: the left wood became four reliefs instead of one so the near and far woods slide past each other; the three stems planned under the far wood were dropped because they showed beside the Bishop and the girl; all modelled boughs run sideways or away from the painter so none crosses the painted crowns; the gate reads as a narrow wicket (0.45 m between its painted posts) with the couple standing in the open gateway beside it; the stream rises at the elm's foot instead of running on to the left; the cathedral face was split so the real nave shows where the elm stood in front of it.
+Reconciled after modelling: every row above exists in `src/scenes/salisbury/` and all five anchors project back to their measured pixels within 0.0002. Changes from the first plan: the left wood became four reliefs instead of one so the near and far woods slide past each other; the three stems planned under the far wood were dropped because they showed beside the Bishop and the girl; all modelled boughs run sideways or away from the painter so none crosses the painted crowns; the gate reads as a narrow wicket (0.45 m between its painted posts) with the couple standing in the open gateway beside it; the stream rises at the elm's foot instead of running on to the left; the cathedral face was split so the real nave shows where the elm stood in front of it. Acceptance correction: the first sky backdrop (a finite patch that mirrored neighbouring paint into the gaps) was removed and replaced by the dome in the sky row; the thicket in row 20a was cut out of the cathedral's painted face, which now ends at the stone; willow fronds changed from plain strands to leafed withies.

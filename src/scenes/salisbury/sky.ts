@@ -1,17 +1,25 @@
 import * as THREE from 'three';
-import { SKY_BUILDINGS, SKY_TREES, type UV } from './trace';
-import { HORIZON } from './terrain';
+import { artUrl } from '../../atelier';
+import * as T from './trace';
+import { EYE, FOV, HORIZON, PITCH } from './terrain';
 import type { Tools } from './tools';
 
+const DEG = Math.PI / 180;
+/** where the museum crop sits on the square empty-landscape plate (public/art/salisbury/surround.webp) */
+const SURROUND_RECT: [number, number, number, number] = [0.18, 0.2483333, 0.82, 0.7508333];
+
 /**
- * The painted sky as it is behind the trees and the cathedral.
+ * The far sky: one continuous dome centred on the easel, inside the distant field.
  *
- * Seen from the easel the sky is the original, untouched. Where the framing
- * elms, the left wood and the cathedral stand in front of it, the sky is
- * continued from the open sky beside them (clouds mirrored across each
- * silhouette edge, the band behind the cathedral drawn down from the sky above
- * its roofs), so stepping aside shows sky behind them rather than their paint.
- * It hangs as a curved backdrop just inside the distant field.
+ * Every point of the dome is shaded by its direction from the easel. Where that
+ * direction falls on open sky in the painting it carries the painting's own
+ * pixel, and from the easel itself it carries the whole painting. Once the visitor walks off, where the painting shows a
+ * tree, a branch, leaf fringe or the cathedral instead (the union mask: the
+ * traced silhouettes plus every foliage-coloured pixel near them), and
+ * everywhere beyond the canvas, it carries the empty landscape: the registered
+ * plate with neither church nor trees when it is present, otherwise painted
+ * cloud, with a low tree line on the horizon. The dome fades out sideways and
+ * overhead into the shared sky, so it has no edge.
  */
 export function buildSky(t: Tools): void {
   const { a } = t;
@@ -23,7 +31,17 @@ export function buildSky(t: Tools): void {
   const c = canvas.getContext('2d', { willReadFrequently: true });
   if (!c) return;
 
-  const mask = (outlines: UV[][], grow: number): Uint8Array => {
+  const asp = a.size.aspect;
+  const outlines: T.UV[][] = [
+    ...T.SKY_TREES,
+    ...T.SKY_BUILDINGS,
+    T.GARDEN_WALL,
+    T.WEST_THICKET,
+    T.strip(T.RIGHT_BOUGH, asp),
+    T.strip(T.SMALL_TREE_LIMB, asp),
+    T.strip(T.SMALL_TREE_BRANCH, asp),
+  ];
+  const raster = (grow: number): Uint8Array => {
     c.fillStyle = '#000';
     c.fillRect(0, 0, W, H);
     c.fillStyle = '#fff';
@@ -42,164 +60,209 @@ export function buildSky(t: Tools): void {
     for (let i = 0; i < m.length; i++) m[i] = d[i * 4] > 100 ? 1 : 0;
     return m;
   };
-  // one mask of everything that stands before the sky, barely grown: the leafy fringe stays painted on the sky
-  const m = mask([...SKY_TREES, ...SKY_BUILDINGS], 3);
+  const solid = raster(8);
+  const near = raster(110);
   c.drawImage(a.original.image as CanvasImageSource, 0, 0, W, H);
-  const img = c.getImageData(0, 0, W, H);
-  const px = img.data;
-  const yMax = Math.min(H, Math.round((HORIZON + 0.004) * H));
-  const yTop = Math.round(0.022 * H);
-  const filled = new Uint8Array(W * H);
-  const MARGIN = 5;
-  const NEED = 14;
+  const px = c.getImageData(0, 0, W, H).data;
 
-  // rows: a covered run cross-fades the open sky mirrored in from either side (skipping the fringe at the edge)
-  const row = new Uint8ClampedArray(W * 3);
-  for (let y = yTop; y < yMax; y++) {
-    for (let x = 0; x < W; x++) for (let k = 0; k < 3; k++) row[x * 3 + k] = px[(y * W + x) * 4 + k];
-    let x = 0;
-    while (x < W) {
-      if (!m[y * W + x]) {
-        x++;
-        continue;
-      }
-      let x1 = x;
-      while (x1 < W && m[y * W + x1]) x1++;
-      let l0 = x - 1;
-      while (l0 >= 0 && !m[y * W + l0]) l0--;
-      let r1 = x1;
-      while (r1 < W && !m[y * W + r1]) r1++;
-      const lenL = x - 1 - l0 - 2 * MARGIN;
-      const lenR = r1 - x1 - 2 * MARGIN;
-      const okL = lenL >= NEED;
-      const okR = lenR >= NEED;
-      if (okL || okR) {
-        for (let k = x; k < x1; k++) {
-          const sL = okL ? x - 1 - MARGIN - pingPong(k - x, lenL) : -1;
-          const sR = okR ? x1 + MARGIN + pingPong(x1 - 1 - k, lenR) : -1;
-          const w = !okL ? 1 : !okR ? 0 : (k - x + 0.5) / (x1 - x);
-          for (let q = 0; q < 3; q++) {
-            px[(y * W + k) * 4 + q] = (sL >= 0 ? row[sL * 3 + q] : 0) * (1 - w) + (sR >= 0 ? row[sR * 3 + q] : 0) * w;
-          }
-          filled[y * W + k] = 1;
-        }
-      }
-      x = x1;
-    }
-  }
-  // columns: what no open sky reaches sideways (the band behind the cathedral body) is drawn down from above
-  for (let y = yTop + 1; y < yMax; y++) {
+  // union mask: silhouettes, plus whatever near them is painted in leaf, bark or stone rather than sky
+  let mask: Float32Array = new Float32Array(W * H);
+  for (let y = 0; y < H; y++) {
     for (let x = 0; x < W; x++) {
       const i = y * W + x;
-      if (!m[i] || filled[i]) continue;
-      for (let q = 0; q < 3; q++) {
+      if (solid[i] || x < 8 || x >= W - 8 || y < 14) {
+        mask[i] = 1;
+        continue;
+      }
+      const r = px[i * 4];
+      const g = px[i * 4 + 1];
+      const b = px[i * 4 + 2];
+      const lum = 0.3 * r + 0.59 * g + 0.11 * b;
+      const warm = r - b;
+      // anywhere: nothing in this sky is as dark as a twig; near a silhouette: leaf and bark colours too
+      if (lum < 96 && warm > -6) mask[i] = 1;
+      else if (near[i] && (lum < 104 || warm > 40 || (lum < 124 && warm > 6) || (g > b + 10 && lum < 155))) mask[i] = 1;
+    }
+  }
+  const blur = (src: Float32Array, rad: number, grow: number): Float32Array => {
+    const tmp = new Float32Array(W * H);
+    const out = new Float32Array(W * H);
+    for (let y = 0; y < H; y++) {
+      for (let x = 0; x < W; x++) {
         let s = 0;
         let n = 0;
-        for (let dx = -10; dx <= 10; dx += 2) {
-          const xx = x + dx;
+        for (let k = -rad; k <= rad; k++) {
+          const xx = x + k;
           if (xx < 0 || xx >= W) continue;
-          s += px[((y - 1) * W + xx) * 4 + q];
+          s += src[y * W + xx];
           n++;
         }
-        // drawn down row by row, the band settles into the pale haze of the painted horizon
-        px[i * 4 + q] = (s / n) * 0.94 + HAZE[q] * 0.06;
+        tmp[y * W + x] = s / n;
       }
-      filled[i] = 1;
     }
-  }
-  // the canvas edge at the very top repeats the first clean row
-  for (let y = 0; y < yTop; y++) {
-    for (let x = 0; x < W; x++) {
-      if (!m[y * W + x]) continue;
-      for (let q = 0; q < 3; q++) px[(y * W + x) * 4 + q] = px[(yTop * W + x) * 4 + q];
-    }
-  }
-  // soften the continued sky vertically so the rows knit together
-  for (let pass = 0; pass < 2; pass++) {
-    const src = new Uint8ClampedArray(px);
-    for (let y = 0; y < yMax; y++) {
+    for (let y = 0; y < H; y++) {
       for (let x = 0; x < W; x++) {
-        if (!filled[y * W + x]) continue;
-        for (let q = 0; q < 3; q++) {
-          let s = 0;
-          let n = 0;
-          for (let dy = -4; dy <= 4; dy++) {
-            const yy = y + dy;
-            if (yy < 0 || yy >= yMax) continue;
-            s += src[(yy * W + x) * 4 + q];
-            n++;
-          }
-          px[(y * W + x) * 4 + q] = s / n;
+        let s = 0;
+        let n = 0;
+        for (let k = -rad; k <= rad; k++) {
+          const yy = y + k;
+          if (yy < 0 || yy >= H) continue;
+          s += tmp[yy * W + x];
+          n++;
         }
+        out[y * W + x] = Math.min(1, (s / n) * grow);
       }
     }
-  }
-  c.putImageData(img, 0, 0);
+    return out;
+  };
+  mask = blur(mask, 3, 4.5); // closes pin-holes and takes the halo round each dab
+  mask = blur(mask, 3, 1.25); // soft edge
+  const bytes = new Uint8Array(W * H);
+  for (let i = 0; i < bytes.length; i++) bytes[i] = Math.round(mask[i] * 255);
+  const maskTex = new THREE.DataTexture(bytes, W, H, THREE.RedFormat, THREE.UnsignedByteType);
+  maskTex.unpackAlignment = 1;
+  maskTex.magFilter = maskTex.minFilter = THREE.LinearFilter;
+  maskTex.needsUpdate = true;
 
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.wrapS = tex.wrapT = THREE.ClampToEdgeWrapping;
-
-  const RADIUS = 408;
-  const vLow = HORIZON + 0.003;
-  const nu = 56;
-  const nv = 36;
-  const pos: number[] = [];
-  const uv: number[] = [];
-  const idx: number[] = [];
-  for (let j = 0; j <= nv; j++) {
-    for (let i = 0; i <= nu; i++) {
-      const u = i / nu;
-      const v = (j / nv) * vLow;
-      const p = a.pixel(u, v, 100).sub(a.eye);
-      p.multiplyScalar(RADIUS / Math.hypot(p.x, p.z)).add(a.eye);
-      pos.push(p.x, p.y, p.z);
-      uv.push(u, v);
-    }
-  }
-  for (let j = 0; j < nv; j++) {
-    for (let i = 0; i < nu; i++) {
-      const k = j * (nu + 1) + i;
-      idx.push(k, k + 1, k + nu + 1, k + 1, k + nu + 2, k + nu + 1);
-    }
-  }
-  const geo = new THREE.BufferGeometry();
-  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-  geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
-  geo.setIndex(idx);
-  geo.computeBoundingSphere();
+  const tanV = Math.tan((FOV * DEG) / 2);
+  const srgb = (hex: string) => new THREE.Color(hex);
+  const uniforms: Record<string, THREE.IUniform> = {
+    uOrig: { value: a.original },
+    uMask: { value: maskTex },
+    uSurround: { value: a.original },
+    uHasSurround: { value: 0 },
+    uRect: { value: new THREE.Vector4(...SURROUND_RECT) },
+    uEye: { value: new THREE.Vector3(0, EYE, 0) },
+    uTan: { value: new THREE.Vector2(tanV * a.size.aspect, tanV) },
+    uPitch: { value: new THREE.Vector2(Math.cos(PITCH * DEG), Math.sin(PITCH * DEG)) },
+    uHorizon: { value: HORIZON },
+    uZenith: { value: srgb('#5a7a9b') },
+    uMid: { value: srgb('#8ba2b8') },
+    uLow: { value: srgb('#c8c6bd') },
+    uCream: { value: srgb('#e7e0d1') },
+    uShade: { value: srgb('#a5a29d') },
+    uWarm: { value: srgb('#c9b6a2') },
+    uTrees: { value: srgb('#5e6238') },
+    uTreesLit: { value: srgb('#8a8450') },
+  };
   const mat = new THREE.ShaderMaterial({
-    uniforms: { uSky: { value: tex } },
+    uniforms,
     vertexShader: /* glsl */ `
-      varying vec2 vUv;
+      varying vec3 vW;
       void main() {
-        vUv = uv;
-        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        vec4 w = modelMatrix * vec4(position, 1.0);
+        vW = w.xyz;
+        gl_Position = projectionMatrix * viewMatrix * w;
       }`,
     fragmentShader: /* glsl */ `
-      uniform sampler2D uSky;
-      varying vec2 vUv;
+      uniform sampler2D uOrig;
+      uniform sampler2D uMask;
+      uniform sampler2D uSurround;
+      uniform float uHasSurround;
+      uniform vec4 uRect;
+      uniform vec3 uEye;
+      uniform vec2 uTan;
+      uniform vec2 uPitch;
+      uniform float uHorizon;
+      uniform vec3 uZenith, uMid, uLow, uCream, uShade, uWarm, uTrees, uTreesLit;
+      varying vec3 vW;
+
+      float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+      float vnoise(vec2 p) {
+        vec2 i = floor(p);
+        vec2 f = fract(p);
+        f = f * f * (3.0 - 2.0 * f);
+        return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
+      }
+      float fbm(vec2 p) {
+        float s = 0.0;
+        float a = 0.5;
+        for (int i = 0; i < 5; i++) {
+          s += a * vnoise(p);
+          p = p * 2.03 + vec2(17.3, 9.1);
+          a *= 0.5;
+        }
+        return s;
+      }
+      // broken-cloud summer sky in the painting's palette, a function of direction only
+      vec3 painted(float az, float el) {
+        vec3 air = mix(uLow, uMid, smoothstep(0.0, 0.2, el));
+        air = mix(air, uZenith, smoothstep(0.15, 0.95, el));
+        vec2 q = vec2(az * 3.2, el * 8.5 / (1.0 + el * 1.6));
+        float body = fbm(q + vec2(3.7, 1.9));
+        float cover = smoothstep(0.43, 0.66, body + 0.12 * (1.0 - smoothstep(0.0, 0.5, el)));
+        float lit = fbm(q * 2.1 + vec2(-0.25, 0.6) + 11.0);
+        vec3 cloud = mix(uShade, uCream, smoothstep(0.35, 0.7, lit + (body - 0.55)));
+        cloud = mix(cloud, uWarm, 0.35 * smoothstep(0.55, 0.3, lit) * smoothstep(0.35, 0.0, el));
+        vec3 col = mix(air, cloud, cover * 0.92);
+        col *= 0.96 + 0.08 * vnoise(vec2(az * 90.0, el * 140.0));
+        // low tree line of the close, standing on the horizon
+        float top = 0.008 + 0.013 * fbm(vec2(az * 26.0, 4.0)) + 0.004 * vnoise(vec2(az * 140.0, 1.0));
+        float tree = 1.0 - smoothstep(top * 0.75, top, el);
+        vec3 leaf = mix(uTrees, uTreesLit, vnoise(vec2(az * 60.0, el * 400.0)) * smoothstep(0.0, top, el));
+        return mix(col, mix(leaf, uLow, 0.28), tree);
+      }
       void main() {
-        float edge = smoothstep(0.0, 0.035, vUv.x) * smoothstep(0.0, 0.035, 1.0 - vUv.x) * smoothstep(0.0, 0.03, vUv.y);
-        gl_FragColor = vec4(texture2D(uSky, vec2(vUv.x, 1.0 - vUv.y)).rgb, edge);
+        vec3 d = normalize(vW - uEye);
+        float az = atan(d.x, -d.z);
+        float el = atan(d.y, length(d.xz));
+        float cz = d.y * uPitch.y - d.z * uPitch.x;
+        float cy = d.y * uPitch.x + d.z * uPitch.y;
+        float front = step(0.05, cz);
+        vec2 uv = vec2(0.5 + d.x / (max(cz, 0.05) * uTan.x) * 0.5, 0.5 - cy / (max(cz, 0.05) * uTan.y) * 0.5);
+
+        vec3 empty = painted(az, el);
+        if (uHasSurround > 0.5) {
+          vec2 s = uRect.xy + uv * (uRect.zw - uRect.xy);
+          float ws = front * smoothstep(0.0, 0.07, s.x) * smoothstep(0.0, 0.07, 1.0 - s.x) * smoothstep(0.0, 0.07, s.y) * step(s.y, 1.0);
+          empty = mix(empty, texture2D(uSurround, vec2(clamp(s.x, 0.0, 1.0), 1.0 - clamp(s.y, 0.0, 1.0))).rgb, ws);
+        }
+        // the painting's own open sky, exactly, wherever the painter saw sky
+        vec2 cuv = clamp(uv, 0.0, 1.0);
+        float inside = front * step(0.0, uv.x) * step(uv.x, 1.0) * step(0.0, uv.y) * step(uv.y, 1.0);
+        // at the easel nothing is masked: the dome is the painting. The mask comes in as the visitor
+        // walks off, when the trees and the church leave their painted places and stand on their own.
+        float away = smoothstep(0.6, 4.5, distance(cameraPosition.xz, uEye.xz));
+        // off the easel the canvas has no border either: its last tenth dissolves into the wider sky
+        float rim = smoothstep(0.0, 0.11, uv.x) * smoothstep(0.0, 0.11, 1.0 - uv.x) * smoothstep(0.0, 0.14, uv.y);
+        float open = inside * mix(1.0, rim, away) * (1.0 - away * texture2D(uMask, cuv).r);
+        vec3 col = mix(empty, texture2D(uOrig, vec2(cuv.x, 1.0 - cuv.y)).rgb, open);
+
+        float alpha = (1.0 - smoothstep(0.66, 1.08, abs(az))) * (1.0 - smoothstep(0.8, 1.22, el));
+        gl_FragColor = vec4(col, alpha);
         #include <colorspace_fragment>
       }`,
     transparent: true,
     depthWrite: false,
-    side: THREE.DoubleSide,
+    side: THREE.BackSide,
     fog: false,
   });
-  mat.addEventListener('dispose', () => tex.dispose());
+  mat.addEventListener('dispose', () => {
+    maskTex.dispose();
+    const s = uniforms.uSurround.value as THREE.Texture;
+    if (s !== a.original) s.dispose();
+  });
+
+  // the empty landscape plate, when the coordinator has delivered it
+  new THREE.TextureLoader().load(
+    artUrl('salisbury', 'surround.webp'),
+    (tex) => {
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.wrapS = tex.wrapT = THREE.ClampToEdgeWrapping;
+      uniforms.uSurround.value = tex;
+      uniforms.uHasSurround.value = 1;
+    },
+    undefined,
+    () => undefined,
+  );
+
+  // spherical patch round the easel: 66 degrees either side of the view, from just under the horizon to 72 degrees up
+  const R = 400;
+  const geo = new THREE.SphereGeometry(R, 72, 40, Math.PI * 1.5 - 66 * DEG, 132 * DEG, Math.PI * 0.5 - 72 * DEG, 73.5 * DEG);
   const mesh = new THREE.Mesh(geo, mat);
-  mesh.name = 'sky:behind-the-trees';
+  mesh.name = 'sky:dome';
+  mesh.position.set(0, EYE, 0);
   mesh.renderOrder = -1;
+  mesh.frustumCulled = false;
   a.scene.add(mesh);
-}
-
-/** pale horizon haze of the painting (sRGB bytes) */
-const HAZE = [196, 194, 190];
-
-function pingPong(i: number, len: number): number {
-  const m = i % (2 * len);
-  return m < len ? m : 2 * len - 1 - m;
 }

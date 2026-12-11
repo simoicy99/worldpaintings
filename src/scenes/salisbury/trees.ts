@@ -224,34 +224,70 @@ export function buildWillow(t: Tools, name: string, x: number, z: number, h: num
   a.block(x, z, 0.35);
 }
 
-/** One mesh of hanging willow fronds: each a swaying, tapering three-sided strand with leaf-toned vertices. */
+/**
+ * One mesh of hanging willow fronds: each a hair-thin withy that wanders as it falls,
+ * set with narrow pointed leaves that tip downwards at their own angle, length and tone.
+ */
 function fronds(t: Tools, name: string, strands: Array<[THREE.Vector3, number, number, number]>): THREE.Mesh {
   const pos: number[] = [];
   const col: number[] = [];
   const tones = WILLOW_LEAF.map((c) => new THREE.Color(c));
-  const SEG = 5;
-  for (const [from, low, r, id] of strands) {
-    const tone = tones[(id * 7) % tones.length];
-    const ring = (s: number): THREE.Vector3[] => {
-      const y = from.y + (low - from.y) * s;
-      const sway = 0.3 * Math.sin(s * 2.6 + id * 1.3) * s;
-      const rr = r * (1.2 - 0.95 * s) + 0.008;
-      return [0, 1, 2].map((j) => {
-        const th = id * 0.7 + (j * Math.PI * 2) / 3;
-        return new THREE.Vector3(from.x + sway + rr * Math.cos(th), y, from.z + sway * 0.6 * Math.cos(id) + rr * Math.sin(th));
-      });
+  const rnd = (i: number, k: number) => {
+    const s = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453;
+    return s - Math.floor(s);
+  };
+  const tri = (p: THREE.Vector3, q: THREE.Vector3, r: THREE.Vector3, c: THREE.Color, shade: number) => {
+    pos.push(p.x, p.y, p.z, q.x, q.y, q.z, r.x, r.y, r.z);
+    for (let j = 0; j < 3; j++) col.push(c.r * shade, c.g * shade, c.b * shade);
+  };
+  const SEG = 6;
+  const tmp = new THREE.Color();
+  for (const [from, low0, , id] of strands) {
+    // uneven lengths: some withies stop well short of the others
+    const low = from.y + (low0 - from.y) * (0.55 + 0.45 * rnd(id, 1));
+    const len = from.y - low;
+    if (len < 0.4) continue;
+    const ph = rnd(id, 2) * 6.28;
+    const amp = 0.18 + 0.3 * rnd(id, 3);
+    const dir = rnd(id, 4) * 6.28;
+    const at = (s: number) => {
+      const w = amp * (Math.sin(s * 2.4 + ph) - Math.sin(ph)) * s + 0.07 * Math.sin(s * 9 + ph * 3) * s;
+      const w2 = 0.5 * amp * (Math.cos(s * 3.1 + ph * 2) - Math.cos(ph * 2)) * s;
+      return new THREE.Vector3(from.x + Math.cos(dir) * w - Math.sin(dir) * w2, from.y - len * s, from.z + Math.sin(dir) * w + Math.cos(dir) * w2);
     };
+    const bark = tmp.set('#6b6a34').clone();
     for (let q = 0; q < SEG; q++) {
-      const a0 = ring(q / SEG);
-      const a1 = ring((q + 1) / SEG);
-      const shade = 0.62 + 0.38 * (1 - q / SEG) + 0.1 * Math.sin(id * 5.1 + q);
-      for (let j = 0; j < 3; j++) {
-        const k = (j + 1) % 3;
-        for (const p of [a0[j], a1[j], a0[k], a0[k], a1[j], a1[k]]) {
-          pos.push(p.x, p.y, p.z);
-          col.push(tone.r * shade, tone.g * shade, tone.b * shade);
-        }
-      }
+      const p0 = at(q / SEG);
+      const p1 = at((q + 1) / SEG);
+      const w = 0.016 * (1 - (0.8 * q) / SEG);
+      const ox = Math.cos(dir + 1.3) * w;
+      const oz = Math.sin(dir + 1.3) * w;
+      const a0 = new THREE.Vector3(p0.x - ox, p0.y, p0.z - oz);
+      const b0 = new THREE.Vector3(p0.x + ox, p0.y, p0.z + oz);
+      const a1 = new THREE.Vector3(p1.x - ox * 0.8, p1.y, p1.z - oz * 0.8);
+      const b1 = new THREE.Vector3(p1.x + ox * 0.8, p1.y, p1.z + oz * 0.8);
+      tri(a0, a1, b0, bark, 0.8);
+      tri(b0, a1, b1, bark, 0.8);
+    }
+    const count = Math.max(5, Math.round(len * (3.2 + 2.2 * rnd(id, 5))));
+    for (let k = 0; k < count; k++) {
+      const s = Math.min(1, 0.06 + (0.94 * (k + rnd(id, 10 + k) * 0.9)) / count);
+      const root = at(s);
+      const yaw = dir + k * 2.4 + (rnd(id, 40 + k) - 0.5) * 1.6;
+      const droop = 0.45 + 0.5 * rnd(id, 70 + k); // radians away from straight down
+      const L = (0.2 + 0.2 * rnd(id, 100 + k)) * (1 - 0.3 * s);
+      const wd = L * (0.13 + 0.07 * rnd(id, 130 + k));
+      const out = new THREE.Vector3(Math.cos(yaw) * Math.sin(droop), -Math.cos(droop), Math.sin(yaw) * Math.sin(droop));
+      const side = new THREE.Vector3(-Math.sin(yaw), 0.25 * (rnd(id, 160 + k) - 0.5), Math.cos(yaw));
+      const tip = root.clone().addScaledVector(out, L);
+      // slight bow so the blade is not a flat chip
+      const mid = root.clone().addScaledVector(out, L * 0.42).add(new THREE.Vector3(Math.cos(yaw) * 0.03, 0.012, Math.sin(yaw) * 0.03));
+      const l = mid.clone().addScaledVector(side, wd);
+      const r = mid.clone().addScaledVector(side, -wd);
+      const pick = Math.min(tones.length - 1, Math.floor(rnd(id, 190 + k) * tones.length * (0.55 + 0.45 * (1 - s)) + rnd(id, 6) * 1.2));
+      const shade = 0.66 + 0.3 * (1 - s) + 0.18 * (rnd(id, 220 + k) - 0.5);
+      tri(root, l, tip, tones[pick], shade);
+      tri(root, tip, r, tones[pick], shade * 0.9);
     }
   }
   const geo = new THREE.BufferGeometry();
@@ -260,8 +296,13 @@ function fronds(t: Tools, name: string, strands: Array<[THREE.Vector3, number, n
   geo.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array((pos.length / 3) * 2), 2));
   geo.computeVertexNormals();
   geo.computeBoundingSphere();
-  const m = new THREE.Mesh(geo, t.leafMaterial);
+  if (!frondMaterial) {
+    frondMaterial = t.leafMaterial.clone();
+    frondMaterial.side = THREE.DoubleSide;
+  }
+  const m = new THREE.Mesh(geo, frondMaterial);
   m.name = name;
   m.castShadow = true;
   return m;
 }
+let frondMaterial: THREE.MeshStandardMaterial | null = null;

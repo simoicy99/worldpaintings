@@ -167,8 +167,14 @@ export function strip(spine: Spine[], aspect: number): UV[] {
  * modelled nave itself shows as soon as the visitor steps aside.
  */
 export const CATHEDRAL_WEST: UV[] = [
-  ...CATHEDRAL.slice(0, 11),
-  [0.378, 0.606], [0.374, 0.62], [0.364, 0.66], [0.35, 0.7], [0.337, 0.73], [0.326, 0.766],
+  [0.308, 0.672],
+  ...CATHEDRAL.slice(1, 11),
+  [0.378, 0.606], [0.374, 0.62], [0.366, 0.652], [0.352, 0.648], [0.337, 0.652], [0.333, 0.668], [0.318, 0.664],
+];
+/** the russet thicket that hides the foot of the west front; it stands in the meadow, well short of the church */
+export const WEST_THICKET: UV[] = [
+  [0.308, 0.766], [0.308, 0.672], [0.318, 0.664], [0.333, 0.668], [0.337, 0.652], [0.352, 0.648], [0.366, 0.652],
+  [0.364, 0.66], [0.35, 0.7], [0.337, 0.73], [0.326, 0.766],
 ];
 export const CATHEDRAL_EAST: UV[] = [
   [0.384, 0.766], [0.39, 0.74], [0.396, 0.727], [0.412, 0.727], [0.43, 0.717], [0.455, 0.707], [0.48, 0.699],

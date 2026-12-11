@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { CATHEDRAL_EAST, CATHEDRAL_WEST, GARDEN_WALL } from './trace';
+import { CATHEDRAL_EAST, CATHEDRAL_WEST, GARDEN_WALL, WEST_THICKET } from './trace';
 import type { Tools } from './tools';
 
 const STONE = '#bcab8a';
@@ -29,6 +29,11 @@ export function buildCathedral(t: Tools): void {
 
   g.add(a.relief({ name: 'cathedral:south-face-west', outline: CATHEDRAL_WEST, depth: FACE, thickness: 2, color: STONE, shape: 'hard', base: false }));
   g.add(a.relief({ name: 'cathedral:south-face', outline: CATHEDRAL_EAST, depth: FACE, thickness: 2, color: STONE, shape: 'hard', base: false }));
+  a.relief({ name: 'meadow:west-thicket', outline: WEST_THICKET, depth: 120, thickness: 5, color: '#6a5a34', shape: 'foliage', relief: 0.3 });
+  // its body: russet leaf masses close behind the painted face, hidden from the easel, so that from the stream it is a bush and not a card
+  const RUSSET = ['#4f4526', '#6a5a34', '#84703c', '#9a8a50'];
+  t.leaves('meadow:west-thicket:body', P(0.335, 0.722, 124.5), [3.0, 4.1, 3.2], RUSSET);
+  t.leaves('meadow:west-thicket:foot', P(0.33, 0.748, 123.5), [3.2, 2.2, 3.4], RUSSET);
   const wall = a.relief({ name: 'cathedral:garden-wall', outline: GARDEN_WALL, depth: 215, thickness: 1.2, color: '#b3a27e', shape: 'hard', base: false });
   g.add(wall);
   // coping and three piers along the garden wall, behind its painted face
