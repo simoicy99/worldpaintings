@@ -2,7 +2,7 @@
   "worlds": [
     {
       "id": "villeneuve-bridge",
-      "revision": "812159301ab5f52c965e4ed98326826fdc3e68c6",
+      "revision": "1f799ba738adb06a5d3ffcc5d6b3bb2f900b7b04",
       "status": "passed",
       "sky_mode": "outdoor",
       "issues": [],
@@ -146,16 +146,16 @@
       "routes": [
         {
           "purpose": "Down the grass bank on the worn track to the water's edge below the abutment, for the pier, the pylon and the rowing party seen from river level with the near span overhead.",
-          "input": "Real input from villeneuve-bridge.json: R reset, then walk to (-3.2, -5.5) by W holds and Q/E turns; walk to (-6.2, -9.5) by W holds and Q/E turns; walk to (-8.6, -14.6) by W holds and Q/E turns; face (-10.6, 3, -31.5) by mouse drag; stop 500 ms; snapshot strand-view; stop 300 ms",
+          "input": "Real input from villeneuve-bridge.json: R reset, then walk to (-3.2, -5.5) by W holds and stage-drag turns; walk to (-6.2, -9.5) by W holds and stage-drag turns; walk to (-8.6, -14.6) by W holds and stage-drag turns; face (-10.6, 3, -31.5) by mouse drag; stop 500 ms; snapshot strand-view; stop 300 ms",
           "start": [
             0,
             1.6,
             0
           ],
           "end": [
-            -8.6651,
-            -0.4457,
-            -14.5019
+            -8.5476,
+            -0.5635,
+            -14.4896
           ],
           "file": "capture/route-1-strand.jpg",
           "inspected": true,
@@ -164,16 +164,16 @@
         },
         {
           "purpose": "Left along the bank and up the 26 stone steps on the river side of the abutment to the landing and through the parapet onto the road between the near pylons, 4.8 m above the towpath, looking along the deck through the cables to the pier portal.",
-          "input": "Real input from villeneuve-bridge.json: R reset, then walk to (-6.5, -3) by W holds and Q/E turns; walk to (-12.6, -7.6) by W holds and Q/E turns; walk to (-13.45, -9.4) by W holds and Q/E turns; walk to (-12, -17.9) by W holds and Q/E turns; walk to (-13.6, -18.5) by W holds and Q/E turns; face (-13.1, 9, -31.5) by mouse drag; stop 500 ms; snapshot bridge-head-view; stop 300 ms",
+          "input": "Real input from villeneuve-bridge.json: R reset, then walk to (-6.5, -3) by W holds and stage-drag turns; walk to (-12.6, -7.6) by W holds and stage-drag turns; walk to (-13.45, -9.4) by W holds and stage-drag turns; walk to (-12, -17.9) by W holds and stage-drag turns; walk to (-13.6, -18.5) by W holds and stage-drag turns; face (-13.1, 9, -31.5) by mouse drag; stop 500 ms; snapshot bridge-head-view; stop 300 ms",
           "start": [
             0,
             1.6,
             0
           ],
           "end": [
-            -13.5036,
-            6.3891,
-            -18.4775
+            -13.4948,
+            6.3881,
+            -18.4526
           ],
           "file": "capture/route-2-bridge-head.jpg",
           "inspected": true,
@@ -200,11 +200,11 @@
         },
         "runtime": {
           "passed": true,
-          "note": "Finite geometry: 836 geometries (1918 drawable, 138 materials), no invalid or non-finite transforms, 1071 standable samples within 8 m, start standable. route-1-strand ended 0.12 m from its target after 16.89 m (path 16.93 m), route-2-bridge-head ended 0.10 m from its target after 22.89 m (path 26.88 m). Frame rate on the walks: 60 fps; 60 fps; long frames [1, 0]. No browser errors and no capture failures; 142 of 144 frames in the together window held two touch contacts (pointer ids [4, 5], touch)."
+          "note": "Finite geometry: 836 geometries (1918 drawable, 138 materials), no invalid or non-finite transforms, 1071 standable samples within 8 m, start standable. route-1-strand ended 0.12 m from its target after 16.82 m (path 16.88 m), route-2-bridge-head ended 0.12 m from its target after 22.86 m (path 26.86 m). Frame rate on the walks: 60 fps; 60 fps; long frames [0, 0]. No browser errors and no capture failures; 143 of 145 frames in the together window held two touch contacts (pointer ids [4, 5], touch)."
         },
         "mobile": {
           "passed": true,
-          "note": "The pad advanced toward the pier while keeping the original and Jump within reach. A drag looked upriver at the far pier and boats; simultaneous movement and turning carried the bridge across the screen. Compare and Reset restored the opening composition. The recorded touches changed the view (mean grey difference from the initial shot: joystick 12.24, drag 23.20, together 16.13, reset 0.11), and 142 of 144 frames in the together window held two touch contacts (pointer ids [4, 5], touch).",
+          "note": "In portrait the bridge spans from the left across the bank. Walking brings the pier forward, dragging opens the river beside it, and both touches together move along the strand. Compare and Original open, and reset returns to the full bridge. The recorded touches changed the view (mean grey difference from the initial shot: joystick 12.35, drag 24.15, together 16.75, reset 0.12), and 143 of 145 frames in the together window held two touch contacts (pointer ids [4, 5], touch).",
           "file": "capture/mobile-emulated-initial.jpg",
           "viewport": [
             390,

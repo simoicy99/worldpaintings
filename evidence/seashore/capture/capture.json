@@ -1,0 +1,3716 @@
+{
+  "tool": "tools/capture/capture.py",
+  "warning": "Raw capture record. Nothing here is a visual judgment; inspect every image and video.",
+  "started": "2026-12-11T05:53:39+00:00",
+  "world": "seashore",
+  "sky_mode": "outdoor",
+  "plan_file": "tools/capture/seashore.json",
+  "plan_sha256": "0991825530579406835487656077370b32b5d39c64d39ec66912701a329a4bbd",
+  "painting": {
+    "original": "public/art/seashore/original.jpg",
+    "size": [
+      1305,
+      1650
+    ],
+    "aspect": 0.79091,
+    "orientation": "portrait",
+    "source_json": "references/seashore/source.json",
+    "mismatches": [],
+    "caption": "Auguste Renoir, By the Seashore (1883). The Metropolitan Museum of Art, 29.100.125."
+  },
+  "viewport": {
+    "size_spec": "long:1100",
+    "css": [
+      870,
+      1100
+    ],
+    "aspect": 0.79091,
+    "aspect_error_vs_painting": 0.0
+  },
+  "served": {
+    "dist": "dist",
+    "url": "http://127.0.0.1:56507/",
+    "mode": "local-dist",
+    "index_sha256": "dd28a5861977732778684d75cbda874c089da290c430c6bfe65bf2d6d3f78094",
+    "note": "Local uncompressed static server (no gzip/brotli); GitHub Pages compresses text."
+  },
+  "urls": {
+    "public": "http://127.0.0.1:56507/?world=seashore",
+    "diagnostic": "http://127.0.0.1:56507/?world=seashore&review=1"
+  },
+  "git": {
+    "head": "a77e3cfc6f2217e7e2b82fab1ab9731d0fec0567",
+    "dirty_paths": 0,
+    "describe": "a77e3cf"
+  },
+  "environment": {
+    "browser": "chrome",
+    "browser_version": "159.0.8154.58",
+    "headless": true,
+    "playwright": "1.65.3",
+    "python": "3.12.14",
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "chrome_flags": [
+      "--disable-background-timer-throttling",
+      "--disable-backgrounding-occluded-windows",
+      "--disable-renderer-backgrounding"
+    ],
+    "gpu": {
+      "vendor": "Google Inc. (Apple)",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+  },
+  "cold_load": {
+    "context": "fresh browser context (empty cache), desktop diagnostic page at the painting aspect",
+    "ready_seconds_wall": 3.52,
+    "viewer_load_ms": 3398,
+    "resource_timing_same_origin": {
+      "count": 19,
+      "transfer_bytes": 2979302,
+      "navigation": {
+        "transferSize": 8511,
+        "encodedBodySize": 8211,
+        "domContentLoadedMs": 27,
+        "loadMs": 35
+      },
+      "resources": [
+        {
+          "name": "http://127.0.0.1:56507/fonts/baskervville-latin-400.woff2",
+          "type": "link",
+          "transferSize": 19052,
+          "encodedBodySize": 18752,
+          "decodedBodySize": 18752,
+          "durationMs": 5
+        },
+        {
+          "name": "http://127.0.0.1:56507/assets/index-YzDfVC29.css",
+          "type": "link",
+          "transferSize": 19691,
+          "encodedBodySize": 19391,
+          "decodedBodySize": 19391,
+          "durationMs": 5
+        },
+        {
+          "name": "http://127.0.0.1:56507/assets/index-CvtfavfV.js",
+          "type": "script",
+          "transferSize": 38458,
+          "encodedBodySize": 38158,
+          "decodedBodySize": 38158,
+          "durationMs": 6
+        },
+        {
+          "name": "http://127.0.0.1:56507/assets/viewer-BC9y7VBe.js",
+          "type": "script",
+          "transferSize": 373199,
+          "encodedBodySize": 372899,
+          "decodedBodySize": 372899,
+          "durationMs": 4
+        },
+        {
+          "name": "http://127.0.0.1:56507/assets/three.core-FU23J_Zk.js",
+          "type": "script",
+          "transferSize": 237162,
+          "encodedBodySize": 236862,
+          "decodedBodySize": 236862,
+          "durationMs": 4
+        },
+        {
+          "name": "http://127.0.0.1:56507/art/paris/thumb.webp",
+          "type": "img",
+          "transferSize": 58860,
+          "encodedBodySize": 58560,
+          "decodedBodySize": 58560,
+          "durationMs": 5
+        },
+        {
+          "name": "http://127.0.0.1:56507/art/vermeer/thumb.webp",
+          "type": "img",
+          "transferSize": 61006,
+          "encodedBodySize": 60706,
+          "decodedBodySize": 60706,
+          "durationMs": 3
+        },
+        {
+          "name": "http://127.0.0.1:56507/art/bedroom/thumb.webp",
+          "type": "img",
+          "transferSize": 97490,
+          "encodedBodySize": 97190,
+          "decodedBodySize": 97190,
+          "durationMs": 4
+        },
+        {
+          "name": "http://127.0.0.1:56507/art/seashore/thumb.webp",
+          "type": "img",
+          "transferSize": 63330,
+          "encodedBodySize": 63030,
+          "decodedBodySize": 63030,
+          "durationMs": 7
+        },
+        {
+          "name": "http://127.0.0.1:56507/art/seashore/original.jpg",
+          "type": "img",
+          "transferSize": 1048468,
+          "encodedBodySize": 1048168,
+          "decodedBodySize": 1048168,
+          "durationMs": 7
+        },
+        {
+          "name": "http://127.0.0.1:56507/assets/review-CEorfTRw.js",
+          "type": "script",
+          "transferSize": 813,
+          "encodedBodySize": 513,
+          "decodedBodySize": 513,
+          "durationMs": 6
+        },
+        {
+          "name": "http://127.0.0.1:56507/assets/seashore-DdimmqXj.js",
+          "type": "script",
+          "transferSize": 41755,
+          "encodedBodySize": 41455,
+          "decodedBodySize": 41455,
+          "durationMs": 1
+        },
+        {
+          "name": "http://127.0.0.1:56507/assets/atelier-DuKRvZ7i.js",
+          "type": "script",
+          "transferSize": 86270,
+          "encodedBodySize": 85970,
+          "decodedBodySize": 85970,
+          "durationMs": 1
+        },
+        {
+          "name": "http://127.0.0.1:56507/favicon.svg",
+          "type": "other",
+          "transferSize": 649,
+          "encodedBodySize": 349,
+          "decodedBodySize": 349,
+          "durationMs": 2
+        },
+        {
+          "name": "http://127.0.0.1:56507/art/seashore/surround.webp",
+          "type": "img",
+          "transferSize": 369162,
+          "encodedBodySize": 368862,
+          "decodedBodySize": 368862,
+          "durationMs": 3
+        },
+        {
+          "name": "http://127.0.0.1:56507/art/seashore/back.webp",
+          "type": "img",
+          "transferSize": 155804,
+          "encodedBodySize": 155504,
+          "decodedBodySize": 155504,
+          "durationMs": 3
+        },
+        {
+          "name": "http://127.0.0.1:56507/art/seashore/right.webp",
+          "type": "img",
+          "transferSize": 144870,
+          "encodedBodySize": 144570,
+          "decodedBodySize": 144570,
+          "durationMs": 3
+        },
+        {
+          "name": "http://127.0.0.1:56507/art/seashore/left.webp",
+          "type": "img",
+          "transferSize": 154752,
+          "encodedBodySize": 154452,
+          "decodedBodySize": 154452,
+          "durationMs": 3
+        }
+      ]
+    },
+    "cross_origin_requests": [],
+    "server_bytes_total": 2973602,
+    "server_requests": [
+      {
+        "path": "/?world=seashore&review=1",
+        "status": 200,
+        "bytes": 8211
+      },
+      {
+        "path": "/fonts/baskervville-latin-400.woff2",
+        "status": 200,
+        "bytes": 18752
+      },
+      {
+        "path": "/assets/index-YzDfVC29.css",
+        "status": 200,
+        "bytes": 19391
+      },
+      {
+        "path": "/assets/index-CvtfavfV.js",
+        "status": 200,
+        "bytes": 38158
+      },
+      {
+        "path": "/art/vermeer/thumb.webp",
+        "status": 200,
+        "bytes": 60706
+      },
+      {
+        "path": "/assets/three.core-FU23J_Zk.js",
+        "status": 200,
+        "bytes": 236862
+      },
+      {
+        "path": "/assets/viewer-BC9y7VBe.js",
+        "status": 200,
+        "bytes": 372899
+      },
+      {
+        "path": "/art/bedroom/thumb.webp",
+        "status": 200,
+        "bytes": 97190
+      },
+      {
+        "path": "/art/paris/thumb.webp",
+        "status": 200,
+        "bytes": 58560
+      },
+      {
+        "path": "/assets/review-CEorfTRw.js",
+        "status": 200,
+        "bytes": 513
+      },
+      {
+        "path": "/art/seashore/thumb.webp",
+        "status": 200,
+        "bytes": 63030
+      },
+      {
+        "path": "/art/seashore/original.jpg",
+        "status": 200,
+        "bytes": 1048168
+      },
+      {
+        "path": "/assets/seashore-DdimmqXj.js",
+        "status": 200,
+        "bytes": 41455
+      },
+      {
+        "path": "/assets/atelier-DuKRvZ7i.js",
+        "status": 200,
+        "bytes": 85970
+      },
+      {
+        "path": "/favicon.svg",
+        "status": 200,
+        "bytes": 349
+      },
+      {
+        "path": "/art/seashore/back.webp",
+        "status": 200,
+        "bytes": 155504
+      },
+      {
+        "path": "/art/seashore/surround.webp",
+        "status": 200,
+        "bytes": 368862
+      },
+      {
+        "path": "/art/seashore/left.webp",
+        "status": 200,
+        "bytes": 154452
+      },
+      {
+        "path": "/art/seashore/right.webp",
+        "status": 200,
+        "bytes": 144570
+      }
+    ]
+  },
+  "identity": {
+    "checked": true,
+    "anchor_ids": [
+      "chair-rail",
+      "eye",
+      "hand",
+      "hat",
+      "sail"
+    ],
+    "landmark_names": [
+      "chair-rail",
+      "eye",
+      "hand",
+      "hat",
+      "sail"
+    ],
+    "shared": [
+      "chair-rail",
+      "eye",
+      "hand",
+      "hat",
+      "sail"
+    ],
+    "start_aspect": 0.7909090909090909,
+    "start_aspect_vs_painting": -0.0
+  },
+  "page_overlays_diagnostic": [
+    {
+      "selector": ".hud",
+      "present": true,
+      "shown": true,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        870,
+        1100
+      ]
+    },
+    {
+      "selector": "#stage-status",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#stage-poster",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": ".stage-poster",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#source",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#joystick",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#controls-help",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#open-compare",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "[data-reset]",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "dialog[open]",
+      "present": false
+    }
+  ],
+  "clean_capture": {
+    "method": "WebGL canvas read in the same task as an in-place re-render (setLook with the pose just read, which rounds yaw/pitch to 0.001 degree); no screenshot of the page",
+    "why": "page overlays (HUD, pad, caption, original thumbnail) cannot appear in these images",
+    "viewport_css": [
+      870,
+      1100
+    ],
+    "device_pixel_ratio": 1
+  },
+  "start_reading": {
+    "status": "ready",
+    "error": null,
+    "position": [
+      0,
+      1.3,
+      0
+    ],
+    "yaw": 0,
+    "pitch": -13.4,
+    "fov": 44,
+    "eyeHeight": 1.3,
+    "ground": {
+      "y": 0,
+      "canStand": true
+    },
+    "jump": {
+      "grounded": true,
+      "offset": 0,
+      "velocity": 0,
+      "apex": 0.6,
+      "jumps": 0,
+      "headroom": null
+    },
+    "start": {
+      "position": [
+        0,
+        1.3,
+        0
+      ],
+      "yaw": 0,
+      "pitch": -13.4,
+      "fov": 44,
+      "aspect": 0.7909090909090909
+    },
+    "canvas": {
+      "cssWidth": 870,
+      "cssHeight": 1100,
+      "pixelWidth": 870,
+      "pixelHeight": 1100,
+      "pixelRatio": 1,
+      "aspect": 0.7909
+    },
+    "landmarks": [
+      {
+        "name": "hat",
+        "world": [
+          -0.0563,
+          1.306,
+          -1.525
+        ],
+        "uv": [
+          0.4406,
+          0.2
+        ],
+        "frameUv": [
+          0.4406,
+          0.2
+        ],
+        "inFront": true,
+        "onCanvas": true
+      },
+      {
+        "name": "eye",
+        "world": [
+          -0.0958,
+          1.127,
+          -1.5109
+        ],
+        "uv": [
+          0.4008,
+          0.3509
+        ],
+        "frameUv": [
+          0.4008,
+          0.3509
+        ],
+        "inFront": true,
+        "onCanvas": true
+      },
+      {
+        "name": "hand",
+        "world": [
+          0.2533,
+          0.6021,
+          -1.5404
+        ],
+        "uv": [
+          0.7387,
+          0.74
+        ],
+        "frameUv": [
+          0.7387,
+          0.74
+        ],
+        "inFront": true,
+        "onCanvas": true
+      },
+      {
+        "name": "chair-rail",
+        "world": [
+          -0.1784,
+          0.7088,
+          -1.2966
+        ],
+        "uv": [
+          0.3004,
+          0.743
+        ],
+        "frameUv": [
+          0.3004,
+          0.743
+        ],
+        "inFront": true,
+        "onCanvas": true
+      },
+      {
+        "name": "sail",
+        "world": [
+          89.2075,
+          0.2339,
+          -421.0166
+        ],
+        "uv": [
+          0.8406,
+          0.2085
+        ],
+        "frameUv": [
+          0.8406,
+          0.2085
+        ],
+        "inFront": true,
+        "onCanvas": true
+      }
+    ],
+    "renderer": {
+      "drawCalls": 141,
+      "trianglesDrawn": 535988,
+      "geometries": 96,
+      "textures": 11,
+      "programs": 8
+    },
+    "scene": {
+      "objects": 129,
+      "meshes": 98,
+      "instancedMeshes": 0,
+      "triangles": 371578,
+      "materials": 12,
+      "textures": 7,
+      "lights": {
+        "HemisphereLight": 1,
+        "DirectionalLight": 1
+      },
+      "shadowCastingLights": 1,
+      "shadowCastingMeshes": 75,
+      "fog": {
+        "type": "Fog",
+        "color": "#cfd0d4",
+        "near": 40,
+        "far": 1980.0000000000002
+      },
+      "background": "#cfd0d4",
+      "bounds": {
+        "min": [
+          -900,
+          -3.774,
+          -900
+        ],
+        "max": [
+          900,
+          643.873,
+          900
+        ]
+      }
+    },
+    "frames": {
+      "frames": 50,
+      "sampleSize": 49,
+      "fps": 60,
+      "intervalMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.7,
+        "max": 16.8
+      },
+      "renderCpuMs": {
+        "mean": 0.4,
+        "p50": 0.4,
+        "p95": 0.8,
+        "max": 1
+      },
+      "longFrames": 0
+    },
+    "loadMs": 3398
+  },
+  "directions": {
+    "front": {
+      "file": "dir-front.jpg",
+      "pixels": [
+        870,
+        1100
+      ],
+      "bytes": 232440,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": 0.0,
+      "requested": {
+        "yaw": 0,
+        "pitch": -13.4
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.3,
+          0
+        ],
+        "yaw": 0,
+        "pitch": -13.4,
+        "fov": 44,
+        "eyeHeight": 1.3,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        870,
+        1100
+      ],
+      "renderer": {
+        "drawCalls": 141,
+        "trianglesDrawn": 535988,
+        "geometries": 96,
+        "textures": 11,
+        "programs": 8
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.3,
+          0
+        ],
+        "yaw": 0,
+        "pitch": -13.4,
+        "fov": 44,
+        "eyeHeight": 1.3,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.3,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -13.4,
+          "fov": 44,
+          "aspect": 0.7909090909090909
+        },
+        "canvas": {
+          "cssWidth": 870,
+          "cssHeight": 1100,
+          "pixelWidth": 870,
+          "pixelHeight": 1100,
+          "pixelRatio": 1,
+          "aspect": 0.7909
+        },
+        "landmarks": [
+          {
+            "name": "hat",
+            "world": [
+              -0.0563,
+              1.306,
+              -1.525
+            ],
+            "uv": [
+              0.4406,
+              0.2
+            ],
+            "frameUv": [
+              0.4406,
+              0.2
+            ],
+            "inFront": true,
+            "onCanvas": true
+          },
+          {
+            "name": "eye",
+            "world": [
+              -0.0958,
+              1.127,
+              -1.5109
+            ],
+            "uv": [
+              0.4008,
+              0.3509
+            ],
+            "frameUv": [
+              0.4008,
+              0.3509
+            ],
+            "inFront": true,
+            "onCanvas": true
+          },
+          {
+            "name": "hand",
+            "world": [
+              0.2533,
+              0.6021,
+              -1.5404
+            ],
+            "uv": [
+              0.7387,
+              0.74
+            ],
+            "frameUv": [
+              0.7387,
+              0.74
+            ],
+            "inFront": true,
+            "onCanvas": true
+          },
+          {
+            "name": "chair-rail",
+            "world": [
+              -0.1784,
+              0.7088,
+              -1.2966
+            ],
+            "uv": [
+              0.3004,
+              0.743
+            ],
+            "frameUv": [
+              0.3004,
+              0.743
+            ],
+            "inFront": true,
+            "onCanvas": true
+          },
+          {
+            "name": "sail",
+            "world": [
+              89.2075,
+              0.2339,
+              -421.0166
+            ],
+            "uv": [
+              0.8406,
+              0.2085
+            ],
+            "frameUv": [
+              0.8406,
+              0.2085
+            ],
+            "inFront": true,
+            "onCanvas": true
+          }
+        ],
+        "renderer": {
+          "drawCalls": 141,
+          "trianglesDrawn": 535988,
+          "geometries": 96,
+          "textures": 11,
+          "programs": 8
+        },
+        "scene": {
+          "objects": 129,
+          "meshes": 98,
+          "instancedMeshes": 0,
+          "triangles": 371578,
+          "materials": 12,
+          "textures": 7,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 75,
+          "fog": {
+            "type": "Fog",
+            "color": "#cfd0d4",
+            "near": 40,
+            "far": 1980.0000000000002
+          },
+          "background": "#cfd0d4",
+          "bounds": {
+            "min": [
+              -900,
+              -3.774,
+              -900
+            ],
+            "max": [
+              900,
+              643.873,
+              900
+            ]
+          }
+        },
+        "frames": {
+          "frames": 68,
+          "sampleSize": 67,
+          "fps": 60,
+          "intervalMs": {
+            "mean": 16.67,
+            "p50": 16.7,
+            "p95": 16.7,
+            "max": 16.8
+          },
+          "renderCpuMs": {
+            "mean": 0.39,
+            "p50": 0.4,
+            "p95": 0.7,
+            "max": 1
+          },
+          "longFrames": 0
+        },
+        "loadMs": 3398
+      }
+    },
+    "left": {
+      "file": "dir-left.jpg",
+      "pixels": [
+        870,
+        1100
+      ],
+      "bytes": 171730,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": 0.0,
+      "requested": {
+        "yaw": 90,
+        "pitch": -13.4
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.3,
+          0
+        ],
+        "yaw": 90,
+        "pitch": -13.4,
+        "fov": 44,
+        "eyeHeight": 1.3,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        870,
+        1100
+      ],
+      "renderer": {
+        "drawCalls": 92,
+        "trianglesDrawn": 373750,
+        "geometries": 96,
+        "textures": 11,
+        "programs": 8
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.3,
+          0
+        ],
+        "yaw": 90,
+        "pitch": -13.4,
+        "fov": 44,
+        "eyeHeight": 1.3,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.3,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -13.4,
+          "fov": 44,
+          "aspect": 0.7909090909090909
+        },
+        "canvas": {
+          "cssWidth": 870,
+          "cssHeight": 1100,
+          "pixelWidth": 870,
+          "pixelHeight": 1100,
+          "pixelRatio": 1,
+          "aspect": 0.7909
+        },
+        "landmarks": [
+          {
+            "name": "hat",
+            "world": [
+              -0.0563,
+              1.306,
+              -1.525
+            ],
+            "uv": [
+              45.2501,
+              0.0613
+            ],
+            "frameUv": [
+              45.2501,
+              0.0613
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "eye",
+            "world": [
+              -0.0958,
+              1.127,
+              -1.5109
+            ],
+            "uv": [
+              18.2445,
+              1.8567
+            ],
+            "frameUv": [
+              18.2445,
+              1.8567
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "hand",
+            "world": [
+              0.2533,
+              0.6021,
+              -1.5404
+            ],
+            "uv": [
+              -27.9831,
+              -10.2877
+            ],
+            "frameUv": [
+              -27.9831,
+              -10.2877
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "chair-rail",
+            "world": [
+              -0.1784,
+              0.7088,
+              -1.2966
+            ],
+            "uv": [
+              7.0332,
+              2.6271
+            ],
+            "frameUv": [
+              7.0332,
+              2.6271
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "sail",
+            "world": [
+              89.2075,
+              0.2339,
+              -421.0166
+            ],
+            "uv": [
+              -7.113,
+              0.1895
+            ],
+            "frameUv": [
+              -7.113,
+              0.1895
+            ],
+            "inFront": false,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 92,
+          "trianglesDrawn": 373750,
+          "geometries": 96,
+          "textures": 11,
+          "programs": 8
+        },
+        "scene": {
+          "objects": 129,
+          "meshes": 98,
+          "instancedMeshes": 0,
+          "triangles": 371578,
+          "materials": 12,
+          "textures": 7,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 75,
+          "fog": {
+            "type": "Fog",
+            "color": "#cfd0d4",
+            "near": 40,
+            "far": 1980.0000000000002
+          },
+          "background": "#cfd0d4",
+          "bounds": {
+            "min": [
+              -900,
+              -3.774,
+              -900
+            ],
+            "max": [
+              900,
+              643.873,
+              900
+            ]
+          }
+        },
+        "frames": {
+          "frames": 91,
+          "sampleSize": 90,
+          "fps": 59.3,
+          "intervalMs": {
+            "mean": 16.85,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 33.3
+          },
+          "renderCpuMs": {
+            "mean": 0.37,
+            "p50": 0.4,
+            "p95": 0.5,
+            "max": 1
+          },
+          "longFrames": 0
+        },
+        "loadMs": 3398
+      }
+    },
+    "right": {
+      "file": "dir-right.jpg",
+      "pixels": [
+        870,
+        1100
+      ],
+      "bytes": 179796,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": 0.0,
+      "requested": {
+        "yaw": -90,
+        "pitch": -13.4
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.3,
+          0
+        ],
+        "yaw": -90,
+        "pitch": -13.4,
+        "fov": 44,
+        "eyeHeight": 1.3,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        870,
+        1100
+      ],
+      "renderer": {
+        "drawCalls": 95,
+        "trianglesDrawn": 378540,
+        "geometries": 96,
+        "textures": 11,
+        "programs": 8
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.3,
+          0
+        ],
+        "yaw": -90,
+        "pitch": -13.4,
+        "fov": 44,
+        "eyeHeight": 1.3,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.3,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -13.4,
+          "fov": 44,
+          "aspect": 0.7909090909090909
+        },
+        "canvas": {
+          "cssWidth": 870,
+          "cssHeight": 1100,
+          "pixelWidth": 870,
+          "pixelHeight": 1100,
+          "pixelRatio": 1,
+          "aspect": 0.7909
+        },
+        "landmarks": [
+          {
+            "name": "hat",
+            "world": [
+              -0.0563,
+              1.306,
+              -1.525
+            ],
+            "uv": [
+              43.0215,
+              0.3419
+            ],
+            "frameUv": [
+              43.0215,
+              0.3419
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "eye",
+            "world": [
+              -0.0958,
+              1.127,
+              -1.5109
+            ],
+            "uv": [
+              45.0515,
+              -3.9414
+            ],
+            "frameUv": [
+              45.0515,
+              -3.9414
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "hand",
+            "world": [
+              0.2533,
+              0.6021,
+              -1.5404
+            ],
+            "uv": [
+              -5.4058,
+              2.3808
+            ],
+            "frameUv": [
+              -5.4058,
+              2.3808
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "chair-rail",
+            "world": [
+              -0.1784,
+              0.7088,
+              -1.2966
+            ],
+            "uv": [
+              56.0425,
+              -20.3846
+            ],
+            "frameUv": [
+              56.0425,
+              -20.3846
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "sail",
+            "world": [
+              89.2075,
+              0.2339,
+              -421.0166
+            ],
+            "uv": [
+              -7.0698,
+              0.2208
+            ],
+            "frameUv": [
+              -7.0698,
+              0.2208
+            ],
+            "inFront": true,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 95,
+          "trianglesDrawn": 378540,
+          "geometries": 96,
+          "textures": 11,
+          "programs": 8
+        },
+        "scene": {
+          "objects": 129,
+          "meshes": 98,
+          "instancedMeshes": 0,
+          "triangles": 371578,
+          "materials": 12,
+          "textures": 7,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 75,
+          "fog": {
+            "type": "Fog",
+            "color": "#cfd0d4",
+            "near": 40,
+            "far": 1980.0000000000002
+          },
+          "background": "#cfd0d4",
+          "bounds": {
+            "min": [
+              -900,
+              -3.774,
+              -900
+            ],
+            "max": [
+              900,
+              643.873,
+              900
+            ]
+          }
+        },
+        "frames": {
+          "frames": 113,
+          "sampleSize": 112,
+          "fps": 59,
+          "intervalMs": {
+            "mean": 16.96,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 33.3
+          },
+          "renderCpuMs": {
+            "mean": 0.36,
+            "p50": 0.4,
+            "p95": 0.5,
+            "max": 1
+          },
+          "longFrames": 0
+        },
+        "loadMs": 3398
+      }
+    },
+    "back": {
+      "file": "dir-back.jpg",
+      "pixels": [
+        870,
+        1100
+      ],
+      "bytes": 155403,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": 0.0,
+      "requested": {
+        "yaw": 180,
+        "pitch": -13.4
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.3,
+          0
+        ],
+        "yaw": 180,
+        "pitch": -13.4,
+        "fov": 44,
+        "eyeHeight": 1.3,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        870,
+        1100
+      ],
+      "renderer": {
+        "drawCalls": 112,
+        "trianglesDrawn": 431198,
+        "geometries": 98,
+        "textures": 11,
+        "programs": 8
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.3,
+          0
+        ],
+        "yaw": 180,
+        "pitch": -13.4,
+        "fov": 44,
+        "eyeHeight": 1.3,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.3,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -13.4,
+          "fov": 44,
+          "aspect": 0.7909090909090909
+        },
+        "canvas": {
+          "cssWidth": 870,
+          "cssHeight": 1100,
+          "pixelWidth": 870,
+          "pixelHeight": 1100,
+          "pixelRatio": 1,
+          "aspect": 0.7909
+        },
+        "landmarks": [
+          {
+            "name": "hat",
+            "world": [
+              -0.0563,
+              1.306,
+              -1.525
+            ],
+            "uv": [
+              0.4407,
+              0.2103
+            ],
+            "frameUv": [
+              0.4407,
+              0.2103
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "eye",
+            "world": [
+              -0.0958,
+              1.127,
+              -1.5109
+            ],
+            "uv": [
+              0.3952,
+              0.0513
+            ],
+            "frameUv": [
+              0.3952,
+              0.0513
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "hand",
+            "world": [
+              0.2533,
+              0.6021,
+              -1.5404
+            ],
+            "uv": [
+              0.7965,
+              -0.4591
+            ],
+            "frameUv": [
+              0.7965,
+              -0.4591
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "chair-rail",
+            "world": [
+              -0.1784,
+              0.7088,
+              -1.2966
+            ],
+            "uv": [
+              0.2517,
+              -0.4638
+            ],
+            "frameUv": [
+              0.2517,
+              -0.4638
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "sail",
+            "world": [
+              89.2075,
+              0.2339,
+              -421.0166
+            ],
+            "uv": [
+              0.841,
+              0.2019
+            ],
+            "frameUv": [
+              0.841,
+              0.2019
+            ],
+            "inFront": false,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 112,
+          "trianglesDrawn": 431198,
+          "geometries": 98,
+          "textures": 11,
+          "programs": 8
+        },
+        "scene": {
+          "objects": 129,
+          "meshes": 98,
+          "instancedMeshes": 0,
+          "triangles": 371578,
+          "materials": 12,
+          "textures": 7,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 75,
+          "fog": {
+            "type": "Fog",
+            "color": "#cfd0d4",
+            "near": 40,
+            "far": 1980.0000000000002
+          },
+          "background": "#cfd0d4",
+          "bounds": {
+            "min": [
+              -900,
+              -3.774,
+              -900
+            ],
+            "max": [
+              900,
+              643.873,
+              900
+            ]
+          }
+        },
+        "frames": {
+          "frames": 136,
+          "sampleSize": 135,
+          "fps": 58.7,
+          "intervalMs": {
+            "mean": 17.04,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 33.3
+          },
+          "renderCpuMs": {
+            "mean": 0.36,
+            "p50": 0.4,
+            "p95": 0.5,
+            "max": 1
+          },
+          "longFrames": 0
+        },
+        "loadMs": 3398
+      }
+    },
+    "up": {
+      "file": "dir-up.jpg",
+      "pixels": [
+        870,
+        1100
+      ],
+      "bytes": 78922,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": 0.0,
+      "requested": {
+        "yaw": 0,
+        "pitch": 62
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.3,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 62,
+        "fov": 44,
+        "eyeHeight": 1.3,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        870,
+        1100
+      ],
+      "renderer": {
+        "drawCalls": 96,
+        "trianglesDrawn": 389372,
+        "geometries": 98,
+        "textures": 11,
+        "programs": 8
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.3,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 62,
+        "fov": 44,
+        "eyeHeight": 1.3,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.3,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -13.4,
+          "fov": 44,
+          "aspect": 0.7909090909090909
+        },
+        "canvas": {
+          "cssWidth": 870,
+          "cssHeight": 1100,
+          "pixelWidth": 870,
+          "pixelHeight": 1100,
+          "pixelRatio": 1,
+          "aspect": 0.7909
+        },
+        "landmarks": [
+          {
+            "name": "hat",
+            "world": [
+              -0.0563,
+              1.306,
+              -1.525
+            ],
+            "uv": [
+              0.378,
+              2.8054
+            ],
+            "frameUv": [
+              0.378,
+              2.8054
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "eye",
+            "world": [
+              -0.0958,
+              1.127,
+              -1.5109
+            ],
+            "uv": [
+              0.2308,
+              3.6466
+            ],
+            "frameUv": [
+              0.2308,
+              3.6466
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "hand",
+            "world": [
+              0.2533,
+              0.6021,
+              -1.5404
+            ],
+            "uv": [
+              4.2065,
+              20.0357
+            ],
+            "frameUv": [
+              4.2065,
+              20.0357
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "chair-rail",
+            "world": [
+              -0.1784,
+              0.7088,
+              -1.2966
+            ],
+            "uv": [
+              -2.7181,
+              20.7942
+            ],
+            "frameUv": [
+              -2.7181,
+              20.7942
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "sail",
+            "world": [
+              89.2075,
+              0.2339,
+              -421.0166
+            ],
+            "uv": [
+              1.2096,
+              2.8418
+            ],
+            "frameUv": [
+              1.2096,
+              2.8418
+            ],
+            "inFront": true,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 96,
+          "trianglesDrawn": 389372,
+          "geometries": 98,
+          "textures": 11,
+          "programs": 8
+        },
+        "scene": {
+          "objects": 129,
+          "meshes": 98,
+          "instancedMeshes": 0,
+          "triangles": 371578,
+          "materials": 12,
+          "textures": 7,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 75,
+          "fog": {
+            "type": "Fog",
+            "color": "#cfd0d4",
+            "near": 40,
+            "far": 1980.0000000000002
+          },
+          "background": "#cfd0d4",
+          "bounds": {
+            "min": [
+              -900,
+              -3.774,
+              -900
+            ],
+            "max": [
+              900,
+              643.873,
+              900
+            ]
+          }
+        },
+        "frames": {
+          "frames": 159,
+          "sampleSize": 158,
+          "fps": 58.9,
+          "intervalMs": {
+            "mean": 16.98,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 33.3
+          },
+          "renderCpuMs": {
+            "mean": 0.35,
+            "p50": 0.3,
+            "p95": 0.5,
+            "max": 1
+          },
+          "longFrames": 0
+        },
+        "loadMs": 3398
+      }
+    },
+    "zenith": {
+      "file": "dir-zenith.jpg",
+      "pixels": [
+        870,
+        1100
+      ],
+      "bytes": 61702,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": 0.0,
+      "requested": {
+        "yaw": 0,
+        "pitch": 84
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.3,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 84,
+        "fov": 44,
+        "eyeHeight": 1.3,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        870,
+        1100
+      ],
+      "renderer": {
+        "drawCalls": 96,
+        "trianglesDrawn": 389372,
+        "geometries": 98,
+        "textures": 11,
+        "programs": 8
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.3,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 84,
+        "fov": 44,
+        "eyeHeight": 1.3,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.3,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -13.4,
+          "fov": 44,
+          "aspect": 0.7909090909090909
+        },
+        "canvas": {
+          "cssWidth": 870,
+          "cssHeight": 1100,
+          "pixelWidth": 870,
+          "pixelHeight": 1100,
+          "pixelRatio": 1,
+          "aspect": 0.7909
+        },
+        "landmarks": [
+          {
+            "name": "hat",
+            "world": [
+              -0.0563,
+              1.306,
+              -1.525
+            ],
+            "uv": [
+              -0.0321,
+              11.8429
+            ],
+            "frameUv": [
+              -0.0321,
+              11.8429
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "eye",
+            "world": [
+              -0.0958,
+              1.127,
+              -1.5109
+            ],
+            "uv": [
+              11.141,
+              -133.157
+            ],
+            "frameUv": [
+              11.141,
+              -133.157
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "hand",
+            "world": [
+              0.2533,
+              0.6021,
+              -1.5404
+            ],
+            "uv": [
+              -0.2433,
+              -3.2256
+            ],
+            "frameUv": [
+              -0.2433,
+              -3.2256
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "chair-rail",
+            "world": [
+              -0.1784,
+              0.7088,
+              -1.2966
+            ],
+            "uv": [
+              1.117,
+              -3.1964
+            ],
+            "frameUv": [
+              1.117,
+              -3.1964
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "sail",
+            "world": [
+              89.2075,
+              0.2339,
+              -421.0166
+            ],
+            "uv": [
+              3.7501,
+              12.5683
+            ],
+            "frameUv": [
+              3.7501,
+              12.5683
+            ],
+            "inFront": true,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 96,
+          "trianglesDrawn": 389372,
+          "geometries": 98,
+          "textures": 11,
+          "programs": 8
+        },
+        "scene": {
+          "objects": 129,
+          "meshes": 98,
+          "instancedMeshes": 0,
+          "triangles": 371578,
+          "materials": 12,
+          "textures": 7,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 75,
+          "fog": {
+            "type": "Fog",
+            "color": "#cfd0d4",
+            "near": 40,
+            "far": 1980.0000000000002
+          },
+          "background": "#cfd0d4",
+          "bounds": {
+            "min": [
+              -900,
+              -3.774,
+              -900
+            ],
+            "max": [
+              900,
+              643.873,
+              900
+            ]
+          }
+        },
+        "frames": {
+          "frames": 180,
+          "sampleSize": 179,
+          "fps": 59,
+          "intervalMs": {
+            "mean": 16.95,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 33.3
+          },
+          "renderCpuMs": {
+            "mean": 0.35,
+            "p50": 0.3,
+            "p95": 0.5,
+            "max": 1
+          },
+          "longFrames": 0
+        },
+        "loadMs": 3398
+      }
+    }
+  },
+  "reset_after_directions": {
+    "pose": {
+      "position": [
+        0,
+        1.3,
+        0
+      ],
+      "yaw": 0,
+      "pitch": -13.4,
+      "fov": 44,
+      "eyeHeight": 1.3,
+      "ground": {
+        "y": 0,
+        "canStand": true
+      }
+    },
+    "position_delta_m": 0.0,
+    "yaw_delta_deg": 0,
+    "pitch_delta_deg": 0.0
+  },
+  "projection_front": {
+    "anchors_file": "references/seashore/anchors.json",
+    "painting_size": [
+      1305,
+      1650
+    ],
+    "camera": {
+      "position": [
+        0,
+        1.3,
+        0
+      ],
+      "target": [
+        0.0,
+        1.0682520965058426,
+        -0.9727758782093966
+      ],
+      "fov": 44,
+      "aspect": 0.7909
+    },
+    "landmarks": [
+      {
+        "id": "hat",
+        "world": [
+          -0.0563,
+          1.306,
+          -1.525
+        ],
+        "viewer_uv": [
+          0.4406,
+          0.2
+        ],
+        "viewer_frame_uv": [
+          0.4406,
+          0.2
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.440613,
+          0.2
+        ],
+        "source_pixel": [
+          575,
+          330
+        ],
+        "frame_error_uv": 1e-05,
+        "frame_error_painting_px": 0.0,
+        "upstream_canvas_uv": [
+          0.44056,
+          0.20003
+        ],
+        "upstream_vs_viewer_uv": 5e-05
+      },
+      {
+        "id": "eye",
+        "world": [
+          -0.0958,
+          1.127,
+          -1.5109
+        ],
+        "viewer_uv": [
+          0.4008,
+          0.3509
+        ],
+        "viewer_frame_uv": [
+          0.4008,
+          0.3509
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.400766,
+          0.350909
+        ],
+        "source_pixel": [
+          523,
+          579
+        ],
+        "frame_error_uv": 4e-05,
+        "frame_error_painting_px": 0.0,
+        "upstream_canvas_uv": [
+          0.40072,
+          0.35094
+        ],
+        "upstream_vs_viewer_uv": 9e-05
+      },
+      {
+        "id": "hand",
+        "world": [
+          0.2533,
+          0.6021,
+          -1.5404
+        ],
+        "viewer_uv": [
+          0.7387,
+          0.74
+        ],
+        "viewer_frame_uv": [
+          0.7387,
+          0.74
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.738697,
+          0.74
+        ],
+        "source_pixel": [
+          964,
+          1221
+        ],
+        "frame_error_uv": 0.0,
+        "frame_error_painting_px": 0.0,
+        "upstream_canvas_uv": [
+          0.73873,
+          0.73996
+        ],
+        "upstream_vs_viewer_uv": 5e-05
+      },
+      {
+        "id": "chair-rail",
+        "world": [
+          -0.1784,
+          0.7088,
+          -1.2966
+        ],
+        "viewer_uv": [
+          0.3004,
+          0.743
+        ],
+        "viewer_frame_uv": [
+          0.3004,
+          0.743
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.300383,
+          0.74303
+        ],
+        "source_pixel": [
+          392,
+          1226
+        ],
+        "frame_error_uv": 3e-05,
+        "frame_error_painting_px": 0.1,
+        "upstream_canvas_uv": [
+          0.30037,
+          0.74305
+        ],
+        "upstream_vs_viewer_uv": 6e-05
+      },
+      {
+        "id": "sail",
+        "world": [
+          89.2075,
+          0.2339,
+          -421.0166
+        ],
+        "viewer_uv": [
+          0.8406,
+          0.2085
+        ],
+        "viewer_frame_uv": [
+          0.8406,
+          0.2085
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.840613,
+          0.208485
+        ],
+        "source_pixel": [
+          1097,
+          344
+        ],
+        "frame_error_uv": 2e-05,
+        "frame_error_painting_px": 0.0,
+        "upstream_canvas_uv": [
+          0.84062,
+          0.20849
+        ],
+        "upstream_vs_viewer_uv": 2e-05
+      }
+    ],
+    "anchors_without_world_landmark": [],
+    "note": "frame_error compares frameUv (start.aspect frame) with the measured painting uv. Numbers only; composition is judged by looking at compare-front.jpg."
+  },
+  "frames_directions_viewer": {
+    "frames": 186,
+    "sampleSize": 185,
+    "fps": 59,
+    "intervalMs": {
+      "mean": 16.94,
+      "p50": 16.7,
+      "p95": 16.8,
+      "max": 33.3
+    },
+    "renderCpuMs": {
+      "mean": 0.35,
+      "p50": 0.3,
+      "p95": 0.5,
+      "max": 1
+    },
+    "longFrames": 0
+  },
+  "compare_front": {
+    "file": "/private/tmp/painting-worlds-six/releases/a77e3cfc6f/captures/seashore/capture/compare-front.jpg",
+    "size": [
+      1638,
+      1066
+    ],
+    "original_aspect": 0.79091,
+    "render_aspect": 0.79091,
+    "original_caption": "Auguste Renoir, By the Seashore (1883). The Metropolitan Museum of Art, 29.100.125."
+  },
+  "walk_video": {
+    "file": "walks.mp4",
+    "start_s": 3.66,
+    "duration_s": 13.61,
+    "bytes": 2372932,
+    "codec": "h264 (libx264 crf 27), no audio",
+    "source": "Playwright screencast recording (about 25 fps); use capture.json for frame timings",
+    "frame_check": {
+      "samples": 7,
+      "band_rows": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rejected": false,
+      "status": "ok",
+      "times_s": [
+        1.09,
+        2.99,
+        4.9,
+        6.8,
+        8.7,
+        10.61,
+        12.51
+      ]
+    }
+  },
+  "routes": [
+    {
+      "id": "route-1-portrait-at-the-knee",
+      "purpose": "Close detail and three-quarter portrait: step right and forward round the near arm of the chair to stand on the seaward side in front of the sitter's knees, 1.4 m from her, and turn back to her.",
+      "steps": [
+        {
+          "walk_to": [
+            0.75,
+            -0.3
+          ]
+        },
+        {
+          "walk_to": [
+            1.3,
+            -0.75
+          ]
+        },
+        {
+          "walk_to": [
+            1.5,
+            -1.25
+          ]
+        },
+        {
+          "face_toward": [
+            0.0,
+            0.95,
+            -1.55
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "portrait-at-the-knee-view"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "input": "Real input from seashore.json: R reset, then walk to (0.75, -0.3) by W holds and stage-drag turns; walk to (1.3, -0.75) by W holds and stage-drag turns; walk to (1.5, -1.25) by W holds and stage-drag turns; face (0, 0.95, -1.55) by mouse drag; stop 500 ms; snapshot portrait-at-the-knee-view; stop 300 ms",
+      "start_pose": {
+        "position": [
+          0,
+          1.3,
+          0
+        ],
+        "yaw": 0,
+        "pitch": -13.4,
+        "fov": 44,
+        "eyeHeight": 1.3,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "snapshots": [
+        {
+          "file": "portrait-at-the-knee-view.jpg",
+          "pixels": [
+            870,
+            1100
+          ],
+          "bytes": 240061,
+          "source": "webgl canvas",
+          "overlays_in_image": false,
+          "aspect_error_vs_painting": 0.0,
+          "pose": {
+            "position": [
+              1.4549,
+              1.3,
+              -1.1453
+            ],
+            "yaw": 74.456,
+            "pitch": -13.049,
+            "fov": 44,
+            "eyeHeight": 1.3,
+            "ground": {
+              "y": 0,
+              "canStand": true
+            }
+          },
+          "landmarks": [
+            {
+              "name": "hat",
+              "world": [
+                -0.0563,
+                1.306,
+                -1.525
+              ],
+              "uv": [
+                0.4596,
+                0.2081
+              ],
+              "frameUv": [
+                0.4596,
+                0.2081
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "eye",
+              "world": [
+                -0.0958,
+                1.127,
+                -1.5109
+              ],
+              "uv": [
+                0.4377,
+                0.3514
+              ],
+              "frameUv": [
+                0.4377,
+                0.3514
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "hand",
+              "world": [
+                0.2533,
+                0.6021,
+                -1.5404
+              ],
+              "uv": [
+                0.5661,
+                0.8517
+              ],
+              "frameUv": [
+                0.5661,
+                0.8517
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "chair-rail",
+              "world": [
+                -0.1784,
+                0.7088,
+                -1.2966
+              ],
+              "uv": [
+                0.2322,
+                0.6534
+              ],
+              "frameUv": [
+                0.2322,
+                0.6534
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "sail",
+              "world": [
+                89.2075,
+                0.2339,
+                -421.0166
+              ],
+              "uv": [
+                24.8616,
+                0.2624
+              ],
+              "frameUv": [
+                24.8616,
+                0.2624
+              ],
+              "inFront": true,
+              "onCanvas": false
+            }
+          ]
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "what": "walk to (0.75, -0.3) by W holds and stage-drag turns",
+          "position": [
+            0.6688,
+            1.3,
+            -0.2675
+          ],
+          "yaw": -68.199,
+          "pitch": -13.4,
+          "can_stand": true,
+          "moved_m": 0.72,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 0.72,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 303.1
+        },
+        {
+          "step": 1,
+          "what": "walk to (1.3, -0.75) by W holds and stage-drag turns",
+          "position": [
+            1.2767,
+            1.3,
+            -0.7322
+          ],
+          "yaw": -52.605,
+          "pitch": -13.4,
+          "can_stand": true,
+          "moved_m": 0.765,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 0.765,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 69.3
+        },
+        {
+          "step": 2,
+          "what": "walk to (1.5, -1.25) by W holds and stage-drag turns",
+          "position": [
+            1.4549,
+            1.3,
+            -1.1453
+          ],
+          "yaw": -23.328,
+          "pitch": -13.4,
+          "can_stand": true,
+          "moved_m": 0.45,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 0.45,
+          "w_holds": 1,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 130.1
+        },
+        {
+          "step": 3,
+          "what": "face (0, 0.95, -1.55) by mouse drag",
+          "position": [
+            1.4549,
+            1.3,
+            -1.1453
+          ],
+          "yaw": 74.456,
+          "pitch": -13.049,
+          "can_stand": true,
+          "moved_m": 0.0,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false
+        }
+      ],
+      "obstructions": [],
+      "walk_seconds_wall": 4.51,
+      "end_pose": {
+        "position": [
+          1.4549,
+          1.3,
+          -1.1453
+        ],
+        "yaw": 74.456,
+        "pitch": -13.049,
+        "fov": 44,
+        "eyeHeight": 1.3,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "straight_line_m": 1.852,
+      "path_length_m": 1.935,
+      "frames_raf": {
+        "frames": 268,
+        "mean_ms": 16.79,
+        "fps": 59.6,
+        "p50_ms": 16.7,
+        "p95_ms": 16.8,
+        "p99_ms": 16.8,
+        "max_ms": 50.0,
+        "over_50ms": 0,
+        "over_100ms": 0
+      },
+      "frames_viewer": {
+        "frames": 358,
+        "sampleSize": 240,
+        "fps": 59.5,
+        "intervalMs": {
+          "mean": 16.81,
+          "p50": 16.7,
+          "p95": 16.8,
+          "max": 50
+        },
+        "renderCpuMs": {
+          "mean": 0.36,
+          "p50": 0.4,
+          "p95": 0.5,
+          "max": 0.5
+        },
+        "longFrames": 0
+      },
+      "endpoint": {
+        "file": "route-1-portrait-at-the-knee.jpg",
+        "pixels": [
+          870,
+          1100
+        ],
+        "bytes": 240061,
+        "source": "webgl canvas",
+        "overlays_in_image": false,
+        "aspect_error_vs_painting": 0.0
+      },
+      "endpoint_landmarks": [
+        {
+          "name": "hat",
+          "world": [
+            -0.0563,
+            1.306,
+            -1.525
+          ],
+          "uv": [
+            0.4596,
+            0.2081
+          ],
+          "frameUv": [
+            0.4596,
+            0.2081
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "eye",
+          "world": [
+            -0.0958,
+            1.127,
+            -1.5109
+          ],
+          "uv": [
+            0.4377,
+            0.3514
+          ],
+          "frameUv": [
+            0.4377,
+            0.3514
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "hand",
+          "world": [
+            0.2533,
+            0.6021,
+            -1.5404
+          ],
+          "uv": [
+            0.5661,
+            0.8517
+          ],
+          "frameUv": [
+            0.5661,
+            0.8517
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "chair-rail",
+          "world": [
+            -0.1784,
+            0.7088,
+            -1.2966
+          ],
+          "uv": [
+            0.2322,
+            0.6534
+          ],
+          "frameUv": [
+            0.2322,
+            0.6534
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "sail",
+          "world": [
+            89.2075,
+            0.2339,
+            -421.0166
+          ],
+          "uv": [
+            24.8616,
+            0.2624
+          ],
+          "frameUv": [
+            24.8616,
+            0.2624
+          ],
+          "inFront": true,
+          "onCanvas": false
+        }
+      ],
+      "end_region": {
+        "centre": [
+          1.5,
+          -1.25
+        ],
+        "radius": 0.6,
+        "measured_xz": [
+          1.4549,
+          -1.1453
+        ],
+        "distance_m": 0.114,
+        "inside": true
+      },
+      "video_window_s": [
+        3.96,
+        9.33
+      ]
+    },
+    {
+      "id": "route-2-round-the-chair-to-the-terrace-edge",
+      "purpose": "Reverse view in context: pass on the landward side behind the chair back, between it and the red-leaved plant, walk out to the edge of the terrace above the beach and turn round.",
+      "steps": [
+        {
+          "walk_to": [
+            -0.8,
+            -0.7
+          ]
+        },
+        {
+          "walk_to": [
+            -1.0,
+            -1.8
+          ]
+        },
+        {
+          "walk_to": [
+            -0.4,
+            -2.75
+          ]
+        },
+        {
+          "walk_to": [
+            0.4,
+            -4.2
+          ]
+        },
+        {
+          "walk_to": [
+            0.9,
+            -5.3
+          ]
+        },
+        {
+          "face_toward": [
+            0.1,
+            0.9,
+            -1.55
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "round-the-chair-to-the-terrace-edge-view"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "input": "Real input from seashore.json: R reset, then walk to (-0.8, -0.7) by W holds and stage-drag turns; walk to (-1, -1.8) by W holds and stage-drag turns; walk to (-0.4, -2.75) by W holds and stage-drag turns; walk to (0.4, -4.2) by W holds and stage-drag turns; walk to (0.9, -5.3) by W holds and stage-drag turns; face (0.1, 0.9, -1.55) by mouse drag; stop 500 ms; snapshot round-the-chair-to-the-terrace-edge-view; stop 300 ms",
+      "start_pose": {
+        "position": [
+          0,
+          1.3,
+          0
+        ],
+        "yaw": 0,
+        "pitch": -13.4,
+        "fov": 44,
+        "eyeHeight": 1.3,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "snapshots": [
+        {
+          "file": "round-the-chair-to-the-terrace-edge-view.jpg",
+          "pixels": [
+            870,
+            1100
+          ],
+          "bytes": 199998,
+          "source": "webgl canvas",
+          "overlays_in_image": false,
+          "aspect_error_vs_painting": 0.0,
+          "pose": {
+            "position": [
+              0.8046,
+              1.3,
+              -5.1743
+            ],
+            "yaw": 168.999,
+            "pitch": -6.183,
+            "fov": 44,
+            "eyeHeight": 1.3,
+            "ground": {
+              "y": 0,
+              "canStand": true
+            }
+          },
+          "landmarks": [
+            {
+              "name": "hat",
+              "world": [
+                -0.0563,
+                1.306,
+                -1.525
+              ],
+              "uv": [
+                0.5625,
+                0.3639
+              ],
+              "frameUv": [
+                0.5625,
+                0.3639
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "eye",
+              "world": [
+                -0.0958,
+                1.127,
+                -1.5109
+              ],
+              "uv": [
+                0.5768,
+                0.4231
+              ],
+              "frameUv": [
+                0.5768,
+                0.4231
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "hand",
+              "world": [
+                0.2533,
+                0.6021,
+                -1.5404
+              ],
+              "uv": [
+                0.4361,
+                0.5991
+              ],
+              "frameUv": [
+                0.4361,
+                0.5991
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "chair-rail",
+              "world": [
+                -0.1784,
+                0.7088,
+                -1.2966
+              ],
+              "uv": [
+                0.5873,
+                0.5483
+              ],
+              "frameUv": [
+                0.5873,
+                0.5483
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "sail",
+              "world": [
+                89.2075,
+                0.2339,
+                -421.0166
+              ],
+              "uv": [
+                0.5275,
+                0.3628
+              ],
+              "frameUv": [
+                0.5275,
+                0.3628
+              ],
+              "inFront": false,
+              "onCanvas": false
+            }
+          ]
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "what": "walk to (-0.8, -0.7) by W holds and stage-drag turns",
+          "position": [
+            -0.7112,
+            1.3,
+            -0.6223
+          ],
+          "yaw": 48.814,
+          "pitch": -13.4,
+          "can_stand": true,
+          "moved_m": 0.945,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 0.945,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 217.0
+        },
+        {
+          "step": 1,
+          "what": "walk to (-1, -1.8) by W holds and stage-drag turns",
+          "position": [
+            -0.9577,
+            1.3,
+            -1.6277
+          ],
+          "yaw": 13.778,
+          "pitch": -13.4,
+          "can_stand": true,
+          "moved_m": 1.035,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 1.035,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 155.7
+        },
+        {
+          "step": 2,
+          "what": "walk to (-0.4, -2.75) by W holds and stage-drag turns",
+          "position": [
+            -0.4571,
+            1.3,
+            -2.6352
+          ],
+          "yaw": -26.424,
+          "pitch": -13.4,
+          "can_stand": true,
+          "moved_m": 1.125,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 1.125,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 178.7
+        },
+        {
+          "step": 3,
+          "what": "walk to (0.4, -4.2) by W holds and stage-drag turns",
+          "position": [
+            0.2839,
+            1.3,
+            -4.1264
+          ],
+          "yaw": -26.424,
+          "pitch": -13.4,
+          "can_stand": true,
+          "moved_m": 1.665,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 1.665,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 0,
+          "drag_px": 0.0
+        },
+        {
+          "step": 4,
+          "what": "walk to (0.9, -5.3) by W holds and stage-drag turns",
+          "position": [
+            0.8046,
+            1.3,
+            -5.1743
+          ],
+          "yaw": -26.424,
+          "pitch": -13.4,
+          "can_stand": true,
+          "moved_m": 1.17,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 1.17,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 0,
+          "drag_px": 0.0
+        },
+        {
+          "step": 5,
+          "what": "face (0.1, 0.9, -1.55) by mouse drag",
+          "position": [
+            0.8046,
+            1.3,
+            -5.1743
+          ],
+          "yaw": 168.999,
+          "pitch": -6.183,
+          "can_stand": true,
+          "moved_m": 0.0,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false
+        }
+      ],
+      "obstructions": [],
+      "walk_seconds_wall": 6.63,
+      "end_pose": {
+        "position": [
+          0.8046,
+          1.3,
+          -5.1743
+        ],
+        "yaw": 168.999,
+        "pitch": -6.183,
+        "fov": 44,
+        "eyeHeight": 1.3,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "straight_line_m": 5.236,
+      "path_length_m": 5.94,
+      "frames_raf": {
+        "frames": 395,
+        "mean_ms": 16.75,
+        "fps": 59.7,
+        "p50_ms": 16.7,
+        "p95_ms": 16.7,
+        "p99_ms": 16.8,
+        "max_ms": 50.0,
+        "over_50ms": 0,
+        "over_100ms": 0
+      },
+      "frames_viewer": {
+        "frames": 804,
+        "sampleSize": 240,
+        "fps": 59.5,
+        "intervalMs": {
+          "mean": 16.8,
+          "p50": 16.7,
+          "p95": 16.8,
+          "max": 50
+        },
+        "renderCpuMs": {
+          "mean": 0.41,
+          "p50": 0.4,
+          "p95": 0.5,
+          "max": 5.3
+        },
+        "longFrames": 0
+      },
+      "endpoint": {
+        "file": "route-2-round-the-chair-to-the-terrace-edge.jpg",
+        "pixels": [
+          870,
+          1100
+        ],
+        "bytes": 199998,
+        "source": "webgl canvas",
+        "overlays_in_image": false,
+        "aspect_error_vs_painting": 0.0
+      },
+      "endpoint_landmarks": [
+        {
+          "name": "hat",
+          "world": [
+            -0.0563,
+            1.306,
+            -1.525
+          ],
+          "uv": [
+            0.5625,
+            0.3639
+          ],
+          "frameUv": [
+            0.5625,
+            0.3639
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "eye",
+          "world": [
+            -0.0958,
+            1.127,
+            -1.5109
+          ],
+          "uv": [
+            0.5768,
+            0.4231
+          ],
+          "frameUv": [
+            0.5768,
+            0.4231
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "hand",
+          "world": [
+            0.2533,
+            0.6021,
+            -1.5404
+          ],
+          "uv": [
+            0.4361,
+            0.5991
+          ],
+          "frameUv": [
+            0.4361,
+            0.5991
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "chair-rail",
+          "world": [
+            -0.1784,
+            0.7088,
+            -1.2966
+          ],
+          "uv": [
+            0.5873,
+            0.5483
+          ],
+          "frameUv": [
+            0.5873,
+            0.5483
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "sail",
+          "world": [
+            89.2075,
+            0.2339,
+            -421.0166
+          ],
+          "uv": [
+            0.5275,
+            0.3628
+          ],
+          "frameUv": [
+            0.5275,
+            0.3628
+          ],
+          "inFront": false,
+          "onCanvas": false
+        }
+      ],
+      "end_region": {
+        "centre": [
+          0.9,
+          -5.3
+        ],
+        "radius": 0.6,
+        "measured_xz": [
+          0.8046,
+          -5.1743
+        ],
+        "distance_m": 0.158,
+        "inside": true
+      },
+      "video_window_s": [
+        9.33,
+        16.77
+      ]
+    }
+  ],
+  "reached": {
+    "min_travel_m": 0.3,
+    "min_endpoint_separation_m": 0.3,
+    "floors_note": "defaults are the upstream validator floors (0.3 m); small rooms are not asked for more",
+    "endpoint_gap_m": {
+      "route-1-portrait-at-the-knee/route-2-round-the-chair-to-the-terrace-edge": 4.081
+    }
+  },
+  "public_desktop": {
+    "label": "real public page, desktop Chrome, 1440x900 CSS, mouse and keyboard",
+    "url": "http://127.0.0.1:56507/?world=seashore",
+    "viewport": [
+      1440,
+      900
+    ],
+    "shots": {
+      "initial": {
+        "file": "public-desktop-initial.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 240120,
+        "source": "page screenshot",
+        "note": "Public page at load, before any input"
+      },
+      "walked": {
+        "file": "public-desktop-walked.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 192621,
+        "source": "page screenshot",
+        "note": "After real key holds W 900 ms and E 500 ms"
+      },
+      "compare": {
+        "file": "public-desktop-compare.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 113691,
+        "source": "page screenshot",
+        "note": "Compare dialog opened with the mouse"
+      },
+      "original": {
+        "file": "public-desktop-original.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 123187,
+        "source": "page screenshot",
+        "note": "Original inspector opened with the mouse"
+      },
+      "reset": {
+        "file": "public-desktop-reset.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 240248,
+        "source": "page screenshot",
+        "note": "After clicking Reset"
+      }
+    },
+    "review_api_absent_on_public_page": true,
+    "layout": {
+      "inner": [
+        1440,
+        900
+      ],
+      "document": [
+        1440,
+        900
+      ],
+      "hasTouchClass": false,
+      "pointerCoarse": false,
+      "title": "By the Seashore"
+    },
+    "difference_from_initial": {
+      "walked": 35.87,
+      "reset": 0.02
+    },
+    "has_touch_class_after_mouse_use": false
+  },
+  "mobile": {
+    "label": {
+      "emulated": true,
+      "real_device": false,
+      "method": "Desktop chrome with Playwright device emulation: 390x844 CSS viewport, DPR 3, touch, mobile user agent (Pixel 7 string). Touch via CDP Input.dispatchTouchEvent."
+    },
+    "url": "http://127.0.0.1:56507/?world=seashore",
+    "shots": {
+      "initial": {
+        "file": "mobile-emulated-initial.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 335839,
+        "source": "page screenshot",
+        "note": "Public page at load, before any input"
+      },
+      "joystick": {
+        "file": "mobile-emulated-joystick.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 294940,
+        "source": "page screenshot",
+        "note": "After holding the touch pad at [0.789, -0.316] of travel for 500 ms"
+      },
+      "drag": {
+        "file": "mobile-emulated-drag.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 290868,
+        "source": "page screenshot",
+        "note": "After a one-finger touch drag of (-140, +0) CSS px on the stage"
+      },
+      "together": {
+        "file": "mobile-emulated-together.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 240127,
+        "source": "page screenshot",
+        "note": "Pad held with one finger while a second finger drags the opposite way"
+      },
+      "compare": {
+        "file": "mobile-emulated-compare.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 296629,
+        "source": "page screenshot",
+        "note": "Compare dialog opened by tapping Compare"
+      },
+      "original": {
+        "file": "mobile-emulated-original.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 413076,
+        "source": "page screenshot",
+        "note": "Original inspector opened by tapping the original thumbnail"
+      },
+      "reset": {
+        "file": "mobile-emulated-reset.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 336316,
+        "source": "page screenshot",
+        "note": "After tapping Reset"
+      }
+    },
+    "viewport": [
+      390,
+      844
+    ],
+    "device_scale_factor": 3,
+    "review_api_absent_on_public_page": true,
+    "layout": {
+      "inner": [
+        390,
+        844
+      ],
+      "document": [
+        390,
+        844
+      ],
+      "hasTouchClass": false,
+      "pointerCoarse": true,
+      "title": "By the Seashore"
+    },
+    "control_boxes_css_before_touch": {
+      "joystick": {
+        "x": 14.390625,
+        "y": 725.609375,
+        "width": 104,
+        "height": 104
+      },
+      "compare_open": {
+        "x": 211.015625,
+        "y": 70.65625,
+        "width": 90.859375,
+        "height": 44
+      },
+      "reset": {
+        "x": 309.875,
+        "y": 70.65625,
+        "width": 68.125,
+        "height": 44
+      },
+      "original_open": {
+        "x": 239.40625,
+        "y": 619.421875,
+        "width": 132.59375,
+        "height": 167.578125
+      }
+    },
+    "stage_box_css": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844
+    },
+    "joystick_visible": true,
+    "has_touch_class": false,
+    "look_start_css": [
+      253.5,
+      337.6
+    ],
+    "joystick_box_css": {
+      "x": 14.390625,
+      "y": 725.609375,
+      "width": 104,
+      "height": 104
+    },
+    "touch_frames": {
+      "label": "desktop Chrome touch emulation (CDP touch events), not a real device",
+      "method": "passive touch listeners + requestAnimationFrame; only intervals with a contact down at both ends",
+      "frames_total": 438,
+      "sample_count": 206,
+      "active_seconds": 3.43,
+      "mean_fps": 60.0,
+      "mean_ms": 16.67,
+      "p50_ms": 16.7,
+      "p95_ms": 16.7
+    },
+    "two_touch_proof": {
+      "method": "passive touch + pointer listeners in the page; every animation frame stamped with the number of live contacts",
+      "max_contacts_whole_run": 2,
+      "pointerdowns_whole_run": 9,
+      "window": "together",
+      "frames_in_window": 66,
+      "frames_with_two_contacts": 64,
+      "max_contacts_in_window": 2,
+      "distinct_pointer_ids": [
+        4,
+        5
+      ],
+      "pointer_types": [
+        "touch"
+      ],
+      "pointer_targets": [
+        "joystick",
+        "stage-view"
+      ],
+      "genuine_two_touch": true
+    },
+    "difference_from_initial": {
+      "joystick": 19.2,
+      "drag": 26.75,
+      "together": 22.24,
+      "reset": 0.1
+    },
+    "difference_note": "Mean absolute grey difference (0-255) against the initial screenshot; raw numbers, not a pass/fail threshold.",
+    "video": {
+      "file": "mobile.mp4",
+      "start_s": 3.5,
+      "duration_s": 7.52,
+      "bytes": 410235,
+      "codec": "h264 (libx264 crf 27), no audio",
+      "source": "Playwright screencast recording (about 25 fps); use capture.json for frame timings",
+      "frame_check": {
+        "samples": 7,
+        "band_rows": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejected": false,
+        "status": "ok",
+        "times_s": [
+          0.6,
+          1.65,
+          2.69,
+          3.74,
+          4.79,
+          5.83,
+          6.88
+        ]
+      }
+    }
+  },
+  "mobile_readings": {
+    "label": "phone emulation on the diagnostic page; camera read after each real touch gesture",
+    "url": "http://127.0.0.1:56507/?world=seashore&review=1&joystick=1",
+    "stage_box_css": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844
+    },
+    "joystick_visible": true,
+    "has_touch_class": false,
+    "look_start_css": [
+      253.5,
+      337.6
+    ],
+    "joystick_box_css": {
+      "x": 14.390625,
+      "y": 725.609375,
+      "width": 104,
+      "height": 104
+    },
+    "two_touch_proof": {
+      "method": "passive touch + pointer listeners in the page; every animation frame stamped with the number of live contacts",
+      "max_contacts_whole_run": 2,
+      "pointerdowns_whole_run": 4,
+      "window": "together",
+      "frames_in_window": 66,
+      "frames_with_two_contacts": 64,
+      "max_contacts_in_window": 2,
+      "distinct_pointer_ids": [
+        4,
+        5
+      ],
+      "pointer_types": [
+        "touch"
+      ],
+      "pointer_targets": [
+        "joystick",
+        "stage-view"
+      ],
+      "genuine_two_touch": true
+    },
+    "poses": {
+      "start": {
+        "position": [
+          0,
+          1.3,
+          0
+        ],
+        "yaw": 0,
+        "pitch": -13.4,
+        "fov": 69.33,
+        "eyeHeight": 1.3,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "joystick": {
+        "position": [
+          1.3606,
+          1.3,
+          -0.5449
+        ],
+        "yaw": 0,
+        "pitch": -13.4,
+        "fov": 69.33,
+        "eyeHeight": 1.3,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "note": "After holding the touch pad at [0.789, -0.316] of travel for 500 ms"
+      },
+      "drag": {
+        "position": [
+          1.3606,
+          1.3,
+          -0.5449
+        ],
+        "yaw": -50.4,
+        "pitch": -13.4,
+        "fov": 69.33,
+        "eyeHeight": 1.3,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "note": "After a one-finger touch drag of (-140, +0) CSS px on the stage"
+      },
+      "together": {
+        "position": [
+          2.9991,
+          1.3,
+          -1.4062
+        ],
+        "yaw": -0.0,
+        "pitch": -13.4,
+        "fov": 69.33,
+        "eyeHeight": 1.3,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "note": "Pad held with one finger while a second finger drags the opposite way"
+      }
+    },
+    "effects": {
+      "joystick_moved_m": 1.466,
+      "drag_turned_deg": 50.4,
+      "together_moved_m": 1.851,
+      "together_turned_deg": 50.4
+    },
+    "status": "done"
+  },
+  "finished": "2026-12-11T05:54:37+00:00",
+  "status": "complete",
+  "browser_errors": [],
+  "failures": [],
+  "files": [
+    "compare-front.jpg",
+    "dir-back.jpg",
+    "dir-front.jpg",
+    "dir-left.jpg",
+    "dir-right.jpg",
+    "dir-up.jpg",
+    "dir-zenith.jpg",
+    "manifest.skeleton.json",
+    "mobile-emulated-compare.jpg",
+    "mobile-emulated-drag.jpg",
+    "mobile-emulated-initial.jpg",
+    "mobile-emulated-joystick.jpg",
+    "mobile-emulated-original.jpg",
+    "mobile-emulated-reset.jpg",
+    "mobile-emulated-together.jpg",
+    "mobile.mp4",
+    "portrait-at-the-knee-view.jpg",
+    "public-desktop-compare.jpg",
+    "public-desktop-initial.jpg",
+    "public-desktop-original.jpg",
+    "public-desktop-reset.jpg",
+    "public-desktop-walked.jpg",
+    "round-the-chair-to-the-terrace-edge-view.jpg",
+    "route-1-portrait-at-the-knee.jpg",
+    "route-2-round-the-chair-to-the-terrace-edge.jpg",
+    "walks.mp4"
+  ],
+  "total_output_bytes": 8043256
+}

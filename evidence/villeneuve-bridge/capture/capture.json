@@ -1,7 +1,7 @@
 {
   "tool": "tools/capture/capture.py",
   "warning": "Raw capture record. Nothing here is a visual judgment; inspect every image and video.",
-  "started": "2026-12-11T05:33:18+00:00",
+  "started": "2026-12-11T05:51:37+00:00",
   "world": "villeneuve-bridge",
   "sky_mode": "outdoor",
   "plan_file": "tools/capture/villeneuve-bridge.json",
@@ -29,19 +29,19 @@
   },
   "served": {
     "dist": "dist",
-    "url": "http://127.0.0.1:50010/",
+    "url": "http://127.0.0.1:55925/",
     "mode": "local-dist",
-    "index_sha256": "27efef2571d5c3cd846e32d5a48ad95b7805b7d338caf7568e4b84b060d21769",
+    "index_sha256": "e169451df09959232f3a13b26842e7096b49bd337ada6492017166ec800bdd72",
     "note": "Local uncompressed static server (no gzip/brotli); GitHub Pages compresses text."
   },
   "urls": {
-    "public": "http://127.0.0.1:50010/?world=villeneuve-bridge",
-    "diagnostic": "http://127.0.0.1:50010/?world=villeneuve-bridge&review=1"
+    "public": "http://127.0.0.1:55925/?world=villeneuve-bridge",
+    "diagnostic": "http://127.0.0.1:55925/?world=villeneuve-bridge&review=1"
   },
   "git": {
-    "head": "812159301ab5f52c965e4ed98326826fdc3e68c6",
+    "head": "1f799ba738adb06a5d3ffcc5d6b3bb2f900b7b04",
     "dirty_paths": 0,
-    "describe": "8121593"
+    "describe": "1f799ba"
   },
   "environment": {
     "browser": "chrome",
@@ -64,190 +64,166 @@
   },
   "cold_load": {
     "context": "fresh browser context (empty cache), desktop diagnostic page at the painting aspect",
-    "ready_seconds_wall": 1.95,
-    "viewer_load_ms": 1645,
+    "ready_seconds_wall": 1.58,
+    "viewer_load_ms": 1473,
     "resource_timing_same_origin": {
-      "count": 22,
-      "transfer_bytes": 3332079,
+      "count": 19,
+      "transfer_bytes": 3277738,
       "navigation": {
         "transferSize": 8511,
         "encodedBodySize": 8211,
-        "domContentLoadedMs": 85,
-        "loadMs": 115
+        "domContentLoadedMs": 38,
+        "loadMs": 71
       },
       "resources": [
         {
-          "name": "http://127.0.0.1:50010/fonts/baskervville-latin-400.woff2",
+          "name": "http://127.0.0.1:55925/fonts/baskervville-latin-400.woff2",
           "type": "link",
           "transferSize": 19052,
           "encodedBodySize": 18752,
           "decodedBodySize": 18752,
-          "durationMs": 17
+          "durationMs": 8
         },
         {
-          "name": "http://127.0.0.1:50010/assets/index-DbJvcF2a.js",
+          "name": "http://127.0.0.1:55925/assets/index-Dpgzh8r5.js",
           "type": "script",
-          "transferSize": 37740,
-          "encodedBodySize": 37440,
-          "decodedBodySize": 37440,
-          "durationMs": 24
+          "transferSize": 38318,
+          "encodedBodySize": 38018,
+          "decodedBodySize": 38018,
+          "durationMs": 7
         },
         {
-          "name": "http://127.0.0.1:50010/assets/index-YzDfVC29.css",
+          "name": "http://127.0.0.1:55925/assets/index-YzDfVC29.css",
           "type": "link",
           "transferSize": 19691,
           "encodedBodySize": 19391,
           "decodedBodySize": 19391,
-          "durationMs": 15
+          "durationMs": 6
         },
         {
-          "name": "http://127.0.0.1:50010/fonts/instrument-sans-latin-600.woff2",
-          "type": "css",
-          "transferSize": 18088,
-          "encodedBodySize": 17788,
-          "decodedBodySize": 17788,
-          "durationMs": 19
-        },
-        {
-          "name": "http://127.0.0.1:50010/fonts/instrument-sans-latin-400.woff2",
-          "type": "css",
-          "transferSize": 17552,
-          "encodedBodySize": 17252,
-          "decodedBodySize": 17252,
-          "durationMs": 18
-        },
-        {
-          "name": "http://127.0.0.1:50010/fonts/baskervville-italic-latin-400.woff2",
-          "type": "css",
-          "transferSize": 20188,
-          "encodedBodySize": 19888,
-          "decodedBodySize": 19888,
-          "durationMs": 24
-        },
-        {
-          "name": "http://127.0.0.1:50010/assets/viewer-5NwtcnDU.js",
+          "name": "http://127.0.0.1:55925/assets/viewer-w6sO1_Z-.js",
           "type": "script",
           "transferSize": 373199,
           "encodedBodySize": 372899,
           "decodedBodySize": 372899,
-          "durationMs": 15
+          "durationMs": 8
         },
         {
-          "name": "http://127.0.0.1:50010/assets/three.core-FU23J_Zk.js",
+          "name": "http://127.0.0.1:55925/assets/three.core-FU23J_Zk.js",
           "type": "script",
           "transferSize": 237162,
           "encodedBodySize": 236862,
           "decodedBodySize": 236862,
-          "durationMs": 15
+          "durationMs": 8
         },
         {
-          "name": "http://127.0.0.1:50010/art/paris/thumb.webp",
+          "name": "http://127.0.0.1:55925/art/paris/thumb.webp",
           "type": "img",
           "transferSize": 58860,
           "encodedBodySize": 58560,
           "decodedBodySize": 58560,
-          "durationMs": 13
+          "durationMs": 5
         },
         {
-          "name": "http://127.0.0.1:50010/art/vermeer/thumb.webp",
-          "type": "img",
-          "transferSize": 61006,
-          "encodedBodySize": 60706,
-          "decodedBodySize": 60706,
-          "durationMs": 14
-        },
-        {
-          "name": "http://127.0.0.1:50010/art/bedroom/thumb.webp",
+          "name": "http://127.0.0.1:55925/art/bedroom/thumb.webp",
           "type": "img",
           "transferSize": 97490,
           "encodedBodySize": 97190,
           "decodedBodySize": 97190,
-          "durationMs": 15
+          "durationMs": 7
         },
         {
-          "name": "http://127.0.0.1:50010/art/villeneuve-bridge/original.jpg",
+          "name": "http://127.0.0.1:55925/art/vermeer/thumb.webp",
           "type": "img",
-          "transferSize": 1134526,
-          "encodedBodySize": 1134226,
-          "decodedBodySize": 1134226,
-          "durationMs": 30
+          "transferSize": 61006,
+          "encodedBodySize": 60706,
+          "decodedBodySize": 60706,
+          "durationMs": 8
         },
         {
-          "name": "http://127.0.0.1:50010/art/villeneuve-bridge/thumb.webp",
+          "name": "http://127.0.0.1:55925/art/villeneuve-bridge/thumb.webp",
           "type": "img",
           "transferSize": 66590,
           "encodedBodySize": 66290,
           "decodedBodySize": 66290,
-          "durationMs": 30
+          "durationMs": 10
         },
         {
-          "name": "http://127.0.0.1:50010/assets/review-CEorfTRw.js",
+          "name": "http://127.0.0.1:55925/art/villeneuve-bridge/original.jpg",
+          "type": "img",
+          "transferSize": 1134526,
+          "encodedBodySize": 1134226,
+          "decodedBodySize": 1134226,
+          "durationMs": 14
+        },
+        {
+          "name": "http://127.0.0.1:55925/assets/review-CEorfTRw.js",
           "type": "script",
           "transferSize": 813,
           "encodedBodySize": 513,
           "decodedBodySize": 513,
-          "durationMs": 29
+          "durationMs": 11
         },
         {
-          "name": "http://127.0.0.1:50010/favicon.svg",
-          "type": "other",
-          "transferSize": 649,
-          "encodedBodySize": 349,
-          "decodedBodySize": 349,
-          "durationMs": 8
-        },
-        {
-          "name": "http://127.0.0.1:50010/assets/villeneuve-bridge-CXiB1keI.js",
+          "name": "http://127.0.0.1:55925/assets/villeneuve-bridge-ZczFXwKz.js",
           "type": "script",
           "transferSize": 34461,
           "encodedBodySize": 34161,
           "decodedBodySize": 34161,
-          "durationMs": 5
+          "durationMs": 2
         },
         {
-          "name": "http://127.0.0.1:50010/assets/atelier-3ee6ofm0.js",
+          "name": "http://127.0.0.1:55925/assets/atelier-DohUbBNC.js",
           "type": "script",
-          "transferSize": 85321,
-          "encodedBodySize": 85021,
-          "decodedBodySize": 85021,
-          "durationMs": 8
+          "transferSize": 86230,
+          "encodedBodySize": 85930,
+          "decodedBodySize": 85930,
+          "durationMs": 3
         },
         {
-          "name": "http://127.0.0.1:50010/art/villeneuve-bridge/surround.webp",
+          "name": "http://127.0.0.1:55925/favicon.svg",
+          "type": "other",
+          "transferSize": 649,
+          "encodedBodySize": 349,
+          "decodedBodySize": 349,
+          "durationMs": 1
+        },
+        {
+          "name": "http://127.0.0.1:55925/art/villeneuve-bridge/surround.webp",
           "type": "img",
           "transferSize": 513784,
           "encodedBodySize": 513484,
           "decodedBodySize": 513484,
-          "durationMs": 13
+          "durationMs": 7
         },
         {
-          "name": "http://127.0.0.1:50010/art/villeneuve-bridge/left.webp",
+          "name": "http://127.0.0.1:55925/art/villeneuve-bridge/left.webp",
           "type": "img",
           "transferSize": 165370,
           "encodedBodySize": 165070,
           "decodedBodySize": 165070,
-          "durationMs": 12
+          "durationMs": 5
         },
         {
-          "name": "http://127.0.0.1:50010/art/villeneuve-bridge/right.webp",
+          "name": "http://127.0.0.1:55925/art/villeneuve-bridge/right.webp",
           "type": "img",
           "transferSize": 147280,
           "encodedBodySize": 146980,
           "decodedBodySize": 146980,
-          "durationMs": 12
+          "durationMs": 6
         },
         {
-          "name": "http://127.0.0.1:50010/art/villeneuve-bridge/back.webp",
+          "name": "http://127.0.0.1:55925/art/villeneuve-bridge/back.webp",
           "type": "img",
           "transferSize": 214746,
           "encodedBodySize": 214446,
           "decodedBodySize": 214446,
-          "durationMs": 12
+          "durationMs": 7
         }
       ]
     },
     "cross_origin_requests": [],
-    "server_bytes_total": 3325479,
+    "server_bytes_total": 3272038,
     "server_requests": [
       {
         "path": "/?world=villeneuve-bridge&review=1",
@@ -260,34 +236,14 @@
         "bytes": 19391
       },
       {
+        "path": "/assets/index-Dpgzh8r5.js",
+        "status": 200,
+        "bytes": 38018
+      },
+      {
         "path": "/fonts/baskervville-latin-400.woff2",
         "status": 200,
         "bytes": 18752
-      },
-      {
-        "path": "/assets/index-DbJvcF2a.js",
-        "status": 200,
-        "bytes": 37440
-      },
-      {
-        "path": "/fonts/instrument-sans-latin-600.woff2",
-        "status": 200,
-        "bytes": 17788
-      },
-      {
-        "path": "/fonts/instrument-sans-latin-400.woff2",
-        "status": 200,
-        "bytes": 17252
-      },
-      {
-        "path": "/fonts/baskervville-italic-latin-400.woff2",
-        "status": 200,
-        "bytes": 19888
-      },
-      {
-        "path": "/art/vermeer/thumb.webp",
-        "status": 200,
-        "bytes": 60706
       },
       {
         "path": "/art/paris/thumb.webp",
@@ -295,7 +251,17 @@
         "bytes": 58560
       },
       {
-        "path": "/assets/viewer-5NwtcnDU.js",
+        "path": "/art/bedroom/thumb.webp",
+        "status": 200,
+        "bytes": 97190
+      },
+      {
+        "path": "/art/vermeer/thumb.webp",
+        "status": 200,
+        "bytes": 60706
+      },
+      {
+        "path": "/assets/viewer-w6sO1_Z-.js",
         "status": 200,
         "bytes": 372899
       },
@@ -305,9 +271,9 @@
         "bytes": 236862
       },
       {
-        "path": "/art/bedroom/thumb.webp",
+        "path": "/art/villeneuve-bridge/thumb.webp",
         "status": 200,
-        "bytes": 97190
+        "bytes": 66290
       },
       {
         "path": "/assets/review-CEorfTRw.js",
@@ -315,14 +281,19 @@
         "bytes": 513
       },
       {
-        "path": "/art/villeneuve-bridge/thumb.webp",
-        "status": 200,
-        "bytes": 66290
-      },
-      {
         "path": "/art/villeneuve-bridge/original.jpg",
         "status": 200,
         "bytes": 1134226
+      },
+      {
+        "path": "/assets/villeneuve-bridge-ZczFXwKz.js",
+        "status": 200,
+        "bytes": 34161
+      },
+      {
+        "path": "/assets/atelier-DohUbBNC.js",
+        "status": 200,
+        "bytes": 85930
       },
       {
         "path": "/favicon.svg",
@@ -330,29 +301,19 @@
         "bytes": 349
       },
       {
-        "path": "/assets/villeneuve-bridge-CXiB1keI.js",
-        "status": 200,
-        "bytes": 34161
-      },
-      {
-        "path": "/assets/atelier-3ee6ofm0.js",
-        "status": 200,
-        "bytes": 85021
-      },
-      {
         "path": "/art/villeneuve-bridge/left.webp",
         "status": 200,
         "bytes": 165070
       },
       {
-        "path": "/art/villeneuve-bridge/surround.webp",
-        "status": 200,
-        "bytes": 513484
-      },
-      {
         "path": "/art/villeneuve-bridge/right.webp",
         "status": 200,
         "bytes": 146980
+      },
+      {
+        "path": "/art/villeneuve-bridge/surround.webp",
+        "status": 200,
+        "bytes": 513484
       },
       {
         "path": "/art/villeneuve-bridge/back.webp",
@@ -686,24 +647,24 @@
       }
     },
     "frames": {
-      "frames": 50,
-      "sampleSize": 49,
+      "frames": 49,
+      "sampleSize": 48,
       "fps": 60,
       "intervalMs": {
         "mean": 16.67,
         "p50": 16.7,
         "p95": 16.8,
-        "max": 16.8
+        "max": 33.4
       },
       "renderCpuMs": {
-        "mean": 2.63,
-        "p50": 2.5,
-        "p95": 3.4,
-        "max": 4.9
+        "mean": 2.51,
+        "p50": 2.4,
+        "p95": 3,
+        "max": 4.4
       },
       "longFrames": 0
     },
-    "loadMs": 1645
+    "loadMs": 1473
   },
   "directions": {
     "front": {
@@ -712,7 +673,7 @@
         1100,
         832
       ],
-      "bytes": 239449,
+      "bytes": 236326,
       "source": "webgl canvas",
       "overlays_in_image": false,
       "aspect_error_vs_painting": 0.00024,
@@ -923,24 +884,24 @@
           }
         },
         "frames": {
-          "frames": 68,
-          "sampleSize": 67,
+          "frames": 67,
+          "sampleSize": 66,
           "fps": 60,
           "intervalMs": {
-            "mean": 16.67,
+            "mean": 16.66,
             "p50": 16.7,
             "p95": 16.8,
-            "max": 16.8
+            "max": 33.4
           },
           "renderCpuMs": {
-            "mean": 2.51,
+            "mean": 2.48,
             "p50": 2.4,
-            "p95": 3.3,
-            "max": 4.9
+            "p95": 2.8,
+            "max": 4.4
           },
           "longFrames": 0
         },
-        "loadMs": 1645
+        "loadMs": 1473
       }
     },
     "left": {
@@ -1160,24 +1121,24 @@
           }
         },
         "frames": {
-          "frames": 93,
-          "sampleSize": 92,
-          "fps": 59.3,
+          "frames": 91,
+          "sampleSize": 90,
+          "fps": 58.7,
           "intervalMs": {
-            "mean": 16.85,
+            "mean": 17.04,
             "p50": 16.7,
             "p95": 16.8,
-            "max": 33.3
+            "max": 50
           },
           "renderCpuMs": {
-            "mean": 2.39,
-            "p50": 2.3,
-            "p95": 3.1,
-            "max": 4.9
+            "mean": 2.35,
+            "p50": 2.4,
+            "p95": 2.8,
+            "max": 4.4
           },
           "longFrames": 0
         },
-        "loadMs": 1645
+        "loadMs": 1473
       }
     },
     "right": {
@@ -1186,7 +1147,7 @@
         1100,
         832
       ],
-      "bytes": 181155,
+      "bytes": 181168,
       "source": "webgl canvas",
       "overlays_in_image": false,
       "aspect_error_vs_painting": 0.00024,
@@ -1397,24 +1358,24 @@
           }
         },
         "frames": {
-          "frames": 117,
-          "sampleSize": 116,
-          "fps": 59,
+          "frames": 116,
+          "sampleSize": 115,
+          "fps": 58.5,
           "intervalMs": {
-            "mean": 16.95,
+            "mean": 17.1,
             "p50": 16.7,
             "p95": 16.8,
-            "max": 33.3
+            "max": 50
           },
           "renderCpuMs": {
-            "mean": 2.29,
-            "p50": 2.2,
-            "p95": 3.1,
-            "max": 4.9
+            "mean": 2.25,
+            "p50": 2.3,
+            "p95": 2.8,
+            "max": 4.4
           },
           "longFrames": 0
         },
-        "loadMs": 1645
+        "loadMs": 1473
       }
     },
     "back": {
@@ -1634,24 +1595,24 @@
           }
         },
         "frames": {
-          "frames": 141,
-          "sampleSize": 140,
-          "fps": 58.8,
+          "frames": 140,
+          "sampleSize": 139,
+          "fps": 58.3,
           "intervalMs": {
-            "mean": 17.02,
+            "mean": 17.15,
             "p50": 16.7,
             "p95": 16.8,
-            "max": 33.4
+            "max": 50
           },
           "renderCpuMs": {
-            "mean": 2.21,
-            "p50": 2.2,
-            "p95": 3,
-            "max": 4.9
+            "mean": 2.16,
+            "p50": 2.3,
+            "p95": 2.7,
+            "max": 4.4
           },
           "longFrames": 0
         },
-        "loadMs": 1645
+        "loadMs": 1473
       }
     },
     "up": {
@@ -1660,7 +1621,7 @@
         1100,
         832
       ],
-      "bytes": 42345,
+      "bytes": 50642,
       "source": "webgl canvas",
       "overlays_in_image": false,
       "aspect_error_vs_painting": 0.00024,
@@ -1871,24 +1832,24 @@
           }
         },
         "frames": {
-          "frames": 167,
-          "sampleSize": 166,
+          "frames": 164,
+          "sampleSize": 163,
           "fps": 58.6,
           "intervalMs": {
             "mean": 17.07,
             "p50": 16.7,
             "p95": 16.8,
-            "max": 33.4
+            "max": 50
           },
           "renderCpuMs": {
-            "mean": 2.17,
-            "p50": 2.1,
-            "p95": 3,
-            "max": 4.9
+            "mean": 2.08,
+            "p50": 2,
+            "p95": 2.7,
+            "max": 4.4
           },
           "longFrames": 0
         },
-        "loadMs": 1645
+        "loadMs": 1473
       }
     },
     "zenith": {
@@ -1897,7 +1858,7 @@
         1100,
         832
       ],
-      "bytes": 22757,
+      "bytes": 24008,
       "source": "webgl canvas",
       "overlays_in_image": false,
       "aspect_error_vs_painting": 0.00024,
@@ -2108,24 +2069,24 @@
           }
         },
         "frames": {
-          "frames": 190,
-          "sampleSize": 189,
-          "fps": 58.8,
+          "frames": 186,
+          "sampleSize": 185,
+          "fps": 58.7,
           "intervalMs": {
-            "mean": 17.02,
+            "mean": 17.03,
             "p50": 16.7,
             "p95": 16.8,
-            "max": 33.4
+            "max": 50
           },
           "renderCpuMs": {
-            "mean": 2.16,
-            "p50": 2.1,
-            "p95": 3,
-            "max": 4.9
+            "mean": 2.03,
+            "p50": 1.9,
+            "p95": 2.7,
+            "max": 4.4
           },
           "longFrames": 0
         },
-        "loadMs": 1645
+        "loadMs": 1473
       }
     }
   },
@@ -2340,25 +2301,25 @@
     "note": "frame_error compares frameUv (start.aspect frame) with the measured painting uv. Numbers only; composition is judged by looking at compare-front.jpg."
   },
   "frames_directions_viewer": {
-    "frames": 197,
-    "sampleSize": 196,
+    "frames": 193,
+    "sampleSize": 192,
     "fps": 58.8,
     "intervalMs": {
       "mean": 17.01,
       "p50": 16.7,
       "p95": 16.8,
-      "max": 33.4
+      "max": 50
     },
     "renderCpuMs": {
-      "mean": 2.17,
-      "p50": 2.1,
-      "p95": 3,
-      "max": 4.9
+      "mean": 2.04,
+      "p50": 1.9,
+      "p95": 2.7,
+      "max": 4.4
     },
     "longFrames": 0
   },
   "compare_front": {
-    "file": "/private/tmp/painting-worlds-six/releases/812159301a/captures/villeneuve-bridge/capture/compare-front.jpg",
+    "file": "/private/tmp/painting-worlds-six/releases/1f799ba738/captures/villeneuve-bridge/capture/compare-front.jpg",
     "size": [
       2256,
       898
@@ -2369,9 +2330,9 @@
   },
   "walk_video": {
     "file": "walks.mp4",
-    "start_s": 2.74,
-    "duration_s": 35.56,
-    "bytes": 5474274,
+    "start_s": 1.98,
+    "duration_s": 26.95,
+    "bytes": 3720457,
     "codec": "h264 (libx264 crf 27), no audio",
     "source": "Playwright screencast recording (about 25 fps); use capture.json for frame timings",
     "frame_check": {
@@ -2388,13 +2349,13 @@
       "rejected": false,
       "status": "ok",
       "times_s": [
-        2.84,
-        7.81,
-        12.79,
-        17.76,
-        22.73,
-        27.71,
-        32.68
+        2.15,
+        5.92,
+        9.69,
+        13.46,
+        17.23,
+        21.0,
+        24.77
       ]
     }
   },
@@ -2438,7 +2399,7 @@
           "wait": 300
         }
       ],
-      "input": "Real input from villeneuve-bridge.json: R reset, then walk to (-3.2, -5.5) by W holds and Q/E turns; walk to (-6.2, -9.5) by W holds and Q/E turns; walk to (-8.6, -14.6) by W holds and Q/E turns; face (-10.6, 3, -31.5) by mouse drag; stop 500 ms; snapshot strand-view; stop 300 ms",
+      "input": "Real input from villeneuve-bridge.json: R reset, then walk to (-3.2, -5.5) by W holds and stage-drag turns; walk to (-6.2, -9.5) by W holds and stage-drag turns; walk to (-8.6, -14.6) by W holds and stage-drag turns; face (-10.6, 3, -31.5) by mouse drag; stop 500 ms; snapshot strand-view; stop 300 ms",
       "start_pose": {
         "position": [
           0,
@@ -2461,22 +2422,22 @@
             1100,
             832
           ],
-          "bytes": 193483,
+          "bytes": 193560,
           "source": "webgl canvas",
           "overlays_in_image": false,
           "aspect_error_vs_painting": 0.00024,
           "pose": {
             "position": [
-              -8.6651,
-              -0.4457,
-              -14.5019
+              -8.5476,
+              -0.5635,
+              -14.4896
             ],
-            "yaw": 6.494,
-            "pitch": 11.429,
+            "yaw": 6.88,
+            "pitch": 11.782,
             "fov": 38,
             "eyeHeight": 1.6,
             "ground": {
-              "y": -2.0457,
+              "y": -2.1635,
               "canStand": true
             }
           },
@@ -2489,12 +2450,12 @@
                 -72.4
               ],
               "uv": [
-                0.8968,
-                0.3798
+                0.9022,
+                0.3851
               ],
               "frameUv": [
-                0.8969,
-                0.3798
+                0.9023,
+                0.3851
               ],
               "inFront": true,
               "onCanvas": true
@@ -2507,12 +2468,12 @@
                 -51.0865
               ],
               "uv": [
-                0.9825,
-                0.8755
+                0.9879,
+                0.8801
               ],
               "frameUv": [
-                0.9826,
-                0.8755
+                0.988,
+                0.8801
               ],
               "inFront": true,
               "onCanvas": true
@@ -2526,11 +2487,11 @@
               ],
               "uv": [
                 0.4942,
-                -0.1965
+                -0.192
               ],
               "frameUv": [
                 0.4942,
-                -0.1965
+                -0.192
               ],
               "inFront": true,
               "onCanvas": false
@@ -2543,12 +2504,12 @@
                 -30.75
               ],
               "uv": [
-                0.567,
-                1.0553
+                0.5665,
+                1.0535
               ],
               "frameUv": [
-                0.567,
-                1.0553
+                0.5665,
+                1.0535
               ],
               "inFront": true,
               "onCanvas": false
@@ -2561,12 +2522,12 @@
                 -53.631
               ],
               "uv": [
-                0.6821,
-                0.5525
+                0.6862,
+                0.5571
               ],
               "frameUv": [
-                0.6821,
-                0.5525
+                0.6862,
+                0.5571
               ],
               "inFront": true,
               "onCanvas": true
@@ -2577,62 +2538,77 @@
       "trace": [
         {
           "step": 0,
-          "what": "walk to (-3.2, -5.5) by W holds and Q/E turns",
+          "what": "walk to (-3.2, -5.5) by W holds and stage-drag turns",
           "position": [
-            -3.28,
-            1.5429,
-            -5.5958
+            -3.1454,
+            1.5949,
+            -5.4061
           ],
-          "yaw": -144,
+          "yaw": 30.192,
           "pitch": 3.939,
           "can_stand": true,
-          "moved_m": 6.486,
+          "moved_m": 6.255,
           "expected_m": null,
           "ratio": null,
-          "obstructed": false
+          "obstructed": false,
+          "path_m": 6.255,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 134.2
         },
         {
           "step": 1,
-          "what": "walk to (-6.2, -9.5) by W holds and Q/E turns",
+          "what": "walk to (-6.2, -9.5) by W holds and stage-drag turns",
           "position": [
-            -6.1106,
-            -0.2402,
-            -9.4904
+            -6.1324,
+            -0.1833,
+            -9.4095
           ],
-          "yaw": 36.009,
+          "yaw": 36.727,
           "pitch": 3.939,
           "can_stand": true,
-          "moved_m": 4.815,
+          "moved_m": 4.995,
           "expected_m": null,
           "ratio": null,
-          "obstructed": false
+          "obstructed": false,
+          "path_m": 4.995,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 29.0
         },
         {
           "step": 2,
-          "what": "walk to (-8.6, -14.6) by W holds and Q/E turns",
+          "what": "walk to (-8.6, -14.6) by W holds and stage-drag turns",
           "position": [
-            -8.6651,
-            -0.4618,
-            -14.5019
+            -8.5476,
+            -0.5738,
+            -14.4896
           ],
-          "yaw": 27.009,
+          "yaw": 25.427,
           "pitch": 3.939,
           "can_stand": true,
           "moved_m": 5.625,
           "expected_m": null,
           "ratio": null,
-          "obstructed": false
+          "obstructed": false,
+          "path_m": 5.625,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 50.2
         },
         {
           "step": 3,
           "what": "face (-10.6, 3, -31.5) by mouse drag",
           "position": [
-            -8.6651,
-            -0.4457,
-            -14.5019
+            -8.5476,
+            -0.5635,
+            -14.4896
           ],
-          "yaw": 6.494,
-          "pitch": 11.429,
+          "yaw": 6.88,
+          "pitch": 11.782,
           "can_stand": true,
           "moved_m": 0.0,
           "expected_m": null,
@@ -2641,52 +2617,52 @@
         }
       ],
       "obstructions": [],
-      "walk_seconds_wall": 14.14,
+      "walk_seconds_wall": 9.12,
       "end_pose": {
         "position": [
-          -8.6651,
-          -0.4457,
-          -14.5019
+          -8.5476,
+          -0.5635,
+          -14.4896
         ],
-        "yaw": 6.494,
-        "pitch": 11.429,
+        "yaw": 6.88,
+        "pitch": 11.782,
         "fov": 38,
         "eyeHeight": 1.6,
         "ground": {
-          "y": -2.0457,
+          "y": -2.1635,
           "canStand": true
         }
       },
-      "straight_line_m": 16.893,
-      "path_length_m": 16.926,
+      "straight_line_m": 16.823,
+      "path_length_m": 16.875,
       "frames_raf": {
-        "frames": 845,
+        "frames": 545,
         "mean_ms": 16.73,
         "fps": 59.8,
         "p50_ms": 16.7,
         "p95_ms": 16.7,
         "p99_ms": 16.8,
-        "max_ms": 66.7,
-        "over_50ms": 1,
+        "max_ms": 50.0,
+        "over_50ms": 0,
         "over_100ms": 0
       },
       "frames_viewer": {
-        "frames": 970,
+        "frames": 636,
         "sampleSize": 240,
-        "fps": 59.3,
+        "fps": 59.5,
         "intervalMs": {
-          "mean": 16.87,
+          "mean": 16.81,
           "p50": 16.7,
           "p95": 16.7,
-          "max": 66.7
+          "max": 50
         },
         "renderCpuMs": {
-          "mean": 3.35,
-          "p50": 3.2,
-          "p95": 4.6,
-          "max": 6.9
+          "mean": 2.93,
+          "p50": 2.9,
+          "p95": 3.5,
+          "max": 5.5
         },
-        "longFrames": 1
+        "longFrames": 0
       },
       "endpoint": {
         "file": "route-1-strand.jpg",
@@ -2694,7 +2670,7 @@
           1100,
           832
         ],
-        "bytes": 193483,
+        "bytes": 193560,
         "source": "webgl canvas",
         "overlays_in_image": false,
         "aspect_error_vs_painting": 0.00024
@@ -2708,12 +2684,12 @@
             -72.4
           ],
           "uv": [
-            0.8968,
-            0.3798
+            0.9022,
+            0.3851
           ],
           "frameUv": [
-            0.8969,
-            0.3798
+            0.9023,
+            0.3851
           ],
           "inFront": true,
           "onCanvas": true
@@ -2726,12 +2702,12 @@
             -51.0865
           ],
           "uv": [
-            0.9825,
-            0.8755
+            0.9879,
+            0.8801
           ],
           "frameUv": [
-            0.9826,
-            0.8755
+            0.988,
+            0.8801
           ],
           "inFront": true,
           "onCanvas": true
@@ -2745,11 +2721,11 @@
           ],
           "uv": [
             0.4942,
-            -0.1965
+            -0.192
           ],
           "frameUv": [
             0.4942,
-            -0.1965
+            -0.192
           ],
           "inFront": true,
           "onCanvas": false
@@ -2762,12 +2738,12 @@
             -30.75
           ],
           "uv": [
-            0.567,
-            1.0553
+            0.5665,
+            1.0535
           ],
           "frameUv": [
-            0.567,
-            1.0553
+            0.5665,
+            1.0535
           ],
           "inFront": true,
           "onCanvas": false
@@ -2780,12 +2756,12 @@
             -53.631
           ],
           "uv": [
-            0.6821,
-            0.5525
+            0.6862,
+            0.5571
           ],
           "frameUv": [
-            0.6821,
-            0.5525
+            0.6862,
+            0.5571
           ],
           "inFront": true,
           "onCanvas": true
@@ -2798,15 +2774,15 @@
         ],
         "radius": 0.6,
         "measured_xz": [
-          -8.6651,
-          -14.5019
+          -8.5476,
+          -14.4896
         ],
-        "distance_m": 0.118,
+        "distance_m": 0.122,
         "inside": true
       },
       "video_window_s": [
-        3.04,
-        18.22
+        2.28,
+        12.25
       ]
     },
     {
@@ -2860,7 +2836,7 @@
           "wait": 300
         }
       ],
-      "input": "Real input from villeneuve-bridge.json: R reset, then walk to (-6.5, -3) by W holds and Q/E turns; walk to (-12.6, -7.6) by W holds and Q/E turns; walk to (-13.45, -9.4) by W holds and Q/E turns; walk to (-12, -17.9) by W holds and Q/E turns; walk to (-13.6, -18.5) by W holds and Q/E turns; face (-13.1, 9, -31.5) by mouse drag; stop 500 ms; snapshot bridge-head-view; stop 300 ms",
+      "input": "Real input from villeneuve-bridge.json: R reset, then walk to (-6.5, -3) by W holds and stage-drag turns; walk to (-12.6, -7.6) by W holds and stage-drag turns; walk to (-13.45, -9.4) by W holds and stage-drag turns; walk to (-12, -17.9) by W holds and stage-drag turns; walk to (-13.6, -18.5) by W holds and stage-drag turns; face (-13.1, 9, -31.5) by mouse drag; stop 500 ms; snapshot bridge-head-view; stop 300 ms",
       "start_pose": {
         "position": [
           0,
@@ -2883,22 +2859,22 @@
             1100,
             832
           ],
-          "bytes": 205695,
+          "bytes": 198076,
           "source": "webgl canvas",
           "overlays_in_image": false,
           "aspect_error_vs_painting": 0.00024,
           "pose": {
             "position": [
-              -13.5036,
-              6.3891,
-              -18.4775
+              -13.4948,
+              6.3881,
+              -18.4526
             ],
-            "yaw": -1.775,
-            "pitch": 11.34,
+            "yaw": -1.733,
+            "pitch": 11.324,
             "fov": 38,
             "eyeHeight": 1.6,
             "ground": {
-              "y": 4.7891,
+              "y": 4.7881,
               "canStand": true
             }
           },
@@ -2911,12 +2887,12 @@
                 -72.4
               ],
               "uv": [
-                0.8508,
-                0.5404
+                0.8513,
+                0.54
               ],
               "frameUv": [
-                0.8509,
-                0.5404
+                0.8514,
+                0.54
               ],
               "inFront": true,
               "onCanvas": true
@@ -2929,12 +2905,12 @@
                 -51.0865
               ],
               "uv": [
-                1.0259,
-                1.2115
+                1.0262,
+                1.2108
               ],
               "frameUv": [
-                1.0261,
-                1.2115
+                1.0263,
+                1.2108
               ],
               "inFront": true,
               "onCanvas": false
@@ -2947,12 +2923,12 @@
                 -31.5
               ],
               "uv": [
-                0.6873,
-                0.149
+                0.6871,
+                0.1495
               ],
               "frameUv": [
-                0.6874,
-                0.149
+                0.6871,
+                0.1495
               ],
               "inFront": true,
               "onCanvas": true
@@ -2965,12 +2941,12 @@
                 -30.75
               ],
               "uv": [
-                0.8798,
-                2.1691
+                0.8789,
+                2.1651
               ],
               "frameUv": [
-                0.8799,
-                2.1691
+                0.8789,
+                2.1651
               ],
               "inFront": true,
               "onCanvas": false
@@ -2983,12 +2959,12 @@
                 -53.631
               ],
               "uv": [
-                0.685,
-                0.8112
+                0.6854,
+                0.8108
               ],
               "frameUv": [
-                0.6851,
-                0.8112
+                0.6855,
+                0.8108
               ],
               "inFront": true,
               "onCanvas": true
@@ -2999,94 +2975,119 @@
       "trace": [
         {
           "step": 0,
-          "what": "walk to (-6.5, -3) by W holds and Q/E turns",
+          "what": "walk to (-6.5, -3) by W holds and stage-drag turns",
           "position": [
-            -6.4577,
+            -6.4143,
             1.6,
-            -3.0797
+            -2.9605
           ],
-          "yaw": 64.503,
+          "yaw": 65.225,
           "pitch": 3.939,
           "can_stand": true,
-          "moved_m": 7.154,
+          "moved_m": 7.065,
           "expected_m": null,
           "ratio": null,
-          "obstructed": false
+          "obstructed": false,
+          "path_m": 7.065,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 289.9
         },
         {
           "step": 1,
-          "what": "walk to (-12.6, -7.6) by W holds and Q/E turns",
+          "what": "walk to (-12.6, -7.6) by W holds and stage-drag turns",
           "position": [
-            -12.6931,
-            2.2453,
-            -7.6161
+            -12.4622,
+            2.6734,
+            -7.4966
           ],
-          "yaw": -116.991,
+          "yaw": 53.129,
           "pitch": 3.939,
           "can_stand": true,
-          "moved_m": 7.711,
+          "moved_m": 7.56,
           "expected_m": null,
           "ratio": null,
-          "obstructed": false
+          "obstructed": false,
+          "path_m": 7.56,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 53.8
         },
         {
           "step": 2,
-          "what": "walk to (-13.45, -9.4) by W holds and Q/E turns",
+          "what": "walk to (-13.45, -9.4) by W holds and stage-drag turns",
           "position": [
-            -13.3706,
-            1.6576,
-            -9.3805
+            -13.3742,
+            1.6127,
+            -9.254
           ],
-          "yaw": 21.006,
+          "yaw": 27.427,
           "pitch": 3.939,
           "can_stand": true,
-          "moved_m": 1.89,
+          "moved_m": 1.98,
           "expected_m": null,
           "ratio": null,
-          "obstructed": false
+          "obstructed": false,
+          "path_m": 1.98,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 114.2
         },
         {
           "step": 3,
-          "what": "walk to (-12, -17.9) by W holds and Q/E turns",
+          "what": "walk to (-12, -17.9) by W holds and stage-drag turns",
           "position": [
-            -12.0415,
-            6.3526,
-            -17.7805
+            -12.0181,
+            6.381,
+            -17.7863
           ],
-          "yaw": -8.991,
+          "yaw": -9.031,
           "pitch": 3.939,
           "can_stand": true,
-          "moved_m": 8.504,
+          "moved_m": 8.639,
           "expected_m": null,
           "ratio": null,
-          "obstructed": false
+          "obstructed": false,
+          "path_m": 8.639,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 162.0
         },
         {
           "step": 4,
-          "what": "walk to (-13.6, -18.5) by W holds and Q/E turns",
+          "what": "walk to (-13.6, -18.5) by W holds and stage-drag turns",
           "position": [
-            -13.5036,
-            6.3869,
-            -18.4775
+            -13.4948,
+            6.386,
+            -18.4526
           ],
-          "yaw": 64.512,
+          "yaw": 65.717,
           "pitch": 3.939,
           "can_stand": true,
           "moved_m": 1.62,
           "expected_m": null,
           "ratio": null,
-          "obstructed": false
+          "obstructed": false,
+          "path_m": 1.62,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 332.2
         },
         {
           "step": 5,
           "what": "face (-13.1, 9, -31.5) by mouse drag",
           "position": [
-            -13.5036,
-            6.3891,
-            -18.4775
+            -13.4948,
+            6.3881,
+            -18.4526
           ],
-          "yaw": -1.775,
-          "pitch": 11.34,
+          "yaw": -1.733,
+          "pitch": 11.324,
           "can_stand": true,
           "moved_m": 0.0,
           "expected_m": null,
@@ -3095,50 +3096,50 @@
         }
       ],
       "obstructions": [],
-      "walk_seconds_wall": 18.69,
+      "walk_seconds_wall": 15.27,
       "end_pose": {
         "position": [
-          -13.5036,
-          6.3891,
-          -18.4775
+          -13.4948,
+          6.3881,
+          -18.4526
         ],
-        "yaw": -1.775,
-        "pitch": 11.34,
+        "yaw": -1.733,
+        "pitch": 11.324,
         "fov": 38,
         "eyeHeight": 1.6,
         "ground": {
-          "y": 4.7891,
+          "y": 4.7881,
           "canStand": true
         }
       },
-      "straight_line_m": 22.886,
-      "path_length_m": 26.88,
+      "straight_line_m": 22.861,
+      "path_length_m": 26.864,
       "frames_raf": {
-        "frames": 1119,
+        "frames": 915,
         "mean_ms": 16.7,
         "fps": 59.9,
         "p50_ms": 16.7,
-        "p95_ms": 16.8,
+        "p95_ms": 16.7,
         "p99_ms": 16.8,
-        "max_ms": 50.0,
+        "max_ms": 49.9,
         "over_50ms": 0,
         "over_100ms": 0
       },
       "frames_viewer": {
-        "frames": 2147,
+        "frames": 1604,
         "sampleSize": 240,
         "fps": 59.5,
         "intervalMs": {
-          "mean": 16.81,
+          "mean": 16.8,
           "p50": 16.7,
           "p95": 16.8,
-          "max": 50
+          "max": 49.9
         },
         "renderCpuMs": {
-          "mean": 3.27,
-          "p50": 3.3,
-          "p95": 3.9,
-          "max": 4.9
+          "mean": 2.84,
+          "p50": 2.8,
+          "p95": 4.6,
+          "max": 7.4
         },
         "longFrames": 0
       },
@@ -3148,7 +3149,7 @@
           1100,
           832
         ],
-        "bytes": 205695,
+        "bytes": 198076,
         "source": "webgl canvas",
         "overlays_in_image": false,
         "aspect_error_vs_painting": 0.00024
@@ -3162,12 +3163,12 @@
             -72.4
           ],
           "uv": [
-            0.8508,
-            0.5404
+            0.8513,
+            0.54
           ],
           "frameUv": [
-            0.8509,
-            0.5404
+            0.8514,
+            0.54
           ],
           "inFront": true,
           "onCanvas": true
@@ -3180,12 +3181,12 @@
             -51.0865
           ],
           "uv": [
-            1.0259,
-            1.2115
+            1.0262,
+            1.2108
           ],
           "frameUv": [
-            1.0261,
-            1.2115
+            1.0263,
+            1.2108
           ],
           "inFront": true,
           "onCanvas": false
@@ -3198,12 +3199,12 @@
             -31.5
           ],
           "uv": [
-            0.6873,
-            0.149
+            0.6871,
+            0.1495
           ],
           "frameUv": [
-            0.6874,
-            0.149
+            0.6871,
+            0.1495
           ],
           "inFront": true,
           "onCanvas": true
@@ -3216,12 +3217,12 @@
             -30.75
           ],
           "uv": [
-            0.8798,
-            2.1691
+            0.8789,
+            2.1651
           ],
           "frameUv": [
-            0.8799,
-            2.1691
+            0.8789,
+            2.1651
           ],
           "inFront": true,
           "onCanvas": false
@@ -3234,12 +3235,12 @@
             -53.631
           ],
           "uv": [
-            0.685,
-            0.8112
+            0.6854,
+            0.8108
           ],
           "frameUv": [
-            0.6851,
-            0.8112
+            0.6855,
+            0.8108
           ],
           "inFront": true,
           "onCanvas": true
@@ -3252,15 +3253,15 @@
         ],
         "radius": 0.6,
         "measured_xz": [
-          -13.5036,
-          -18.4775
+          -13.4948,
+          -18.4526
         ],
-        "distance_m": 0.099,
+        "distance_m": 0.115,
         "inside": true
       },
       "video_window_s": [
-        18.22,
-        37.8
+        12.25,
+        28.43
       ]
     }
   ],
@@ -3269,12 +3270,12 @@
     "min_endpoint_separation_m": 0.3,
     "floors_note": "defaults are the upstream validator floors (0.3 m); small rooms are not asked for more",
     "endpoint_gap_m": {
-      "route-1-strand/route-2-bridge-head": 9.27
+      "route-1-strand/route-2-bridge-head": 9.408
     }
   },
   "public_desktop": {
     "label": "real public page, desktop Chrome, 1440x900 CSS, mouse and keyboard",
-    "url": "http://127.0.0.1:50010/?world=villeneuve-bridge",
+    "url": "http://127.0.0.1:55925/?world=villeneuve-bridge",
     "viewport": [
       1440,
       900
@@ -3286,7 +3287,7 @@
           1440,
           900
         ],
-        "bytes": 259621,
+        "bytes": 253985,
         "source": "page screenshot",
         "note": "Public page at load, before any input"
       },
@@ -3296,7 +3297,7 @@
           1440,
           900
         ],
-        "bytes": 235121,
+        "bytes": 222542,
         "source": "page screenshot",
         "note": "After real key holds W 900 ms and E 500 ms"
       },
@@ -3306,7 +3307,7 @@
           1440,
           900
         ],
-        "bytes": 169194,
+        "bytes": 167833,
         "source": "page screenshot",
         "note": "Compare dialog opened with the mouse"
       },
@@ -3316,7 +3317,7 @@
           1440,
           900
         ],
-        "bytes": 186305,
+        "bytes": 186407,
         "source": "page screenshot",
         "note": "Original inspector opened with the mouse"
       },
@@ -3326,7 +3327,7 @@
           1440,
           900
         ],
-        "bytes": 259688,
+        "bytes": 254120,
         "source": "page screenshot",
         "note": "After clicking Reset"
       }
@@ -3346,7 +3347,7 @@
       "title": "The Bridge at Villeneuve-la-Garenne"
     },
     "difference_from_initial": {
-      "walked": 28.48,
+      "walked": 27.59,
       "reset": 0.03
     },
     "has_touch_class_after_mouse_use": false
@@ -3357,7 +3358,7 @@
       "real_device": false,
       "method": "Desktop chrome with Playwright device emulation: 390x844 CSS viewport, DPR 3, touch, mobile user agent (Pixel 7 string). Touch via CDP Input.dispatchTouchEvent."
     },
-    "url": "http://127.0.0.1:50010/?world=villeneuve-bridge",
+    "url": "http://127.0.0.1:55925/?world=villeneuve-bridge",
     "shots": {
       "initial": {
         "file": "mobile-emulated-initial.jpg",
@@ -3365,7 +3366,7 @@
           1170,
           2532
         ],
-        "bytes": 304046,
+        "bytes": 299525,
         "source": "page screenshot",
         "note": "Public page at load, before any input"
       },
@@ -3375,7 +3376,7 @@
           1170,
           2532
         ],
-        "bytes": 321075,
+        "bytes": 317308,
         "source": "page screenshot",
         "note": "After holding the touch pad at [-0.427, -0.735] of travel for 1372 ms"
       },
@@ -3385,7 +3386,7 @@
           1170,
           2532
         ],
-        "bytes": 278893,
+        "bytes": 273654,
         "source": "page screenshot",
         "note": "After a one-finger touch drag of (-140, +0) CSS px on the stage"
       },
@@ -3395,7 +3396,7 @@
           1170,
           2532
         ],
-        "bytes": 338094,
+        "bytes": 333315,
         "source": "page screenshot",
         "note": "Pad held with one finger while a second finger drags the opposite way"
       },
@@ -3405,7 +3406,7 @@
           1170,
           2532
         ],
-        "bytes": 221813,
+        "bytes": 221039,
         "source": "page screenshot",
         "note": "Compare dialog opened by tapping Compare"
       },
@@ -3415,7 +3416,7 @@
           1170,
           2532
         ],
-        "bytes": 332070,
+        "bytes": 331880,
         "source": "page screenshot",
         "note": "Original inspector opened by tapping the original thumbnail"
       },
@@ -3425,7 +3426,7 @@
           1170,
           2532
         ],
-        "bytes": 304533,
+        "bytes": 300040,
         "source": "page screenshot",
         "note": "After tapping Reset"
       }
@@ -3496,9 +3497,9 @@
     "touch_frames": {
       "label": "desktop Chrome touch emulation (CDP touch events), not a real device",
       "method": "passive touch listeners + requestAnimationFrame; only intervals with a contact down at both ends",
-      "frames_total": 580,
-      "sample_count": 337,
-      "active_seconds": 5.62,
+      "frames_total": 631,
+      "sample_count": 348,
+      "active_seconds": 5.8,
       "mean_fps": 60.0,
       "mean_ms": 16.67,
       "p50_ms": 16.7,
@@ -3509,8 +3510,8 @@
       "max_contacts_whole_run": 2,
       "pointerdowns_whole_run": 9,
       "window": "together",
-      "frames_in_window": 144,
-      "frames_with_two_contacts": 142,
+      "frames_in_window": 145,
+      "frames_with_two_contacts": 143,
       "max_contacts_in_window": 2,
       "distinct_pointer_ids": [
         4,
@@ -3526,17 +3527,17 @@
       "genuine_two_touch": true
     },
     "difference_from_initial": {
-      "joystick": 12.24,
-      "drag": 23.2,
-      "together": 16.13,
-      "reset": 0.11
+      "joystick": 12.35,
+      "drag": 24.15,
+      "together": 16.75,
+      "reset": 0.12
     },
     "difference_note": "Mean absolute grey difference (0-255) against the initial screenshot; raw numbers, not a pass/fail threshold.",
     "video": {
       "file": "mobile.mp4",
-      "start_s": 2.32,
-      "duration_s": 9.89,
-      "bytes": 498533,
+      "start_s": 2.29,
+      "duration_s": 10.79,
+      "bytes": 527038,
       "codec": "h264 (libx264 crf 27), no audio",
       "source": "Playwright screencast recording (about 25 fps); use capture.json for frame timings",
       "frame_check": {
@@ -3553,20 +3554,20 @@
         "rejected": false,
         "status": "ok",
         "times_s": [
-          0.79,
-          2.18,
-          3.57,
-          4.96,
-          6.35,
-          7.74,
-          9.13
+          0.86,
+          2.37,
+          3.87,
+          5.38,
+          6.89,
+          8.39,
+          9.9
         ]
       }
     }
   },
   "mobile_readings": {
     "label": "phone emulation on the diagnostic page; camera read after each real touch gesture",
-    "url": "http://127.0.0.1:50010/?world=villeneuve-bridge&review=1&joystick=1",
+    "url": "http://127.0.0.1:55925/?world=villeneuve-bridge&review=1&joystick=1",
     "stage_box_css": {
       "x": 0,
       "y": 0,
@@ -3590,8 +3591,8 @@
       "max_contacts_whole_run": 2,
       "pointerdowns_whole_run": 4,
       "window": "together",
-      "frames_in_window": 222,
-      "frames_with_two_contacts": 218,
+      "frames_in_window": 223,
+      "frames_with_two_contacts": 219,
       "max_contacts_in_window": 2,
       "distinct_pointer_ids": [
         4,
@@ -3624,9 +3625,9 @@
       },
       "joystick": {
         "position": [
-          -1.7853,
+          -1.7855,
           1.6,
-          -3.0731
+          -3.0734
         ],
         "yaw": 0,
         "pitch": 3.939,
@@ -3640,9 +3641,9 @@
       },
       "drag": {
         "position": [
-          -1.7853,
+          -1.7855,
           1.6,
-          -3.0731
+          -3.0734
         ],
         "yaw": -50.4,
         "pitch": 3.939,
@@ -3656,16 +3657,16 @@
       },
       "together": {
         "position": [
-          -5.6989,
-          -0.2703,
-          -9.4393
+          -5.6788,
+          -0.2811,
+          -9.461
         ],
         "yaw": -0.0,
         "pitch": 3.939,
         "fov": 89.131,
         "eyeHeight": 1.6,
         "ground": {
-          "y": -1.8716,
+          "y": -1.8824,
           "canStand": true
         },
         "note": "Pad held with one finger while a second finger drags the opposite way"
@@ -3674,12 +3675,12 @@
     "effects": {
       "joystick_moved_m": 3.554,
       "drag_turned_deg": 50.4,
-      "together_moved_m": 7.473,
+      "together_moved_m": 7.481,
       "together_turned_deg": 50.4
     },
     "status": "done"
   },
-  "finished": "2026-12-11T05:35:11+00:00",
+  "finished": "2026-12-11T05:52:56+00:00",
   "status": "complete",
   "browser_errors": [],
   "failures": [],
@@ -3711,5 +3712,5 @@
     "strand-view.jpg",
     "walks.mp4"
   ],
-  "total_output_bytes": 11313107
+  "total_output_bytes": 9527557
 }

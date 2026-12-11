@@ -1,0 +1,223 @@
+{
+  "worlds": [
+    {
+      "id": "seashore",
+      "revision": "a77e3cfc6f2217e7e2b82fab1ab9731d0fec0567",
+      "status": "passed",
+      "sky_mode": "outdoor",
+      "issues": [],
+      "plan": {
+        "left": "Landward trees and a shaded beach path with wicker bench, water at far right.",
+        "right": "Look along coast and sand, wicker chair edge at far left, open blue sea.",
+        "back": "Sunlit wooded promenade leading inland, low barrier and reflected sky in the distance.",
+        "front": "Seated woman in a dark-blue outfit and straw hat on a sheltered seaside terrace, bright sea and tiny sails.",
+        "up": "Close the view overhead as recorded for sky_mode 'outdoor' in the capture plan."
+      },
+      "hero_features": [
+        {
+          "feature": "Sitter and bonnet",
+          "source_basis": "A dark blue hat with pale trimming surrounds the turned face.",
+          "implementation": "Separate surfaces describe the head, curls, ribbon and brim around the sitter’s profile.",
+          "passed": true
+        },
+        {
+          "feature": "Hands and needlework",
+          "source_basis": "The pale hands, narrow needle and lace rest against the blue skirt.",
+          "implementation": "Two shaped hands and the needle sit above the modelled lap inside the chair arms.",
+          "passed": true
+        },
+        {
+          "feature": "Wicker armchair and coast",
+          "source_basis": "Golden curved cane frames the blue dress against the sea.",
+          "implementation": "The woven chair, rails, four legs and skirt separate as the path circles the sitter, with the sea behind them.",
+          "passed": true
+        }
+      ],
+      "captures": [
+        {
+          "view": "front",
+          "file": "capture/dir-front.jpg",
+          "position": [
+            0,
+            1.3,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -13.4,
+          "viewport": [
+            870,
+            1100
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The dark bonnet, eyes, white collar, working hands and curved cane rail hold the portrait together against a blue-green sea and yellow headland."
+        },
+        {
+          "view": "left",
+          "file": "capture/dir-left.jpg",
+          "position": [
+            0,
+            1.3,
+            0
+          ],
+          "yaw": 90,
+          "pitch": -13.4,
+          "viewport": [
+            870,
+            1100
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "A coursed stone wall and small white and orange flowers line the landward side of the terrace."
+        },
+        {
+          "view": "right",
+          "file": "capture/dir-right.jpg",
+          "position": [
+            0,
+            1.3,
+            0
+          ],
+          "yaw": -90,
+          "pitch": -13.4,
+          "viewport": [
+            870,
+            1100
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The opposite direction opens toward the blue water, with a flower bed along the near sand."
+        },
+        {
+          "view": "back",
+          "file": "capture/dir-back.jpg",
+          "position": [
+            0,
+            1.3,
+            0
+          ],
+          "yaw": 180,
+          "pitch": -13.4,
+          "viewport": [
+            870,
+            1100
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "A shaded avenue leads away behind the chair. Separate trees cast shadows across the ground."
+        },
+        {
+          "view": "up",
+          "file": "capture/dir-up.jpg",
+          "position": [
+            0,
+            1.3,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 62,
+          "viewport": [
+            870,
+            1100
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Blue sky shows between clusters of green leaves above the chair."
+        },
+        {
+          "view": "zenith",
+          "file": "capture/dir-zenith.jpg",
+          "position": [
+            0,
+            1.3,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 84,
+          "viewport": [
+            870,
+            1100
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Directly overhead, the nearest dark crown fills one side of a pale blue gap."
+        }
+      ],
+      "routes": [
+        {
+          "purpose": "Close detail and three-quarter portrait: step right and forward round the near arm of the chair to stand on the seaward side in front of the sitter's knees, 1.4 m from her, and turn back to her.",
+          "input": "Real input from seashore.json: R reset, then walk to (0.75, -0.3) by W holds and stage-drag turns; walk to (1.3, -0.75) by W holds and stage-drag turns; walk to (1.5, -1.25) by W holds and stage-drag turns; face (0, 0.95, -1.55) by mouse drag; stop 500 ms; snapshot portrait-at-the-knee-view; stop 300 ms",
+          "start": [
+            0,
+            1.3,
+            0
+          ],
+          "end": [
+            1.4549,
+            1.3,
+            -1.1453
+          ],
+          "file": "capture/route-1-portrait-at-the-knee.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "The first route brings the sitter’s hands and needle closer. Looking from the knee shows the bonnet and collar from the front, between the separate arms of the wicker chair."
+        },
+        {
+          "purpose": "Reverse view in context: pass on the landward side behind the chair back, between it and the red-leaved plant, walk out to the edge of the terrace above the beach and turn round.",
+          "input": "Real input from seashore.json: R reset, then walk to (-0.8, -0.7) by W holds and stage-drag turns; walk to (-1, -1.8) by W holds and stage-drag turns; walk to (-0.4, -2.75) by W holds and stage-drag turns; walk to (0.4, -4.2) by W holds and stage-drag turns; walk to (0.9, -5.3) by W holds and stage-drag turns; face (0.1, 0.9, -1.55) by mouse drag; stop 500 ms; snapshot round-the-chair-to-the-terrace-edge-view; stop 300 ms",
+          "start": [
+            0,
+            1.3,
+            0
+          ],
+          "end": [
+            0.8046,
+            1.3,
+            -5.1743
+          ],
+          "file": "capture/route-2-round-the-chair-to-the-terrace-edge.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "I walked around the chair to the seaward terrace and turned back. The hat, dress, arched chair legs and arm now form a seated profile, with the tree-lined avenue beyond."
+        }
+      ],
+      "checks": {
+        "composition": {
+          "passed": true,
+          "note": "The dark bonnet, eyes, white collar, working hands and curved cane rail hold the portrait together against a blue-green sea and yellow headland. Measured landmarks project within 0.00004 of the museum image (worst: eye)."
+        },
+        "sky": {
+          "passed": true,
+          "note": "Blue sky shows between clusters of green leaves above the chair. Directly overhead, the nearest dark crown fills one side of a pale blue gap."
+        },
+        "surroundings": {
+          "passed": true,
+          "note": "A coursed stone wall and small white and orange flowers line the landward side of the terrace. The opposite direction opens toward the blue water, with a flower bed along the near sand. A shaded avenue leads away behind the chair. Separate trees cast shadows across the ground."
+        },
+        "hero_detail": {
+          "passed": true,
+          "note": "Sitter and bonnet: A dark blue hat with pale trimming surrounds the turned face. Separate surfaces describe the head, curls, ribbon and brim around the sitter’s profile. Hands and needlework: The pale hands, narrow needle and lace rest against the blue skirt. Two shaped hands and the needle sit above the modelled lap inside the chair arms. Wicker armchair and coast: Golden curved cane frames the blue dress against the sea. The woven chair, rails, four legs and skirt separate as the path circles the sitter, with the sea behind them."
+        },
+        "runtime": {
+          "passed": true,
+          "note": "Finite geometry: 98 geometries (98 drawable, 12 materials), no invalid or non-finite transforms, 263 standable samples within 8 m, start standable. route-1-portrait-at-the-knee ended 0.11 m from its target after 1.85 m (path 1.94 m), route-2-round-the-chair-to-the-terrace-edge ended 0.16 m from its target after 5.24 m (path 5.94 m). Frame rate on the walks: 60 fps; 60 fps; long frames [0, 0]. No browser errors and no capture failures; 64 of 66 frames in the together window held two touch contacts (pointer ids [4, 5], touch)."
+        },
+        "mobile": {
+          "passed": true,
+          "note": "The chair, face and sea fit in the tall phone view. Walking brings the flowers forward; dragging turns toward the avenue. Moving and looking together passes a physical tree trunk. Compare, Original and Reset all work. The recorded touches changed the view (mean grey difference from the initial shot: joystick 19.20, drag 26.75, together 22.24, reset 0.10), and 64 of 66 frames in the together window held two touch contacts (pointer ids [4, 5], touch).",
+          "file": "capture/mobile-emulated-initial.jpg",
+          "viewport": [
+            390,
+            844
+          ]
+        },
+        "lighting": {
+          "passed": true,
+          "note": "Daylight from the terrace lights the sitter’s face, white collar and hands while her jacket stays dark. At the first endpoint the bright edging on the bonnet and chair remains distinct from the shade under her chin.",
+          "file": "capture/dir-front.jpg",
+          "moved_file": "capture/route-1-portrait-at-the-knee.jpg"
+        }
+      }
+    }
+  ]
+}

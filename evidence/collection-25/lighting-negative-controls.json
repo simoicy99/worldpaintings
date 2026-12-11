@@ -1,0 +1,16 @@
+{
+  "input": "evidence/paris/manifest.json",
+  "original_passes": true,
+  "with_lighting_removed": {
+    "upstream_errors": [],
+    "local_errors": [
+      "paris: missing checks.lighting (separate lighting review is required)"
+    ]
+  },
+  "same_fixed_and_moved_frame": {
+    "upstream_errors": [],
+    "local_errors": [
+      "paris/lighting: moved_file capture/dir-front.jpg is not associated: it is a direction capture; use file"
+    ]
+  }
+}
