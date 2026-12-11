@@ -3,7 +3,7 @@
   "worlds": [
     {
       "id": "landers-peak",
-      "revision": "8be717b",
+      "revision": "ca14aa6",
       "status": "needs-work",
       "sky_mode": "outdoor",
       "issues": [
@@ -140,9 +140,9 @@
             0
           ],
           "end": [
-            -8.8311,
+            -8.8309,
             -1.485,
-            -20.2751
+            -20.2748
           ],
           "file": "capture/route-1.jpg",
           "inspected": false,
@@ -158,9 +158,9 @@
             0
           ],
           "end": [
-            -6.8363,
-            4.1126,
-            7.4778
+            -6.8815,
+            4.1132,
+            7.4839
           ],
           "file": "capture/route-2.jpg",
           "inspected": false,

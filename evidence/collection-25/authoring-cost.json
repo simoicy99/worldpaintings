@@ -1,0 +1,480 @@
+{
+  "scope": "Twenty additional paintings, shared rendering and verification tooling, jump controls and the Vermeer figure refinement.",
+  "basis": "Claude Code total_cost_usd usage estimates. The highest cumulative value for each unique session is counted once. Unpriced work is excluded. These figures do not give an invoice total.",
+  "completed_sessions_with_an_estimate": 49,
+  "items": [
+    {
+      "work": [
+        "Vermeer figure refinement"
+      ],
+      "usd_estimate": 9.23138,
+      "models": [
+        "claude-fable-5-2"
+      ]
+    },
+    {
+      "work": [
+        "andes map",
+        "andes scene"
+      ],
+      "usd_estimate": 1.84945,
+      "models": [
+        "claude-fable-5-2"
+      ]
+    },
+    {
+      "work": [
+        "arbor figure",
+        "dutch-arbor scene"
+      ],
+      "usd_estimate": 5.76834,
+      "models": [
+        "claude-fable-5-2"
+      ]
+    },
+    {
+      "work": [
+        "arles giverny"
+      ],
+      "usd_estimate": 14.20621,
+      "models": [
+        "claude-fable-5-2"
+      ]
+    },
+    {
+      "work": [
+        "assembler canopy",
+        "assembler interiors",
+        "review assembler"
+      ],
+      "usd_estimate": 0.83152,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "work": [
+        "atelier",
+        "deciduous",
+        "forest finish"
+      ],
+      "usd_estimate": 15.53683,
+      "models": [
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "work": [
+        "bierstadt sky"
+      ],
+      "usd_estimate": 5.77236,
+      "models": [
+        "claude-fable-5-2"
+      ]
+    },
+    {
+      "work": [
+        "bonheur finish",
+        "calves scene"
+      ],
+      "usd_estimate": 26.05638,
+      "models": [
+        "claude-fable-5-2"
+      ]
+    },
+    {
+      "work": [
+        "campo-angelo scene"
+      ],
+      "usd_estimate": 8.49134,
+      "models": [
+        "claude-fable-5-2"
+      ]
+    },
+    {
+      "work": [
+        "capture half turn"
+      ],
+      "usd_estimate": 0.1921,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "work": [
+        "catalog docs precision"
+      ],
+      "usd_estimate": 0.17986,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "work": [
+        "cezanne finish",
+        "sainte-victoire scene"
+      ],
+      "usd_estimate": 23.66614,
+      "models": [
+        "claude-fable-5-2"
+      ]
+    },
+    {
+      "work": [
+        "childs-bath scene"
+      ],
+      "usd_estimate": 4.09725,
+      "models": [
+        "claude-fable-5-2"
+      ]
+    },
+    {
+      "work": [
+        "clean front",
+        "environment finish"
+      ],
+      "usd_estimate": 14.28145,
+      "models": [
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "work": [
+        "constable sky",
+        "salisbury scene"
+      ],
+      "usd_estimate": 12.60361,
+      "models": [
+        "claude-fable-5-2"
+      ]
+    },
+    {
+      "work": [
+        "contact label"
+      ],
+      "usd_estimate": 0.06523,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "work": [
+        "dance-class scene"
+      ],
+      "usd_estimate": 13.76372,
+      "models": [
+        "claude-fable-5-2"
+      ]
+    },
+    {
+      "work": [
+        "deck jump"
+      ],
+      "usd_estimate": 0.54975,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "work": [
+        "endpoint distance wording"
+      ],
+      "usd_estimate": 0.14684,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "work": [
+        "engineering",
+        "maps finish",
+        "route compat",
+        "route length"
+      ],
+      "usd_estimate": 1.98557,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "work": [
+        "expanded readme"
+      ],
+      "usd_estimate": 0.53444,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "work": [
+        "extra sky registry"
+      ],
+      "usd_estimate": 0.1771,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "work": [
+        "film audit",
+        "film guard"
+      ],
+      "usd_estimate": 0.94078,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "work": [
+        "final gallery docs"
+      ],
+      "usd_estimate": 0.08732,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "work": [
+        "friedrich finish",
+        "moonwatchers scene"
+      ],
+      "usd_estimate": 16.04461,
+      "models": [
+        "claude-fable-5-2"
+      ]
+    },
+    {
+      "work": [
+        "gallery finish",
+        "shared"
+      ],
+      "usd_estimate": 7.00993,
+      "models": [
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "work": [
+        "gestured capture"
+      ],
+      "usd_estimate": 1.97794,
+      "models": [
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "work": [
+        "grande-jatte scene",
+        "seurat finish"
+      ],
+      "usd_estimate": 19.17763,
+      "models": [
+        "claude-fable-5-2"
+      ]
+    },
+    {
+      "work": [
+        "knitting scene"
+      ],
+      "usd_estimate": 3.45189,
+      "models": [
+        "claude-fable-5-2"
+      ]
+    },
+    {
+      "work": [
+        "landers-peak scene"
+      ],
+      "usd_estimate": 15.26683,
+      "models": [
+        "claude-fable-5-2"
+      ]
+    },
+    {
+      "work": [
+        "late map extents"
+      ],
+      "usd_estimate": 0.10823,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "work": [
+        "lion-repast scene",
+        "rousseau finish"
+      ],
+      "usd_estimate": 22.19416,
+      "models": [
+        "claude-fable-5-2"
+      ]
+    },
+    {
+      "work": [
+        "offmap view"
+      ],
+      "usd_estimate": 0.26785,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "work": [
+        "oxbow map",
+        "oxbow scene"
+      ],
+      "usd_estimate": 2.40046,
+      "models": [
+        "claude-fable-5-2"
+      ]
+    },
+    {
+      "work": [
+        "paris edo"
+      ],
+      "usd_estimate": 8.23208,
+      "models": [
+        "claude-fable-5-2"
+      ]
+    },
+    {
+      "work": [
+        "pissarro finish",
+        "winter-boulevard scene"
+      ],
+      "usd_estimate": 21.0851,
+      "models": [
+        "claude-fable-5-2"
+      ]
+    },
+    {
+      "work": [
+        "registry align"
+      ],
+      "usd_estimate": 7.35561,
+      "models": [
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "work": [
+        "registry data"
+      ],
+      "usd_estimate": 0.09697,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "work": [
+        "renoir channel"
+      ],
+      "usd_estimate": 0.24158,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "work": [
+        "review index",
+        "review time fix"
+      ],
+      "usd_estimate": 0.99381,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "work": [
+        "scene whitespace"
+      ],
+      "usd_estimate": 0.06794,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "work": [
+        "seashore plan"
+      ],
+      "usd_estimate": 0.10545,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "work": [
+        "seashore scene"
+      ],
+      "usd_estimate": 16.5604,
+      "models": [
+        "claude-fable-5-2"
+      ]
+    },
+    {
+      "work": [
+        "sisley finish",
+        "villeneuve-bridge scene"
+      ],
+      "usd_estimate": 18.43931,
+      "models": [
+        "claude-fable-5-2"
+      ]
+    },
+    {
+      "work": [
+        "snap-the-whip scene"
+      ],
+      "usd_estimate": 10.41618,
+      "models": [
+        "claude-fable-5-2"
+      ]
+    },
+    {
+      "work": [
+        "transient type"
+      ],
+      "usd_estimate": 0.07644,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "work": [
+        "trouville finish",
+        "trouville scene"
+      ],
+      "usd_estimate": 15.8307,
+      "models": [
+        "claude-fable-5-2"
+      ]
+    },
+    {
+      "work": [
+        "wheat finish",
+        "wheat-cypresses scene"
+      ],
+      "usd_estimate": 20.6392,
+      "models": [
+        "claude-fable-5-2"
+      ]
+    },
+    {
+      "work": [
+        "whitespace"
+      ],
+      "usd_estimate": 0.09433,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    }
+  ],
+  "expansion_and_refinement_estimate_usd": 369.15,
+  "earlier_paris_estimate_usd": 51.88,
+  "earlier_gallery_and_four_world_estimate_usd": 70.32,
+  "combined_reported_estimate_usd": 491.35,
+  "generation_and_codex_invoice_available": false,
+  "actual_billed_total": null,
+  "playback_model_calls": 0,
+  "logs_without_a_valid_estimate": []
+}

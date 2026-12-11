@@ -1,7 +1,7 @@
 {
   "tool": "tools/capture/capture.py",
   "warning": "Raw capture record. Nothing here is a visual judgment; inspect every image and video.",
-  "started": "2026-12-11T05:56:16+00:00",
+  "started": "2026-12-11T05:59:31+00:00",
   "world": "landers-peak",
   "sky_mode": "outdoor",
   "plan_file": "tools/capture/landers-peak.json",
@@ -29,19 +29,19 @@
   },
   "served": {
     "dist": "dist",
-    "url": "http://127.0.0.1:56940/",
+    "url": "http://127.0.0.1:57719/",
     "mode": "local-dist",
-    "index_sha256": "0f0efc4354d73e04eeae618e119e0c920430649d486cec0c80fa1c0b61f317c2",
+    "index_sha256": "b8eaa6c9c4140eb4d21a4c5d47ee848e14c1769fba0b55a029198d746961f7b7",
     "note": "Local uncompressed static server (no gzip/brotli); GitHub Pages compresses text."
   },
   "urls": {
-    "public": "http://127.0.0.1:56940/?world=landers-peak",
-    "diagnostic": "http://127.0.0.1:56940/?world=landers-peak&review=1"
+    "public": "http://127.0.0.1:57719/?world=landers-peak",
+    "diagnostic": "http://127.0.0.1:57719/?world=landers-peak&review=1"
   },
   "git": {
-    "head": "8be717b368ddbb9c486bffd28eb072264eeadd88",
+    "head": "ca14aa69a3bac6794cd09cd7b7cac8b153df2ba9",
     "dirty_paths": 0,
-    "describe": "8be717b"
+    "describe": "ca14aa6"
   },
   "environment": {
     "browser": "chrome",
@@ -64,60 +64,60 @@
   },
   "cold_load": {
     "context": "fresh browser context (empty cache), desktop diagnostic page at the painting aspect",
-    "ready_seconds_wall": 1.23,
-    "viewer_load_ms": 1123,
+    "ready_seconds_wall": 2.63,
+    "viewer_load_ms": 2513,
     "resource_timing_same_origin": {
       "count": 19,
-      "transfer_bytes": 2410156,
+      "transfer_bytes": 2410443,
       "navigation": {
         "transferSize": 8511,
         "encodedBodySize": 8211,
-        "domContentLoadedMs": 24,
-        "loadMs": 29
+        "domContentLoadedMs": 25,
+        "loadMs": 32
       },
       "resources": [
         {
-          "name": "http://127.0.0.1:56940/fonts/baskervville-latin-400.woff2",
+          "name": "http://127.0.0.1:57719/fonts/baskervville-latin-400.woff2",
           "type": "link",
           "transferSize": 19052,
           "encodedBodySize": 18752,
           "decodedBodySize": 18752,
-          "durationMs": 5
+          "durationMs": 6
         },
         {
-          "name": "http://127.0.0.1:56940/assets/index-YzDfVC29.css",
+          "name": "http://127.0.0.1:57719/assets/index-YzDfVC29.css",
           "type": "link",
           "transferSize": 19691,
           "encodedBodySize": 19391,
           "decodedBodySize": 19391,
-          "durationMs": 4
+          "durationMs": 6
         },
         {
-          "name": "http://127.0.0.1:56940/assets/index-nThDGqut.js",
+          "name": "http://127.0.0.1:57719/assets/index-CXBoUh21.js",
           "type": "script",
           "transferSize": 38458,
           "encodedBodySize": 38158,
           "decodedBodySize": 38158,
-          "durationMs": 4
+          "durationMs": 7
         },
         {
-          "name": "http://127.0.0.1:56940/assets/viewer-lE-XL-km.js",
+          "name": "http://127.0.0.1:57719/assets/viewer-BVIrOAdt.js",
           "type": "script",
           "transferSize": 373199,
           "encodedBodySize": 372899,
           "decodedBodySize": 372899,
-          "durationMs": 5
+          "durationMs": 6
         },
         {
-          "name": "http://127.0.0.1:56940/assets/three.core-FU23J_Zk.js",
+          "name": "http://127.0.0.1:57719/assets/three.core-FU23J_Zk.js",
           "type": "script",
           "transferSize": 237162,
           "encodedBodySize": 236862,
           "decodedBodySize": 236862,
-          "durationMs": 2
+          "durationMs": 6
         },
         {
-          "name": "http://127.0.0.1:56940/art/paris/thumb.webp",
+          "name": "http://127.0.0.1:57719/art/paris/thumb.webp",
           "type": "img",
           "transferSize": 58860,
           "encodedBodySize": 58560,
@@ -125,15 +125,15 @@
           "durationMs": 2
         },
         {
-          "name": "http://127.0.0.1:56940/art/bedroom/thumb.webp",
+          "name": "http://127.0.0.1:57719/art/bedroom/thumb.webp",
           "type": "img",
           "transferSize": 97490,
           "encodedBodySize": 97190,
           "decodedBodySize": 97190,
-          "durationMs": 4
+          "durationMs": 3
         },
         {
-          "name": "http://127.0.0.1:56940/art/vermeer/thumb.webp",
+          "name": "http://127.0.0.1:57719/art/vermeer/thumb.webp",
           "type": "img",
           "transferSize": 61006,
           "encodedBodySize": 60706,
@@ -141,23 +141,23 @@
           "durationMs": 4
         },
         {
-          "name": "http://127.0.0.1:56940/art/landers-peak/original.jpg",
-          "type": "img",
-          "transferSize": 578760,
-          "encodedBodySize": 578460,
-          "decodedBodySize": 578460,
-          "durationMs": 5
-        },
-        {
-          "name": "http://127.0.0.1:56940/art/landers-peak/thumb.webp",
+          "name": "http://127.0.0.1:57719/art/landers-peak/thumb.webp",
           "type": "img",
           "transferSize": 38860,
           "encodedBodySize": 38560,
           "decodedBodySize": 38560,
-          "durationMs": 4
+          "durationMs": 7
         },
         {
-          "name": "http://127.0.0.1:56940/assets/review-CEorfTRw.js",
+          "name": "http://127.0.0.1:57719/art/landers-peak/original.jpg",
+          "type": "img",
+          "transferSize": 578760,
+          "encodedBodySize": 578460,
+          "decodedBodySize": 578460,
+          "durationMs": 7
+        },
+        {
+          "name": "http://127.0.0.1:57719/assets/review-CEorfTRw.js",
           "type": "script",
           "transferSize": 813,
           "encodedBodySize": 513,
@@ -165,7 +165,7 @@
           "durationMs": 4
         },
         {
-          "name": "http://127.0.0.1:56940/assets/landers-peak-DJHzIWkG.js",
+          "name": "http://127.0.0.1:57719/assets/landers-peak-BKcFdXqr.js",
           "type": "script",
           "transferSize": 42291,
           "encodedBodySize": 41991,
@@ -173,15 +173,15 @@
           "durationMs": 1
         },
         {
-          "name": "http://127.0.0.1:56940/assets/atelier-CnzHpS9U.js",
+          "name": "http://127.0.0.1:57719/assets/atelier-C22ML4Qg.js",
           "type": "script",
-          "transferSize": 92662,
-          "encodedBodySize": 92362,
-          "decodedBodySize": 92362,
+          "transferSize": 92949,
+          "encodedBodySize": 92649,
+          "decodedBodySize": 92649,
           "durationMs": 1
         },
         {
-          "name": "http://127.0.0.1:56940/favicon.svg",
+          "name": "http://127.0.0.1:57719/favicon.svg",
           "type": "other",
           "transferSize": 649,
           "encodedBodySize": 349,
@@ -189,41 +189,41 @@
           "durationMs": 1
         },
         {
-          "name": "http://127.0.0.1:56940/art/landers-peak/left.webp",
+          "name": "http://127.0.0.1:57719/art/landers-peak/left.webp",
           "type": "img",
           "transferSize": 122438,
           "encodedBodySize": 122138,
           "decodedBodySize": 122138,
-          "durationMs": 1
-        },
-        {
-          "name": "http://127.0.0.1:56940/art/landers-peak/right.webp",
-          "type": "img",
-          "transferSize": 103934,
-          "encodedBodySize": 103634,
-          "decodedBodySize": 103634,
           "durationMs": 2
         },
         {
-          "name": "http://127.0.0.1:56940/art/landers-peak/surround.webp",
-          "type": "img",
-          "transferSize": 383546,
-          "encodedBodySize": 383246,
-          "decodedBodySize": 383246,
-          "durationMs": 3
-        },
-        {
-          "name": "http://127.0.0.1:56940/art/landers-peak/back.webp",
+          "name": "http://127.0.0.1:57719/art/landers-peak/back.webp",
           "type": "img",
           "transferSize": 132774,
           "encodedBodySize": 132474,
           "decodedBodySize": 132474,
+          "durationMs": 2
+        },
+        {
+          "name": "http://127.0.0.1:57719/art/landers-peak/surround.webp",
+          "type": "img",
+          "transferSize": 383546,
+          "encodedBodySize": 383246,
+          "decodedBodySize": 383246,
+          "durationMs": 2
+        },
+        {
+          "name": "http://127.0.0.1:57719/art/landers-peak/right.webp",
+          "type": "img",
+          "transferSize": 103934,
+          "encodedBodySize": 103634,
+          "decodedBodySize": 103634,
           "durationMs": 3
         }
       ]
     },
     "cross_origin_requests": [],
-    "server_bytes_total": 2404456,
+    "server_bytes_total": 2404743,
     "server_requests": [
       {
         "path": "/?world=landers-peak&review=1",
@@ -236,29 +236,19 @@
         "bytes": 19391
       },
       {
-        "path": "/assets/index-nThDGqut.js",
-        "status": 200,
-        "bytes": 38158
-      },
-      {
         "path": "/fonts/baskervville-latin-400.woff2",
         "status": 200,
         "bytes": 18752
       },
       {
+        "path": "/assets/index-CXBoUh21.js",
+        "status": 200,
+        "bytes": 38158
+      },
+      {
         "path": "/art/paris/thumb.webp",
         "status": 200,
         "bytes": 58560
-      },
-      {
-        "path": "/assets/three.core-FU23J_Zk.js",
-        "status": 200,
-        "bytes": 236862
-      },
-      {
-        "path": "/art/landers-peak/thumb.webp",
-        "status": 200,
-        "bytes": 38560
       },
       {
         "path": "/art/bedroom/thumb.webp",
@@ -276,9 +266,19 @@
         "bytes": 513
       },
       {
-        "path": "/assets/viewer-lE-XL-km.js",
+        "path": "/assets/viewer-BVIrOAdt.js",
         "status": 200,
         "bytes": 372899
+      },
+      {
+        "path": "/assets/three.core-FU23J_Zk.js",
+        "status": 200,
+        "bytes": 236862
+      },
+      {
+        "path": "/art/landers-peak/thumb.webp",
+        "status": 200,
+        "bytes": 38560
       },
       {
         "path": "/art/landers-peak/original.jpg",
@@ -286,12 +286,12 @@
         "bytes": 578460
       },
       {
-        "path": "/assets/atelier-CnzHpS9U.js",
+        "path": "/assets/atelier-C22ML4Qg.js",
         "status": 200,
-        "bytes": 92362
+        "bytes": 92649
       },
       {
-        "path": "/assets/landers-peak-DJHzIWkG.js",
+        "path": "/assets/landers-peak-BKcFdXqr.js",
         "status": 200,
         "bytes": 41991
       },
@@ -306,14 +306,14 @@
         "bytes": 122138
       },
       {
-        "path": "/art/landers-peak/right.webp",
-        "status": 200,
-        "bytes": 103634
-      },
-      {
         "path": "/art/landers-peak/surround.webp",
         "status": 200,
         "bytes": 383246
+      },
+      {
+        "path": "/art/landers-peak/right.webp",
+        "status": 200,
+        "bytes": 103634
       },
       {
         "path": "/art/landers-peak/back.webp",
@@ -654,18 +654,18 @@
       "intervalMs": {
         "mean": 16.67,
         "p50": 16.7,
-        "p95": 16.8,
+        "p95": 16.7,
         "max": 16.8
       },
       "renderCpuMs": {
-        "mean": 1.48,
-        "p50": 1.3,
-        "p95": 2.8,
-        "max": 3.4
+        "mean": 1,
+        "p50": 0.9,
+        "p95": 1.5,
+        "max": 2.3
       },
       "longFrames": 0
     },
-    "loadMs": 1123
+    "loadMs": 2513
   },
   "directions": {
     "front": {
@@ -896,14 +896,14 @@
             "max": 16.8
           },
           "renderCpuMs": {
-            "mean": 1.6,
-            "p50": 1.4,
-            "p95": 3.1,
-            "max": 3.4
+            "mean": 0.94,
+            "p50": 0.9,
+            "p95": 1.4,
+            "max": 2.3
           },
           "longFrames": 0
         },
-        "loadMs": 1123
+        "loadMs": 2513
       }
     },
     "left": {
@@ -912,7 +912,7 @@
         1100,
         659
       ],
-      "bytes": 151330,
+      "bytes": 150952,
       "source": "webgl canvas",
       "overlays_in_image": false,
       "aspect_error_vs_painting": -0.00047,
@@ -1126,22 +1126,22 @@
         "frames": {
           "frames": 90,
           "sampleSize": 89,
-          "fps": 59.3,
+          "fps": 60,
           "intervalMs": {
-            "mean": 16.85,
+            "mean": 16.67,
             "p50": 16.7,
-            "p95": 16.8,
-            "max": 33.3
+            "p95": 16.7,
+            "max": 16.8
           },
           "renderCpuMs": {
-            "mean": 1.39,
-            "p50": 1.2,
-            "p95": 3,
-            "max": 3.4
+            "mean": 0.89,
+            "p50": 0.8,
+            "p95": 1.3,
+            "max": 2.3
           },
           "longFrames": 0
         },
-        "loadMs": 1123
+        "loadMs": 2513
       }
     },
     "right": {
@@ -1150,7 +1150,7 @@
         1100,
         659
       ],
-      "bytes": 126534,
+      "bytes": 125769,
       "source": "webgl canvas",
       "overlays_in_image": false,
       "aspect_error_vs_painting": -0.00047,
@@ -1362,24 +1362,24 @@
           }
         },
         "frames": {
-          "frames": 112,
-          "sampleSize": 111,
-          "fps": 59.5,
+          "frames": 111,
+          "sampleSize": 110,
+          "fps": 60,
           "intervalMs": {
-            "mean": 16.82,
+            "mean": 16.67,
             "p50": 16.7,
-            "p95": 16.8,
-            "max": 33.3
+            "p95": 16.7,
+            "max": 16.8
           },
           "renderCpuMs": {
-            "mean": 1.31,
-            "p50": 1.1,
-            "p95": 3,
-            "max": 3.4
+            "mean": 0.87,
+            "p50": 0.8,
+            "p95": 1.3,
+            "max": 2.3
           },
           "longFrames": 0
         },
-        "loadMs": 1123
+        "loadMs": 2513
       }
     },
     "back": {
@@ -1600,24 +1600,24 @@
           }
         },
         "frames": {
-          "frames": 134,
-          "sampleSize": 133,
-          "fps": 59.1,
+          "frames": 132,
+          "sampleSize": 131,
+          "fps": 60,
           "intervalMs": {
-            "mean": 16.92,
+            "mean": 16.67,
             "p50": 16.7,
-            "p95": 16.8,
-            "max": 33.4
+            "p95": 16.7,
+            "max": 16.8
           },
           "renderCpuMs": {
-            "mean": 1.24,
-            "p50": 1.1,
-            "p95": 2.9,
-            "max": 3.4
+            "mean": 0.85,
+            "p50": 0.8,
+            "p95": 1.2,
+            "max": 2.3
           },
           "longFrames": 0
         },
-        "loadMs": 1123
+        "loadMs": 2513
       }
     },
     "up": {
@@ -1626,7 +1626,7 @@
         1100,
         659
       ],
-      "bytes": 57953,
+      "bytes": 57774,
       "source": "webgl canvas",
       "overlays_in_image": false,
       "aspect_error_vs_painting": -0.00047,
@@ -1838,24 +1838,24 @@
           }
         },
         "frames": {
-          "frames": 156,
-          "sampleSize": 155,
-          "fps": 58.9,
+          "frames": 153,
+          "sampleSize": 152,
+          "fps": 60,
           "intervalMs": {
-            "mean": 16.99,
+            "mean": 16.67,
             "p50": 16.7,
-            "p95": 16.8,
-            "max": 33.4
+            "p95": 16.7,
+            "max": 16.8
           },
           "renderCpuMs": {
-            "mean": 1.22,
-            "p50": 1,
-            "p95": 2.9,
-            "max": 3.4
+            "mean": 0.81,
+            "p50": 0.8,
+            "p95": 1.2,
+            "max": 2.3
           },
           "longFrames": 0
         },
-        "loadMs": 1123
+        "loadMs": 2513
       }
     },
     "zenith": {
@@ -1864,7 +1864,7 @@
         1100,
         659
       ],
-      "bytes": 37240,
+      "bytes": 37220,
       "source": "webgl canvas",
       "overlays_in_image": false,
       "aspect_error_vs_painting": -0.00047,
@@ -2076,24 +2076,24 @@
           }
         },
         "frames": {
-          "frames": 178,
-          "sampleSize": 177,
-          "fps": 59,
+          "frames": 174,
+          "sampleSize": 173,
+          "fps": 60,
           "intervalMs": {
-            "mean": 16.95,
+            "mean": 16.67,
             "p50": 16.7,
-            "p95": 16.8,
-            "max": 33.4
+            "p95": 16.7,
+            "max": 16.8
           },
           "renderCpuMs": {
-            "mean": 1.2,
-            "p50": 1,
-            "p95": 2.9,
-            "max": 3.4
+            "mean": 0.78,
+            "p50": 0.8,
+            "p95": 1.1,
+            "max": 2.3
           },
           "longFrames": 0
         },
-        "loadMs": 1123
+        "loadMs": 2513
       }
     }
   },
@@ -2308,25 +2308,25 @@
     "note": "frame_error compares frameUv (start.aspect frame) with the measured painting uv. Numbers only; composition is judged by looking at compare-front.jpg."
   },
   "frames_directions_viewer": {
-    "frames": 184,
-    "sampleSize": 183,
-    "fps": 59,
+    "frames": 179,
+    "sampleSize": 178,
+    "fps": 60,
     "intervalMs": {
-      "mean": 16.94,
+      "mean": 16.67,
       "p50": 16.7,
-      "p95": 16.8,
-      "max": 33.4
+      "p95": 16.7,
+      "max": 16.8
     },
     "renderCpuMs": {
-      "mean": 1.19,
-      "p50": 1,
-      "p95": 2.9,
-      "max": 3.4
+      "mean": 0.78,
+      "p50": 0.8,
+      "p95": 1.1,
+      "max": 2.3
     },
     "longFrames": 0
   },
   "compare_front": {
-    "file": "/private/tmp/painting-worlds-six/releases/8be717b368/captures/landers-peak/capture/compare-front.jpg",
+    "file": "/private/tmp/painting-worlds-six/releases/ca14aa69a3/captures/landers-peak/capture/compare-front.jpg",
     "size": [
       2257,
       725
@@ -2337,9 +2337,9 @@
   },
   "walk_video": {
     "file": "walks.mp4",
-    "start_s": 1.46,
-    "duration_s": 23.9,
-    "bytes": 2476352,
+    "start_s": 1.64,
+    "duration_s": 23.94,
+    "bytes": 2419482,
     "codec": "h264 (libx264 crf 27), no audio",
     "source": "Playwright screencast recording (about 25 fps); use capture.json for frame timings",
     "frame_check": {
@@ -2356,13 +2356,13 @@
       "rejected": false,
       "status": "ok",
       "times_s": [
-        1.91,
-        5.25,
-        8.6,
-        11.94,
-        15.28,
-        18.63,
-        21.97
+        1.92,
+        5.27,
+        8.63,
+        11.98,
+        15.33,
+        18.69,
+        22.04
       ]
     }
   },
@@ -2435,18 +2435,18 @@
             1100,
             659
           ],
-          "bytes": 131643,
+          "bytes": 132058,
           "source": "webgl canvas",
           "overlays_in_image": false,
           "aspect_error_vs_painting": -0.00047,
           "pose": {
             "position": [
-              -8.8311,
+              -8.8309,
               -1.485,
-              -20.2751
+              -20.2748
             ],
-            "yaw": -15.334,
-            "pitch": -8.269,
+            "yaw": -15.33,
+            "pitch": -8.268,
             "fov": 52.021,
             "eyeHeight": 1.6,
             "ground": {
@@ -2463,11 +2463,11 @@
                 -500
               ],
               "uv": [
-                0.403,
-                -0.4473
+                0.4031,
+                -0.4472
               ],
               "frameUv": [
-                0.403,
+                0.4031,
                 -0.4477
               ],
               "inFront": true,
@@ -2481,12 +2481,12 @@
                 -466.8
               ],
               "uv": [
-                0.4542,
-                0.2946
+                0.4543,
+                0.2947
               ],
               "frameUv": [
-                0.4542,
-                0.2945
+                0.4543,
+                0.2946
               ],
               "inFront": true,
               "onCanvas": true
@@ -2499,11 +2499,11 @@
                 -51.9982
               ],
               "uv": [
-                0.0931,
-                -0.0004
+                0.0932,
+                -0.0003
               ],
               "frameUv": [
-                0.0931,
+                0.0932,
                 -0.0006
               ],
               "inFront": true,
@@ -2517,11 +2517,11 @@
                 -64.3794
               ],
               "uv": [
-                0.7605,
+                0.7606,
                 0.2949
               ],
               "frameUv": [
-                0.7605,
+                0.7606,
                 0.2948
               ],
               "inFront": true,
@@ -2555,7 +2555,7 @@
           "position": [
             -0.8689,
             1.5578,
-            -4.8272
+            -4.827
           ],
           "yaw": 10.204,
           "pitch": 11.8,
@@ -2574,18 +2574,18 @@
           "step": 1,
           "what": "walk to (-3.2, -10.5) by W holds and stage-drag turns",
           "position": [
-            -3.1608,
-            0.5506,
-            -10.4046
+            -3.1435,
+            0.564,
+            -10.3627
           ],
-          "yaw": 22.339,
+          "yaw": 22.338,
           "pitch": 11.8,
           "can_stand": true,
-          "moved_m": 6.03,
+          "moved_m": 5.985,
           "expected_m": null,
           "ratio": null,
           "obstructed": false,
-          "path_m": 6.03,
+          "path_m": 5.985,
           "w_holds": 2,
           "overshoots": 0,
           "turn_drags": 1,
@@ -2595,32 +2595,32 @@
           "step": 2,
           "what": "walk to (-6.2, -15.5) by W holds and stage-drag turns",
           "position": [
-            -6.1344,
-            -1.0149,
-            -15.3901
+            -6.1345,
+            -1.0147,
+            -15.3897
           ],
-          "yaw": 30.814,
+          "yaw": 30.751,
           "pitch": 11.8,
           "can_stand": true,
-          "moved_m": 5.805,
+          "moved_m": 5.85,
           "expected_m": null,
           "ratio": null,
           "obstructed": false,
-          "path_m": 5.805,
+          "path_m": 5.85,
           "w_holds": 2,
           "overshoots": 0,
           "turn_drags": 1,
-          "drag_px": 37.7
+          "drag_px": 37.4
         },
         {
           "step": 3,
           "what": "walk to (-8.9, -20.4) by W holds and stage-drag turns",
           "position": [
-            -8.8311,
+            -8.8309,
             -1.4784,
-            -20.2751
+            -20.2748
           ],
-          "yaw": 28.9,
+          "yaw": 28.897,
           "pitch": 11.8,
           "can_stand": true,
           "moved_m": 5.58,
@@ -2631,18 +2631,18 @@
           "w_holds": 2,
           "overshoots": 0,
           "turn_drags": 1,
-          "drag_px": 8.5
+          "drag_px": 8.2
         },
         {
           "step": 4,
           "what": "face (-7.7, -2.1, -24.4) by mouse drag",
           "position": [
-            -8.8311,
+            -8.8309,
             -1.485,
-            -20.2751
+            -20.2748
           ],
-          "yaw": -15.334,
-          "pitch": -8.269,
+          "yaw": -15.33,
+          "pitch": -8.268,
           "can_stand": true,
           "moved_m": 0.0,
           "expected_m": null,
@@ -2651,15 +2651,15 @@
         }
       ],
       "obstructions": [],
-      "walk_seconds_wall": 11.55,
+      "walk_seconds_wall": 11.59,
       "end_pose": {
         "position": [
-          -8.8311,
+          -8.8309,
           -1.485,
-          -20.2751
+          -20.2748
         ],
-        "yaw": -15.334,
-        "pitch": -8.269,
+        "yaw": -15.33,
+        "pitch": -8.268,
         "fov": 52.021,
         "eyeHeight": 1.6,
         "ground": {
@@ -2670,31 +2670,31 @@
       "straight_line_m": 22.115,
       "path_length_m": 22.32,
       "frames_raf": {
-        "frames": 693,
+        "frames": 695,
         "mean_ms": 16.67,
         "fps": 60.0,
         "p50_ms": 16.7,
-        "p95_ms": 16.7,
+        "p95_ms": 16.8,
         "p99_ms": 16.8,
         "max_ms": 16.8,
         "over_50ms": 0,
         "over_100ms": 0
       },
       "frames_viewer": {
-        "frames": 780,
+        "frames": 783,
         "sampleSize": 240,
         "fps": 60,
         "intervalMs": {
           "mean": 16.67,
           "p50": 16.7,
-          "p95": 16.7,
+          "p95": 16.8,
           "max": 16.8
         },
         "renderCpuMs": {
-          "mean": 0.66,
-          "p50": 0.6,
-          "p95": 0.8,
-          "max": 1.7
+          "mean": 0.7,
+          "p50": 0.7,
+          "p95": 0.9,
+          "max": 1
         },
         "longFrames": 0
       },
@@ -2704,7 +2704,7 @@
           1100,
           659
         ],
-        "bytes": 131643,
+        "bytes": 132058,
         "source": "webgl canvas",
         "overlays_in_image": false,
         "aspect_error_vs_painting": -0.00047
@@ -2718,11 +2718,11 @@
             -500
           ],
           "uv": [
-            0.403,
-            -0.4473
+            0.4031,
+            -0.4472
           ],
           "frameUv": [
-            0.403,
+            0.4031,
             -0.4477
           ],
           "inFront": true,
@@ -2736,12 +2736,12 @@
             -466.8
           ],
           "uv": [
-            0.4542,
-            0.2946
+            0.4543,
+            0.2947
           ],
           "frameUv": [
-            0.4542,
-            0.2945
+            0.4543,
+            0.2946
           ],
           "inFront": true,
           "onCanvas": true
@@ -2754,11 +2754,11 @@
             -51.9982
           ],
           "uv": [
-            0.0931,
-            -0.0004
+            0.0932,
+            -0.0003
           ],
           "frameUv": [
-            0.0931,
+            0.0932,
             -0.0006
           ],
           "inFront": true,
@@ -2772,11 +2772,11 @@
             -64.3794
           ],
           "uv": [
-            0.7605,
+            0.7606,
             0.2949
           ],
           "frameUv": [
-            0.7605,
+            0.7606,
             0.2948
           ],
           "inFront": true,
@@ -2808,15 +2808,15 @@
         ],
         "radius": 0.6,
         "measured_xz": [
-          -8.8311,
-          -20.2751
+          -8.8309,
+          -20.2748
         ],
         "distance_m": 0.143,
         "inside": true
       },
       "video_window_s": [
-        1.76,
-        14.09
+        1.94,
+        14.31
       ]
     },
     {
@@ -2881,22 +2881,22 @@
             1100,
             659
           ],
-          "bytes": 156091,
+          "bytes": 156260,
           "source": "webgl canvas",
           "overlays_in_image": false,
           "aspect_error_vs_painting": -0.00047,
           "pose": {
             "position": [
-              -6.8363,
-              4.1126,
-              7.4778
+              -6.8815,
+              4.1132,
+              7.4839
             ],
-            "yaw": -28.866,
-            "pitch": -9.516,
+            "yaw": -28.918,
+            "pitch": -9.509,
             "fov": 52.021,
             "eyeHeight": 1.6,
             "ground": {
-              "y": 2.5126,
+              "y": 2.5132,
               "canStand": true
             }
           },
@@ -2909,12 +2909,12 @@
                 -500
               ],
               "uv": [
-                0.2137,
+                0.2131,
                 -0.4848
               ],
               "frameUv": [
-                0.2137,
-                -0.4852
+                0.2131,
+                -0.4853
               ],
               "inFront": true,
               "onCanvas": false
@@ -2927,12 +2927,12 @@
                 -466.8
               ],
               "uv": [
-                0.2892,
-                0.2848
+                0.2887,
+                0.2849
               ],
               "frameUv": [
-                0.2892,
-                0.2847
+                0.2887,
+                0.2848
               ],
               "inFront": true,
               "onCanvas": true
@@ -2945,12 +2945,12 @@
                 -51.9982
               ],
               "uv": [
-                -0.0253,
-                0.2504
+                -0.0254,
+                0.2505
               ],
               "frameUv": [
-                -0.0253,
-                0.2503
+                -0.0254,
+                0.2504
               ],
               "inFront": true,
               "onCanvas": false
@@ -2963,12 +2963,12 @@
                 -64.3794
               ],
               "uv": [
-                0.4504,
-                0.3661
+                0.4501,
+                0.3663
               ],
               "frameUv": [
-                0.4504,
-                0.3661
+                0.4501,
+                0.3662
               ],
               "inFront": true,
               "onCanvas": true
@@ -3000,7 +3000,7 @@
           "what": "walk to (0.9, 4.4) by W holds and stage-drag turns",
           "position": [
             0.8657,
-            1.6164,
+            1.6145,
             4.2321
           ],
           "yaw": -168.44,
@@ -3020,9 +3020,9 @@
           "step": 1,
           "what": "walk to (-2.8, 7) by W holds and stage-drag turns",
           "position": [
-            -2.6894,
-            2.6261,
-            6.9165
+            -2.6896,
+            2.6541,
+            6.9167
           ],
           "yaw": 127.056,
           "pitch": 11.8,
@@ -3041,18 +3041,18 @@
           "step": 2,
           "what": "walk to (-7, 7.5) by W holds and stage-drag turns",
           "position": [
-            -6.8363,
-            4.1141,
-            7.4778
+            -6.8815,
+            4.1139,
+            7.4839
           ],
-          "yaw": 97.709,
+          "yaw": 97.707,
           "pitch": 11.8,
           "can_stand": true,
-          "moved_m": 4.185,
+          "moved_m": 4.23,
           "expected_m": null,
           "ratio": null,
           "obstructed": false,
-          "path_m": 4.185,
+          "path_m": 4.23,
           "w_holds": 2,
           "overshoots": 0,
           "turn_drags": 1,
@@ -3062,12 +3062,12 @@
           "step": 3,
           "what": "face (12.5, -2.6, -27.6) by mouse drag",
           "position": [
-            -6.8363,
-            4.1126,
-            7.4778
+            -6.8815,
+            4.1132,
+            7.4839
           ],
-          "yaw": -28.866,
-          "pitch": -9.516,
+          "yaw": -28.918,
+          "pitch": -9.509,
           "can_stand": true,
           "moved_m": 0.0,
           "expected_m": null,
@@ -3076,26 +3076,26 @@
         }
       ],
       "obstructions": [],
-      "walk_seconds_wall": 9.98,
+      "walk_seconds_wall": 10.0,
       "end_pose": {
         "position": [
-          -6.8363,
-          4.1126,
-          7.4778
+          -6.8815,
+          4.1132,
+          7.4839
         ],
-        "yaw": -28.866,
-        "pitch": -9.516,
+        "yaw": -28.918,
+        "pitch": -9.509,
         "fov": 52.021,
         "eyeHeight": 1.6,
         "ground": {
-          "y": 2.5126,
+          "y": 2.5132,
           "canStand": true
         }
       },
-      "straight_line_m": 10.132,
-      "path_length_m": 12.96,
+      "straight_line_m": 10.167,
+      "path_length_m": 13.005,
       "frames_raf": {
-        "frames": 598,
+        "frames": 599,
         "mean_ms": 16.69,
         "fps": 59.9,
         "p50_ms": 16.7,
@@ -3106,7 +3106,7 @@
         "over_100ms": 0
       },
       "frames_viewer": {
-        "frames": 1424,
+        "frames": 1429,
         "sampleSize": 240,
         "fps": 59.7,
         "intervalMs": {
@@ -3116,10 +3116,10 @@
           "max": 33.3
         },
         "renderCpuMs": {
-          "mean": 0.73,
-          "p50": 0.6,
+          "mean": 0.74,
+          "p50": 0.7,
           "p95": 1,
-          "max": 8.5
+          "max": 6.6
         },
         "longFrames": 0
       },
@@ -3129,7 +3129,7 @@
           1100,
           659
         ],
-        "bytes": 156091,
+        "bytes": 156260,
         "source": "webgl canvas",
         "overlays_in_image": false,
         "aspect_error_vs_painting": -0.00047
@@ -3143,12 +3143,12 @@
             -500
           ],
           "uv": [
-            0.2137,
+            0.2131,
             -0.4848
           ],
           "frameUv": [
-            0.2137,
-            -0.4852
+            0.2131,
+            -0.4853
           ],
           "inFront": true,
           "onCanvas": false
@@ -3161,12 +3161,12 @@
             -466.8
           ],
           "uv": [
-            0.2892,
-            0.2848
+            0.2887,
+            0.2849
           ],
           "frameUv": [
-            0.2892,
-            0.2847
+            0.2887,
+            0.2848
           ],
           "inFront": true,
           "onCanvas": true
@@ -3179,12 +3179,12 @@
             -51.9982
           ],
           "uv": [
-            -0.0253,
-            0.2504
+            -0.0254,
+            0.2505
           ],
           "frameUv": [
-            -0.0253,
-            0.2503
+            -0.0254,
+            0.2504
           ],
           "inFront": true,
           "onCanvas": false
@@ -3197,12 +3197,12 @@
             -64.3794
           ],
           "uv": [
-            0.4504,
-            0.3661
+            0.4501,
+            0.3663
           ],
           "frameUv": [
-            0.4504,
-            0.3661
+            0.4501,
+            0.3662
           ],
           "inFront": true,
           "onCanvas": true
@@ -3233,15 +3233,15 @@
         ],
         "radius": 0.6,
         "measured_xz": [
-          -6.8363,
-          7.4778
+          -6.8815,
+          7.4839
         ],
-        "distance_m": 0.165,
+        "distance_m": 0.12,
         "inside": true
       },
       "video_window_s": [
-        14.09,
-        24.86
+        14.31,
+        25.08
       ]
     }
   ],
@@ -3250,12 +3250,12 @@
     "min_endpoint_separation_m": 0.3,
     "floors_note": "defaults are the upstream validator floors (0.3 m); small rooms are not asked for more",
     "endpoint_gap_m": {
-      "route-1/route-2": 28.382
+      "route-1/route-2": 28.385
     }
   },
   "public_desktop": {
     "label": "real public page, desktop Chrome, 1440x900 CSS, mouse and keyboard",
-    "url": "http://127.0.0.1:56940/?world=landers-peak",
+    "url": "http://127.0.0.1:57719/?world=landers-peak",
     "viewport": [
       1440,
       900
@@ -3277,7 +3277,7 @@
           1440,
           900
         ],
-        "bytes": 171825,
+        "bytes": 171123,
         "source": "page screenshot",
         "note": "After real key holds W 900 ms and E 500 ms"
       },
@@ -3287,7 +3287,7 @@
           1440,
           900
         ],
-        "bytes": 159291,
+        "bytes": 159395,
         "source": "page screenshot",
         "note": "Compare dialog opened with the mouse"
       },
@@ -3297,7 +3297,7 @@
           1440,
           900
         ],
-        "bytes": 177279,
+        "bytes": 177244,
         "source": "page screenshot",
         "note": "Original inspector opened with the mouse"
       },
@@ -3327,7 +3327,7 @@
       "title": "The Rocky Mountains, Lander's Peak"
     },
     "difference_from_initial": {
-      "walked": 31.07,
+      "walked": 30.99,
       "reset": 0.01
     },
     "has_touch_class_after_mouse_use": false
@@ -3338,7 +3338,7 @@
       "real_device": false,
       "method": "Desktop chrome with Playwright device emulation: 390x844 CSS viewport, DPR 3, touch, mobile user agent (Pixel 7 string). Touch via CDP Input.dispatchTouchEvent."
     },
-    "url": "http://127.0.0.1:56940/?world=landers-peak",
+    "url": "http://127.0.0.1:57719/?world=landers-peak",
     "shots": {
       "initial": {
         "file": "mobile-emulated-initial.jpg",
@@ -3346,7 +3346,7 @@
           1170,
           2532
         ],
-        "bytes": 248032,
+        "bytes": 248083,
         "source": "page screenshot",
         "note": "Public page at load, before any input"
       },
@@ -3356,7 +3356,7 @@
           1170,
           2532
         ],
-        "bytes": 228926,
+        "bytes": 228874,
         "source": "page screenshot",
         "note": "After holding the touch pad at [-0.151, -0.837] of travel for 1095 ms"
       },
@@ -3366,7 +3366,7 @@
           1170,
           2532
         ],
-        "bytes": 230791,
+        "bytes": 230470,
         "source": "page screenshot",
         "note": "After a one-finger touch drag of (-140, +0) CSS px on the stage"
       },
@@ -3376,7 +3376,7 @@
           1170,
           2532
         ],
-        "bytes": 234484,
+        "bytes": 234811,
         "source": "page screenshot",
         "note": "Pad held with one finger while a second finger drags the opposite way"
       },
@@ -3406,7 +3406,7 @@
           1170,
           2532
         ],
-        "bytes": 248568,
+        "bytes": 248505,
         "source": "page screenshot",
         "note": "After tapping Reset"
       }
@@ -3477,9 +3477,9 @@
     "touch_frames": {
       "label": "desktop Chrome touch emulation (CDP touch events), not a real device",
       "method": "passive touch listeners + requestAnimationFrame; only intervals with a contact down at both ends",
-      "frames_total": 528,
-      "sample_count": 296,
-      "active_seconds": 4.93,
+      "frames_total": 521,
+      "sample_count": 290,
+      "active_seconds": 4.83,
       "mean_fps": 60.0,
       "mean_ms": 16.67,
       "p50_ms": 16.7,
@@ -3490,8 +3490,8 @@
       "max_contacts_whole_run": 2,
       "pointerdowns_whole_run": 9,
       "window": "together",
-      "frames_in_window": 115,
-      "frames_with_two_contacts": 113,
+      "frames_in_window": 114,
+      "frames_with_two_contacts": 112,
       "max_contacts_in_window": 2,
       "distinct_pointer_ids": [
         4,
@@ -3508,16 +3508,16 @@
     },
     "difference_from_initial": {
       "joystick": 5.35,
-      "drag": 22.41,
-      "together": 8.11,
+      "drag": 22.39,
+      "together": 8.07,
       "reset": 0.1
     },
     "difference_note": "Mean absolute grey difference (0-255) against the initial screenshot; raw numbers, not a pass/fail threshold.",
     "video": {
       "file": "mobile.mp4",
-      "start_s": 1.68,
-      "duration_s": 9.0,
-      "bytes": 340476,
+      "start_s": 2.0,
+      "duration_s": 8.89,
+      "bytes": 341249,
       "codec": "h264 (libx264 crf 27), no audio",
       "source": "Playwright screencast recording (about 25 fps); use capture.json for frame timings",
       "frame_check": {
@@ -3534,20 +3534,20 @@
         "rejected": false,
         "status": "ok",
         "times_s": [
-          0.72,
-          1.98,
-          3.24,
-          4.5,
-          5.76,
-          7.02,
-          8.28
+          0.71,
+          1.96,
+          3.21,
+          4.46,
+          5.71,
+          6.96,
+          8.21
         ]
       }
     }
   },
   "mobile_readings": {
     "label": "phone emulation on the diagnostic page; camera read after each real touch gesture",
-    "url": "http://127.0.0.1:56940/?world=landers-peak&review=1&joystick=1",
+    "url": "http://127.0.0.1:57719/?world=landers-peak&review=1&joystick=1",
     "stage_box_css": {
       "x": 0,
       "y": 0,
@@ -3607,7 +3607,7 @@
         "position": [
           -0.4992,
           1.5714,
-          -2.7669
+          -2.7668
         ],
         "yaw": 0,
         "pitch": 11.8,
@@ -3623,7 +3623,7 @@
         "position": [
           -0.4992,
           1.5711,
-          -2.7669
+          -2.7668
         ],
         "yaw": -50.4,
         "pitch": 11.8,
@@ -3637,7 +3637,7 @@
       },
       "together": {
         "position": [
-          -1.2848,
+          -1.2847,
           1.334,
           -6.4645
         ],
@@ -3653,14 +3653,14 @@
       }
     },
     "effects": {
-      "joystick_moved_m": 2.812,
+      "joystick_moved_m": 2.811,
       "drag_turned_deg": 50.4,
       "together_moved_m": 3.78,
       "together_turned_deg": 50.4
     },
     "status": "done"
   },
-  "finished": "2026-12-11T05:57:16+00:00",
+  "finished": "2026-12-11T06:00:33+00:00",
   "status": "complete",
   "browser_errors": [],
   "failures": [],
@@ -3692,5 +3692,5 @@
     "route-2.jpg",
     "walks.mp4"
   ],
-  "total_output_bytes": 6803417
+  "total_output_bytes": 6746378
 }

@@ -2,7 +2,7 @@
   "worlds": [
     {
       "id": "landers-peak",
-      "revision": "8be717b368ddbb9c486bffd28eb072264eeadd88",
+      "revision": "ca14aa69a3bac6794cd09cd7b7cac8b153df2ba9",
       "status": "passed",
       "sky_mode": "outdoor",
       "issues": [],
@@ -153,9 +153,9 @@
             0
           ],
           "end": [
-            -8.8311,
+            -8.8309,
             -1.485,
-            -20.2751
+            -20.2748
           ],
           "file": "capture/route-1.jpg",
           "inspected": true,
@@ -171,9 +171,9 @@
             0
           ],
           "end": [
-            -6.8363,
-            4.1126,
-            7.4778
+            -6.8815,
+            4.1132,
+            7.4839
           ],
           "file": "capture/route-2.jpg",
           "inspected": true,
@@ -200,11 +200,11 @@
         },
         "runtime": {
           "passed": true,
-          "note": "Finite geometry: 186 geometries (451 drawable, 146 materials), no invalid or non-finite transforms, 1004 standable samples within 8 m, start standable. route-1 ended 0.14 m from its target after 22.11 m (path 22.32 m), route-2 ended 0.17 m from its target after 10.13 m (path 12.96 m). Frame rate on the walks: 60 fps; 60 fps; long frames [0, 0]. No browser errors and no capture failures; 113 of 115 frames in the together window held two touch contacts (pointer ids [4, 5], touch)."
+          "note": "Finite geometry: 186 geometries (451 drawable, 146 materials), no invalid or non-finite transforms, 1004 standable samples within 8 m, start standable. route-1 ended 0.14 m from its target after 22.11 m (path 22.32 m), route-2 ended 0.12 m from its target after 10.17 m (path 13.01 m). Frame rate on the walks: 60 fps; 60 fps; long frames [0, 0]. No browser errors and no capture failures; 112 of 114 frames in the together window held two touch contacts (pointer ids [4, 5], touch)."
         },
         "mobile": {
           "passed": true,
-          "note": "The waterfall and central valley remain legible in the portrait opening. A drag turns toward the lodges and open meadow. Walking and turning together passes the edge of the woods, and Compare, Original and Reset work. The recorded touches changed the view (mean grey difference from the initial shot: joystick 5.35, drag 22.41, together 8.11, reset 0.10), and 113 of 115 frames in the together window held two touch contacts (pointer ids [4, 5], touch).",
+          "note": "The waterfall and central valley remain legible in the portrait opening. A drag turns toward the lodges and open meadow. Walking and turning together passes the edge of the woods, and Compare, Original and Reset work. The recorded touches changed the view (mean grey difference from the initial shot: joystick 5.35, drag 22.39, together 8.07, reset 0.10), and 112 of 114 frames in the together window held two touch contacts (pointer ids [4, 5], touch).",
           "file": "capture/mobile-emulated-initial.jpg",
           "viewport": [
             390,

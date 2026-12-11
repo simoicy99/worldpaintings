@@ -313,7 +313,7 @@
     },
     {
       "world": "landers-peak",
-      "capture_revision": "8be717b368ddbb9c486bffd28eb072264eeadd88",
+      "capture_revision": "ca14aa69a3bac6794cd09cd7b7cac8b153df2ba9",
       "directions": 6,
       "anchors": 5,
       "walks": [
@@ -326,9 +326,9 @@
         },
         {
           "walk": "route-2",
-          "path_m": 12.96,
-          "from_start_m": 10.132,
-          "from_target_centre_m": 0.165,
+          "path_m": 13.005,
+          "from_start_m": 10.167,
+          "from_target_centre_m": 0.12,
           "target_radius_m": 0.6
         }
       ],
