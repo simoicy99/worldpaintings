@@ -51,6 +51,15 @@ export function buildReaper(a: AtelierContext): Reaper {
   const mScarf = paintSource(a, 'reaper:kerchief', T.PATCH.scarf, 3.62, '#6a3c30');
   const mLegB = paintSource(a, 'reaper:trailing-leg', T.LEG_BACK, 3.9, '#7a5a48');
   for (const o of [T.FACE, T.SCARF, T.BLOUSE, T.APRON, T.SKIRT, T.SICKLE]) a.erase(o);
+  // The loose wisp of hair beside the knot, past every part's outline: erased with the rest of her,
+  // so no stroke of her is left on the far field once the walk moves off.
+  a.erase(T.WISP, 4);
+  a.erase(T.FIST_GAP, 4);
+  // Body guard: her whole standing silhouette as a hidden relief ranked just behind her farthest part.
+  // Farther clods, weeds and crop that lie behind her from the painter's eye wear their own colour,
+  // never her skirt or apron (the garments lend paint only from patches inside them). Its erased
+  // margin matches the garments' own, so the painted crop between her forearms and body is kept.
+  paintSource(a, 'reaper:body-guard', T.BODY, 3.95, '#6a5a44');
   mSkirt.side = THREE.DoubleSide;
 
   const SKIN = C('#a87a62');

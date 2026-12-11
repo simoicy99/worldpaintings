@@ -1,5 +1,6 @@
 import { makeAtelier, type AtelierContext } from '../../atelier';
 import { buildField, fieldBounded, fieldHeight } from './field';
+import { buildCountry } from './country';
 import { buildMargin } from './margin';
 import { BODY_DEPTH, buildReaper } from './reaper';
 
@@ -18,7 +19,8 @@ import { BODY_DEPTH, buildReaper } from './reaper';
  * legs and feet), her sickle, the ploughed ridges and weeds, the crop rows, the
  * two ricks, the sun disc, the lark and a few birds; behind the painter the
  * track forks round a hedged corner with an elm, two pollard willows, a mound
- * with a wayside cross, and her basket, jug and rake.
+ * with a wayside cross, and her basket, jug and rake. Out of the frame the horizon's hedgerow,
+ * copses and village carry on round the skyline, with more ricks and a poplar road.
  */
 
 function build(a: AtelierContext): void {
@@ -33,6 +35,7 @@ function build(a: AtelierContext): void {
   };
   buildField(a, inFigure);
   buildMargin(a);
+  buildCountry(a);
 }
 
 export const createWorld = makeAtelier({

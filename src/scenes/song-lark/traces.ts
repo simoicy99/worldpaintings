@@ -8,7 +8,7 @@ export type UV = [number, number];
 
 /** The reaper's whole standing silhouette without arms, kerchief knot or legs: crown, right side, hem, left side, profile. */
 export const BODY: UV[] = [
-  [0.575, 0.143], [0.598, 0.147], [0.618, 0.159], [0.63, 0.166], [0.638, 0.179], [0.642, 0.195], [0.65, 0.215], [0.652, 0.235], [0.646, 0.252], [0.636, 0.265],
+  [0.575, 0.143], [0.598, 0.147], [0.618, 0.152], [0.632, 0.157], [0.643, 0.162], [0.652, 0.17], [0.66, 0.18], [0.666, 0.19], [0.673, 0.2], [0.678, 0.212], [0.668, 0.228], [0.656, 0.243], [0.646, 0.252], [0.636, 0.265],
   [0.652, 0.274], [0.682, 0.282], [0.7, 0.291], [0.711, 0.307], [0.714, 0.335], [0.714, 0.368], [0.712, 0.393], [0.706, 0.399], [0.672, 0.401],
   [0.66, 0.402], [0.646, 0.413], [0.646, 0.432], [0.656, 0.445], [0.662, 0.5], [0.68, 0.535], [0.693, 0.56], [0.697, 0.6], [0.702, 0.66], [0.704, 0.73], [0.7, 0.787],
   [0.665, 0.79], [0.626, 0.787], [0.577, 0.779], [0.527, 0.775], [0.478, 0.772], [0.443, 0.765],
@@ -24,15 +24,21 @@ export const FACE: UV[] = [
   [0.531, 0.214], [0.528, 0.203], [0.53, 0.192], [0.529, 0.178],
 ];
 
-/** Red-brown kerchief over the hair, including the knot and its loose tail behind the neck. */
+/** Red-brown kerchief over the hair, including the knot and its loose tail behind the neck. Upper right edge re-measured against the sky (dark paint threshold): it lies 0.02-0.03 u outside the first trace. */
 export const SCARF: UV[] = [
-  [0.529, 0.163], [0.54, 0.152], [0.556, 0.146], [0.575, 0.143], [0.598, 0.147], [0.618, 0.159], [0.63, 0.166], [0.638, 0.179], [0.642, 0.195],
-  [0.66, 0.212], [0.68, 0.222], [0.696, 0.229], [0.684, 0.238], [0.688, 0.254], [0.672, 0.259], [0.65, 0.264], [0.636, 0.265],
+  [0.529, 0.163], [0.54, 0.152], [0.556, 0.146], [0.575, 0.143], [0.598, 0.147], [0.618, 0.152], [0.632, 0.157], [0.643, 0.162], [0.652, 0.17],
+  [0.66, 0.18], [0.666, 0.19], [0.673, 0.2], [0.68, 0.21], [0.685, 0.22], [0.696, 0.229], [0.684, 0.238], [0.688, 0.254], [0.672, 0.259], [0.65, 0.264], [0.636, 0.265],
   [0.626, 0.272], [0.614, 0.262], [0.603, 0.245], [0.594, 0.225], [0.59, 0.2], [0.582, 0.18], [0.566, 0.168], [0.548, 0.163], [0.531, 0.168],
 ];
 
 /** Knot and tail of the kerchief, for its own modelled lump. */
-export const KNOT: UV[] = [[0.64, 0.205], [0.66, 0.215], [0.68, 0.222], [0.696, 0.229], [0.684, 0.238], [0.688, 0.254], [0.672, 0.259], [0.65, 0.264], [0.64, 0.25]];
+export const KNOT: UV[] = [[0.64, 0.205], [0.664, 0.2], [0.68, 0.21], [0.685, 0.22], [0.696, 0.229], [0.684, 0.238], [0.688, 0.254], [0.672, 0.259], [0.65, 0.264], [0.64, 0.25]];
+
+/** Loose wisp of hair just right of the knot, lying on the sky past the kerchief's outline. */
+export const WISP: UV[] = [[0.693, 0.241], [0.703, 0.239], [0.711, 0.245], [0.709, 0.256], [0.698, 0.258], [0.692, 0.25]];
+
+/** The sliver of shadowed ground boxed in between her right forearm, fist and apron: wholly enclosed by her outlines, so it is erased with them (left in, its dark paint is smeared into the fill). */
+export const FIST_GAP: UV[] = [[0.438, 0.512], [0.45, 0.512], [0.45, 0.534], [0.438, 0.534]];
 
 /** White linen blouse with its two gathered half sleeves, from the collar to the apron band. */
 export const BLOUSE: UV[] = [
@@ -113,6 +119,9 @@ export const BIRDS_R: Array<[number, number, number, number]> = [
 
 /** A green weed rosette in the near field at lower left (paint source for the field's modelled weeds). */
 export const WEED: UV[] = [[0.133, 0.892], [0.137, 0.885], [0.144, 0.884], [0.148, 0.89], [0.146, 0.898], [0.138, 0.899]];
+
+/** A patch of the green crop band at the far left, inside one drilled row (paint source for the crop's modelled ground). */
+export const CROP: UV[] = [[0.06, 0.382], [0.074, 0.382], [0.074, 0.388], [0.06, 0.388]];
 
 /** A pale clod of bare earth in the near field left of the reaper (paint source for the ridges' clods). */
 export const CLOD: UV[] = [[0.331, 0.689], [0.337, 0.685], [0.344, 0.687], [0.346, 0.693], [0.339, 0.697], [0.332, 0.695]];

@@ -46,7 +46,7 @@ export const SKULL_POSE = { yaw: 234, roll: -22, pitch: 2, tilt: -13, scale: 0.9
 
 function buildSkull(a: AtelierContext, paint: Paint, parent: THREE.Group): THREE.Mesh {
   const geo = skullGeometry();
-  const m = mesh('vanitas:skull', geo, paint.material('#9a7344', { pattern: 'bone', roughness: 0.78, gain: 1.55, mask: MASK_ID.skull }), parent);
+  const m = mesh('vanitas:skull', geo, paint.material('#94703f', { pattern: 'bone', roughness: 0.78, gain: 1.4, mask: MASK_ID.skull }), parent);
   // anatomical pose, then a turn about the painter's line of sight (the braincase leans back to the right)
   const q = new THREE.Quaternion()
     .setFromAxisAngle(new THREE.Vector3(0, 0, 1), SKULL_POSE.tilt * DEG)

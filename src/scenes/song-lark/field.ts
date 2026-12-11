@@ -227,6 +227,35 @@ export function buildField(a: AtelierContext, inFigure: (x: number, z: number) =
   }
   crop.mesh('field:crop-rows', mWeed, a.scene, true, false);
 
+  /* ----- the crop's ground: drilled rows from the plough's far edge out to the tree line ----- */
+  // Laid just over the terrain and wearing the canvas at the painter's eye (so the opening is the
+  // painted band, the strip of it the reaper hides included); off his line it is its own alternating
+  // greens, so the band runs on unbroken behind her and past the frame once the walk moves off.
+  const mCrop = paintSource(a, 'field:crop-band', T.CROP, 40, '#3f5439');
+  const band = new Sculpt();
+  const brnd = seeded(523);
+  const dist: number[] = [];
+  for (let d = 23.2; d < 40; d += 0.62) dist.push(d);
+  for (let d = 40; d < 190; d *= 1.04) dist.push(d);
+  const rowA = C('#3f5439');
+  const rowB = C('#4b5f3f');
+  const haze = C('#56584a');
+  for (let k = 0; k + 1 < dist.length; k++) {
+    const d0 = dist[k];
+    const d1 = dist[k + 1];
+    const far = smooth(30, 170, d0);
+    const half = Math.min(175, d1 * 1.15);
+    const step = Math.max(1.2, d0 * 0.06);
+    for (let x = -half; x < half; x += step) {
+      const x1 = Math.min(half, x + step);
+      const tone = (k % 2 ? rowB : rowA).clone().lerp(haze, far * 0.75).multiplyScalar(0.93 + brnd() * 0.12);
+      const lift = 0.025 + d0 * 0.0006;
+      const v = (xx: number, zz: number) => band.vert(xx, a.ground(xx, zz) + lift, zz, tone);
+      band.quad(v(x, -d0), v(x1, -d0), v(x1, -d1), v(x, -d1));
+    }
+  }
+  band.mesh('field:crop-ground', mCrop, a.scene, true, false);
+
   /* ----- the two corn ricks at the far left: thatched, roped, standing on the stubble ----- */
   const ricks: THREE.Object3D[] = [];
   const rick = (name: string, outline: T.UV[], rank: number, uc: number, uL: number, uR: number, vApex: number, depth: number, seed: number): THREE.Mesh => {

@@ -142,18 +142,48 @@ vec3 vSurface(vec3 base) {
   float m = vFbm(p * 3.0);
   if (vPattern < 0.5) return base * (0.9 + 0.2 * m);
   if (vPattern < 1.5) {
-    // bone: broad warm/cool staining, pores, darker sutures written into the skull's own frame
+    // bone as Claesz paints it, written into the skull's own frame (x forward, y up, z its left):
+    // ochre and umber staining in broad and small patches, greyer where it is bare, short dragged
+    // strokes following the vault, creamy light where the window catches it, dust settled and the
+    // surface pitted low behind, serrated sutures that wander, thicken and break off with a lighter
+    // lip, and a parietal foramen beside the sagittal suture
+    float back = smoothstep(-0.15, -0.75, p.x);
     float stain = vFbm(p * 1.6 + 4.0);
-    float pores = smoothstep(0.66, 0.82, vNoise(p * 150.0)) * 0.12;
-    float sx = p.x - (-0.06 + 0.022 * sin(p.z * 38.0) + 0.012 * sin(p.z * 91.0 + p.y * 30.0));
-    float coronal = (1.0 - smoothstep(0.002, 0.008, abs(sx))) * step(-0.05, p.y);
-    float sz = p.z - (0.02 * sin(p.x * 41.0) + 0.01 * sin(p.x * 97.0));
-    float sagittal = (1.0 - smoothstep(0.002, 0.007, abs(sz))) * step(0.36, p.y) * step(p.x, -0.06);
-    float lx = p.x + 0.62 - 0.25 * (p.y - 0.15) + 0.02 * sin(p.z * 45.0 + p.y * 20.0);
-    float lambdoid = (1.0 - smoothstep(0.002, 0.007, abs(lx))) * step(-0.2, p.y);
-    float lines = max(max(coronal, sagittal), lambdoid);
-    vec3 c = base * mix(vec3(0.82, 0.8, 0.74), vec3(1.08, 1.02, 0.9), stain);
-    return c * (1.0 - pores) * (1.0 - 0.55 * lines) * (0.92 + 0.12 * m);
+    float blot = vFbm(p * 5.5 + 11.0);
+    float cool = vFbm(p * 3.1 + 20.0);
+    vec3 sd = normalize(vec3(0.3, 0.12, 1.0));
+    vec3 s2 = normalize(cross(sd, vec3(0.0, 1.0, 0.0)));
+    vec3 s3 = cross(sd, s2);
+    float stroke = vNoise(vec3(dot(p, sd) * 5.0, dot(p, s2) * 48.0, dot(p, s3) * 48.0)) * 0.6 + vNoise(vec3(dot(p, sd) * 11.0, dot(p, s2) * 110.0, dot(p, s3) * 110.0)) * 0.4;
+    float fleck = vNoise(p * 26.0);
+    float pores = smoothstep(0.68, 0.84, vNoise(p * 150.0)) * mix(0.1, 0.24, back);
+    float pits = smoothstep(0.8, 0.92, vNoise(p * 52.0 + 7.0)) * 0.22 * back;
+    // sutures: low sinuosity plus fine interdigitation, width and presence varying along them
+    float zig = (vNoise(vec3(p.z * 95.0, p.y * 30.0, 1.0)) - 0.5) * 0.9 + (vNoise(vec3(p.z * 260.0, p.y * 60.0, 4.0)) - 0.5) * 0.5;
+    float zag = (vNoise(vec3(p.x * 95.0, p.y * 30.0, 2.0)) - 0.5) * 0.9 + (vNoise(vec3(p.x * 260.0, p.y * 60.0, 5.0)) - 0.5) * 0.5;
+    float wd = 0.0025 + 0.0035 * vNoise(p * 18.0 + 2.0);
+    float keep = smoothstep(0.22, 0.42, vNoise(p * 7.0 + 3.0));
+    float sx = p.x - (-0.06 + 0.022 * sin(p.z * 38.0) + 0.012 * sin(p.z * 91.0 + p.y * 30.0) + 0.012 * zig);
+    float sz = p.z - (0.02 * sin(p.x * 41.0) + 0.01 * sin(p.x * 97.0) + 0.022 * zag * (0.6 + 0.8 * back));
+    float lx = p.x + 0.62 - 0.25 * (p.y - 0.15) + 0.02 * sin(p.z * 45.0 + p.y * 20.0) + 0.026 * zig;
+    float coronal = (1.0 - smoothstep(wd, wd * 2.2, abs(sx))) * step(-0.05, p.y);
+    float sagittal = (1.0 - smoothstep(wd, wd * 2.2, abs(sz))) * step(0.36, p.y) * step(p.x, -0.06) * step(-0.7, p.x + 0.25 * (0.66 - p.y));
+    float lambdoid = (1.0 - smoothstep(wd, wd * 2.2, abs(lx))) * step(-0.2, p.y);
+    float dS = min(abs(sx) + step(p.y, -0.05), min(abs(sz) + step(p.y, 0.36) + step(-0.06, p.x), abs(lx) + step(p.y, -0.2)));
+    float lipLight = smoothstep(wd * 2.0, wd * 3.0, dS) * (1.0 - smoothstep(wd * 3.0, wd * 6.0, dS));
+    float lines = max(max(coronal, sagittal), lambdoid) * keep;
+    // a parietal foramen beside the sagittal suture, a little ahead of lambda: a small soft pit
+    float foramen = (1.0 - smoothstep(0.004, 0.011, length(vec2(p.x + 0.58, p.z - 0.065)))) * step(0.5, p.y) * 0.6;
+    vec3 c = base * mix(vec3(0.72, 0.66, 0.56), vec3(1.14, 1.05, 0.88), stain);
+    c *= mix(vec3(1.0), vec3(0.7, 0.58, 0.44), smoothstep(0.5, 0.74, blot));
+    c = mix(c, vec3(dot(c, vec3(0.333))) * vec3(1.02, 0.99, 0.94), smoothstep(0.6, 0.82, cool) * 0.22);
+    c *= 1.0 - 0.28 * smoothstep(0.05, -0.4, p.y) * back;
+    c *= (0.9 + 0.18 * stroke) * (0.95 + 0.1 * fleck);
+    // the window's light (high on the left of the room) laid on as cream in the direction of the strokes
+    float hl = pow(max(dot(normalize(vSN), normalize(vec3(-0.55, 0.75, 0.3))), 0.0), 5.0);
+    c = mix(c, c * vec3(1.32, 1.24, 1.08) + vec3(0.03, 0.025, 0.015), hl * (0.35 + 0.65 * stroke));
+    c *= 1.0 + 0.1 * lipLight * keep;
+    return c * (1.0 - pores) * (1.0 - pits) * (1.0 - 0.6 * lines) * (1.0 - 0.75 * foramen) * (0.92 + 0.12 * m);
   }
   if (vPattern < 2.5) {
     // unglazed terracotta: fine grit and wheel marks
@@ -437,8 +467,12 @@ export class Paint {
                 vis = 1.0 - smoothstep(0.007, 0.018, (vC.z - zl) / vC.z * 2.0);
               }
               float face = smoothstep(0.0, 0.08, dot(vN, normalize(vEye - vSW)));
-              vW = smoothstep(0.0, 0.004, vE) * vis * face;
               float align = dot(normalize(cameraPosition - vSW), normalize(vEye - vSW));
+              // bone, once off the painter's line: the painted front gives way to the modelled vault
+              // along a ragged, gradual edge instead of a cut (at his eye the paint holds to the rim)
+              if (vPattern > 0.5 && vPattern < 1.5)
+                face = mix(smoothstep(0.02, 0.2 + 0.16 * vFbm(vSL * 9.0), dot(vN, normalize(vEye - vSW))), face, smoothstep(0.996, 0.9995, align));
+              vW = smoothstep(0.0, 0.004, vE) * vis * face;
               if (vId > 0.5 && vMaskReady > 0.5) {
                 // off the painter's line, the paint holds only on this object's own painted pixels
                 float mine = 0.0;
@@ -462,6 +496,11 @@ export class Paint {
             float fres = pow(1.0 - abs(dot(vN, normalize(cameraPosition - vSW))), 3.0);
             diffuseColor.a = mix(0.16 + 0.55 * fres, 1.0, vW);
           }`,
+        )
+        .replace(
+          '#include <roughnessmap_fragment>',
+          `#include <roughnessmap_fragment>
+          if (vPattern > 0.5 && vPattern < 1.5) roughnessFactor = clamp(roughnessFactor * (0.8 + 0.4 * vNoise(vSL * vScale * 22.0)), 0.45, 1.0);`,
         )
         .replace(
           '#include <opaque_fragment>',

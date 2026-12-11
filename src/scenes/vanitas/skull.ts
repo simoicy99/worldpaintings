@@ -84,6 +84,21 @@ function skullSdf(x: number, y: number, z: number): number {
   d = smin(d, sdEll(x, y, z, [-1.16, -0.12, 0], [0.05, 0.05, 0.075]), 0.04);
   d = smin(d, sdCap(x, y, az, [-0.43, -0.28, 0.4], [-0.39, -0.44, 0.41], 0.065), 0.09);
   d = smax(d, -sdEll(x, y, az, [-0.2, -0.27, 0.47], [0.045, 0.055, 0.12]), 0.02);
+  // seen from behind the vault is a rounded pentagon, not an egg: the parietal eminences stand out
+  // at its widest, the occipital squama swells below lambda and the nuchal plane under the inion
+  // slopes forward and down to the base
+  d = smin(d, sdEll(x, y, az, [-0.5, 0.36, 0.5], [0.26, 0.2, 0.17]), 0.16);
+  d = smin(d, sdEll(x, y, z, [-0.97, 0.03, 0], [0.25, 0.3, 0.42]), 0.15);
+  if (x < -0.3) d = smax(d, (-0.13 - 0.34 * (x + 1.16) - y) * 0.95, 0.08 * Math.min(1, (-0.3 - x) / 0.25) + 1e-3);
+  // bone is never turned smooth: shallow undulations and the faint temporal lines over the vault
+  const back = Math.max(0, Math.min(1, (0.15 - x) / 0.45));
+  if (back > 0) {
+    const n =
+      Math.sin(x * 23 + 1.3) * Math.sin(y * 19 + 0.4) * Math.sin(z * 21 + 2.1) +
+      0.35 * Math.sin(x * 37 + 2.7) * Math.sin(y * 31 + 1.9) * Math.sin(z * 35 + 0.6);
+    const temporal = Math.max(0, 1 - Math.abs(Math.hypot((x + 0.2) / 0.75, (y + 0.05) / 0.62) - 1) / 0.03) * (az > 0.35 ? 1 : 0);
+    d += back * (0.0028 * n - 0.004 * temporal);
+  }
   // forehead into the brow ridge (glabella forward at the midline)
   d = smin(d, sdCap(x, y, az, [0.74, 0.03, 0], [0.67, 0.03, 0.3], 0.065), 0.1);
   // midface, cheekbones, maxilla
