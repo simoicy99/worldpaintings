@@ -1,5 +1,5 @@
 # Direction study review
 
-Two wide storm studies replace the earlier near-duplicates of the bridge and cathedral seen in the first browser walk. The left opens down a pale winding track into the low valley. The right has a longer diagonal slope and a higher break of light. The rear retains the close Tagus path and water beneath the storm. The city and arch bridge belong in the measured painting view.
+After walking the stone spur I replaced the early lateral and rear studies, where the bridge and river were raised to the sky. The left now descends along a pale winding road into the wide low valley. The right looks along a rising hill to a warmer break in the clouds. Behind the painter there is an open path beneath a darker band of silver-green storm, with the water and land low on the horizon. Only the original direction contains the city.
 
 The museum crop fixes the forward view. These three generated paintings interpret the space outside its edges.
