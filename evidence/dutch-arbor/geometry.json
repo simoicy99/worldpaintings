@@ -1,0 +1,78 @@
+{
+  "scene": "dutch-arbor",
+  "opening": {
+    "position": [
+      0,
+      1.3,
+      0
+    ],
+    "yaw": 0,
+    "pitch": -3.15,
+    "fov": 38,
+    "aspect": 0.8575757575757575
+  },
+  "geometry_count": 57,
+  "drawable_count": 1259,
+  "instanced_objects": 11899,
+  "materials": 92,
+  "invalid": [],
+  "walkable_0_5m_samples_within_8m": 627,
+  "sampled_ground_range": [
+    0,
+    0
+  ],
+  "start_walkable": true,
+  "anchors": [
+    {
+      "id": "bonnet",
+      "world": [
+        -0.16503884884153414,
+        1.5938746301598106,
+        -3.77
+      ],
+      "in_scene": true,
+      "parent": "woman"
+    },
+    {
+      "id": "jug",
+      "world": [
+        -0.20588915172726502,
+        0.5833220001731578,
+        -3.58
+      ],
+      "in_scene": true,
+      "parent": "jug"
+    },
+    {
+      "id": "near-head",
+      "world": [
+        0.5794372664258327,
+        1.237251196053252,
+        -3.7800000000000002
+      ],
+      "in_scene": true,
+      "parent": "man"
+    },
+    {
+      "id": "shoe",
+      "world": [
+        0.15518049830414557,
+        0.01966506066014584,
+        -3.87
+      ],
+      "in_scene": true,
+      "parent": "man:far-leg"
+    },
+    {
+      "id": "table",
+      "world": [
+        0.3384062181982075,
+        0.74,
+        -4.596196504149895
+      ],
+      "in_scene": true,
+      "parent": "table"
+    }
+  ],
+  "checked_at": "2026-12-11T05:41:18.583344+00:00"
+}

@@ -1,0 +1,78 @@
+{
+  "scene": "calves",
+  "opening": {
+    "position": [
+      0,
+      1.5824675485862596,
+      0
+    ],
+    "yaw": 0,
+    "pitch": -7.054,
+    "fov": 40,
+    "aspect": 1.2444444444444445
+  },
+  "geometry_count": 73,
+  "drawable_count": 210,
+  "instanced_objects": 0,
+  "materials": 76,
+  "invalid": [],
+  "walkable_0_5m_samples_within_8m": 869,
+  "sampled_ground_range": [
+    -0.13724040222880224,
+    0.14271510563809853
+  ],
+  "start_walkable": true,
+  "anchors": [
+    {
+      "id": "peak",
+      "world": [
+        3.2375911572639215,
+        21.29301807770382,
+        -150
+      ],
+      "in_scene": true,
+      "parent": "far-range"
+    },
+    {
+      "id": "lying",
+      "world": [
+        1.273893773886359,
+        0.4788093122684114,
+        -4.091700058540633
+      ],
+      "in_scene": true,
+      "parent": "calf:reclining"
+    },
+    {
+      "id": "tawny",
+      "world": [
+        -0.16161414289011453,
+        0.6449539983292841,
+        -5.3750431619195265
+      ],
+      "in_scene": true,
+      "parent": "calf:tawny:trunk"
+    },
+    {
+      "id": "mother",
+      "world": [
+        -0.6264517351176379,
+        1.66414138224327,
+        -6.55
+      ],
+      "in_scene": true,
+      "parent": "cow:head"
+    },
+    {
+      "id": "fence",
+      "world": [
+        13.177134230437307,
+        4.262228431767519,
+        -52.611880519845364
+      ],
+      "in_scene": true,
+      "parent": "herd:ridge"
+    }
+  ],
+  "checked_at": "2026-12-11T05:44:30.640351+00:00"
+}

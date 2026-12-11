@@ -1,0 +1,223 @@
+{
+  "worlds": [
+    {
+      "id": "calves",
+      "revision": "227b1f474940261fd7dca2cf99523b3a6bf9c78a",
+      "status": "passed",
+      "sky_mode": "outdoor",
+      "issues": [],
+      "plan": {
+        "left": "Follow weathered fence into a green pasture, cloven hoofprints and low brush.",
+        "right": "Near reclining calf, a stony lane skirts the paddock, hills warm in evening light.",
+        "back": "View across adjacent meadow and rustic gateway with wooded hillside, farm track.",
+        "front": "Low pasture enclosure, tawny calves by rough crossed fence, mother cow and hazy mountain range.",
+        "up": "Close the view overhead as recorded for sky_mode 'outdoor' in the capture plan."
+      },
+      "hero_features": [
+        {
+          "feature": "Mother cow and calves",
+          "source_basis": "Several differently coloured calves crowd around a horned cow.",
+          "implementation": "Each standing animal has separate limbs and a modelled rear; the cow’s flank, tail and udder show on the second route.",
+          "passed": true
+        },
+        {
+          "feature": "Pen rails and boulders",
+          "source_basis": "Diagonal split timber and rough local stone enclose the animals.",
+          "implementation": "The near rails and large stone sides obstruct the route to the hut and separate the two approaches.",
+          "passed": true
+        },
+        {
+          "feature": "Pasture, hut and ridge",
+          "source_basis": "Low meadow and a mountain ridge sit behind the rocky foreground.",
+          "implementation": "The opened field, hut entrance, paths and grazing silhouettes extend beyond the fence.",
+          "passed": true
+        }
+      ],
+      "captures": [
+        {
+          "view": "front",
+          "file": "capture/dir-front.jpg",
+          "position": [
+            0,
+            1.5825,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -7.054,
+          "viewport": [
+            1100,
+            884
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The warm tawny herd breaks up the diagonal rails and rocky pen, with a dark hut to the left and pink mountain light above."
+        },
+        {
+          "view": "left",
+          "file": "capture/dir-left.jpg",
+          "position": [
+            0,
+            1.5825,
+            0
+          ],
+          "yaw": 90,
+          "pitch": -7.054,
+          "viewport": [
+            1100,
+            884
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The rough split rails cross each other towards open pasture, scattered shrubs and a distant ridge."
+        },
+        {
+          "view": "right",
+          "file": "capture/dir-right.jpg",
+          "position": [
+            0,
+            1.5825,
+            0
+          ],
+          "yaw": -90,
+          "pitch": -7.054,
+          "viewport": [
+            1100,
+            884
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "A long gate rail and two uprights interrupt the low pastures. The light ridge continues behind them."
+        },
+        {
+          "view": "back",
+          "file": "capture/dir-back.jpg",
+          "position": [
+            0,
+            1.5825,
+            0
+          ],
+          "yaw": 180,
+          "pitch": -7.054,
+          "viewport": [
+            1100,
+            884
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "A dirt track leads through the open fence beside a low stone wall. Trees and another grazing animal occupy the hillside."
+        },
+        {
+          "view": "up",
+          "file": "capture/dir-up.jpg",
+          "position": [
+            0,
+            1.5825,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 62,
+          "viewport": [
+            1100,
+            884
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Pink-lilac daylight hangs over the enclosure, with soft grey patches toward the upper sky."
+        },
+        {
+          "view": "zenith",
+          "file": "capture/dir-zenith.jpg",
+          "position": [
+            0,
+            1.5825,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 84,
+          "viewport": [
+            1100,
+            884
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The vertical view settles into a cool grey-lavender haze."
+        }
+      ],
+      "routes": [
+        {
+          "purpose": "Walk forward and right over the trodden earth, past the end of the bedrock slab, to stand 2 m from the reclining calf and 3 m from the dark calf: the four legs of each standing calf separate, the pole and its dead branches slide across the boulder and the mother's hindquarters appear behind her head.",
+          "input": "Real input from calves.json: R reset, then walk to (0.7, -0.9) by W holds and stage-drag turns; walk to (1.4, -1.7) by W holds and stage-drag turns; walk to (1.7, -2.3) by W holds and stage-drag turns; face (0.9, 0.75, -5.3) by mouse drag; stop 500 ms; snapshot route-1-among-the-calves-view; stop 300 ms",
+          "start": [
+            0,
+            1.5825,
+            0
+          ],
+          "end": [
+            1.6605,
+            1.581,
+            -2.2299
+          ],
+          "file": "capture/route-1-among-the-calves.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "From near the first group the tawny, dark and reclining calves separate into individual animals. Their heads, legs and the wooden rail overlap differently from the museum view."
+        },
+        {
+          "purpose": "Leave the pen by the drawn bars in the left fence, follow the hoof-trodden way round the rock-pile corner and up the step of turf, and go on past the mother's tail to the front of the hut, 4.5 m behind and to the left of her. Turn and look back along her from the rear three-quarter: rump, hip bones, tail, thigh, hock and cloven hooves, the deep belly and udder, with the backs of the calves she is watching beyond her shoulder and the pen fences, trough and oak slope behind them.",
+          "input": "Real input from calves.json: R reset, then walk to (-1.6, -1.5) by W holds and stage-drag turns; walk to (-3.1, -2.5) by W holds and stage-drag turns; walk to (-4.6, -4.4) by W holds and stage-drag turns; walk to (-4.7, -7.2) by W holds and stage-drag turns; walk to (-3.9, -10.8) by W holds and stage-drag turns; face (-0.2, 0.85, -6.5) by mouse drag; stop 500 ms; snapshot route-2-behind-the-mother-view; stop 300 ms",
+          "start": [
+            0,
+            1.5825,
+            0
+          ],
+          "end": [
+            -3.9269,
+            1.7338,
+            -10.6731
+          ],
+          "file": "capture/route-2-behind-the-mother.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "Circling the boulder brings the mother cow’s flank, belly, hind legs and tail into view. The calves stand beyond her shoulder, with the fence and distant pasture behind."
+        }
+      ],
+      "checks": {
+        "composition": {
+          "passed": true,
+          "note": "The warm tawny herd breaks up the diagonal rails and rocky pen, with a dark hut to the left and pink mountain light above. Measured landmarks project within 0.00006 of the museum image (worst: tawny)."
+        },
+        "sky": {
+          "passed": true,
+          "note": "Pink-lilac daylight hangs over the enclosure, with soft grey patches toward the upper sky. The vertical view settles into a cool grey-lavender haze."
+        },
+        "surroundings": {
+          "passed": true,
+          "note": "The rough split rails cross each other towards open pasture, scattered shrubs and a distant ridge. A long gate rail and two uprights interrupt the low pastures. The light ridge continues behind them. A dirt track leads through the open fence beside a low stone wall. Trees and another grazing animal occupy the hillside."
+        },
+        "hero_detail": {
+          "passed": true,
+          "note": "Mother cow and calves: Several differently coloured calves crowd around a horned cow. Each standing animal has separate limbs and a modelled rear; the cow’s flank, tail and udder show on the second route. Pen rails and boulders: Diagonal split timber and rough local stone enclose the animals. The near rails and large stone sides obstruct the route to the hut and separate the two approaches. Pasture, hut and ridge: Low meadow and a mountain ridge sit behind the rocky foreground. The opened field, hut entrance, paths and grazing silhouettes extend beyond the fence."
+        },
+        "runtime": {
+          "passed": true,
+          "note": "Finite geometry: 73 geometries (210 drawable, 76 materials), no invalid or non-finite transforms, 869 standable samples within 8 m, start standable. route-1-among-the-calves ended 0.08 m from its target after 2.78 m (path 2.79 m), route-2-behind-the-mother ended 0.13 m from its target after 11.37 m (path 12.73 m). Frame rate on the walks: 60 fps; 60 fps; long frames [0, 0]. No browser errors and no capture failures; 64 of 66 frames in the together window held two touch contacts (pointer ids [4, 5], touch)."
+        },
+        "mobile": {
+          "passed": true,
+          "note": "The portrait view keeps the herd beneath the pink skyline. Walking forward separates the animals, a drag shows the pasture fence and simultaneous movement passes the boulder. Original, Compare and Reset all work. The recorded touches changed the view (mean grey difference from the initial shot: joystick 8.54, drag 13.29, together 10.05, reset 0.08), and 64 of 66 frames in the together window held two touch contacts (pointer ids [4, 5], touch).",
+          "file": "capture/mobile-emulated-initial.jpg",
+          "viewport": [
+            390,
+            844
+          ]
+        },
+        "lighting": {
+          "passed": true,
+          "note": "The ground, horns and the calves’ shoulders are warmed by the late light. Near the calves the standing animals’ undersides and the opening below the timber pole remain visibly darker.",
+          "file": "capture/dir-front.jpg",
+          "moved_file": "capture/route-1-among-the-calves.jpg"
+        }
+      }
+    }
+  ]
+}

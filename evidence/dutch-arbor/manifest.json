@@ -1,0 +1,223 @@
+{
+  "worlds": [
+    {
+      "id": "dutch-arbor",
+      "revision": "321b194aab2d5fe62a3ed26b74587047c90a2c2e",
+      "status": "passed",
+      "sky_mode": "outdoor",
+      "issues": [],
+      "plan": {
+        "left": "Garden rail half hidden in vines, bench and sliver of lit ground beyond.",
+        "right": "Shaded timber support and side of table, leafy panels and garden opening.",
+        "back": "Footpath leading from the arbor to low masonry garden wall; sun outside the shelter, low branches above.",
+        "front": "Dim leafy arbor, standing woman in a red jacket and white bonnet, seated men at table, deep shadow and sun on path.",
+        "up": "Close the view overhead as recorded for sky_mode 'outdoor' in the capture plan."
+      },
+      "hero_features": [
+        {
+          "feature": "Woman in vermilion",
+          "source_basis": "White fur trim picks out a red coat and a linen hood in the dark arbor.",
+          "implementation": "Coat, hood, hem and skirt surround the figure so the outfit can be seen from the green walk.",
+          "passed": true
+        },
+        {
+          "feature": "Table and two seated men",
+          "source_basis": "A low table with cards and bowls separates the figures.",
+          "implementation": "Tabletop, objects and sitters occupy different depths as seen through the first opening.",
+          "passed": true
+        },
+        {
+          "feature": "Timber garden arbor",
+          "source_basis": "Narrow posts and curved branches enclose the group.",
+          "implementation": "The leafy arch, slatted garden walls and free-standing piers bound two routes around the gathering.",
+          "passed": true
+        }
+      ],
+      "captures": [
+        {
+          "view": "front",
+          "file": "capture/dir-front.jpg",
+          "position": [
+            0,
+            1.3,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -3.15,
+          "viewport": [
+            943,
+            1100
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Between the timber posts, the woman’s white bonnet and red jacket catch the light. Two seated men and small objects on the table stay in shade."
+        },
+        {
+          "view": "left",
+          "file": "capture/dir-left.jpg",
+          "position": [
+            0,
+            1.3,
+            0
+          ],
+          "yaw": 90,
+          "pitch": -3.15,
+          "viewport": [
+            943,
+            1100
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "An unoccupied long bench runs beside a clipped hedge with tall trees beyond."
+        },
+        {
+          "view": "right",
+          "file": "capture/dir-right.jpg",
+          "position": [
+            0,
+            1.3,
+            0
+          ],
+          "yaw": -90,
+          "pitch": -3.15,
+          "viewport": [
+            943,
+            1100
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "White flowers climb a long red-brick wall at the edge of the garden court."
+        },
+        {
+          "view": "back",
+          "file": "capture/dir-back.jpg",
+          "position": [
+            0,
+            1.3,
+            0
+          ],
+          "yaw": 180,
+          "pitch": -3.15,
+          "viewport": [
+            943,
+            1100
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "A pair of stone-topped brick piers flank a sunlit gravel path into the garden."
+        },
+        {
+          "view": "up",
+          "file": "capture/dir-up.jpg",
+          "position": [
+            0,
+            1.3,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 62,
+          "viewport": [
+            943,
+            1100
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "A pale shaft of cloud light rises over the tops of the trees."
+        },
+        {
+          "view": "zenith",
+          "file": "capture/dir-zenith.jpg",
+          "position": [
+            0,
+            1.3,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 84,
+          "viewport": [
+            943,
+            1100
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The view directly overhead opens into cool, grey-blue air."
+        }
+      ],
+      "routes": [
+        {
+          "purpose": "Straight across the lit court to the shadow edge at the mouth of the bower, an arm's length from the jug, the raised glass and the table between the woman and the seated man.",
+          "input": "Real input from dutch-arbor.json: R reset, then walk to (0.3, -1.5) by W holds and stage-drag turns; walk to (0.12, -2.95) by W holds and stage-drag turns; face (0.1, 0.85, -4.3) by mouse drag; stop 500 ms; snapshot threshold-view; stop 300 ms",
+          "start": [
+            0,
+            1.3,
+            0
+          ],
+          "end": [
+            0.1113,
+            1.3,
+            -3.0234
+          ],
+          "file": "capture/route-1-threshold.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "The first walk ends at the threshold. The woman’s red sleeve and pale cuffs stand apart from the cards and bowls on the dark tabletop and the man holding his pipe."
+        },
+        {
+          "purpose": "Left across the court, through the left gate of the garden fence, past the rose bed and in by the side arch of the vine tunnel, then along the shaded walk to the window in the back of the bower: the party seen from behind against the sunlit court.",
+          "input": "Real input from dutch-arbor.json: R reset, then walk to (-1.9, -2.5) by W holds and stage-drag turns; walk to (-2.7, -4.05) by W holds and stage-drag turns; walk to (-2.7, -6.75) by W holds and stage-drag turns; walk to (0.17, -6.75) by W holds and stage-drag turns; face (-0.1, 1.25, -3.8) by mouse drag; stop 500 ms; snapshot green-walk-view; stop 300 ms",
+          "start": [
+            0,
+            1.3,
+            0
+          ],
+          "end": [
+            0.0888,
+            1.3,
+            -6.7459
+          ],
+          "file": "capture/route-2-green-walk.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "The second walk goes beyond the party. Turning back shows the modelled bonnet, shoulders, cream fur hem and skirt from behind, in front of the sunny opening between the pillars."
+        }
+      ],
+      "checks": {
+        "composition": {
+          "passed": true,
+          "note": "Between the timber posts, the woman’s white bonnet and red jacket catch the light. Two seated men and small objects on the table stay in shade. Measured landmarks project within 0.00006 of the museum image (worst: bonnet)."
+        },
+        "sky": {
+          "passed": true,
+          "note": "A pale shaft of cloud light rises over the tops of the trees. The view directly overhead opens into cool, grey-blue air."
+        },
+        "surroundings": {
+          "passed": true,
+          "note": "An unoccupied long bench runs beside a clipped hedge with tall trees beyond. White flowers climb a long red-brick wall at the edge of the garden court. A pair of stone-topped brick piers flank a sunlit gravel path into the garden."
+        },
+        "hero_detail": {
+          "passed": true,
+          "note": "Woman in vermilion: White fur trim picks out a red coat and a linen hood in the dark arbor. Coat, hood, hem and skirt surround the figure so the outfit can be seen from the green walk. Table and two seated men: A low table with cards and bowls separates the figures. Tabletop, objects and sitters occupy different depths as seen through the first opening. Timber garden arbor: Narrow posts and curved branches enclose the group. The leafy arch, slatted garden walls and free-standing piers bound two routes around the gathering."
+        },
+        "runtime": {
+          "passed": true,
+          "note": "Finite geometry: 57 geometries (1259 drawable, 92 materials), no invalid or non-finite transforms, 627 standable samples within 8 m, start standable. route-1-threshold ended 0.07 m from its target after 3.02 m (path 3.60 m), route-2-green-walk ended 0.08 m from its target after 6.75 m (path 10.21 m). Frame rate on the walks: 60 fps; 60 fps; long frames [0, 0]. No browser errors and no capture failures; 68 of 70 frames in the together window held two touch contacts (pointer ids [4, 5], touch)."
+        },
+        "mobile": {
+          "passed": true,
+          "note": "The full figure and rounded arbor fill the phone opening. A drag reveals the brick wall, then combined walking and turning brings a sitter’s head into the foreground. Original and Compare open and Reset restores the group. The recorded touches changed the view (mean grey difference from the initial shot: joystick 22.10, drag 29.41, together 20.09, reset 0.13), and 68 of 70 frames in the together window held two touch contacts (pointer ids [4, 5], touch).",
+          "file": "capture/mobile-emulated-initial.jpg",
+          "viewport": [
+            390,
+            844
+          ]
+        },
+        "lighting": {
+          "passed": true,
+          "note": "The wooded shelter holds the men and table in dark greens and browns. At the threshold the bright edge of the jacket stands out from the shadow around the cards.",
+          "file": "capture/dir-front.jpg",
+          "moved_file": "capture/route-1-threshold.jpg"
+        }
+      }
+    }
+  ]
+}

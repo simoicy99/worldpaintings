@@ -1,0 +1,3662 @@
+{
+  "tool": "tools/capture/capture.py",
+  "warning": "Raw capture record. Nothing here is a visual judgment; inspect every image and video.",
+  "started": "2026-12-11T05:45:24+00:00",
+  "world": "dutch-arbor",
+  "sky_mode": "outdoor",
+  "plan_file": "tools/capture/dutch-arbor.json",
+  "plan_sha256": "960855c520e91a837ee18f2f29c40f6c4253ab5ba37394bf21bce0f4f7df5afd",
+  "painting": {
+    "original": "public/art/dutch-arbor/original.jpg",
+    "size": [
+      1415,
+      1650
+    ],
+    "aspect": 0.85758,
+    "orientation": "portrait",
+    "source_json": "references/dutch-arbor/source.json",
+    "mismatches": [],
+    "caption": "Pieter de Hooch, A Woman and Two Men in an Arbor (ca. 1657–58). The Metropolitan Museum of Art, 1976.100.25."
+  },
+  "viewport": {
+    "size_spec": "long:1100",
+    "css": [
+      943,
+      1100
+    ],
+    "aspect": 0.85727,
+    "aspect_error_vs_painting": -0.00035
+  },
+  "served": {
+    "dist": "dist",
+    "url": "http://127.0.0.1:53859/",
+    "mode": "local-dist",
+    "index_sha256": "269c702c558f9945997454686262ceb6f0a8d90d621e8bf9b94561e289d75429",
+    "note": "Local uncompressed static server (no gzip/brotli); GitHub Pages compresses text."
+  },
+  "urls": {
+    "public": "http://127.0.0.1:53859/?world=dutch-arbor",
+    "diagnostic": "http://127.0.0.1:53859/?world=dutch-arbor&review=1"
+  },
+  "git": {
+    "head": "321b194aab2d5fe62a3ed26b74587047c90a2c2e",
+    "dirty_paths": 0,
+    "describe": "321b194"
+  },
+  "environment": {
+    "browser": "chrome",
+    "browser_version": "159.0.8154.58",
+    "headless": true,
+    "playwright": "1.65.3",
+    "python": "3.12.14",
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "chrome_flags": [
+      "--disable-background-timer-throttling",
+      "--disable-backgrounding-occluded-windows",
+      "--disable-renderer-backgrounding"
+    ],
+    "gpu": {
+      "vendor": "Google Inc. (Apple)",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+  },
+  "cold_load": {
+    "context": "fresh browser context (empty cache), desktop diagnostic page at the painting aspect",
+    "ready_seconds_wall": 1.11,
+    "viewer_load_ms": 1010,
+    "resource_timing_same_origin": {
+      "count": 19,
+      "transfer_bytes": 2295021,
+      "navigation": {
+        "transferSize": 8511,
+        "encodedBodySize": 8211,
+        "domContentLoadedMs": 26,
+        "loadMs": 31
+      },
+      "resources": [
+        {
+          "name": "http://127.0.0.1:53859/fonts/baskervville-latin-400.woff2",
+          "type": "link",
+          "transferSize": 19052,
+          "encodedBodySize": 18752,
+          "decodedBodySize": 18752,
+          "durationMs": 7
+        },
+        {
+          "name": "http://127.0.0.1:53859/assets/index-YzDfVC29.css",
+          "type": "link",
+          "transferSize": 19691,
+          "encodedBodySize": 19391,
+          "decodedBodySize": 19391,
+          "durationMs": 7
+        },
+        {
+          "name": "http://127.0.0.1:53859/assets/index-rzkQm5tF.js",
+          "type": "script",
+          "transferSize": 38184,
+          "encodedBodySize": 37884,
+          "decodedBodySize": 37884,
+          "durationMs": 7
+        },
+        {
+          "name": "http://127.0.0.1:53859/assets/viewer-DOar32qW.js",
+          "type": "script",
+          "transferSize": 373199,
+          "encodedBodySize": 372899,
+          "decodedBodySize": 372899,
+          "durationMs": 4
+        },
+        {
+          "name": "http://127.0.0.1:53859/assets/three.core-FU23J_Zk.js",
+          "type": "script",
+          "transferSize": 237162,
+          "encodedBodySize": 236862,
+          "decodedBodySize": 236862,
+          "durationMs": 4
+        },
+        {
+          "name": "http://127.0.0.1:53859/art/paris/thumb.webp",
+          "type": "img",
+          "transferSize": 58860,
+          "encodedBodySize": 58560,
+          "decodedBodySize": 58560,
+          "durationMs": 3
+        },
+        {
+          "name": "http://127.0.0.1:53859/art/bedroom/thumb.webp",
+          "type": "img",
+          "transferSize": 97490,
+          "encodedBodySize": 97190,
+          "decodedBodySize": 97190,
+          "durationMs": 3
+        },
+        {
+          "name": "http://127.0.0.1:53859/art/vermeer/thumb.webp",
+          "type": "img",
+          "transferSize": 61006,
+          "encodedBodySize": 60706,
+          "decodedBodySize": 60706,
+          "durationMs": 4
+        },
+        {
+          "name": "http://127.0.0.1:53859/art/dutch-arbor/original.jpg",
+          "type": "img",
+          "transferSize": 615628,
+          "encodedBodySize": 615328,
+          "decodedBodySize": 615328,
+          "durationMs": 5
+        },
+        {
+          "name": "http://127.0.0.1:53859/art/dutch-arbor/thumb.webp",
+          "type": "img",
+          "transferSize": 30166,
+          "encodedBodySize": 29866,
+          "decodedBodySize": 29866,
+          "durationMs": 5
+        },
+        {
+          "name": "http://127.0.0.1:53859/assets/review-CEorfTRw.js",
+          "type": "script",
+          "transferSize": 813,
+          "encodedBodySize": 513,
+          "decodedBodySize": 513,
+          "durationMs": 4
+        },
+        {
+          "name": "http://127.0.0.1:53859/favicon.svg",
+          "type": "other",
+          "transferSize": 649,
+          "encodedBodySize": 349,
+          "decodedBodySize": 349,
+          "durationMs": 1
+        },
+        {
+          "name": "http://127.0.0.1:53859/assets/dutch-arbor-Dl3lBVyu.js",
+          "type": "script",
+          "transferSize": 29757,
+          "encodedBodySize": 29457,
+          "decodedBodySize": 29457,
+          "durationMs": 1
+        },
+        {
+          "name": "http://127.0.0.1:53859/assets/atelier-BWVZbyff.js",
+          "type": "script",
+          "transferSize": 85933,
+          "encodedBodySize": 85633,
+          "decodedBodySize": 85633,
+          "durationMs": 1
+        },
+        {
+          "name": "http://127.0.0.1:53859/art/dutch-arbor/left.webp",
+          "type": "img",
+          "transferSize": 97532,
+          "encodedBodySize": 97232,
+          "decodedBodySize": 97232,
+          "durationMs": 3
+        },
+        {
+          "name": "http://127.0.0.1:53859/art/dutch-arbor/surround.webp",
+          "type": "img",
+          "transferSize": 258074,
+          "encodedBodySize": 257774,
+          "decodedBodySize": 257774,
+          "durationMs": 4
+        },
+        {
+          "name": "http://127.0.0.1:53859/art/dutch-arbor/right.webp",
+          "type": "img",
+          "transferSize": 142970,
+          "encodedBodySize": 142670,
+          "decodedBodySize": 142670,
+          "durationMs": 4
+        },
+        {
+          "name": "http://127.0.0.1:53859/art/dutch-arbor/back.webp",
+          "type": "img",
+          "transferSize": 120344,
+          "encodedBodySize": 120044,
+          "decodedBodySize": 120044,
+          "durationMs": 5
+        }
+      ]
+    },
+    "cross_origin_requests": [],
+    "server_bytes_total": 2289321,
+    "server_requests": [
+      {
+        "path": "/?world=dutch-arbor&review=1",
+        "status": 200,
+        "bytes": 8211
+      },
+      {
+        "path": "/fonts/baskervville-latin-400.woff2",
+        "status": 200,
+        "bytes": 18752
+      },
+      {
+        "path": "/assets/index-rzkQm5tF.js",
+        "status": 200,
+        "bytes": 37884
+      },
+      {
+        "path": "/assets/index-YzDfVC29.css",
+        "status": 200,
+        "bytes": 19391
+      },
+      {
+        "path": "/art/paris/thumb.webp",
+        "status": 200,
+        "bytes": 58560
+      },
+      {
+        "path": "/art/bedroom/thumb.webp",
+        "status": 200,
+        "bytes": 97190
+      },
+      {
+        "path": "/assets/viewer-DOar32qW.js",
+        "status": 200,
+        "bytes": 372899
+      },
+      {
+        "path": "/assets/three.core-FU23J_Zk.js",
+        "status": 200,
+        "bytes": 236862
+      },
+      {
+        "path": "/art/vermeer/thumb.webp",
+        "status": 200,
+        "bytes": 60706
+      },
+      {
+        "path": "/assets/review-CEorfTRw.js",
+        "status": 200,
+        "bytes": 513
+      },
+      {
+        "path": "/art/dutch-arbor/thumb.webp",
+        "status": 200,
+        "bytes": 29866
+      },
+      {
+        "path": "/art/dutch-arbor/original.jpg",
+        "status": 200,
+        "bytes": 615328
+      },
+      {
+        "path": "/favicon.svg",
+        "status": 200,
+        "bytes": 349
+      },
+      {
+        "path": "/assets/dutch-arbor-Dl3lBVyu.js",
+        "status": 200,
+        "bytes": 29457
+      },
+      {
+        "path": "/assets/atelier-BWVZbyff.js",
+        "status": 200,
+        "bytes": 85633
+      },
+      {
+        "path": "/art/dutch-arbor/left.webp",
+        "status": 200,
+        "bytes": 97232
+      },
+      {
+        "path": "/art/dutch-arbor/right.webp",
+        "status": 200,
+        "bytes": 142670
+      },
+      {
+        "path": "/art/dutch-arbor/surround.webp",
+        "status": 200,
+        "bytes": 257774
+      },
+      {
+        "path": "/art/dutch-arbor/back.webp",
+        "status": 200,
+        "bytes": 120044
+      }
+    ]
+  },
+  "identity": {
+    "checked": true,
+    "anchor_ids": [
+      "bonnet",
+      "jug",
+      "near-head",
+      "shoe",
+      "table"
+    ],
+    "landmark_names": [
+      "bonnet",
+      "jug",
+      "near-head",
+      "shoe",
+      "table"
+    ],
+    "shared": [
+      "bonnet",
+      "jug",
+      "near-head",
+      "shoe",
+      "table"
+    ],
+    "start_aspect": 0.8575757575757575,
+    "start_aspect_vs_painting": -0.0
+  },
+  "page_overlays_diagnostic": [
+    {
+      "selector": ".hud",
+      "present": true,
+      "shown": true,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        943,
+        1100
+      ]
+    },
+    {
+      "selector": "#stage-status",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#stage-poster",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": ".stage-poster",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#source",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#joystick",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#controls-help",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#open-compare",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "[data-reset]",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "dialog[open]",
+      "present": false
+    }
+  ],
+  "clean_capture": {
+    "method": "WebGL canvas read in the same task as an in-place re-render (setLook with the pose just read, which rounds yaw/pitch to 0.001 degree); no screenshot of the page",
+    "why": "page overlays (HUD, pad, caption, original thumbnail) cannot appear in these images",
+    "viewport_css": [
+      943,
+      1100
+    ],
+    "device_pixel_ratio": 1
+  },
+  "start_reading": {
+    "status": "ready",
+    "error": null,
+    "position": [
+      0,
+      1.3,
+      0
+    ],
+    "yaw": 0,
+    "pitch": -3.15,
+    "fov": 38.012,
+    "eyeHeight": 1.3,
+    "ground": {
+      "y": 0,
+      "canStand": true
+    },
+    "jump": {
+      "grounded": true,
+      "offset": 0,
+      "velocity": 0,
+      "apex": 0.6,
+      "jumps": 0,
+      "headroom": null
+    },
+    "start": {
+      "position": [
+        0,
+        1.3,
+        0
+      ],
+      "yaw": 0,
+      "pitch": -3.15,
+      "fov": 38,
+      "aspect": 0.8575757575757575
+    },
+    "canvas": {
+      "cssWidth": 943,
+      "cssHeight": 1100,
+      "pixelWidth": 943,
+      "pixelHeight": 1100,
+      "pixelRatio": 1,
+      "aspect": 0.8573
+    },
+    "landmarks": [
+      {
+        "name": "bonnet",
+        "world": [
+          -0.165,
+          1.5939,
+          -3.77
+        ],
+        "uv": [
+          0.4254,
+          0.3061
+        ],
+        "frameUv": [
+          0.4254,
+          0.3061
+        ],
+        "inFront": true,
+        "onCanvas": true
+      },
+      {
+        "name": "jug",
+        "world": [
+          -0.2059,
+          0.5833,
+          -3.58
+        ],
+        "uv": [
+          0.4035,
+          0.7084
+        ],
+        "frameUv": [
+          0.4035,
+          0.7085
+        ],
+        "inFront": true,
+        "onCanvas": true
+      },
+      {
+        "name": "near-head",
+        "world": [
+          0.5794,
+          1.2373,
+          -3.78
+        ],
+        "uv": [
+          0.7597,
+          0.4443
+        ],
+        "frameUv": [
+          0.7597,
+          0.4442
+        ],
+        "inFront": true,
+        "onCanvas": true
+      },
+      {
+        "name": "shoe",
+        "world": [
+          0.1552,
+          0.0197,
+          -3.87
+        ],
+        "uv": [
+          0.5668,
+          0.8932
+        ],
+        "frameUv": [
+          0.5668,
+          0.8933
+        ],
+        "inFront": true,
+        "onCanvas": true
+      },
+      {
+        "name": "table",
+        "world": [
+          0.3384,
+          0.74,
+          -4.5962
+        ],
+        "uv": [
+          0.624,
+          0.5963
+        ],
+        "frameUv": [
+          0.624,
+          0.5964
+        ],
+        "inFront": true,
+        "onCanvas": true
+      }
+    ],
+    "renderer": {
+      "drawCalls": 2076,
+      "trianglesDrawn": 591976,
+      "geometries": 56,
+      "textures": 11,
+      "programs": 10
+    },
+    "scene": {
+      "objects": 1293,
+      "meshes": 1259,
+      "instancedMeshes": 1,
+      "triangles": 424594,
+      "materials": 92,
+      "textures": 6,
+      "lights": {
+        "HemisphereLight": 1,
+        "DirectionalLight": 1
+      },
+      "shadowCastingLights": 1,
+      "shadowCastingMeshes": 1251,
+      "fog": {
+        "type": "Fog",
+        "color": "#c2c4b6",
+        "near": 40,
+        "far": 220
+      },
+      "background": "#c2c4b6",
+      "bounds": {
+        "min": [
+          -45,
+          -0.241,
+          -45
+        ],
+        "max": [
+          45,
+          36.964,
+          45
+        ]
+      }
+    },
+    "frames": {
+      "frames": 50,
+      "sampleSize": 49,
+      "fps": 61.3,
+      "intervalMs": {
+        "mean": 16.32,
+        "p50": 16.7,
+        "p95": 16.8,
+        "max": 16.8
+      },
+      "renderCpuMs": {
+        "mean": 2.01,
+        "p50": 1.9,
+        "p95": 2.4,
+        "max": 4.4
+      },
+      "longFrames": 0
+    },
+    "loadMs": 1010
+  },
+  "directions": {
+    "front": {
+      "file": "dir-front.jpg",
+      "pixels": [
+        943,
+        1100
+      ],
+      "bytes": 149203,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": -0.00035,
+      "requested": {
+        "yaw": 0,
+        "pitch": -3.15
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.3,
+          0
+        ],
+        "yaw": 0,
+        "pitch": -3.15,
+        "fov": 38.012,
+        "eyeHeight": 1.3,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        943,
+        1100
+      ],
+      "renderer": {
+        "drawCalls": 2076,
+        "trianglesDrawn": 591976,
+        "geometries": 56,
+        "textures": 11,
+        "programs": 10
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.3,
+          0
+        ],
+        "yaw": 0,
+        "pitch": -3.15,
+        "fov": 38.012,
+        "eyeHeight": 1.3,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.3,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -3.15,
+          "fov": 38,
+          "aspect": 0.8575757575757575
+        },
+        "canvas": {
+          "cssWidth": 943,
+          "cssHeight": 1100,
+          "pixelWidth": 943,
+          "pixelHeight": 1100,
+          "pixelRatio": 1,
+          "aspect": 0.8573
+        },
+        "landmarks": [
+          {
+            "name": "bonnet",
+            "world": [
+              -0.165,
+              1.5939,
+              -3.77
+            ],
+            "uv": [
+              0.4254,
+              0.3061
+            ],
+            "frameUv": [
+              0.4254,
+              0.3061
+            ],
+            "inFront": true,
+            "onCanvas": true
+          },
+          {
+            "name": "jug",
+            "world": [
+              -0.2059,
+              0.5833,
+              -3.58
+            ],
+            "uv": [
+              0.4035,
+              0.7084
+            ],
+            "frameUv": [
+              0.4035,
+              0.7085
+            ],
+            "inFront": true,
+            "onCanvas": true
+          },
+          {
+            "name": "near-head",
+            "world": [
+              0.5794,
+              1.2373,
+              -3.78
+            ],
+            "uv": [
+              0.7597,
+              0.4443
+            ],
+            "frameUv": [
+              0.7597,
+              0.4442
+            ],
+            "inFront": true,
+            "onCanvas": true
+          },
+          {
+            "name": "shoe",
+            "world": [
+              0.1552,
+              0.0197,
+              -3.87
+            ],
+            "uv": [
+              0.5668,
+              0.8932
+            ],
+            "frameUv": [
+              0.5668,
+              0.8933
+            ],
+            "inFront": true,
+            "onCanvas": true
+          },
+          {
+            "name": "table",
+            "world": [
+              0.3384,
+              0.74,
+              -4.5962
+            ],
+            "uv": [
+              0.624,
+              0.5963
+            ],
+            "frameUv": [
+              0.624,
+              0.5964
+            ],
+            "inFront": true,
+            "onCanvas": true
+          }
+        ],
+        "renderer": {
+          "drawCalls": 2076,
+          "trianglesDrawn": 591976,
+          "geometries": 56,
+          "textures": 11,
+          "programs": 10
+        },
+        "scene": {
+          "objects": 1293,
+          "meshes": 1259,
+          "instancedMeshes": 1,
+          "triangles": 424594,
+          "materials": 92,
+          "textures": 6,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 1251,
+          "fog": {
+            "type": "Fog",
+            "color": "#c2c4b6",
+            "near": 40,
+            "far": 220
+          },
+          "background": "#c2c4b6",
+          "bounds": {
+            "min": [
+              -45,
+              -0.241,
+              -45
+            ],
+            "max": [
+              45,
+              36.964,
+              45
+            ]
+          }
+        },
+        "frames": {
+          "frames": 68,
+          "sampleSize": 67,
+          "fps": 60.9,
+          "intervalMs": {
+            "mean": 16.42,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 16.8
+          },
+          "renderCpuMs": {
+            "mean": 1.97,
+            "p50": 1.9,
+            "p95": 2.4,
+            "max": 4.4
+          },
+          "longFrames": 0
+        },
+        "loadMs": 1010
+      }
+    },
+    "left": {
+      "file": "dir-left.jpg",
+      "pixels": [
+        943,
+        1100
+      ],
+      "bytes": 121590,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": -0.00035,
+      "requested": {
+        "yaw": 90,
+        "pitch": -3.15
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.3,
+          0
+        ],
+        "yaw": 90,
+        "pitch": -3.15,
+        "fov": 38.012,
+        "eyeHeight": 1.3,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        943,
+        1100
+      ],
+      "renderer": {
+        "drawCalls": 1279,
+        "trianglesDrawn": 451806,
+        "geometries": 56,
+        "textures": 11,
+        "programs": 10
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.3,
+          0
+        ],
+        "yaw": 90,
+        "pitch": -3.15,
+        "fov": 38.012,
+        "eyeHeight": 1.3,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.3,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -3.15,
+          "fov": 38,
+          "aspect": 0.8575757575757575
+        },
+        "canvas": {
+          "cssWidth": 943,
+          "cssHeight": 1100,
+          "pixelWidth": 943,
+          "pixelHeight": 1100,
+          "pixelRatio": 1,
+          "aspect": 0.8573
+        },
+        "landmarks": [
+          {
+            "name": "bonnet",
+            "world": [
+              -0.165,
+              1.5939,
+              -3.77
+            ],
+            "uv": [
+              43.4466,
+              -2.4541
+            ],
+            "frameUv": [
+              43.4466,
+              -2.4552
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "jug",
+            "world": [
+              -0.2059,
+              0.5833,
+              -3.58
+            ],
+            "uv": [
+              25.2465,
+              4.6735
+            ],
+            "frameUv": [
+              25.2465,
+              4.6749
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "near-head",
+            "world": [
+              0.5794,
+              1.2373,
+              -3.78
+            ],
+            "uv": [
+              -10.6292,
+              0.2615
+            ],
+            "frameUv": [
+              -10.6292,
+              0.2614
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "shoe",
+            "world": [
+              0.1552,
+              0.0197,
+              -3.87
+            ],
+            "uv": [
+              -76.9659,
+              -21.5837
+            ],
+            "frameUv": [
+              -76.9659,
+              -21.5915
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "table",
+            "world": [
+              0.3384,
+              0.74,
+              -4.5962
+            ],
+            "uv": [
+              -24.8403,
+              -2.2307
+            ],
+            "frameUv": [
+              -24.8403,
+              -2.2317
+            ],
+            "inFront": false,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 1279,
+          "trianglesDrawn": 451806,
+          "geometries": 56,
+          "textures": 11,
+          "programs": 10
+        },
+        "scene": {
+          "objects": 1293,
+          "meshes": 1259,
+          "instancedMeshes": 1,
+          "triangles": 424594,
+          "materials": 92,
+          "textures": 6,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 1251,
+          "fog": {
+            "type": "Fog",
+            "color": "#c2c4b6",
+            "near": 40,
+            "far": 220
+          },
+          "background": "#c2c4b6",
+          "bounds": {
+            "min": [
+              -45,
+              -0.241,
+              -45
+            ],
+            "max": [
+              45,
+              36.964,
+              45
+            ]
+          }
+        },
+        "frames": {
+          "frames": 93,
+          "sampleSize": 92,
+          "fps": 60.7,
+          "intervalMs": {
+            "mean": 16.48,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 16.8
+          },
+          "renderCpuMs": {
+            "mean": 1.77,
+            "p50": 1.8,
+            "p95": 2.3,
+            "max": 4.4
+          },
+          "longFrames": 0
+        },
+        "loadMs": 1010
+      }
+    },
+    "right": {
+      "file": "dir-right.jpg",
+      "pixels": [
+        943,
+        1100
+      ],
+      "bytes": 217920,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": -0.00035,
+      "requested": {
+        "yaw": -90,
+        "pitch": -3.15
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.3,
+          0
+        ],
+        "yaw": -90,
+        "pitch": -3.15,
+        "fov": 38.012,
+        "eyeHeight": 1.3,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        943,
+        1100
+      ],
+      "renderer": {
+        "drawCalls": 1324,
+        "trianglesDrawn": 487906,
+        "geometries": 56,
+        "textures": 11,
+        "programs": 10
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.3,
+          0
+        ],
+        "yaw": -90,
+        "pitch": -3.15,
+        "fov": 38.012,
+        "eyeHeight": 1.3,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.3,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -3.15,
+          "fov": 38,
+          "aspect": 0.8575757575757575
+        },
+        "canvas": {
+          "cssWidth": 943,
+          "cssHeight": 1100,
+          "pixelWidth": 943,
+          "pixelHeight": 1100,
+          "pixelRatio": 1,
+          "aspect": 0.8573
+        },
+        "landmarks": [
+          {
+            "name": "bonnet",
+            "world": [
+              -0.165,
+              1.5939,
+              -3.77
+            ],
+            "uv": [
+              35.7807,
+              2.7813
+            ],
+            "frameUv": [
+              35.7807,
+              2.7821
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "jug",
+            "world": [
+              -0.2059,
+              0.5833,
+              -3.58
+            ],
+            "uv": [
+              36.9743,
+              -5.849
+            ],
+            "frameUv": [
+              36.9743,
+              -5.8512
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "near-head",
+            "world": [
+              0.5794,
+              1.2373,
+              -3.78
+            ],
+            "uv": [
+              -10.4973,
+              0.5769
+            ],
+            "frameUv": [
+              -10.4973,
+              0.5769
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "shoe",
+            "world": [
+              0.1552,
+              0.0197,
+              -3.87
+            ],
+            "uv": [
+              -28.5853,
+              8.6817
+            ],
+            "frameUv": [
+              -28.5853,
+              8.6846
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "table",
+            "world": [
+              0.3384,
+              0.74,
+              -4.5962
+            ],
+            "uv": [
+              -20.6101,
+              2.6284
+            ],
+            "frameUv": [
+              -20.6101,
+              2.6292
+            ],
+            "inFront": true,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 1324,
+          "trianglesDrawn": 487906,
+          "geometries": 56,
+          "textures": 11,
+          "programs": 10
+        },
+        "scene": {
+          "objects": 1293,
+          "meshes": 1259,
+          "instancedMeshes": 1,
+          "triangles": 424594,
+          "materials": 92,
+          "textures": 6,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 1251,
+          "fog": {
+            "type": "Fog",
+            "color": "#c2c4b6",
+            "near": 40,
+            "far": 220
+          },
+          "background": "#c2c4b6",
+          "bounds": {
+            "min": [
+              -45,
+              -0.241,
+              -45
+            ],
+            "max": [
+              45,
+              36.964,
+              45
+            ]
+          }
+        },
+        "frames": {
+          "frames": 116,
+          "sampleSize": 115,
+          "fps": 60.5,
+          "intervalMs": {
+            "mean": 16.52,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 16.8
+          },
+          "renderCpuMs": {
+            "mean": 1.61,
+            "p50": 1.8,
+            "p95": 2.3,
+            "max": 4.4
+          },
+          "longFrames": 0
+        },
+        "loadMs": 1010
+      }
+    },
+    "back": {
+      "file": "dir-back.jpg",
+      "pixels": [
+        943,
+        1100
+      ],
+      "bytes": 191910,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": -0.00035,
+      "requested": {
+        "yaw": 180,
+        "pitch": -3.15
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.3,
+          0
+        ],
+        "yaw": 180,
+        "pitch": -3.15,
+        "fov": 38.012,
+        "eyeHeight": 1.3,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        943,
+        1100
+      ],
+      "renderer": {
+        "drawCalls": 1284,
+        "trianglesDrawn": 458282,
+        "geometries": 57,
+        "textures": 11,
+        "programs": 10
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.3,
+          0
+        ],
+        "yaw": 180,
+        "pitch": -3.15,
+        "fov": 38.012,
+        "eyeHeight": 1.3,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.3,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -3.15,
+          "fov": 38,
+          "aspect": 0.8575757575757575
+        },
+        "canvas": {
+          "cssWidth": 943,
+          "cssHeight": 1100,
+          "pixelWidth": 943,
+          "pixelHeight": 1100,
+          "pixelRatio": 1,
+          "aspect": 0.8573
+        },
+        "landmarks": [
+          {
+            "name": "bonnet",
+            "world": [
+              -0.165,
+              1.5939,
+              -3.77
+            ],
+            "uv": [
+              0.4261,
+              0.5331
+            ],
+            "frameUv": [
+              0.4261,
+              0.5331
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "jug",
+            "world": [
+              -0.2059,
+              0.5833,
+              -3.58
+            ],
+            "uv": [
+              0.4014,
+              0.1254
+            ],
+            "frameUv": [
+              0.4014,
+              0.1253
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "near-head",
+            "world": [
+              0.5794,
+              1.2373,
+              -3.78
+            ],
+            "uv": [
+              0.7602,
+              0.3959
+            ],
+            "frameUv": [
+              0.7602,
+              0.3959
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "shoe",
+            "world": [
+              0.1552,
+              0.0197,
+              -3.87
+            ],
+            "uv": [
+              0.5693,
+              -0.0705
+            ],
+            "frameUv": [
+              0.5693,
+              -0.0707
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "table",
+            "world": [
+              0.3384,
+              0.74,
+              -4.5962
+            ],
+            "uv": [
+              0.6257,
+              0.2415
+            ],
+            "frameUv": [
+              0.6257,
+              0.2414
+            ],
+            "inFront": false,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 1284,
+          "trianglesDrawn": 458282,
+          "geometries": 57,
+          "textures": 11,
+          "programs": 10
+        },
+        "scene": {
+          "objects": 1293,
+          "meshes": 1259,
+          "instancedMeshes": 1,
+          "triangles": 424594,
+          "materials": 92,
+          "textures": 6,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 1251,
+          "fog": {
+            "type": "Fog",
+            "color": "#c2c4b6",
+            "near": 40,
+            "far": 220
+          },
+          "background": "#c2c4b6",
+          "bounds": {
+            "min": [
+              -45,
+              -0.241,
+              -45
+            ],
+            "max": [
+              45,
+              36.964,
+              45
+            ]
+          }
+        },
+        "frames": {
+          "frames": 139,
+          "sampleSize": 138,
+          "fps": 60,
+          "intervalMs": {
+            "mean": 16.67,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 33.3
+          },
+          "renderCpuMs": {
+            "mean": 1.48,
+            "p50": 1.7,
+            "p95": 2.3,
+            "max": 4.4
+          },
+          "longFrames": 0
+        },
+        "loadMs": 1010
+      }
+    },
+    "up": {
+      "file": "dir-up.jpg",
+      "pixels": [
+        943,
+        1100
+      ],
+      "bytes": 27619,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": -0.00035,
+      "requested": {
+        "yaw": 0,
+        "pitch": 62
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.3,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 62,
+        "fov": 38.012,
+        "eyeHeight": 1.3,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        943,
+        1100
+      ],
+      "renderer": {
+        "drawCalls": 1268,
+        "trianglesDrawn": 444626,
+        "geometries": 57,
+        "textures": 11,
+        "programs": 10
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.3,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 62,
+        "fov": 38.012,
+        "eyeHeight": 1.3,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.3,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -3.15,
+          "fov": 38,
+          "aspect": 0.8575757575757575
+        },
+        "canvas": {
+          "cssWidth": 943,
+          "cssHeight": 1100,
+          "pixelWidth": 943,
+          "pixelHeight": 1100,
+          "pixelRatio": 1,
+          "aspect": 0.8573
+        },
+        "landmarks": [
+          {
+            "name": "bonnet",
+            "world": [
+              -0.165,
+              1.5939,
+              -3.77
+            ],
+            "uv": [
+              0.3623,
+              2.7823
+            ],
+            "frameUv": [
+              0.3623,
+              2.7831
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "jug",
+            "world": [
+              -0.2059,
+              0.5833,
+              -3.58
+            ],
+            "uv": [
+              0.1673,
+              5.3447
+            ],
+            "frameUv": [
+              0.1673,
+              5.3464
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "near-head",
+            "world": [
+              0.5794,
+              1.2373,
+              -3.78
+            ],
+            "uv": [
+              1.0707,
+              3.3429
+            ],
+            "frameUv": [
+              1.0707,
+              3.3439
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "shoe",
+            "world": [
+              0.1552,
+              0.0197,
+              -3.87
+            ],
+            "uv": [
+              0.8828,
+              8.9976
+            ],
+            "frameUv": [
+              0.8828,
+              9.0006
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "table",
+            "world": [
+              0.3384,
+              0.74,
+              -4.5962
+            ],
+            "uv": [
+              0.8445,
+              4.271
+            ],
+            "frameUv": [
+              0.8445,
+              4.2724
+            ],
+            "inFront": true,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 1268,
+          "trianglesDrawn": 444626,
+          "geometries": 57,
+          "textures": 11,
+          "programs": 10
+        },
+        "scene": {
+          "objects": 1293,
+          "meshes": 1259,
+          "instancedMeshes": 1,
+          "triangles": 424594,
+          "materials": 92,
+          "textures": 6,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 1251,
+          "fog": {
+            "type": "Fog",
+            "color": "#c2c4b6",
+            "near": 40,
+            "far": 220
+          },
+          "background": "#c2c4b6",
+          "bounds": {
+            "min": [
+              -45,
+              -0.241,
+              -45
+            ],
+            "max": [
+              45,
+              36.964,
+              45
+            ]
+          }
+        },
+        "frames": {
+          "frames": 162,
+          "sampleSize": 161,
+          "fps": 59.6,
+          "intervalMs": {
+            "mean": 16.77,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 33.4
+          },
+          "renderCpuMs": {
+            "mean": 1.41,
+            "p50": 1.1,
+            "p95": 2.2,
+            "max": 4.4
+          },
+          "longFrames": 0
+        },
+        "loadMs": 1010
+      }
+    },
+    "zenith": {
+      "file": "dir-zenith.jpg",
+      "pixels": [
+        943,
+        1100
+      ],
+      "bytes": 19714,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": -0.00035,
+      "requested": {
+        "yaw": 0,
+        "pitch": 84
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.3,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 84,
+        "fov": 38.012,
+        "eyeHeight": 1.3,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        943,
+        1100
+      ],
+      "renderer": {
+        "drawCalls": 1267,
+        "trianglesDrawn": 444614,
+        "geometries": 57,
+        "textures": 11,
+        "programs": 10
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.3,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 84,
+        "fov": 38.012,
+        "eyeHeight": 1.3,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.3,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -3.15,
+          "fov": 38,
+          "aspect": 0.8575757575757575
+        },
+        "canvas": {
+          "cssWidth": 943,
+          "cssHeight": 1100,
+          "pixelWidth": 943,
+          "pixelHeight": 1100,
+          "pixelRatio": 1,
+          "aspect": 0.8573
+        },
+        "landmarks": [
+          {
+            "name": "bonnet",
+            "world": [
+              -0.165,
+              1.5939,
+              -3.77
+            ],
+            "uv": [
+              0.0928,
+              8.3648
+            ],
+            "frameUv": [
+              0.0928,
+              8.3676
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "jug",
+            "world": [
+              -0.2059,
+              0.5833,
+              -3.58
+            ],
+            "uv": [
+              1.5298,
+              -15.0874
+            ],
+            "frameUv": [
+              1.5298,
+              -15.093
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "near-head",
+            "world": [
+              0.5794,
+              1.2373,
+              -3.78
+            ],
+            "uv": [
+              3.4489,
+              16.93
+            ],
+            "frameUv": [
+              3.4489,
+              16.9359
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "shoe",
+            "world": [
+              0.1552,
+              0.0197,
+              -3.87
+            ],
+            "uv": [
+              0.1976,
+              -6.1542
+            ],
+            "frameUv": [
+              0.1976,
+              -6.1566
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "table",
+            "world": [
+              0.3384,
+              0.74,
+              -4.5962
+            ],
+            "uv": [
+              -6.9905,
+              -87.3473
+            ],
+            "frameUv": [
+              -6.9905,
+              -87.3784
+            ],
+            "inFront": false,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 1267,
+          "trianglesDrawn": 444614,
+          "geometries": 57,
+          "textures": 11,
+          "programs": 10
+        },
+        "scene": {
+          "objects": 1293,
+          "meshes": 1259,
+          "instancedMeshes": 1,
+          "triangles": 424594,
+          "materials": 92,
+          "textures": 6,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 1251,
+          "fog": {
+            "type": "Fog",
+            "color": "#c2c4b6",
+            "near": 40,
+            "far": 220
+          },
+          "background": "#c2c4b6",
+          "bounds": {
+            "min": [
+              -45,
+              -0.241,
+              -45
+            ],
+            "max": [
+              45,
+              36.964,
+              45
+            ]
+          }
+        },
+        "frames": {
+          "frames": 183,
+          "sampleSize": 182,
+          "fps": 59.7,
+          "intervalMs": {
+            "mean": 16.76,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 33.4
+          },
+          "renderCpuMs": {
+            "mean": 1.36,
+            "p50": 1.1,
+            "p95": 2.2,
+            "max": 4.4
+          },
+          "longFrames": 0
+        },
+        "loadMs": 1010
+      }
+    }
+  },
+  "reset_after_directions": {
+    "pose": {
+      "position": [
+        0,
+        1.3,
+        0
+      ],
+      "yaw": 0,
+      "pitch": -3.15,
+      "fov": 38.012,
+      "eyeHeight": 1.3,
+      "ground": {
+        "y": 0,
+        "canStand": true
+      }
+    },
+    "position_delta_m": 0.0,
+    "yaw_delta_deg": 0,
+    "pitch_delta_deg": 0.0
+  },
+  "projection_front": {
+    "anchors_file": "references/dutch-arbor/anchors.json",
+    "painting_size": [
+      1415,
+      1650
+    ],
+    "camera": {
+      "position": [
+        0,
+        1.3,
+        0
+      ],
+      "target": [
+        0.0,
+        1.2450498200875544,
+        -0.9984890974505379
+      ],
+      "fov": 38.012,
+      "aspect": 0.8573
+    },
+    "landmarks": [
+      {
+        "id": "bonnet",
+        "world": [
+          -0.165,
+          1.5939,
+          -3.77
+        ],
+        "viewer_uv": [
+          0.4254,
+          0.3061
+        ],
+        "viewer_frame_uv": [
+          0.4254,
+          0.3061
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.425442,
+          0.306061
+        ],
+        "source_pixel": [
+          602,
+          505
+        ],
+        "frame_error_uv": 6e-05,
+        "frame_error_painting_px": 0.1,
+        "upstream_canvas_uv": [
+          0.42546,
+          0.30612
+        ],
+        "upstream_vs_viewer_uv": 6e-05
+      },
+      {
+        "id": "jug",
+        "world": [
+          -0.2059,
+          0.5833,
+          -3.58
+        ],
+        "viewer_uv": [
+          0.4035,
+          0.7084
+        ],
+        "viewer_frame_uv": [
+          0.4035,
+          0.7085
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.403534,
+          0.708485
+        ],
+        "source_pixel": [
+          571,
+          1169
+        ],
+        "frame_error_uv": 4e-05,
+        "frame_error_painting_px": 0.1,
+        "upstream_canvas_uv": [
+          0.40353,
+          0.70842
+        ],
+        "upstream_vs_viewer_uv": 4e-05
+      },
+      {
+        "id": "near-head",
+        "world": [
+          0.5794,
+          1.2373,
+          -3.78
+        ],
+        "viewer_uv": [
+          0.7597,
+          0.4443
+        ],
+        "viewer_frame_uv": [
+          0.7597,
+          0.4442
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.759717,
+          0.444242
+        ],
+        "source_pixel": [
+          1075,
+          733
+        ],
+        "frame_error_uv": 5e-05,
+        "frame_error_painting_px": 0.1,
+        "upstream_canvas_uv": [
+          0.7597,
+          0.44424
+        ],
+        "upstream_vs_viewer_uv": 6e-05
+      },
+      {
+        "id": "shoe",
+        "world": [
+          0.1552,
+          0.0197,
+          -3.87
+        ],
+        "viewer_uv": [
+          0.5668,
+          0.8932
+        ],
+        "viewer_frame_uv": [
+          0.5668,
+          0.8933
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.566784,
+          0.893333
+        ],
+        "source_pixel": [
+          802,
+          1474
+        ],
+        "frame_error_uv": 4e-05,
+        "frame_error_painting_px": 0.1,
+        "upstream_canvas_uv": [
+          0.56679,
+          0.89319
+        ],
+        "upstream_vs_viewer_uv": 2e-05
+      },
+      {
+        "id": "table",
+        "world": [
+          0.3384,
+          0.74,
+          -4.5962
+        ],
+        "viewer_uv": [
+          0.624,
+          0.5963
+        ],
+        "viewer_frame_uv": [
+          0.624,
+          0.5964
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.624028,
+          0.596364
+        ],
+        "source_pixel": [
+          883,
+          984
+        ],
+        "frame_error_uv": 5e-05,
+        "frame_error_painting_px": 0.1,
+        "upstream_canvas_uv": [
+          0.62402,
+          0.59633
+        ],
+        "upstream_vs_viewer_uv": 4e-05
+      }
+    ],
+    "anchors_without_world_landmark": [],
+    "note": "frame_error compares frameUv (start.aspect frame) with the measured painting uv. Numbers only; composition is judged by looking at compare-front.jpg."
+  },
+  "frames_directions_viewer": {
+    "frames": 188,
+    "sampleSize": 187,
+    "fps": 59.7,
+    "intervalMs": {
+      "mean": 16.75,
+      "p50": 16.7,
+      "p95": 16.8,
+      "max": 33.4
+    },
+    "renderCpuMs": {
+      "mean": 1.36,
+      "p50": 1.1,
+      "p95": 2.2,
+      "max": 4.4
+    },
+    "longFrames": 0
+  },
+  "compare_front": {
+    "file": "/private/tmp/painting-worlds-six/releases/321b194aab/captures/dutch-arbor/capture/compare-front.jpg",
+    "size": [
+      1771,
+      1066
+    ],
+    "original_aspect": 0.85758,
+    "render_aspect": 0.85727,
+    "original_caption": "Pieter de Hooch, A Woman and Two Men in an Arbor (ca. 1657–58). The Metropolitan Museum of Art, 1976.100.25."
+  },
+  "walk_video": {
+    "file": "walks.mp4",
+    "start_s": 1.91,
+    "duration_s": 18.37,
+    "bytes": 2286980,
+    "codec": "h264 (libx264 crf 27), no audio",
+    "source": "Playwright screencast recording (about 25 fps); use capture.json for frame timings",
+    "frame_check": {
+      "samples": 7,
+      "band_rows": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rejected": false,
+      "status": "ok",
+      "times_s": [
+        1.47,
+        4.05,
+        6.62,
+        9.2,
+        11.78,
+        14.35,
+        16.93
+      ]
+    }
+  },
+  "routes": [
+    {
+      "id": "route-1-threshold",
+      "purpose": "Straight across the lit court to the shadow edge at the mouth of the bower, an arm's length from the jug, the raised glass and the table between the woman and the seated man.",
+      "steps": [
+        {
+          "walk_to": [
+            0.3,
+            -1.5
+          ]
+        },
+        {
+          "walk_to": [
+            0.12,
+            -2.95
+          ]
+        },
+        {
+          "face_toward": [
+            0.1,
+            0.85,
+            -4.3
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "threshold-view"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "input": "Real input from dutch-arbor.json: R reset, then walk to (0.3, -1.5) by W holds and stage-drag turns; walk to (0.12, -2.95) by W holds and stage-drag turns; face (0.1, 0.85, -4.3) by mouse drag; stop 500 ms; snapshot threshold-view; stop 300 ms",
+      "start_pose": {
+        "position": [
+          0,
+          1.3,
+          0
+        ],
+        "yaw": 0,
+        "pitch": -3.15,
+        "fov": 38.012,
+        "eyeHeight": 1.3,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "snapshots": [
+        {
+          "file": "threshold-view.jpg",
+          "pixels": [
+            943,
+            1100
+          ],
+          "bytes": 95748,
+          "source": "webgl canvas",
+          "overlays_in_image": false,
+          "aspect_error_vs_painting": -0.00035,
+          "pose": {
+            "position": [
+              0.1113,
+              1.3,
+              -3.0234
+            ],
+            "yaw": 0.507,
+            "pitch": -19.417,
+            "fov": 38.012,
+            "eyeHeight": 1.3,
+            "ground": {
+              "y": 0,
+              "canStand": true
+            }
+          },
+          "landmarks": [
+            {
+              "name": "bonnet",
+              "world": [
+                -0.165,
+                1.5939,
+                -3.77
+              ],
+              "uv": [
+                -0.2502,
+                -0.7547
+              ],
+              "frameUv": [
+                -0.2502,
+                -0.7552
+              ],
+              "inFront": true,
+              "onCanvas": false
+            },
+            {
+              "name": "jug",
+              "world": [
+                -0.2059,
+                0.5833,
+                -3.58
+              ],
+              "uv": [
+                -0.1904,
+                1.4287
+              ],
+              "frameUv": [
+                -0.1904,
+                1.429
+              ],
+              "inFront": true,
+              "onCanvas": false
+            },
+            {
+              "name": "near-head",
+              "world": [
+                0.5794,
+                1.2373,
+                -3.78
+              ],
+              "uv": [
+                1.6007,
+                0.1205
+              ],
+              "frameUv": [
+                1.6007,
+                0.1204
+              ],
+              "inFront": true,
+              "onCanvas": false
+            },
+            {
+              "name": "shoe",
+              "world": [
+                0.1552,
+                0.0197,
+                -3.87
+              ],
+              "uv": [
+                0.5711,
+                1.5987
+              ],
+              "frameUv": [
+                0.5711,
+                1.5991
+              ],
+              "inFront": true,
+              "onCanvas": false
+            },
+            {
+              "name": "table",
+              "world": [
+                0.3384,
+                0.74,
+                -4.5962
+              ],
+              "uv": [
+                0.7448,
+                0.5052
+              ],
+              "frameUv": [
+                0.7448,
+                0.5052
+              ],
+              "inFront": true,
+              "onCanvas": true
+            }
+          ]
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "what": "walk to (0.3, -1.5) by W holds and stage-drag turns",
+          "position": [
+            0.2824,
+            1.3,
+            -1.4122
+          ],
+          "yaw": -11.31,
+          "pitch": -3.15,
+          "can_stand": true,
+          "moved_m": 1.44,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 1.44,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 50.3
+        },
+        {
+          "step": 1,
+          "what": "walk to (0.12, -2.95) by W holds and stage-drag turns",
+          "position": [
+            0.1113,
+            1.3,
+            -3.0234
+          ],
+          "yaw": -173.192,
+          "pitch": -3.15,
+          "can_stand": true,
+          "moved_m": 1.62,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 2.161,
+          "w_holds": 4,
+          "overshoots": 1,
+          "turn_drags": 2,
+          "drag_px": 873.6
+        },
+        {
+          "step": 2,
+          "what": "face (0.1, 0.85, -4.3) by mouse drag",
+          "position": [
+            0.1113,
+            1.3,
+            -3.0234
+          ],
+          "yaw": 0.507,
+          "pitch": -19.417,
+          "can_stand": true,
+          "moved_m": 0.0,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false
+        }
+      ],
+      "obstructions": [],
+      "walk_seconds_wall": 7.12,
+      "end_pose": {
+        "position": [
+          0.1113,
+          1.3,
+          -3.0234
+        ],
+        "yaw": 0.507,
+        "pitch": -19.417,
+        "fov": 38.012,
+        "eyeHeight": 1.3,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "straight_line_m": 3.025,
+      "path_length_m": 3.601,
+      "frames_raf": {
+        "frames": 426,
+        "mean_ms": 16.71,
+        "fps": 59.9,
+        "p50_ms": 16.7,
+        "p95_ms": 16.7,
+        "p99_ms": 16.8,
+        "max_ms": 33.5,
+        "over_50ms": 0,
+        "over_100ms": 0
+      },
+      "frames_viewer": {
+        "frames": 520,
+        "sampleSize": 240,
+        "fps": 59.7,
+        "intervalMs": {
+          "mean": 16.74,
+          "p50": 16.7,
+          "p95": 16.7,
+          "max": 33.5
+        },
+        "renderCpuMs": {
+          "mean": 1.43,
+          "p50": 1.4,
+          "p95": 1.7,
+          "max": 3.6
+        },
+        "longFrames": 0
+      },
+      "endpoint": {
+        "file": "route-1-threshold.jpg",
+        "pixels": [
+          943,
+          1100
+        ],
+        "bytes": 95748,
+        "source": "webgl canvas",
+        "overlays_in_image": false,
+        "aspect_error_vs_painting": -0.00035
+      },
+      "endpoint_landmarks": [
+        {
+          "name": "bonnet",
+          "world": [
+            -0.165,
+            1.5939,
+            -3.77
+          ],
+          "uv": [
+            -0.2502,
+            -0.7547
+          ],
+          "frameUv": [
+            -0.2502,
+            -0.7552
+          ],
+          "inFront": true,
+          "onCanvas": false
+        },
+        {
+          "name": "jug",
+          "world": [
+            -0.2059,
+            0.5833,
+            -3.58
+          ],
+          "uv": [
+            -0.1904,
+            1.4287
+          ],
+          "frameUv": [
+            -0.1904,
+            1.429
+          ],
+          "inFront": true,
+          "onCanvas": false
+        },
+        {
+          "name": "near-head",
+          "world": [
+            0.5794,
+            1.2373,
+            -3.78
+          ],
+          "uv": [
+            1.6007,
+            0.1205
+          ],
+          "frameUv": [
+            1.6007,
+            0.1204
+          ],
+          "inFront": true,
+          "onCanvas": false
+        },
+        {
+          "name": "shoe",
+          "world": [
+            0.1552,
+            0.0197,
+            -3.87
+          ],
+          "uv": [
+            0.5711,
+            1.5987
+          ],
+          "frameUv": [
+            0.5711,
+            1.5991
+          ],
+          "inFront": true,
+          "onCanvas": false
+        },
+        {
+          "name": "table",
+          "world": [
+            0.3384,
+            0.74,
+            -4.5962
+          ],
+          "uv": [
+            0.7448,
+            0.5052
+          ],
+          "frameUv": [
+            0.7448,
+            0.5052
+          ],
+          "inFront": true,
+          "onCanvas": true
+        }
+      ],
+      "end_region": {
+        "centre": [
+          0.12,
+          -2.95
+        ],
+        "radius": 0.6,
+        "measured_xz": [
+          0.1113,
+          -3.0234
+        ],
+        "distance_m": 0.074,
+        "inside": true
+      },
+      "video_window_s": [
+        2.21,
+        10.21
+      ]
+    },
+    {
+      "id": "route-2-green-walk",
+      "purpose": "Left across the court, through the left gate of the garden fence, past the rose bed and in by the side arch of the vine tunnel, then along the shaded walk to the window in the back of the bower: the party seen from behind against the sunlit court.",
+      "steps": [
+        {
+          "walk_to": [
+            -1.9,
+            -2.5
+          ]
+        },
+        {
+          "walk_to": [
+            -2.7,
+            -4.05
+          ]
+        },
+        {
+          "walk_to": [
+            -2.7,
+            -6.75
+          ]
+        },
+        {
+          "walk_to": [
+            0.17,
+            -6.75
+          ]
+        },
+        {
+          "face_toward": [
+            -0.1,
+            1.25,
+            -3.8
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "green-walk-view"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "input": "Real input from dutch-arbor.json: R reset, then walk to (-1.9, -2.5) by W holds and stage-drag turns; walk to (-2.7, -4.05) by W holds and stage-drag turns; walk to (-2.7, -6.75) by W holds and stage-drag turns; walk to (0.17, -6.75) by W holds and stage-drag turns; face (-0.1, 1.25, -3.8) by mouse drag; stop 500 ms; snapshot green-walk-view; stop 300 ms",
+      "start_pose": {
+        "position": [
+          0,
+          1.3,
+          0
+        ],
+        "yaw": 0,
+        "pitch": -3.15,
+        "fov": 38.012,
+        "eyeHeight": 1.3,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "snapshots": [
+        {
+          "file": "green-walk-view.jpg",
+          "pixels": [
+            943,
+            1100
+          ],
+          "bytes": 171226,
+          "source": "webgl canvas",
+          "overlays_in_image": false,
+          "aspect_error_vs_painting": -0.00035,
+          "pose": {
+            "position": [
+              0.0888,
+              1.3,
+              -6.7459
+            ],
+            "yaw": 176.333,
+            "pitch": -0.97,
+            "fov": 38.012,
+            "eyeHeight": 1.3,
+            "ground": {
+              "y": 0,
+              "canStand": true
+            }
+          },
+          "landmarks": [
+            {
+              "name": "bonnet",
+              "world": [
+                -0.165,
+                1.5939,
+                -3.77
+              ],
+              "uv": [
+                0.5358,
+                0.3323
+              ],
+              "frameUv": [
+                0.5358,
+                0.3322
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "jug",
+              "world": [
+                -0.2059,
+                0.5833,
+                -3.58
+              ],
+              "uv": [
+                0.5486,
+                0.8016
+              ],
+              "frameUv": [
+                0.5486,
+                0.8017
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "near-head",
+              "world": [
+                0.5794,
+                1.2373,
+                -3.78
+              ],
+              "uv": [
+                0.1073,
+                0.5065
+              ],
+              "frameUv": [
+                0.1073,
+                0.5065
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "shoe",
+              "world": [
+                0.1552,
+                0.0197,
+                -3.87
+              ],
+              "uv": [
+                0.3532,
+                1.1193
+              ],
+              "frameUv": [
+                0.3532,
+                1.1195
+              ],
+              "inFront": true,
+              "onCanvas": false
+            },
+            {
+              "name": "table",
+              "world": [
+                0.3384,
+                0.74,
+                -4.5962
+              ],
+              "uv": [
+                0.1939,
+                0.8556
+              ],
+              "frameUv": [
+                0.1939,
+                0.8557
+              ],
+              "inFront": true,
+              "onCanvas": true
+            }
+          ]
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "what": "walk to (-1.9, -2.5) by W holds and stage-drag turns",
+          "position": [
+            -1.8242,
+            1.3,
+            -2.4003
+          ],
+          "yaw": 37.235,
+          "pitch": -3.15,
+          "can_stand": true,
+          "moved_m": 3.015,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 3.015,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 165.5
+        },
+        {
+          "step": 1,
+          "what": "walk to (-2.7, -4.05) by W holds and stage-drag turns",
+          "position": [
+            -2.6471,
+            1.3,
+            -3.9504
+          ],
+          "yaw": 27.963,
+          "pitch": -3.15,
+          "can_stand": true,
+          "moved_m": 1.755,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 1.755,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 41.2
+        },
+        {
+          "step": 2,
+          "what": "walk to (-2.7, -6.75) by W holds and stage-drag turns",
+          "position": [
+            -2.6973,
+            1.3,
+            -6.6046
+          ],
+          "yaw": 1.082,
+          "pitch": -3.15,
+          "can_stand": true,
+          "moved_m": 2.655,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 2.655,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 119.5
+        },
+        {
+          "step": 3,
+          "what": "walk to (0.17, -6.75) by W holds and stage-drag turns",
+          "position": [
+            0.0888,
+            1.3,
+            -6.7459
+          ],
+          "yaw": -87.097,
+          "pitch": -3.15,
+          "can_stand": true,
+          "moved_m": 2.79,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 2.79,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 391.9
+        },
+        {
+          "step": 4,
+          "what": "face (-0.1, 1.25, -3.8) by mouse drag",
+          "position": [
+            0.0888,
+            1.3,
+            -6.7459
+          ],
+          "yaw": 176.333,
+          "pitch": -0.97,
+          "can_stand": true,
+          "moved_m": 0.0,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false
+        }
+      ],
+      "obstructions": [],
+      "walk_seconds_wall": 8.7,
+      "end_pose": {
+        "position": [
+          0.0888,
+          1.3,
+          -6.7459
+        ],
+        "yaw": 176.333,
+        "pitch": -0.97,
+        "fov": 38.012,
+        "eyeHeight": 1.3,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "straight_line_m": 6.746,
+      "path_length_m": 10.215,
+      "frames_raf": {
+        "frames": 520,
+        "mean_ms": 16.73,
+        "fps": 59.8,
+        "p50_ms": 16.7,
+        "p95_ms": 16.8,
+        "p99_ms": 16.8,
+        "max_ms": 49.9,
+        "over_50ms": 0,
+        "over_100ms": 0
+      },
+      "frames_viewer": {
+        "frames": 1089,
+        "sampleSize": 240,
+        "fps": 59.5,
+        "intervalMs": {
+          "mean": 16.8,
+          "p50": 16.7,
+          "p95": 16.8,
+          "max": 49.9
+        },
+        "renderCpuMs": {
+          "mean": 1.89,
+          "p50": 1.8,
+          "p95": 2.9,
+          "max": 3.8
+        },
+        "longFrames": 0
+      },
+      "endpoint": {
+        "file": "route-2-green-walk.jpg",
+        "pixels": [
+          943,
+          1100
+        ],
+        "bytes": 171226,
+        "source": "webgl canvas",
+        "overlays_in_image": false,
+        "aspect_error_vs_painting": -0.00035
+      },
+      "endpoint_landmarks": [
+        {
+          "name": "bonnet",
+          "world": [
+            -0.165,
+            1.5939,
+            -3.77
+          ],
+          "uv": [
+            0.5358,
+            0.3323
+          ],
+          "frameUv": [
+            0.5358,
+            0.3322
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "jug",
+          "world": [
+            -0.2059,
+            0.5833,
+            -3.58
+          ],
+          "uv": [
+            0.5486,
+            0.8016
+          ],
+          "frameUv": [
+            0.5486,
+            0.8017
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "near-head",
+          "world": [
+            0.5794,
+            1.2373,
+            -3.78
+          ],
+          "uv": [
+            0.1073,
+            0.5065
+          ],
+          "frameUv": [
+            0.1073,
+            0.5065
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "shoe",
+          "world": [
+            0.1552,
+            0.0197,
+            -3.87
+          ],
+          "uv": [
+            0.3532,
+            1.1193
+          ],
+          "frameUv": [
+            0.3532,
+            1.1195
+          ],
+          "inFront": true,
+          "onCanvas": false
+        },
+        {
+          "name": "table",
+          "world": [
+            0.3384,
+            0.74,
+            -4.5962
+          ],
+          "uv": [
+            0.1939,
+            0.8556
+          ],
+          "frameUv": [
+            0.1939,
+            0.8557
+          ],
+          "inFront": true,
+          "onCanvas": true
+        }
+      ],
+      "end_region": {
+        "centre": [
+          0.17,
+          -6.75
+        ],
+        "radius": 0.6,
+        "measured_xz": [
+          0.0888,
+          -6.7459
+        ],
+        "distance_m": 0.081,
+        "inside": true
+      },
+      "video_window_s": [
+        10.21,
+        19.78
+      ]
+    }
+  ],
+  "reached": {
+    "min_travel_m": 0.3,
+    "min_endpoint_separation_m": 0.3,
+    "floors_note": "defaults are the upstream validator floors (0.3 m); small rooms are not asked for more",
+    "endpoint_gap_m": {
+      "route-1-threshold/route-2-green-walk": 3.723
+    }
+  },
+  "public_desktop": {
+    "label": "real public page, desktop Chrome, 1440x900 CSS, mouse and keyboard",
+    "url": "http://127.0.0.1:53859/?world=dutch-arbor",
+    "viewport": [
+      1440,
+      900
+    ],
+    "shots": {
+      "initial": {
+        "file": "public-desktop-initial.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 155453,
+        "source": "page screenshot",
+        "note": "Public page at load, before any input"
+      },
+      "walked": {
+        "file": "public-desktop-walked.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 177192,
+        "source": "page screenshot",
+        "note": "After real key holds W 900 ms and E 500 ms"
+      },
+      "compare": {
+        "file": "public-desktop-compare.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 93549,
+        "source": "page screenshot",
+        "note": "Compare dialog opened with the mouse"
+      },
+      "original": {
+        "file": "public-desktop-original.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 97665,
+        "source": "page screenshot",
+        "note": "Original inspector opened with the mouse"
+      },
+      "reset": {
+        "file": "public-desktop-reset.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 155596,
+        "source": "page screenshot",
+        "note": "After clicking Reset"
+      }
+    },
+    "review_api_absent_on_public_page": true,
+    "layout": {
+      "inner": [
+        1440,
+        900
+      ],
+      "document": [
+        1440,
+        900
+      ],
+      "hasTouchClass": false,
+      "pointerCoarse": false,
+      "title": "A Woman and Two Men in an Arbor"
+    },
+    "difference_from_initial": {
+      "walked": 24.91,
+      "reset": 0.04
+    },
+    "has_touch_class_after_mouse_use": false
+  },
+  "mobile": {
+    "label": {
+      "emulated": true,
+      "real_device": false,
+      "method": "Desktop chrome with Playwright device emulation: 390x844 CSS viewport, DPR 3, touch, mobile user agent (Pixel 7 string). Touch via CDP Input.dispatchTouchEvent."
+    },
+    "url": "http://127.0.0.1:53859/?world=dutch-arbor",
+    "shots": {
+      "initial": {
+        "file": "mobile-emulated-initial.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 243995,
+        "source": "page screenshot",
+        "note": "Public page at load, before any input"
+      },
+      "joystick": {
+        "file": "mobile-emulated-joystick.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 241630,
+        "source": "page screenshot",
+        "note": "After holding the touch pad at [0.167, -0.833] of travel for 500 ms"
+      },
+      "drag": {
+        "file": "mobile-emulated-drag.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 273158,
+        "source": "page screenshot",
+        "note": "After a one-finger touch drag of (-140, +0) CSS px on the stage"
+      },
+      "together": {
+        "file": "mobile-emulated-together.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 177208,
+        "source": "page screenshot",
+        "note": "Pad held with one finger while a second finger drags the opposite way"
+      },
+      "compare": {
+        "file": "mobile-emulated-compare.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 203465,
+        "source": "page screenshot",
+        "note": "Compare dialog opened by tapping Compare"
+      },
+      "original": {
+        "file": "mobile-emulated-original.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 275415,
+        "source": "page screenshot",
+        "note": "Original inspector opened by tapping the original thumbnail"
+      },
+      "reset": {
+        "file": "mobile-emulated-reset.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 244179,
+        "source": "page screenshot",
+        "note": "After tapping Reset"
+      }
+    },
+    "viewport": [
+      390,
+      844
+    ],
+    "device_scale_factor": 3,
+    "review_api_absent_on_public_page": true,
+    "layout": {
+      "inner": [
+        390,
+        844
+      ],
+      "document": [
+        390,
+        844
+      ],
+      "hasTouchClass": false,
+      "pointerCoarse": true,
+      "title": "A Woman and Two Men in an Arbor"
+    },
+    "control_boxes_css_before_touch": {
+      "joystick": {
+        "x": 14.390625,
+        "y": 725.609375,
+        "width": 104,
+        "height": 104
+      },
+      "compare_open": {
+        "x": 211.015625,
+        "y": 70.65625,
+        "width": 90.859375,
+        "height": 44
+      },
+      "reset": {
+        "x": 309.875,
+        "y": 70.65625,
+        "width": 68.125,
+        "height": 44
+      },
+      "original_open": {
+        "x": 239.40625,
+        "y": 632.359375,
+        "width": 132.59375,
+        "height": 154.640625
+      }
+    },
+    "stage_box_css": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844
+    },
+    "joystick_visible": true,
+    "has_touch_class": false,
+    "look_start_css": [
+      253.5,
+      337.6
+    ],
+    "joystick_box_css": {
+      "x": 14.390625,
+      "y": 725.609375,
+      "width": 104,
+      "height": 104
+    },
+    "touch_frames": {
+      "label": "desktop Chrome touch emulation (CDP touch events), not a real device",
+      "method": "passive touch listeners + requestAnimationFrame; only intervals with a contact down at both ends",
+      "frames_total": 454,
+      "sample_count": 210,
+      "active_seconds": 3.5,
+      "mean_fps": 60.0,
+      "mean_ms": 16.67,
+      "p50_ms": 16.7,
+      "p95_ms": 16.7
+    },
+    "two_touch_proof": {
+      "method": "passive touch + pointer listeners in the page; every animation frame stamped with the number of live contacts",
+      "max_contacts_whole_run": 2,
+      "pointerdowns_whole_run": 9,
+      "window": "together",
+      "frames_in_window": 70,
+      "frames_with_two_contacts": 68,
+      "max_contacts_in_window": 2,
+      "distinct_pointer_ids": [
+        4,
+        5
+      ],
+      "pointer_types": [
+        "touch"
+      ],
+      "pointer_targets": [
+        "joystick",
+        "stage-view"
+      ],
+      "genuine_two_touch": true
+    },
+    "difference_from_initial": {
+      "joystick": 22.1,
+      "drag": 29.41,
+      "together": 20.09,
+      "reset": 0.13
+    },
+    "difference_note": "Mean absolute grey difference (0-255) against the initial screenshot; raw numbers, not a pass/fail threshold.",
+    "video": {
+      "file": "mobile.mp4",
+      "start_s": 1.67,
+      "duration_s": 7.8,
+      "bytes": 376868,
+      "codec": "h264 (libx264 crf 27), no audio",
+      "source": "Playwright screencast recording (about 25 fps); use capture.json for frame timings",
+      "frame_check": {
+        "samples": 7,
+        "band_rows": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejected": false,
+        "status": "ok",
+        "times_s": [
+          0.62,
+          1.72,
+          2.81,
+          3.9,
+          4.99,
+          6.08,
+          7.18
+        ]
+      }
+    }
+  },
+  "mobile_readings": {
+    "label": "phone emulation on the diagnostic page; camera read after each real touch gesture",
+    "url": "http://127.0.0.1:53859/?world=dutch-arbor&review=1&joystick=1",
+    "stage_box_css": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844
+    },
+    "joystick_visible": true,
+    "has_touch_class": false,
+    "look_start_css": [
+      253.5,
+      337.6
+    ],
+    "joystick_box_css": {
+      "x": 14.390625,
+      "y": 725.609375,
+      "width": 104,
+      "height": 104
+    },
+    "two_touch_proof": {
+      "method": "passive touch + pointer listeners in the page; every animation frame stamped with the number of live contacts",
+      "max_contacts_whole_run": 2,
+      "pointerdowns_whole_run": 4,
+      "window": "together",
+      "frames_in_window": 103,
+      "frames_with_two_contacts": 99,
+      "max_contacts_in_window": 2,
+      "distinct_pointer_ids": [
+        4,
+        5
+      ],
+      "pointer_types": [
+        "touch"
+      ],
+      "pointer_targets": [
+        "joystick",
+        "stage-view"
+      ],
+      "genuine_two_touch": true
+    },
+    "poses": {
+      "start": {
+        "position": [
+          0,
+          1.3,
+          0
+        ],
+        "yaw": 0,
+        "pitch": -3.15,
+        "fov": 65.16,
+        "eyeHeight": 1.3,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "joystick": {
+        "position": [
+          0.3169,
+          1.3,
+          -1.5806
+        ],
+        "yaw": 0,
+        "pitch": -3.15,
+        "fov": 65.16,
+        "eyeHeight": 1.3,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "note": "After holding the touch pad at [0.167, -0.833] of travel for 500 ms"
+      },
+      "drag": {
+        "position": [
+          0.3169,
+          1.3,
+          -1.5806
+        ],
+        "yaw": -50.4,
+        "pitch": -3.15,
+        "fov": 65.16,
+        "eyeHeight": 1.3,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "note": "After a one-finger touch drag of (-140, +0) CSS px on the stage"
+      },
+      "together": {
+        "position": [
+          0.8446,
+          1.3,
+          -3.4655
+        ],
+        "yaw": -0.0,
+        "pitch": -3.15,
+        "fov": 65.16,
+        "eyeHeight": 1.3,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "note": "Pad held with one finger while a second finger drags the opposite way"
+      }
+    },
+    "effects": {
+      "joystick_moved_m": 1.612,
+      "drag_turned_deg": 50.4,
+      "together_moved_m": 1.957,
+      "together_turned_deg": 50.4
+    },
+    "status": "done"
+  },
+  "finished": "2026-12-11T05:46:25+00:00",
+  "status": "complete",
+  "browser_errors": [],
+  "failures": [],
+  "files": [
+    "compare-front.jpg",
+    "dir-back.jpg",
+    "dir-front.jpg",
+    "dir-left.jpg",
+    "dir-right.jpg",
+    "dir-up.jpg",
+    "dir-zenith.jpg",
+    "green-walk-view.jpg",
+    "manifest.skeleton.json",
+    "mobile-emulated-compare.jpg",
+    "mobile-emulated-drag.jpg",
+    "mobile-emulated-initial.jpg",
+    "mobile-emulated-joystick.jpg",
+    "mobile-emulated-original.jpg",
+    "mobile-emulated-reset.jpg",
+    "mobile-emulated-together.jpg",
+    "mobile.mp4",
+    "public-desktop-compare.jpg",
+    "public-desktop-initial.jpg",
+    "public-desktop-original.jpg",
+    "public-desktop-reset.jpg",
+    "public-desktop-walked.jpg",
+    "route-1-threshold.jpg",
+    "route-2-green-walk.jpg",
+    "threshold-view.jpg",
+    "walks.mp4"
+  ],
+  "total_output_bytes": 6535494
+}
