@@ -1,0 +1,78 @@
+{
+  "scene": "delaware-crossing",
+  "opening": {
+    "position": [
+      0,
+      1.62,
+      0
+    ],
+    "yaw": 0,
+    "pitch": -1.0370636338672476,
+    "fov": 25.5,
+    "aspect": 1.7107942973523422
+  },
+  "geometry_count": 667,
+  "drawable_count": 667,
+  "instanced_objects": 0,
+  "materials": 58,
+  "invalid": [],
+  "walkable_0_5m_samples_within_8m": 389,
+  "sampled_ground_range": [
+    0.07748178067511599,
+    0.18
+  ],
+  "start_walkable": true,
+  "anchors": [
+    {
+      "id": "bow",
+      "world": [
+        3.1977162470185214,
+        0.26747263775709595,
+        -10.302727823396003
+      ],
+      "in_scene": true,
+      "parent": "boat: hull outer skin"
+    },
+    {
+      "id": "hat",
+      "world": [
+        -0.5947513042282926,
+        2.2466185092926025,
+        -10.337445375510603
+      ],
+      "in_scene": true,
+      "parent": "crew: George Washington"
+    },
+    {
+      "id": "flag",
+      "world": [
+        0.954872229548723,
+        2.5483264024954986,
+        -10.866714683620957
+      ],
+      "in_scene": true,
+      "parent": "crew: the colours"
+    },
+    {
+      "id": "rower",
+      "world": [
+        -1.7609357737345495,
+        1.1808871245751926,
+        -10.320958897263601
+      ],
+      "in_scene": true,
+      "parent": "crew: stern poleman"
+    },
+    {
+      "id": "ice",
+      "world": [
+        -0.6018997725044251,
+        0.200379244600293,
+        -8.456614910042598
+      ],
+      "in_scene": true,
+      "parent": "ice: pile against the hull"
+    }
+  ],
+  "checked_at": "2026-12-11T09:11:58.979033+00:00"
+}

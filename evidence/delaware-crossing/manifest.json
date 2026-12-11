@@ -1,0 +1,223 @@
+{
+  "worlds": [
+    {
+      "id": "delaware-crossing",
+      "revision": "8f43b5d28da8b20ca0234a9da98dbe0ccb7c95e3",
+      "status": "passed",
+      "sky_mode": "outdoor",
+      "issues": [],
+      "plan": {
+        "left": "View down the floe field with creased ice, a low bank of reeds and a second distant boat. The front vessel continues just to the right edge.",
+        "right": "Look toward the leading ice and starboard end of the procession, slush and reflected sunrise against the bank.",
+        "back": "In the wake of the crossing, broad broken ice, dark open lanes of water and a winter bank recede. Local footing should be legible as hull decking or thick ice.",
+        "front": "Cold low sunlight splits the river haze, a long crowded dark hull occupies the foreground against blue grey water, rafts, rough ice and a low shore.",
+        "up": "Close the view overhead as recorded for sky_mode 'outdoor' in the capture plan."
+      },
+      "hero_features": [
+        {
+          "feature": "Washington in profile",
+          "source_basis": "His dark hat, pale face and forward glove stand above the gunwale against the yellow sky.",
+          "implementation": "Approaching from the ice separates his coat and glove from the flag bearer and rowers behind.",
+          "passed": true
+        },
+        {
+          "feature": "The angled flag",
+          "source_basis": "The folds of the American flag extend on a diagonal behind Washington toward the upper right.",
+          "implementation": "From the ice its silhouette rises above a different part of the cloud bank as you pass the boat.",
+          "passed": true
+        },
+        {
+          "feature": "The bow and oars",
+          "source_basis": "A long curved timber rim separates the crowded boat from large broken plates of ice.",
+          "implementation": "The far walk uses the plank onto the bow, above the ice, where the inside rail, seat and oar are visible against the river.",
+          "passed": true
+        }
+      ],
+      "captures": [
+        {
+          "view": "front",
+          "file": "capture/dir-front.jpg",
+          "position": [
+            0,
+            1.62,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -1.037,
+          "viewport": [
+            1100,
+            643
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Washington’s dark profile rises over the rowers against a patch of yellow sky. The striped flag leans toward the upper right while the foreground oar crosses the ice on the left."
+        },
+        {
+          "view": "left",
+          "file": "capture/dir-left.jpg",
+          "position": [
+            0,
+            1.62,
+            0
+          ],
+          "yaw": 90,
+          "pitch": -1.037,
+          "viewport": [
+            1100,
+            643
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Turning left follows a low band of icy bank and small foreground rocks into the brighter strip of sky above the river."
+        },
+        {
+          "view": "right",
+          "file": "capture/dir-right.jpg",
+          "position": [
+            0,
+            1.62,
+            0
+          ],
+          "yaw": -90,
+          "pitch": -1.037,
+          "viewport": [
+            1100,
+            643
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The water darkens beneath a band of grey clouds and the far bank bends away through the winter haze."
+        },
+        {
+          "view": "back",
+          "file": "capture/dir-back.jpg",
+          "position": [
+            0,
+            1.62,
+            0
+          ],
+          "yaw": 180,
+          "pitch": -1.037,
+          "viewport": [
+            1100,
+            643
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "A post and loose rope stand on an ice floe. The floes diminish toward the bare trees while the warmer sky catches the horizon on the right."
+        },
+        {
+          "view": "up",
+          "file": "capture/dir-up.jpg",
+          "position": [
+            0,
+            1.62,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 62,
+          "viewport": [
+            1100,
+            643
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Looking up brings soft bands of warm, silvery grey clouds overhead. Near the zenith the cloud texture becomes broader and quieter."
+        },
+        {
+          "view": "zenith",
+          "file": "capture/dir-zenith.jpg",
+          "position": [
+            0,
+            1.62,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 84,
+          "viewport": [
+            1100,
+            643
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Directly overhead the broad taupe cloud has a diffuse lighter patch. The horizon, trees and river have dropped entirely out of view."
+        }
+      ],
+      "routes": [
+        {
+          "purpose": "Close detail: cross the broken near pan and the slab bridge to the ice pile against the hull, and look up at Washington from two metres below his elbow (his hat, cloak, glove and sword hilt as painted).",
+          "input": "Real input from delaware-crossing.json: R reset, then walk to (-1, -4.4) by W holds and stage-drag turns; walk to (-1.25, -6.9) by W holds and stage-drag turns; walk to (-1.2, -8.35) by W holds and stage-drag turns; face (-0.8, 1.75, -10.3) by mouse drag; stop 500 ms; snapshot route-1-view; stop 300 ms",
+          "start": [
+            0,
+            1.62,
+            0
+          ],
+          "end": [
+            -1.2024,
+            1.58,
+            -8.2896
+          ],
+          "file": "capture/route-1.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "Walking along the side of the boat brings Washington’s glove, hat brim, nose and cloak into profile against the flag bearer and pale sky."
+        },
+        {
+          "purpose": "Round the side and onto the boat: along the right pan and the long right floe past the bow, across the bow floe and the slush, up the bow plank onto the prow, and look back along the foredeck, gunwale and oars amidships.",
+          "input": "Real input from delaware-crossing.json: R reset, then walk to (4.4, -6.6) by W holds and stage-drag turns; walk to (5.3, -10.5) by W holds and stage-drag turns; walk to (6, -13.9) by W holds and stage-drag turns; walk to (3.8, -14.6) by W holds and stage-drag turns; walk to (3.15, -12.45) by W holds and stage-drag turns; walk to (2.62, -11.12) by W holds and stage-drag turns; face (0, 0.9, -12) by mouse drag; stop 500 ms; snapshot route-2-view; stop 300 ms",
+          "start": [
+            0,
+            1.62,
+            0
+          ],
+          "end": [
+            2.6682,
+            1.8634,
+            -11.2411
+          ],
+          "file": "capture/route-2.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "Crossing the right floe and its plank brings the viewer onto the bow. Looking down exposes the gunwale, a thwart and an oar crossing above the water, while the back of a dark coat enters at the left."
+        }
+      ],
+      "checks": {
+        "composition": {
+          "passed": true,
+          "note": "Washington’s dark profile rises over the rowers against a patch of yellow sky. The striped flag leans toward the upper right while the foreground oar crosses the ice on the left. Measured landmarks project within 0.00005 of the museum image (worst: ice)."
+        },
+        "sky": {
+          "passed": true,
+          "note": "Looking up brings soft bands of warm, silvery grey clouds overhead. Near the zenith the cloud texture becomes broader and quieter. Directly overhead the broad taupe cloud has a diffuse lighter patch. The horizon, trees and river have dropped entirely out of view."
+        },
+        "surroundings": {
+          "passed": true,
+          "note": "Turning left follows a low band of icy bank and small foreground rocks into the brighter strip of sky above the river. The water darkens beneath a band of grey clouds and the far bank bends away through the winter haze. A post and loose rope stand on an ice floe. The floes diminish toward the bare trees while the warmer sky catches the horizon on the right."
+        },
+        "hero_detail": {
+          "passed": true,
+          "note": "Washington in profile: His dark hat, pale face and forward glove stand above the gunwale against the yellow sky. Approaching from the ice separates his coat and glove from the flag bearer and rowers behind. The angled flag: The folds of the American flag extend on a diagonal behind Washington toward the upper right. From the ice its silhouette rises above a different part of the cloud bank as you pass the boat. The bow and oars: A long curved timber rim separates the crowded boat from large broken plates of ice. The far walk uses the plank onto the bow, above the ice, where the inside rail, seat and oar are visible against the river."
+        },
+        "runtime": {
+          "passed": true,
+          "note": "Finite geometry: 667 geometries (667 drawable, 58 materials), no invalid or non-finite transforms, 389 standable samples within 8 m, start standable. route-1 ended 0.06 m from its target after 8.38 m (path 8.41 m), route-2 ended 0.13 m from its target after 11.55 m (path 21.51 m). Frame rate on the walks: 60 fps; 60 fps; long frames [0, 0]. No browser errors and no capture failures; 129 of 131 frames in the together window held two touch contacts (pointer ids [4, 5], touch)."
+        },
+        "mobile": {
+          "passed": true,
+          "note": "The portrait opening keeps the flag and Washington in frame. Walking and turning together carries the boat sideways across the screen and reveals the ice beside it. Reset restores the composition. The recorded touches changed the view (mean grey difference from the initial shot: joystick 13.31, drag 17.90, together 23.84, reset 0.11), and 129 of 131 frames in the together window held two touch contacts (pointer ids [4, 5], touch).",
+          "file": "capture/mobile-emulated-initial.jpg",
+          "viewport": [
+            390,
+            844
+          ]
+        },
+        "lighting": {
+          "passed": true,
+          "note": "The brightest light behind Washington picks out his hat brim, cheek and glove. In the bow, the dark rim and shaded interior of the boat contrast with the lighter surface of the river.",
+          "file": "capture/dir-front.jpg",
+          "moved_file": "capture/route-1.jpg"
+        }
+      }
+    }
+  ]
+}
