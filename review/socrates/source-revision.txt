@@ -1,0 +1,7 @@
+world: socrates
+manifest revision: d2a081c9f54e46fc5a06ce80ce24b24c66478e71
+capture git head: d2a081c9f54e46fc5a06ce80ce24b24c66478e71
+capture dirty paths: 0
+capture finished: 2026-12-11T08:21:32+00:00
+plan sha256: f436c71cfe27aaa83ea744242a752d506e2826da0ae0cadf3ade5b442da5a7f2
+validation: validation.json passed

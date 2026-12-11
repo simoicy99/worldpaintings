@@ -1,7 +1,7 @@
 world: govardhan
-manifest revision: 0e275e9e25b26d8c392129fe18ea1693c09f7f02
-capture git head: 0e275e9e25b26d8c392129fe18ea1693c09f7f02
+manifest revision: f4ca983cc1d3d143f1d9fbaca495b2bf65850ef1
+capture git head: f4ca983cc1d3d143f1d9fbaca495b2bf65850ef1
 capture dirty paths: 0
-capture finished: 2026-12-11T08:05:33+00:00
+capture finished: 2026-12-11T08:24:44+00:00
 plan sha256: 1034d736a3a6762ee4b096b7e770c4435a8f15aed46322397c78b72df8bc1eb3
 validation: validation.json passed

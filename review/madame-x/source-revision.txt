@@ -1,0 +1,7 @@
+world: madame-x
+manifest revision: bc6dd58fed5dc36e5b65e3406e9b7965e8733463
+capture git head: bc6dd58fed5dc36e5b65e3406e9b7965e8733463
+capture dirty paths: 0
+capture finished: 2026-12-11T08:32:34+00:00
+plan sha256: 9711fe3a7644a1880e5cc41378d058af9e8b4cf4c20e6fbe859a68dbd725ef1b
+validation: validation.json passed
