@@ -1,0 +1,309 @@
+{
+  "title": "Weaning the Calves — mountain pen, as built",
+  "bounds": [
+    -18,
+    -60,
+    26,
+    28
+  ],
+  "painter": [
+    0,
+    0
+  ],
+  "key": "Hazy high sun from the left and slightly toward the painter (toward [-0.6, 0.8, 0.14]); flanks facing the easel are lit, shadows fall to the right and a little away, as under the calves in the painting.",
+  "features": [
+    {
+      "id": "lying",
+      "label": "Reclining calf (anchor on its brow)",
+      "at": [
+        1.15,
+        -4.25
+      ],
+      "radius": 0.6
+    },
+    {
+      "id": "dark-calf",
+      "label": "Dark red calf, three-quarter view, four separate legs",
+      "at": [
+        0.8,
+        -5.3
+      ],
+      "radius": 0.6
+    },
+    {
+      "id": "tawny",
+      "label": "Tawny calf side-on (anchor on its hindquarter)",
+      "at": [
+        -0.45,
+        -5.5
+      ],
+      "radius": 0.6
+    },
+    {
+      "id": "calf-behind",
+      "label": "Calf with its chin over the tawny calf's back",
+      "at": [
+        0.3,
+        -6.0
+      ],
+      "radius": 0.5
+    },
+    {
+      "id": "calf-rear-view",
+      "label": "Dark calf seen from behind",
+      "at": [
+        -1.2,
+        -5.6
+      ],
+      "radius": 0.55
+    },
+    {
+      "id": "mother",
+      "label": "Mother cow outside the pen, head over the pole (anchor between the horns); sculpted body runs back to her tail at z -8.7",
+      "at": [
+        -0.6,
+        -7.4
+      ],
+      "radius": 1.1
+    },
+    {
+      "id": "pole-fence",
+      "label": "Felled-trunk pole, 4.4 m, rising from 0.75 m to 1.55 m; forked stakes and stump at x 0.2",
+      "at": [
+        0.8,
+        -6.7
+      ],
+      "radius": 2.2
+    },
+    {
+      "id": "boulder",
+      "label": "Boulder carrying the pole top, 2.4 m wide, 1.35 m high",
+      "at": [
+        1.85,
+        -7.4
+      ],
+      "radius": 1.3
+    },
+    {
+      "id": "brush",
+      "label": "Brush pile and right corner post",
+      "at": [
+        2.6,
+        -6.1
+      ],
+      "radius": 0.5
+    },
+    {
+      "id": "left-corner",
+      "label": "Left corner: post, leaning poles and lichened rock pile",
+      "at": [
+        -1.85,
+        -5.0
+      ],
+      "radius": 0.8
+    },
+    {
+      "id": "bedrock-slab",
+      "label": "Flat bedrock slab swelling 0.13 m out of the earth (walkable)",
+      "at": [
+        0.05,
+        -4.15
+      ],
+      "radius": 0.9
+    },
+    {
+      "id": "opening",
+      "label": "Drawn bars: 2 m opening in the left fence to the pasture",
+      "at": [
+        -3.1,
+        -2.5
+      ],
+      "radius": 1.0
+    },
+    {
+      "id": "hut",
+      "label": "Stone hut with open doorway, roof pole with pot; snag with hoop and jug at its left",
+      "at": [
+        -3.9,
+        -12.4
+      ],
+      "radius": 1.7
+    },
+    {
+      "id": "fence-left",
+      "label": "Left rail fence, x -2.4 to -3.6, z -4.4 to 8.3",
+      "at": [
+        -3.5,
+        2.5
+      ],
+      "radius": 0.4
+    },
+    {
+      "id": "fence-right",
+      "label": "Right rail fence, x 3.1 to 4.5, z -6 to 8.6",
+      "at": [
+        4.4,
+        0.5
+      ],
+      "radius": 0.4
+    },
+    {
+      "id": "trough",
+      "label": "Hollowed-log water trough",
+      "at": [
+        3.35,
+        2.3
+      ],
+      "radius": 0.9
+    },
+    {
+      "id": "gate",
+      "label": "Rustic gate standing open (1.9 m gateway) in the back boundary",
+      "at": [
+        0,
+        8.7
+      ],
+      "radius": 1.0
+    },
+    {
+      "id": "wall",
+      "label": "Dry-stone wall left of the gate, x -7.4 to -1.15",
+      "at": [
+        -4.0,
+        8.1
+      ],
+      "radius": 0.5
+    },
+    {
+      "id": "lane",
+      "label": "Stony lane skirting the right fence",
+      "at": [
+        7.2,
+        0
+      ],
+      "radius": 0.8
+    },
+    {
+      "id": "outcrop-right",
+      "label": "Rock outcrop with broom and two snags",
+      "at": [
+        10.6,
+        -7.6
+      ],
+      "radius": 2.6
+    },
+    {
+      "id": "outcrop-left",
+      "label": "Rock outcrop in the left pasture",
+      "at": [
+        -10.6,
+        -10.0
+      ],
+      "radius": 2.4
+    },
+    {
+      "id": "oaks",
+      "label": "Seven oaks on the slope behind, 5.6-8.6 m, crowns touching",
+      "at": [
+        -11,
+        18
+      ],
+      "radius": 6
+    },
+    {
+      "id": "stock",
+      "label": "Four cattle grazing the next meadow",
+      "at": [
+        8,
+        19
+      ],
+      "radius": 5
+    },
+    {
+      "id": "far-herd",
+      "label": "Herd coming down the hillside (four traced animals, 27-53 m); the fifth measured point lies on the ridge cow",
+      "at": [
+        9,
+        -42
+      ],
+      "radius": 10
+    },
+    {
+      "id": "peak",
+      "label": "Far range (anchor on the high central peak), 150 m",
+      "at": [
+        3.2,
+        -60
+      ],
+      "radius": 3
+    }
+  ],
+  "routes": [
+    {
+      "id": "route-1-among-the-calves",
+      "purpose": "Walk forward and right over the trodden earth, past the end of the bedrock slab, to stand 2 m from the reclining calf and 3 m from the dark calf: the four legs of each standing calf separate, the pole and its dead branches slide across the boulder and the mother's hindquarters appear behind her head.",
+      "waypoints": [
+        [
+          0,
+          0
+        ],
+        [
+          0.7,
+          -0.9
+        ],
+        [
+          1.4,
+          -1.7
+        ],
+        [
+          1.7,
+          -2.3
+        ]
+      ],
+      "lookAt": [
+        0.9,
+        0.75,
+        -5.3
+      ],
+      "target": "dark-calf"
+    },
+    {
+      "id": "route-2-behind-the-mother",
+      "purpose": "Leave the pen by the drawn bars in the left fence, follow the hoof-trodden way round the rock-pile corner and up the step of turf, and go on past the mother's tail to the front of the hut, 4.5 m behind and to the left of her. Turn and look back along her from the rear three-quarter: rump, hip bones, tail, thigh, hock and cloven hooves, the deep belly and udder, with the backs of the calves she is watching beyond her shoulder and the pen fences, trough and oak slope behind them.",
+      "waypoints": [
+        [
+          0,
+          0
+        ],
+        [
+          -1.6,
+          -1.5
+        ],
+        [
+          -3.1,
+          -2.5
+        ],
+        [
+          -4.6,
+          -4.4
+        ],
+        [
+          -4.7,
+          -7.2
+        ],
+        [
+          -3.9,
+          -10.8
+        ]
+      ],
+      "lookAt": [
+        -0.2,
+        0.85,
+        -6.5
+      ],
+      "target": "mother"
+    }
+  ],
+  "sky_mode": "outdoor",
+  "map_note": "Positive X is right, negative Z is ahead of the painter; metres. The pen is closed in front by the pole (x -1.3 to 3.0, z -6.25 to -7.3, blocking) and the boulder, on the left by the corner rock pile and the rail fence, on the right by the brush pile and rail fence, behind by wall and gate at z 8.3-8.75. Two ways out: the drawn bars at [-3.1, -2.5] (route 2) and the open gate at [0, 8.7], whose leaf is swung into the pen along x -0.85 to -0.55, z 8.6 to 6.9. Every animal and rock blocks; the bedrock slab does not. The ground steps up 0.14 m behind the pole and reaches 0.15 m at the hut. Walk limit 16 m from the painter. Route 1 is 3.0 m, route 2 is 12.9 m and ends at [-3.9, -10.8] in front of the hut (hut wall begins at z -11.5); both were walked with held keys in a headless browser on 2026-12-10 and reached their last waypoints. A third destination, the gate, is 8.7 m straight behind the painter along the pen track."
+}

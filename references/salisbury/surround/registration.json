@@ -1,0 +1,15 @@
+{
+  "id": "salisbury",
+  "source_rect_uv": [
+    0.18,
+    0.2483333,
+    0.82,
+    0.7508333
+  ],
+  "purpose": "An extended clean background behind physically reconstructed foreground objects. The opening still uses the museum crop.",
+  "prompt": "Paint one full-bleed SQUARE continuous environmental background plate for a historically grounded walkable painting. The first reference is a position guide: the museum painting is centered at normalized rectangle [0.18, 0.2483333, 0.82, 0.7508333] on a wider square. Use the original central composition only to REGISTER horizon height, sloping terrain, lighting and brushwork. The large margins are working space, not a mat. Fill the entire square, expand naturally beyond all four edges, no border or inset, no edge of canvas; maintain the internal geometry and perspective of the guide when central occluding objects are removed. The second reference is the same museum landscape at full size, supplied for the brushwork and palette. An empty English cathedral meadow in the broken-cloud daylight of this John Constable painting. Remove the entire cathedral, its spire, the two framing elms, all other prominent near trees, branches, cows, people, water reflections of those objects and fencing, which are all separate physical models in the final scene. Reveal an uninterrupted, richly worked blue-grey English summer sky with individual cream and grey cumulus and a LOW warm olive tree line along the meadow on the actual guide horizon, painting v=0.765 (expanded square y approximately 0.63). Keep masses of cloud rolling horizontally with atmospheric blue between them; avoid tall columns, white holes, duplicate spires, linear bands, strong strokes resembling sticks and near tree silhouettes. Extend the actual green meadow and a quiet stream across the lower area. No white empty horizon or blank rectangle. The light must remain natural and the range and physical scale of the cloud marks matched to the actual detail of the guide. This asset should be what the painter would see in one continuous space if the objects right in front of the painter had been physically removed. Maintain relative horizon altitude in the square guide. No lettering, text labels, diagrams or composite visible.",
+  "registered_guide_sha256": "d0784304242e9b8faa6a2a1436b78903f50671a674de844408d8157bc2b0a390",
+  "final_webp_sha256": "48b214b130de9e045241f7b7ab6727600513d5f5840b000b38a773da675d08ba",
+  "generation": "OpenAI ImageGen, source-registered edit.",
+  "review": "The loose blue-gray cloud bank joins a single green tree line beneath it. The meadow and narrow strip of water leave the walkable cathedral, trees and cattle clear for the foreground geometry."
+}

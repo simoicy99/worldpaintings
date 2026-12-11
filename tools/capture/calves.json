@@ -1,0 +1,189 @@
+{
+  "_generated_by": "tools/atelier_plan.py",
+  "_about": "Generated from references/calves/layout.json. Routes use walk_to and face_toward: closed-loop real keyboard and pointer input, never a teleport. Run with --size native for the painting's own pixel size. Mobile pad vectors are aimed at the artist-marked first waypoint and are unverified until the capture run reads the camera. ",
+  "world": "calves",
+  "original": "public/art/calves/original.jpg",
+  "anchors": "references/calves/anchors.json",
+  "sky_mode": "outdoor",
+  "comparison_title": "Weaning the Calves",
+  "settle_ms": 700,
+  "limits": {
+    "max_route_seconds": 40,
+    "max_walk_video_seconds": 80,
+    "max_mobile_video_seconds": 40,
+    "obstruction_ratio": 0.35
+  },
+  "directions": [
+    {
+      "view": "front",
+      "yaw_offset": 0,
+      "pitch": "start"
+    },
+    {
+      "view": "left",
+      "yaw_offset": 90,
+      "pitch": "start"
+    },
+    {
+      "view": "right",
+      "yaw_offset": -90,
+      "pitch": "start"
+    },
+    {
+      "view": "back",
+      "yaw_offset": 180,
+      "pitch": "start"
+    },
+    {
+      "view": "up",
+      "yaw_offset": 0,
+      "pitch": 62
+    },
+    {
+      "view": "zenith",
+      "yaw_offset": 0,
+      "pitch": 84
+    }
+  ],
+  "routes": [
+    {
+      "id": "route-1-among-the-calves",
+      "purpose": "Walk forward and right over the trodden earth, past the end of the bedrock slab, to stand 2 m from the reclining calf and 3 m from the dark calf: the four legs of each standing calf separate, the pole and its dead branches slide across the boulder and the mother's hindquarters appear behind her head.",
+      "target": "dark-calf",
+      "start_xz": [
+        0,
+        0
+      ],
+      "end_region": {
+        "centre": [
+          1.7,
+          -2.3
+        ],
+        "radius": 0.6
+      },
+      "steps": [
+        {
+          "walk_to": [
+            0.7,
+            -0.9
+          ]
+        },
+        {
+          "walk_to": [
+            1.4,
+            -1.7
+          ]
+        },
+        {
+          "walk_to": [
+            1.7,
+            -2.3
+          ]
+        },
+        {
+          "face_toward": [
+            0.9,
+            0.75,
+            -5.3
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "route-1-among-the-calves-view"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "route-2-behind-the-mother",
+      "purpose": "Leave the pen by the drawn bars in the left fence, follow the hoof-trodden way round the rock-pile corner and up the step of turf, and go on past the mother's tail to the front of the hut, 4.5 m behind and to the left of her. Turn and look back along her from the rear three-quarter: rump, hip bones, tail, thigh, hock and cloven hooves, the deep belly and udder, with the backs of the calves she is watching beyond her shoulder and the pen fences, trough and oak slope behind them.",
+      "target": "mother",
+      "start_xz": [
+        0,
+        0
+      ],
+      "end_region": {
+        "centre": [
+          -3.9,
+          -10.8
+        ],
+        "radius": 0.6
+      },
+      "steps": [
+        {
+          "walk_to": [
+            -1.6,
+            -1.5
+          ]
+        },
+        {
+          "walk_to": [
+            -3.1,
+            -2.5
+          ]
+        },
+        {
+          "walk_to": [
+            -4.6,
+            -4.4
+          ]
+        },
+        {
+          "walk_to": [
+            -4.7,
+            -7.2
+          ]
+        },
+        {
+          "walk_to": [
+            -3.9,
+            -10.8
+          ]
+        },
+        {
+          "face_toward": [
+            -0.2,
+            0.85,
+            -6.5
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "route-2-behind-the-mother-view"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    }
+  ],
+  "mobile": {
+    "viewport": [
+      390,
+      844
+    ],
+    "device_scale_factor": 3,
+    "screenshot_scale": "device",
+    "joystick_vector": [
+      0.522,
+      -0.671
+    ],
+    "joystick_ms": 500,
+    "drag_px": [
+      -140,
+      0
+    ],
+    "drag_ms": 700,
+    "together_vector": [
+      0.187,
+      -0.829
+    ],
+    "together_ms": 500
+  }
+}
