@@ -1,1 +1,7 @@
-baf2f6ccd388e344ab3c5fcf40ecdd3bfa94d8fa
+world: paris
+manifest revision: baf2f6ccd388e344ab3c5fcf40ecdd3bfa94d8fa
+capture git head: baf2f6ccd388e344ab3c5fcf40ecdd3bfa94d8fa
+capture dirty paths: 0
+capture finished: 2026-12-10T01:10:22+00:00
+plan sha256: cf27e6d411844db074a2ea0e73ddce895a1a813564c9da43f63675982d551ff6
+validation: validation.json passed

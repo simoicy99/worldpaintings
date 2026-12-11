@@ -1,1 +1,7 @@
-5892ad61c212130b985d439f30f1d52dc67447c7
+world: vermeer
+manifest revision: 5892ad61c212130b985d439f30f1d52dc67447c7
+capture git head: 5892ad61c212130b985d439f30f1d52dc67447c7
+capture dirty paths: 4
+capture finished: 2026-12-10T09:07:41+00:00
+plan sha256: e1923ab4d7090e901f407d8917ec3cdf85f347b7b4971e4e8f36a6dba7a9b426
+validation: validation.json passed

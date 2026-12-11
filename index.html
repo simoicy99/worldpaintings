@@ -4,12 +4,12 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Painting Worlds</title>
-    <meta name="description" content="Five paintings you can walk into, each beside its original." />
+    <meta name="description" content="An index of paintings with worlds to walk into, each shown beside its original." />
     <meta name="theme-color" content="#f3ede1" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="preload" href="./fonts/baskervville-latin-400.woff2" as="font" type="font/woff2" crossorigin />
-    <script type="module" crossorigin src="./assets/index-DH6tPIUF.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-ep-yjzvz.css">
+    <script type="module" crossorigin src="./assets/index-CIFxkBB4.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-YzDfVC29.css">
   </head>
   <body>
     <!-- Gallery: plain HTML and images, no WebGL. -->
@@ -17,11 +17,22 @@
       <a class="skip-link" href="#works">Skip to the works</a>
 
       <header class="masthead">
-        <h1 class="masthead-title">Painting Worlds</h1>
-        <p class="masthead-lede">Walk into four paintings and a woodblock print.</p>
-        <form class="finder" role="search" id="finder">
-          <label class="finder-label" for="search">Search</label>
-          <input class="finder-input" type="search" id="search" placeholder="Title, artist, year, museum" autocomplete="off" spellcheck="false" aria-describedby="search-count" />
+        <div class="masthead-mark">
+          <h1 class="masthead-title">Painting Worlds</h1>
+          <p class="masthead-lede">Paintings and the worlds inside them, each shown beside its original.</p>
+          <p class="masthead-count" id="collection-count"></p>
+        </div>
+        <form class="finder" role="search" id="finder" aria-label="Find a work">
+          <div class="finder-field finder-field-search">
+            <label class="finder-label" for="search">Search</label>
+            <input class="finder-input" type="search" id="search" placeholder="Title, artist, year…" autocomplete="off" spellcheck="false" aria-controls="works" aria-describedby="search-count" />
+          </div>
+          <div class="finder-field finder-field-artist" id="artist-field" hidden>
+            <label class="finder-label" for="artist">Artist</label>
+            <select class="finder-input finder-select" id="artist" aria-controls="works" aria-describedby="search-count">
+              <option value="">All artists</option>
+            </select>
+          </div>
           <p class="finder-count" id="search-count" role="status" aria-live="polite"></p>
         </form>
       </header>
@@ -31,8 +42,8 @@
         <ul class="works" id="works"></ul>
 
         <div class="finder-empty" id="search-empty" hidden>
-          <p>Nothing in the collection matches “<span id="search-query"></span>”.</p>
-          <button class="ink-button" type="button" id="search-clear">Clear the search</button>
+          <p id="search-empty-text">Nothing in the collection matches.</p>
+          <button class="ink-button" type="button" id="search-clear">Show every work</button>
         </div>
 
         <section class="elsewhere" id="elsewhere" aria-labelledby="elsewhere-title">
@@ -42,7 +53,7 @@
       </main>
 
       <footer class="colophon">
-        <p>Images of the originals are public domain, from the museums named with each work. The worlds are independent reconstructions; what lies beyond each frame is imagined. <a href="https://github.com/simoicy99/worldpaintings#painting-worlds">Sources and recorded walks</a></p>
+        <p>Images of the originals are public domain, from the museums credited with each work. The worlds are independent reconstructions; what lies beyond each frame is imagined. <a href="https://simoicy99.github.io/worldpaintings/review/">Sources and recorded walks</a></p>
       </footer>
     </div>
 
@@ -99,13 +110,15 @@
         <button class="plate-button source-show" type="button" id="source-show" aria-controls="source" hidden>Original</button>
 
         <p class="hud-help" id="controls-help">
-          <span class="for-keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> walk · drag to look · <kbd>Q</kbd><kbd>E</kbd> turn · <kbd>R</kbd> reset · <kbd>Esc</kbd> gallery</span>
-          <span class="for-touch">Hold the pad to walk · drag with another finger to look</span>
+          <span class="for-keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> walk · drag to look · <kbd>Space</kbd> jump · <kbd>Q</kbd><kbd>E</kbd> turn · <kbd>R</kbd> reset · <kbd>Esc</kbd> gallery</span>
+          <span class="for-touch">Hold the pad to walk · drag with another finger to look · tap Jump</span>
         </p>
 
         <div class="joystick" id="joystick" role="group" aria-label="Walk pad: drag to walk" aria-describedby="controls-help">
           <span class="joystick-knob" aria-hidden="true"></span>
         </div>
+
+        <button class="jump" type="button" id="jump" aria-keyshortcuts="Space" aria-describedby="controls-help">Jump</button>
       </div>
     </section>
 
