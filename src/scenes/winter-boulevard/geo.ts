@@ -23,7 +23,9 @@ export function seeded(seed: number): () => number {
 export class Batch {
   private readonly parts = new Map<string, THREE.BufferGeometry[]>();
 
-  push(color: string, g: THREE.BufferGeometry): void {
+  push(color: string, geo: THREE.BufferGeometry): void {
+    const g = geo.index ? geo.toNonIndexed() : geo;
+    if (g !== geo) geo.dispose();
     const list = this.parts.get(color);
     if (list) list.push(g);
     else this.parts.set(color, [g]);
@@ -32,6 +34,24 @@ export class Batch {
   /** Box centred at c; rotY turns its local +X toward (cos, 0, -sin). */
   box(color: string, c: V3, s: V3, rotY = 0): void {
     const g = new THREE.BoxGeometry(s[0], s[1], s[2]);
+    if (rotY) g.rotateY(rotY);
+    g.translate(c[0], c[1], c[2]);
+    this.push(color, g);
+  }
+
+  /**
+   * Box whose top face is drawn in by `front` on local +Z and `back` on local -Z
+   * (a mansard, a hipped dormer, a sloping awning), and by `ends` on both X ends.
+   */
+  wedge(color: string, c: V3, s: V3, rotY: number, front: number, back = front, ends = 0): void {
+    const g = new THREE.BoxGeometry(s[0], s[1], s[2]).toNonIndexed();
+    const p = g.getAttribute('position') as THREE.BufferAttribute;
+    for (let i = 0; i < p.count; i++) {
+      if (p.getY(i) <= 0) continue;
+      p.setZ(i, p.getZ(i) > 0 ? p.getZ(i) - front : p.getZ(i) + back);
+      p.setX(i, p.getX(i) > 0 ? p.getX(i) - ends : p.getX(i) + ends);
+    }
+    g.computeVertexNormals();
     if (rotY) g.rotateY(rotY);
     g.translate(c[0], c[1], c[2]);
     this.push(color, g);

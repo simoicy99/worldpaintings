@@ -1,4 +1,5 @@
 import { makeAtelier, type AtelierSpec } from '../../atelier';
+import { FOV, HORIZON, PITCH } from './camera';
 import { LANDING, LOOKOUT, STAIR_FOOT, STAIR_TOP, buildHotel } from './hotel';
 import { STREET, buildStreet } from './street';
 
@@ -11,11 +12,6 @@ import { STREET, buildStreet } from './street';
  * 12.5 m above the roadway. The balcony floor is y = 0 and runs along X; the
  * salon and stair are behind (+Z); the street is 10.9 m below.
  */
-
-const DEG = Math.PI / 180;
-const FOV = 40;
-const HORIZON = 0.335;
-const PITCH = Math.atan((2 * HORIZON - 1) * Math.tan((FOV * DEG) / 2)) / DEG;
 
 const inLookout = (x: number, z: number, r: number) => Math.hypot(x - LOOKOUT[0], z - LOOKOUT[1]) < r;
 
