@@ -1,7 +1,7 @@
 {
   "tool": "tools/capture/capture.py",
   "warning": "Raw capture record. Nothing here is a visual judgment; inspect every image and video.",
-  "started": "2026-12-11T08:04:03+00:00",
+  "started": "2026-12-11T08:16:21+00:00",
   "world": "govardhan",
   "sky_mode": "canopy",
   "plan_file": "tools/capture/govardhan.json",
@@ -16,7 +16,7 @@
     "orientation": "portrait",
     "source_json": "references/govardhan/source.json",
     "mismatches": [],
-    "caption": ", \"Krishna Holds Up Mount Govardhan to Shelter the Villagers of Braj\", Folio from a Harivamsa (The Legend of Hari (Krishna)) (ca. 1590–95). The Metropolitan Museum of Art, 28.63.1."
+    "caption": "Mughal court workshop (artist unrecorded), \"Krishna Holds Up Mount Govardhan to Shelter the Villagers of Braj\", Folio from a Harivamsa (The Legend of Hari (Krishna)) (ca. 1590–95). The Metropolitan Museum of Art, 28.63.1."
   },
   "viewport": {
     "size_spec": "long:1100",
@@ -29,19 +29,19 @@
   },
   "served": {
     "dist": "dist",
-    "url": "http://127.0.0.1:57004/",
+    "url": "http://127.0.0.1:59873/",
     "mode": "local-dist",
-    "index_sha256": "a5f5aa7c957b605a1dfcde510ea9fa58c86f79a5a002630e4858a4df84a50959",
+    "index_sha256": "bed4b6f5638fc7916f6b840ecbe10f22b13c29731608b01f454f18dceeff1a1e",
     "note": "Local uncompressed static server (no gzip/brotli); GitHub Pages compresses text."
   },
   "urls": {
-    "public": "http://127.0.0.1:57004/?world=govardhan",
-    "diagnostic": "http://127.0.0.1:57004/?world=govardhan&review=1"
+    "public": "http://127.0.0.1:59873/?world=govardhan",
+    "diagnostic": "http://127.0.0.1:59873/?world=govardhan&review=1"
   },
   "git": {
-    "head": "0e275e9e25b26d8c392129fe18ea1693c09f7f02",
+    "head": "f4ca983cc1d3d143f1d9fbaca495b2bf65850ef1",
     "dirty_paths": 0,
-    "describe": "0e275e9"
+    "describe": "f4ca983"
   },
   "environment": {
     "browser": "chrome",
@@ -64,171 +64,208 @@
   },
   "cold_load": {
     "context": "fresh browser context (empty cache), desktop diagnostic page at the painting aspect",
-    "ready_seconds_wall": 4.05,
-    "viewer_load_ms": 3878,
+    "ready_seconds_wall": 8.34,
+    "viewer_load_ms": 7839,
     "resource_timing_same_origin": {
-      "count": 19,
-      "transfer_bytes": 2787216,
+      "count": 23,
+      "transfer_bytes": 2892619,
       "navigation": {
-        "transferSize": 8511,
-        "encodedBodySize": 8211,
-        "domContentLoadedMs": 40,
-        "loadMs": 50
+        "transferSize": 15800,
+        "encodedBodySize": 15500,
+        "domContentLoadedMs": 152,
+        "loadMs": 260
       },
       "resources": [
         {
-          "name": "http://127.0.0.1:57004/fonts/baskervville-latin-400.woff2",
+          "name": "http://127.0.0.1:59873/fonts/baskervville-latin-400.woff2",
           "type": "link",
           "transferSize": 19052,
           "encodedBodySize": 18752,
           "decodedBodySize": 18752,
-          "durationMs": 7
+          "durationMs": 14
         },
         {
-          "name": "http://127.0.0.1:57004/assets/index-YzDfVC29.css",
+          "name": "http://127.0.0.1:59873/assets/index-b1MApi1S.js",
+          "type": "script",
+          "transferSize": 68281,
+          "encodedBodySize": 67981,
+          "decodedBodySize": 67981,
+          "durationMs": 19
+        },
+        {
+          "name": "http://127.0.0.1:59873/assets/index-CF-MxAAx.css",
           "type": "link",
-          "transferSize": 19691,
-          "encodedBodySize": 19391,
-          "decodedBodySize": 19391,
-          "durationMs": 9
+          "transferSize": 30143,
+          "encodedBodySize": 29843,
+          "decodedBodySize": 29843,
+          "durationMs": 13
         },
         {
-          "name": "http://127.0.0.1:57004/assets/index-BFki3DMi.js",
+          "name": "http://127.0.0.1:59873/fonts/instrument-sans-latin-400.woff2",
+          "type": "css",
+          "transferSize": 17552,
+          "encodedBodySize": 17252,
+          "decodedBodySize": 17252,
+          "durationMs": 17
+        },
+        {
+          "name": "http://127.0.0.1:59873/fonts/baskervville-italic-latin-400.woff2",
+          "type": "css",
+          "transferSize": 20188,
+          "encodedBodySize": 19888,
+          "decodedBodySize": 19888,
+          "durationMs": 17
+        },
+        {
+          "name": "http://127.0.0.1:59873/fonts/instrument-sans-latin-500.woff2",
+          "type": "css",
+          "transferSize": 17972,
+          "encodedBodySize": 17672,
+          "decodedBodySize": 17672,
+          "durationMs": 18
+        },
+        {
+          "name": "http://127.0.0.1:59873/fonts/instrument-sans-latin-600.woff2",
+          "type": "css",
+          "transferSize": 18088,
+          "encodedBodySize": 17788,
+          "decodedBodySize": 17788,
+          "durationMs": 19
+        },
+        {
+          "name": "http://127.0.0.1:59873/assets/viewer-BHSDv2Ww.js",
           "type": "script",
-          "transferSize": 55740,
-          "encodedBodySize": 55440,
-          "decodedBodySize": 55440,
-          "durationMs": 9
+          "transferSize": 373155,
+          "encodedBodySize": 372855,
+          "decodedBodySize": 372855,
+          "durationMs": 17
         },
         {
-          "name": "http://127.0.0.1:57004/assets/viewer-yN9JC2Zc.js",
+          "name": "http://127.0.0.1:59873/assets/three.core-XGGSrQM6.js",
           "type": "script",
-          "transferSize": 373177,
-          "encodedBodySize": 372877,
-          "decodedBodySize": 372877,
-          "durationMs": 7
+          "transferSize": 248712,
+          "encodedBodySize": 248412,
+          "decodedBodySize": 248412,
+          "durationMs": 30
         },
         {
-          "name": "http://127.0.0.1:57004/assets/three.core-DRmbmpn8.js",
-          "type": "script",
-          "transferSize": 247386,
-          "encodedBodySize": 247086,
-          "decodedBodySize": 247086,
-          "durationMs": 4
-        },
-        {
-          "name": "http://127.0.0.1:57004/art/paris/thumb.webp",
+          "name": "http://127.0.0.1:59873/art/paris/thumb.webp",
           "type": "img",
           "transferSize": 58860,
           "encodedBodySize": 58560,
           "decodedBodySize": 58560,
-          "durationMs": 4
+          "durationMs": 27
         },
         {
-          "name": "http://127.0.0.1:57004/art/bedroom/thumb.webp",
+          "name": "http://127.0.0.1:59873/art/bedroom/thumb.webp",
           "type": "img",
           "transferSize": 97490,
           "encodedBodySize": 97190,
           "decodedBodySize": 97190,
-          "durationMs": 4
+          "durationMs": 53
         },
         {
-          "name": "http://127.0.0.1:57004/art/vermeer/thumb.webp",
+          "name": "http://127.0.0.1:59873/art/vermeer/thumb.webp",
           "type": "img",
           "transferSize": 61006,
           "encodedBodySize": 60706,
           "decodedBodySize": 60706,
-          "durationMs": 6
+          "durationMs": 54
         },
         {
-          "name": "http://127.0.0.1:57004/art/govardhan/original.jpg",
-          "type": "img",
-          "transferSize": 908823,
-          "encodedBodySize": 908523,
-          "decodedBodySize": 908523,
-          "durationMs": 9
-        },
-        {
-          "name": "http://127.0.0.1:57004/art/govardhan/thumb.webp",
+          "name": "http://127.0.0.1:59873/art/govardhan/thumb.webp",
           "type": "img",
           "transferSize": 80100,
           "encodedBodySize": 79800,
           "decodedBodySize": 79800,
-          "durationMs": 10
+          "durationMs": 105
         },
         {
-          "name": "http://127.0.0.1:57004/assets/review-CEorfTRw.js",
+          "name": "http://127.0.0.1:59873/art/govardhan/original.jpg",
+          "type": "img",
+          "transferSize": 908823,
+          "encodedBodySize": 908523,
+          "decodedBodySize": 908523,
+          "durationMs": 108
+        },
+        {
+          "name": "http://127.0.0.1:59873/assets/review-CEorfTRw.js",
           "type": "script",
           "transferSize": 813,
           "encodedBodySize": 513,
           "decodedBodySize": 513,
-          "durationMs": 8
+          "durationMs": 60
         },
         {
-          "name": "http://127.0.0.1:57004/assets/govardhan-ChfT6Ju7.js",
+          "name": "http://127.0.0.1:59873/assets/govardhan-BiBzdHtO.js",
           "type": "script",
           "transferSize": 55549,
           "encodedBodySize": 55249,
           "decodedBodySize": 55249,
-          "durationMs": 2
+          "durationMs": 19
         },
         {
-          "name": "http://127.0.0.1:57004/assets/atelier-CWrDlIW-.js",
+          "name": "http://127.0.0.1:59873/assets/atelier-BHXr27Ex.js",
           "type": "script",
-          "transferSize": 93137,
-          "encodedBodySize": 92837,
-          "decodedBodySize": 92837,
-          "durationMs": 2
+          "transferSize": 93154,
+          "encodedBodySize": 92854,
+          "decodedBodySize": 92854,
+          "durationMs": 23
         },
         {
-          "name": "http://127.0.0.1:57004/favicon.svg",
+          "name": "http://127.0.0.1:59873/favicon.svg",
           "type": "other",
           "transferSize": 649,
           "encodedBodySize": 349,
           "decodedBodySize": 349,
-          "durationMs": 2
+          "durationMs": 20
         },
         {
-          "name": "http://127.0.0.1:57004/art/govardhan/surround.webp",
+          "name": "http://127.0.0.1:59873/art/govardhan/surround.webp",
           "type": "img",
           "transferSize": 290726,
           "encodedBodySize": 290426,
           "decodedBodySize": 290426,
-          "durationMs": 3
+          "durationMs": 49
         },
         {
-          "name": "http://127.0.0.1:57004/art/govardhan/left.webp",
+          "name": "http://127.0.0.1:59873/art/govardhan/left.webp",
           "type": "img",
           "transferSize": 127084,
           "encodedBodySize": 126784,
           "decodedBodySize": 126784,
-          "durationMs": 2
+          "durationMs": 39
         },
         {
-          "name": "http://127.0.0.1:57004/art/govardhan/right.webp",
-          "type": "img",
-          "transferSize": 138878,
-          "encodedBodySize": 138578,
-          "decodedBodySize": 138578,
-          "durationMs": 3
-        },
-        {
-          "name": "http://127.0.0.1:57004/art/govardhan/back.webp",
+          "name": "http://127.0.0.1:59873/art/govardhan/back.webp",
           "type": "img",
           "transferSize": 150544,
           "encodedBodySize": 150244,
           "decodedBodySize": 150244,
-          "durationMs": 3
+          "durationMs": 41
+        },
+        {
+          "name": "http://127.0.0.1:59873/art/govardhan/right.webp",
+          "type": "img",
+          "transferSize": 138878,
+          "encodedBodySize": 138578,
+          "decodedBodySize": 138578,
+          "durationMs": 48
         }
       ]
     },
     "cross_origin_requests": [],
-    "server_bytes_total": 2781516,
+    "server_bytes_total": 2885719,
     "server_requests": [
       {
         "path": "/?world=govardhan&review=1",
         "status": 200,
-        "bytes": 8211
+        "bytes": 15500
+      },
+      {
+        "path": "/assets/index-CF-MxAAx.css",
+        "status": 200,
+        "bytes": 29843
       },
       {
         "path": "/fonts/baskervville-latin-400.woff2",
@@ -236,14 +273,34 @@
         "bytes": 18752
       },
       {
-        "path": "/assets/index-YzDfVC29.css",
+        "path": "/assets/index-b1MApi1S.js",
         "status": 200,
-        "bytes": 19391
+        "bytes": 67981
       },
       {
-        "path": "/assets/index-BFki3DMi.js",
+        "path": "/fonts/instrument-sans-latin-400.woff2",
         "status": 200,
-        "bytes": 55440
+        "bytes": 17252
+      },
+      {
+        "path": "/fonts/baskervville-italic-latin-400.woff2",
+        "status": 200,
+        "bytes": 19888
+      },
+      {
+        "path": "/fonts/instrument-sans-latin-500.woff2",
+        "status": 200,
+        "bytes": 17672
+      },
+      {
+        "path": "/fonts/instrument-sans-latin-600.woff2",
+        "status": 200,
+        "bytes": 17788
+      },
+      {
+        "path": "/assets/viewer-BHSDv2Ww.js",
+        "status": 200,
+        "bytes": 372855
       },
       {
         "path": "/art/paris/thumb.webp",
@@ -251,9 +308,9 @@
         "bytes": 58560
       },
       {
-        "path": "/assets/three.core-DRmbmpn8.js",
+        "path": "/assets/three.core-XGGSrQM6.js",
         "status": 200,
-        "bytes": 247086
+        "bytes": 248412
       },
       {
         "path": "/art/bedroom/thumb.webp",
@@ -266,19 +323,9 @@
         "bytes": 60706
       },
       {
-        "path": "/assets/viewer-yN9JC2Zc.js",
-        "status": 200,
-        "bytes": 372877
-      },
-      {
         "path": "/assets/review-CEorfTRw.js",
         "status": 200,
         "bytes": 513
-      },
-      {
-        "path": "/art/govardhan/original.jpg",
-        "status": 200,
-        "bytes": 908523
       },
       {
         "path": "/art/govardhan/thumb.webp",
@@ -286,14 +333,19 @@
         "bytes": 79800
       },
       {
-        "path": "/assets/govardhan-ChfT6Ju7.js",
+        "path": "/art/govardhan/original.jpg",
         "status": 200,
-        "bytes": 55249
+        "bytes": 908523
       },
       {
-        "path": "/assets/atelier-CWrDlIW-.js",
+        "path": "/assets/atelier-BHXr27Ex.js",
         "status": 200,
-        "bytes": 92837
+        "bytes": 92854
+      },
+      {
+        "path": "/assets/govardhan-BiBzdHtO.js",
+        "status": 200,
+        "bytes": 55249
       },
       {
         "path": "/favicon.svg",
@@ -306,9 +358,9 @@
         "bytes": 126784
       },
       {
-        "path": "/art/govardhan/surround.webp",
+        "path": "/art/govardhan/back.webp",
         "status": 200,
-        "bytes": 290426
+        "bytes": 150244
       },
       {
         "path": "/art/govardhan/right.webp",
@@ -316,9 +368,9 @@
         "bytes": 138578
       },
       {
-        "path": "/art/govardhan/back.webp",
+        "path": "/art/govardhan/surround.webp",
         "status": 200,
-        "bytes": 150244
+        "bytes": 290426
       }
     ]
   },
@@ -647,8 +699,8 @@
       }
     },
     "frames": {
-      "frames": 52,
-      "sampleSize": 51,
+      "frames": 70,
+      "sampleSize": 69,
       "fps": 60,
       "intervalMs": {
         "mean": 16.67,
@@ -657,14 +709,14 @@
         "max": 16.7
       },
       "renderCpuMs": {
-        "mean": 4.4,
-        "p50": 4.5,
-        "p95": 5.6,
-        "max": 8.5
+        "mean": 5.64,
+        "p50": 5.5,
+        "p95": 7.2,
+        "max": 9.9
       },
       "longFrames": 0
     },
-    "loadMs": 3878
+    "loadMs": 7839
   },
   "directions": {
     "front": {
@@ -884,8 +936,8 @@
           }
         },
         "frames": {
-          "frames": 71,
-          "sampleSize": 70,
+          "frames": 93,
+          "sampleSize": 92,
           "fps": 60,
           "intervalMs": {
             "mean": 16.67,
@@ -894,14 +946,14 @@
             "max": 16.7
           },
           "renderCpuMs": {
-            "mean": 4.14,
-            "p50": 3.8,
-            "p95": 5.4,
-            "max": 8.5
+            "mean": 5.57,
+            "p50": 5.3,
+            "p95": 6.9,
+            "max": 9.9
           },
           "longFrames": 0
         },
-        "loadMs": 3878
+        "loadMs": 7839
       }
     },
     "left": {
@@ -1121,24 +1173,24 @@
           }
         },
         "frames": {
-          "frames": 99,
-          "sampleSize": 98,
-          "fps": 57.6,
+          "frames": 140,
+          "sampleSize": 139,
+          "fps": 58.3,
           "intervalMs": {
-            "mean": 17.35,
+            "mean": 17.15,
             "p50": 16.7,
             "p95": 16.7,
             "max": 83.3
           },
           "renderCpuMs": {
-            "mean": 3.87,
-            "p50": 3.5,
-            "p95": 5.4,
-            "max": 8.5
+            "mean": 5.37,
+            "p50": 5.2,
+            "p95": 6.8,
+            "max": 9.9
           },
           "longFrames": 1
         },
-        "loadMs": 3878
+        "loadMs": 7839
       }
     },
     "right": {
@@ -1358,24 +1410,24 @@
           }
         },
         "frames": {
-          "frames": 125,
-          "sampleSize": 124,
-          "fps": 56.8,
+          "frames": 170,
+          "sampleSize": 169,
+          "fps": 57.3,
           "intervalMs": {
-            "mean": 17.61,
+            "mean": 17.45,
             "p50": 16.7,
             "p95": 16.7,
             "max": 83.3
           },
           "renderCpuMs": {
-            "mean": 3.71,
-            "p50": 3.4,
-            "p95": 5.3,
-            "max": 8.5
+            "mean": 5.19,
+            "p50": 5.2,
+            "p95": 6.4,
+            "max": 9.9
           },
           "longFrames": 2
         },
-        "loadMs": 3878
+        "loadMs": 7839
       }
     },
     "back": {
@@ -1595,24 +1647,24 @@
           }
         },
         "frames": {
-          "frames": 152,
-          "sampleSize": 151,
-          "fps": 56.3,
+          "frames": 199,
+          "sampleSize": 198,
+          "fps": 56.9,
           "intervalMs": {
-            "mean": 17.77,
+            "mean": 17.59,
             "p50": 16.7,
             "p95": 16.7,
             "max": 83.3
           },
           "renderCpuMs": {
-            "mean": 3.59,
-            "p50": 3.3,
-            "p95": 5.3,
-            "max": 8.5
+            "mean": 5.05,
+            "p50": 5.1,
+            "p95": 6.4,
+            "max": 9.9
           },
           "longFrames": 3
         },
-        "loadMs": 3878
+        "loadMs": 7839
       }
     },
     "up": {
@@ -1832,24 +1884,24 @@
           }
         },
         "frames": {
-          "frames": 177,
-          "sampleSize": 176,
-          "fps": 55.9,
+          "frames": 231,
+          "sampleSize": 230,
+          "fps": 56.6,
           "intervalMs": {
-            "mean": 17.9,
+            "mean": 17.68,
             "p50": 16.7,
             "p95": 16.7,
             "max": 83.3
           },
           "renderCpuMs": {
-            "mean": 3.37,
-            "p50": 3.2,
-            "p95": 5.3,
-            "max": 8.5
+            "mean": 4.92,
+            "p50": 4.9,
+            "p95": 6.2,
+            "max": 9.9
           },
           "longFrames": 4
         },
-        "loadMs": 3878
+        "loadMs": 7839
       }
     },
     "zenith": {
@@ -2069,24 +2121,24 @@
           }
         },
         "frames": {
-          "frames": 201,
-          "sampleSize": 200,
-          "fps": 55.8,
+          "frames": 269,
+          "sampleSize": 240,
+          "fps": 56.2,
           "intervalMs": {
-            "mean": 17.92,
+            "mean": 17.78,
             "p50": 16.7,
-            "p95": 16.8,
+            "p95": 16.7,
             "max": 83.3
           },
           "renderCpuMs": {
-            "mean": 3.21,
-            "p50": 3.1,
-            "p95": 5.3,
-            "max": 8.5
+            "mean": 4.65,
+            "p50": 4.5,
+            "p95": 5.9,
+            "max": 6.6
           },
           "longFrames": 4
         },
-        "loadMs": 3878
+        "loadMs": 7839
       }
     },
     "upper-connection": {
@@ -2306,24 +2358,24 @@
           }
         },
         "frames": {
-          "frames": 235,
-          "sampleSize": 234,
-          "fps": 55.9,
+          "frames": 313,
+          "sampleSize": 240,
+          "fps": 55.8,
           "intervalMs": {
-            "mean": 17.88,
+            "mean": 17.92,
             "p50": 16.7,
             "p95": 16.8,
             "max": 83.3
           },
           "renderCpuMs": {
-            "mean": 3.3,
-            "p50": 3.2,
-            "p95": 5.3,
-            "max": 8.5
+            "mean": 4.44,
+            "p50": 4.3,
+            "p95": 5.6,
+            "max": 6.4
           },
           "longFrames": 4
         },
-        "loadMs": 3878
+        "loadMs": 7839
       }
     }
   },
@@ -2538,38 +2590,38 @@
     "note": "frame_error compares frameUv (start.aspect frame) with the measured painting uv. Numbers only; composition is judged by looking at compare-front.jpg."
   },
   "frames_directions_viewer": {
-    "frames": 255,
+    "frames": 325,
     "sampleSize": 240,
-    "fps": 55.6,
+    "fps": 55.2,
     "intervalMs": {
-      "mean": 17.99,
+      "mean": 18.12,
       "p50": 16.7,
       "p95": 16.8,
       "max": 83.3
     },
     "renderCpuMs": {
-      "mean": 3.33,
-      "p50": 3.2,
-      "p95": 5.3,
+      "mean": 4.38,
+      "p50": 4.2,
+      "p95": 5.6,
       "max": 6.2
     },
     "longFrames": 5
   },
   "compare_front": {
-    "file": "/private/tmp/painting-worlds-45/releases/0e275e9e25/captures/govardhan/capture/compare-front.jpg",
+    "file": "/private/tmp/painting-worlds-45/releases/f4ca983cc1/captures/govardhan/capture/compare-front.jpg",
     "size": [
       1414,
       1066
     ],
     "original_aspect": 0.67879,
     "render_aspect": 0.67909,
-    "original_caption": ", \"Krishna Holds Up Mount Govardhan to Shelter the Villagers of Braj\", Folio from a Harivamsa (The Legend of Hari (Krishna)) (ca. 1590–95). The Metropolitan Museum of Art, 28.63.1."
+    "original_caption": "Mughal court workshop (artist unrecorded), \"Krishna Holds Up Mount Govardhan to Shelter the Villagers of Braj\", Folio from a Harivamsa (The Legend of Hari (Krishna)) (ca. 1590–95). The Metropolitan Museum of Art, 28.63.1."
   },
   "walk_video": {
     "file": "walks.mp4",
-    "start_s": 4.47,
-    "duration_s": 18.12,
-    "bytes": 2063795,
+    "start_s": 5.76,
+    "duration_s": 39.22,
+    "bytes": 3632627,
     "codec": "h264 (libx264 crf 27), no audio",
     "source": "Playwright screencast recording (about 25 fps); use capture.json for frame timings",
     "frame_check": {
@@ -2586,13 +2638,13 @@
       "rejected": false,
       "status": "ok",
       "times_s": [
-        1.45,
-        3.99,
-        6.52,
-        9.06,
-        11.6,
+        3.14,
+        8.63,
         14.13,
-        16.67
+        19.62,
+        25.11,
+        30.61,
+        36.1
       ]
     }
   },
@@ -2653,22 +2705,22 @@
             747,
             1100
           ],
-          "bytes": 196005,
+          "bytes": 192542,
           "source": "webgl canvas",
           "overlays_in_image": false,
           "aspect_error_vs_painting": 0.00045,
           "pose": {
             "position": [
-              -0.3095,
-              1.7798,
-              -4.76
+              -0.3005,
+              1.8038,
+              -4.8928
             ],
-            "yaw": -7.647,
-            "pitch": 15.141,
+            "yaw": -7.759,
+            "pitch": 15.125,
             "fov": 44,
             "eyeHeight": 1.6,
             "ground": {
-              "y": 0.1798,
+              "y": 0.2038,
               "canStand": true
             }
           },
@@ -2681,12 +2733,12 @@
                 -9.3
               ],
               "uv": [
-                0.4618,
-                0.4285
+                0.4607,
+                0.423
               ],
               "frameUv": [
-                0.4618,
-                0.4285
+                0.4607,
+                0.423
               ],
               "inFront": true,
               "onCanvas": true
@@ -2699,12 +2751,12 @@
                 -9.3
               ],
               "uv": [
-                0.5083,
-                0.3116
+                0.5085,
+                0.303
               ],
               "frameUv": [
-                0.5083,
-                0.3116
+                0.5085,
+                0.303
               ],
               "inFront": true,
               "onCanvas": true
@@ -2717,12 +2769,12 @@
                 -16
               ],
               "uv": [
-                0.4702,
-                -0.15
+                0.4681,
+                -0.158
               ],
               "frameUv": [
-                0.4702,
-                -0.15
+                0.4681,
+                -0.158
               ],
               "inFront": true,
               "onCanvas": false
@@ -2735,12 +2787,12 @@
                 -7
               ],
               "uv": [
-                0.8394,
-                1.3455
+                0.8677,
+                1.3975
               ],
               "frameUv": [
-                0.8396,
-                1.3455
+                0.8679,
+                1.3975
               ],
               "inFront": true,
               "onCanvas": false
@@ -2753,12 +2805,12 @@
                 -7.8
               ],
               "uv": [
-                0.9389,
-                0.9642
+                0.9612,
+                0.9806
               ],
               "frameUv": [
-                0.9391,
-                0.9642
+                0.9614,
+                0.9806
               ],
               "inFront": true,
               "onCanvas": true
@@ -2771,18 +2823,18 @@
           "step": 0,
           "what": "walk to (-0.5, -2.4) by W holds and stage-drag turns",
           "position": [
-            -0.4773,
+            -0.4864,
             1.6,
-            -2.2909
+            -2.3345
           ],
           "yaw": 11.768,
           "pitch": 15.362,
           "can_stand": true,
-          "moved_m": 2.34,
+          "moved_m": 2.385,
           "expected_m": null,
           "ratio": null,
           "obstructed": false,
-          "path_m": 2.34,
+          "path_m": 2.385,
           "w_holds": 2,
           "overshoots": 0,
           "turn_drags": 1,
@@ -2792,33 +2844,33 @@
           "step": 1,
           "what": "walk to (-0.3, -4.9) by W holds and stage-drag turns",
           "position": [
-            -0.3095,
-            1.7555,
-            -4.76
+            -0.3005,
+            1.7962,
+            -4.8928
           ],
-          "yaw": -3.887,
+          "yaw": -4.155,
           "pitch": 15.362,
           "can_stand": true,
-          "moved_m": 2.475,
+          "moved_m": 2.565,
           "expected_m": null,
           "ratio": null,
           "obstructed": false,
-          "path_m": 2.475,
+          "path_m": 2.565,
           "w_holds": 2,
           "overshoots": 0,
           "turn_drags": 1,
-          "drag_px": 69.6
+          "drag_px": 70.8
         },
         {
           "step": 2,
           "what": "face (0.3, 3, -9.3) by mouse drag",
           "position": [
-            -0.3095,
-            1.7798,
-            -4.76
+            -0.3005,
+            1.8038,
+            -4.8928
           ],
-          "yaw": -7.647,
-          "pitch": 15.141,
+          "yaw": -7.759,
+          "pitch": 15.125,
           "can_stand": true,
           "moved_m": 0.0,
           "expected_m": null,
@@ -2827,50 +2879,50 @@
         }
       ],
       "obstructions": [],
-      "walk_seconds_wall": 6.44,
+      "walk_seconds_wall": 6.5,
       "end_pose": {
         "position": [
-          -0.3095,
-          1.7798,
-          -4.76
+          -0.3005,
+          1.8038,
+          -4.8928
         ],
-        "yaw": -7.647,
-        "pitch": 15.141,
+        "yaw": -7.759,
+        "pitch": 15.125,
         "fov": 44,
         "eyeHeight": 1.6,
         "ground": {
-          "y": 0.1798,
+          "y": 0.2038,
           "canStand": true
         }
       },
-      "straight_line_m": 4.77,
-      "path_length_m": 4.815,
+      "straight_line_m": 4.902,
+      "path_length_m": 4.95,
       "frames_raf": {
-        "frames": 384,
-        "mean_ms": 16.8,
-        "fps": 59.5,
+        "frames": 388,
+        "mean_ms": 16.92,
+        "fps": 59.1,
         "p50_ms": 16.7,
         "p95_ms": 16.7,
         "p99_ms": 16.8,
-        "max_ms": 66.7,
+        "max_ms": 83.3,
         "over_50ms": 1,
         "over_100ms": 0
       },
       "frames_viewer": {
-        "frames": 480,
+        "frames": 491,
         "sampleSize": 240,
-        "fps": 59.3,
+        "fps": 58.5,
         "intervalMs": {
-          "mean": 16.87,
+          "mean": 17.08,
           "p50": 16.7,
           "p95": 16.8,
-          "max": 66.7
+          "max": 83.3
         },
         "renderCpuMs": {
-          "mean": 4.43,
-          "p50": 4.8,
-          "p95": 6.9,
-          "max": 9.3
+          "mean": 5.01,
+          "p50": 5,
+          "p95": 5.7,
+          "max": 6.6
         },
         "longFrames": 1
       },
@@ -2880,7 +2932,7 @@
           747,
           1100
         ],
-        "bytes": 196005,
+        "bytes": 192542,
         "source": "webgl canvas",
         "overlays_in_image": false,
         "aspect_error_vs_painting": 0.00045
@@ -2894,12 +2946,12 @@
             -9.3
           ],
           "uv": [
-            0.4618,
-            0.4285
+            0.4607,
+            0.423
           ],
           "frameUv": [
-            0.4618,
-            0.4285
+            0.4607,
+            0.423
           ],
           "inFront": true,
           "onCanvas": true
@@ -2912,12 +2964,12 @@
             -9.3
           ],
           "uv": [
-            0.5083,
-            0.3116
+            0.5085,
+            0.303
           ],
           "frameUv": [
-            0.5083,
-            0.3116
+            0.5085,
+            0.303
           ],
           "inFront": true,
           "onCanvas": true
@@ -2930,12 +2982,12 @@
             -16
           ],
           "uv": [
-            0.4702,
-            -0.15
+            0.4681,
+            -0.158
           ],
           "frameUv": [
-            0.4702,
-            -0.15
+            0.4681,
+            -0.158
           ],
           "inFront": true,
           "onCanvas": false
@@ -2948,12 +3000,12 @@
             -7
           ],
           "uv": [
-            0.8394,
-            1.3455
+            0.8677,
+            1.3975
           ],
           "frameUv": [
-            0.8396,
-            1.3455
+            0.8679,
+            1.3975
           ],
           "inFront": true,
           "onCanvas": false
@@ -2966,12 +3018,12 @@
             -7.8
           ],
           "uv": [
-            0.9389,
-            0.9642
+            0.9612,
+            0.9806
           ],
           "frameUv": [
-            0.9391,
-            0.9642
+            0.9614,
+            0.9806
           ],
           "inFront": true,
           "onCanvas": true
@@ -2984,15 +3036,15 @@
         ],
         "radius": 0.6,
         "measured_xz": [
-          -0.3095,
-          -4.76
+          -0.3005,
+          -4.8928
         ],
-        "distance_m": 0.14,
+        "distance_m": 0.007,
         "inside": true
       },
       "video_window_s": [
-        4.77,
-        12.21
+        6.06,
+        14.11
       ]
     },
     {
@@ -3063,18 +3115,18 @@
             747,
             1100
           ],
-          "bytes": 163066,
+          "bytes": 163054,
           "source": "webgl canvas",
           "overlays_in_image": false,
           "aspect_error_vs_painting": 0.00045,
           "pose": {
             "position": [
-              4.5467,
+              4.5546,
               2.7,
-              4.7594
+              4.8089
             ],
-            "yaw": 63.524,
-            "pitch": -0.0,
+            "yaw": 63.233,
+            "pitch": 0,
             "fov": 44,
             "eyeHeight": 1.6,
             "ground": {
@@ -3091,12 +3143,12 @@
                 -9.3
               ],
               "uv": [
-                2.4095,
-                0.4265
+                2.392,
+                0.4271
               ],
               "frameUv": [
-                2.4104,
-                0.4265
+                2.3929,
+                0.4271
               ],
               "inFront": true,
               "onCanvas": false
@@ -3109,12 +3161,12 @@
                 -9.3
               ],
               "uv": [
-                2.4407,
-                0.3644
+                2.4228,
+                0.3655
               ],
               "frameUv": [
-                2.4416,
-                0.3644
+                2.4237,
+                0.3655
               ],
               "inFront": true,
               "onCanvas": false
@@ -3127,12 +3179,12 @@
                 -16
               ],
               "uv": [
-                2.9863,
-                -0.4513
+                2.9601,
+                -0.4426
               ],
               "frameUv": [
-                2.9874,
-                -0.4513
+                2.9612,
+                -0.4426
               ],
               "inFront": true,
               "onCanvas": false
@@ -3145,12 +3197,12 @@
                 -7
               ],
               "uv": [
-                2.2582,
-                0.7377
+                2.243,
+                0.7358
               ],
               "frameUv": [
-                2.259,
-                0.7377
+                2.2438,
+                0.7358
               ],
               "inFront": true,
               "onCanvas": false
@@ -3163,12 +3215,12 @@
                 -7.8
               ],
               "uv": [
-                2.4545,
-                0.669
+                2.4366,
+                0.6676
               ],
               "frameUv": [
-                2.4554,
-                0.669
+                2.4375,
+                0.6676
               ],
               "inFront": true,
               "onCanvas": false
@@ -3181,60 +3233,60 @@
           "step": 0,
           "what": "walk to (1.3, 2.1) by W holds and stage-drag turns",
           "position": [
-            1.2673,
+            1.3031,
             1.6,
-            2.0207
+            2.1045
           ],
-          "yaw": -147.906,
+          "yaw": 35.11,
           "pitch": 15.362,
           "can_stand": true,
-          "moved_m": 2.385,
+          "moved_m": 2.475,
           "expected_m": null,
           "ratio": null,
           "obstructed": false,
-          "path_m": 2.385,
+          "path_m": 3.015,
           "w_holds": 2,
-          "overshoots": 0,
-          "turn_drags": 1,
-          "drag_px": 657.4
+          "overshoots": 1,
+          "turn_drags": 3,
+          "drag_px": 1444.0
         },
         {
           "step": 1,
           "what": "walk to (2.5, 3.1) by W holds and stage-drag turns",
           "position": [
-            2.4185,
+            2.4443,
             1.6,
-            3.0286
+            3.0537
           ],
-          "yaw": -131.204,
+          "yaw": -129.752,
           "pitch": 15.362,
           "can_stand": true,
-          "moved_m": 1.53,
+          "moved_m": 1.484,
           "expected_m": null,
           "ratio": null,
           "obstructed": false,
-          "path_m": 1.53,
+          "path_m": 1.484,
           "w_holds": 2,
           "overshoots": 0,
-          "turn_drags": 1,
-          "drag_px": 74.2
+          "turn_drags": 2,
+          "drag_px": 732.8
         },
         {
           "step": 2,
           "what": "walk to (3.5, 4) by W holds and stage-drag turns",
           "position": [
-            3.4002,
-            2.1176,
-            3.8882
+            3.4823,
+            2.1256,
+            3.917
           ],
-          "yaw": -131.204,
+          "yaw": -129.752,
           "pitch": 15.362,
           "can_stand": true,
-          "moved_m": 1.305,
+          "moved_m": 1.35,
           "expected_m": null,
           "ratio": null,
           "obstructed": false,
-          "path_m": 1.305,
+          "path_m": 1.35,
           "w_holds": 2,
           "overshoots": 0,
           "turn_drags": 0,
@@ -3244,33 +3296,33 @@
           "step": 3,
           "what": "walk to (4.6, 4.8) by W holds and stage-drag turns",
           "position": [
-            4.5467,
-            2.699,
-            4.7594
+            4.5546,
+            2.6996,
+            4.8089
           ],
-          "yaw": -127.233,
+          "yaw": -129.752,
           "pitch": 15.362,
           "can_stand": true,
-          "moved_m": 1.44,
+          "moved_m": 1.395,
           "expected_m": null,
           "ratio": null,
           "obstructed": false,
-          "path_m": 1.44,
+          "path_m": 1.395,
           "w_holds": 2,
           "overshoots": 0,
-          "turn_drags": 1,
-          "drag_px": 17.6
+          "turn_drags": 0,
+          "drag_px": 0.0
         },
         {
           "step": 4,
           "what": "face (-2.6, 2.7, 1.2) by mouse drag",
           "position": [
-            4.5467,
+            4.5546,
             2.7,
-            4.7594
+            4.8089
           ],
-          "yaw": 63.524,
-          "pitch": -0.0,
+          "yaw": 63.233,
+          "pitch": 0,
           "can_stand": true,
           "moved_m": 0.0,
           "expected_m": null,
@@ -3279,14 +3331,14 @@
         }
       ],
       "obstructions": [],
-      "walk_seconds_wall": 8.92,
+      "walk_seconds_wall": 29.08,
       "end_pose": {
         "position": [
-          4.5467,
+          4.5546,
           2.7,
-          4.7594
+          4.8089
         ],
-        "yaw": 63.524,
+        "yaw": 63.233,
         "pitch": 0,
         "fov": 44,
         "eyeHeight": 1.6,
@@ -3295,34 +3347,34 @@
           "canStand": true
         }
       },
-      "straight_line_m": 6.582,
-      "path_length_m": 6.66,
+      "straight_line_m": 6.623,
+      "path_length_m": 7.244,
       "frames_raf": {
-        "frames": 532,
-        "mean_ms": 16.76,
-        "fps": 59.7,
+        "frames": 1743,
+        "mean_ms": 16.7,
+        "fps": 59.9,
         "p50_ms": 16.7,
         "p95_ms": 16.8,
         "p99_ms": 16.8,
-        "max_ms": 66.7,
+        "max_ms": 83.4,
         "over_50ms": 1,
         "over_100ms": 0
       },
       "frames_viewer": {
-        "frames": 1067,
+        "frames": 2327,
         "sampleSize": 240,
-        "fps": 59.3,
+        "fps": 59,
         "intervalMs": {
-          "mean": 16.87,
+          "mean": 16.94,
           "p50": 16.7,
           "p95": 16.8,
-          "max": 66.7
+          "max": 83.4
         },
         "renderCpuMs": {
-          "mean": 2.79,
-          "p50": 2.7,
-          "p95": 3.7,
-          "max": 4.4
+          "mean": 4.8,
+          "p50": 4.8,
+          "p95": 5.9,
+          "max": 6.9
         },
         "longFrames": 1
       },
@@ -3332,7 +3384,7 @@
           747,
           1100
         ],
-        "bytes": 163066,
+        "bytes": 163054,
         "source": "webgl canvas",
         "overlays_in_image": false,
         "aspect_error_vs_painting": 0.00045
@@ -3346,12 +3398,12 @@
             -9.3
           ],
           "uv": [
-            2.4095,
-            0.4265
+            2.392,
+            0.4271
           ],
           "frameUv": [
-            2.4104,
-            0.4265
+            2.3929,
+            0.4271
           ],
           "inFront": true,
           "onCanvas": false
@@ -3364,12 +3416,12 @@
             -9.3
           ],
           "uv": [
-            2.4407,
-            0.3644
+            2.4228,
+            0.3655
           ],
           "frameUv": [
-            2.4416,
-            0.3644
+            2.4237,
+            0.3655
           ],
           "inFront": true,
           "onCanvas": false
@@ -3382,12 +3434,12 @@
             -16
           ],
           "uv": [
-            2.9863,
-            -0.4513
+            2.9601,
+            -0.4426
           ],
           "frameUv": [
-            2.9874,
-            -0.4513
+            2.9612,
+            -0.4426
           ],
           "inFront": true,
           "onCanvas": false
@@ -3400,12 +3452,12 @@
             -7
           ],
           "uv": [
-            2.2582,
-            0.7377
+            2.243,
+            0.7358
           ],
           "frameUv": [
-            2.259,
-            0.7377
+            2.2438,
+            0.7358
           ],
           "inFront": true,
           "onCanvas": false
@@ -3418,12 +3470,12 @@
             -7.8
           ],
           "uv": [
-            2.4545,
-            0.669
+            2.4366,
+            0.6676
           ],
           "frameUv": [
-            2.4554,
-            0.669
+            2.4375,
+            0.6676
           ],
           "inFront": true,
           "onCanvas": false
@@ -3436,15 +3488,15 @@
         ],
         "radius": 0.6,
         "measured_xz": [
-          4.5467,
-          4.7594
+          4.5546,
+          4.8089
         ],
-        "distance_m": 0.067,
+        "distance_m": 0.046,
         "inside": true
       },
       "video_window_s": [
-        12.21,
-        22.09
+        14.11,
+        44.48
       ]
     }
   ],
@@ -3453,12 +3505,12 @@
     "min_endpoint_separation_m": 0.3,
     "floors_note": "defaults are the upstream validator floors (0.3 m); small rooms are not asked for more",
     "endpoint_gap_m": {
-      "route-1/route-2": 10.726
+      "route-1/route-2": 10.886
     }
   },
   "public_desktop": {
     "label": "real public page, desktop Chrome, 1440x900 CSS, mouse and keyboard",
-    "url": "http://127.0.0.1:57004/?world=govardhan",
+    "url": "http://127.0.0.1:59873/?world=govardhan",
     "viewport": [
       1440,
       900
@@ -3480,7 +3532,7 @@
           1440,
           900
         ],
-        "bytes": 227688,
+        "bytes": 219224,
         "source": "page screenshot",
         "note": "After real key holds W 900 ms and E 500 ms"
       },
@@ -3490,7 +3542,7 @@
           1440,
           900
         ],
-        "bytes": 117656,
+        "bytes": 117697,
         "source": "page screenshot",
         "note": "Compare dialog opened with the mouse"
       },
@@ -3500,7 +3552,7 @@
           1440,
           900
         ],
-        "bytes": 140194,
+        "bytes": 140285,
         "source": "page screenshot",
         "note": "Original inspector opened with the mouse"
       },
@@ -3530,7 +3582,7 @@
       "title": "Krishna Lifts Mount Govardhan"
     },
     "difference_from_initial": {
-      "walked": 28.28,
+      "walked": 25.56,
       "reset": 0.03
     },
     "has_touch_class_after_mouse_use": false
@@ -3541,7 +3593,7 @@
       "real_device": false,
       "method": "Desktop chrome with Playwright device emulation: 390x844 CSS viewport, DPR 3, touch, mobile user agent (Pixel 7 string). Touch via CDP Input.dispatchTouchEvent."
     },
-    "url": "http://127.0.0.1:57004/?world=govardhan",
+    "url": "http://127.0.0.1:59873/?world=govardhan",
     "shots": {
       "initial": {
         "file": "mobile-emulated-initial.jpg",
@@ -3559,7 +3611,7 @@
           1170,
           2532
         ],
-        "bytes": 380381,
+        "bytes": 383585,
         "source": "page screenshot",
         "note": "After holding the touch pad at [-0.173, -0.832] of travel for 528 ms"
       },
@@ -3569,7 +3621,7 @@
           1170,
           2532
         ],
-        "bytes": 309023,
+        "bytes": 308861,
         "source": "page screenshot",
         "note": "After a one-finger touch drag of (-140, +0) CSS px on the stage"
       },
@@ -3579,7 +3631,7 @@
           1170,
           2532
         ],
-        "bytes": 393555,
+        "bytes": 341050,
         "source": "page screenshot",
         "note": "Pad held with one finger while a second finger drags the opposite way"
       },
@@ -3589,7 +3641,7 @@
           1170,
           2532
         ],
-        "bytes": 370960,
+        "bytes": 371018,
         "source": "page screenshot",
         "note": "Compare dialog opened by tapping Compare"
       },
@@ -3599,7 +3651,7 @@
           1170,
           2532
         ],
-        "bytes": 528524,
+        "bytes": 528738,
         "source": "page screenshot",
         "note": "Original inspector opened by tapping the original thumbnail"
       },
@@ -3609,7 +3661,7 @@
           1170,
           2532
         ],
-        "bytes": 375752,
+        "bytes": 375757,
         "source": "page screenshot",
         "note": "After tapping Reset"
       }
@@ -3680,21 +3732,21 @@
     "touch_frames": {
       "label": "desktop Chrome touch emulation (CDP touch events), not a real device",
       "method": "passive touch listeners + requestAnimationFrame; only intervals with a contact down at both ends",
-      "frames_total": 483,
-      "sample_count": 211,
-      "active_seconds": 3.52,
-      "mean_fps": 60.0,
-      "mean_ms": 16.67,
+      "frames_total": 1024,
+      "sample_count": 552,
+      "active_seconds": 11.75,
+      "mean_fps": 47.0,
+      "mean_ms": 21.29,
       "p50_ms": 16.7,
-      "p95_ms": 16.7
+      "p95_ms": 33.4
     },
     "two_touch_proof": {
       "method": "passive touch + pointer listeners in the page; every animation frame stamped with the number of live contacts",
       "max_contacts_whole_run": 2,
       "pointerdowns_whole_run": 9,
       "window": "together",
-      "frames_in_window": 67,
-      "frames_with_two_contacts": 64,
+      "frames_in_window": 169,
+      "frames_with_two_contacts": 162,
       "max_contacts_in_window": 2,
       "distinct_pointer_ids": [
         4,
@@ -3710,17 +3762,17 @@
       "genuine_two_touch": true
     },
     "difference_from_initial": {
-      "joystick": 18.75,
-      "drag": 21.64,
-      "together": 22.09,
+      "joystick": 20.22,
+      "drag": 21.53,
+      "together": 20.39,
       "reset": 0.16
     },
     "difference_note": "Mean absolute grey difference (0-255) against the initial screenshot; raw numbers, not a pass/fail threshold.",
     "video": {
       "file": "mobile.mp4",
-      "start_s": 4.06,
-      "duration_s": 8.31,
-      "bytes": 587330,
+      "start_s": 8.58,
+      "duration_s": 23.02,
+      "bytes": 1051591,
       "codec": "h264 (libx264 crf 27), no audio",
       "source": "Playwright screencast recording (about 25 fps); use capture.json for frame timings",
       "frame_check": {
@@ -3737,20 +3789,20 @@
         "rejected": false,
         "status": "ok",
         "times_s": [
-          0.66,
-          1.82,
-          2.98,
-          4.14,
-          5.3,
-          6.46,
-          7.62
+          1.84,
+          5.06,
+          8.28,
+          11.5,
+          14.72,
+          17.94,
+          21.16
         ]
       }
     }
   },
   "mobile_readings": {
     "label": "phone emulation on the diagnostic page; camera read after each real touch gesture",
-    "url": "http://127.0.0.1:57004/?world=govardhan&review=1&joystick=1",
+    "url": "http://127.0.0.1:59873/?world=govardhan&review=1&joystick=1",
     "stage_box_css": {
       "x": 0,
       "y": 0,
@@ -3774,8 +3826,8 @@
       "max_contacts_whole_run": 2,
       "pointerdowns_whole_run": 4,
       "window": "together",
-      "frames_in_window": 100,
-      "frames_with_two_contacts": 96,
+      "frames_in_window": 116,
+      "frames_with_two_contacts": 112,
       "max_contacts_in_window": 2,
       "distinct_pointer_ids": [
         4,
@@ -3808,9 +3860,9 @@
       },
       "joystick": {
         "position": [
-          -0.3585,
+          -0.4274,
           1.6,
-          -1.7242
+          -2.0554
         ],
         "yaw": 0,
         "pitch": 15.362,
@@ -3824,9 +3876,9 @@
       },
       "drag": {
         "position": [
-          -0.3585,
+          -0.4274,
           1.6,
-          -1.7242
+          -2.0554
         ],
         "yaw": -50.4,
         "pitch": 15.362,
@@ -3840,30 +3892,30 @@
       },
       "together": {
         "position": [
-          -1.1445,
-          1.765,
-          -4.6834
+          -1.2838,
+          1.8804,
+          -5.4138
         ],
         "yaw": -0.0,
         "pitch": 15.362,
         "fov": 61.378,
         "eyeHeight": 1.6,
         "ground": {
-          "y": 0.1656,
+          "y": 0.2806,
           "canStand": true
         },
         "note": "Pad held with one finger while a second finger drags the opposite way"
       }
     },
     "effects": {
-      "joystick_moved_m": 1.761,
+      "joystick_moved_m": 2.099,
       "drag_turned_deg": 50.4,
-      "together_moved_m": 3.062,
+      "together_moved_m": 3.466,
       "together_turned_deg": 50.4
     },
     "status": "done"
   },
-  "finished": "2026-12-11T08:05:33+00:00",
+  "finished": "2026-12-11T08:24:44+00:00",
   "status": "complete",
   "browser_errors": [],
   "failures": [],
@@ -3896,5 +3948,5 @@
     "route-2.jpg",
     "walks.mp4"
   ],
-  "total_output_bytes": 8626417
+  "total_output_bytes": 10595111
 }

@@ -3,7 +3,7 @@
   "worlds": [
     {
       "id": "govardhan",
-      "revision": "0e275e9",
+      "revision": "f4ca983",
       "status": "needs-work",
       "sky_mode": "canopy",
       "issues": [
@@ -158,9 +158,9 @@
             0
           ],
           "end": [
-            -0.3095,
-            1.7798,
-            -4.76
+            -0.3005,
+            1.8038,
+            -4.8928
           ],
           "file": "capture/route-1.jpg",
           "inspected": false,
@@ -176,9 +176,9 @@
             0
           ],
           "end": [
-            4.5467,
+            4.5546,
             2.7,
-            4.7594
+            4.8089
           ],
           "file": "capture/route-2.jpg",
           "inspected": false,

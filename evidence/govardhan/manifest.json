@@ -2,7 +2,7 @@
   "worlds": [
     {
       "id": "govardhan",
-      "revision": "0e275e9e25b26d8c392129fe18ea1693c09f7f02",
+      "revision": "f4ca983cc1d3d143f1d9fbaca495b2bf65850ef1",
       "status": "passed",
       "sky_mode": "canopy",
       "issues": [],
@@ -171,9 +171,9 @@
             0
           ],
           "end": [
-            -0.3095,
-            1.7798,
-            -4.76
+            -0.3005,
+            1.8038,
+            -4.8928
           ],
           "file": "capture/route-1.jpg",
           "inspected": true,
@@ -189,9 +189,9 @@
             0
           ],
           "end": [
-            4.5467,
+            4.5546,
             2.7,
-            4.7594
+            4.8089
           ],
           "file": "capture/route-2.jpg",
           "inspected": true,
@@ -218,11 +218,11 @@
         },
         "runtime": {
           "passed": true,
-          "note": "Finite geometry: 165 geometries (1452 drawable, 251 materials), no invalid or non-finite transforms, 817 standable samples within 8 m, start standable. route-1 ended 0.14 m from its target after 4.77 m (path 4.82 m), route-2 ended 0.07 m from its target after 6.58 m (path 6.66 m). Frame rate on the walks: 60 fps; 60 fps; long frames [1, 1]. No browser errors and no capture failures; 64 of 67 frames in the together window held two touch contacts (pointer ids [4, 5], touch)."
+          "note": "Finite geometry: 165 geometries (1452 drawable, 251 materials), no invalid or non-finite transforms, 817 standable samples within 8 m, start standable. route-1 ended 0.01 m from its target after 4.90 m (path 4.95 m), route-2 ended 0.05 m from its target after 6.62 m (path 7.24 m). Frame rate on the walks: 59 fps; 60 fps; long frames [1, 1]. No browser errors and no capture failures; 162 of 169 frames in the together window held two touch contacts (pointer ids [4, 5], touch)."
         },
         "mobile": {
           "passed": true,
-          "note": "The tall source composition fits the phone well. Walking brings the supporting hand towards the viewer, and turning uncovers the pink roof, open landscape and cattle. Comparison and reset restore the full folio. The recorded touches changed the view (mean grey difference from the initial shot: joystick 18.75, drag 21.64, together 22.09, reset 0.16), and 64 of 67 frames in the together window held two touch contacts (pointer ids [4, 5], touch).",
+          "note": "The tall source composition fits the phone well. Walking brings the supporting hand towards the viewer, and turning uncovers the pink roof, open landscape and cattle. Comparison and reset restore the full folio. The recorded touches changed the view (mean grey difference from the initial shot: joystick 20.22, drag 21.53, together 20.39, reset 0.16), and 162 of 169 frames in the together window held two touch contacts (pointer ids [4, 5], touch).",
           "file": "capture/mobile-emulated-initial.jpg",
           "viewport": [
             390,
