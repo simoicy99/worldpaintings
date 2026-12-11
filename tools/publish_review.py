@@ -16,6 +16,7 @@ import argparse
 import hashlib
 import html
 import json
+import math
 import mmap
 import os
 import re
@@ -142,9 +143,56 @@ def clock(s: float) -> str:
     return f"{s // 60}:{s % 60:02d}"
 
 
-def pretty(route_id: str) -> str:
-    name = re.sub(r"^route-\d+-?", "", route_id).replace("-", " ").strip()
-    return (name[:1].upper() + name[1:]) if name else route_id
+def mp4_duration(path: Path):
+    """Movie duration in seconds from the mvhd box, or None if unreadable."""
+    import struct
+    with open(path, "rb") as f, mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ) as mm:
+        i = mm.find(b"mvhd")
+        if i < 0:
+            return None
+        try:
+            if mm[i + 4] == 1:
+                ts, dur = struct.unpack(">IQ", mm[i + 24:i + 36])
+            else:
+                ts, dur = struct.unpack(">II", mm[i + 16:i + 24])
+        except (struct.error, IndexError):
+            return None
+    return dur / ts if ts else None
+
+
+def _num(x, what):
+    if isinstance(x, bool) or not isinstance(x, (int, float)) or not math.isfinite(x):
+        raise Fail(f"{what}: {x!r} is not a finite number")
+    return float(x)
+
+
+def trim_window(win, trim_start, duration, what):
+    """video_window_s is on the raw screencast clock; walks.mp4 begins at trim_start.
+
+    Returns the (start, end) to use as #t= on the trimmed file, in seconds,
+    rounded to 10 ms. Rounding slop of 50 ms before 0 and 250 ms past the end
+    is clamped; anything else outside the trimmed movie is rejected."""
+    if not isinstance(win, (list, tuple)) or len(win) != 2:
+        raise Fail(f"{what}: video_window_s {win!r} is not [start, end]")
+    a = _num(win[0], what) - trim_start
+    b = _num(win[1], what) - trim_start
+    if -0.05 <= a < 0:
+        a = 0.0
+    if duration < b <= duration + 0.25:
+        b = duration
+    if a < 0 or a >= duration or b > duration or b - a < 0.1:
+        raise Fail(f"{what}: window {win!r} minus trim {trim_start:g}s is {a:.2f}-{b:.2f}s, "
+                   f"outside or empty in a {duration:.2f}s video")
+    return round(a, 2), min(round(b, 2), math.floor(duration * 100) / 100)
+
+
+def route_name(route: dict, plan_routes: dict, n: int) -> str:
+    rid = str(route.get("id", ""))
+    name = re.sub(r"^route-\d+-?", "", rid)
+    if not name:  # bare 'route-1': use the as-built plan target
+        name = str((plan_routes.get(rid) or {}).get("target") or "")
+    name = name.replace("-", " ").strip()
+    return (name[:1].upper() + name[1:]) if name else f"Walk {n}"
 
 
 def plan_world(evidence: Path, refs: Path, world: str) -> dict:
@@ -206,20 +254,34 @@ def plan_world(evidence: Path, refs: Path, world: str) -> dict:
     routes = cap.get("routes") or []
     if len(routes) < 2:
         raise Fail(f"{world}: capture records {len(routes)} routes, two walks required")
-    dur_end = float(wv.get("start_s", 0)) + float(wv.get("duration_s", 0)) + 0.5
+    trim = _num(wv.get("start_s"), f"{world} walk_video.start_s")
+    if trim < 0:
+        raise Fail(f"{world}: walk_video.start_s is negative")
+    rec_dur = _num(wv.get("duration_s"), f"{world} walk_video.duration_s")
+    real_dur = mp4_duration(copies[-1][0])
+    if real_dur is not None and abs(real_dur - rec_dur) > 1.0:
+        raise Fail(f"{world}: walks.mp4 is {real_dur:.2f}s, capture recorded {rec_dur:.2f}s")
+    duration = real_dur if real_dur is not None else rec_dur
+    plan_routes = {}
+    pf = cap.get("plan_file")
+    if isinstance(pf, str):
+        pp = (REPO / pf).resolve()
+        if REPO in pp.parents and pp.is_file():
+            try:
+                plan_routes = {r.get("id"): r for r in load_json(pp).get("routes", []) if isinstance(r, dict)}
+            except Fail:
+                pass
     walks = []
     for i, r in enumerate(routes[:2], 1):
-        win = r.get("video_window_s")
-        if (not isinstance(win, list) or len(win) != 2
-                or not all(isinstance(x, (int, float)) for x in win)
-                or not 0 <= win[0] < win[1] <= dur_end):
-            raise Fail(f"{world}: route {r.get('id')!r} has bad video_window_s {win!r}")
+        a, b = trim_window(r.get("video_window_s"), trim, duration, f"{world} route {r.get('id')!r}")
+        if walks and a < walks[-1]["end"] - 0.05:
+            raise Fail(f"{world}: route windows overlap ({walks[-1]['end']} then {a})")
         ep = r.get("endpoint") or {}
         if not ep.get("file"):
             raise Fail(f"{world}: route {r.get('id')!r} has no endpoint image")
         name = f"route-{i}-end.jpg"
         add(cap_dir, ep["file"], name, f"route {i} endpoint", ep.get("bytes"))
-        walks.append({"name": pretty(str(r.get("id", f"walk {i}"))), "start": win[0], "end": win[1], "still": name})
+        walks.append({"name": route_name(r, plan_routes, i), "start": a, "end": b, "still": name})
 
     anchor = root / "anchor-check.jpg"
     has_anchor = anchor.is_file()
@@ -339,7 +401,7 @@ def render_index(plans: list[dict], report: str | None) -> str:
         src_link = f'<a href="{e(rec)}">{src}</a>' if rec else src
         rights = f"<li>{e(r['rights'])}</li>" if r["rights"] else ""
         walks = "".join(
-            f'<li><a href="{e(i)}/walks.mp4#t={w["start"]:g},{w["end"]:g}">{e(w["name"])}</a> '
+            f'<li><a href="{e(i)}/walks.mp4#t={w["start"]:.2f},{w["end"]:.2f}">{e(w["name"])}</a> '
             f'<span class="mute">{clock(w["start"])}–{clock(w["end"])}</span> '
             f'<a href="{e(i)}/{e(w["still"])}">end frame</a></li>' for w in p["walks"])
         anchor = f'<li><a href="{e(i)}/anchor-check.jpg">Anchor check</a></li>' if p["anchor"] else ""

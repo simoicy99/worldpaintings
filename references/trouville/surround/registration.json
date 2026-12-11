@@ -1,0 +1,15 @@
+{
+  "id": "trouville",
+  "source_rect_uv": [
+    0.18,
+    0.3216667,
+    0.82,
+    0.6775
+  ],
+  "purpose": "An extended clean background behind physically reconstructed foreground objects. The opening still uses the museum crop.",
+  "prompt": "Paint one full-bleed SQUARE continuous environmental background plate for a historically grounded walkable painting. The first reference is a position guide: the museum painting is centered at normalized rectangle [0.18, 0.3216667, 0.82, 0.6775] on a wider square. Use the original central composition only to REGISTER horizon height, sloping terrain, lighting and brushwork. The large margins are working space, not a mat. Fill the entire square, expand naturally beyond all four edges, no border or inset, no edge of canvas; maintain the internal geometry and perspective of the guide when central occluding objects are removed. The second reference is the same museum landscape at full size, supplied for the brushwork and palette. Unoccupied Normandy Channel beach, a thin line of small white breaking waves and pale sky on an overcast afternoon. Remove every person, horse, bathing cart, tent, umbrella, dog, mast, flag, bucket and chair in the front reference. Show the empty shallow surf at a single horizontal tide line and gently reflective level wet brown sand with fine rippled edges. The empty coast recedes quietly to the left. The upper expanded space is cloud and faint atmospheric colour of the same painting and the lower portion is gradually drier sand. No tall dark silhouettes and no mirrored or hard geometric shore. This asset should be what the painter would see in one continuous space if the objects right in front of the painter had been physically removed. Maintain relative horizon altitude in the square guide. No lettering, text labels, diagrams or composite visible.",
+  "registered_guide_sha256": "5863f46ea14b0032ce24c483d9dac36409ba90164de1f653adfdc59b9f1a5638",
+  "final_webp_sha256": "21adbbe26dee446d9529f9f7039ddb48b06658e3bb013ab57306775a6e479075",
+  "generation": "OpenAI ImageGen, source-registered edit.",
+  "review": "Reviewed the entire generated square for horizon continuity, period-appropriate brushwork, and removal of the identified foreground subjects."
+}

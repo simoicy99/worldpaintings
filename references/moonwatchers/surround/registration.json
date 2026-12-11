@@ -1,0 +1,15 @@
+{
+  "id": "moonwatchers",
+  "source_rect_uv": [
+    0.18,
+    0.2441667,
+    0.82,
+    0.755
+  ],
+  "purpose": "An extended clean background behind physically reconstructed foreground objects. The opening still uses the museum crop.",
+  "prompt": "Paint one full-bleed SQUARE continuous environmental background plate for a historically grounded walkable painting. The first reference is a position guide: the museum painting is centered at normalized rectangle [0.18, 0.2441667, 0.82, 0.755] on a wider square. Use the original central composition only to REGISTER horizon height, sloping terrain, lighting and brushwork. The large margins are working space, not a mat. Fill the entire square, expand naturally beyond all four edges, no border or inset, no edge of canvas; maintain the internal geometry and perspective of the guide when central occluding objects are removed. The second reference is the same museum landscape at full size, supplied for the brushwork and palette. Brown-violet twilight in the German uplands. Remove BOTH cloaked men, ALL near tree trunks, leaning oak and thick branches, main near boulders, crescent moon and any luminous object from the canvas. Paint the uninterrupted, softly amber sky the near boughs concealed; soft distant hazy valley ridges and tiny fir silhouettes lie below the amber horizon. The nearby sloping heath is warm brown with small, irregular stones and earth. Do not put a new tree silhouette in the middle. Outside the central reference, the upper portion continues the dim violet-grey sky and the lower portion the sloping foreground trail. One authentic forest atmosphere, no mirror reflection or bilateral symmetry. This asset should be what the painter would see in one continuous space if the objects right in front of the painter had been physically removed. Maintain relative horizon altitude in the square guide. No lettering, text labels, diagrams or composite visible.",
+  "registered_guide_sha256": "40028e2797dfa7bf108fae1df508d445be70d5b3a55eab79d5ada60ba34bfcc9",
+  "final_webp_sha256": "39081dd8fd94ebbf3189d504be73c0a35090ca430e1852f7e25b99dfdf223515",
+  "generation": "OpenAI ImageGen, source-registered edit.",
+  "review": "Reviewed the entire generated square for horizon continuity, period-appropriate brushwork, and removal of the identified foreground subjects."
+}

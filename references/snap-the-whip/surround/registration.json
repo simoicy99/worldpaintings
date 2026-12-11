@@ -1,0 +1,15 @@
+{
+  "id": "snap-the-whip",
+  "source_rect_uv": [
+    0.18,
+    0.3041667,
+    0.82,
+    0.695
+  ],
+  "purpose": "An extended clean background behind physically reconstructed foreground objects. The opening still uses the museum crop.",
+  "prompt": "Paint one full-bleed SQUARE continuous environmental background plate for a historically grounded walkable painting. The first reference is a position guide: the museum painting is centered at normalized rectangle [0.18, 0.3041667, 0.82, 0.695] on a wider square. Use the original central composition only to REGISTER horizon height, sloping terrain, lighting and brushwork. The large margins are working space, not a mat. Fill the entire square, expand naturally beyond all four edges, no border or inset, no edge of canvas; maintain the internal geometry and perspective of the guide when central occluding objects are removed. The second reference is the same museum landscape at full size, supplied for the brushwork and palette. A summer school meadow in rural nineteenth-century America. Remove all pupils or other people, the red schoolhouse, and any other buildings and large near boulders. Behind these objects paint the continuation of the flower-flecked meadow, a distant quiet treeline, warm brownish sunlit grass, a natural unbroken horizon and cloudy blue sky. The upper part of the extended canvas has actual loosely brushed sky and cloud shapes and the foot has varied blades and little wildflowers. No poles, lines, humans or buildings in the open central ground. This asset should be what the painter would see in one continuous space if the objects right in front of the painter had been physically removed. Maintain relative horizon altitude in the square guide. No lettering, text labels, diagrams or composite visible.",
+  "registered_guide_sha256": "032fc59e56838921cfda01f8570967940b671621651ec44f6991f3c471ba1dfa",
+  "final_webp_sha256": "e2206ddb160c6ea23dcb876f4d820580fabfec274ca7d63b63d6fa4698065560",
+  "generation": "OpenAI ImageGen, source-registered edit.",
+  "review": "Reviewed the entire generated square for horizon continuity, period-appropriate brushwork, and removal of the identified foreground subjects."
+}
