@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import type { AtelierContext } from '../../atelier';
-import { ellipsoidGeo, loftRings, mesh, paintOf, tint, tube } from './geo';
+import { Cam, PITCH } from './calib';
+import { ellipsoidGeo, eyeOnly, loftRings, mesh, paintOf, tint, tube } from './geo';
 
 /** small creases along the normals (cloth) */
 function crumple(g: THREE.BufferGeometry, amp: number, freq: number): void {
@@ -53,6 +54,11 @@ export function buildMan(a: AtelierContext): { group: THREE.Group; head: THREE.M
   const group = a.group('man');
   const mat = paintOf(a, 'man', T.MAN, 8.3, '#5a3a29');
   mat.vertexColors = true;
+  // head, neck and shoulders: scene-local lit skin that shows the painting only from the painter's own eye
+  const cam = new Cam(a.size.aspect, a.eye.y);
+  const skinMat = eyeOnly(a, '#ffffff', cam.eye, PITCH, [cam.tanH, cam.tanV]);
+  skinMat.vertexColors = true;
+  skinMat.roughness = 0.62;
 
   /* ---- torso: elliptic sections from the shoulders to the seat ---- */
   const neck = P('neck');
@@ -101,17 +107,30 @@ export function buildMan(a: AtelierContext): { group: THREE.Group; head: THREE.M
     if (f > 0.74) return new THREE.Color('#8d7a52');
     return new THREE.Color(SKIN).lerp(new THREE.Color(SKIN_LIT), 0.5 + 0.5 * Math.sin(p.x * 9 + p.y * 7));
   });
-  mesh('man:torso', torso, mat, group);
+  mesh('man:torso', torso, skinMat, group, false);
 
   /* ---- head and neck ---- */
   const head = P('head');
-  const ng = tube([neck.clone().addScaledVector(spine, 0.05), neck.clone().lerp(head, 0.55)], [0.065, 0.058], 10);
-  tint(ng, SKIN);
-  mesh('man:neck', ng, mat, group);
   // the head on its own frame: face turned to the starboard quarter, chin a little down
   const face = new THREE.Vector3(0.78, -0.08, 0.62).normalize();
   const side = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), face).normalize();
   const up = new THREE.Vector3().crossVectors(face, side).normalize();
+  const neckSkin = (p: THREE.Vector3) => new THREE.Color(SKIN).lerp(new THREE.Color(SKIN_LIT), 0.35 + 0.25 * Math.max(0, p.clone().sub(neck).normalize().dot(face)));
+  // one tapered column from the shoulders up the nape to well inside the skull (no stump)
+  const ng = tube(
+    [neck.clone().addScaledVector(spine, 0.06), neck.clone().lerp(head, 0.35), neck.clone().lerp(head, 0.7).addScaledVector(face, -0.012), head.clone().addScaledVector(up, -0.04).addScaledVector(face, -0.02), head.clone().addScaledVector(up, 0.0).addScaledVector(face, -0.03)],
+    [0.1, 0.07, 0.06, 0.058, 0.05],
+    14,
+    [0.085, 0.066, 0.058, 0.056, 0.05],
+  );
+  tint(ng, neckSkin);
+  mesh('man:neck', ng, skinMat, group, false);
+  // trapezius slopes blending the neck into both shoulders
+  for (const sname of ['shR', 'shL'] as const) {
+    const g = tube([neck.clone().addScaledVector(spine, 0.03), P(sname).lerp(neck, 0.2)], [0.06, 0.07], 10, [0.045, 0.05]);
+    tint(g, SKIN_LIT);
+    mesh('man:trapezius', g, skinMat, group, false);
+  }
   const basis = new THREE.Matrix4().makeBasis(side, up, face);
   const onHead = (g: THREE.BufferGeometry, at: [number, number, number]) => {
     g.applyMatrix4(basis);
@@ -140,14 +159,14 @@ export function buildMan(a: AtelierContext): { group: THREE.Group; head: THREE.M
     const hair = d.dot(up) > 0.045 - 0.08 * Math.min(0, d.dot(face)) || (d.dot(face) < -0.03 && d.dot(up) > -0.04);
     return hair ? new THREE.Color('#17100b').multiplyScalar(0.8 + 0.4 * Math.sin(q.x * 300) ** 2) : new THREE.Color(SKIN).lerp(new THREE.Color(SKIN_LIT), 0.4);
   });
-  const headMesh = mesh('man:head', hg, mat, group);
+  const headMesh = mesh('man:head', hg, skinMat, group, false);
   const part = (name: string, g: THREE.BufferGeometry, at: [number, number, number], color: string) => {
     onHead(g, at);
     tint(g, color);
-    mesh(`man:${name}`, g, mat, group);
+    mesh(`man:${name}`, g, skinMat, group, false);
   };
   // jaw and chin, cheekbones, brow ridge, nose, lips, eye sockets, ears
-  part('jaw', ellipsoidGeo(new THREE.Vector3(), [0.058, 0.042, 0.06]), [0, -0.068, 0.028], SKIN);
+  part('jaw', ellipsoidGeo(new THREE.Vector3(), [0.06, 0.048, 0.07]), [0, -0.062, 0.012], SKIN);
   part('chin', ellipsoidGeo(new THREE.Vector3(), [0.026, 0.022, 0.02]), [0, -0.092, 0.072], SKIN_LIT);
   for (const sx of [-1, 1]) part('cheek', ellipsoidGeo(new THREE.Vector3(), [0.026, 0.02, 0.022]), [sx * 0.042, -0.016, 0.07], SKIN_LIT);
   part('brow', tube([new THREE.Vector3(-0.05, 0, 0), new THREE.Vector3(0, 0.006, 0.006), new THREE.Vector3(0.05, 0, 0)], [0.012, 0.015, 0.012], 8), [0, 0.03, 0.082], SKIN_LIT);
@@ -173,7 +192,7 @@ export function buildMan(a: AtelierContext): { group: THREE.Group; head: THREE.M
     }
     const g = tube(pts, rr, 16, ry);
     tint(g, color);
-    return mesh(`man:${name}`, g, mat, group);
+    return mesh(`man:${name}`, g, name.startsWith('arm') ? skinMat : mat, group, name.startsWith('arm') ? false : true);
   };
   const skinTone = (base: string) => (p: THREE.Vector3) =>
     new THREE.Color(base).lerp(new THREE.Color(SKIN_LIT), 0.25 + 0.25 * Math.sin(p.x * 23 + p.y * 17 + p.z * 11) ** 2);
@@ -187,13 +206,13 @@ export function buildMan(a: AtelierContext): { group: THREE.Group; head: THREE.M
   for (const e of ['elR', 'elL'] as const) {
     const g = ellipsoidGeo(P(e), [0.044, 0.042, 0.044]);
     tint(g, SKIN);
-    mesh('man:elbow', g, mat, group);
+    mesh('man:elbow', g, skinMat, group, false);
   }
   // shoulders: rounded deltoids over the joint
   for (const sname of ['shR', 'shL'] as const) {
     const g = ellipsoidGeo(P(sname).lerp(P('neck'), 0.12), [0.075, 0.068, 0.072]);
     tint(g, SKIN_LIT);
-    mesh('man:shoulder', g, mat, group);
+    mesh('man:shoulder', g, skinMat, group, false);
   }
   // torn trousers: loose, creased cloth on the thighs, ragged below the knee
   const trousers = (p: THREE.Vector3) => new THREE.Color(CLOTH).multiplyScalar(0.78 + 0.32 * Math.sin(p.x * 31 + p.z * 23) ** 2);
