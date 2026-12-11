@@ -40,7 +40,7 @@ Checked in the browser on the dev server: the five anchors project within 0.0002
 
 | Component | Built | Notes against the plan |
 | --- | --- | --- |
-| Woman | 1 traced cloth relief (71 points) at 3.8 m, 0.36 m thick | Plus modelled far side: bonnet, jacket back, fur hem, skirt. Anchor `bonnet` at (-0.17, 1.59, -3.77). |
+| Woman | 1 traced cloth relief (71 points) at 3.8 m, 0.36 m thick | Far side is one joined sculpted shell of 28 traced cross-sections behind the painted plane: linen hood, hair and nape, collar, jacket back with centre seam, cream fur hem, pleated skirt to the heel; lowered sleeve bent at the elbow with fur cuff, raised sleeve and forearm. Anchor `bonnet` at (-0.17, 1.59, -3.77). |
 | Jug | 1 traced relief (13 points) at 3.62 m, modelled handle | Anchor `jug` at (-0.21, 0.58, -3.58). |
 | Seated man | 3 traced reliefs: body and hat (49 points) 3.85 m, near leg (22) 3.6 m, far leg (11) 3.9 m | Plus modelled far side: hat, hair, collar, doublet, breeches; clay pipe with bowl; sword. Anchors `near-head` (0.58, 1.24, -3.78), `shoe` (0.16, 0.02, -3.87). |
 | Chair | 4 posts, 2 finials, 7 stretchers, 3 slats, rush seat | As planned; painted leg bases erased from the ground paint. |

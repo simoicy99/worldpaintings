@@ -270,11 +270,90 @@ function build(a: AtelierContext): void {
   const woman = a.relief({ name: 'woman', outline: WOMAN, depth: WD, thickness: 0.36, color: '#8c6a55', shape: 'cloth' });
   a.mark('bonnet', woman, a.pixel(0.425442, 0.306061, WD - 0.03));
   {
-    // her far side, behind the painted plane: bonnet, jacket back, fur hem, skirt
-    a.ellipsoid('woman:bonnet-back', [-0.185, 1.5, -3.935], [0.085, 0.1, 0.085], '#c4bda9', woman);
-    a.ellipsoid('woman:jacket-back', [-0.2, 1.08, -3.95], [0.2, 0.3, 0.12], '#7d2a22', woman);
-    a.ellipsoid('woman:fur-hem', [-0.2, 0.77, -3.95], [0.2, 0.03, 0.115], '#c9c2ae', woman);
-    a.ellipsoid('woman:skirt-back', [-0.19, 0.4, -3.95], [0.19, 0.4, 0.13], '#8a7a5e', woman);
+    // Her far side, sculpted behind the painted plane as one joined shell: linen hood, hair and
+    // nape, collar, jacket back, fur hem, folded skirt. Sections follow the traced body widths
+    // row by row (v, left u, right u, depth behind the plane, pigment, fold strength).
+    type Row = [number, number, number, number, string, number];
+    const LINEN = '#bdb6a0';
+    const HAIR = '#4a3626';
+    const SKIN = '#a8845f';
+    const RED = '#62231c';
+    const FUR = '#c2b99f';
+    const SKIRT = '#7d7055';
+    const rows: Row[] = [
+      [0.298, 0.412, 0.44, 0.05, LINEN, 0.3],
+      [0.31, 0.388, 0.458, 0.13, LINEN, 0.5],
+      [0.33, 0.373, 0.467, 0.18, LINEN, 0.6],
+      [0.355, 0.37, 0.469, 0.19, LINEN, 0.7],
+      [0.376, 0.378, 0.466, 0.165, LINEN, 0.9],
+      [0.386, 0.39, 0.46, 0.14, LINEN, 1],
+      [0.3875, 0.395, 0.457, 0.128, HAIR, 0.4],
+      [0.394, 0.402, 0.453, 0.115, HAIR, 0.4],
+      [0.3955, 0.404, 0.452, 0.108, SKIN, 0],
+      [0.403, 0.4, 0.455, 0.105, SKIN, 0],
+      [0.4045, 0.385, 0.462, 0.125, LINEN, 0.2],
+      [0.413, 0.36, 0.47, 0.16, LINEN, 0.2],
+      [0.4145, 0.352, 0.474, 0.175, RED, 0.15],
+      [0.432, 0.332, 0.486, 0.2, RED, 0.2],
+      [0.46, 0.322, 0.494, 0.215, RED, 0.25],
+      [0.5, 0.316, 0.5, 0.215, RED, 0.3],
+      [0.55, 0.312, 0.505, 0.205, RED, 0.45],
+      [0.6, 0.307, 0.512, 0.225, RED, 0.6],
+      [0.628, 0.302, 0.518, 0.24, RED, 0.7],
+      [0.6295, 0.3, 0.52, 0.25, FUR, 0.9],
+      [0.648, 0.299, 0.522, 0.255, FUR, 1],
+      [0.662, 0.303, 0.518, 0.24, FUR, 0.9],
+      [0.6635, 0.326, 0.502, 0.21, SKIRT, 0.5],
+      [0.7, 0.327, 0.505, 0.225, SKIRT, 0.8],
+      [0.76, 0.321, 0.513, 0.245, SKIRT, 1],
+      [0.83, 0.316, 0.524, 0.262, SKIRT, 1.15],
+      [0.88, 0.317, 0.53, 0.272, SKIRT, 1.25],
+      [0.898, 0.322, 0.528, 0.268, SKIRT, 1.25],
+    ];
+    const shell = new Soup();
+    const NT = 22;
+    const section = rows.map(([v, uL, uR, D, hex, fold]) => {
+      const xl = a.pixel(uL, v, WD).x;
+      const xr = a.pixel(uR, v, WD).x;
+      return { y: a.pixel(0.42, v, WD).y, xc: (xl + xr) / 2, hw: ((xr - xl) / 2) * 0.985, D: D * 1.2 + 0.09, c: new THREE.Color(hex), fold, cloth: hex === SKIRT ? 11 : hex === FUR ? 23 : hex === LINEN ? 6 : 8 };
+    });
+    shell.grid(
+      NT,
+      section.length - 1,
+      (u, v) => {
+        const r = section[Math.round(v * (section.length - 1))];
+        const t = u * 2 - 1;
+        const round = Math.pow(Math.max(0, 1 - Math.pow(Math.abs(t), 3)), 0.3);
+        const pleat = 1 + 0.07 * r.fold * Math.cos(t * r.cloth + r.y * 1.5) * (1 - t * t);
+        return V(r.xc + r.hw * t, r.y, -WD - r.D * round * pleat);
+      },
+      (u, v, p) => {
+        const r = section[Math.round(v * (section.length - 1))];
+        const t = u * 2 - 1;
+        const valley = 0.5 + 0.5 * Math.cos(t * r.cloth + r.y * 1.5);
+        const seam = r.c.r > r.c.g * 1.8 && Math.abs(t) < 0.05 ? 0.82 : 1;
+        const brush = 0.9 + 0.2 * noise(p.x * 23, p.y * 9, p.z * 23);
+        return r.c.clone().multiplyScalar((0.82 + 0.24 * valley * Math.min(1, r.fold + 0.3)) * seam * brush);
+      },
+    );
+    shell.mesh(a, 'woman:back', woman);
+    // lowered arm on her far side: full sleeve, bent at the elbow, fur cuff
+    const sh = V(-0.33, 1.3, -4.07);
+    const el = V(-0.385, 1.0, -4.1);
+    const cu = V(-0.365, 0.82, -4.08);
+    limb('woman:sleeve-upper', sh, el, 0.062, 0.058, RED, woman);
+    a.ellipsoid('woman:elbow', arr(el), [0.058, 0.06, 0.058], RED, woman);
+    limb('woman:sleeve-lower', el, cu, 0.058, 0.062, '#6a251e', woman);
+    a.ellipsoid('woman:fur-cuff', arr(cu), [0.066, 0.028, 0.066], FUR, woman);
+    // raised arm with the glass: short sleeve to the elbow, bare forearm
+    const s2 = a.pixel(0.486, 0.445, WD + 0.2);
+    const e2 = a.pixel(0.519, 0.522, WD + 0.16);
+    const h2 = a.pixel(0.534, 0.468, WD + 0.1);
+    limb('woman:raised-sleeve', s2, e2, 0.046, 0.04, RED, woman);
+    a.ellipsoid('woman:raised-elbow', arr(e2), [0.04, 0.04, 0.04], '#8a4a2a', woman);
+    limb('woman:forearm', e2, h2, 0.026, 0.022, SKIN, woman);
+    // heel of the standing shoe under the hem
+    a.ellipsoid('woman:heel', [-0.15, 0.035, -4.0], [0.04, 0.035, 0.07], '#4a3a26', woman);
   }
   const JD = 3.62;
   const jug = a.relief({ name: 'jug', outline: JUG, depth: JD, thickness: 0.12, color: '#b9b3a2', shape: 'rounded', base: false });
