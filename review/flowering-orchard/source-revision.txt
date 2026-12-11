@@ -1,0 +1,7 @@
+world: flowering-orchard
+manifest revision: 03f0dbd5c9e0e042c36345e9043e2714085ee46d
+capture git head: 03f0dbd5c9e0e042c36345e9043e2714085ee46d
+capture dirty paths: 0
+capture finished: 2026-12-11T08:45:38+00:00
+plan sha256: 7c2b2fdfe06114fe304030ab20f94d8163a3b07bf18e2fd2e01f3bafe5174edc
+validation: validation.json passed

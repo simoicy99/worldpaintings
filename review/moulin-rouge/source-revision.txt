@@ -1,0 +1,7 @@
+world: moulin-rouge
+manifest revision: 5bf7575d1b2e3685a41ea70229f8be4d64be5f36
+capture git head: 5bf7575d1b2e3685a41ea70229f8be4d64be5f36
+capture dirty paths: 0
+capture finished: 2026-12-11T08:42:49+00:00
+plan sha256: 26c341f1677e8b42e156f9fead5211edaa6350f4de7a3378b821ccab6aac8406
+validation: validation.json passed

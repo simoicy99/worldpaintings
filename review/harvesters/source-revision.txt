@@ -1,0 +1,7 @@
+world: harvesters
+manifest revision: 0c4f988d61daae5f04f4a6bc422a9c4700bd44ae
+capture git head: 0c4f988d61daae5f04f4a6bc422a9c4700bd44ae
+capture dirty paths: 0
+capture finished: 2026-12-11T08:46:39+00:00
+plan sha256: 2f556c7d5a73cca593e9ab51a0dab6eb7d84e9d4c48ed12776c0f00dac7efd14
+validation: validation.json passed

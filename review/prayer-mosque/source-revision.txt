@@ -1,0 +1,7 @@
+world: prayer-mosque
+manifest revision: 0c4f988d61daae5f04f4a6bc422a9c4700bd44ae
+capture git head: 0c4f988d61daae5f04f4a6bc422a9c4700bd44ae
+capture dirty paths: 0
+capture finished: 2026-12-11T08:48:40+00:00
+plan sha256: c6c68531ec5f82acd6e4e7d1a7f2c7dcca460c8930a4b530ead5f106c02e40bd
+validation: validation.json passed
