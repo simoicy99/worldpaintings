@@ -1,0 +1,7 @@
+world: snap-the-whip
+manifest revision: 819749f1afff46531f672d3d3dcc0086299bc71c
+capture git head: 819749f1afff46531f672d3d3dcc0086299bc71c
+capture dirty paths: 0
+capture finished: 2026-12-11T05:27:17+00:00
+plan sha256: 0e13ce158782e6698d4d118eac1c264bf52462030a7363977d19fad0fb076336
+validation: validation.json passed
