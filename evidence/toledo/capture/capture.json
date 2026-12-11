@@ -1,7 +1,7 @@
 {
   "tool": "tools/capture/capture.py",
   "warning": "Raw capture record. Nothing here is a visual judgment; inspect every image and video.",
-  "started": "2026-12-11T08:01:10+00:00",
+  "started": "2026-12-11T08:10:04+00:00",
   "world": "toledo",
   "sky_mode": "outdoor",
   "plan_file": "tools/capture/toledo.json",
@@ -29,19 +29,19 @@
   },
   "served": {
     "dist": "dist",
-    "url": "http://127.0.0.1:56309/",
+    "url": "http://127.0.0.1:58556/",
     "mode": "local-dist",
-    "index_sha256": "386e438e2f3875afbc64a5888f0ec07d35e532960f95324587a82c4c944b0fe4",
+    "index_sha256": "3684fac9e04bec8bf28fdfb39875f1ecf027da533cfc7901ee333b5669b2cec5",
     "note": "Local uncompressed static server (no gzip/brotli); GitHub Pages compresses text."
   },
   "urls": {
-    "public": "http://127.0.0.1:56309/?world=toledo",
-    "diagnostic": "http://127.0.0.1:56309/?world=toledo&review=1"
+    "public": "http://127.0.0.1:58556/?world=toledo",
+    "diagnostic": "http://127.0.0.1:58556/?world=toledo&review=1"
   },
   "git": {
-    "head": "02364cda9597159ef0e4750bc10d26cb8359ff6d",
+    "head": "d2a081c9f54e46fc5a06ce80ce24b24c66478e71",
     "dirty_paths": 0,
-    "describe": "02364cd"
+    "describe": "d2a081c"
   },
   "environment": {
     "browser": "chrome",
@@ -64,132 +64,156 @@
   },
   "cold_load": {
     "context": "fresh browser context (empty cache), desktop diagnostic page at the painting aspect",
-    "ready_seconds_wall": 1.91,
-    "viewer_load_ms": 1737,
+    "ready_seconds_wall": 3.65,
+    "viewer_load_ms": 3130,
     "resource_timing_same_origin": {
-      "count": 18,
-      "transfer_bytes": 1989412,
+      "count": 21,
+      "transfer_bytes": 2049470,
       "navigation": {
         "transferSize": 8511,
         "encodedBodySize": 8211,
-        "domContentLoadedMs": 51,
-        "loadMs": 67
+        "domContentLoadedMs": 149,
+        "loadMs": 247
       },
       "resources": [
         {
-          "name": "http://127.0.0.1:56309/fonts/baskervville-latin-400.woff2",
+          "name": "http://127.0.0.1:58556/fonts/baskervville-latin-400.woff2",
           "type": "link",
           "transferSize": 19052,
           "encodedBodySize": 18752,
           "decodedBodySize": 18752,
-          "durationMs": 14
+          "durationMs": 16
         },
         {
-          "name": "http://127.0.0.1:56309/assets/index-BszxXBCX.js",
-          "type": "script",
-          "transferSize": 55451,
-          "encodedBodySize": 55151,
-          "decodedBodySize": 55151,
-          "durationMs": 13
-        },
-        {
-          "name": "http://127.0.0.1:56309/assets/index-YzDfVC29.css",
+          "name": "http://127.0.0.1:58556/assets/index-YzDfVC29.css",
           "type": "link",
           "transferSize": 19691,
           "encodedBodySize": 19391,
           "decodedBodySize": 19391,
-          "durationMs": 11
+          "durationMs": 6
         },
         {
-          "name": "http://127.0.0.1:56309/assets/viewer-DUtUyof3.js",
+          "name": "http://127.0.0.1:58556/assets/index-MNrYEEBj.js",
           "type": "script",
-          "transferSize": 373177,
-          "encodedBodySize": 372877,
-          "decodedBodySize": 372877,
-          "durationMs": 8
+          "transferSize": 56062,
+          "encodedBodySize": 55762,
+          "decodedBodySize": 55762,
+          "durationMs": 30
         },
         {
-          "name": "http://127.0.0.1:56309/assets/three.core-DRmbmpn8.js",
+          "name": "http://127.0.0.1:58556/fonts/instrument-sans-latin-400.woff2",
+          "type": "css",
+          "transferSize": 17552,
+          "encodedBodySize": 17252,
+          "decodedBodySize": 17252,
+          "durationMs": 23
+        },
+        {
+          "name": "http://127.0.0.1:58556/fonts/baskervville-italic-latin-400.woff2",
+          "type": "css",
+          "transferSize": 20188,
+          "encodedBodySize": 19888,
+          "decodedBodySize": 19888,
+          "durationMs": 34
+        },
+        {
+          "name": "http://127.0.0.1:58556/fonts/instrument-sans-latin-600.woff2",
+          "type": "css",
+          "transferSize": 18088,
+          "encodedBodySize": 17788,
+          "decodedBodySize": 17788,
+          "durationMs": 36
+        },
+        {
+          "name": "http://127.0.0.1:58556/assets/viewer-BBdTuRhw.js",
           "type": "script",
-          "transferSize": 247386,
-          "encodedBodySize": 247086,
-          "decodedBodySize": 247086,
-          "durationMs": 3
+          "transferSize": 373155,
+          "encodedBodySize": 372855,
+          "decodedBodySize": 372855,
+          "durationMs": 18
         },
         {
-          "name": "http://127.0.0.1:56309/art/paris/thumb.webp",
+          "name": "http://127.0.0.1:58556/assets/three.core-XGGSrQM6.js",
+          "type": "script",
+          "transferSize": 248712,
+          "encodedBodySize": 248412,
+          "decodedBodySize": 248412,
+          "durationMs": 33
+        },
+        {
+          "name": "http://127.0.0.1:58556/art/paris/thumb.webp",
           "type": "img",
           "transferSize": 58860,
           "encodedBodySize": 58560,
           "decodedBodySize": 58560,
-          "durationMs": 6
+          "durationMs": 31
         },
         {
-          "name": "http://127.0.0.1:56309/art/bedroom/thumb.webp",
+          "name": "http://127.0.0.1:58556/art/bedroom/thumb.webp",
           "type": "img",
           "transferSize": 97490,
           "encodedBodySize": 97190,
           "decodedBodySize": 97190,
-          "durationMs": 8
+          "durationMs": 49
         },
         {
-          "name": "http://127.0.0.1:56309/art/vermeer/thumb.webp",
+          "name": "http://127.0.0.1:58556/art/vermeer/thumb.webp",
           "type": "img",
           "transferSize": 61006,
           "encodedBodySize": 60706,
           "decodedBodySize": 60706,
-          "durationMs": 11
+          "durationMs": 55
         },
         {
-          "name": "http://127.0.0.1:56309/art/toledo/original.jpg",
+          "name": "http://127.0.0.1:58556/art/toledo/original.jpg",
           "type": "img",
           "transferSize": 717403,
           "encodedBodySize": 717103,
           "decodedBodySize": 717103,
-          "durationMs": 13
+          "durationMs": 67
         },
         {
-          "name": "http://127.0.0.1:56309/art/toledo/thumb.webp",
+          "name": "http://127.0.0.1:58556/art/toledo/thumb.webp",
           "type": "img",
           "transferSize": 43222,
           "encodedBodySize": 42922,
           "decodedBodySize": 42922,
-          "durationMs": 12
+          "durationMs": 64
         },
         {
-          "name": "http://127.0.0.1:56309/assets/review-CEorfTRw.js",
+          "name": "http://127.0.0.1:58556/assets/review-CEorfTRw.js",
           "type": "script",
           "transferSize": 813,
           "encodedBodySize": 513,
           "decodedBodySize": 513,
-          "durationMs": 12
+          "durationMs": 60
         },
         {
-          "name": "http://127.0.0.1:56309/assets/toledo-Di115VVt.js",
+          "name": "http://127.0.0.1:58556/assets/toledo-CBO8HylW.js",
           "type": "script",
-          "transferSize": 41508,
-          "encodedBodySize": 41208,
-          "decodedBodySize": 41208,
+          "transferSize": 43806,
+          "encodedBodySize": 43506,
+          "decodedBodySize": 43506,
           "durationMs": 2
         },
         {
-          "name": "http://127.0.0.1:56309/assets/atelier-CWrDlIW-.js",
+          "name": "http://127.0.0.1:58556/assets/atelier-BHXr27Ex.js",
           "type": "script",
-          "transferSize": 93137,
-          "encodedBodySize": 92837,
-          "decodedBodySize": 92837,
-          "durationMs": 2
+          "transferSize": 93154,
+          "encodedBodySize": 92854,
+          "decodedBodySize": 92854,
+          "durationMs": 3
         },
         {
-          "name": "http://127.0.0.1:56309/favicon.svg",
-          "type": "other",
-          "transferSize": 649,
-          "encodedBodySize": 349,
-          "decodedBodySize": 349,
-          "durationMs": 2
+          "name": "http://127.0.0.1:58556/art/toledo/back.webp",
+          "type": "img",
+          "transferSize": 34622,
+          "encodedBodySize": 34322,
+          "decodedBodySize": 34322,
+          "durationMs": 3
         },
         {
-          "name": "http://127.0.0.1:56309/art/toledo/left.webp",
+          "name": "http://127.0.0.1:58556/art/toledo/left.webp",
           "type": "img",
           "transferSize": 58802,
           "encodedBodySize": 58502,
@@ -197,25 +221,25 @@
           "durationMs": 3
         },
         {
-          "name": "http://127.0.0.1:56309/art/toledo/right.webp",
+          "name": "http://127.0.0.1:58556/art/toledo/right.webp",
           "type": "img",
           "transferSize": 58632,
           "encodedBodySize": 58332,
           "decodedBodySize": 58332,
-          "durationMs": 3
+          "durationMs": 4
         },
         {
-          "name": "http://127.0.0.1:56309/art/toledo/back.webp",
-          "type": "img",
-          "transferSize": 34622,
-          "encodedBodySize": 34322,
-          "decodedBodySize": 34322,
-          "durationMs": 4
+          "name": "http://127.0.0.1:58556/favicon.svg",
+          "type": "other",
+          "transferSize": 649,
+          "encodedBodySize": 349,
+          "decodedBodySize": 349,
+          "durationMs": 5
         }
       ]
     },
     "cross_origin_requests": [],
-    "server_bytes_total": 1984012,
+    "server_bytes_total": 2043170,
     "server_requests": [
       {
         "path": "/?world=toledo&review=1",
@@ -228,19 +252,34 @@
         "bytes": 19391
       },
       {
-        "path": "/assets/index-BszxXBCX.js",
-        "status": 200,
-        "bytes": 55151
-      },
-      {
         "path": "/fonts/baskervville-latin-400.woff2",
         "status": 200,
         "bytes": 18752
       },
       {
-        "path": "/assets/three.core-DRmbmpn8.js",
+        "path": "/assets/index-MNrYEEBj.js",
         "status": 200,
-        "bytes": 247086
+        "bytes": 55762
+      },
+      {
+        "path": "/fonts/instrument-sans-latin-400.woff2",
+        "status": 200,
+        "bytes": 17252
+      },
+      {
+        "path": "/fonts/baskervville-italic-latin-400.woff2",
+        "status": 200,
+        "bytes": 19888
+      },
+      {
+        "path": "/fonts/instrument-sans-latin-600.woff2",
+        "status": 200,
+        "bytes": 17788
+      },
+      {
+        "path": "/assets/viewer-BBdTuRhw.js",
+        "status": 200,
+        "bytes": 372855
       },
       {
         "path": "/art/paris/thumb.webp",
@@ -248,9 +287,9 @@
         "bytes": 58560
       },
       {
-        "path": "/assets/viewer-DUtUyof3.js",
+        "path": "/assets/three.core-XGGSrQM6.js",
         "status": 200,
-        "bytes": 372877
+        "bytes": 248412
       },
       {
         "path": "/art/bedroom/thumb.webp",
@@ -263,14 +302,14 @@
         "bytes": 60706
       },
       {
-        "path": "/art/toledo/thumb.webp",
-        "status": 200,
-        "bytes": 42922
-      },
-      {
         "path": "/assets/review-CEorfTRw.js",
         "status": 200,
         "bytes": 513
+      },
+      {
+        "path": "/art/toledo/thumb.webp",
+        "status": 200,
+        "bytes": 42922
       },
       {
         "path": "/art/toledo/original.jpg",
@@ -278,24 +317,19 @@
         "bytes": 717103
       },
       {
-        "path": "/assets/atelier-CWrDlIW-.js",
+        "path": "/assets/toledo-CBO8HylW.js",
         "status": 200,
-        "bytes": 92837
+        "bytes": 43506
       },
       {
-        "path": "/assets/toledo-Di115VVt.js",
+        "path": "/assets/atelier-BHXr27Ex.js",
         "status": 200,
-        "bytes": 41208
+        "bytes": 92854
       },
       {
-        "path": "/favicon.svg",
+        "path": "/art/toledo/back.webp",
         "status": 200,
-        "bytes": 349
-      },
-      {
-        "path": "/art/toledo/right.webp",
-        "status": 200,
-        "bytes": 58332
+        "bytes": 34322
       },
       {
         "path": "/art/toledo/left.webp",
@@ -303,9 +337,14 @@
         "bytes": 58502
       },
       {
-        "path": "/art/toledo/back.webp",
+        "path": "/art/toledo/right.webp",
         "status": 200,
-        "bytes": 34322
+        "bytes": 58332
+      },
+      {
+        "path": "/favicon.svg",
+        "status": 200,
+        "bytes": 349
       }
     ]
   },
@@ -594,25 +633,25 @@
       }
     ],
     "renderer": {
-      "drawCalls": 117,
-      "trianglesDrawn": 1599664,
-      "geometries": 83,
+      "drawCalls": 120,
+      "trianglesDrawn": 1833704,
+      "geometries": 85,
       "textures": 10,
       "programs": 17
     },
     "scene": {
-      "objects": 179,
-      "meshes": 112,
-      "instancedMeshes": 3,
-      "triangles": 994156,
-      "materials": 68,
+      "objects": 181,
+      "meshes": 114,
+      "instancedMeshes": 6,
+      "triangles": 1185856,
+      "materials": 67,
       "textures": 5,
       "lights": {
         "HemisphereLight": 1,
         "DirectionalLight": 1
       },
       "shadowCastingLights": 1,
-      "shadowCastingMeshes": 102,
+      "shadowCastingMeshes": 103,
       "fog": {
         "type": "Fog",
         "color": "#55706f",
@@ -634,24 +673,24 @@
       }
     },
     "frames": {
-      "frames": 50,
-      "sampleSize": 49,
+      "frames": 58,
+      "sampleSize": 57,
       "fps": 60,
       "intervalMs": {
-        "mean": 16.67,
+        "mean": 16.66,
         "p50": 16.7,
         "p95": 16.7,
         "max": 16.8
       },
       "renderCpuMs": {
-        "mean": 0.78,
-        "p50": 0.7,
-        "p95": 1,
-        "max": 4.9
+        "mean": 1.61,
+        "p50": 1.4,
+        "p95": 2.8,
+        "max": 9.7
       },
       "longFrames": 0
     },
-    "loadMs": 1737
+    "loadMs": 3130
   },
   "directions": {
     "front": {
@@ -689,9 +728,9 @@
         1100
       ],
       "renderer": {
-        "drawCalls": 117,
-        "trianglesDrawn": 1599664,
-        "geometries": 83,
+        "drawCalls": 120,
+        "trianglesDrawn": 1833704,
+        "geometries": 85,
         "textures": 10,
         "programs": 17
       },
@@ -831,25 +870,25 @@
           }
         ],
         "renderer": {
-          "drawCalls": 117,
-          "trianglesDrawn": 1599664,
-          "geometries": 83,
+          "drawCalls": 120,
+          "trianglesDrawn": 1833704,
+          "geometries": 85,
           "textures": 10,
           "programs": 17
         },
         "scene": {
-          "objects": 179,
-          "meshes": 112,
-          "instancedMeshes": 3,
-          "triangles": 994156,
-          "materials": 68,
+          "objects": 181,
+          "meshes": 114,
+          "instancedMeshes": 6,
+          "triangles": 1185856,
+          "materials": 67,
           "textures": 5,
           "lights": {
             "HemisphereLight": 1,
             "DirectionalLight": 1
           },
           "shadowCastingLights": 1,
-          "shadowCastingMeshes": 102,
+          "shadowCastingMeshes": 103,
           "fog": {
             "type": "Fog",
             "color": "#55706f",
@@ -871,8 +910,8 @@
           }
         },
         "frames": {
-          "frames": 68,
-          "sampleSize": 67,
+          "frames": 76,
+          "sampleSize": 75,
           "fps": 60,
           "intervalMs": {
             "mean": 16.67,
@@ -881,14 +920,14 @@
             "max": 16.8
           },
           "renderCpuMs": {
-            "mean": 0.71,
-            "p50": 0.6,
-            "p95": 0.9,
-            "max": 4.9
+            "mean": 1.52,
+            "p50": 1.4,
+            "p95": 2.5,
+            "max": 9.7
           },
           "longFrames": 0
         },
-        "loadMs": 1737
+        "loadMs": 3130
       }
     },
     "left": {
@@ -897,7 +936,7 @@
         974,
         1100
       ],
-      "bytes": 145121,
+      "bytes": 169369,
       "source": "webgl canvas",
       "overlays_in_image": false,
       "aspect_error_vs_painting": 0.0,
@@ -926,9 +965,9 @@
         1100
       ],
       "renderer": {
-        "drawCalls": 105,
-        "trianglesDrawn": 1532874,
-        "geometries": 84,
+        "drawCalls": 108,
+        "trianglesDrawn": 1766914,
+        "geometries": 86,
         "textures": 10,
         "programs": 17
       },
@@ -1068,25 +1107,25 @@
           }
         ],
         "renderer": {
-          "drawCalls": 105,
-          "trianglesDrawn": 1532874,
-          "geometries": 84,
+          "drawCalls": 108,
+          "trianglesDrawn": 1766914,
+          "geometries": 86,
           "textures": 10,
           "programs": 17
         },
         "scene": {
-          "objects": 179,
-          "meshes": 112,
-          "instancedMeshes": 3,
-          "triangles": 994156,
-          "materials": 68,
+          "objects": 181,
+          "meshes": 114,
+          "instancedMeshes": 6,
+          "triangles": 1185856,
+          "materials": 67,
           "textures": 5,
           "lights": {
             "HemisphereLight": 1,
             "DirectionalLight": 1
           },
           "shadowCastingLights": 1,
-          "shadowCastingMeshes": 102,
+          "shadowCastingMeshes": 103,
           "fog": {
             "type": "Fog",
             "color": "#55706f",
@@ -1108,24 +1147,24 @@
           }
         },
         "frames": {
-          "frames": 92,
-          "sampleSize": 91,
-          "fps": 59.3,
+          "frames": 104,
+          "sampleSize": 103,
+          "fps": 57.2,
           "intervalMs": {
-            "mean": 16.85,
+            "mean": 17.47,
             "p50": 16.7,
-            "p95": 16.8,
-            "max": 33.3
+            "p95": 16.7,
+            "max": 100
           },
           "renderCpuMs": {
-            "mean": 0.63,
-            "p50": 0.6,
-            "p95": 0.9,
-            "max": 4.9
+            "mean": 1.46,
+            "p50": 1.3,
+            "p95": 1.9,
+            "max": 9.7
           },
-          "longFrames": 0
+          "longFrames": 1
         },
-        "loadMs": 1737
+        "loadMs": 3130
       }
     },
     "right": {
@@ -1134,7 +1173,7 @@
         974,
         1100
       ],
-      "bytes": 117994,
+      "bytes": 130991,
       "source": "webgl canvas",
       "overlays_in_image": false,
       "aspect_error_vs_painting": 0.0,
@@ -1163,9 +1202,9 @@
         1100
       ],
       "renderer": {
-        "drawCalls": 80,
-        "trianglesDrawn": 1547422,
-        "geometries": 84,
+        "drawCalls": 83,
+        "trianglesDrawn": 1781462,
+        "geometries": 86,
         "textures": 10,
         "programs": 17
       },
@@ -1305,25 +1344,25 @@
           }
         ],
         "renderer": {
-          "drawCalls": 80,
-          "trianglesDrawn": 1547422,
-          "geometries": 84,
+          "drawCalls": 83,
+          "trianglesDrawn": 1781462,
+          "geometries": 86,
           "textures": 10,
           "programs": 17
         },
         "scene": {
-          "objects": 179,
-          "meshes": 112,
-          "instancedMeshes": 3,
-          "triangles": 994156,
-          "materials": 68,
+          "objects": 181,
+          "meshes": 114,
+          "instancedMeshes": 6,
+          "triangles": 1185856,
+          "materials": 67,
           "textures": 5,
           "lights": {
             "HemisphereLight": 1,
             "DirectionalLight": 1
           },
           "shadowCastingLights": 1,
-          "shadowCastingMeshes": 102,
+          "shadowCastingMeshes": 103,
           "fog": {
             "type": "Fog",
             "color": "#55706f",
@@ -1345,24 +1384,24 @@
           }
         },
         "frames": {
-          "frames": 114,
-          "sampleSize": 113,
-          "fps": 59,
+          "frames": 133,
+          "sampleSize": 132,
+          "fps": 56.2,
           "intervalMs": {
-            "mean": 16.96,
+            "mean": 17.8,
             "p50": 16.7,
             "p95": 16.8,
-            "max": 33.3
+            "max": 100
           },
           "renderCpuMs": {
-            "mean": 0.58,
-            "p50": 0.5,
-            "p95": 0.9,
-            "max": 4.9
+            "mean": 1.36,
+            "p50": 1.3,
+            "p95": 1.8,
+            "max": 9.7
           },
-          "longFrames": 0
+          "longFrames": 2
         },
-        "loadMs": 1737
+        "loadMs": 3130
       }
     },
     "back": {
@@ -1371,7 +1410,7 @@
         974,
         1100
       ],
-      "bytes": 137167,
+      "bytes": 141735,
       "source": "webgl canvas",
       "overlays_in_image": false,
       "aspect_error_vs_painting": 0.0,
@@ -1400,9 +1439,9 @@
         1100
       ],
       "renderer": {
-        "drawCalls": 81,
-        "trianglesDrawn": 1546324,
-        "geometries": 84,
+        "drawCalls": 84,
+        "trianglesDrawn": 1780364,
+        "geometries": 86,
         "textures": 10,
         "programs": 17
       },
@@ -1542,25 +1581,25 @@
           }
         ],
         "renderer": {
-          "drawCalls": 81,
-          "trianglesDrawn": 1546324,
-          "geometries": 84,
+          "drawCalls": 84,
+          "trianglesDrawn": 1780364,
+          "geometries": 86,
           "textures": 10,
           "programs": 17
         },
         "scene": {
-          "objects": 179,
-          "meshes": 112,
-          "instancedMeshes": 3,
-          "triangles": 994156,
-          "materials": 68,
+          "objects": 181,
+          "meshes": 114,
+          "instancedMeshes": 6,
+          "triangles": 1185856,
+          "materials": 67,
           "textures": 5,
           "lights": {
             "HemisphereLight": 1,
             "DirectionalLight": 1
           },
           "shadowCastingLights": 1,
-          "shadowCastingMeshes": 102,
+          "shadowCastingMeshes": 103,
           "fog": {
             "type": "Fog",
             "color": "#55706f",
@@ -1582,24 +1621,24 @@
           }
         },
         "frames": {
-          "frames": 136,
-          "sampleSize": 135,
-          "fps": 59.1,
+          "frames": 166,
+          "sampleSize": 165,
+          "fps": 55.9,
           "intervalMs": {
-            "mean": 16.91,
+            "mean": 17.88,
             "p50": 16.7,
             "p95": 16.8,
-            "max": 33.3
+            "max": 100
           },
           "renderCpuMs": {
-            "mean": 0.54,
-            "p50": 0.5,
-            "p95": 0.9,
-            "max": 4.9
+            "mean": 1.28,
+            "p50": 1.2,
+            "p95": 1.8,
+            "max": 9.7
           },
-          "longFrames": 0
+          "longFrames": 3
         },
-        "loadMs": 1737
+        "loadMs": 3130
       }
     },
     "up": {
@@ -1637,9 +1676,9 @@
         1100
       ],
       "renderer": {
-        "drawCalls": 75,
-        "trianglesDrawn": 1504213,
-        "geometries": 84,
+        "drawCalls": 78,
+        "trianglesDrawn": 1738253,
+        "geometries": 86,
         "textures": 10,
         "programs": 17
       },
@@ -1779,25 +1818,25 @@
           }
         ],
         "renderer": {
-          "drawCalls": 75,
-          "trianglesDrawn": 1504213,
-          "geometries": 84,
+          "drawCalls": 78,
+          "trianglesDrawn": 1738253,
+          "geometries": 86,
           "textures": 10,
           "programs": 17
         },
         "scene": {
-          "objects": 179,
-          "meshes": 112,
-          "instancedMeshes": 3,
-          "triangles": 994156,
-          "materials": 68,
+          "objects": 181,
+          "meshes": 114,
+          "instancedMeshes": 6,
+          "triangles": 1185856,
+          "materials": 67,
           "textures": 5,
           "lights": {
             "HemisphereLight": 1,
             "DirectionalLight": 1
           },
           "shadowCastingLights": 1,
-          "shadowCastingMeshes": 102,
+          "shadowCastingMeshes": 103,
           "fog": {
             "type": "Fog",
             "color": "#55706f",
@@ -1819,24 +1858,24 @@
           }
         },
         "frames": {
-          "frames": 158,
-          "sampleSize": 157,
-          "fps": 59.2,
+          "frames": 191,
+          "sampleSize": 190,
+          "fps": 55.3,
           "intervalMs": {
-            "mean": 16.88,
+            "mean": 18.07,
             "p50": 16.7,
             "p95": 16.8,
-            "max": 33.3
+            "max": 100
           },
           "renderCpuMs": {
-            "mean": 0.51,
-            "p50": 0.4,
-            "p95": 0.9,
-            "max": 4.9
+            "mean": 1.23,
+            "p50": 1.2,
+            "p95": 1.7,
+            "max": 9.7
           },
-          "longFrames": 0
+          "longFrames": 4
         },
-        "loadMs": 1737
+        "loadMs": 3130
       }
     },
     "zenith": {
@@ -1874,9 +1913,9 @@
         1100
       ],
       "renderer": {
-        "drawCalls": 74,
-        "trianglesDrawn": 1503693,
-        "geometries": 84,
+        "drawCalls": 77,
+        "trianglesDrawn": 1737733,
+        "geometries": 86,
         "textures": 10,
         "programs": 17
       },
@@ -2016,25 +2055,25 @@
           }
         ],
         "renderer": {
-          "drawCalls": 74,
-          "trianglesDrawn": 1503693,
-          "geometries": 84,
+          "drawCalls": 77,
+          "trianglesDrawn": 1737733,
+          "geometries": 86,
           "textures": 10,
           "programs": 17
         },
         "scene": {
-          "objects": 179,
-          "meshes": 112,
-          "instancedMeshes": 3,
-          "triangles": 994156,
-          "materials": 68,
+          "objects": 181,
+          "meshes": 114,
+          "instancedMeshes": 6,
+          "triangles": 1185856,
+          "materials": 67,
           "textures": 5,
           "lights": {
             "HemisphereLight": 1,
             "DirectionalLight": 1
           },
           "shadowCastingLights": 1,
-          "shadowCastingMeshes": 102,
+          "shadowCastingMeshes": 103,
           "fog": {
             "type": "Fog",
             "color": "#55706f",
@@ -2056,24 +2095,24 @@
           }
         },
         "frames": {
-          "frames": 180,
-          "sampleSize": 179,
-          "fps": 59.3,
+          "frames": 218,
+          "sampleSize": 217,
+          "fps": 55.4,
           "intervalMs": {
-            "mean": 16.85,
+            "mean": 18.05,
             "p50": 16.7,
             "p95": 16.8,
-            "max": 33.3
+            "max": 100
           },
           "renderCpuMs": {
-            "mean": 0.49,
-            "p50": 0.4,
-            "p95": 0.9,
-            "max": 4.9
+            "mean": 1.19,
+            "p50": 1.1,
+            "p95": 1.6,
+            "max": 9.7
           },
-          "longFrames": 0
+          "longFrames": 4
         },
-        "loadMs": 1737
+        "loadMs": 3130
       }
     }
   },
@@ -2288,25 +2327,25 @@
     "note": "frame_error compares frameUv (start.aspect frame) with the measured painting uv. Numbers only; composition is judged by looking at compare-front.jpg."
   },
   "frames_directions_viewer": {
-    "frames": 188,
-    "sampleSize": 187,
-    "fps": 59.4,
+    "frames": 236,
+    "sampleSize": 235,
+    "fps": 55.3,
     "intervalMs": {
-      "mean": 16.84,
+      "mean": 18.08,
       "p50": 16.7,
       "p95": 16.8,
-      "max": 33.3
+      "max": 100
     },
     "renderCpuMs": {
-      "mean": 0.49,
-      "p50": 0.4,
-      "p95": 0.9,
-      "max": 4.9
+      "mean": 1.17,
+      "p50": 1.1,
+      "p95": 1.6,
+      "max": 9.7
     },
-    "longFrames": 0
+    "longFrames": 4
   },
   "compare_front": {
-    "file": "/private/tmp/painting-worlds-45/releases/02364cda95/captures/toledo/capture/compare-front.jpg",
+    "file": "/private/tmp/painting-worlds-45/releases/d2a081c9f5/captures/toledo/capture/compare-front.jpg",
     "size": [
       1826,
       1066
@@ -2317,9 +2356,9 @@
   },
   "walk_video": {
     "file": "walks.mp4",
-    "start_s": 3.04,
-    "duration_s": 20.25,
-    "bytes": 2499487,
+    "start_s": 4.41,
+    "duration_s": 41.57,
+    "bytes": 3603306,
     "codec": "h264 (libx264 crf 27), no audio",
     "source": "Playwright screencast recording (about 25 fps); use capture.json for frame timings",
     "frame_check": {
@@ -2336,13 +2375,13 @@
       "rejected": false,
       "status": "ok",
       "times_s": [
-        1.62,
-        4.46,
-        7.3,
-        10.14,
-        12.98,
-        15.82,
-        18.66
+        3.32,
+        9.14,
+        14.96,
+        20.78,
+        26.6,
+        32.42,
+        38.24
       ]
     }
   },
@@ -2415,22 +2454,22 @@
             974,
             1100
           ],
-          "bytes": 121027,
+          "bytes": 122087,
           "source": "webgl canvas",
           "overlays_in_image": false,
           "aspect_error_vs_painting": 0.0,
           "pose": {
             "position": [
-              2.4558,
-              0.6718,
-              -6.8051
+              2.5074,
+              0.6707,
+              -6.8314
             ],
-            "yaw": -9.03,
-            "pitch": -36.594,
+            "yaw": -8.071,
+            "pitch": -36.635,
             "fov": 50,
             "eyeHeight": 1.65,
             "ground": {
-              "y": -0.9782,
+              "y": -0.9793,
               "canStand": true
             }
           },
@@ -2443,12 +2482,12 @@
                 -500
               ],
               "uv": [
-                0.4992,
-                -0.7578
+                0.5296,
+                -0.7597
               ],
               "frameUv": [
-                0.4992,
-                -0.7578
+                0.5296,
+                -0.7597
               ],
               "inFront": true,
               "onCanvas": false
@@ -2461,12 +2500,12 @@
                 -520
               ],
               "uv": [
-                0.7246,
-                -0.756
+                0.7557,
+                -0.7591
               ],
               "frameUv": [
-                0.7246,
-                -0.756
+                0.7557,
+                -0.7591
               ],
               "inFront": true,
               "onCanvas": false
@@ -2479,12 +2518,12 @@
                 -315
               ],
               "uv": [
-                -0.0335,
-                -0.2954
+                -0.0059,
+                -0.2966
               ],
               "frameUv": [
-                -0.0335,
-                -0.2954
+                -0.0059,
+                -0.2966
               ],
               "inFront": true,
               "onCanvas": false
@@ -2497,12 +2536,12 @@
                 -405
               ],
               "uv": [
-                -0.3441,
-                -0.4812
+                -0.31,
+                -0.4809
               ],
               "frameUv": [
-                -0.3441,
-                -0.4812
+                -0.31,
+                -0.4809
               ],
               "inFront": true,
               "onCanvas": false
@@ -2515,12 +2554,12 @@
                 -109.0842
               ],
               "uv": [
-                0.2339,
-                0.0316
+                0.2554,
+                0.0298
               ],
               "frameUv": [
-                0.2339,
-                0.0316
+                0.2554,
+                0.0298
               ],
               "inFront": true,
               "onCanvas": true
@@ -2533,18 +2572,18 @@
           "step": 0,
           "what": "walk to (0.4, -1.6) by W holds and stage-drag turns",
           "position": [
-            0.3711,
-            1.6612,
-            -1.4844
+            0.4146,
+            1.613,
+            -1.6586
           ],
           "yaw": -14.036,
           "pitch": 4,
           "can_stand": true,
-          "moved_m": 1.53,
+          "moved_m": 1.71,
           "expected_m": null,
           "ratio": null,
           "obstructed": false,
-          "path_m": 1.53,
+          "path_m": 1.71,
           "w_holds": 2,
           "overshoots": 0,
           "turn_drags": 1,
@@ -2554,39 +2593,39 @@
           "step": 1,
           "what": "walk to (1.2, -3.6) by W holds and stage-drag turns",
           "position": [
-            1.159,
-            1.3092,
-            -3.4953
+            1.1909,
+            1.2786,
+            -3.5773
           ],
-          "yaw": -21.396,
+          "yaw": -22.026,
           "pitch": 4,
           "can_stand": true,
-          "moved_m": 2.16,
+          "moved_m": 2.07,
           "expected_m": null,
           "ratio": null,
           "obstructed": false,
-          "path_m": 2.16,
+          "path_m": 2.07,
           "w_holds": 2,
           "overshoots": 0,
           "turn_drags": 1,
-          "drag_px": 32.7
+          "drag_px": 35.5
         },
         {
           "step": 2,
           "what": "walk to (2, -5.6) by W holds and stage-drag turns",
           "position": [
-            1.947,
-            0.9407,
-            -5.5064
+            1.9672,
+            0.9333,
+            -5.4963
           ],
-          "yaw": -21.396,
+          "yaw": -22.026,
           "pitch": 4,
           "can_stand": true,
-          "moved_m": 2.16,
+          "moved_m": 2.07,
           "expected_m": null,
           "ratio": null,
           "obstructed": false,
-          "path_m": 2.16,
+          "path_m": 2.07,
           "w_holds": 2,
           "overshoots": 0,
           "turn_drags": 0,
@@ -2596,18 +2635,18 @@
           "step": 3,
           "what": "walk to (2.5, -6.9) by W holds and stage-drag turns",
           "position": [
-            2.4558,
-            0.7013,
-            -6.8051
+            2.5074,
+            0.6883,
+            -6.8314
           ],
-          "yaw": -21.396,
+          "yaw": -22.026,
           "pitch": 4,
           "can_stand": true,
-          "moved_m": 1.395,
+          "moved_m": 1.44,
           "expected_m": null,
           "ratio": null,
           "obstructed": false,
-          "path_m": 1.395,
+          "path_m": 1.44,
           "w_holds": 2,
           "overshoots": 0,
           "turn_drags": 0,
@@ -2617,12 +2656,12 @@
           "step": 4,
           "what": "face (2.9, -1.4, -9.6) by mouse drag",
           "position": [
-            2.4558,
-            0.6719,
-            -6.8051
+            2.5074,
+            0.6707,
+            -6.8314
           ],
-          "yaw": -9.03,
-          "pitch": -36.594,
+          "yaw": -8.071,
+          "pitch": -36.635,
           "can_stand": true,
           "moved_m": 0.0,
           "expected_m": null,
@@ -2631,37 +2670,37 @@
         }
       ],
       "obstructions": [],
-      "walk_seconds_wall": 5.18,
+      "walk_seconds_wall": 10.58,
       "end_pose": {
         "position": [
-          2.4558,
-          0.6718,
-          -6.8051
+          2.5074,
+          0.6707,
+          -6.8314
         ],
-        "yaw": -9.03,
-        "pitch": -36.594,
+        "yaw": -8.071,
+        "pitch": -36.635,
         "fov": 50,
         "eyeHeight": 1.65,
         "ground": {
-          "y": -0.9782,
+          "y": -0.9793,
           "canStand": true
         }
       },
-      "straight_line_m": 7.235,
-      "path_length_m": 7.245,
+      "straight_line_m": 7.277,
+      "path_length_m": 7.29,
       "frames_raf": {
-        "frames": 309,
-        "mean_ms": 16.77,
-        "fps": 59.6,
+        "frames": 632,
+        "mean_ms": 16.88,
+        "fps": 59.3,
         "p50_ms": 16.7,
-        "p95_ms": 16.8,
+        "p95_ms": 16.7,
         "p99_ms": 16.8,
         "max_ms": 50.0,
         "over_50ms": 0,
         "over_100ms": 0
       },
       "frames_viewer": {
-        "frames": 397,
+        "frames": 764,
         "sampleSize": 240,
         "fps": 59.5,
         "intervalMs": {
@@ -2671,10 +2710,10 @@
           "max": 50
         },
         "renderCpuMs": {
-          "mean": 0.7,
-          "p50": 0.7,
-          "p95": 1,
-          "max": 1.5
+          "mean": 1.2,
+          "p50": 1.1,
+          "p95": 1.7,
+          "max": 4.7
         },
         "longFrames": 0
       },
@@ -2684,7 +2723,7 @@
           974,
           1100
         ],
-        "bytes": 120996,
+        "bytes": 122087,
         "source": "webgl canvas",
         "overlays_in_image": false,
         "aspect_error_vs_painting": 0.0
@@ -2698,12 +2737,12 @@
             -500
           ],
           "uv": [
-            0.4992,
-            -0.7578
+            0.5296,
+            -0.7597
           ],
           "frameUv": [
-            0.4992,
-            -0.7578
+            0.5296,
+            -0.7597
           ],
           "inFront": true,
           "onCanvas": false
@@ -2716,12 +2755,12 @@
             -520
           ],
           "uv": [
-            0.7246,
-            -0.756
+            0.7557,
+            -0.7591
           ],
           "frameUv": [
-            0.7246,
-            -0.756
+            0.7557,
+            -0.7591
           ],
           "inFront": true,
           "onCanvas": false
@@ -2734,12 +2773,12 @@
             -315
           ],
           "uv": [
-            -0.0335,
-            -0.2954
+            -0.0059,
+            -0.2966
           ],
           "frameUv": [
-            -0.0335,
-            -0.2954
+            -0.0059,
+            -0.2966
           ],
           "inFront": true,
           "onCanvas": false
@@ -2752,12 +2791,12 @@
             -405
           ],
           "uv": [
-            -0.3441,
-            -0.4812
+            -0.31,
+            -0.4809
           ],
           "frameUv": [
-            -0.3441,
-            -0.4812
+            -0.31,
+            -0.4809
           ],
           "inFront": true,
           "onCanvas": false
@@ -2770,12 +2809,12 @@
             -109.0842
           ],
           "uv": [
-            0.2339,
-            0.0316
+            0.2554,
+            0.0298
           ],
           "frameUv": [
-            0.2339,
-            0.0316
+            0.2554,
+            0.0298
           ],
           "inFront": true,
           "onCanvas": true
@@ -2788,15 +2827,15 @@
         ],
         "radius": 0.6,
         "measured_xz": [
-          2.4558,
-          -6.8051
+          2.5074,
+          -6.8314
         ],
-        "distance_m": 0.105,
+        "distance_m": 0.069,
         "inside": true
       },
       "video_window_s": [
-        3.34,
-        9.42
+        4.71,
+        17.18
       ]
     },
     {
@@ -2879,17 +2918,17 @@
             974,
             1100
           ],
-          "bytes": 184140,
+          "bytes": 191501,
           "source": "webgl canvas",
           "overlays_in_image": false,
           "aspect_error_vs_painting": 0.0,
           "pose": {
             "position": [
-              5.9163,
+              6.0719,
               6.25,
-              11.497
+              11.6882
             ],
-            "yaw": 0.824,
+            "yaw": 0.845,
             "pitch": 1.635,
             "fov": 50,
             "eyeHeight": 1.65,
@@ -2908,11 +2947,11 @@
               ],
               "uv": [
                 0.6936,
-                0.3021
+                0.3022
               ],
               "frameUv": [
                 0.6936,
-                0.3021
+                0.3022
               ],
               "inFront": true,
               "onCanvas": true
@@ -2926,11 +2965,11 @@
               ],
               "uv": [
                 0.8458,
-                0.2969
+                0.297
               ],
               "frameUv": [
                 0.8458,
-                0.2969
+                0.297
               ],
               "inFront": true,
               "onCanvas": true
@@ -2961,12 +3000,12 @@
                 -405
               ],
               "uv": [
-                0.1268,
-                0.4469
+                0.127,
+                0.447
               ],
               "frameUv": [
-                0.1268,
-                0.4469
+                0.127,
+                0.447
               ],
               "inFront": true,
               "onCanvas": true
@@ -2979,12 +3018,12 @@
                 -109.0842
               ],
               "uv": [
-                0.4348,
-                0.7877
+                0.4338,
+                0.7873
               ],
               "frameUv": [
-                0.4348,
-                0.7877
+                0.4338,
+                0.7873
               ],
               "inFront": true,
               "onCanvas": true
@@ -2997,18 +3036,18 @@
           "step": 0,
           "what": "walk to (0.4, 0.6) by W holds and stage-drag turns",
           "position": [
-            0.2994,
-            1.6729,
-            0.4491
+            0.3494,
+            1.6758,
+            0.5241
           ],
           "yaw": -146.31,
           "pitch": 4,
           "can_stand": true,
-          "moved_m": 0.54,
+          "moved_m": 0.63,
           "expected_m": null,
           "ratio": null,
           "obstructed": false,
-          "path_m": 0.54,
+          "path_m": 0.63,
           "w_holds": 1,
           "overshoots": 0,
           "turn_drags": 1,
@@ -3018,74 +3057,74 @@
           "step": 1,
           "what": "walk to (0.3, 4.4) by W holds and stage-drag turns",
           "position": [
-            0.3,
-            1.1896,
-            4.2739
+            0.3012,
+            1.1739,
+            4.3038
           ],
-          "yaw": -179.991,
+          "yaw": 179.27,
           "pitch": 4,
           "can_stand": true,
-          "moved_m": 3.825,
+          "moved_m": 3.78,
           "expected_m": null,
           "ratio": null,
           "obstructed": false,
-          "path_m": 3.825,
+          "path_m": 3.78,
           "w_holds": 2,
           "overshoots": 0,
           "turn_drags": 1,
-          "drag_px": 149.7
+          "drag_px": 153.0
         },
         {
           "step": 2,
           "what": "walk to (1.6, 5.6) by W holds and stage-drag turns",
           "position": [
-            1.5284,
-            1.3835,
-            5.527
+            1.6069,
+            1.475,
+            5.6069
           ],
-          "yaw": -135.57,
+          "yaw": -134.943,
           "pitch": 4,
           "can_stand": true,
-          "moved_m": 1.755,
+          "moved_m": 1.845,
           "expected_m": null,
           "ratio": null,
           "obstructed": false,
-          "path_m": 1.755,
+          "path_m": 1.845,
           "w_holds": 2,
           "overshoots": 0,
           "turn_drags": 1,
-          "drag_px": 197.4
+          "drag_px": 203.5
         },
         {
           "step": 3,
           "what": "walk to (3.4, 7.8) by W holds and stage-drag turns",
           "position": [
-            3.3591,
-            3.8072,
-            7.7503
+            3.373,
+            3.8017,
+            7.7669
           ],
-          "yaw": -140.531,
+          "yaw": -140.73,
           "pitch": 4,
           "can_stand": true,
-          "moved_m": 2.88,
+          "moved_m": 2.79,
           "expected_m": null,
           "ratio": null,
           "obstructed": false,
-          "path_m": 2.88,
+          "path_m": 2.79,
           "w_holds": 2,
           "overshoots": 0,
           "turn_drags": 1,
-          "drag_px": 22.1
+          "drag_px": 25.7
         },
         {
           "step": 4,
           "what": "walk to (5, 10.4) by W holds and stage-drag turns",
           "position": [
-            4.9226,
-            6.2358,
-            10.2751
+            4.9341,
+            6.2415,
+            10.2933
           ],
-          "yaw": -148.231,
+          "yaw": -148.288,
           "pitch": 4,
           "can_stand": true,
           "moved_m": 2.97,
@@ -3096,38 +3135,38 @@
           "w_holds": 2,
           "overshoots": 0,
           "turn_drags": 1,
-          "drag_px": 34.2
+          "drag_px": 33.6
         },
         {
           "step": 5,
           "what": "walk to (6, 11.6) by W holds and stage-drag turns",
           "position": [
-            5.9163,
+            6.0719,
             6.25,
-            11.497
+            11.6882
           ],
-          "yaw": -140.883,
+          "yaw": -140.795,
           "pitch": 4,
           "can_stand": true,
-          "moved_m": 1.575,
+          "moved_m": 1.8,
           "expected_m": null,
           "ratio": null,
           "obstructed": false,
-          "path_m": 1.575,
-          "w_holds": 2,
+          "path_m": 1.8,
+          "w_holds": 1,
           "overshoots": 0,
           "turn_drags": 1,
-          "drag_px": 32.7
+          "drag_px": 33.3
         },
         {
           "step": 6,
           "what": "face (0, 18, -400) by mouse drag",
           "position": [
-            5.9163,
+            6.0719,
             6.25,
-            11.497
+            11.6882
           ],
-          "yaw": 0.824,
+          "yaw": 0.845,
           "pitch": 1.635,
           "can_stand": true,
           "moved_m": 0.0,
@@ -3137,14 +3176,14 @@
         }
       ],
       "obstructions": [],
-      "walk_seconds_wall": 12.44,
+      "walk_seconds_wall": 27.08,
       "end_pose": {
         "position": [
-          5.9163,
+          6.0719,
           6.25,
-          11.497
+          11.6882
         ],
-        "yaw": 0.824,
+        "yaw": 0.845,
         "pitch": 1.635,
         "fov": 50,
         "eyeHeight": 1.65,
@@ -3153,34 +3192,34 @@
           "canStand": true
         }
       },
-      "straight_line_m": 12.93,
-      "path_length_m": 13.545,
+      "straight_line_m": 13.171,
+      "path_length_m": 13.815,
       "frames_raf": {
-        "frames": 741,
-        "mean_ms": 16.78,
+        "frames": 1615,
+        "mean_ms": 16.77,
         "fps": 59.6,
         "p50_ms": 16.7,
-        "p95_ms": 16.8,
+        "p95_ms": 16.7,
         "p99_ms": 16.8,
-        "max_ms": 99.9,
+        "max_ms": 116.6,
         "over_50ms": 1,
-        "over_100ms": 0
+        "over_100ms": 1
       },
       "frames_viewer": {
-        "frames": 1190,
+        "frames": 2456,
         "sampleSize": 240,
-        "fps": 58.8,
+        "fps": 57.6,
         "intervalMs": {
-          "mean": 17.01,
+          "mean": 17.36,
           "p50": 16.7,
           "p95": 16.8,
-          "max": 99.9
+          "max": 116.6
         },
         "renderCpuMs": {
-          "mean": 0.75,
-          "p50": 0.7,
-          "p95": 1.3,
-          "max": 2.3
+          "mean": 1.29,
+          "p50": 1.3,
+          "p95": 1.8,
+          "max": 2.1
         },
         "longFrames": 1
       },
@@ -3190,7 +3229,7 @@
           974,
           1100
         ],
-        "bytes": 184140,
+        "bytes": 191501,
         "source": "webgl canvas",
         "overlays_in_image": false,
         "aspect_error_vs_painting": 0.0
@@ -3205,11 +3244,11 @@
           ],
           "uv": [
             0.6936,
-            0.3021
+            0.3022
           ],
           "frameUv": [
             0.6936,
-            0.3021
+            0.3022
           ],
           "inFront": true,
           "onCanvas": true
@@ -3223,11 +3262,11 @@
           ],
           "uv": [
             0.8458,
-            0.2969
+            0.297
           ],
           "frameUv": [
             0.8458,
-            0.2969
+            0.297
           ],
           "inFront": true,
           "onCanvas": true
@@ -3258,12 +3297,12 @@
             -405
           ],
           "uv": [
-            0.1268,
-            0.4469
+            0.127,
+            0.447
           ],
           "frameUv": [
-            0.1268,
-            0.4469
+            0.127,
+            0.447
           ],
           "inFront": true,
           "onCanvas": true
@@ -3276,12 +3315,12 @@
             -109.0842
           ],
           "uv": [
-            0.4348,
-            0.7877
+            0.4338,
+            0.7873
           ],
           "frameUv": [
-            0.4348,
-            0.7877
+            0.4338,
+            0.7873
           ],
           "inFront": true,
           "onCanvas": true
@@ -3294,15 +3333,15 @@
         ],
         "radius": 0.6,
         "measured_xz": [
-          5.9163,
-          11.497
+          6.0719,
+          11.6882
         ],
-        "distance_m": 0.133,
+        "distance_m": 0.114,
         "inside": true
       },
       "video_window_s": [
-        9.42,
-        22.79
+        17.18,
+        45.48
       ]
     }
   ],
@@ -3311,12 +3350,12 @@
     "min_endpoint_separation_m": 0.3,
     "floors_note": "defaults are the upstream validator floors (0.3 m); small rooms are not asked for more",
     "endpoint_gap_m": {
-      "route-1-down-the-spur/route-2-up-to-the-lookout": 19.444
+      "route-1-down-the-spur/route-2-up-to-the-lookout": 19.667
     }
   },
   "public_desktop": {
     "label": "real public page, desktop Chrome, 1440x900 CSS, mouse and keyboard",
-    "url": "http://127.0.0.1:56309/?world=toledo",
+    "url": "http://127.0.0.1:58556/?world=toledo",
     "viewport": [
       1440,
       900
@@ -3328,7 +3367,7 @@
           1440,
           900
         ],
-        "bytes": 157443,
+        "bytes": 160418,
         "source": "page screenshot",
         "note": "Public page at load, before any input"
       },
@@ -3338,7 +3377,7 @@
           1440,
           900
         ],
-        "bytes": 169308,
+        "bytes": 189782,
         "source": "page screenshot",
         "note": "After real key holds W 900 ms and E 500 ms"
       },
@@ -3348,7 +3387,7 @@
           1440,
           900
         ],
-        "bytes": 100971,
+        "bytes": 101015,
         "source": "page screenshot",
         "note": "Compare dialog opened with the mouse"
       },
@@ -3358,7 +3397,7 @@
           1440,
           900
         ],
-        "bytes": 113446,
+        "bytes": 113591,
         "source": "page screenshot",
         "note": "Original inspector opened with the mouse"
       },
@@ -3368,7 +3407,7 @@
           1440,
           900
         ],
-        "bytes": 157525,
+        "bytes": 160548,
         "source": "page screenshot",
         "note": "After clicking Reset"
       }
@@ -3388,7 +3427,7 @@
       "title": "View of Toledo"
     },
     "difference_from_initial": {
-      "walked": 20.38,
+      "walked": 21.26,
       "reset": 0.03
     },
     "has_touch_class_after_mouse_use": false
@@ -3399,7 +3438,7 @@
       "real_device": false,
       "method": "Desktop chrome with Playwright device emulation: 390x844 CSS viewport, DPR 3, touch, mobile user agent (Pixel 7 string). Touch via CDP Input.dispatchTouchEvent."
     },
-    "url": "http://127.0.0.1:56309/?world=toledo",
+    "url": "http://127.0.0.1:58556/?world=toledo",
     "shots": {
       "initial": {
         "file": "mobile-emulated-initial.jpg",
@@ -3417,7 +3456,7 @@
           1170,
           2532
         ],
-        "bytes": 232839,
+        "bytes": 232253,
         "source": "page screenshot",
         "note": "After holding the touch pad at [0.206, -0.825] of travel for 500 ms"
       },
@@ -3427,7 +3466,7 @@
           1170,
           2532
         ],
-        "bytes": 252537,
+        "bytes": 267119,
         "source": "page screenshot",
         "note": "After a one-finger touch drag of (-140, +0) CSS px on the stage"
       },
@@ -3437,7 +3476,7 @@
           1170,
           2532
         ],
-        "bytes": 256553,
+        "bytes": 253515,
         "source": "page screenshot",
         "note": "Pad held with one finger while a second finger drags the opposite way"
       },
@@ -3538,21 +3577,21 @@
     "touch_frames": {
       "label": "desktop Chrome touch emulation (CDP touch events), not a real device",
       "method": "passive touch listeners + requestAnimationFrame; only intervals with a contact down at both ends",
-      "frames_total": 732,
-      "sample_count": 379,
-      "active_seconds": 6.32,
-      "mean_fps": 60.0,
-      "mean_ms": 16.67,
+      "frames_total": 903,
+      "sample_count": 405,
+      "active_seconds": 6.95,
+      "mean_fps": 58.3,
+      "mean_ms": 17.16,
       "p50_ms": 16.7,
-      "p95_ms": 16.7
+      "p95_ms": 16.8
     },
     "two_touch_proof": {
       "method": "passive touch + pointer listeners in the page; every animation frame stamped with the number of live contacts",
       "max_contacts_whole_run": 2,
       "pointerdowns_whole_run": 9,
       "window": "together",
-      "frames_in_window": 201,
-      "frames_with_two_contacts": 193,
+      "frames_in_window": 146,
+      "frames_with_two_contacts": 138,
       "max_contacts_in_window": 2,
       "distinct_pointer_ids": [
         4,
@@ -3568,17 +3607,17 @@
       "genuine_two_touch": true
     },
     "difference_from_initial": {
-      "joystick": 3.35,
-      "drag": 17.58,
-      "together": 5.91,
+      "joystick": 3.55,
+      "drag": 18.17,
+      "together": 5.61,
       "reset": 0.11
     },
     "difference_note": "Mean absolute grey difference (0-255) against the initial screenshot; raw numbers, not a pass/fail threshold.",
     "video": {
       "file": "mobile.mp4",
-      "start_s": 3.43,
-      "duration_s": 12.56,
-      "bytes": 462884,
+      "start_s": 3.84,
+      "duration_s": 16.78,
+      "bytes": 526842,
       "codec": "h264 (libx264 crf 27), no audio",
       "source": "Playwright screencast recording (about 25 fps); use capture.json for frame timings",
       "frame_check": {
@@ -3595,20 +3634,20 @@
         "rejected": false,
         "status": "ok",
         "times_s": [
-          1.0,
-          2.76,
-          4.52,
-          6.28,
-          8.04,
-          9.8,
-          11.56
+          1.34,
+          3.7,
+          6.05,
+          8.4,
+          10.75,
+          13.1,
+          15.46
         ]
       }
     }
   },
   "mobile_readings": {
     "label": "phone emulation on the diagnostic page; camera read after each real touch gesture",
-    "url": "http://127.0.0.1:56309/?world=toledo&review=1&joystick=1",
+    "url": "http://127.0.0.1:58556/?world=toledo&review=1&joystick=1",
     "stage_box_css": {
       "x": 0,
       "y": 0,
@@ -3632,8 +3671,8 @@
       "max_contacts_whole_run": 2,
       "pointerdowns_whole_run": 4,
       "window": "together",
-      "frames_in_window": 189,
-      "frames_with_two_contacts": 181,
+      "frames_in_window": 66,
+      "frames_with_two_contacts": 64,
       "max_contacts_in_window": 2,
       "distinct_pointer_ids": [
         4,
@@ -3666,62 +3705,62 @@
       },
       "joystick": {
         "position": [
-          0.4848,
-          1.5573,
-          -1.9414
+          0.3553,
+          1.6584,
+          -1.4228
         ],
         "yaw": 0,
         "pitch": 4,
         "fov": 83.564,
         "eyeHeight": 1.65,
         "ground": {
-          "y": -0.0931,
+          "y": 0.0082,
           "canStand": true
         },
         "note": "After holding the touch pad at [0.206, -0.825] of travel for 500 ms"
       },
       "drag": {
         "position": [
-          0.4848,
-          1.5569,
-          -1.9414
+          0.3553,
+          1.6582,
+          -1.4228
         ],
         "yaw": -50.4,
         "pitch": 4,
         "fov": 83.564,
         "eyeHeight": 1.65,
         "ground": {
-          "y": -0.0931,
+          "y": 0.0082,
           "canStand": true
         },
         "note": "After a one-finger touch drag of (-140, +0) CSS px on the stage"
       },
       "together": {
         "position": [
-          1.9168,
-          0.5034,
-          -7.3518
+          0.7417,
+          1.2557,
+          -3.4287
         ],
         "yaw": -0.0,
         "pitch": 4,
         "fov": 83.564,
         "eyeHeight": 1.65,
         "ground": {
-          "y": -1.1474,
+          "y": -0.3953,
           "canStand": true
         },
         "note": "Pad held with one finger while a second finger drags the opposite way"
       }
     },
     "effects": {
-      "joystick_moved_m": 2.001,
+      "joystick_moved_m": 1.466,
       "drag_turned_deg": 50.4,
-      "together_moved_m": 5.597,
+      "together_moved_m": 2.043,
       "together_turned_deg": 50.4
     },
     "status": "done"
   },
-  "finished": "2026-12-11T08:02:59+00:00",
+  "finished": "2026-12-11T08:16:27+00:00",
   "status": "complete",
   "browser_errors": [],
   "failures": [],
@@ -3753,5 +3792,5 @@
     "up-to-the-lookout-view.jpg",
     "walks.mp4"
   ],
-  "total_output_bytes": 6942286
+  "total_output_bytes": 8206331
 }
