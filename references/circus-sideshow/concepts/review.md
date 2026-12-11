@@ -1,5 +1,5 @@
 # Direction study review
 
-A line of gas jets recedes along the left-hand band platform. From the right the paved aisle, curtained entrance and green door extend beyond the near tree. The back has a clear walkway and rail. The tall hat across the forward/lateral pictures belongs to one central performer, so reserve the main soloist for the original platform.
+The actual browser walk revealed tall duplicate performers in the first lateral concepts. Both revised side views show low stalls beneath a violet twilight, with distant pinpricks of gaslight and clear gravel for the foreground figures. The left has two pale tents and a solitary tree, the right an avenue of darker stalls and a bank of trees. The rear looks down a lit lane with a fence on one side. Keep the group of musicians on the one actual stage.
 
 The museum crop fixes the forward view. These three generated paintings interpret the space outside its edges.
