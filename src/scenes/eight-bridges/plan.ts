@@ -154,6 +154,27 @@ const backLine: P2[] = [
   [2.3, 15.2],
 ];
 
+/*
+ * West spans: the zig-zag goes on out of the frame's left edge. From the low bank
+ * it crosses the left shoal and two more elbows to the west bank, which rises
+ * gently toward the painter's height (see BANKS).
+ */
+export const WEST_W = 0.55;
+const westLine: P2[] = [
+  [-4.75, -7.45],
+  [-8.4, -8.75],
+  [-10.9, -5.35],
+  [-14.95, -5.0],
+];
+/* the low wooden landing at the foot of the right ramp, looking across water to the east bank */
+const eastLanding: [P2, P2] = [
+  [4.55, -1.85],
+  [6.75, -2.35],
+];
+
+/** walking range around the painter (the west and rear banks lie out to ~21 m) */
+export const RANGE = 24;
+
 function bandSpan(id: string, label: string, a: P2, b: P2, w: number): Span {
   const t = unit(sub(b, a));
   const n: P2 = [-t[1], t[0]];
@@ -187,13 +208,25 @@ export const SPANS: Span[] = [
   bandSpan('F', 'first back span', backLine[0], backLine[1], BACK_W),
   bandSpan('G', 'back diagonal', backLine[1], backLine[2], BACK_W),
   bandSpan('H', 'last back span', backLine[2], backLine[3], BACK_W),
+  bandSpan('L1', 'west span off the low bank', westLine[0], westLine[1], WEST_W),
+  bandSpan('L2', 'west diagonal', westLine[1], westLine[2], WEST_W),
+  bandSpan('L3', 'west span to the west bank', westLine[2], westLine[3], WEST_W),
+  bandSpan('R', 'east landing', eastLanding[0], eastLanding[1], 1.5),
 ];
-/* back spans meet without gaps: extend each a little into the next */
-for (const id of ['F', 'G', 'H']) {
-  const s = SPANS.find((q) => q.id === id)!;
-  const t = unit(sub(s.axis[1], s.axis[0]));
-  const ext = BACK_W * 0.5;
-  s.quad = [add(s.quad[0], t, id === 'F' ? 0 : -ext), add(s.quad[1], t, id === 'H' ? 0 : ext), add(s.quad[2], t, id === 'H' ? 0 : ext), add(s.quad[3], t, id === 'F' ? 0 : -ext)];
+/* consecutive spans meet without gaps: extend each a little into the next */
+for (const run of [
+  ['F', 'G', 'H'],
+  ['L1', 'L2', 'L3'],
+]) {
+  for (const id of run) {
+    const s = SPANS.find((q) => q.id === id)!;
+    const t = unit(sub(s.axis[1], s.axis[0]));
+    const w = len(sub(s.quad[0], s.quad[3]));
+    const ext = w * 0.5;
+    const first = id === run[0];
+    const last = id === run[run.length - 1];
+    s.quad = [add(s.quad[0], t, first ? 0 : -ext), add(s.quad[1], t, last ? 0 : ext), add(s.quad[2], t, last ? 0 : ext), add(s.quad[3], t, first ? 0 : -ext)];
+  }
 }
 
 export const JOINTS = { J1o, J1i, J2o, J2i, J3o, J3i, K1o, K1i, K2o, K2i, E0o, E0i };
@@ -238,7 +271,103 @@ export const REAR_DIKE: Array<[number, number, number]> = [
   [-0.55, 3.7, 1.25],
   [-1.15, 5.6, DECK],
 ];
+/** the right ramp: off the knoll's right shoulder down to the east landing */
+export const RIGHT_DIKE: Array<[number, number, number]> = [
+  [1.7, -0.15, KNOLL],
+  [3.25, -1.2, 1.25],
+  [4.65, -1.85, DECK],
+];
+export const DIKES = [FRONT_DIKE, REAR_DIKE, RIGHT_DIKE];
 const DIKE_HALF = 0.62;
+
+/**
+ * Long banks out in the marsh, outside the painter's frame on the left, the right
+ * and behind. Their crests climb from the deck height where the boards come ashore
+ * to ~1.6 m, so from the knoll (eye 3.6 m) their iris beds and reeds stand at
+ * eye level against the gold, the way the studies' far beds sit on the horizon.
+ * `half`: half-width of the flat crest; `walk`: half-width of the walkable sward
+ * along it (0: not walkable, a bank seen across the water).
+ */
+export interface Bank {
+  id: string;
+  line: Array<[number, number, number]>;
+  half: number;
+  walk: number;
+}
+export const BANKS: Bank[] = [
+  {
+    id: 'west-bank',
+    line: [
+      [-14.95, -5.0, DECK],
+      [-16.5, -1.7, 1.1],
+      [-17.3, 2.4, 1.6],
+      [-16.1, 6.6, 1.45],
+      [-13.2, 9.8, 1.1],
+      [-9.9, 12.6, 0.9],
+    ],
+    half: 1.45,
+    walk: 0.8,
+  },
+  {
+    id: 'rear-bank',
+    line: [
+      [-9.9, 12.6, 0.9],
+      [-8.2, 16.6, 1.25],
+      [-5.2, 19.6, 1.55],
+      [-1.4, 20.6, 1.6],
+      [1.8, 19.4, 1.15],
+      [2.45, 16.2, DECK],
+    ],
+    half: 1.4,
+    walk: 0.8,
+  },
+  {
+    id: 'north-west-bank',
+    line: [
+      [-8.6, -14.2, 0.6],
+      [-12.4, -12.6, 1.25],
+      [-15.6, -9.4, 1.0],
+    ],
+    half: 1.2,
+    walk: 0,
+  },
+  {
+    // beyond the far bend and the far island, above the top of the frame
+    id: 'far-bank',
+    line: [
+      [-9.2, -18.6, 0.8],
+      [-4.6, -21.0, 1.3],
+      [0.4, -21.6, 1.55],
+      [4.6, -20.6, 1.3],
+      [8.4, -18.6, 0.9],
+    ],
+    half: 1.25,
+    walk: 0,
+  },
+  {
+    id: 'east-bank',
+    line: [
+      [9.0, -14.4, 0.7],
+      [11.4, -9.8, 1.2],
+      [12.9, -4.8, 1.5],
+      [12.6, 0.6, 1.6],
+      [11.2, 5.6, 1.35],
+      [8.6, 9.6, 0.9],
+    ],
+    half: 1.5,
+    walk: 0,
+  },
+  {
+    id: 'rear-right-bank',
+    line: [
+      [5.4, 8.2, 0.7],
+      [8.0, 12.2, 1.25],
+      [7.4, 16.9, 1.15],
+    ],
+    half: 1.15,
+    walk: 0,
+  },
+];
 
 export interface Isle {
   id: string;
@@ -288,13 +417,18 @@ function isleD(s: Isle, x: number, z: number): number {
 export function land(x: number, z: number): number {
   // beyond the walk the gold bed falls away under the mist, so the studies' far banks stand clear on every side
   const far = Math.hypot(x, z);
-  let h = BED - 6.5 * smooth(21, 38, far);
+  let h = BED - 6.5 * smooth(25, 40, far);
   const rise = (top: number, f: number) => BED + (top - BED) * f;
   const k = Math.hypot(x - KNOLL_C[0], z - KNOLL_C[1]);
   h = Math.max(h, rise(KNOLL, 1 - smooth(KNOLL_R, KNOLL_R + 3.6, k)));
-  for (const line of [FRONT_DIKE, REAR_DIKE]) {
+  for (const line of DIKES) {
     const r = dike(line, x, z);
     h = Math.max(h, rise(r.h, 1 - smooth(DIKE_HALF, DIKE_HALF + 0.7 + r.h * 0.6, r.d)));
+  }
+  for (const b of BANKS) {
+    const r = dike(b.line, x, z);
+    if (r.d > b.half + 3) continue;
+    h = Math.max(h, rise(r.h, 1 - smooth(b.half, b.half + 0.9 + r.h * 0.8, r.d)));
   }
   for (const s of ISLES) {
     const e = isleD(s, x, z);
@@ -306,7 +440,8 @@ export function land(x: number, z: number): number {
 /** walkable: knoll top, dike crests, low banks and islands, and the planks */
 export function walkable(x: number, z: number): boolean {
   if (Math.hypot(x - KNOLL_C[0], z - KNOLL_C[1]) < KNOLL_R) return true;
-  for (const line of [FRONT_DIKE, REAR_DIKE]) if (dike(line, x, z).d < DIKE_HALF - 0.05) return true;
+  for (const line of DIKES) if (dike(line, x, z).d < DIKE_HALF - 0.05) return true;
+  for (const b of BANKS) if (b.walk > 0 && dike(b.line, x, z).d < b.walk) return true;
   for (const s of ISLES) if (s.walk && isleD(s, x, z) < 0.92) return true;
   return deckTop(x, z) !== null;
 }

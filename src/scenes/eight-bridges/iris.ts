@@ -237,6 +237,93 @@ function budHead(m: Mesher, c: V3, s: number, rnd: () => number): void {
   }
 }
 
+/* ------------------------------------------------------------------ reeds */
+
+/** face normals of a flat ribbon with a fixed side direction, facing up where it can */
+function ribbonNormals(pts: V3[], side: V3): V3[] {
+  return pts.map((p, j) => {
+    const q = pts[Math.min(pts.length - 1, j + 1)];
+    const o = pts[Math.max(0, j - 1)];
+    const n = norm(crossV(side, norm([q[0] - o[0], q[1] - o[1], q[2] - o[2]])));
+    return n[1] < 0 ? ([-n[0], -n[1], -n[2]] as V3) : n;
+  });
+}
+
+const REED_GREENS = ['#4f7a45', '#5d8649', '#6b8a4c', '#46703f'].map((c) => new THREE.Color(c));
+const REED_DRY = new THREE.Color('#a08a58');
+const PLUME = ['#a8906a', '#b39c74', '#9c8466'].map((c) => new THREE.Color(c));
+
+/**
+ * A clump of reeds at the back of a bank: tall culms in the same flat strokes as
+ * the iris swords, narrow leaves arching off them, and a soft brown plume at the
+ * top of most. They carry the bank's silhouette up to eye level against the gold.
+ */
+export function reedClump(m: Mesher, base: V3, r: number, culms: number, height: [number, number], rnd: () => number, visible: Visible): number {
+  let kept = 0;
+  for (let i = 0; i < culms; i++) {
+    const a = rnd() * Math.PI * 2;
+    const d = Math.sqrt(rnd()) * r;
+    const root: V3 = [base[0] + Math.cos(a) * d, base[1] - 0.02, base[2] + Math.sin(a) * d];
+    const H = height[0] + (height[1] - height[0]) * rnd();
+    const lean: V3 = norm([(rnd() - 0.5) * 0.22, 1, (rnd() - 0.5) * 0.22]);
+    const tip = add(root, lean, H);
+    const pts = bez(root, add(root, [0, 1, 0], H * 0.5), tip, 8);
+    const g = REED_GREENS[Math.floor(rnd() * REED_GREENS.length)];
+    const fanAz = rnd() * Math.PI;
+    const sideDir: V3 = [Math.cos(fanAz), 0, Math.sin(fanAz)];
+    const side = pts.map(() => sideDir);
+    const nrm = pts.map(() => [-sideDir[2], 0, sideDir[0]] as V3);
+    const half = pts.map((_, j) => 0.011 * (1 - (j / (pts.length - 1)) * 0.6));
+    const cols = pts.map((_, j) => g.clone().lerp(REED_DRY, (j / (pts.length - 1)) * 0.45));
+    if (!edgesClear(pts, side, half, visible)) continue;
+    m.ribbon(pts, side, half, nrm, cols);
+    kept++;
+    // leaves arching off the culm
+    const nl = 2 + Math.floor(rnd() * 3);
+    for (let k = 0; k < nl; k++) {
+      const t = 0.25 + (k / nl) * 0.5 + rnd() * 0.08;
+      const at = add(root, lean, H * t);
+      const az = rnd() * Math.PI * 2;
+      const out: V3 = [Math.cos(az), 0, Math.sin(az)];
+      const L = 0.35 + rnd() * 0.3;
+      const lp = bez(at, add(add(at, out, L * 0.5), [0, 1, 0], L * 0.35), add(add(at, out, L), [0, 1, 0], L * (rnd() * 0.3 - 0.15)), 5);
+      const ls = norm(crossV(out, [0, 1, 0]));
+      const lh = lp.map((_, j) => 0.016 * Math.pow(1 - j / (lp.length - 1), 0.7) + 0.001);
+      if (!edgesClear(lp, lp.map(() => ls), lh, visible)) continue;
+      m.ribbon(
+        lp,
+        lp.map(() => ls),
+        lh,
+        ribbonNormals(lp, ls),
+        lp.map((_, j) => g.clone().lerp(REED_DRY, (j / (lp.length - 1)) * 0.3)),
+      );
+    }
+    // the plume: a few soft strokes hanging from the top
+    if (rnd() < 0.8) {
+      const pc = PLUME[Math.floor(rnd() * PLUME.length)];
+      const droopAz = rnd() * Math.PI * 2;
+      const dd: V3 = [Math.cos(droopAz), 0, Math.sin(droopAz)];
+      for (let k = 0; k < 4; k++) {
+        const L = 0.22 + rnd() * 0.12;
+        const o: V3 = norm(add(dd, [(rnd() - 0.5) * 0.8, 0, (rnd() - 0.5) * 0.8]));
+        const s0 = add(tip, [0, -0.03 * k, 0]);
+        const pp = bez(s0, add(add(s0, o, L * 0.4), [0, 1, 0], L * 0.2), add(add(s0, o, L * 0.7), [0, -1, 0], L * 0.5), 4);
+        const ps = norm(crossV(o, [0, 1, 0]));
+        const ph = pp.map((_, j) => 0.018 * Math.sin(Math.PI * Math.min(1, 0.15 + j / (pp.length - 1))) + 0.002);
+        if (!edgesClear(pp, pp.map(() => ps), ph, visible)) continue;
+        m.ribbon(
+          pp,
+          pp.map(() => ps),
+          ph,
+          ribbonNormals(pp, ps),
+          pp.map((_, j) => pc.clone().lerp(REED_DRY, j / (pp.length - 1) * 0.4)),
+        );
+      }
+    }
+  }
+  return kept;
+}
+
 /** a bed: plants scattered over an ellipse footprint (x, z centre, radii, rotation) */
 export interface Bed {
   c: [number, number];

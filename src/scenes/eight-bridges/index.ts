@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { makeAtelier, type AtelierContext, type AtelierSpec } from '../../atelier';
 import type { WorldFactory } from '../../world';
 import { bridgeErasures, buildBridge, seen } from './bridge';
-import { plant, plantBed, type Bed, type PlantOptions } from './iris';
+import { plant, plantBed, reedClump, type Bed, type PlantOptions } from './iris';
 import { Mesher, seeded, type V3 } from './mesh';
 import { inkWood, plantMaterial, waterMaterial } from './paint';
 import * as P from './plan';
@@ -21,6 +21,11 @@ import * as T from './traces';
  * bend and a far island. A raised dike leads down from the knoll to the low
  * bank where the first span starts; behind the knoll a rear landing starts
  * three more spans (eight in all) away between sparse beds.
+ *
+ * Outside the frame the zig-zag goes on west from the low bank to a west bank, a
+ * third ramp leads down to a low wooden landing on the right, and long banks out
+ * in the marsh climb to ~1.6 m so their iris runs and reeds stand at the eye
+ * height of a visitor turning on the knoll (plan.ts, BANKS).
  *
  * Seven painted iris beds are hand-traced volumes at their own depths (where
  * their stems meet the water); thousands of modelled leaves and flowers stand
@@ -225,6 +230,114 @@ function build(a: AtelierContext): void {
     scattered++;
   }
 
+  /* the banks out in the marsh: beds along both shoulders, reeds on the far side, a few beds beside the boards */
+  const br = seeded(1716);
+  // everything planted for the turned views also keeps a clear margin outside the painter's frame
+  const clear = (p: V3): boolean => {
+    const q = P.project(p[0], p[1], p[2]);
+    if (q && q[0] > -0.03 && q[0] < 1.03 && q[1] > -0.03 && q[1] < 1.03 && p[1] > -0.015) return false;
+    return ok(p);
+  };
+  const reeds = new Mesher();
+  let nCulms = 0;
+  const bankBeds = (b: P.Bank): void => {
+    let along = 0;
+    const phase = b.line[0][0] * 1.7 + b.line[0][1];
+    for (let i = 0; i + 1 < b.line.length; i++) {
+      const [ax, az, ah] = b.line[i];
+      const [bx, bz, bh] = b.line[i + 1];
+      const L = Math.hypot(bx - ax, bz - az);
+      const tx = (bx - ax) / L;
+      const tz = (bz - az) / L;
+      // the side away from the painter is the bank's back
+      const mx = (ax + bx) / 2;
+      const mz = (az + bz) / 2;
+      const back = Math.sign(-tz * mx + tx * mz) || 1;
+      for (let s = 0.4; s < L; s += 1.05 + br() * 0.7) {
+        const cx = ax + tx * s;
+        const cz = az + tz * s;
+        const h = ah + ((bh - ah) * s) / L;
+        if (h < 0.55 && b.walk > 0) continue; // where the boards come ashore the bank stays open
+        // Kōrin's rhythm: runs of beds with open gold between them, not a hedge
+        const run = Math.sin((along + s) * 0.62 + phase) + 0.55 * Math.sin((along + s) * 1.45 + phase * 0.3);
+        if (run < -0.8) continue;
+        const thin = run < -0.25;
+        for (const side of [back, -back]) {
+          if (thin && br() < 0.5) continue;
+          if (br() < (side === back ? 0.12 : 0.3)) continue;
+          const r0 = 0.45 + br() * (side === back ? 0.8 : 0.55);
+          const off = (b.walk > 0 ? b.walk + 0.3 : 0.1) + r0 * 0.6 + br() * 0.5;
+          const grand = br() < 0.45;
+          const o: PlantOptions = grand ? { height: [1.0, 1.5], leaves: [6, 10], flower: 0.62, droop: 0.12, head: 1.35 } : br() < 0.6 ? TALL : LOW;
+          const bed: Bed = { c: [cx - tz * off * side, cz + tx * off * side], r: [r0, r0 * (0.55 + br() * 0.45)], rot: Math.atan2(tz, tx), plants: Math.round(r0 * r0 * 26 + 6), o };
+          tally(plantBed(leaves, bed, root, free, rnd, clear));
+        }
+        // reeds along the back of the crest, a little further out, in stands rather than a fringe
+        if (run > 0.05 && br() < 0.6) {
+          const off = b.half * (b.walk > 0 ? 1.0 : 0.6) + br() * 0.6;
+          const x = cx - tz * off * back;
+          const z = cz + tx * off * back;
+          if (free(x, z)) nCulms += reedClump(reeds, [x, root(x, z), z], 0.35 + br() * 0.45, 9 + Math.floor(br() * 14), [1.8, 2.8], br, clear);
+        }
+      }
+      along += L;
+    }
+  };
+  for (const b of P.BANKS) bankBeds(b);
+  // a few big beds and reed stands placed by hand where the bank crests face the knoll squarely
+  const GRAND: PlantOptions = { height: [1.0, 1.5], leaves: [6, 10], flower: 0.62, droop: 0.12, head: 1.35 };
+  const ANCHORS: Array<{ bed: Bed; reeds?: [number, number] }> = [
+    { bed: { c: [-15.4, 0.9], r: [0.9, 1.5], rot: 0.2, plants: 34, o: GRAND } },
+    { bed: { c: [-18.9, 3.6], r: [0.8, 1.7], rot: 0.2, plants: 34, o: TALL }, reeds: [-19.3, 1.6] },
+    { bed: { c: [-15.2, 5.4], r: [0.7, 1.0], plants: 18, o: LOW } },
+    { bed: { c: [-2.8, 18.6], r: [1.6, 0.7], rot: 0.25, plants: 30, o: GRAND } },
+    { bed: { c: [0.8, 21.8], r: [1.4, 0.8], rot: -0.3, plants: 30, o: TALL }, reeds: [-1.4, 22.2] },
+    { bed: { c: [-12.6, -14.2], r: [1.3, 0.8], rot: -0.4, plants: 26, o: GRAND }, reeds: [-13.6, -14.2] },
+  ];
+  for (const { bed, reeds: rd } of ANCHORS) {
+    tally(plantBed(leaves, bed, root, free, rnd, clear));
+    if (rd && free(rd[0], rd[1])) nCulms += reedClump(reeds, [rd[0], root(rd[0], rd[1]), rd[1]], 0.6, 20, [1.9, 2.8], br, clear);
+  }
+  // beside the boards: irises thick by the posts of the west spans and the back spans, and around the east landing
+  for (const s of P.SPANS.filter((q) => ['F', 'G', 'H', 'L1', 'L2', 'L3', 'R'].includes(q.id))) {
+    const [a, b] = s.axis;
+    const L = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    const tx = (b[0] - a[0]) / L;
+    const tz = (b[1] - a[1]) / L;
+    const w = Math.hypot(s.quad[0][0] - s.quad[3][0], s.quad[0][1] - s.quad[3][1]);
+    // the west spans keep their boards in view from the knoll and the dike: low clumps on the far side only
+    const west = s.id.startsWith('L');
+    const mx = (a[0] + b[0]) / 2;
+    const mz = (a[1] + b[1]) / 2;
+    const away = Math.sign(-tz * mx + tx * mz) || 1;
+    for (let t = 0.12; t < 0.95; t += 0.24 + br() * 0.16) {
+      for (const side of west ? [away] : [1, -1]) {
+        if (br() < (west ? 0.4 : 0.25)) continue;
+        const r0 = 0.4 + br() * 0.5;
+        const off = w / 2 + 0.25 + r0 * 0.7 + br() * 0.4;
+        const c: [number, number] = [a[0] + tx * L * t - tz * off * side, a[1] + tz * L * t + tx * off * side];
+        tally(plantBed(leaves, { c, r: [r0 * 1.3, r0 * 0.8], rot: Math.atan2(tz, tx), plants: Math.round(r0 * 40 + 6), o: west || br() > 0.7 ? LOW : TALL }, root, free, rnd, clear));
+      }
+    }
+  }
+  // reeds where the knoll and the ramps meet the water, to the sides and behind (never in the painter's frame)
+  const KNOLL_REEDS: Array<[number, number, number]> = [
+    [-3.1, 1.6, 0.5],
+    [-2.6, 3.4, 0.45],
+    [3.2, 1.9, 0.55],
+    [2.2, 3.9, 0.4],
+    [1.9, 5.6, 0.45],
+    [-3.4, 5.2, 0.5],
+    [-5.6, -1.6, 0.55],
+    [5.4, -0.2, 0.5],
+    [-12.6, -7.4, 0.5],
+    [-9.4, -4.2, 0.45],
+    [-6.8, -6.1, 0.4],
+    [7.6, -3.9, 0.5],
+    [3.9, 7.4, 0.45],
+  ];
+  for (const [x, z, r] of KNOLL_REEDS) if (free(x, z)) nCulms += reedClump(reeds, [x, root(x, z), z], r, 12 + Math.floor(br() * 10), [1.7, 2.6], br, clear);
+
   /* grass on the knoll's flanks and the dikes' shoulders */
   const grass = new Mesher();
   const gr = seeded(52);
@@ -242,6 +355,36 @@ function build(a: AtelierContext): void {
     const r = plant(grass, [x, h - 0.01, z], tuft, gr, ok);
     if (r.leaves) nTufts++;
   }
+  // and on the banks' crests and shoulders, thinner on the walked sward
+  for (const b of P.BANKS) {
+    for (let i = 0; i + 1 < b.line.length; i++) {
+      const [ax, az] = b.line[i];
+      const [bx, bz] = b.line[i + 1];
+      const L = Math.hypot(bx - ax, bz - az);
+      for (let k = 0; k < L * 9; k++) {
+        const t = gr();
+        const off = (gr() * 2 - 1) * (b.half + 0.6);
+        const x = ax + (bx - ax) * t - ((bz - az) / L) * off;
+        const z = az + (bz - az) * t + ((bx - ax) / L) * off;
+        const h = P.land(x, z);
+        if (h < 0.05) continue;
+        if (P.walkable(x, z) && gr() < 0.6) continue;
+        if (P.SPANS.some((s) => P.inQuad(s.quad, x, z, -0.1))) continue;
+        if (plant(grass, [x, h - 0.01, z], tuft, gr, clear).leaves) nTufts++;
+      }
+    }
+  }
+  // and on the right ramp's shoulders
+  for (let i = 0; i < 160; i++) {
+    const t = gr();
+    const [ax, az] = P.RIGHT_DIKE[0];
+    const [bx, bz] = P.RIGHT_DIKE[P.RIGHT_DIKE.length - 1];
+    const x = ax + (bx - ax) * t + (gr() - 0.5) * 2.4;
+    const z = az + (bz - az) * t + (gr() - 0.5) * 2.4;
+    const h = P.land(x, z);
+    if (h < 0.05 || (P.walkable(x, z) && gr() < 0.75) || Math.hypot(x, z) < 1.2) continue;
+    if (plant(grass, [x, h - 0.01, z], tuft, gr, clear).leaves) nTufts++;
+  }
 
   const flora = new THREE.Mesh(leaves.build(), plantMaterial(a));
   flora.name = `kakitsubata:${nPlants}-plants-${nLeaves}-leaves-${nFlowers}-flowers`;
@@ -252,11 +395,18 @@ function build(a: AtelierContext): void {
   grassMesh.name = `bank-grass:${nTufts}-tufts`;
   grassMesh.receiveShadow = true;
   a.scene.add(grassMesh);
+  const reedMesh = new THREE.Mesh(reeds.build(), plantMaterial(a));
+  reedMesh.name = `reeds:${nCulms}-culms`;
+  reedMesh.castShadow = true;
+  reedMesh.receiveShadow = true;
+  a.scene.add(reedMesh);
 
   /* banks: walking tracks, a retaining row of stakes at the low bank and landings, stones */
   a.path('track:knoll-to-low-bank', P.FRONT_DIKE.map(([x, z]) => [x, z] as [number, number]).concat([[-3.7, -6.45]]), 0.62, '#a3864d');
   a.path('track:knoll-to-rear-landing', [[0.15, 1.0] as [number, number], ...P.REAR_DIKE.map(([x, z]) => [x, z] as [number, number]), [-1.3, 6.1]], 0.58, '#a3864d');
   a.path('track:knoll-top', [[-0.7, -0.35], [0, 0.1], [0.5, 0.9], [0.15, 1.0]], 0.7, '#ad9157');
+  a.path('track:knoll-to-east-landing', [[0.6, 0.2] as [number, number], ...P.RIGHT_DIKE.map(([x, z]) => [x, z] as [number, number])], 0.58, '#a3864d');
+  for (const b of P.BANKS.filter((q) => q.walk > 0)) a.path(`track:${b.id}`, b.line.map(([x, z]) => [x, z] as [number, number]), b.walk * 1.5, '#a3864d');
   banks(a);
 
   /*
@@ -264,12 +414,12 @@ function build(a: AtelierContext): void {
    * the terrain and the painted beds but before every modelled pile, stake and
    * leaf, so their submerged parts never show (from the painter's eye or anywhere).
    */
-  const R = 30;
+  const R = 36;
   const mask = new THREE.Mesh(new THREE.CircleGeometry(R, 96).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ colorWrite: false }));
   mask.name = 'water-surface:depth-mask';
   mask.renderOrder = 1;
   a.scene.add(mask);
-  for (const o of [flora, grassMesh]) o.renderOrder = 2;
+  for (const o of [flora, grassMesh, reedMesh]) o.renderOrder = 2;
   a.scene.traverse((o) => {
     if (o.name.startsWith('yatsuhashi:') || o.name.startsWith('span-') || o.name === 'bank-stakes') o.renderOrder = 2;
   });
@@ -305,7 +455,7 @@ function banks(a: AtelierContext): void {
       const x = isle.c[0] + Math.cos(t) * isle.r[0] * 0.97;
       const z = isle.c[1] + Math.sin(t) * isle.r[1] * 0.97;
       if (P.SPANS.some((s) => P.inQuad(s.quad, x, z, -0.08))) continue; // the boards come ashore here
-      if ([P.FRONT_DIKE, P.REAR_DIKE].some((l) => P.dike(l, x, z).d < 0.75)) continue; // the track comes down here
+      if ([...P.DIKES, ...P.BANKS.map((b) => b.line)].some((l) => P.dike(l, x, z).d < 0.75)) continue; // the track comes down here
       const top = Math.max(P.land(x, z), 0) + 0.02 + rnd() * 0.05;
       const r = 0.03 + rnd() * 0.012;
       if (seen([x, top, z], [x, P.BED, z])) continue;
@@ -347,9 +497,7 @@ function banks(a: AtelierContext): void {
 
 /* ------------------------------------------------------------------ spec */
 
-/** while the atelier lays its terrain the planks are left out of the ground (they are drawn as boards) */
-let shaping = false;
-
+/** the atelier lays its terrain from the banks alone: the planks are drawn as boards, not ground */
 const spec: AtelierSpec = {
   id: 'eight-bridges',
   eye: P.EYE,
@@ -359,9 +507,9 @@ const spec: AtelierSpec = {
   sky: ['#c49a58', '#d9b373', '#cfa86a'],
   floor: ['#cfa565', '#9d7a44'],
   horizon: 0,
-  range: 19.5,
+  range: P.RANGE,
   depth: 160,
-  height: (x, z) => (shaping ? P.land(x, z) : P.walkHeight(x, z)),
+  height: P.land,
   bounded: (x, z) => P.walkable(x, z),
   cast: [-0.45, 0.85, 0.32],
   build,
@@ -370,15 +518,13 @@ const spec: AtelierSpec = {
 const atelier = makeAtelier(spec);
 
 /**
- * The terrain is the knoll, dikes, banks and the gold bed only. Once the world
- * stands, height() also answers for the plank deck — the same deckTop() the
- * boards were cut to — so walking feet and drawn boards share one surface.
+ * The terrain is the knoll, dikes, banks and the gold bed only. The world each
+ * call returns answers groundY with the walking surface instead — the same
+ * deckTop() the boards were cut to — so walking feet and drawn boards share one
+ * surface. Nothing is shared between calls, so overlapping loads cannot change
+ * each other's ground.
  */
 export const createWorld: WorldFactory = async (scene) => {
-  shaping = true;
-  try {
-    return await atelier(scene);
-  } finally {
-    shaping = false;
-  }
+  const world = await atelier(scene);
+  return { ...world, groundY: (x: number, z: number) => P.walkHeight(x, z) };
 };

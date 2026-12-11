@@ -399,6 +399,15 @@ function genericJoints(): Joint[] {
     out.push(across(S[id], 0.5));
   }
   out.push(across(S.H, 0.97));
+  // the west spans over the left shoal and water, and the outer edge of the east landing
+  for (const [id, ts] of [
+    ['L1', [0.5, 0.985]],
+    ['L2', [0.5, 0.97]],
+    ['L3', [0.03, 0.5]],
+    ['R', [0.55, 0.97]],
+  ] as const) {
+    for (const t of ts) out.push(across(S[id], t));
+  }
   return out;
 }
 
@@ -457,6 +466,9 @@ function sills(m: Mesher): void {
     [S.E, 0.995],
     [S.F, 0.0],
     [S.H, 1.0],
+    [S.L1, 0.0],
+    [S.L3, 1.0],
+    [S.R, 0.0],
   ];
   for (const [s, t] of ends) {
     const l = lerp2(s.quad[0], s.quad[1], t);
