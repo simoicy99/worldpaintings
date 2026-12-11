@@ -6,15 +6,15 @@
  */
 import registry from './surrounds.json';
 import { membrane } from './raster';
-import { alignmentOf, bindAlignment, drawSurround } from './surround-alignment';
+// every read of the generated paint goes through its own alignment (surround-alignment.ts)
+import { drawSurround } from './surround-alignment';
 
 export type SurroundRect = readonly [number, number, number, number];
 
-/** The registered rect (provenance geometry); the generated plate's own alignment travels with it. */
 export function surroundRect(id: string): SurroundRect | null {
   const r = (registry as Record<string, number[] | undefined>)[id];
   if (!r || r.length !== 4 || !(r[2] > r[0]) || !(r[3] > r[1])) return null;
-  return bindAlignment([r[0], r[1], r[2], r[3]] as const, id);
+  return [r[0], r[1], r[2], r[3]];
 }
 
 function context(w: number, h: number): CanvasRenderingContext2D | null {
@@ -29,7 +29,7 @@ export function surroundGuide(img: HTMLImageElement, rect: SurroundRect, W: numb
   const g = context(W, H);
   if (!g) return null;
   g.imageSmoothingQuality = 'high';
-  drawSurround(g, img, rect, W, H, alignmentOf(rect));
+  drawSurround(g, img, rect, W, H);
   return g.getImageData(0, 0, W, H).data;
 }
 
@@ -70,7 +70,7 @@ export function surroundComposite(img: HTMLImageElement, rect: SurroundRect, pla
   const g = context(S, S);
   if (!g) return null;
   g.imageSmoothingQuality = 'high';
-  drawSurround(g, img, [0, 0, 1, 1], S, S, alignmentOf(rect));
+  drawSurround(g, img, [0, 0, 1, 1], S, S);
   const out = g.getImageData(0, 0, S, S);
   const sd = out.data;
   const px0 = rect[0] * S;
@@ -168,10 +168,8 @@ export function registerSurround(
   const gg = context(w, h + 2 * my);
   if (!go || !gg) return rect;
   go.drawImage(original, 0, 0, w, h);
-  const sw = img.naturalWidth;
-  const sh = img.naturalHeight;
   const rh = rect[3] - rect[1];
-  gg.drawImage(img, rect[0] * sw, (rect[1] - (my / h) * rh) * sh, (rect[2] - rect[0]) * sw, rh * ((h + 2 * my) / h) * sh, 0, 0, w, h + 2 * my);
+  drawSurround(gg, img, [rect[0], rect[1] - (my / h) * rh, rect[2], rect[3] + (my / h) * rh], w, h + 2 * my);
   const lum = (d: Uint8ClampedArray) => {
     const L = new Float32Array(d.length / 4);
     for (let i = 0; i < L.length; i++) L[i] = 0.3 * d[i * 4] + 0.59 * d[i * 4 + 1] + 0.11 * d[i * 4 + 2];

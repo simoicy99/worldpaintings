@@ -91,19 +91,30 @@ function axis(knots: readonly Knot[] | undefined): ((p: number) => number) | nul
 }
 
 const identity = (p: number) => p;
-const warps = new WeakMap<object, SurroundWarp>();
 
-/** Remembers the alignment registered for `id` against its rect (null when it has none). */
-export function bindAlignment<T extends object>(rect: T, id: string): T {
-  const a = ALIGN[id];
+export function alignmentFor(id: string): SurroundWarp | null {
+  const a = Object.prototype.hasOwnProperty.call(ALIGN, id) ? ALIGN[id] : undefined;
   const u = axis(a?.u);
   const v = axis(a?.v);
-  if (u || v) warps.set(rect, { u: u ?? identity, v: v ?? identity });
-  return rect;
+  return u || v ? { u: u ?? identity, v: v ?? identity } : null;
 }
 
-export function alignmentOf(rect: object): SurroundWarp | null {
-  return warps.get(rect) ?? null;
+// The alignment belongs to the generated image, not to any rect: whatever registration the canvas
+// is given later, every read of the surround (guide, composite, registration) sees the same warp.
+const byImage = new WeakMap<HTMLImageElement, SurroundWarp | null>();
+function alignmentOfImage(img: HTMLImageElement): SurroundWarp | null {
+  if (byImage.has(img)) return byImage.get(img) ?? null;
+  const m = /\/art\/([^/?#]+)\/surround\.webp(?:[?#]|$)/.exec(img.currentSrc || img.src);
+  let warp: SurroundWarp | null = null;
+  if (m) {
+    try {
+      warp = alignmentFor(decodeURIComponent(m[1]));
+    } catch {
+      warp = null;
+    }
+  }
+  byImage.set(img, warp);
+  return warp;
 }
 
 interface Taps {
@@ -149,7 +160,7 @@ function taps(n: number, a: number, b: number, map: (p: number) => number, size:
 
 /**
  * Draws `region` ([left, top, right, bottom] of the registered square) of the generated surround
- * into `g` at W × H. Without an alignment this is the plain crop-and-scale it always was.
+ * into `g` at W × H, through its alignment. Without one this is the plain crop-and-scale it always was.
  */
 export function drawSurround(
   g: CanvasRenderingContext2D,
@@ -157,8 +168,8 @@ export function drawSurround(
   region: readonly [number, number, number, number],
   W: number,
   H: number,
-  warp: SurroundWarp | null,
 ): void {
+  const warp = alignmentOfImage(img);
   const sw = img.naturalWidth;
   const sh = img.naturalHeight;
   if (!warp) {
