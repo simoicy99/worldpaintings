@@ -1,0 +1,3757 @@
+{
+  "tool": "tools/capture/capture.py",
+  "warning": "Raw capture record. Nothing here is a visual judgment; inspect every image and video.",
+  "started": "2026-12-11T08:01:10+00:00",
+  "world": "toledo",
+  "sky_mode": "outdoor",
+  "plan_file": "tools/capture/toledo.json",
+  "plan_sha256": "dcc2e3b7c3c61a5c1c643f30a4d0aaacb22f4539af612665b1d4d7360a4bd8d9",
+  "painting": {
+    "original": "public/art/toledo/original.jpg",
+    "size": [
+      1461,
+      1650
+    ],
+    "aspect": 0.88545,
+    "orientation": "portrait",
+    "source_json": "references/toledo/source.json",
+    "mismatches": [],
+    "caption": "El Greco (Domenikos Theotokopoulos), View of Toledo (ca. 1599–1600). The Metropolitan Museum of Art, 29.100.6."
+  },
+  "viewport": {
+    "size_spec": "long:1100",
+    "css": [
+      974,
+      1100
+    ],
+    "aspect": 0.88545,
+    "aspect_error_vs_painting": 0.0
+  },
+  "served": {
+    "dist": "dist",
+    "url": "http://127.0.0.1:56309/",
+    "mode": "local-dist",
+    "index_sha256": "386e438e2f3875afbc64a5888f0ec07d35e532960f95324587a82c4c944b0fe4",
+    "note": "Local uncompressed static server (no gzip/brotli); GitHub Pages compresses text."
+  },
+  "urls": {
+    "public": "http://127.0.0.1:56309/?world=toledo",
+    "diagnostic": "http://127.0.0.1:56309/?world=toledo&review=1"
+  },
+  "git": {
+    "head": "02364cda9597159ef0e4750bc10d26cb8359ff6d",
+    "dirty_paths": 0,
+    "describe": "02364cd"
+  },
+  "environment": {
+    "browser": "chrome",
+    "browser_version": "159.0.8154.58",
+    "headless": true,
+    "playwright": "1.65.3",
+    "python": "3.12.14",
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "chrome_flags": [
+      "--disable-background-timer-throttling",
+      "--disable-backgrounding-occluded-windows",
+      "--disable-renderer-backgrounding"
+    ],
+    "gpu": {
+      "vendor": "Google Inc. (Apple)",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+  },
+  "cold_load": {
+    "context": "fresh browser context (empty cache), desktop diagnostic page at the painting aspect",
+    "ready_seconds_wall": 1.91,
+    "viewer_load_ms": 1737,
+    "resource_timing_same_origin": {
+      "count": 18,
+      "transfer_bytes": 1989412,
+      "navigation": {
+        "transferSize": 8511,
+        "encodedBodySize": 8211,
+        "domContentLoadedMs": 51,
+        "loadMs": 67
+      },
+      "resources": [
+        {
+          "name": "http://127.0.0.1:56309/fonts/baskervville-latin-400.woff2",
+          "type": "link",
+          "transferSize": 19052,
+          "encodedBodySize": 18752,
+          "decodedBodySize": 18752,
+          "durationMs": 14
+        },
+        {
+          "name": "http://127.0.0.1:56309/assets/index-BszxXBCX.js",
+          "type": "script",
+          "transferSize": 55451,
+          "encodedBodySize": 55151,
+          "decodedBodySize": 55151,
+          "durationMs": 13
+        },
+        {
+          "name": "http://127.0.0.1:56309/assets/index-YzDfVC29.css",
+          "type": "link",
+          "transferSize": 19691,
+          "encodedBodySize": 19391,
+          "decodedBodySize": 19391,
+          "durationMs": 11
+        },
+        {
+          "name": "http://127.0.0.1:56309/assets/viewer-DUtUyof3.js",
+          "type": "script",
+          "transferSize": 373177,
+          "encodedBodySize": 372877,
+          "decodedBodySize": 372877,
+          "durationMs": 8
+        },
+        {
+          "name": "http://127.0.0.1:56309/assets/three.core-DRmbmpn8.js",
+          "type": "script",
+          "transferSize": 247386,
+          "encodedBodySize": 247086,
+          "decodedBodySize": 247086,
+          "durationMs": 3
+        },
+        {
+          "name": "http://127.0.0.1:56309/art/paris/thumb.webp",
+          "type": "img",
+          "transferSize": 58860,
+          "encodedBodySize": 58560,
+          "decodedBodySize": 58560,
+          "durationMs": 6
+        },
+        {
+          "name": "http://127.0.0.1:56309/art/bedroom/thumb.webp",
+          "type": "img",
+          "transferSize": 97490,
+          "encodedBodySize": 97190,
+          "decodedBodySize": 97190,
+          "durationMs": 8
+        },
+        {
+          "name": "http://127.0.0.1:56309/art/vermeer/thumb.webp",
+          "type": "img",
+          "transferSize": 61006,
+          "encodedBodySize": 60706,
+          "decodedBodySize": 60706,
+          "durationMs": 11
+        },
+        {
+          "name": "http://127.0.0.1:56309/art/toledo/original.jpg",
+          "type": "img",
+          "transferSize": 717403,
+          "encodedBodySize": 717103,
+          "decodedBodySize": 717103,
+          "durationMs": 13
+        },
+        {
+          "name": "http://127.0.0.1:56309/art/toledo/thumb.webp",
+          "type": "img",
+          "transferSize": 43222,
+          "encodedBodySize": 42922,
+          "decodedBodySize": 42922,
+          "durationMs": 12
+        },
+        {
+          "name": "http://127.0.0.1:56309/assets/review-CEorfTRw.js",
+          "type": "script",
+          "transferSize": 813,
+          "encodedBodySize": 513,
+          "decodedBodySize": 513,
+          "durationMs": 12
+        },
+        {
+          "name": "http://127.0.0.1:56309/assets/toledo-Di115VVt.js",
+          "type": "script",
+          "transferSize": 41508,
+          "encodedBodySize": 41208,
+          "decodedBodySize": 41208,
+          "durationMs": 2
+        },
+        {
+          "name": "http://127.0.0.1:56309/assets/atelier-CWrDlIW-.js",
+          "type": "script",
+          "transferSize": 93137,
+          "encodedBodySize": 92837,
+          "decodedBodySize": 92837,
+          "durationMs": 2
+        },
+        {
+          "name": "http://127.0.0.1:56309/favicon.svg",
+          "type": "other",
+          "transferSize": 649,
+          "encodedBodySize": 349,
+          "decodedBodySize": 349,
+          "durationMs": 2
+        },
+        {
+          "name": "http://127.0.0.1:56309/art/toledo/left.webp",
+          "type": "img",
+          "transferSize": 58802,
+          "encodedBodySize": 58502,
+          "decodedBodySize": 58502,
+          "durationMs": 3
+        },
+        {
+          "name": "http://127.0.0.1:56309/art/toledo/right.webp",
+          "type": "img",
+          "transferSize": 58632,
+          "encodedBodySize": 58332,
+          "decodedBodySize": 58332,
+          "durationMs": 3
+        },
+        {
+          "name": "http://127.0.0.1:56309/art/toledo/back.webp",
+          "type": "img",
+          "transferSize": 34622,
+          "encodedBodySize": 34322,
+          "decodedBodySize": 34322,
+          "durationMs": 4
+        }
+      ]
+    },
+    "cross_origin_requests": [],
+    "server_bytes_total": 1984012,
+    "server_requests": [
+      {
+        "path": "/?world=toledo&review=1",
+        "status": 200,
+        "bytes": 8211
+      },
+      {
+        "path": "/assets/index-YzDfVC29.css",
+        "status": 200,
+        "bytes": 19391
+      },
+      {
+        "path": "/assets/index-BszxXBCX.js",
+        "status": 200,
+        "bytes": 55151
+      },
+      {
+        "path": "/fonts/baskervville-latin-400.woff2",
+        "status": 200,
+        "bytes": 18752
+      },
+      {
+        "path": "/assets/three.core-DRmbmpn8.js",
+        "status": 200,
+        "bytes": 247086
+      },
+      {
+        "path": "/art/paris/thumb.webp",
+        "status": 200,
+        "bytes": 58560
+      },
+      {
+        "path": "/assets/viewer-DUtUyof3.js",
+        "status": 200,
+        "bytes": 372877
+      },
+      {
+        "path": "/art/bedroom/thumb.webp",
+        "status": 200,
+        "bytes": 97190
+      },
+      {
+        "path": "/art/vermeer/thumb.webp",
+        "status": 200,
+        "bytes": 60706
+      },
+      {
+        "path": "/art/toledo/thumb.webp",
+        "status": 200,
+        "bytes": 42922
+      },
+      {
+        "path": "/assets/review-CEorfTRw.js",
+        "status": 200,
+        "bytes": 513
+      },
+      {
+        "path": "/art/toledo/original.jpg",
+        "status": 200,
+        "bytes": 717103
+      },
+      {
+        "path": "/assets/atelier-CWrDlIW-.js",
+        "status": 200,
+        "bytes": 92837
+      },
+      {
+        "path": "/assets/toledo-Di115VVt.js",
+        "status": 200,
+        "bytes": 41208
+      },
+      {
+        "path": "/favicon.svg",
+        "status": 200,
+        "bytes": 349
+      },
+      {
+        "path": "/art/toledo/right.webp",
+        "status": 200,
+        "bytes": 58332
+      },
+      {
+        "path": "/art/toledo/left.webp",
+        "status": 200,
+        "bytes": 58502
+      },
+      {
+        "path": "/art/toledo/back.webp",
+        "status": 200,
+        "bytes": 34322
+      }
+    ]
+  },
+  "identity": {
+    "checked": true,
+    "anchor_ids": [
+      "bridge",
+      "hill",
+      "palace",
+      "river",
+      "spire"
+    ],
+    "landmark_names": [
+      "bridge",
+      "hill",
+      "palace",
+      "river",
+      "spire"
+    ],
+    "shared": [
+      "bridge",
+      "hill",
+      "palace",
+      "river",
+      "spire"
+    ],
+    "start_aspect": 0.8854545454545455,
+    "start_aspect_vs_painting": 1e-05
+  },
+  "page_overlays_diagnostic": [
+    {
+      "selector": ".hud",
+      "present": true,
+      "shown": true,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        974,
+        1100
+      ]
+    },
+    {
+      "selector": "#stage-status",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#stage-poster",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": ".stage-poster",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#source",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#joystick",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#controls-help",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#open-compare",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "[data-reset]",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "dialog[open]",
+      "present": false
+    }
+  ],
+  "clean_capture": {
+    "method": "WebGL canvas read in the same task as an in-place re-render (setLook with the pose just read, which rounds yaw/pitch to 0.001 degree); no screenshot of the page",
+    "why": "page overlays (HUD, pad, caption, original thumbnail) cannot appear in these images",
+    "viewport_css": [
+      974,
+      1100
+    ],
+    "device_pixel_ratio": 1
+  },
+  "start_reading": {
+    "status": "ready",
+    "error": null,
+    "position": [
+      0,
+      1.65,
+      0
+    ],
+    "yaw": 0,
+    "pitch": 4,
+    "fov": 50,
+    "eyeHeight": 1.65,
+    "ground": {
+      "y": 0,
+      "canStand": true
+    },
+    "jump": {
+      "grounded": true,
+      "offset": 0,
+      "velocity": 0,
+      "apex": 0.6,
+      "jumps": 0,
+      "headroom": null
+    },
+    "start": {
+      "position": [
+        0,
+        1.65,
+        0
+      ],
+      "yaw": 0,
+      "pitch": 4,
+      "fov": 50,
+      "aspect": 0.8854545454545455
+    },
+    "canvas": {
+      "cssWidth": 974,
+      "cssHeight": 1100,
+      "pixelWidth": 974,
+      "pixelHeight": 1100,
+      "pixelRatio": 1,
+      "aspect": 0.8855
+    },
+    "landmarks": [
+      {
+        "name": "spire",
+        "world": [
+          80.6254,
+          115.5697,
+          -500
+        ],
+        "uv": [
+          0.6927,
+          0.3333
+        ],
+        "frameUv": [
+          0.6927,
+          0.3333
+        ],
+        "inFront": true,
+        "onCanvas": true
+      },
+      {
+        "name": "palace",
+        "world": [
+          150.3175,
+          122.24,
+          -520
+        ],
+        "uv": [
+          0.8453,
+          0.3291
+        ],
+        "frameUv": [
+          0.8453,
+          0.3291
+        ],
+        "inFront": true,
+        "onCanvas": true
+      },
+      {
+        "name": "bridge",
+        "world": [
+          -54.4244,
+          0.5368,
+          -315
+        ],
+        "uv": [
+          0.2902,
+          0.5788
+        ],
+        "frameUv": [
+          0.2902,
+          0.5788
+        ],
+        "inFront": true,
+        "onCanvas": true
+      },
+      {
+        "name": "hill",
+        "world": [
+          -129.2781,
+          38.9554,
+          -405
+        ],
+        "uv": [
+          0.115,
+          0.4764
+        ],
+        "frameUv": [
+          0.115,
+          0.4764
+        ],
+        "inFront": true,
+        "onCanvas": true
+      },
+      {
+        "name": "river",
+        "world": [
+          -2.2708,
+          -22.47,
+          -109.0842
+        ],
+        "uv": [
+          0.4743,
+          0.817
+        ],
+        "frameUv": [
+          0.4743,
+          0.817
+        ],
+        "inFront": true,
+        "onCanvas": true
+      }
+    ],
+    "renderer": {
+      "drawCalls": 117,
+      "trianglesDrawn": 1599664,
+      "geometries": 83,
+      "textures": 10,
+      "programs": 17
+    },
+    "scene": {
+      "objects": 179,
+      "meshes": 112,
+      "instancedMeshes": 3,
+      "triangles": 994156,
+      "materials": 68,
+      "textures": 5,
+      "lights": {
+        "HemisphereLight": 1,
+        "DirectionalLight": 1
+      },
+      "shadowCastingLights": 1,
+      "shadowCastingMeshes": 102,
+      "fog": {
+        "type": "Fog",
+        "color": "#55706f",
+        "near": 85,
+        "far": 1980.0000000000002
+      },
+      "background": "#55706f",
+      "bounds": {
+        "min": [
+          -900,
+          -26.6,
+          -900
+        ],
+        "max": [
+          900,
+          995.376,
+          900
+        ]
+      }
+    },
+    "frames": {
+      "frames": 50,
+      "sampleSize": 49,
+      "fps": 60,
+      "intervalMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.7,
+        "max": 16.8
+      },
+      "renderCpuMs": {
+        "mean": 0.78,
+        "p50": 0.7,
+        "p95": 1,
+        "max": 4.9
+      },
+      "longFrames": 0
+    },
+    "loadMs": 1737
+  },
+  "directions": {
+    "front": {
+      "file": "dir-front.jpg",
+      "pixels": [
+        974,
+        1100
+      ],
+      "bytes": 170096,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": 0.0,
+      "requested": {
+        "yaw": 0,
+        "pitch": 4
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.65,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 4,
+        "fov": 50,
+        "eyeHeight": 1.65,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        974,
+        1100
+      ],
+      "renderer": {
+        "drawCalls": 117,
+        "trianglesDrawn": 1599664,
+        "geometries": 83,
+        "textures": 10,
+        "programs": 17
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.65,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 4,
+        "fov": 50,
+        "eyeHeight": 1.65,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.65,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 4,
+          "fov": 50,
+          "aspect": 0.8854545454545455
+        },
+        "canvas": {
+          "cssWidth": 974,
+          "cssHeight": 1100,
+          "pixelWidth": 974,
+          "pixelHeight": 1100,
+          "pixelRatio": 1,
+          "aspect": 0.8855
+        },
+        "landmarks": [
+          {
+            "name": "spire",
+            "world": [
+              80.6254,
+              115.5697,
+              -500
+            ],
+            "uv": [
+              0.6927,
+              0.3333
+            ],
+            "frameUv": [
+              0.6927,
+              0.3333
+            ],
+            "inFront": true,
+            "onCanvas": true
+          },
+          {
+            "name": "palace",
+            "world": [
+              150.3175,
+              122.24,
+              -520
+            ],
+            "uv": [
+              0.8453,
+              0.3291
+            ],
+            "frameUv": [
+              0.8453,
+              0.3291
+            ],
+            "inFront": true,
+            "onCanvas": true
+          },
+          {
+            "name": "bridge",
+            "world": [
+              -54.4244,
+              0.5368,
+              -315
+            ],
+            "uv": [
+              0.2902,
+              0.5788
+            ],
+            "frameUv": [
+              0.2902,
+              0.5788
+            ],
+            "inFront": true,
+            "onCanvas": true
+          },
+          {
+            "name": "hill",
+            "world": [
+              -129.2781,
+              38.9554,
+              -405
+            ],
+            "uv": [
+              0.115,
+              0.4764
+            ],
+            "frameUv": [
+              0.115,
+              0.4764
+            ],
+            "inFront": true,
+            "onCanvas": true
+          },
+          {
+            "name": "river",
+            "world": [
+              -2.2708,
+              -22.47,
+              -109.0842
+            ],
+            "uv": [
+              0.4743,
+              0.817
+            ],
+            "frameUv": [
+              0.4743,
+              0.817
+            ],
+            "inFront": true,
+            "onCanvas": true
+          }
+        ],
+        "renderer": {
+          "drawCalls": 117,
+          "trianglesDrawn": 1599664,
+          "geometries": 83,
+          "textures": 10,
+          "programs": 17
+        },
+        "scene": {
+          "objects": 179,
+          "meshes": 112,
+          "instancedMeshes": 3,
+          "triangles": 994156,
+          "materials": 68,
+          "textures": 5,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 102,
+          "fog": {
+            "type": "Fog",
+            "color": "#55706f",
+            "near": 85,
+            "far": 1980.0000000000002
+          },
+          "background": "#55706f",
+          "bounds": {
+            "min": [
+              -900,
+              -26.6,
+              -900
+            ],
+            "max": [
+              900,
+              995.376,
+              900
+            ]
+          }
+        },
+        "frames": {
+          "frames": 68,
+          "sampleSize": 67,
+          "fps": 60,
+          "intervalMs": {
+            "mean": 16.67,
+            "p50": 16.7,
+            "p95": 16.7,
+            "max": 16.8
+          },
+          "renderCpuMs": {
+            "mean": 0.71,
+            "p50": 0.6,
+            "p95": 0.9,
+            "max": 4.9
+          },
+          "longFrames": 0
+        },
+        "loadMs": 1737
+      }
+    },
+    "left": {
+      "file": "dir-left.jpg",
+      "pixels": [
+        974,
+        1100
+      ],
+      "bytes": 145121,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": 0.0,
+      "requested": {
+        "yaw": 90,
+        "pitch": 4
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.65,
+          0
+        ],
+        "yaw": 90,
+        "pitch": 4,
+        "fov": 50,
+        "eyeHeight": 1.65,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        974,
+        1100
+      ],
+      "renderer": {
+        "drawCalls": 105,
+        "trianglesDrawn": 1532874,
+        "geometries": 84,
+        "textures": 10,
+        "programs": 17
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.65,
+          0
+        ],
+        "yaw": 90,
+        "pitch": 4,
+        "fov": 50,
+        "eyeHeight": 1.65,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.65,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 4,
+          "fov": 50,
+          "aspect": 0.8854545454545455
+        },
+        "canvas": {
+          "cssWidth": 974,
+          "cssHeight": 1100,
+          "pixelWidth": 974,
+          "pixelHeight": 1100,
+          "pixelRatio": 1,
+          "aspect": 0.8855
+        },
+        "landmarks": [
+          {
+            "name": "spire",
+            "world": [
+              80.6254,
+              115.5697,
+              -500
+            ],
+            "uv": [
+              -7.8535,
+              2.2643
+            ],
+            "frameUv": [
+              -7.8535,
+              2.2643
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "palace",
+            "world": [
+              150.3175,
+              122.24,
+              -520
+            ],
+            "uv": [
+              -3.9489,
+              1.4908
+            ],
+            "frameUv": [
+              -3.9489,
+              1.4908
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "bridge",
+            "world": [
+              -54.4244,
+              0.5368,
+              -315
+            ],
+            "uv": [
+              7.5361,
+              0.597
+            ],
+            "frameUv": [
+              7.5361,
+              0.597
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "hill",
+            "world": [
+              -129.2781,
+              38.9554,
+              -405
+            ],
+            "uv": [
+              4.2277,
+              0.2702
+            ],
+            "frameUv": [
+              4.2277,
+              0.2702
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "river",
+            "world": [
+              -2.2708,
+              -22.47,
+              -109.0842
+            ],
+            "uv": [
+              227.1812,
+              45.0644
+            ],
+            "frameUv": [
+              227.1812,
+              45.0644
+            ],
+            "inFront": true,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 105,
+          "trianglesDrawn": 1532874,
+          "geometries": 84,
+          "textures": 10,
+          "programs": 17
+        },
+        "scene": {
+          "objects": 179,
+          "meshes": 112,
+          "instancedMeshes": 3,
+          "triangles": 994156,
+          "materials": 68,
+          "textures": 5,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 102,
+          "fog": {
+            "type": "Fog",
+            "color": "#55706f",
+            "near": 85,
+            "far": 1980.0000000000002
+          },
+          "background": "#55706f",
+          "bounds": {
+            "min": [
+              -900,
+              -26.6,
+              -900
+            ],
+            "max": [
+              900,
+              995.376,
+              900
+            ]
+          }
+        },
+        "frames": {
+          "frames": 92,
+          "sampleSize": 91,
+          "fps": 59.3,
+          "intervalMs": {
+            "mean": 16.85,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 33.3
+          },
+          "renderCpuMs": {
+            "mean": 0.63,
+            "p50": 0.6,
+            "p95": 0.9,
+            "max": 4.9
+          },
+          "longFrames": 0
+        },
+        "loadMs": 1737
+      }
+    },
+    "right": {
+      "file": "dir-right.jpg",
+      "pixels": [
+        974,
+        1100
+      ],
+      "bytes": 117994,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": 0.0,
+      "requested": {
+        "yaw": -90,
+        "pitch": 4
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.65,
+          0
+        ],
+        "yaw": -90,
+        "pitch": 4,
+        "fov": 50,
+        "eyeHeight": 1.65,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        974,
+        1100
+      ],
+      "renderer": {
+        "drawCalls": 80,
+        "trianglesDrawn": 1547422,
+        "geometries": 84,
+        "textures": 10,
+        "programs": 17
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.65,
+          0
+        ],
+        "yaw": -90,
+        "pitch": 4,
+        "fov": 50,
+        "eyeHeight": 1.65,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.65,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 4,
+          "fov": 50,
+          "aspect": 0.8854545454545455
+        },
+        "canvas": {
+          "cssWidth": 974,
+          "cssHeight": 1100,
+          "pixelWidth": 974,
+          "pixelHeight": 1100,
+          "pixelRatio": 1,
+          "aspect": 0.8855
+        },
+        "landmarks": [
+          {
+            "name": "spire",
+            "world": [
+              80.6254,
+              115.5697,
+              -500
+            ],
+            "uv": [
+              -6.3512,
+              -0.8106
+            ],
+            "frameUv": [
+              -6.3512,
+              -0.8106
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "palace",
+            "world": [
+              150.3175,
+              122.24,
+              -520
+            ],
+            "uv": [
+              -3.4763,
+              -0.2435
+            ],
+            "frameUv": [
+              -3.4763,
+              -0.2435
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "bridge",
+            "world": [
+              -54.4244,
+              0.5368,
+              -315
+            ],
+            "uv": [
+              7.516,
+              0.553
+            ],
+            "frameUv": [
+              7.516,
+              0.553
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "hill",
+            "world": [
+              -129.2781,
+              38.9554,
+              -405
+            ],
+            "uv": [
+              4.3813,
+              0.8923
+            ],
+            "frameUv": [
+              4.3813,
+              0.8923
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "river",
+            "world": [
+              -2.2708,
+              -22.47,
+              -109.0842
+            ],
+            "uv": [
+              33.961,
+              -5.9922
+            ],
+            "frameUv": [
+              33.961,
+              -5.9922
+            ],
+            "inFront": false,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 80,
+          "trianglesDrawn": 1547422,
+          "geometries": 84,
+          "textures": 10,
+          "programs": 17
+        },
+        "scene": {
+          "objects": 179,
+          "meshes": 112,
+          "instancedMeshes": 3,
+          "triangles": 994156,
+          "materials": 68,
+          "textures": 5,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 102,
+          "fog": {
+            "type": "Fog",
+            "color": "#55706f",
+            "near": 85,
+            "far": 1980.0000000000002
+          },
+          "background": "#55706f",
+          "bounds": {
+            "min": [
+              -900,
+              -26.6,
+              -900
+            ],
+            "max": [
+              900,
+              995.376,
+              900
+            ]
+          }
+        },
+        "frames": {
+          "frames": 114,
+          "sampleSize": 113,
+          "fps": 59,
+          "intervalMs": {
+            "mean": 16.96,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 33.3
+          },
+          "renderCpuMs": {
+            "mean": 0.58,
+            "p50": 0.5,
+            "p95": 0.9,
+            "max": 4.9
+          },
+          "longFrames": 0
+        },
+        "loadMs": 1737
+      }
+    },
+    "back": {
+      "file": "dir-back.jpg",
+      "pixels": [
+        974,
+        1100
+      ],
+      "bytes": 137167,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": 0.0,
+      "requested": {
+        "yaw": 180,
+        "pitch": 4
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.65,
+          0
+        ],
+        "yaw": 180,
+        "pitch": 4,
+        "fov": 50,
+        "eyeHeight": 1.65,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        974,
+        1100
+      ],
+      "renderer": {
+        "drawCalls": 81,
+        "trianglesDrawn": 1546324,
+        "geometries": 84,
+        "textures": 10,
+        "programs": 17
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.65,
+          0
+        ],
+        "yaw": 180,
+        "pitch": 4,
+        "fov": 50,
+        "eyeHeight": 1.65,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.65,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 4,
+          "fov": 50,
+          "aspect": 0.8854545454545455
+        },
+        "canvas": {
+          "cssWidth": 974,
+          "cssHeight": 1100,
+          "pixelWidth": 974,
+          "pixelHeight": 1100,
+          "pixelRatio": 1,
+          "aspect": 0.8855
+        },
+        "landmarks": [
+          {
+            "name": "spire",
+            "world": [
+              80.6254,
+              115.5697,
+              -500
+            ],
+            "uv": [
+              0.6989,
+              0.8245
+            ],
+            "frameUv": [
+              0.6989,
+              0.8245
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "palace",
+            "world": [
+              150.3175,
+              122.24,
+              -520
+            ],
+            "uv": [
+              0.8567,
+              0.829
+            ],
+            "frameUv": [
+              0.8567,
+              0.829
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "bridge",
+            "world": [
+              -54.4244,
+              0.5368,
+              -315
+            ],
+            "uv": [
+              0.2903,
+              0.5712
+            ],
+            "frameUv": [
+              0.2903,
+              0.5712
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "hill",
+            "world": [
+              -129.2781,
+              38.9554,
+              -405
+            ],
+            "uv": [
+              0.11,
+              0.6749
+            ],
+            "frameUv": [
+              0.11,
+              0.6749
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "river",
+            "world": [
+              -2.2708,
+              -22.47,
+              -109.0842
+            ],
+            "uv": [
+              0.4751,
+              0.3404
+            ],
+            "frameUv": [
+              0.4751,
+              0.3404
+            ],
+            "inFront": false,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 81,
+          "trianglesDrawn": 1546324,
+          "geometries": 84,
+          "textures": 10,
+          "programs": 17
+        },
+        "scene": {
+          "objects": 179,
+          "meshes": 112,
+          "instancedMeshes": 3,
+          "triangles": 994156,
+          "materials": 68,
+          "textures": 5,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 102,
+          "fog": {
+            "type": "Fog",
+            "color": "#55706f",
+            "near": 85,
+            "far": 1980.0000000000002
+          },
+          "background": "#55706f",
+          "bounds": {
+            "min": [
+              -900,
+              -26.6,
+              -900
+            ],
+            "max": [
+              900,
+              995.376,
+              900
+            ]
+          }
+        },
+        "frames": {
+          "frames": 136,
+          "sampleSize": 135,
+          "fps": 59.1,
+          "intervalMs": {
+            "mean": 16.91,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 33.3
+          },
+          "renderCpuMs": {
+            "mean": 0.54,
+            "p50": 0.5,
+            "p95": 0.9,
+            "max": 4.9
+          },
+          "longFrames": 0
+        },
+        "loadMs": 1737
+      }
+    },
+    "up": {
+      "file": "dir-up.jpg",
+      "pixels": [
+        974,
+        1100
+      ],
+      "bytes": 40295,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": 0.0,
+      "requested": {
+        "yaw": 0,
+        "pitch": 62
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.65,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 62,
+        "fov": 50,
+        "eyeHeight": 1.65,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        974,
+        1100
+      ],
+      "renderer": {
+        "drawCalls": 75,
+        "trianglesDrawn": 1504213,
+        "geometries": 84,
+        "textures": 10,
+        "programs": 17
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.65,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 62,
+        "fov": 50,
+        "eyeHeight": 1.65,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.65,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 4,
+          "fov": 50,
+          "aspect": 0.8854545454545455
+        },
+        "canvas": {
+          "cssWidth": 974,
+          "cssHeight": 1100,
+          "pixelWidth": 974,
+          "pixelHeight": 1100,
+          "pixelRatio": 1,
+          "aspect": 0.8855
+        },
+        "landmarks": [
+          {
+            "name": "spire",
+            "world": [
+              80.6254,
+              115.5697,
+              -500
+            ],
+            "uv": [
+              0.7912,
+              1.7407
+            ],
+            "frameUv": [
+              0.7912,
+              1.7407
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "palace",
+            "world": [
+              150.3175,
+              122.24,
+              -520
+            ],
+            "uv": [
+              1.0192,
+              1.731
+            ],
+            "frameUv": [
+              1.0192,
+              1.731
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "bridge",
+            "world": [
+              -54.4244,
+              0.5368,
+              -315
+            ],
+            "uv": [
+              0.0514,
+              2.5339
+            ],
+            "frameUv": [
+              0.0514,
+              2.5339
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "hill",
+            "world": [
+              -129.2781,
+              38.9554,
+              -405
+            ],
+            "uv": [
+              -0.2018,
+              2.1347
+            ],
+            "frameUv": [
+              -0.2018,
+              2.1347
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "river",
+            "world": [
+              -2.2708,
+              -22.47,
+              -109.0842
+            ],
+            "uv": [
+              0.4081,
+              4.3581
+            ],
+            "frameUv": [
+              0.4081,
+              4.3581
+            ],
+            "inFront": true,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 75,
+          "trianglesDrawn": 1504213,
+          "geometries": 84,
+          "textures": 10,
+          "programs": 17
+        },
+        "scene": {
+          "objects": 179,
+          "meshes": 112,
+          "instancedMeshes": 3,
+          "triangles": 994156,
+          "materials": 68,
+          "textures": 5,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 102,
+          "fog": {
+            "type": "Fog",
+            "color": "#55706f",
+            "near": 85,
+            "far": 1980.0000000000002
+          },
+          "background": "#55706f",
+          "bounds": {
+            "min": [
+              -900,
+              -26.6,
+              -900
+            ],
+            "max": [
+              900,
+              995.376,
+              900
+            ]
+          }
+        },
+        "frames": {
+          "frames": 158,
+          "sampleSize": 157,
+          "fps": 59.2,
+          "intervalMs": {
+            "mean": 16.88,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 33.3
+          },
+          "renderCpuMs": {
+            "mean": 0.51,
+            "p50": 0.4,
+            "p95": 0.9,
+            "max": 4.9
+          },
+          "longFrames": 0
+        },
+        "loadMs": 1737
+      }
+    },
+    "zenith": {
+      "file": "dir-zenith.jpg",
+      "pixels": [
+        974,
+        1100
+      ],
+      "bytes": 33634,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": 0.0,
+      "requested": {
+        "yaw": 0,
+        "pitch": 84
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.65,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 84,
+        "fov": 50,
+        "eyeHeight": 1.65,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        974,
+        1100
+      ],
+      "renderer": {
+        "drawCalls": 74,
+        "trianglesDrawn": 1503693,
+        "geometries": 84,
+        "textures": 10,
+        "programs": 17
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.65,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 84,
+        "fov": 50,
+        "eyeHeight": 1.65,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.65,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 4,
+          "fov": 50,
+          "aspect": 0.8854545454545455
+        },
+        "canvas": {
+          "cssWidth": 974,
+          "cssHeight": 1100,
+          "pixelWidth": 974,
+          "pixelHeight": 1100,
+          "pixelRatio": 1,
+          "aspect": 0.8855
+        },
+        "landmarks": [
+          {
+            "name": "spire",
+            "world": [
+              80.6254,
+              115.5697,
+              -500
+            ],
+            "uv": [
+              1.0897,
+              3.6434
+            ],
+            "frameUv": [
+              1.0897,
+              3.6434
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "palace",
+            "world": [
+              150.3175,
+              122.24,
+              -520
+            ],
+            "uv": [
+              1.5444,
+              3.6041
+            ],
+            "frameUv": [
+              1.5444,
+              3.6041
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "bridge",
+            "world": [
+              -54.4244,
+              0.5368,
+              -315
+            ],
+            "uv": [
+              -1.5713,
+              11.0607
+            ],
+            "frameUv": [
+              -1.5713,
+              11.0607
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "hill",
+            "world": [
+              -129.2781,
+              38.9554,
+              -405
+            ],
+            "uv": [
+              -1.4708,
+              5.8843
+            ],
+            "frameUv": [
+              -1.4708,
+              5.8843
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "river",
+            "world": [
+              -2.2708,
+              -22.47,
+              -109.0842
+            ],
+            "uv": [
+              0.7185,
+              -8.9576
+            ],
+            "frameUv": [
+              0.7185,
+              -8.9576
+            ],
+            "inFront": false,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 74,
+          "trianglesDrawn": 1503693,
+          "geometries": 84,
+          "textures": 10,
+          "programs": 17
+        },
+        "scene": {
+          "objects": 179,
+          "meshes": 112,
+          "instancedMeshes": 3,
+          "triangles": 994156,
+          "materials": 68,
+          "textures": 5,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 102,
+          "fog": {
+            "type": "Fog",
+            "color": "#55706f",
+            "near": 85,
+            "far": 1980.0000000000002
+          },
+          "background": "#55706f",
+          "bounds": {
+            "min": [
+              -900,
+              -26.6,
+              -900
+            ],
+            "max": [
+              900,
+              995.376,
+              900
+            ]
+          }
+        },
+        "frames": {
+          "frames": 180,
+          "sampleSize": 179,
+          "fps": 59.3,
+          "intervalMs": {
+            "mean": 16.85,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 33.3
+          },
+          "renderCpuMs": {
+            "mean": 0.49,
+            "p50": 0.4,
+            "p95": 0.9,
+            "max": 4.9
+          },
+          "longFrames": 0
+        },
+        "loadMs": 1737
+      }
+    }
+  },
+  "reset_after_directions": {
+    "pose": {
+      "position": [
+        0,
+        1.65,
+        0
+      ],
+      "yaw": 0,
+      "pitch": 4,
+      "fov": 50,
+      "eyeHeight": 1.65,
+      "ground": {
+        "y": 0,
+        "canStand": true
+      }
+    },
+    "position_delta_m": 0.0,
+    "yaw_delta_deg": 0,
+    "pitch_delta_deg": 0
+  },
+  "projection_front": {
+    "anchors_file": "references/toledo/anchors.json",
+    "painting_size": [
+      1461,
+      1650
+    ],
+    "camera": {
+      "position": [
+        0,
+        1.65,
+        0
+      ],
+      "target": [
+        0.0,
+        1.719756473744125,
+        -0.9975640502598242
+      ],
+      "fov": 50,
+      "aspect": 0.8855
+    },
+    "landmarks": [
+      {
+        "id": "spire",
+        "world": [
+          80.6254,
+          115.5697,
+          -500
+        ],
+        "viewer_uv": [
+          0.6927,
+          0.3333
+        ],
+        "viewer_frame_uv": [
+          0.6927,
+          0.3333
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.692676,
+          0.333333
+        ],
+        "source_pixel": [
+          1012,
+          550
+        ],
+        "frame_error_uv": 4e-05,
+        "frame_error_painting_px": 0.1,
+        "upstream_canvas_uv": [
+          0.69267,
+          0.33333
+        ],
+        "upstream_vs_viewer_uv": 5e-05
+      },
+      {
+        "id": "palace",
+        "world": [
+          150.3175,
+          122.24,
+          -520
+        ],
+        "viewer_uv": [
+          0.8453,
+          0.3291
+        ],
+        "viewer_frame_uv": [
+          0.8453,
+          0.3291
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.845311,
+          0.329091
+        ],
+        "source_pixel": [
+          1235,
+          543
+        ],
+        "frame_error_uv": 1e-05,
+        "frame_error_painting_px": 0.0,
+        "upstream_canvas_uv": [
+          0.84529,
+          0.32909
+        ],
+        "upstream_vs_viewer_uv": 1e-05
+      },
+      {
+        "id": "bridge",
+        "world": [
+          -54.4244,
+          0.5368,
+          -315
+        ],
+        "viewer_uv": [
+          0.2902,
+          0.5788
+        ],
+        "viewer_frame_uv": [
+          0.2902,
+          0.5788
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.290212,
+          0.578788
+        ],
+        "source_pixel": [
+          424,
+          955
+        ],
+        "frame_error_uv": 2e-05,
+        "frame_error_painting_px": 0.0,
+        "upstream_canvas_uv": [
+          0.29022,
+          0.57879
+        ],
+        "upstream_vs_viewer_uv": 3e-05
+      },
+      {
+        "id": "hill",
+        "world": [
+          -129.2781,
+          38.9554,
+          -405
+        ],
+        "viewer_uv": [
+          0.115,
+          0.4764
+        ],
+        "viewer_frame_uv": [
+          0.115,
+          0.4764
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.11499,
+          0.476364
+        ],
+        "source_pixel": [
+          168,
+          786
+        ],
+        "frame_error_uv": 4e-05,
+        "frame_error_painting_px": 0.1,
+        "upstream_canvas_uv": [
+          0.11501,
+          0.47636
+        ],
+        "upstream_vs_viewer_uv": 4e-05
+      },
+      {
+        "id": "river",
+        "world": [
+          -2.2708,
+          -22.47,
+          -109.0842
+        ],
+        "viewer_uv": [
+          0.4743,
+          0.817
+        ],
+        "viewer_frame_uv": [
+          0.4743,
+          0.817
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.474333,
+          0.81697
+        ],
+        "source_pixel": [
+          693,
+          1348
+        ],
+        "frame_error_uv": 4e-05,
+        "frame_error_painting_px": 0.1,
+        "upstream_canvas_uv": [
+          0.47433,
+          0.81697
+        ],
+        "upstream_vs_viewer_uv": 5e-05
+      }
+    ],
+    "anchors_without_world_landmark": [],
+    "note": "frame_error compares frameUv (start.aspect frame) with the measured painting uv. Numbers only; composition is judged by looking at compare-front.jpg."
+  },
+  "frames_directions_viewer": {
+    "frames": 188,
+    "sampleSize": 187,
+    "fps": 59.4,
+    "intervalMs": {
+      "mean": 16.84,
+      "p50": 16.7,
+      "p95": 16.8,
+      "max": 33.3
+    },
+    "renderCpuMs": {
+      "mean": 0.49,
+      "p50": 0.4,
+      "p95": 0.9,
+      "max": 4.9
+    },
+    "longFrames": 0
+  },
+  "compare_front": {
+    "file": "/private/tmp/painting-worlds-45/releases/02364cda95/captures/toledo/capture/compare-front.jpg",
+    "size": [
+      1826,
+      1066
+    ],
+    "original_aspect": 0.88545,
+    "render_aspect": 0.88545,
+    "original_caption": "El Greco (Domenikos Theotokopoulos), View of Toledo (ca. 1599–1600). The Metropolitan Museum of Art, 29.100.6."
+  },
+  "walk_video": {
+    "file": "walks.mp4",
+    "start_s": 3.04,
+    "duration_s": 20.25,
+    "bytes": 2499487,
+    "codec": "h264 (libx264 crf 27), no audio",
+    "source": "Playwright screencast recording (about 25 fps); use capture.json for frame timings",
+    "frame_check": {
+      "samples": 7,
+      "band_rows": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rejected": false,
+      "status": "ok",
+      "times_s": [
+        1.62,
+        4.46,
+        7.3,
+        10.14,
+        12.98,
+        15.82,
+        18.66
+      ]
+    }
+  },
+  "routes": [
+    {
+      "id": "route-1-down-the-spur",
+      "purpose": "Close detail: leave the track through the parapet gap and walk down the grassy spur between the great tussock and the crag edge to stand over the pale signed stone, looking down on it with the thicket and gorge beyond.",
+      "steps": [
+        {
+          "walk_to": [
+            0.4,
+            -1.6
+          ]
+        },
+        {
+          "walk_to": [
+            1.2,
+            -3.6
+          ]
+        },
+        {
+          "walk_to": [
+            2.0,
+            -5.6
+          ]
+        },
+        {
+          "walk_to": [
+            2.5,
+            -6.9
+          ]
+        },
+        {
+          "face_toward": [
+            2.9,
+            -1.4,
+            -9.6
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "down-the-spur-view"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "input": "Real input from toledo.json: R reset, then walk to (0.4, -1.6) by W holds and stage-drag turns; walk to (1.2, -3.6) by W holds and stage-drag turns; walk to (2, -5.6) by W holds and stage-drag turns; walk to (2.5, -6.9) by W holds and stage-drag turns; face (2.9, -1.4, -9.6) by mouse drag; stop 500 ms; snapshot down-the-spur-view; stop 300 ms",
+      "start_pose": {
+        "position": [
+          0,
+          1.65,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 4,
+        "fov": 50,
+        "eyeHeight": 1.65,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "snapshots": [
+        {
+          "file": "down-the-spur-view.jpg",
+          "pixels": [
+            974,
+            1100
+          ],
+          "bytes": 121027,
+          "source": "webgl canvas",
+          "overlays_in_image": false,
+          "aspect_error_vs_painting": 0.0,
+          "pose": {
+            "position": [
+              2.4558,
+              0.6718,
+              -6.8051
+            ],
+            "yaw": -9.03,
+            "pitch": -36.594,
+            "fov": 50,
+            "eyeHeight": 1.65,
+            "ground": {
+              "y": -0.9782,
+              "canStand": true
+            }
+          },
+          "landmarks": [
+            {
+              "name": "spire",
+              "world": [
+                80.6254,
+                115.5697,
+                -500
+              ],
+              "uv": [
+                0.4992,
+                -0.7578
+              ],
+              "frameUv": [
+                0.4992,
+                -0.7578
+              ],
+              "inFront": true,
+              "onCanvas": false
+            },
+            {
+              "name": "palace",
+              "world": [
+                150.3175,
+                122.24,
+                -520
+              ],
+              "uv": [
+                0.7246,
+                -0.756
+              ],
+              "frameUv": [
+                0.7246,
+                -0.756
+              ],
+              "inFront": true,
+              "onCanvas": false
+            },
+            {
+              "name": "bridge",
+              "world": [
+                -54.4244,
+                0.5368,
+                -315
+              ],
+              "uv": [
+                -0.0335,
+                -0.2954
+              ],
+              "frameUv": [
+                -0.0335,
+                -0.2954
+              ],
+              "inFront": true,
+              "onCanvas": false
+            },
+            {
+              "name": "hill",
+              "world": [
+                -129.2781,
+                38.9554,
+                -405
+              ],
+              "uv": [
+                -0.3441,
+                -0.4812
+              ],
+              "frameUv": [
+                -0.3441,
+                -0.4812
+              ],
+              "inFront": true,
+              "onCanvas": false
+            },
+            {
+              "name": "river",
+              "world": [
+                -2.2708,
+                -22.47,
+                -109.0842
+              ],
+              "uv": [
+                0.2339,
+                0.0316
+              ],
+              "frameUv": [
+                0.2339,
+                0.0316
+              ],
+              "inFront": true,
+              "onCanvas": true
+            }
+          ]
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "what": "walk to (0.4, -1.6) by W holds and stage-drag turns",
+          "position": [
+            0.3711,
+            1.6612,
+            -1.4844
+          ],
+          "yaw": -14.036,
+          "pitch": 4,
+          "can_stand": true,
+          "moved_m": 1.53,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 1.53,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 62.4
+        },
+        {
+          "step": 1,
+          "what": "walk to (1.2, -3.6) by W holds and stage-drag turns",
+          "position": [
+            1.159,
+            1.3092,
+            -3.4953
+          ],
+          "yaw": -21.396,
+          "pitch": 4,
+          "can_stand": true,
+          "moved_m": 2.16,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 2.16,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 32.7
+        },
+        {
+          "step": 2,
+          "what": "walk to (2, -5.6) by W holds and stage-drag turns",
+          "position": [
+            1.947,
+            0.9407,
+            -5.5064
+          ],
+          "yaw": -21.396,
+          "pitch": 4,
+          "can_stand": true,
+          "moved_m": 2.16,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 2.16,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 0,
+          "drag_px": 0.0
+        },
+        {
+          "step": 3,
+          "what": "walk to (2.5, -6.9) by W holds and stage-drag turns",
+          "position": [
+            2.4558,
+            0.7013,
+            -6.8051
+          ],
+          "yaw": -21.396,
+          "pitch": 4,
+          "can_stand": true,
+          "moved_m": 1.395,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 1.395,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 0,
+          "drag_px": 0.0
+        },
+        {
+          "step": 4,
+          "what": "face (2.9, -1.4, -9.6) by mouse drag",
+          "position": [
+            2.4558,
+            0.6719,
+            -6.8051
+          ],
+          "yaw": -9.03,
+          "pitch": -36.594,
+          "can_stand": true,
+          "moved_m": 0.0,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false
+        }
+      ],
+      "obstructions": [],
+      "walk_seconds_wall": 5.18,
+      "end_pose": {
+        "position": [
+          2.4558,
+          0.6718,
+          -6.8051
+        ],
+        "yaw": -9.03,
+        "pitch": -36.594,
+        "fov": 50,
+        "eyeHeight": 1.65,
+        "ground": {
+          "y": -0.9782,
+          "canStand": true
+        }
+      },
+      "straight_line_m": 7.235,
+      "path_length_m": 7.245,
+      "frames_raf": {
+        "frames": 309,
+        "mean_ms": 16.77,
+        "fps": 59.6,
+        "p50_ms": 16.7,
+        "p95_ms": 16.8,
+        "p99_ms": 16.8,
+        "max_ms": 50.0,
+        "over_50ms": 0,
+        "over_100ms": 0
+      },
+      "frames_viewer": {
+        "frames": 397,
+        "sampleSize": 240,
+        "fps": 59.5,
+        "intervalMs": {
+          "mean": 16.8,
+          "p50": 16.7,
+          "p95": 16.8,
+          "max": 50
+        },
+        "renderCpuMs": {
+          "mean": 0.7,
+          "p50": 0.7,
+          "p95": 1,
+          "max": 1.5
+        },
+        "longFrames": 0
+      },
+      "endpoint": {
+        "file": "route-1-down-the-spur.jpg",
+        "pixels": [
+          974,
+          1100
+        ],
+        "bytes": 120996,
+        "source": "webgl canvas",
+        "overlays_in_image": false,
+        "aspect_error_vs_painting": 0.0
+      },
+      "endpoint_landmarks": [
+        {
+          "name": "spire",
+          "world": [
+            80.6254,
+            115.5697,
+            -500
+          ],
+          "uv": [
+            0.4992,
+            -0.7578
+          ],
+          "frameUv": [
+            0.4992,
+            -0.7578
+          ],
+          "inFront": true,
+          "onCanvas": false
+        },
+        {
+          "name": "palace",
+          "world": [
+            150.3175,
+            122.24,
+            -520
+          ],
+          "uv": [
+            0.7246,
+            -0.756
+          ],
+          "frameUv": [
+            0.7246,
+            -0.756
+          ],
+          "inFront": true,
+          "onCanvas": false
+        },
+        {
+          "name": "bridge",
+          "world": [
+            -54.4244,
+            0.5368,
+            -315
+          ],
+          "uv": [
+            -0.0335,
+            -0.2954
+          ],
+          "frameUv": [
+            -0.0335,
+            -0.2954
+          ],
+          "inFront": true,
+          "onCanvas": false
+        },
+        {
+          "name": "hill",
+          "world": [
+            -129.2781,
+            38.9554,
+            -405
+          ],
+          "uv": [
+            -0.3441,
+            -0.4812
+          ],
+          "frameUv": [
+            -0.3441,
+            -0.4812
+          ],
+          "inFront": true,
+          "onCanvas": false
+        },
+        {
+          "name": "river",
+          "world": [
+            -2.2708,
+            -22.47,
+            -109.0842
+          ],
+          "uv": [
+            0.2339,
+            0.0316
+          ],
+          "frameUv": [
+            0.2339,
+            0.0316
+          ],
+          "inFront": true,
+          "onCanvas": true
+        }
+      ],
+      "end_region": {
+        "centre": [
+          2.5,
+          -6.9
+        ],
+        "radius": 0.6,
+        "measured_xz": [
+          2.4558,
+          -6.8051
+        ],
+        "distance_m": 0.105,
+        "inside": true
+      },
+      "video_window_s": [
+        3.34,
+        9.42
+      ]
+    },
+    {
+      "id": "route-2-up-to-the-lookout",
+      "purpose": "Behind and over: turn round onto the rear track above the open river bend, climb the rock-cut stair up the crag and step onto the lookout bastion, then look back over the parapet across the gorge to the whole city, bridge and Alcázar from above the painter's view.",
+      "steps": [
+        {
+          "walk_to": [
+            0.4,
+            0.6
+          ]
+        },
+        {
+          "walk_to": [
+            0.3,
+            4.4
+          ]
+        },
+        {
+          "walk_to": [
+            1.6,
+            5.6
+          ]
+        },
+        {
+          "walk_to": [
+            3.4,
+            7.8
+          ]
+        },
+        {
+          "walk_to": [
+            5.0,
+            10.4
+          ]
+        },
+        {
+          "walk_to": [
+            6.0,
+            11.6
+          ]
+        },
+        {
+          "face_toward": [
+            0,
+            18,
+            -400
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "up-to-the-lookout-view"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "input": "Real input from toledo.json: R reset, then walk to (0.4, 0.6) by W holds and stage-drag turns; walk to (0.3, 4.4) by W holds and stage-drag turns; walk to (1.6, 5.6) by W holds and stage-drag turns; walk to (3.4, 7.8) by W holds and stage-drag turns; walk to (5, 10.4) by W holds and stage-drag turns; walk to (6, 11.6) by W holds and stage-drag turns; face (0, 18, -400) by mouse drag; stop 500 ms; snapshot up-to-the-lookout-view; stop 300 ms",
+      "start_pose": {
+        "position": [
+          0,
+          1.65,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 4,
+        "fov": 50,
+        "eyeHeight": 1.65,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "snapshots": [
+        {
+          "file": "up-to-the-lookout-view.jpg",
+          "pixels": [
+            974,
+            1100
+          ],
+          "bytes": 184140,
+          "source": "webgl canvas",
+          "overlays_in_image": false,
+          "aspect_error_vs_painting": 0.0,
+          "pose": {
+            "position": [
+              5.9163,
+              6.25,
+              11.497
+            ],
+            "yaw": 0.824,
+            "pitch": 1.635,
+            "fov": 50,
+            "eyeHeight": 1.65,
+            "ground": {
+              "y": 4.6,
+              "canStand": true
+            }
+          },
+          "landmarks": [
+            {
+              "name": "spire",
+              "world": [
+                80.6254,
+                115.5697,
+                -500
+              ],
+              "uv": [
+                0.6936,
+                0.3021
+              ],
+              "frameUv": [
+                0.6936,
+                0.3021
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "palace",
+              "world": [
+                150.3175,
+                122.24,
+                -520
+              ],
+              "uv": [
+                0.8458,
+                0.2969
+              ],
+              "frameUv": [
+                0.8458,
+                0.2969
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "bridge",
+              "world": [
+                -54.4244,
+                0.5368,
+                -315
+              ],
+              "uv": [
+                0.294,
+                0.5493
+              ],
+              "frameUv": [
+                0.294,
+                0.5493
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "hill",
+              "world": [
+                -129.2781,
+                38.9554,
+                -405
+              ],
+              "uv": [
+                0.1268,
+                0.4469
+              ],
+              "frameUv": [
+                0.1268,
+                0.4469
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "river",
+              "world": [
+                -2.2708,
+                -22.47,
+                -109.0842
+              ],
+              "uv": [
+                0.4348,
+                0.7877
+              ],
+              "frameUv": [
+                0.4348,
+                0.7877
+              ],
+              "inFront": true,
+              "onCanvas": true
+            }
+          ]
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "what": "walk to (0.4, 0.6) by W holds and stage-drag turns",
+          "position": [
+            0.2994,
+            1.6729,
+            0.4491
+          ],
+          "yaw": -146.31,
+          "pitch": 4,
+          "can_stand": true,
+          "moved_m": 0.54,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 0.54,
+          "w_holds": 1,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 650.3
+        },
+        {
+          "step": 1,
+          "what": "walk to (0.3, 4.4) by W holds and stage-drag turns",
+          "position": [
+            0.3,
+            1.1896,
+            4.2739
+          ],
+          "yaw": -179.991,
+          "pitch": 4,
+          "can_stand": true,
+          "moved_m": 3.825,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 3.825,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 149.7
+        },
+        {
+          "step": 2,
+          "what": "walk to (1.6, 5.6) by W holds and stage-drag turns",
+          "position": [
+            1.5284,
+            1.3835,
+            5.527
+          ],
+          "yaw": -135.57,
+          "pitch": 4,
+          "can_stand": true,
+          "moved_m": 1.755,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 1.755,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 197.4
+        },
+        {
+          "step": 3,
+          "what": "walk to (3.4, 7.8) by W holds and stage-drag turns",
+          "position": [
+            3.3591,
+            3.8072,
+            7.7503
+          ],
+          "yaw": -140.531,
+          "pitch": 4,
+          "can_stand": true,
+          "moved_m": 2.88,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 2.88,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 22.1
+        },
+        {
+          "step": 4,
+          "what": "walk to (5, 10.4) by W holds and stage-drag turns",
+          "position": [
+            4.9226,
+            6.2358,
+            10.2751
+          ],
+          "yaw": -148.231,
+          "pitch": 4,
+          "can_stand": true,
+          "moved_m": 2.97,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 2.97,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 34.2
+        },
+        {
+          "step": 5,
+          "what": "walk to (6, 11.6) by W holds and stage-drag turns",
+          "position": [
+            5.9163,
+            6.25,
+            11.497
+          ],
+          "yaw": -140.883,
+          "pitch": 4,
+          "can_stand": true,
+          "moved_m": 1.575,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 1.575,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 32.7
+        },
+        {
+          "step": 6,
+          "what": "face (0, 18, -400) by mouse drag",
+          "position": [
+            5.9163,
+            6.25,
+            11.497
+          ],
+          "yaw": 0.824,
+          "pitch": 1.635,
+          "can_stand": true,
+          "moved_m": 0.0,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false
+        }
+      ],
+      "obstructions": [],
+      "walk_seconds_wall": 12.44,
+      "end_pose": {
+        "position": [
+          5.9163,
+          6.25,
+          11.497
+        ],
+        "yaw": 0.824,
+        "pitch": 1.635,
+        "fov": 50,
+        "eyeHeight": 1.65,
+        "ground": {
+          "y": 4.6,
+          "canStand": true
+        }
+      },
+      "straight_line_m": 12.93,
+      "path_length_m": 13.545,
+      "frames_raf": {
+        "frames": 741,
+        "mean_ms": 16.78,
+        "fps": 59.6,
+        "p50_ms": 16.7,
+        "p95_ms": 16.8,
+        "p99_ms": 16.8,
+        "max_ms": 99.9,
+        "over_50ms": 1,
+        "over_100ms": 0
+      },
+      "frames_viewer": {
+        "frames": 1190,
+        "sampleSize": 240,
+        "fps": 58.8,
+        "intervalMs": {
+          "mean": 17.01,
+          "p50": 16.7,
+          "p95": 16.8,
+          "max": 99.9
+        },
+        "renderCpuMs": {
+          "mean": 0.75,
+          "p50": 0.7,
+          "p95": 1.3,
+          "max": 2.3
+        },
+        "longFrames": 1
+      },
+      "endpoint": {
+        "file": "route-2-up-to-the-lookout.jpg",
+        "pixels": [
+          974,
+          1100
+        ],
+        "bytes": 184140,
+        "source": "webgl canvas",
+        "overlays_in_image": false,
+        "aspect_error_vs_painting": 0.0
+      },
+      "endpoint_landmarks": [
+        {
+          "name": "spire",
+          "world": [
+            80.6254,
+            115.5697,
+            -500
+          ],
+          "uv": [
+            0.6936,
+            0.3021
+          ],
+          "frameUv": [
+            0.6936,
+            0.3021
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "palace",
+          "world": [
+            150.3175,
+            122.24,
+            -520
+          ],
+          "uv": [
+            0.8458,
+            0.2969
+          ],
+          "frameUv": [
+            0.8458,
+            0.2969
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "bridge",
+          "world": [
+            -54.4244,
+            0.5368,
+            -315
+          ],
+          "uv": [
+            0.294,
+            0.5493
+          ],
+          "frameUv": [
+            0.294,
+            0.5493
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "hill",
+          "world": [
+            -129.2781,
+            38.9554,
+            -405
+          ],
+          "uv": [
+            0.1268,
+            0.4469
+          ],
+          "frameUv": [
+            0.1268,
+            0.4469
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "river",
+          "world": [
+            -2.2708,
+            -22.47,
+            -109.0842
+          ],
+          "uv": [
+            0.4348,
+            0.7877
+          ],
+          "frameUv": [
+            0.4348,
+            0.7877
+          ],
+          "inFront": true,
+          "onCanvas": true
+        }
+      ],
+      "end_region": {
+        "centre": [
+          6.0,
+          11.6
+        ],
+        "radius": 0.6,
+        "measured_xz": [
+          5.9163,
+          11.497
+        ],
+        "distance_m": 0.133,
+        "inside": true
+      },
+      "video_window_s": [
+        9.42,
+        22.79
+      ]
+    }
+  ],
+  "reached": {
+    "min_travel_m": 0.3,
+    "min_endpoint_separation_m": 0.3,
+    "floors_note": "defaults are the upstream validator floors (0.3 m); small rooms are not asked for more",
+    "endpoint_gap_m": {
+      "route-1-down-the-spur/route-2-up-to-the-lookout": 19.444
+    }
+  },
+  "public_desktop": {
+    "label": "real public page, desktop Chrome, 1440x900 CSS, mouse and keyboard",
+    "url": "http://127.0.0.1:56309/?world=toledo",
+    "viewport": [
+      1440,
+      900
+    ],
+    "shots": {
+      "initial": {
+        "file": "public-desktop-initial.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 157443,
+        "source": "page screenshot",
+        "note": "Public page at load, before any input"
+      },
+      "walked": {
+        "file": "public-desktop-walked.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 169308,
+        "source": "page screenshot",
+        "note": "After real key holds W 900 ms and E 500 ms"
+      },
+      "compare": {
+        "file": "public-desktop-compare.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 100971,
+        "source": "page screenshot",
+        "note": "Compare dialog opened with the mouse"
+      },
+      "original": {
+        "file": "public-desktop-original.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 113446,
+        "source": "page screenshot",
+        "note": "Original inspector opened with the mouse"
+      },
+      "reset": {
+        "file": "public-desktop-reset.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 157525,
+        "source": "page screenshot",
+        "note": "After clicking Reset"
+      }
+    },
+    "review_api_absent_on_public_page": true,
+    "layout": {
+      "inner": [
+        1440,
+        900
+      ],
+      "document": [
+        1440,
+        900
+      ],
+      "hasTouchClass": false,
+      "pointerCoarse": false,
+      "title": "View of Toledo"
+    },
+    "difference_from_initial": {
+      "walked": 20.38,
+      "reset": 0.03
+    },
+    "has_touch_class_after_mouse_use": false
+  },
+  "mobile": {
+    "label": {
+      "emulated": true,
+      "real_device": false,
+      "method": "Desktop chrome with Playwright device emulation: 390x844 CSS viewport, DPR 3, touch, mobile user agent (Pixel 7 string). Touch via CDP Input.dispatchTouchEvent."
+    },
+    "url": "http://127.0.0.1:56309/?world=toledo",
+    "shots": {
+      "initial": {
+        "file": "mobile-emulated-initial.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 239542,
+        "source": "page screenshot",
+        "note": "Public page at load, before any input"
+      },
+      "joystick": {
+        "file": "mobile-emulated-joystick.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 232839,
+        "source": "page screenshot",
+        "note": "After holding the touch pad at [0.206, -0.825] of travel for 500 ms"
+      },
+      "drag": {
+        "file": "mobile-emulated-drag.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 252537,
+        "source": "page screenshot",
+        "note": "After a one-finger touch drag of (-140, +0) CSS px on the stage"
+      },
+      "together": {
+        "file": "mobile-emulated-together.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 256553,
+        "source": "page screenshot",
+        "note": "Pad held with one finger while a second finger drags the opposite way"
+      },
+      "compare": {
+        "file": "mobile-emulated-compare.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 205991,
+        "source": "page screenshot",
+        "note": "Compare dialog opened by tapping Compare"
+      },
+      "original": {
+        "file": "mobile-emulated-original.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 294254,
+        "source": "page screenshot",
+        "note": "Original inspector opened by tapping the original thumbnail"
+      },
+      "reset": {
+        "file": "mobile-emulated-reset.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 240125,
+        "source": "page screenshot",
+        "note": "After tapping Reset"
+      }
+    },
+    "viewport": [
+      390,
+      844
+    ],
+    "device_scale_factor": 3,
+    "review_api_absent_on_public_page": true,
+    "layout": {
+      "inner": [
+        390,
+        844
+      ],
+      "document": [
+        390,
+        844
+      ],
+      "hasTouchClass": false,
+      "pointerCoarse": true,
+      "title": "View of Toledo"
+    },
+    "control_boxes_css_before_touch": {
+      "joystick": {
+        "x": 14.390625,
+        "y": 725.609375,
+        "width": 104,
+        "height": 104
+      },
+      "compare_open": {
+        "x": 211.015625,
+        "y": 84.953125,
+        "width": 90.859375,
+        "height": 44
+      },
+      "reset": {
+        "x": 309.875,
+        "y": 84.953125,
+        "width": 68.125,
+        "height": 44
+      },
+      "original_open": {
+        "x": 239.40625,
+        "y": 637.234375,
+        "width": 132.59375,
+        "height": 149.765625
+      }
+    },
+    "stage_box_css": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844
+    },
+    "joystick_visible": true,
+    "has_touch_class": false,
+    "look_start_css": [
+      253.5,
+      337.6
+    ],
+    "joystick_box_css": {
+      "x": 14.390625,
+      "y": 725.609375,
+      "width": 104,
+      "height": 104
+    },
+    "touch_frames": {
+      "label": "desktop Chrome touch emulation (CDP touch events), not a real device",
+      "method": "passive touch listeners + requestAnimationFrame; only intervals with a contact down at both ends",
+      "frames_total": 732,
+      "sample_count": 379,
+      "active_seconds": 6.32,
+      "mean_fps": 60.0,
+      "mean_ms": 16.67,
+      "p50_ms": 16.7,
+      "p95_ms": 16.7
+    },
+    "two_touch_proof": {
+      "method": "passive touch + pointer listeners in the page; every animation frame stamped with the number of live contacts",
+      "max_contacts_whole_run": 2,
+      "pointerdowns_whole_run": 9,
+      "window": "together",
+      "frames_in_window": 201,
+      "frames_with_two_contacts": 193,
+      "max_contacts_in_window": 2,
+      "distinct_pointer_ids": [
+        4,
+        5
+      ],
+      "pointer_types": [
+        "touch"
+      ],
+      "pointer_targets": [
+        "joystick",
+        "stage-view"
+      ],
+      "genuine_two_touch": true
+    },
+    "difference_from_initial": {
+      "joystick": 3.35,
+      "drag": 17.58,
+      "together": 5.91,
+      "reset": 0.11
+    },
+    "difference_note": "Mean absolute grey difference (0-255) against the initial screenshot; raw numbers, not a pass/fail threshold.",
+    "video": {
+      "file": "mobile.mp4",
+      "start_s": 3.43,
+      "duration_s": 12.56,
+      "bytes": 462884,
+      "codec": "h264 (libx264 crf 27), no audio",
+      "source": "Playwright screencast recording (about 25 fps); use capture.json for frame timings",
+      "frame_check": {
+        "samples": 7,
+        "band_rows": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejected": false,
+        "status": "ok",
+        "times_s": [
+          1.0,
+          2.76,
+          4.52,
+          6.28,
+          8.04,
+          9.8,
+          11.56
+        ]
+      }
+    }
+  },
+  "mobile_readings": {
+    "label": "phone emulation on the diagnostic page; camera read after each real touch gesture",
+    "url": "http://127.0.0.1:56309/?world=toledo&review=1&joystick=1",
+    "stage_box_css": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844
+    },
+    "joystick_visible": true,
+    "has_touch_class": false,
+    "look_start_css": [
+      253.5,
+      337.6
+    ],
+    "joystick_box_css": {
+      "x": 14.390625,
+      "y": 725.609375,
+      "width": 104,
+      "height": 104
+    },
+    "two_touch_proof": {
+      "method": "passive touch + pointer listeners in the page; every animation frame stamped with the number of live contacts",
+      "max_contacts_whole_run": 2,
+      "pointerdowns_whole_run": 4,
+      "window": "together",
+      "frames_in_window": 189,
+      "frames_with_two_contacts": 181,
+      "max_contacts_in_window": 2,
+      "distinct_pointer_ids": [
+        4,
+        5
+      ],
+      "pointer_types": [
+        "touch"
+      ],
+      "pointer_targets": [
+        "joystick",
+        "stage-view"
+      ],
+      "genuine_two_touch": true
+    },
+    "poses": {
+      "start": {
+        "position": [
+          0,
+          1.65,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 4,
+        "fov": 83.564,
+        "eyeHeight": 1.65,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "joystick": {
+        "position": [
+          0.4848,
+          1.5573,
+          -1.9414
+        ],
+        "yaw": 0,
+        "pitch": 4,
+        "fov": 83.564,
+        "eyeHeight": 1.65,
+        "ground": {
+          "y": -0.0931,
+          "canStand": true
+        },
+        "note": "After holding the touch pad at [0.206, -0.825] of travel for 500 ms"
+      },
+      "drag": {
+        "position": [
+          0.4848,
+          1.5569,
+          -1.9414
+        ],
+        "yaw": -50.4,
+        "pitch": 4,
+        "fov": 83.564,
+        "eyeHeight": 1.65,
+        "ground": {
+          "y": -0.0931,
+          "canStand": true
+        },
+        "note": "After a one-finger touch drag of (-140, +0) CSS px on the stage"
+      },
+      "together": {
+        "position": [
+          1.9168,
+          0.5034,
+          -7.3518
+        ],
+        "yaw": -0.0,
+        "pitch": 4,
+        "fov": 83.564,
+        "eyeHeight": 1.65,
+        "ground": {
+          "y": -1.1474,
+          "canStand": true
+        },
+        "note": "Pad held with one finger while a second finger drags the opposite way"
+      }
+    },
+    "effects": {
+      "joystick_moved_m": 2.001,
+      "drag_turned_deg": 50.4,
+      "together_moved_m": 5.597,
+      "together_turned_deg": 50.4
+    },
+    "status": "done"
+  },
+  "finished": "2026-12-11T08:02:59+00:00",
+  "status": "complete",
+  "browser_errors": [],
+  "failures": [],
+  "files": [
+    "compare-front.jpg",
+    "dir-back.jpg",
+    "dir-front.jpg",
+    "dir-left.jpg",
+    "dir-right.jpg",
+    "dir-up.jpg",
+    "dir-zenith.jpg",
+    "down-the-spur-view.jpg",
+    "manifest.skeleton.json",
+    "mobile-emulated-compare.jpg",
+    "mobile-emulated-drag.jpg",
+    "mobile-emulated-initial.jpg",
+    "mobile-emulated-joystick.jpg",
+    "mobile-emulated-original.jpg",
+    "mobile-emulated-reset.jpg",
+    "mobile-emulated-together.jpg",
+    "mobile.mp4",
+    "public-desktop-compare.jpg",
+    "public-desktop-initial.jpg",
+    "public-desktop-original.jpg",
+    "public-desktop-reset.jpg",
+    "public-desktop-walked.jpg",
+    "route-1-down-the-spur.jpg",
+    "route-2-up-to-the-lookout.jpg",
+    "up-to-the-lookout-view.jpg",
+    "walks.mp4"
+  ],
+  "total_output_bytes": 6942286
+}

@@ -1,0 +1,223 @@
+{
+  "worlds": [
+    {
+      "id": "toledo",
+      "revision": "02364cda9597159ef0e4750bc10d26cb8359ff6d",
+      "status": "passed",
+      "sky_mode": "outdoor",
+      "issues": [],
+      "plan": {
+        "left": "Leftward bank descends to the bridge approach and a pale break in the cloud above folds of olive hillside.",
+        "right": "Look up the dark diagonal ridge toward the outer flank of the city walls, sparse cypresses and wet stone.",
+        "back": "Turn away from the city to a rocky track above the Tagus. Show the next river bend and lower, rain-dark hills.",
+        "front": "Storm-torn blue green sky, silver city on the ridge above a dark twisting river. The bright ramps, sharp spire and abrupt rock are distinct depths.",
+        "up": "Close the view overhead as recorded for sky_mode 'outdoor' in the capture plan."
+      },
+      "hero_features": [
+        {
+          "feature": "Toledo skyline",
+          "source_basis": "The pale palace and thin dark cathedral spire punctuate the high ridge.",
+          "implementation": "They stand well behind the near hills and retain their relative height after the walk to the parapet.",
+          "passed": true
+        },
+        {
+          "feature": "Bridge and Tagus",
+          "source_basis": "A grey arch interrupts the green folds above several small patches of river light.",
+          "implementation": "The bridge lies across the far gorge, while the near rocks and plants move quickly across the foreground.",
+          "passed": true
+        },
+        {
+          "feature": "Signed stone and lookout",
+          "source_basis": "Small pale markings appear in the right foreground below a sweep of dark grass.",
+          "implementation": "The downhill path ends at the rock. Stone steps behind the painter lead back to a walled overlook.",
+          "passed": true
+        }
+      ],
+      "captures": [
+        {
+          "view": "front",
+          "file": "capture/dir-front.jpg",
+          "position": [
+            0,
+            1.65,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 4,
+          "viewport": [
+            974,
+            1100
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Dark olive and green hills lead the eye diagonally from the near river towards the cathedral spire and the pale block of the Alcázar under a broken silver-blue sky."
+        },
+        {
+          "view": "left",
+          "file": "capture/dir-left.jpg",
+          "position": [
+            0,
+            1.65,
+            0
+          ],
+          "yaw": 90,
+          "pitch": 4,
+          "viewport": [
+            974,
+            1100
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "A stone-edged track leads past a small traveller toward lower hills. The row of trees stands in front of the distant break in the clouds."
+        },
+        {
+          "view": "right",
+          "file": "capture/dir-right.jpg",
+          "position": [
+            0,
+            1.65,
+            0
+          ],
+          "yaw": -90,
+          "pitch": 4,
+          "viewport": [
+            974,
+            1100
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "A parapet curves around the hillside below the rocks. The road and its shadows recede towards a second range."
+        },
+        {
+          "view": "back",
+          "file": "capture/dir-back.jpg",
+          "position": [
+            0,
+            1.65,
+            0
+          ],
+          "yaw": 180,
+          "pitch": 4,
+          "viewport": [
+            974,
+            1100
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The stair rises between grey boulders beside a dark tree. A sliver of the path remains visible below the next sweeping break in the storm."
+        },
+        {
+          "view": "up",
+          "file": "capture/dir-up.jpg",
+          "position": [
+            0,
+            1.65,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 62,
+          "viewport": [
+            974,
+            1100
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Pale curls of cloud are separated by stretches of dark blue-green sky."
+        },
+        {
+          "view": "zenith",
+          "file": "capture/dir-zenith.jpg",
+          "position": [
+            0,
+            1.65,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 84,
+          "viewport": [
+            974,
+            1100
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "At the zenith the cloud forms soften to large patches of cool light."
+        }
+      ],
+      "routes": [
+        {
+          "purpose": "Close detail: leave the track through the parapet gap and walk down the grassy spur between the great tussock and the crag edge to stand over the pale signed stone, looking down on it with the thicket and gorge beyond.",
+          "input": "Real input from toledo.json: R reset, then walk to (0.4, -1.6) by W holds and stage-drag turns; walk to (1.2, -3.6) by W holds and stage-drag turns; walk to (2, -5.6) by W holds and stage-drag turns; walk to (2.5, -6.9) by W holds and stage-drag turns; face (2.9, -1.4, -9.6) by mouse drag; stop 500 ms; snapshot down-the-spur-view; stop 300 ms",
+          "start": [
+            0,
+            1.65,
+            0
+          ],
+          "end": [
+            2.4558,
+            0.6718,
+            -6.8051
+          ],
+          "file": "capture/route-1-down-the-spur.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "Looking down after passing the tussock brings the irregular marked stone, its pale edge and the dark drop immediately beyond it into view."
+        },
+        {
+          "purpose": "Behind and over: turn round onto the rear track above the open river bend, climb the rock-cut stair up the crag and step onto the lookout bastion, then look back over the parapet across the gorge to the whole city, bridge and Alcázar from above the painter's view.",
+          "input": "Real input from toledo.json: R reset, then walk to (0.4, 0.6) by W holds and stage-drag turns; walk to (0.3, 4.4) by W holds and stage-drag turns; walk to (1.6, 5.6) by W holds and stage-drag turns; walk to (3.4, 7.8) by W holds and stage-drag turns; walk to (5, 10.4) by W holds and stage-drag turns; walk to (6, 11.6) by W holds and stage-drag turns; face (0, 18, -400) by mouse drag; stop 500 ms; snapshot up-to-the-lookout-view; stop 300 ms",
+          "start": [
+            0,
+            1.65,
+            0
+          ],
+          "end": [
+            5.9163,
+            6.25,
+            11.497
+          ],
+          "file": "capture/route-2-up-to-the-lookout.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "I climbed the steps and looked back across the rounded stones and grass of the parapet. The bridge, city and lit hillside line up from a higher position across the gorge."
+        }
+      ],
+      "checks": {
+        "composition": {
+          "passed": true,
+          "note": "Dark olive and green hills lead the eye diagonally from the near river towards the cathedral spire and the pale block of the Alcázar under a broken silver-blue sky. Measured landmarks project within 0.00004 of the museum image (worst: river)."
+        },
+        "sky": {
+          "passed": true,
+          "note": "Pale curls of cloud are separated by stretches of dark blue-green sky. At the zenith the cloud forms soften to large patches of cool light."
+        },
+        "surroundings": {
+          "passed": true,
+          "note": "A stone-edged track leads past a small traveller toward lower hills. The row of trees stands in front of the distant break in the clouds. A parapet curves around the hillside below the rocks. The road and its shadows recede towards a second range. The stair rises between grey boulders beside a dark tree. A sliver of the path remains visible below the next sweeping break in the storm."
+        },
+        "hero_detail": {
+          "passed": true,
+          "note": "Toledo skyline: The pale palace and thin dark cathedral spire punctuate the high ridge. They stand well behind the near hills and retain their relative height after the walk to the parapet. Bridge and Tagus: A grey arch interrupts the green folds above several small patches of river light. The bridge lies across the far gorge, while the near rocks and plants move quickly across the foreground. Signed stone and lookout: Small pale markings appear in the right foreground below a sweep of dark grass. The downhill path ends at the rock. Stone steps behind the painter lead back to a walled overlook."
+        },
+        "runtime": {
+          "passed": true,
+          "note": "Finite geometry: 97 geometries (112 drawable, 68 materials), no invalid or non-finite transforms, 637 standable samples within 8 m, start standable. route-1-down-the-spur ended 0.10 m from its target after 7.24 m (path 7.25 m), route-2-up-to-the-lookout ended 0.13 m from its target after 12.93 m (path 13.54 m). Frame rate on the walks: 60 fps; 60 fps; long frames [0, 1]. No browser errors and no capture failures; 193 of 201 frames in the together window held two touch contacts (pointer ids [4, 5], touch)."
+        },
+        "mobile": {
+          "passed": true,
+          "note": "In portrait the full rhythm of the upright composition reads from the clouds to the river. Walking and turning bring the hillside closer. The original, comparison and reset controls returned to the painter’s view. The recorded touches changed the view (mean grey difference from the initial shot: joystick 3.35, drag 17.58, together 5.91, reset 0.11), and 193 of 201 frames in the together window held two touch contacts (pointer ids [4, 5], touch).",
+          "file": "capture/mobile-emulated-initial.jpg",
+          "viewport": [
+            390,
+            844
+          ]
+        },
+        "lighting": {
+          "passed": true,
+          "note": "The broken light catches the high buildings above the green hillside. It also catches the light-coloured face of the signed rock at the end of the lower walk while the drop remains in shadow.",
+          "file": "capture/dir-front.jpg",
+          "moved_file": "capture/route-1-down-the-spur.jpg"
+        }
+      }
+    }
+  ]
+}

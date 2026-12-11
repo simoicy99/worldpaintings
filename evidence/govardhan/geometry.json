@@ -1,0 +1,78 @@
+{
+  "scene": "govardhan",
+  "opening": {
+    "position": [
+      0,
+      1.6,
+      0
+    ],
+    "yaw": 0,
+    "pitch": 15.362285380915484,
+    "fov": 44,
+    "aspect": 0.6787878787878788
+  },
+  "geometry_count": 165,
+  "drawable_count": 1452,
+  "instanced_objects": 0,
+  "materials": 251,
+  "invalid": [],
+  "walkable_0_5m_samples_within_8m": 817,
+  "sampled_ground_range": [
+    -0.05839435691255023,
+    1.2397959183673455
+  ],
+  "start_walkable": true,
+  "anchors": [
+    {
+      "id": "krishna",
+      "world": [
+        0.19838492603606678,
+        3.3034020327000344,
+        -9.3
+      ],
+      "in_scene": true,
+      "parent": "krishna"
+    },
+    {
+      "id": "hand",
+      "world": [
+        0.32269920052380335,
+        3.8013034900065827,
+        -9.3
+      ],
+      "in_scene": true,
+      "parent": "hand:knob"
+    },
+    {
+      "id": "peak",
+      "world": [
+        0.9742845139867887,
+        12.27265524914094,
+        -16
+      ],
+      "in_scene": true,
+      "parent": "mountain:crest"
+    },
+    {
+      "id": "cattle",
+      "world": [
+        0.3708998626701605,
+        0.9751178883463754,
+        -7
+      ],
+      "in_scene": true,
+      "parent": "white-cow"
+    },
+    {
+      "id": "villager",
+      "world": [
+        0.8215879356427971,
+        1.4797857771319582,
+        -7.8
+      ],
+      "in_scene": true,
+      "parent": "near-trio:green"
+    }
+  ],
+  "checked_at": "2026-12-11T08:04:03.007124+00:00"
+}

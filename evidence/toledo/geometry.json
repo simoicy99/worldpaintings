@@ -1,0 +1,78 @@
+{
+  "scene": "toledo",
+  "opening": {
+    "position": [
+      0,
+      1.65,
+      0
+    ],
+    "yaw": 0,
+    "pitch": 4,
+    "fov": 50,
+    "aspect": 0.8854545454545455
+  },
+  "geometry_count": 97,
+  "drawable_count": 112,
+  "instanced_objects": 4680,
+  "materials": 68,
+  "invalid": [],
+  "walkable_0_5m_samples_within_8m": 637,
+  "sampled_ground_range": [
+    -2.8871600000000015,
+    2.825965665236051
+  ],
+  "start_walkable": true,
+  "anchors": [
+    {
+      "id": "spire",
+      "world": [
+        80.62540469433935,
+        115.56971579085209,
+        -500
+      ],
+      "in_scene": true,
+      "parent": "cathedral:tower-and-spire"
+    },
+    {
+      "id": "palace",
+      "world": [
+        150.31749138896507,
+        122.24003709016097,
+        -520
+      ],
+      "in_scene": true,
+      "parent": "alcazar:wings-and-towers"
+    },
+    {
+      "id": "bridge",
+      "world": [
+        -54.42437710257021,
+        0.5368133808163136,
+        -315
+      ],
+      "in_scene": true,
+      "parent": "bridge:arches-pier-tower"
+    },
+    {
+      "id": "hill",
+      "world": [
+        -129.27811288302206,
+        38.95539674890875,
+        -405
+      ],
+      "in_scene": true,
+      "parent": "castle:towers-and-curtain"
+    },
+    {
+      "id": "river",
+      "world": [
+        -2.270801430907895,
+        -22.47,
+        -109.08420184073347
+      ],
+      "in_scene": true,
+      "parent": "river:pool"
+    }
+  ],
+  "checked_at": "2026-12-11T08:01:09.653614+00:00"
+}

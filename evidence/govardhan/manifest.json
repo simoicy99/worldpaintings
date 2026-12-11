@@ -1,0 +1,241 @@
+{
+  "worlds": [
+    {
+      "id": "govardhan",
+      "revision": "0e275e9e25b26d8c392129fe18ea1693c09f7f02",
+      "status": "passed",
+      "sky_mode": "canopy",
+      "issues": [],
+      "plan": {
+        "left": "Look beneath the overhanging rock toward grazing cattle and a cluster of villagers, finely drawn shrubs and rain beyond the shelter.",
+        "right": "The rock canopy continues over the right-hand villagers, textile patterns and a slope of slate and dusty rose stone.",
+        "back": "From beneath the mountain look out past huddled cattle to a rain-veiled field, dark watercolour cloud and delicate green shrubs.",
+        "front": "Mughal manuscript painting, opaque watercolor and gold: Krishna stands in saffron beneath a floating mountain of scalloped pink, sage and grey rock, villagers and cattle gather under its shelter.",
+        "up": "Close the view overhead as recorded for sky_mode 'canopy' in the capture plan."
+      },
+      "hero_features": [
+        {
+          "feature": "Krishna and the mountain",
+          "source_basis": "The small blue figure in saffron touches the stone with one raised hand.",
+          "implementation": "The first walk follows the line of cattle to the raised hand and the shaded underside of the ridge.",
+          "passed": true
+        },
+        {
+          "feature": "Painted stone tiers",
+          "source_basis": "Pale green, pink and slate mineral forms stack around the dark summit trees.",
+          "implementation": "Their coloured relief projects over the approach and continues around the viewer as a roof.",
+          "passed": true
+        },
+        {
+          "feature": "Sheltered herd",
+          "source_basis": "White, spotted and tawny cattle gather low on the page among the villagers.",
+          "implementation": "The stairs lead to a separate view down over the herd, framed by a tree and the open edge of the shelter.",
+          "passed": true
+        }
+      ],
+      "captures": [
+        {
+          "view": "front",
+          "file": "capture/dir-front.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 15.362,
+          "viewport": [
+            747,
+            1100
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The many-coloured mountain fills the upper half. Below its scalloped rim, Krishna’s gold clothing stands out between a leafy tree, the people on the right and the cattle along the foot of the page."
+        },
+        {
+          "view": "left",
+          "file": "capture/dir-left.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 90,
+          "pitch": 15.362,
+          "viewport": [
+            747,
+            1100
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "A dark branching tree breaks the line of the rosy rock above a white cow. Beyond the shelter the field dissolves into grey-green rain."
+        },
+        {
+          "view": "right",
+          "file": "capture/dir-right.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": -90,
+          "pitch": 15.362,
+          "viewport": [
+            747,
+            1100
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The open side reveals more of the pale band of weather under the pink rock. The seated figures and their ledges stay close to the viewer."
+        },
+        {
+          "view": "back",
+          "file": "capture/dir-back.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 180,
+          "pitch": 15.362,
+          "viewport": [
+            747,
+            1100
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Two trees frame the cattle as the low, mottled underside of the mountain gives way to a brighter rain-filled distance."
+        },
+        {
+          "view": "up",
+          "file": "capture/dir-up.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 62,
+          "viewport": [
+            747,
+            1100
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Bands of mauve, green and warm brown overlap overhead, with thin highlights tracing the edges of the lobes."
+        },
+        {
+          "view": "zenith",
+          "file": "capture/dir-zenith.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 84,
+          "viewport": [
+            747,
+            1100
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Directly above, a large violet lobe shades smaller sage and russet forms. Their dark seams continue across the ceiling."
+        },
+        {
+          "view": "upper-connection",
+          "file": "capture/dir-upper-connection.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 60,
+          "pitch": 40,
+          "viewport": [
+            747,
+            1100
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Tracing the shelter upwards from the open edge reveals a continuous ceiling of overlapping rock above the herd."
+        }
+      ],
+      "routes": [
+        {
+          "purpose": "Walk straight in under the arms of the mountain, up the low front rise, to stop just short of the bottom rows of cattle and men: Krishna stands 4.5 m ahead on his rock, his raised hand meeting the rim overhead, with the left tree and the right villagers to either side.",
+          "input": "Real input from govardhan.json: R reset, then walk to (-0.5, -2.4) by W holds and stage-drag turns; walk to (-0.3, -4.9) by W holds and stage-drag turns; face (0.3, 3, -9.3) by mouse drag; stop 500 ms; snapshot route-1-view; stop 300 ms",
+          "start": [
+            0,
+            1.6,
+            0
+          ],
+          "end": [
+            -0.3095,
+            1.7798,
+            -4.76
+          ],
+          "file": "capture/route-1.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "Walking into the lower rows brings the blue face, saffron coat, red staff and little supporting hand into view beneath the scalloped rim."
+        },
+        {
+          "purpose": "Turn round under the roof, cross the floor to the right and climb the stone stair onto the lookout at the edge of the shelter; look back across the huddled herd beneath the multicolour underside of the roof, past the seated villagers, with the rain field beyond the edge.",
+          "input": "Real input from govardhan.json: R reset, then walk to (1.3, 2.1) by W holds and stage-drag turns; walk to (2.5, 3.1) by W holds and stage-drag turns; walk to (3.5, 4) by W holds and stage-drag turns; walk to (4.6, 4.8) by W holds and stage-drag turns; face (-2.6, 2.7, 1.2) by mouse drag; stop 500 ms; snapshot route-2-view; stop 300 ms",
+          "start": [
+            0,
+            1.6,
+            0
+          ],
+          "end": [
+            4.5467,
+            2.7,
+            4.7594
+          ],
+          "file": "capture/route-2.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "From the top of the stair a white cow stands below, to the right of the branching tree, while the seated villagers gather near the open side."
+        }
+      ],
+      "checks": {
+        "composition": {
+          "passed": true,
+          "note": "The many-coloured mountain fills the upper half. Below its scalloped rim, Krishna’s gold clothing stands out between a leafy tree, the people on the right and the cattle along the foot of the page. Measured landmarks project within 0.00004 of the museum image (worst: hand)."
+        },
+        "sky": {
+          "passed": true,
+          "note": "Bands of mauve, green and warm brown overlap overhead, with thin highlights tracing the edges of the lobes. Directly above, a large violet lobe shades smaller sage and russet forms. Their dark seams continue across the ceiling. Tracing the shelter upwards from the open edge reveals a continuous ceiling of overlapping rock above the herd."
+        },
+        "surroundings": {
+          "passed": true,
+          "note": "A dark branching tree breaks the line of the rosy rock above a white cow. Beyond the shelter the field dissolves into grey-green rain. The open side reveals more of the pale band of weather under the pink rock. The seated figures and their ledges stay close to the viewer. Two trees frame the cattle as the low, mottled underside of the mountain gives way to a brighter rain-filled distance."
+        },
+        "hero_detail": {
+          "passed": true,
+          "note": "Krishna and the mountain: The small blue figure in saffron touches the stone with one raised hand. The first walk follows the line of cattle to the raised hand and the shaded underside of the ridge. Painted stone tiers: Pale green, pink and slate mineral forms stack around the dark summit trees. Their coloured relief projects over the approach and continues around the viewer as a roof. Sheltered herd: White, spotted and tawny cattle gather low on the page among the villagers. The stairs lead to a separate view down over the herd, framed by a tree and the open edge of the shelter."
+        },
+        "runtime": {
+          "passed": true,
+          "note": "Finite geometry: 165 geometries (1452 drawable, 251 materials), no invalid or non-finite transforms, 817 standable samples within 8 m, start standable. route-1 ended 0.14 m from its target after 4.77 m (path 4.82 m), route-2 ended 0.07 m from its target after 6.58 m (path 6.66 m). Frame rate on the walks: 60 fps; 60 fps; long frames [1, 1]. No browser errors and no capture failures; 64 of 67 frames in the together window held two touch contacts (pointer ids [4, 5], touch)."
+        },
+        "mobile": {
+          "passed": true,
+          "note": "The tall source composition fits the phone well. Walking brings the supporting hand towards the viewer, and turning uncovers the pink roof, open landscape and cattle. Comparison and reset restore the full folio. The recorded touches changed the view (mean grey difference from the initial shot: joystick 18.75, drag 21.64, together 22.09, reset 0.16), and 64 of 67 frames in the together window held two touch contacts (pointer ids [4, 5], touch).",
+          "file": "capture/mobile-emulated-initial.jpg",
+          "viewport": [
+            390,
+            844
+          ]
+        },
+        "lighting": {
+          "passed": true,
+          "note": "The golden figure is the brightest small shape under the overhang. Approaching him keeps his dark blue face distinct from his coat. The muted floor and ceiling make the pale rainy distance visible from the lookout.",
+          "file": "capture/dir-front.jpg",
+          "moved_file": "capture/route-1.jpg"
+        }
+      }
+    }
+  ]
+}
