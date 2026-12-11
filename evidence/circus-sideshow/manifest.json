@@ -1,0 +1,223 @@
+{
+  "worlds": [
+    {
+      "id": "circus-sideshow",
+      "revision": "bca969a9c983c4f6e78f47282647aaa77ea6ce67",
+      "status": "passed",
+      "sky_mode": "outdoor",
+      "issues": [],
+      "plan": {
+        "left": "Side of the platform under the tree, warm gas globes and fairground canvas receding along the avenue.",
+        "right": "Approach the ticket wing with a shallow step, posters suggested only as colour, a green doorway and a dim side curtain.",
+        "back": "Behind the spectators lies a sparse nocturnal fairground promenade with short iron railings and reflected dots of lantern light.",
+        "front": "Even rows of warm gas jets, a dark trombonist on a shallow platform, horizontal rails, tree trunk and tiered audience heads. Night violet and orange points.",
+        "up": "Close the view overhead as recorded for sky_mode 'outdoor' in the capture plan."
+      },
+      "hero_features": [
+        {
+          "feature": "Gaslit parade booth",
+          "source_basis": "Repeated jets of light form an emphatic line above the performers.",
+          "implementation": "The rail, raised stage and projecting lamps sit at different depths when approached along the side aisle.",
+          "passed": true
+        },
+        {
+          "feature": "Trombonist and audience",
+          "source_basis": "The long dark musician rises between lower heads on the stand and in the crowd.",
+          "implementation": "The musician remains on the stage while the nearest spectator hats move rapidly past during a side step.",
+          "passed": true
+        },
+        {
+          "feature": "Ticket wing",
+          "source_basis": "The performance is a public invitation to the fair, with a lit ticket booth at its edge.",
+          "implementation": "The separate green door, seller’s counter and red curtain appear on the first route; a stair leads onto the higher viewpoint.",
+          "passed": true
+        }
+      ],
+      "captures": [
+        {
+          "view": "front",
+          "file": "capture/dir-front.jpg",
+          "position": [
+            0,
+            1.62,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 7.75,
+          "viewport": [
+            1100,
+            727
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Dark silhouettes line the rail in front of the upright trombonist, the musicians behind him and the master of ceremonies to the right. An even row of lamps crosses the top of the booth."
+        },
+        {
+          "view": "left",
+          "file": "capture/dir-left.jpg",
+          "position": [
+            0,
+            1.62,
+            0
+          ],
+          "yaw": 90,
+          "pitch": 7.75,
+          "viewport": [
+            1100,
+            727
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Looking along the open fairground reveals a poster column and the forked limbs of a bare tree against violet twilight."
+        },
+        {
+          "view": "right",
+          "file": "capture/dir-right.jpg",
+          "position": [
+            0,
+            1.62,
+            0
+          ],
+          "yaw": -90,
+          "pitch": 7.75,
+          "viewport": [
+            1100,
+            727
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The warm lamps over a striped booth light its wooden face and the small circular targets on the wall. Hats and heads cross the lower part of the view."
+        },
+        {
+          "view": "back",
+          "file": "capture/dir-back.jpg",
+          "position": [
+            0,
+            1.62,
+            0
+          ],
+          "yaw": 180,
+          "pitch": 7.75,
+          "viewport": [
+            1100,
+            727
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Two freestanding lamps frame a path past spectators and railings to smaller points of light among the distant stalls."
+        },
+        {
+          "view": "up",
+          "file": "capture/dir-up.jpg",
+          "position": [
+            0,
+            1.62,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 62,
+          "viewport": [
+            1100,
+            727
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The upward view carries the violet night sky above the gaslit front, with the end of a twig entering from the side."
+        },
+        {
+          "view": "zenith",
+          "file": "capture/dir-zenith.jpg",
+          "position": [
+            0,
+            1.62,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 84,
+          "viewport": [
+            1100,
+            727
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Overhead the light dies away to a deep blue-purple with a few soft-edged cloud shapes."
+        }
+      ],
+      "routes": [
+        {
+          "purpose": "Step right of the crowd and cross the paved aisle beyond the frame's right edge, so the spectators, the stair and the street tree slide apart; stop 3 m from the ticket wing and look at it: the green door with its panels and knob, the lit ticket window with the seller leaning on her counter beside the ticket roll and coin dish, and the curtained entrance with its valance and tassels, the gas jets running along its front above (about 5.5 m).",
+          "input": "Real input from circus-sideshow.json: R reset, then walk to (2.4, -2) by W holds and stage-drag turns; walk to (4, -1.6) by W holds and stage-drag turns; walk to (4.7, -1.7) by W holds and stage-drag turns; face (6.3, 1.2, -4.6) by mouse drag; stop 500 ms; snapshot route-1-ticket-window-view; stop 300 ms",
+          "start": [
+            0,
+            1.62,
+            0
+          ],
+          "end": [
+            4.7864,
+            1.62,
+            -1.7081
+          ],
+          "file": "capture/route-1-ticket-window.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "I reached the lit ticket window between the green door and the red curtain. Light catches the seller’s brow and hands and the rolled tickets on the counter."
+        },
+        {
+          "purpose": "Pass right of the crowd, climb the six-step stair onto the stage deck beside the ringmaster and clown, and turn round: from 2.9 m up look back down over the spectators' hats and faces, the avenue with the Morris column, the lamps and railing of the promenade and the strollers beyond (about 10 m). Jumping works on the deck.",
+          "input": "Real input from circus-sideshow.json: R reset, then walk to (2.4, -3.2) by W holds and stage-drag turns; walk to (3.8, -4.6) by W holds and stage-drag turns; walk to (3.8, -7.45) by W holds and stage-drag turns; walk to (2.6, -7.75) by W holds and stage-drag turns; face (0.1, 0.9, -0.7) by mouse drag; stop 500 ms; snapshot route-2-over-the-crowd-view; stop 300 ms",
+          "start": [
+            0,
+            1.62,
+            0
+          ],
+          "end": [
+            2.6282,
+            2.92,
+            -7.7422
+          ],
+          "file": "capture/route-2-over-the-crowd.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "From the timber stage I looked back into the aisle between the hats. The path bends around the spectators towards the iron railing and bench."
+        }
+      ],
+      "checks": {
+        "composition": {
+          "passed": true,
+          "note": "Dark silhouettes line the rail in front of the upright trombonist, the musicians behind him and the master of ceremonies to the right. An even row of lamps crosses the top of the booth. Measured landmarks project within 0.00006 of the museum image (worst: slide)."
+        },
+        "sky": {
+          "passed": true,
+          "note": "The upward view carries the violet night sky above the gaslit front, with the end of a twig entering from the side. Overhead the light dies away to a deep blue-purple with a few soft-edged cloud shapes."
+        },
+        "surroundings": {
+          "passed": true,
+          "note": "Looking along the open fairground reveals a poster column and the forked limbs of a bare tree against violet twilight. The warm lamps over a striped booth light its wooden face and the small circular targets on the wall. Hats and heads cross the lower part of the view. Two freestanding lamps frame a path past spectators and railings to smaller points of light among the distant stalls."
+        },
+        "hero_detail": {
+          "passed": true,
+          "note": "Gaslit parade booth: Repeated jets of light form an emphatic line above the performers. The rail, raised stage and projecting lamps sit at different depths when approached along the side aisle. Trombonist and audience: The long dark musician rises between lower heads on the stand and in the crowd. The musician remains on the stage while the nearest spectator hats move rapidly past during a side step. Ticket wing: The performance is a public invitation to the fair, with a lit ticket booth at its edge. The separate green door, seller’s counter and red curtain appear on the first route; a stair leads onto the higher viewpoint."
+        },
+        "runtime": {
+          "passed": true,
+          "note": "Finite geometry: 664 geometries (2640 drawable, 202 materials), no invalid or non-finite transforms, 831 standable samples within 8 m, start standable. route-1-ticket-window ended 0.09 m from its target after 5.08 m (path 7.07 m), route-2-over-the-crowd ended 0.03 m from its target after 8.18 m (path 9.99 m). Frame rate on the walks: 49 fps; 59 fps; long frames [0, 2]. No browser errors and no capture failures; 888 of 924 frames in the together window held two touch contacts (pointer ids [4, 5], touch)."
+        },
+        "mobile": {
+          "passed": true,
+          "note": "The upright touch view includes the strip of lights and the ranks of musicians. A drag opens the lit wing, and walking while turning comes back along the rail. The comparison and original both opened. The recorded touches changed the view (mean grey difference from the initial shot: joystick 21.81, drag 34.23, together 26.57, reset 0.16), and 888 of 924 frames in the together window held two touch contacts (pointer ids [4, 5], touch).",
+          "file": "capture/mobile-emulated-initial.jpg",
+          "viewport": [
+            390,
+            844
+          ]
+        },
+        "lighting": {
+          "passed": true,
+          "note": "The lamps make a warm horizontal line against the cooler blue audience at the opening. The light at the ticket window warms the seller and counter while the recess stays much darker.",
+          "file": "capture/dir-front.jpg",
+          "moved_file": "capture/route-1-ticket-window.jpg"
+        }
+      }
+    }
+  ]
+}
