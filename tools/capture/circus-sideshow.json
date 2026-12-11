@@ -1,0 +1,183 @@
+{
+  "_generated_by": "tools/atelier_plan.py",
+  "_about": "Generated from references/circus-sideshow/layout.json. Routes use walk_to and face_toward: closed-loop real keyboard and pointer input, never a teleport. Run with --size native for the painting's own pixel size. Mobile pad vectors are aimed at the artist-marked first waypoint and are unverified until the capture run reads the camera. ",
+  "world": "circus-sideshow",
+  "original": "public/art/circus-sideshow/original.jpg",
+  "anchors": "references/circus-sideshow/anchors.json",
+  "sky_mode": "outdoor",
+  "comparison_title": "Circus Sideshow (Parade de cirque)",
+  "settle_ms": 700,
+  "limits": {
+    "max_route_seconds": 40,
+    "max_walk_video_seconds": 80,
+    "max_mobile_video_seconds": 40,
+    "obstruction_ratio": 0.35
+  },
+  "directions": [
+    {
+      "view": "front",
+      "yaw_offset": 0,
+      "pitch": "start"
+    },
+    {
+      "view": "left",
+      "yaw_offset": 90,
+      "pitch": "start"
+    },
+    {
+      "view": "right",
+      "yaw_offset": -90,
+      "pitch": "start"
+    },
+    {
+      "view": "back",
+      "yaw_offset": 180,
+      "pitch": "start"
+    },
+    {
+      "view": "up",
+      "yaw_offset": 0,
+      "pitch": 62
+    },
+    {
+      "view": "zenith",
+      "yaw_offset": 0,
+      "pitch": 84
+    }
+  ],
+  "routes": [
+    {
+      "id": "route-1-ticket-window",
+      "purpose": "Step right of the crowd and cross the paved aisle beyond the frame's right edge, so the spectators, the stair and the street tree slide apart; stop 3 m from the ticket wing and look at it: the green door with its panels and knob, the lit ticket window with the seller leaning on her counter beside the ticket roll and coin dish, and the curtained entrance with its valance and tassels, the gas jets running along its front above (about 5.5 m).",
+      "target": "ticket-wing",
+      "start_xz": [
+        0,
+        0
+      ],
+      "end_region": {
+        "centre": [
+          4.7,
+          -1.7
+        ],
+        "radius": 0.6
+      },
+      "steps": [
+        {
+          "walk_to": [
+            2.4,
+            -2.0
+          ]
+        },
+        {
+          "walk_to": [
+            4.0,
+            -1.6
+          ]
+        },
+        {
+          "walk_to": [
+            4.7,
+            -1.7
+          ]
+        },
+        {
+          "face_toward": [
+            6.3,
+            1.2,
+            -4.6
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "route-1-ticket-window-view"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "route-2-over-the-crowd",
+      "purpose": "Pass right of the crowd, climb the six-step stair onto the stage deck beside the ringmaster and clown, and turn round: from 2.9 m up look back down over the spectators' hats and faces, the avenue with the Morris column, the lamps and railing of the promenade and the strollers beyond (about 10 m). Jumping works on the deck.",
+      "target": "crowd",
+      "start_xz": [
+        0,
+        0
+      ],
+      "end_region": {
+        "centre": [
+          2.6,
+          -7.75
+        ],
+        "radius": 0.6
+      },
+      "steps": [
+        {
+          "walk_to": [
+            2.4,
+            -3.2
+          ]
+        },
+        {
+          "walk_to": [
+            3.8,
+            -4.6
+          ]
+        },
+        {
+          "walk_to": [
+            3.8,
+            -7.45
+          ]
+        },
+        {
+          "walk_to": [
+            2.6,
+            -7.75
+          ]
+        },
+        {
+          "face_toward": [
+            0.1,
+            0.9,
+            -0.7
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "route-2-over-the-crowd-view"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    }
+  ],
+  "mobile": {
+    "viewport": [
+      390,
+      844
+    ],
+    "device_scale_factor": 3,
+    "screenshot_scale": "device",
+    "joystick_vector": [
+      0.653,
+      -0.544
+    ],
+    "joystick_ms": 673,
+    "drag_px": [
+      -140,
+      0
+    ],
+    "drag_ms": 700,
+    "together_vector": [
+      0.359,
+      -0.77
+    ],
+    "together_ms": 551
+  }
+}

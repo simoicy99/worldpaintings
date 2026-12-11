@@ -1,0 +1,41 @@
+{
+  "title": "Circus Sideshow (Parade de cirque): the booth front and the evening crowd, as built",
+  "bounds": [-13, -28, 13, 12],
+  "painter": [0, 0],
+  "key": "Metres. +X right, -Z ahead toward the booth. Painter's eye 1.62 m, 22 degree vertical field, pitch +7.75 degrees (looking slightly up); the eye line is the crowd's hat line at v 0.85. The booth front stands 8.9 m ahead across the view from x = -13 to 4.9, on a stage 1.3 m high whose front edge is at z = -7.1. The trombonist on his pedestal is 7.4 m ahead, the band behind the parapet 8.15 m, the frieze of gas jets 8.5 m, the street tree 6.6 m, the near spectators 4.7-6.2 m. Night: warm gas light from the frieze and the promenade lamps, violet sky. Walking stops at the stage wall except by the stair at x 3.2-4.4, at every figure, trunk, lamp and stall, and 12.5 m from the painter.",
+  "features": [
+    { "id": "trombonist", "label": "Trombonist in the cone hat on his pedestal, a modelled brass trombone held across him", "at": [0.0, -7.4], "radius": 0.4 },
+    { "id": "pedestal", "label": "Pedestal 1.55 m high at the stage front, 1.07 x 0.52 m", "at": [0.05, -7.36], "radius": 0.55 },
+    { "id": "band", "label": "Band of four in bowlers (clarinet, cornet, horn, tuba at the frame's edge) behind the parapet; bench, bass drum, drummer and trumpeter continue it to the left", "at": [-1.4, -8.3], "radius": 1.3 },
+    { "id": "band-parapet", "label": "Band parapet with its dark rail, 1.0 m above the stage", "at": [-4.7, -7.67], "radius": 4.5 },
+    { "id": "gas-frieze", "label": "Frieze of gas jets on brass burners along the cornice at 4.3-4.5 m; nine are the painted flames, more continue left and onto the ticket wing", "at": [-4.0, -8.55], "radius": 8.9 },
+    { "id": "boy-ringmaster-clown", "label": "Boy, ringmaster with cane and clown standing on the stage right of the trombonist", "at": [1.5, -8.1], "radius": 1.0 },
+    { "id": "street-tree", "label": "Bare street tree in its iron guard, boughs across the band", "at": [-1.68, -6.6], "radius": 0.35 },
+    { "id": "stage-stair", "label": "Six-step stair with handrails from the crowd up to the stage deck", "at": [3.8, -6.0], "radius": 1.1 },
+    { "id": "ticket-wing", "label": "Ticket wing: green door, ticket window with the seller at her counter, curtained entrance with valance and tassels, posters on its side", "at": [6.15, -6.75], "radius": 2.2 },
+    { "id": "crowd", "label": "Spectators at the stage foot, backs to the painter; each a painted back over a modelled body with face and hat", "at": [0.0, -5.6], "radius": 2.0 },
+    { "id": "bowler-spectator", "label": "Tall spectator in the bowler, left of centre", "at": [-0.58, -5.5], "radius": 0.3 },
+    { "id": "morris-column", "label": "Green Morris column with posters on the fairground avenue", "at": [-6.6, 0.75], "radius": 0.7 },
+    { "id": "shooting-gallery", "label": "Shooting gallery stall with striped awning, rifles, targets and bulbs", "at": [10.05, -0.5], "radius": 3.1 },
+    { "id": "promenade", "label": "Promenade railing at z = 7.4 with a 3.2 m opening, two gas lamps, a bench and strollers behind the painter", "at": [0.0, 7.4], "radius": 4.0 },
+    { "id": "tent", "label": "Striped round circus tent rising behind the booth", "at": [-2.5, -20.5], "radius": 7.4 }
+  ],
+  "routes": [
+    {
+      "id": "route-1-ticket-window",
+      "purpose": "Step right of the crowd and cross the paved aisle beyond the frame's right edge, so the spectators, the stair and the street tree slide apart; stop 3 m from the ticket wing and look at it: the green door with its panels and knob, the lit ticket window with the seller leaning on her counter beside the ticket roll and coin dish, and the curtained entrance with its valance and tassels, the gas jets running along its front above (about 5.5 m).",
+      "waypoints": [[0, 0], [2.4, -2.0], [4.0, -1.6], [4.7, -1.7]],
+      "lookAt": [6.3, 1.2, -4.6],
+      "target": "ticket-wing"
+    },
+    {
+      "id": "route-2-over-the-crowd",
+      "purpose": "Pass right of the crowd, climb the six-step stair onto the stage deck beside the ringmaster and clown, and turn round: from 2.9 m up look back down over the spectators' hats and faces, the avenue with the Morris column, the lamps and railing of the promenade and the strollers beyond (about 10 m). Jumping works on the deck.",
+      "waypoints": [[0, 0], [2.4, -3.2], [3.8, -4.6], [3.8, -7.45], [2.6, -7.75]],
+      "lookAt": [0.1, 0.9, -0.7],
+      "target": "crowd"
+    }
+  ],
+  "sky_mode": "outdoor",
+  "map_note": "Everything named above is solid. The stage wall (z = -7.1) can only be climbed by the stair (x 3.2-4.4, foot at z = -4.9); the deck is walkable from x 0.95 to 4.6, z -8.6 to -7.35, right of the pedestal. The front crowd closes x -1.8 to 1.8 between z -4.7 and -6.6, so both routes leave on the right. The ticket wing (x 4.9-7.4, z -8.9 to -4.6) has a 0.16 m step before its door. The spectators and the three band players in frame are thin painted shells over whole modelled bodies; the trombonist, boy, ringmaster and clown are hand-traced painted reliefs with a modelled trombone, cane, legs and (past the frame) the clown's body. The tent, avenue trees, Morris column, shooting gallery and promenade are modelled outside the frame; the distant fair and sheds are painted studies at the horizon."
+}
