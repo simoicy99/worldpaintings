@@ -55,6 +55,13 @@ const ALIGN: Readonly<Record<string, Alignment>> = {
   // mountain peak museum (.27, .22) → p (.353, .356), generated (.20, .27); viaduct museum v .495 →
   // p .497, generated .465 (u knot short of .20 so the left margin is not stretched too far)
   'sainte-victoire': { u: [[0.353, 0.215]], v: [[0.356, 0.27], [0.497, 0.465]] },
+  // snowy peak museum (.175, .19) → p (.292, .391), generated (.169, .213 incl. ridge scale); main ridge crest
+  // museum (.64, .142) → p (.59, .375), generated v .185; waterfall lip museum (.61, .70) → p (.572, .569),
+  // generated (.625, .525). No registered initial plate existed, so these are read on the images directly.
+  andes: { u: [[0.292, 0.169], [0.572, 0.625]], v: [[0.375, 0.185], [0.569, 0.525]] },
+  // original horizon v .765 → p .633; the generated low green tree line sits at y ≈ .63 (sky/tree edge .60–.64)
+  // (the cathedral and sky masking is handled separately)
+  salisbury: { v: [[0.633, 0.63]] },
   // far tree line base museum v .475 → p .49, generated .465
   'snap-the-whip': { v: [[0.49, 0.465]] },
   // sea horizon museum v .70 → p .571, generated .55
