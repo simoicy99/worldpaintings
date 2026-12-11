@@ -1,0 +1,1405 @@
+{
+  "upstream_revision": "01fe169ea27fd59cc54d41110c6088d8d9840dfa",
+  "worlds": [
+    {
+      "world": "paris",
+      "capture_revision": "63b631a60ea989b413afe2ab509a71dcc918e7aa",
+      "directions": 6,
+      "anchors": 5,
+      "walks": [
+        {
+          "walk": "route-1-wedge",
+          "path_m": 44.953,
+          "from_start_m": 41.942,
+          "from_target_centre_m": 0.555,
+          "target_radius_m": 5
+        },
+        {
+          "walk": "route-2-pair",
+          "path_m": 7.245,
+          "from_start_m": 6.168,
+          "from_target_centre_m": 0.025,
+          "target_radius_m": 1.1
+        }
+      ],
+      "drawables": 113,
+      "walkable_at_start": true,
+      "touch_move_and_look": true,
+      "lighting": {
+        "fixed": "capture/dir-front.jpg",
+        "after_walking": "capture/route-1-wedge.jpg"
+      },
+      "upstream_pass": true,
+      "local_lighting_gate": true
+    },
+    {
+      "world": "bedroom",
+      "capture_revision": "63b631a60ea989b413afe2ab509a71dcc918e7aa",
+      "directions": 6,
+      "anchors": 5,
+      "walks": [
+        {
+          "walk": "route-1-washstand",
+          "path_m": 4.095,
+          "from_start_m": 3.021,
+          "from_target_centre_m": 0.047,
+          "target_radius_m": 0.3
+        },
+        {
+          "walk": "route-2-bedpost",
+          "path_m": 3.015,
+          "from_start_m": 2.758,
+          "from_target_centre_m": 0.039,
+          "target_radius_m": 0.35
+        }
+      ],
+      "drawables": 19,
+      "walkable_at_start": true,
+      "touch_move_and_look": true,
+      "lighting": {
+        "fixed": "capture/dir-front.jpg",
+        "after_walking": "capture/route-1-washstand.jpg"
+      },
+      "upstream_pass": true,
+      "local_lighting_gate": true
+    },
+    {
+      "world": "vermeer",
+      "capture_revision": "63b631a60ea989b413afe2ab509a71dcc918e7aa",
+      "directions": 6,
+      "anchors": 5,
+      "walks": [
+        {
+          "walk": "route-1-basin",
+          "path_m": 3.915,
+          "from_start_m": 2.794,
+          "from_target_centre_m": 0.036,
+          "target_radius_m": 0.5
+        },
+        {
+          "walk": "route-2-entrance",
+          "path_m": 3.915,
+          "from_start_m": 2.809,
+          "from_target_centre_m": 0.005,
+          "target_radius_m": 0.5
+        }
+      ],
+      "drawables": 33,
+      "walkable_at_start": true,
+      "touch_move_and_look": true,
+      "lighting": {
+        "fixed": "capture/dir-right.jpg",
+        "after_walking": "capture/route-1-basin.jpg"
+      },
+      "upstream_pass": true,
+      "local_lighting_gate": true
+    },
+    {
+      "world": "hiroshige",
+      "capture_revision": "63b631a60ea989b413afe2ab509a71dcc918e7aa",
+      "directions": 6,
+      "anchors": 5,
+      "walks": [
+        {
+          "walk": "route-1-deck",
+          "path_m": 29.024,
+          "from_start_m": 11.979,
+          "from_target_centre_m": 0.02,
+          "target_radius_m": 1.2
+        },
+        {
+          "walk": "route-2-landing",
+          "path_m": 46.978,
+          "from_start_m": 35.448,
+          "from_target_centre_m": 0.527,
+          "target_radius_m": 1.5
+        }
+      ],
+      "drawables": 46,
+      "walkable_at_start": true,
+      "touch_move_and_look": true,
+      "lighting": {
+        "fixed": "capture/dir-front.jpg",
+        "after_walking": "capture/route-2-landing.jpg"
+      },
+      "upstream_pass": true,
+      "local_lighting_gate": true
+    },
+    {
+      "world": "giverny",
+      "capture_revision": "63b631a60ea989b413afe2ab509a71dcc918e7aa",
+      "directions": 7,
+      "anchors": 5,
+      "walks": [
+        {
+          "walk": "route-1-east-bank",
+          "path_m": 18.449,
+          "from_start_m": 12.448,
+          "from_target_centre_m": 0.02,
+          "target_radius_m": 1.2
+        },
+        {
+          "walk": "route-2-deck",
+          "path_m": 24.479,
+          "from_start_m": 10.758,
+          "from_target_centre_m": 0.149,
+          "target_radius_m": 1.0
+        }
+      ],
+      "drawables": 30,
+      "walkable_at_start": true,
+      "touch_move_and_look": true,
+      "lighting": {
+        "fixed": "capture/dir-front.jpg",
+        "after_walking": "capture/route-1-east-bank.jpg"
+      },
+      "upstream_pass": true,
+      "local_lighting_gate": true
+    },
+    {
+      "world": "moonwatchers",
+      "capture_revision": "588a723ef6eba093fc84290ee820394e35c27882",
+      "directions": 6,
+      "anchors": 5,
+      "walks": [
+        {
+          "walk": "route-1",
+          "path_m": 3.464,
+          "from_start_m": 3.374,
+          "from_target_centre_m": 0.044,
+          "target_radius_m": 0.6
+        },
+        {
+          "walk": "route-2",
+          "path_m": 9.675,
+          "from_start_m": 7.56,
+          "from_target_centre_m": 0.064,
+          "target_radius_m": 0.6
+        }
+      ],
+      "drawables": 75,
+      "walkable_at_start": true,
+      "touch_move_and_look": true,
+      "lighting": {
+        "fixed": "capture/dir-front.jpg",
+        "after_walking": "capture/route-1.jpg"
+      },
+      "upstream_pass": true,
+      "local_lighting_gate": true
+    },
+    {
+      "world": "grande-jatte",
+      "capture_revision": "fb2a46c299fe501d3b68a6ee816dec30fc111cb4",
+      "directions": 6,
+      "anchors": 5,
+      "walks": [
+        {
+          "walk": "route-1-central-tree",
+          "path_m": 9.945,
+          "from_start_m": 8.77,
+          "from_target_centre_m": 0.043,
+          "target_radius_m": 0.6
+        },
+        {
+          "walk": "route-2-jetty",
+          "path_m": 6.57,
+          "from_start_m": 5.922,
+          "from_target_centre_m": 0.151,
+          "target_radius_m": 0.6
+        }
+      ],
+      "drawables": 116,
+      "walkable_at_start": true,
+      "touch_move_and_look": true,
+      "lighting": {
+        "fixed": "capture/dir-front.jpg",
+        "after_walking": "capture/route-1-central-tree.jpg"
+      },
+      "upstream_pass": true,
+      "local_lighting_gate": true
+    },
+    {
+      "world": "wheat-cypresses",
+      "capture_revision": "321b194aab2d5fe62a3ed26b74587047c90a2c2e",
+      "directions": 6,
+      "anchors": 5,
+      "walks": [
+        {
+          "walk": "route-1",
+          "path_m": 7.29,
+          "from_start_m": 7.047,
+          "from_target_centre_m": 0.09,
+          "target_radius_m": 0.6
+        },
+        {
+          "walk": "route-2",
+          "path_m": 13.185,
+          "from_start_m": 12.815,
+          "from_target_centre_m": 0.11,
+          "target_radius_m": 0.6
+        }
+      ],
+      "drawables": 1190,
+      "walkable_at_start": true,
+      "touch_move_and_look": true,
+      "lighting": {
+        "fixed": "capture/dir-front.jpg",
+        "after_walking": "capture/route-1.jpg"
+      },
+      "upstream_pass": true,
+      "local_lighting_gate": true
+    },
+    {
+      "world": "trouville",
+      "capture_revision": "812159301ab5f52c965e4ed98326826fdc3e68c6",
+      "directions": 6,
+      "anchors": 5,
+      "walks": [
+        {
+          "walk": "route-1",
+          "path_m": 12.918,
+          "from_start_m": 12.329,
+          "from_target_centre_m": 0.063,
+          "target_radius_m": 0.6
+        },
+        {
+          "walk": "route-2",
+          "path_m": 14.541,
+          "from_start_m": 14.337,
+          "from_target_centre_m": 0.139,
+          "target_radius_m": 0.6
+        }
+      ],
+      "drawables": 225,
+      "walkable_at_start": true,
+      "touch_move_and_look": true,
+      "lighting": {
+        "fixed": "capture/dir-front.jpg",
+        "after_walking": "capture/route-1.jpg"
+      },
+      "upstream_pass": true,
+      "local_lighting_gate": true
+    },
+    {
+      "world": "oxbow",
+      "capture_revision": "321b194aab2d5fe62a3ed26b74587047c90a2c2e",
+      "directions": 6,
+      "anchors": 5,
+      "walks": [
+        {
+          "walk": "route-1",
+          "path_m": 10.485,
+          "from_start_m": 10.319,
+          "from_target_centre_m": 0.136,
+          "target_radius_m": 0.6
+        },
+        {
+          "walk": "route-2",
+          "path_m": 13.32,
+          "from_start_m": 13.22,
+          "from_target_centre_m": 0.145,
+          "target_radius_m": 0.6
+        }
+      ],
+      "drawables": 93,
+      "walkable_at_start": true,
+      "touch_move_and_look": true,
+      "lighting": {
+        "fixed": "capture/dir-front.jpg",
+        "after_walking": "capture/route-1.jpg"
+      },
+      "upstream_pass": true,
+      "local_lighting_gate": true
+    },
+    {
+      "world": "landers-peak",
+      "capture_revision": "ca14aa69a3bac6794cd09cd7b7cac8b153df2ba9",
+      "directions": 6,
+      "anchors": 5,
+      "walks": [
+        {
+          "walk": "route-1",
+          "path_m": 22.32,
+          "from_start_m": 22.115,
+          "from_target_centre_m": 0.143,
+          "target_radius_m": 0.6
+        },
+        {
+          "walk": "route-2",
+          "path_m": 13.005,
+          "from_start_m": 10.167,
+          "from_target_centre_m": 0.12,
+          "target_radius_m": 0.6
+        }
+      ],
+      "drawables": 451,
+      "walkable_at_start": true,
+      "touch_move_and_look": true,
+      "lighting": {
+        "fixed": "capture/dir-front.jpg",
+        "after_walking": "capture/route-1.jpg"
+      },
+      "upstream_pass": true,
+      "local_lighting_gate": true
+    },
+    {
+      "world": "andes",
+      "capture_revision": "fd33174c8ed8955e51b7d80f544d8c837748c003",
+      "directions": 6,
+      "anchors": 5,
+      "walks": [
+        {
+          "walk": "route-1",
+          "path_m": 19.935,
+          "from_start_m": 19.901,
+          "from_target_centre_m": 0.148,
+          "target_radius_m": 0.6
+        },
+        {
+          "walk": "route-2",
+          "path_m": 11.34,
+          "from_start_m": 10.194,
+          "from_target_centre_m": 0.123,
+          "target_radius_m": 0.6
+        }
+      ],
+      "drawables": 141,
+      "walkable_at_start": true,
+      "touch_move_and_look": true,
+      "lighting": {
+        "fixed": "capture/dir-front.jpg",
+        "after_walking": "capture/route-1.jpg"
+      },
+      "upstream_pass": true,
+      "local_lighting_gate": true
+    },
+    {
+      "world": "snap-the-whip",
+      "capture_revision": "819749f1afff46531f672d3d3dcc0086299bc71c",
+      "directions": 6,
+      "anchors": 5,
+      "walks": [
+        {
+          "walk": "route-1-handclasp",
+          "path_m": 3.51,
+          "from_start_m": 3.26,
+          "from_target_centre_m": 0.074,
+          "target_radius_m": 0.6
+        },
+        {
+          "walk": "route-2-oak-bar-way",
+          "path_m": 12.735,
+          "from_start_m": 12.589,
+          "from_target_centre_m": 0.187,
+          "target_radius_m": 0.6
+        }
+      ],
+      "drawables": 471,
+      "walkable_at_start": true,
+      "touch_move_and_look": true,
+      "lighting": {
+        "fixed": "capture/dir-front.jpg",
+        "after_walking": "capture/route-1-handclasp.jpg"
+      },
+      "upstream_pass": true,
+      "local_lighting_gate": true
+    },
+    {
+      "world": "dance-class",
+      "capture_revision": "d1792ea243b390e3506095a5d1993adf4016639e",
+      "directions": 5,
+      "anchors": 5,
+      "walks": [
+        {
+          "walk": "route-1-to-the-mirror",
+          "path_m": 4.77,
+          "from_start_m": 4.447,
+          "from_target_centre_m": 0.098,
+          "target_radius_m": 0.6
+        },
+        {
+          "walk": "route-2-up-the-tribune",
+          "path_m": 13.221,
+          "from_start_m": 10.423,
+          "from_target_centre_m": 0.087,
+          "target_radius_m": 0.6
+        }
+      ],
+      "drawables": 464,
+      "walkable_at_start": true,
+      "touch_move_and_look": true,
+      "lighting": {
+        "fixed": "capture/dir-front.jpg",
+        "after_walking": "capture/route-1-to-the-mirror.jpg"
+      },
+      "upstream_pass": true,
+      "local_lighting_gate": true
+    },
+    {
+      "world": "winter-boulevard",
+      "capture_revision": "588a723ef6eba093fc84290ee820394e35c27882",
+      "directions": 6,
+      "anchors": 5,
+      "walks": [
+        {
+          "walk": "route-1",
+          "path_m": 10.505,
+          "from_start_m": 9.447,
+          "from_target_centre_m": 0.121,
+          "target_radius_m": 0.6
+        },
+        {
+          "walk": "route-2",
+          "path_m": 11.519,
+          "from_start_m": 4.165,
+          "from_target_centre_m": 0.093,
+          "target_radius_m": 0.6
+        }
+      ],
+      "drawables": 259,
+      "walkable_at_start": true,
+      "touch_move_and_look": true,
+      "lighting": {
+        "fixed": "capture/dir-front.jpg",
+        "after_walking": "capture/route-1.jpg"
+      },
+      "upstream_pass": true,
+      "local_lighting_gate": true
+    },
+    {
+      "world": "campo-angelo",
+      "capture_revision": "7dd8dbb7ec1ec6ccd041f6ac4cdb904a9de1e462",
+      "directions": 6,
+      "anchors": 5,
+      "walks": [
+        {
+          "walk": "route-1",
+          "path_m": 31.004,
+          "from_start_m": 30.832,
+          "from_target_centre_m": 0.113,
+          "target_radius_m": 0.6
+        },
+        {
+          "walk": "route-2",
+          "path_m": 17.01,
+          "from_start_m": 15.355,
+          "from_target_centre_m": 0.127,
+          "target_radius_m": 0.6
+        }
+      ],
+      "drawables": 103,
+      "walkable_at_start": true,
+      "touch_move_and_look": true,
+      "lighting": {
+        "fixed": "capture/dir-front.jpg",
+        "after_walking": "capture/route-1.jpg"
+      },
+      "upstream_pass": true,
+      "local_lighting_gate": true
+    },
+    {
+      "world": "salisbury",
+      "capture_revision": "6b52debcb7e0d79d04d01f1a941688d647ead065",
+      "directions": 6,
+      "anchors": 5,
+      "walks": [
+        {
+          "walk": "route-1",
+          "path_m": 15.57,
+          "from_start_m": 15.525,
+          "from_target_centre_m": 0.122,
+          "target_radius_m": 0.6
+        },
+        {
+          "walk": "route-2",
+          "path_m": 15.615,
+          "from_start_m": 15.271,
+          "from_target_centre_m": 0.17,
+          "target_radius_m": 0.6
+        }
+      ],
+      "drawables": 666,
+      "walkable_at_start": true,
+      "touch_move_and_look": true,
+      "lighting": {
+        "fixed": "capture/dir-front.jpg",
+        "after_walking": "capture/route-1.jpg"
+      },
+      "upstream_pass": true,
+      "local_lighting_gate": true
+    },
+    {
+      "world": "lion-repast",
+      "capture_revision": "321b194aab2d5fe62a3ed26b74587047c90a2c2e",
+      "directions": 7,
+      "anchors": 5,
+      "walks": [
+        {
+          "walk": "route-1",
+          "path_m": 5.22,
+          "from_start_m": 5.022,
+          "from_target_centre_m": 0.08,
+          "target_radius_m": 0.6
+        },
+        {
+          "walk": "route-2",
+          "path_m": 8.775,
+          "from_start_m": 6.056,
+          "from_target_centre_m": 0.15,
+          "target_radius_m": 0.6
+        }
+      ],
+      "drawables": 63,
+      "walkable_at_start": true,
+      "touch_move_and_look": true,
+      "lighting": {
+        "fixed": "capture/dir-front.jpg",
+        "after_walking": "capture/route-1.jpg"
+      },
+      "upstream_pass": true,
+      "local_lighting_gate": true
+    },
+    {
+      "world": "sainte-victoire",
+      "capture_revision": "227b1f474940261fd7dca2cf99523b3a6bf9c78a",
+      "directions": 6,
+      "anchors": 5,
+      "walks": [
+        {
+          "walk": "route-1-down-to-the-pine",
+          "path_m": 13.095,
+          "from_start_m": 13.045,
+          "from_target_centre_m": 0.113,
+          "target_radius_m": 0.6
+        },
+        {
+          "walk": "route-2-up-to-the-belvedere",
+          "path_m": 14.715,
+          "from_start_m": 10.674,
+          "from_target_centre_m": 0.122,
+          "target_radius_m": 0.6
+        }
+      ],
+      "drawables": 174,
+      "walkable_at_start": true,
+      "touch_move_and_look": true,
+      "lighting": {
+        "fixed": "capture/dir-front.jpg",
+        "after_walking": "capture/route-1-down-to-the-pine.jpg"
+      },
+      "upstream_pass": true,
+      "local_lighting_gate": true
+    },
+    {
+      "world": "dutch-arbor",
+      "capture_revision": "321b194aab2d5fe62a3ed26b74587047c90a2c2e",
+      "directions": 6,
+      "anchors": 5,
+      "walks": [
+        {
+          "walk": "route-1-threshold",
+          "path_m": 3.601,
+          "from_start_m": 3.025,
+          "from_target_centre_m": 0.074,
+          "target_radius_m": 0.6
+        },
+        {
+          "walk": "route-2-green-walk",
+          "path_m": 10.215,
+          "from_start_m": 6.746,
+          "from_target_centre_m": 0.081,
+          "target_radius_m": 0.6
+        }
+      ],
+      "drawables": 1259,
+      "walkable_at_start": true,
+      "touch_move_and_look": true,
+      "lighting": {
+        "fixed": "capture/dir-front.jpg",
+        "after_walking": "capture/route-1-threshold.jpg"
+      },
+      "upstream_pass": true,
+      "local_lighting_gate": true
+    },
+    {
+      "world": "calves",
+      "capture_revision": "227b1f474940261fd7dca2cf99523b3a6bf9c78a",
+      "directions": 6,
+      "anchors": 5,
+      "walks": [
+        {
+          "walk": "route-1-among-the-calves",
+          "path_m": 2.79,
+          "from_start_m": 2.78,
+          "from_target_centre_m": 0.08,
+          "target_radius_m": 0.6
+        },
+        {
+          "walk": "route-2-behind-the-mother",
+          "path_m": 12.735,
+          "from_start_m": 11.373,
+          "from_target_centre_m": 0.13,
+          "target_radius_m": 0.6
+        }
+      ],
+      "drawables": 210,
+      "walkable_at_start": true,
+      "touch_move_and_look": true,
+      "lighting": {
+        "fixed": "capture/dir-front.jpg",
+        "after_walking": "capture/route-1-among-the-calves.jpg"
+      },
+      "upstream_pass": true,
+      "local_lighting_gate": true
+    },
+    {
+      "world": "seashore",
+      "capture_revision": "a77e3cfc6f2217e7e2b82fab1ab9731d0fec0567",
+      "directions": 6,
+      "anchors": 5,
+      "walks": [
+        {
+          "walk": "route-1-portrait-at-the-knee",
+          "path_m": 1.935,
+          "from_start_m": 1.852,
+          "from_target_centre_m": 0.114,
+          "target_radius_m": 0.6
+        },
+        {
+          "walk": "route-2-round-the-chair-to-the-terrace-edge",
+          "path_m": 5.94,
+          "from_start_m": 5.236,
+          "from_target_centre_m": 0.158,
+          "target_radius_m": 0.6
+        }
+      ],
+      "drawables": 98,
+      "walkable_at_start": true,
+      "touch_move_and_look": true,
+      "lighting": {
+        "fixed": "capture/dir-front.jpg",
+        "after_walking": "capture/route-1-portrait-at-the-knee.jpg"
+      },
+      "upstream_pass": true,
+      "local_lighting_gate": true
+    },
+    {
+      "world": "knitting",
+      "capture_revision": "588a723ef6eba093fc84290ee820394e35c27882",
+      "directions": 6,
+      "anchors": 5,
+      "walks": [
+        {
+          "walk": "route-1",
+          "path_m": 2.16,
+          "from_start_m": 2.138,
+          "from_target_centre_m": 0.041,
+          "target_radius_m": 0.6
+        },
+        {
+          "walk": "route-2",
+          "path_m": 7.92,
+          "from_start_m": 7.877,
+          "from_target_centre_m": 0.061,
+          "target_radius_m": 0.6
+        }
+      ],
+      "drawables": 84,
+      "walkable_at_start": true,
+      "touch_move_and_look": true,
+      "lighting": {
+        "fixed": "capture/dir-front.jpg",
+        "after_walking": "capture/route-1.jpg"
+      },
+      "upstream_pass": true,
+      "local_lighting_gate": true
+    },
+    {
+      "world": "childs-bath",
+      "capture_revision": "588a723ef6eba093fc84290ee820394e35c27882",
+      "directions": 5,
+      "anchors": 5,
+      "walks": [
+        {
+          "walk": "route-1-pitcher-side",
+          "path_m": 2.115,
+          "from_start_m": 1.933,
+          "from_target_centre_m": 0.035,
+          "target_radius_m": 0.6
+        },
+        {
+          "walk": "route-2-hall-doorway",
+          "path_m": 2.97,
+          "from_start_m": 2.867,
+          "from_target_centre_m": 0.052,
+          "target_radius_m": 0.6
+        }
+      ],
+      "drawables": 386,
+      "walkable_at_start": true,
+      "touch_move_and_look": true,
+      "lighting": {
+        "fixed": "capture/dir-front.jpg",
+        "after_walking": "capture/route-1-pitcher-side.jpg"
+      },
+      "upstream_pass": true,
+      "local_lighting_gate": true
+    },
+    {
+      "world": "villeneuve-bridge",
+      "capture_revision": "1f799ba738adb06a5d3ffcc5d6b3bb2f900b7b04",
+      "directions": 6,
+      "anchors": 5,
+      "walks": [
+        {
+          "walk": "route-1-strand",
+          "path_m": 16.875,
+          "from_start_m": 16.823,
+          "from_target_centre_m": 0.122,
+          "target_radius_m": 0.6
+        },
+        {
+          "walk": "route-2-bridge-head",
+          "path_m": 26.864,
+          "from_start_m": 22.861,
+          "from_target_centre_m": 0.115,
+          "target_radius_m": 0.6
+        }
+      ],
+      "drawables": 1918,
+      "walkable_at_start": true,
+      "touch_move_and_look": true,
+      "lighting": {
+        "fixed": "capture/dir-front.jpg",
+        "after_walking": "capture/route-1-strand.jpg"
+      },
+      "upstream_pass": true,
+      "local_lighting_gate": true
+    },
+    {
+      "world": "harvesters",
+      "capture_revision": "0c4f988d61daae5f04f4a6bc422a9c4700bd44ae",
+      "directions": 6,
+      "anchors": 5,
+      "walks": [
+        {
+          "walk": "route-1",
+          "path_m": 3.556,
+          "from_start_m": 3.543,
+          "from_target_centre_m": 0.074,
+          "target_radius_m": 0.6
+        },
+        {
+          "walk": "route-2",
+          "path_m": 12.915,
+          "from_start_m": 12.182,
+          "from_target_centre_m": 0.19,
+          "target_radius_m": 0.6
+        }
+      ],
+      "drawables": 219,
+      "walkable_at_start": true,
+      "touch_move_and_look": true,
+      "lighting": {
+        "fixed": "capture/dir-front.jpg",
+        "after_walking": "capture/route-1.jpg"
+      },
+      "upstream_pass": true,
+      "local_lighting_gate": true
+    },
+    {
+      "world": "toledo",
+      "capture_revision": "d2a081c9f54e46fc5a06ce80ce24b24c66478e71",
+      "directions": 6,
+      "anchors": 5,
+      "walks": [
+        {
+          "walk": "route-1-down-the-spur",
+          "path_m": 7.29,
+          "from_start_m": 7.277,
+          "from_target_centre_m": 0.069,
+          "target_radius_m": 0.6
+        },
+        {
+          "walk": "route-2-up-to-the-lookout",
+          "path_m": 13.815,
+          "from_start_m": 13.171,
+          "from_target_centre_m": 0.114,
+          "target_radius_m": 0.6
+        }
+      ],
+      "drawables": 114,
+      "walkable_at_start": true,
+      "touch_move_and_look": true,
+      "lighting": {
+        "fixed": "capture/dir-front.jpg",
+        "after_walking": "capture/route-1-down-the-spur.jpg"
+      },
+      "upstream_pass": true,
+      "local_lighting_gate": true
+    },
+    {
+      "world": "delaware-crossing",
+      "capture_revision": "8f43b5d28da8b20ca0234a9da98dbe0ccb7c95e3",
+      "directions": 6,
+      "anchors": 5,
+      "walks": [
+        {
+          "walk": "route-1",
+          "path_m": 8.415,
+          "from_start_m": 8.376,
+          "from_target_centre_m": 0.06,
+          "target_radius_m": 0.6
+        },
+        {
+          "walk": "route-2",
+          "path_m": 21.51,
+          "from_start_m": 11.553,
+          "from_target_centre_m": 0.13,
+          "target_radius_m": 0.6
+        }
+      ],
+      "drawables": 667,
+      "walkable_at_start": true,
+      "touch_move_and_look": true,
+      "lighting": {
+        "fixed": "capture/dir-front.jpg",
+        "after_walking": "capture/route-1.jpg"
+      },
+      "upstream_pass": true,
+      "local_lighting_gate": true
+    },
+    {
+      "world": "socrates",
+      "capture_revision": "d2a081c9f54e46fc5a06ce80ce24b24c66478e71",
+      "directions": 5,
+      "anchors": 5,
+      "walks": [
+        {
+          "walk": "route-1-to-the-cup",
+          "path_m": 4.68,
+          "from_start_m": 4.606,
+          "from_target_centre_m": 0.105,
+          "target_radius_m": 0.6
+        },
+        {
+          "walk": "route-2-through-the-prison-door",
+          "path_m": 13.095,
+          "from_start_m": 11.281,
+          "from_target_centre_m": 0.135,
+          "target_radius_m": 0.6
+        }
+      ],
+      "drawables": 496,
+      "walkable_at_start": true,
+      "touch_move_and_look": true,
+      "lighting": {
+        "fixed": "capture/dir-front.jpg",
+        "after_walking": "capture/route-1-to-the-cup.jpg"
+      },
+      "upstream_pass": true,
+      "local_lighting_gate": true
+    },
+    {
+      "world": "madame-x",
+      "capture_revision": "bc6dd58fed5dc36e5b65e3406e9b7965e8733463",
+      "directions": 5,
+      "anchors": 5,
+      "walks": [
+        {
+          "walk": "route-1-gueridon",
+          "path_m": 3.51,
+          "from_start_m": 3.505,
+          "from_target_centre_m": 0.023,
+          "target_radius_m": 0.6
+        },
+        {
+          "walk": "route-2-behind-sitter",
+          "path_m": 6.75,
+          "from_start_m": 5.982,
+          "from_target_centre_m": 0.05,
+          "target_radius_m": 0.6
+        }
+      ],
+      "drawables": 243,
+      "walkable_at_start": true,
+      "touch_move_and_look": true,
+      "lighting": {
+        "fixed": "capture/dir-front.jpg",
+        "after_walking": "capture/route-1-gueridon.jpg"
+      },
+      "upstream_pass": true,
+      "local_lighting_gate": true
+    },
+    {
+      "world": "card-players",
+      "capture_revision": "03f0dbd5c9e0e042c36345e9043e2714085ee46d",
+      "directions": 5,
+      "anchors": 5,
+      "walks": [
+        {
+          "walk": "route-1-to-the-cards",
+          "path_m": 2.115,
+          "from_start_m": 2.054,
+          "from_target_centre_m": 0.001,
+          "target_radius_m": 0.6
+        },
+        {
+          "walk": "route-2-behind-the-blue-coat",
+          "path_m": 5.985,
+          "from_start_m": 4.492,
+          "from_target_centre_m": 0.159,
+          "target_radius_m": 0.6
+        }
+      ],
+      "drawables": 338,
+      "walkable_at_start": true,
+      "touch_move_and_look": true,
+      "lighting": {
+        "fixed": "capture/dir-front.jpg",
+        "after_walking": "capture/route-1-to-the-cards.jpg"
+      },
+      "upstream_pass": true,
+      "local_lighting_gate": true
+    },
+    {
+      "world": "horse-fair",
+      "capture_revision": "740d7fba8d80d0e573c0d974d620ceef5477945c",
+      "directions": 6,
+      "anchors": 5,
+      "walks": [
+        {
+          "walk": "route-1",
+          "path_m": 7.785,
+          "from_start_m": 7.778,
+          "from_target_centre_m": 0.126,
+          "target_radius_m": 0.6
+        },
+        {
+          "walk": "route-2",
+          "path_m": 13.454,
+          "from_start_m": 8.699,
+          "from_target_centre_m": 0.087,
+          "target_radius_m": 0.6
+        }
+      ],
+      "drawables": 1774,
+      "walkable_at_start": true,
+      "touch_move_and_look": true,
+      "lighting": {
+        "fixed": "capture/dir-front.jpg",
+        "after_walking": "capture/route-1.jpg"
+      },
+      "upstream_pass": true,
+      "local_lighting_gate": true
+    },
+    {
+      "world": "circus-sideshow",
+      "capture_revision": "bca969a9c983c4f6e78f47282647aaa77ea6ce67",
+      "directions": 6,
+      "anchors": 5,
+      "walks": [
+        {
+          "walk": "route-1-ticket-window",
+          "path_m": 7.065,
+          "from_start_m": 5.082,
+          "from_target_centre_m": 0.087,
+          "target_radius_m": 0.6
+        },
+        {
+          "walk": "route-2-over-the-crowd",
+          "path_m": 9.99,
+          "from_start_m": 8.176,
+          "from_target_centre_m": 0.029,
+          "target_radius_m": 0.6
+        }
+      ],
+      "drawables": 2640,
+      "walkable_at_start": true,
+      "touch_move_and_look": true,
+      "lighting": {
+        "fixed": "capture/dir-front.jpg",
+        "after_walking": "capture/route-1-ticket-window.jpg"
+      },
+      "upstream_pass": true,
+      "local_lighting_gate": true
+    },
+    {
+      "world": "oude-kerk",
+      "capture_revision": "79001ce48a1f6e57e6b552a93f6e7395d18f083e",
+      "directions": 5,
+      "anchors": 5,
+      "walks": [
+        {
+          "walk": "route-1-to-the-boys",
+          "path_m": 5.31,
+          "from_start_m": 4.939,
+          "from_target_centre_m": 0.133,
+          "target_radius_m": 0.6
+        },
+        {
+          "walk": "route-2-through-the-arcade",
+          "path_m": 14.717,
+          "from_start_m": 12.896,
+          "from_target_centre_m": 0.136,
+          "target_radius_m": 0.6
+        }
+      ],
+      "drawables": 261,
+      "walkable_at_start": true,
+      "touch_move_and_look": true,
+      "lighting": {
+        "fixed": "capture/dir-front.jpg",
+        "after_walking": "capture/route-1-to-the-boys.jpg"
+      },
+      "upstream_pass": true,
+      "local_lighting_gate": true
+    },
+    {
+      "world": "island-dead",
+      "capture_revision": "79001ce48a1f6e57e6b552a93f6e7395d18f083e",
+      "directions": 6,
+      "anchors": 5,
+      "walks": [
+        {
+          "walk": "route-1-out-along-the-mole",
+          "path_m": 6.795,
+          "from_start_m": 6.795,
+          "from_target_centre_m": 0.105,
+          "target_radius_m": 0.6
+        },
+        {
+          "walk": "route-2-up-to-the-cypress-lookout",
+          "path_m": 12.87,
+          "from_start_m": 8.853,
+          "from_target_centre_m": 0.179,
+          "target_radius_m": 0.6
+        }
+      ],
+      "drawables": 92,
+      "walkable_at_start": true,
+      "touch_move_and_look": true,
+      "lighting": {
+        "fixed": "capture/dir-front.jpg",
+        "after_walking": "capture/route-1-out-along-the-mole.jpg"
+      },
+      "upstream_pass": true,
+      "local_lighting_gate": true
+    },
+    {
+      "world": "basket-apples",
+      "capture_revision": "c1bf3d0cf05815d303b70522e137d110cb6df184",
+      "directions": 5,
+      "anchors": 5,
+      "walks": [
+        {
+          "walk": "route-1-down-the-right-ramp-to-the-biscuits",
+          "path_m": 7.965,
+          "from_start_m": 5.691,
+          "from_target_centre_m": 0.158,
+          "target_radius_m": 0.6
+        },
+        {
+          "walk": "route-2-behind-the-basket",
+          "path_m": 10.98,
+          "from_start_m": 6.456,
+          "from_target_centre_m": 0.123,
+          "target_radius_m": 0.6
+        }
+      ],
+      "drawables": 102,
+      "walkable_at_start": true,
+      "touch_move_and_look": true,
+      "lighting": {
+        "fixed": "capture/dir-front.jpg",
+        "after_walking": "capture/route-1-down-the-right-ramp-to-the-biscuits.jpg"
+      },
+      "upstream_pass": true,
+      "local_lighting_gate": true
+    },
+    {
+      "world": "song-lark",
+      "capture_revision": "3f2ad5b37633417265f935cbfd1eda2a447a0383",
+      "directions": 6,
+      "anchors": 5,
+      "walks": [
+        {
+          "walk": "route-1",
+          "path_m": 2.79,
+          "from_start_m": 2.79,
+          "from_target_centre_m": 0.163,
+          "target_radius_m": 0.6
+        },
+        {
+          "walk": "route-2",
+          "path_m": 7.56,
+          "from_start_m": 6.958,
+          "from_target_centre_m": 0.044,
+          "target_radius_m": 0.6
+        }
+      ],
+      "drawables": 66,
+      "walkable_at_start": true,
+      "touch_move_and_look": true,
+      "lighting": {
+        "fixed": "capture/dir-front.jpg",
+        "after_walking": "capture/route-1.jpg"
+      },
+      "upstream_pass": true,
+      "local_lighting_gate": true
+    },
+    {
+      "world": "eight-bridges",
+      "capture_revision": "8cc3fa4270ea5c046b6f1259ac23e9ac34af3eb7",
+      "directions": 6,
+      "anchors": 5,
+      "walks": [
+        {
+          "walk": "route-1-onto-the-elbow",
+          "path_m": 10.125,
+          "from_start_m": 6.957,
+          "from_target_centre_m": 0.114,
+          "target_radius_m": 0.6
+        },
+        {
+          "walk": "route-2-up-the-diagonal-and-back",
+          "path_m": 13.23,
+          "from_start_m": 9.891,
+          "from_target_centre_m": 0.099,
+          "target_radius_m": 0.6
+        }
+      ],
+      "drawables": 44,
+      "walkable_at_start": true,
+      "touch_move_and_look": true,
+      "lighting": {
+        "fixed": "capture/dir-front.jpg",
+        "after_walking": "capture/route-1-onto-the-elbow.jpg"
+      },
+      "upstream_pass": true,
+      "local_lighting_gate": true
+    },
+    {
+      "world": "gulf-stream",
+      "capture_revision": "60125dc0c4fb860e518ee2bf74b6f73862ea91b8",
+      "directions": 6,
+      "anchors": 5,
+      "walks": [
+        {
+          "walk": "route-1",
+          "path_m": 16.155,
+          "from_start_m": 11.25,
+          "from_target_centre_m": 0.132,
+          "target_radius_m": 0.6
+        },
+        {
+          "walk": "route-2",
+          "path_m": 10.124,
+          "from_start_m": 8.74,
+          "from_target_centre_m": 0.128,
+          "target_radius_m": 0.6
+        }
+      ],
+      "drawables": 323,
+      "walkable_at_start": true,
+      "touch_move_and_look": true,
+      "lighting": {
+        "fixed": "capture/dir-front.jpg",
+        "after_walking": "capture/route-1.jpg"
+      },
+      "upstream_pass": true,
+      "local_lighting_gate": true
+    },
+    {
+      "world": "improvisation-30",
+      "capture_revision": "748455b3c007f45d00a83cb8188c5e068586bfa2",
+      "directions": 6,
+      "anchors": 5,
+      "walks": [
+        {
+          "walk": "route-1",
+          "path_m": 11.429,
+          "from_start_m": 10.406,
+          "from_target_centre_m": 0.121,
+          "target_radius_m": 0.6
+        },
+        {
+          "walk": "route-2",
+          "path_m": 18.765,
+          "from_start_m": 14.442,
+          "from_target_centre_m": 0.154,
+          "target_radius_m": 0.6
+        }
+      ],
+      "drawables": 331,
+      "walkable_at_start": true,
+      "touch_move_and_look": true,
+      "lighting": {
+        "fixed": "capture/dir-front.jpg",
+        "after_walking": "capture/route-1.jpg"
+      },
+      "upstream_pass": true,
+      "local_lighting_gate": true
+    },
+    {
+      "world": "moulin-rouge",
+      "capture_revision": "5bf7575d1b2e3685a41ea70229f8be4d64be5f36",
+      "directions": 5,
+      "anchors": 5,
+      "walks": [
+        {
+          "walk": "route-1",
+          "path_m": 1.485,
+          "from_start_m": 1.479,
+          "from_target_centre_m": 0.184,
+          "target_radius_m": 0.6
+        },
+        {
+          "walk": "route-2",
+          "path_m": 6.975,
+          "from_start_m": 4.985,
+          "from_target_centre_m": 0.024,
+          "target_radius_m": 0.6
+        }
+      ],
+      "drawables": 1045,
+      "walkable_at_start": true,
+      "touch_move_and_look": true,
+      "lighting": {
+        "fixed": "capture/dir-front.jpg",
+        "after_walking": "capture/route-1.jpg"
+      },
+      "upstream_pass": true,
+      "local_lighting_gate": true
+    },
+    {
+      "world": "flowering-orchard",
+      "capture_revision": "03f0dbd5c9e0e042c36345e9043e2714085ee46d",
+      "directions": 6,
+      "anchors": 5,
+      "walks": [
+        {
+          "walk": "route-1-to-the-rake-and-trunk",
+          "path_m": 5.625,
+          "from_start_m": 5.514,
+          "from_target_centre_m": 0.089,
+          "target_radius_m": 0.6
+        },
+        {
+          "walk": "route-2-rear-lane-to-the-bank",
+          "path_m": 15.389,
+          "from_start_m": 15.383,
+          "from_target_centre_m": 0.087,
+          "target_radius_m": 0.6
+        }
+      ],
+      "drawables": 112,
+      "walkable_at_start": true,
+      "touch_move_and_look": true,
+      "lighting": {
+        "fixed": "capture/dir-front.jpg",
+        "after_walking": "capture/route-1-to-the-rake-and-trunk.jpg"
+      },
+      "upstream_pass": true,
+      "local_lighting_gate": true
+    },
+    {
+      "world": "vanitas",
+      "capture_revision": "8182a0a6c03ca76913e63926d30bfd261ff8caf2",
+      "directions": 5,
+      "anchors": 5,
+      "walks": [
+        {
+          "walk": "route-1-into-the-roemer",
+          "path_m": 2.835,
+          "from_start_m": 2.819,
+          "from_target_centre_m": 0.089,
+          "target_radius_m": 0.6
+        },
+        {
+          "walk": "route-2-behind-the-skull",
+          "path_m": 8.19,
+          "from_start_m": 7.564,
+          "from_target_centre_m": 0.058,
+          "target_radius_m": 0.6
+        }
+      ],
+      "drawables": 153,
+      "walkable_at_start": true,
+      "touch_move_and_look": true,
+      "lighting": {
+        "fixed": "capture/dir-front.jpg",
+        "after_walking": "capture/route-1-into-the-roemer.jpg"
+      },
+      "upstream_pass": true,
+      "local_lighting_gate": true
+    },
+    {
+      "world": "prayer-mosque",
+      "capture_revision": "0c4f988d61daae5f04f4a6bc422a9c4700bd44ae",
+      "directions": 5,
+      "anchors": 5,
+      "walks": [
+        {
+          "walk": "route-1",
+          "path_m": 6.84,
+          "from_start_m": 6.723,
+          "from_target_centre_m": 0.151,
+          "target_radius_m": 0.6
+        },
+        {
+          "walk": "route-2",
+          "path_m": 9.18,
+          "from_start_m": 9.162,
+          "from_target_centre_m": 0.174,
+          "target_radius_m": 0.6
+        }
+      ],
+      "drawables": 135,
+      "walkable_at_start": true,
+      "touch_move_and_look": true,
+      "lighting": {
+        "fixed": "capture/dir-front.jpg",
+        "after_walking": "capture/route-1.jpg"
+      },
+      "upstream_pass": true,
+      "local_lighting_gate": true
+    },
+    {
+      "world": "govardhan",
+      "capture_revision": "f4ca983cc1d3d143f1d9fbaca495b2bf65850ef1",
+      "directions": 7,
+      "anchors": 5,
+      "walks": [
+        {
+          "walk": "route-1",
+          "path_m": 4.95,
+          "from_start_m": 4.902,
+          "from_target_centre_m": 0.007,
+          "target_radius_m": 0.6
+        },
+        {
+          "walk": "route-2",
+          "path_m": 7.244,
+          "from_start_m": 6.623,
+          "from_target_centre_m": 0.046,
+          "target_radius_m": 0.6
+        }
+      ],
+      "drawables": 1452,
+      "walkable_at_start": true,
+      "touch_move_and_look": true,
+      "lighting": {
+        "fixed": "capture/dir-front.jpg",
+        "after_walking": "capture/route-1.jpg"
+      },
+      "upstream_pass": true,
+      "local_lighting_gate": true
+    }
+  ],
+  "world_count": 45,
+  "completed_routes": 90,
+  "measured_image_anchors": 225,
+  "controller": "Two pedestrian routes per world, using ordinary viewer input and measured terminal regions.",
+  "phone": "Portrait touchscreen browser emulation on a Mac."
+}
