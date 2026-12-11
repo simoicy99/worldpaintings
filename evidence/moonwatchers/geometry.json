@@ -1,0 +1,78 @@
+{
+  "scene": "moonwatchers",
+  "opening": {
+    "position": [
+      0,
+      1.6,
+      0
+    ],
+    "yaw": 0,
+    "pitch": 3,
+    "fov": 44,
+    "aspect": 1.2527964205816555
+  },
+  "geometry_count": 53,
+  "drawable_count": 75,
+  "instanced_objects": 1410,
+  "materials": 45,
+  "invalid": [],
+  "walkable_0_5m_samples_within_8m": 734,
+  "sampled_ground_range": [
+    -1.21046382753506,
+    2.5755742396735157
+  ],
+  "start_walkable": true,
+  "anchors": [
+    {
+      "id": "moon",
+      "world": [
+        -1.6317395848300027,
+        3.419273112897722,
+        -57.599999999999994
+      ],
+      "in_scene": true,
+      "parent": "moon"
+    },
+    {
+      "id": "near-cap",
+      "world": [
+        -1.4362051151921047,
+        2.6369912847586505,
+        -6.21
+      ],
+      "in_scene": true,
+      "parent": "man-tall"
+    },
+    {
+      "id": "far-cap",
+      "world": [
+        -1.7872611841928112,
+        2.570070745700924,
+        -6.42
+      ],
+      "in_scene": true,
+      "parent": "man-short"
+    },
+    {
+      "id": "oak-fork",
+      "world": [
+        1.6603816567677074,
+        2.7857995970797744,
+        -7.180000000000001
+      ],
+      "in_scene": true,
+      "parent": "oak:trunk"
+    },
+    {
+      "id": "boulder",
+      "world": [
+        2.544575193328566,
+        1.3857080618379243,
+        -8.02
+      ],
+      "in_scene": true,
+      "parent": "boulder"
+    }
+  ],
+  "checked_at": "2026-12-11T05:29:56.652943+00:00"
+}

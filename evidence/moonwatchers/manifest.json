@@ -1,0 +1,223 @@
+{
+  "worlds": [
+    {
+      "id": "moonwatchers",
+      "revision": "588a723ef6eba093fc84290ee820394e35c27882",
+      "status": "passed",
+      "sky_mode": "outdoor",
+      "issues": [],
+      "plan": {
+        "left": "Uphill under spruce trunks, mossy granite and a short root crossing the lateral trail. No figures here.",
+        "right": "Rocky drop with distant firs, exposed darker roots of the same oak at the left edge, fading warm sky to the left.",
+        "back": "Narrow earth path returning uphill between conifers, light low behind the viewer, rough rock and an overhead opening.",
+        "front": "Amber dusk, two cloaked companions ahead left, single crescent and gnarled slanting oak ahead right.",
+        "up": "Close the view overhead as recorded for sky_mode 'outdoor' in the capture plan."
+      },
+      "hero_features": [
+        {
+          "feature": "Two cloaked companions",
+          "source_basis": "Two caps and a pair of dark coats overlap to one side of the crescent.",
+          "implementation": "The figures occupy different depths. The first path brings the rear folds and unequal shoulder heights into view.",
+          "passed": true
+        },
+        {
+          "feature": "Crooked oak and roots",
+          "source_basis": "The large trunk and winding branches frame the moon.",
+          "implementation": "The sloping trunk rises beside the higher walk, and the roots pass between the visitor and the figures when turning back.",
+          "passed": true
+        },
+        {
+          "feature": "Valley crescent and boulders",
+          "source_basis": "A small luminous crescent hangs beyond the rocky foreground.",
+          "implementation": "The moon stays in the distant sky while the near rock and twisting roots shift across it.",
+          "passed": true
+        }
+      ],
+      "captures": [
+        {
+          "view": "front",
+          "file": "capture/dir-front.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 3,
+          "viewport": [
+            1100,
+            878
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The companions stand to the left of the single bright crescent. The diagonal oak and boulder enclose the amber gap in the trees."
+        },
+        {
+          "view": "left",
+          "file": "capture/dir-left.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 90,
+          "pitch": 3,
+          "viewport": [
+            1100,
+            878
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Boulders interrupt a dark, sloping forest floor beneath the nearest spruce trunks."
+        },
+        {
+          "view": "right",
+          "file": "capture/dir-right.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": -90,
+          "pitch": 3,
+          "viewport": [
+            1100,
+            878
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Close spruce branches overlap a second rank of darker trees across the slope."
+        },
+        {
+          "view": "back",
+          "file": "capture/dir-back.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 180,
+          "pitch": 3,
+          "viewport": [
+            1100,
+            878
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The wooded path returns between scattered boulders and tall conifers."
+        },
+        {
+          "view": "up",
+          "file": "capture/dir-up.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 62,
+          "viewport": [
+            1100,
+            878
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The last slender oak twigs and the top of a conifer silhouette against the dim sky."
+        },
+        {
+          "view": "zenith",
+          "file": "capture/dir-zenith.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 84,
+          "viewport": [
+            1100,
+            878
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The almost vertical view closes in a dark, warm night sky."
+        }
+      ],
+      "routes": [
+        {
+          "purpose": "Walk up the path toward the outlook, climbing half a metre, and stop three metres behind the two men, close enough to read the cloak folds, the beret and the stick. The view keeps the painter's sight line: the men on the left, the oak on the right, and the one crescent in the open dusk sky between them, over the fir valley.",
+          "input": "Real input from moonwatchers.json: R reset, then walk to (0.1, -1.6) by W holds and Q/E turns; walk to (-0.1, -2.6) by W holds and Q/E turns; walk to (-0.45, -3.3) by W holds and Q/E turns; face (-0.75, 2.45, -7.4) by mouse drag; stop 500 ms; snapshot route-1-view; stop 300 ms",
+          "start": [
+            0,
+            1.6,
+            0
+          ],
+          "end": [
+            -0.45,
+            2.1445,
+            -3.3438
+          ],
+          "file": "capture/route-1.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "Standing beside the two cloaks brings their caps, shoulders and the space between them forward. The single crescent remains in the valley opening beyond the roots."
+        },
+        {
+          "purpose": "Leave the path to the left, follow the lateral trail under the spruces over the root and round the mound, and climb 2.1 m onto the granite ledge above it. From there look back down across the two men, now seen from their left side with their faces, to the oak leaning out over the drop.",
+          "input": "Real input from moonwatchers.json: R reset, then walk to (-1.8, 0.6) by W holds and Q/E turns; walk to (-4.2, -0.6) by W holds and Q/E turns; walk to (-5.8, -2.6) by W holds and Q/E turns; walk to (-5.5, -5.2) by W holds and Q/E turns; face (-0.9, 2.5, -6.6) by mouse drag; stop 500 ms; snapshot route-2-view; stop 300 ms",
+          "start": [
+            0,
+            1.6,
+            0
+          ],
+          "end": [
+            -5.5364,
+            3.653,
+            -5.1474
+          ],
+          "file": "capture/route-2.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "I climbed to the oak-side rocks and looked back at the companions beneath the broader trunk. The nearer boulder and branch cross them differently from this position."
+        }
+      ],
+      "checks": {
+        "composition": {
+          "passed": true,
+          "note": "The companions stand to the left of the single bright crescent. The diagonal oak and boulder enclose the amber gap in the trees. Measured landmarks project within 0.00004 of the museum image (worst: boulder)."
+        },
+        "sky": {
+          "passed": true,
+          "note": "The last slender oak twigs and the top of a conifer silhouette against the dim sky. The almost vertical view closes in a dark, warm night sky."
+        },
+        "surroundings": {
+          "passed": true,
+          "note": "Boulders interrupt a dark, sloping forest floor beneath the nearest spruce trunks. Close spruce branches overlap a second rank of darker trees across the slope. The wooded path returns between scattered boulders and tall conifers."
+        },
+        "hero_detail": {
+          "passed": true,
+          "note": "Two cloaked companions: Two caps and a pair of dark coats overlap to one side of the crescent. The figures occupy different depths. The first path brings the rear folds and unequal shoulder heights into view. Crooked oak and roots: The large trunk and winding branches frame the moon. The sloping trunk rises beside the higher walk, and the roots pass between the visitor and the figures when turning back. Valley crescent and boulders: A small luminous crescent hangs beyond the rocky foreground. The moon stays in the distant sky while the near rock and twisting roots shift across it."
+        },
+        "runtime": {
+          "passed": true,
+          "note": "Finite geometry: 53 geometries (75 drawable, 45 materials), no invalid or non-finite transforms, 734 standable samples within 8 m, start standable. route-1 ended 0.04 m from its target after 3.37 m (path 3.46 m), route-2 ended 0.06 m from its target after 7.56 m (path 9.68 m). Frame rate on the walks: 59 fps; 60 fps; long frames [0, 0]. No browser errors and no capture failures; 64 of 66 frames in the together window held two touch contacts (pointer ids [4, 5], touch)."
+        },
+        "mobile": {
+          "passed": true,
+          "note": "On the tall screen the figures stay beneath the arch of the oak. The pad approached them, dragging brought the side spruces into view, and moving while turning caught the crescent under the branches. Original, comparison and Reset returned the expected views. The recorded touches changed the view (mean grey difference from the initial shot: joystick 16.22, drag 19.68, together 20.18, reset 0.18), and 64 of 66 frames in the together window held two touch contacts (pointer ids [4, 5], touch).",
+          "file": "capture/mobile-emulated-initial.jpg",
+          "viewport": [
+            390,
+            844
+          ]
+        },
+        "lighting": {
+          "passed": true,
+          "note": "The open sky is amber around the moon, with the companions and oak much darker against it. At shoulder height the subtle green and brown of their cloaks remains visible against the same patch of twilight.",
+          "file": "capture/dir-front.jpg",
+          "moved_file": "capture/route-1.jpg"
+        }
+      }
+    }
+  ]
+}

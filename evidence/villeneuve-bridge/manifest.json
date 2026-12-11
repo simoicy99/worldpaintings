@@ -1,0 +1,223 @@
+{
+  "worlds": [
+    {
+      "id": "villeneuve-bridge",
+      "revision": "812159301ab5f52c965e4ed98326826fdc3e68c6",
+      "status": "passed",
+      "sky_mode": "outdoor",
+      "issues": [],
+      "plan": {
+        "left": "Near shore with timber steps rising to the end of bridge, stone abutment and suspended cables.",
+        "right": "Downstream view with blue water and islands, narrow grassy riverbank and footpath.",
+        "back": "Back along the near-bank towpath to trees and warm houses, a connected ramp to bridge height.",
+        "front": "Sisley's river seen along the bridge, close stone pier and iron cables at left, boats, far houses and summer clouds.",
+        "up": "Close the view overhead as recorded for sky_mode 'outdoor' in the capture plan."
+      },
+      "hero_features": [
+        {
+          "feature": "Suspension bridge",
+          "source_basis": "The iron portal and diagonal hanging cables frame the left of the original.",
+          "implementation": "The deck, pylons, hangers, parapets and under-deck shadows can be approached from both river and road height.",
+          "passed": true
+        },
+        {
+          "feature": "Stone pier and abutment",
+          "source_basis": "A broad rectangular pier rises from the rippling river.",
+          "implementation": "The towpath comes close enough to see the shadowed stone side separate from the deck it supports.",
+          "passed": true
+        },
+        {
+          "feature": "Opposite riverbank",
+          "source_basis": "A group of pale houses and small boats lines the sunny bank.",
+          "implementation": "The opposite shore remains visible from the bridge road as the rail and portal slide across it.",
+          "passed": true
+        }
+      ],
+      "captures": [
+        {
+          "view": "front",
+          "file": "capture/dir-front.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 3.939,
+          "viewport": [
+            1100,
+            832
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The dark pylon, diagonal span, square stone pier, moored boats and cream houses stay aligned across the water under the mottled blue sky."
+        },
+        {
+          "view": "left",
+          "file": "capture/dir-left.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 90,
+          "pitch": 3.939,
+          "viewport": [
+            1100,
+            832
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "A grassy bank rises to the abutment. The suspension cables and pylons reappear above the slope."
+        },
+        {
+          "view": "right",
+          "file": "capture/dir-right.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": -90,
+          "pitch": 3.939,
+          "viewport": [
+            1100,
+            832
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "A path follows the river between the shade trees and the side of a small building, with the water visible beyond the trunks."
+        },
+        {
+          "view": "back",
+          "file": "capture/dir-back.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 180,
+          "pitch": 3.939,
+          "viewport": [
+            1100,
+            832
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "A low masonry wall separates the towpath from trees and a sunlit house. The edge of the bridge is overhead at the side."
+        },
+        {
+          "view": "up",
+          "file": "capture/dir-up.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 62,
+          "viewport": [
+            1100,
+            832
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Warm white clouds collect against clear blue, with the softer edges seen in the original sky."
+        },
+        {
+          "view": "zenith",
+          "file": "capture/dir-zenith.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 84,
+          "viewport": [
+            1100,
+            832
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The cloud cover thins to a diffuse light blue overhead."
+        }
+      ],
+      "routes": [
+        {
+          "purpose": "Down the grass bank on the worn track to the water's edge below the abutment, for the pier, the pylon and the rowing party seen from river level with the near span overhead.",
+          "input": "Real input from villeneuve-bridge.json: R reset, then walk to (-3.2, -5.5) by W holds and Q/E turns; walk to (-6.2, -9.5) by W holds and Q/E turns; walk to (-8.6, -14.6) by W holds and Q/E turns; face (-10.6, 3, -31.5) by mouse drag; stop 500 ms; snapshot strand-view; stop 300 ms",
+          "start": [
+            0,
+            1.6,
+            0
+          ],
+          "end": [
+            -8.6651,
+            -0.4457,
+            -14.5019
+          ],
+          "file": "capture/route-1-strand.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "The strand led between the abutment and the boat. From the landing I could see under the span, with the iron deck above and the painted stone pier standing separately against the water."
+        },
+        {
+          "purpose": "Left along the bank and up the 26 stone steps on the river side of the abutment to the landing and through the parapet onto the road between the near pylons, 4.8 m above the towpath, looking along the deck through the cables to the pier portal.",
+          "input": "Real input from villeneuve-bridge.json: R reset, then walk to (-6.5, -3) by W holds and Q/E turns; walk to (-12.6, -7.6) by W holds and Q/E turns; walk to (-13.45, -9.4) by W holds and Q/E turns; walk to (-12, -17.9) by W holds and Q/E turns; walk to (-13.6, -18.5) by W holds and Q/E turns; face (-13.1, 9, -31.5) by mouse drag; stop 500 ms; snapshot bridge-head-view; stop 300 ms",
+          "start": [
+            0,
+            1.6,
+            0
+          ],
+          "end": [
+            -13.5036,
+            6.3891,
+            -18.4775
+          ],
+          "file": "capture/route-2-bridge-head.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "I took the step flight up the bank and turned onto the bridge. Its rail, main portal, hangers and diagonal cable now led toward the opposite village, high above the first walk."
+        }
+      ],
+      "checks": {
+        "composition": {
+          "passed": true,
+          "note": "The dark pylon, diagonal span, square stone pier, moored boats and cream houses stay aligned across the water under the mottled blue sky. Measured landmarks project within 0.00005 of the museum image (worst: chimney)."
+        },
+        "sky": {
+          "passed": true,
+          "note": "Warm white clouds collect against clear blue, with the softer edges seen in the original sky. The cloud cover thins to a diffuse light blue overhead."
+        },
+        "surroundings": {
+          "passed": true,
+          "note": "A grassy bank rises to the abutment. The suspension cables and pylons reappear above the slope. A path follows the river between the shade trees and the side of a small building, with the water visible beyond the trunks. A low masonry wall separates the towpath from trees and a sunlit house. The edge of the bridge is overhead at the side."
+        },
+        "hero_detail": {
+          "passed": true,
+          "note": "Suspension bridge: The iron portal and diagonal hanging cables frame the left of the original. The deck, pylons, hangers, parapets and under-deck shadows can be approached from both river and road height. Stone pier and abutment: A broad rectangular pier rises from the rippling river. The towpath comes close enough to see the shadowed stone side separate from the deck it supports. Opposite riverbank: A group of pale houses and small boats lines the sunny bank. The opposite shore remains visible from the bridge road as the rail and portal slide across it."
+        },
+        "runtime": {
+          "passed": true,
+          "note": "Finite geometry: 836 geometries (1918 drawable, 138 materials), no invalid or non-finite transforms, 1071 standable samples within 8 m, start standable. route-1-strand ended 0.12 m from its target after 16.89 m (path 16.93 m), route-2-bridge-head ended 0.10 m from its target after 22.89 m (path 26.88 m). Frame rate on the walks: 60 fps; 60 fps; long frames [1, 0]. No browser errors and no capture failures; 142 of 144 frames in the together window held two touch contacts (pointer ids [4, 5], touch)."
+        },
+        "mobile": {
+          "passed": true,
+          "note": "The pad advanced toward the pier while keeping the original and Jump within reach. A drag looked upriver at the far pier and boats; simultaneous movement and turning carried the bridge across the screen. Compare and Reset restored the opening composition. The recorded touches changed the view (mean grey difference from the initial shot: joystick 12.24, drag 23.20, together 16.13, reset 0.11), and 142 of 144 frames in the together window held two touch contacts (pointer ids [4, 5], touch).",
+          "file": "capture/mobile-emulated-initial.jpg",
+          "viewport": [
+            390,
+            844
+          ]
+        },
+        "lighting": {
+          "passed": true,
+          "note": "Sunlit cream walls and cloud reflections lift the opening river. At the pier the top of the embankment stays bright while the near face and underside of the deck stay in shadow.",
+          "file": "capture/dir-front.jpg",
+          "moved_file": "capture/route-1-strand.jpg"
+        }
+      }
+    }
+  ]
+}

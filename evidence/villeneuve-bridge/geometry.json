@@ -1,0 +1,78 @@
+{
+  "scene": "villeneuve-bridge",
+  "opening": {
+    "position": [
+      0,
+      1.6,
+      0
+    ],
+    "yaw": 0,
+    "pitch": 3.9394840431070044,
+    "fov": 38,
+    "aspect": 1.3217938630999213
+  },
+  "geometry_count": 836,
+  "drawable_count": 1918,
+  "instanced_objects": 0,
+  "materials": 138,
+  "invalid": [],
+  "walkable_0_5m_samples_within_8m": 1071,
+  "sampled_ground_range": [
+    -1.0705658699609635,
+    0
+  ],
+  "start_walkable": true,
+  "anchors": [
+    {
+      "id": "chimney",
+      "world": [
+        5.830300264823003,
+        15.749572214981116,
+        -72.4
+      ],
+      "in_scene": true,
+      "parent": "main-house"
+    },
+    {
+      "id": "boat",
+      "world": [
+        2.224903927962089,
+        -2.329636077098012,
+        -51.086548766153044
+      ],
+      "in_scene": true,
+      "parent": "far-boat-6"
+    },
+    {
+      "id": "pylon",
+      "world": [
+        -10.703270951379634,
+        12.479723610239343,
+        -31.5
+      ],
+      "in_scene": true,
+      "parent": "pylon-right:cap"
+    },
+    {
+      "id": "front-pier",
+      "world": [
+        -9.570595873138334,
+        -3.16415212466369,
+        -30.75
+      ],
+      "in_scene": true,
+      "parent": "pier-right:footing"
+    },
+    {
+      "id": "span",
+      "world": [
+        -6.588049316982708,
+        5.921553647902128,
+        -53.63095942724335
+      ],
+      "in_scene": true,
+      "parent": "cables-right"
+    }
+  ],
+  "checked_at": "2026-12-11T05:33:14.829081+00:00"
+}

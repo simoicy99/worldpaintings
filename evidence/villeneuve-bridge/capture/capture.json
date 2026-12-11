@@ -1,0 +1,3715 @@
+{
+  "tool": "tools/capture/capture.py",
+  "warning": "Raw capture record. Nothing here is a visual judgment; inspect every image and video.",
+  "started": "2026-12-11T05:33:18+00:00",
+  "world": "villeneuve-bridge",
+  "sky_mode": "outdoor",
+  "plan_file": "tools/capture/villeneuve-bridge.json",
+  "plan_sha256": "8c7efce00bbe2c4b10913f7013e63a95585272a5d0d4834369f980c4dbe1b333",
+  "painting": {
+    "original": "public/art/villeneuve-bridge/original.jpg",
+    "size": [
+      1680,
+      1271
+    ],
+    "aspect": 1.32179,
+    "orientation": "landscape",
+    "source_json": "references/villeneuve-bridge/source.json",
+    "mismatches": [],
+    "caption": "Alfred Sisley, The Bridge at Villeneuve-la-Garenne (1872). The Metropolitan Museum of Art, 64.287."
+  },
+  "viewport": {
+    "size_spec": "long:1100",
+    "css": [
+      1100,
+      832
+    ],
+    "aspect": 1.32212,
+    "aspect_error_vs_painting": 0.00024
+  },
+  "served": {
+    "dist": "dist",
+    "url": "http://127.0.0.1:50010/",
+    "mode": "local-dist",
+    "index_sha256": "27efef2571d5c3cd846e32d5a48ad95b7805b7d338caf7568e4b84b060d21769",
+    "note": "Local uncompressed static server (no gzip/brotli); GitHub Pages compresses text."
+  },
+  "urls": {
+    "public": "http://127.0.0.1:50010/?world=villeneuve-bridge",
+    "diagnostic": "http://127.0.0.1:50010/?world=villeneuve-bridge&review=1"
+  },
+  "git": {
+    "head": "812159301ab5f52c965e4ed98326826fdc3e68c6",
+    "dirty_paths": 0,
+    "describe": "8121593"
+  },
+  "environment": {
+    "browser": "chrome",
+    "browser_version": "159.0.8154.58",
+    "headless": true,
+    "playwright": "1.65.3",
+    "python": "3.12.14",
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "chrome_flags": [
+      "--disable-background-timer-throttling",
+      "--disable-backgrounding-occluded-windows",
+      "--disable-renderer-backgrounding"
+    ],
+    "gpu": {
+      "vendor": "Google Inc. (Apple)",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+  },
+  "cold_load": {
+    "context": "fresh browser context (empty cache), desktop diagnostic page at the painting aspect",
+    "ready_seconds_wall": 1.95,
+    "viewer_load_ms": 1645,
+    "resource_timing_same_origin": {
+      "count": 22,
+      "transfer_bytes": 3332079,
+      "navigation": {
+        "transferSize": 8511,
+        "encodedBodySize": 8211,
+        "domContentLoadedMs": 85,
+        "loadMs": 115
+      },
+      "resources": [
+        {
+          "name": "http://127.0.0.1:50010/fonts/baskervville-latin-400.woff2",
+          "type": "link",
+          "transferSize": 19052,
+          "encodedBodySize": 18752,
+          "decodedBodySize": 18752,
+          "durationMs": 17
+        },
+        {
+          "name": "http://127.0.0.1:50010/assets/index-DbJvcF2a.js",
+          "type": "script",
+          "transferSize": 37740,
+          "encodedBodySize": 37440,
+          "decodedBodySize": 37440,
+          "durationMs": 24
+        },
+        {
+          "name": "http://127.0.0.1:50010/assets/index-YzDfVC29.css",
+          "type": "link",
+          "transferSize": 19691,
+          "encodedBodySize": 19391,
+          "decodedBodySize": 19391,
+          "durationMs": 15
+        },
+        {
+          "name": "http://127.0.0.1:50010/fonts/instrument-sans-latin-600.woff2",
+          "type": "css",
+          "transferSize": 18088,
+          "encodedBodySize": 17788,
+          "decodedBodySize": 17788,
+          "durationMs": 19
+        },
+        {
+          "name": "http://127.0.0.1:50010/fonts/instrument-sans-latin-400.woff2",
+          "type": "css",
+          "transferSize": 17552,
+          "encodedBodySize": 17252,
+          "decodedBodySize": 17252,
+          "durationMs": 18
+        },
+        {
+          "name": "http://127.0.0.1:50010/fonts/baskervville-italic-latin-400.woff2",
+          "type": "css",
+          "transferSize": 20188,
+          "encodedBodySize": 19888,
+          "decodedBodySize": 19888,
+          "durationMs": 24
+        },
+        {
+          "name": "http://127.0.0.1:50010/assets/viewer-5NwtcnDU.js",
+          "type": "script",
+          "transferSize": 373199,
+          "encodedBodySize": 372899,
+          "decodedBodySize": 372899,
+          "durationMs": 15
+        },
+        {
+          "name": "http://127.0.0.1:50010/assets/three.core-FU23J_Zk.js",
+          "type": "script",
+          "transferSize": 237162,
+          "encodedBodySize": 236862,
+          "decodedBodySize": 236862,
+          "durationMs": 15
+        },
+        {
+          "name": "http://127.0.0.1:50010/art/paris/thumb.webp",
+          "type": "img",
+          "transferSize": 58860,
+          "encodedBodySize": 58560,
+          "decodedBodySize": 58560,
+          "durationMs": 13
+        },
+        {
+          "name": "http://127.0.0.1:50010/art/vermeer/thumb.webp",
+          "type": "img",
+          "transferSize": 61006,
+          "encodedBodySize": 60706,
+          "decodedBodySize": 60706,
+          "durationMs": 14
+        },
+        {
+          "name": "http://127.0.0.1:50010/art/bedroom/thumb.webp",
+          "type": "img",
+          "transferSize": 97490,
+          "encodedBodySize": 97190,
+          "decodedBodySize": 97190,
+          "durationMs": 15
+        },
+        {
+          "name": "http://127.0.0.1:50010/art/villeneuve-bridge/original.jpg",
+          "type": "img",
+          "transferSize": 1134526,
+          "encodedBodySize": 1134226,
+          "decodedBodySize": 1134226,
+          "durationMs": 30
+        },
+        {
+          "name": "http://127.0.0.1:50010/art/villeneuve-bridge/thumb.webp",
+          "type": "img",
+          "transferSize": 66590,
+          "encodedBodySize": 66290,
+          "decodedBodySize": 66290,
+          "durationMs": 30
+        },
+        {
+          "name": "http://127.0.0.1:50010/assets/review-CEorfTRw.js",
+          "type": "script",
+          "transferSize": 813,
+          "encodedBodySize": 513,
+          "decodedBodySize": 513,
+          "durationMs": 29
+        },
+        {
+          "name": "http://127.0.0.1:50010/favicon.svg",
+          "type": "other",
+          "transferSize": 649,
+          "encodedBodySize": 349,
+          "decodedBodySize": 349,
+          "durationMs": 8
+        },
+        {
+          "name": "http://127.0.0.1:50010/assets/villeneuve-bridge-CXiB1keI.js",
+          "type": "script",
+          "transferSize": 34461,
+          "encodedBodySize": 34161,
+          "decodedBodySize": 34161,
+          "durationMs": 5
+        },
+        {
+          "name": "http://127.0.0.1:50010/assets/atelier-3ee6ofm0.js",
+          "type": "script",
+          "transferSize": 85321,
+          "encodedBodySize": 85021,
+          "decodedBodySize": 85021,
+          "durationMs": 8
+        },
+        {
+          "name": "http://127.0.0.1:50010/art/villeneuve-bridge/surround.webp",
+          "type": "img",
+          "transferSize": 513784,
+          "encodedBodySize": 513484,
+          "decodedBodySize": 513484,
+          "durationMs": 13
+        },
+        {
+          "name": "http://127.0.0.1:50010/art/villeneuve-bridge/left.webp",
+          "type": "img",
+          "transferSize": 165370,
+          "encodedBodySize": 165070,
+          "decodedBodySize": 165070,
+          "durationMs": 12
+        },
+        {
+          "name": "http://127.0.0.1:50010/art/villeneuve-bridge/right.webp",
+          "type": "img",
+          "transferSize": 147280,
+          "encodedBodySize": 146980,
+          "decodedBodySize": 146980,
+          "durationMs": 12
+        },
+        {
+          "name": "http://127.0.0.1:50010/art/villeneuve-bridge/back.webp",
+          "type": "img",
+          "transferSize": 214746,
+          "encodedBodySize": 214446,
+          "decodedBodySize": 214446,
+          "durationMs": 12
+        }
+      ]
+    },
+    "cross_origin_requests": [],
+    "server_bytes_total": 3325479,
+    "server_requests": [
+      {
+        "path": "/?world=villeneuve-bridge&review=1",
+        "status": 200,
+        "bytes": 8211
+      },
+      {
+        "path": "/assets/index-YzDfVC29.css",
+        "status": 200,
+        "bytes": 19391
+      },
+      {
+        "path": "/fonts/baskervville-latin-400.woff2",
+        "status": 200,
+        "bytes": 18752
+      },
+      {
+        "path": "/assets/index-DbJvcF2a.js",
+        "status": 200,
+        "bytes": 37440
+      },
+      {
+        "path": "/fonts/instrument-sans-latin-600.woff2",
+        "status": 200,
+        "bytes": 17788
+      },
+      {
+        "path": "/fonts/instrument-sans-latin-400.woff2",
+        "status": 200,
+        "bytes": 17252
+      },
+      {
+        "path": "/fonts/baskervville-italic-latin-400.woff2",
+        "status": 200,
+        "bytes": 19888
+      },
+      {
+        "path": "/art/vermeer/thumb.webp",
+        "status": 200,
+        "bytes": 60706
+      },
+      {
+        "path": "/art/paris/thumb.webp",
+        "status": 200,
+        "bytes": 58560
+      },
+      {
+        "path": "/assets/viewer-5NwtcnDU.js",
+        "status": 200,
+        "bytes": 372899
+      },
+      {
+        "path": "/assets/three.core-FU23J_Zk.js",
+        "status": 200,
+        "bytes": 236862
+      },
+      {
+        "path": "/art/bedroom/thumb.webp",
+        "status": 200,
+        "bytes": 97190
+      },
+      {
+        "path": "/assets/review-CEorfTRw.js",
+        "status": 200,
+        "bytes": 513
+      },
+      {
+        "path": "/art/villeneuve-bridge/thumb.webp",
+        "status": 200,
+        "bytes": 66290
+      },
+      {
+        "path": "/art/villeneuve-bridge/original.jpg",
+        "status": 200,
+        "bytes": 1134226
+      },
+      {
+        "path": "/favicon.svg",
+        "status": 200,
+        "bytes": 349
+      },
+      {
+        "path": "/assets/villeneuve-bridge-CXiB1keI.js",
+        "status": 200,
+        "bytes": 34161
+      },
+      {
+        "path": "/assets/atelier-3ee6ofm0.js",
+        "status": 200,
+        "bytes": 85021
+      },
+      {
+        "path": "/art/villeneuve-bridge/left.webp",
+        "status": 200,
+        "bytes": 165070
+      },
+      {
+        "path": "/art/villeneuve-bridge/surround.webp",
+        "status": 200,
+        "bytes": 513484
+      },
+      {
+        "path": "/art/villeneuve-bridge/right.webp",
+        "status": 200,
+        "bytes": 146980
+      },
+      {
+        "path": "/art/villeneuve-bridge/back.webp",
+        "status": 200,
+        "bytes": 214446
+      }
+    ]
+  },
+  "identity": {
+    "checked": true,
+    "anchor_ids": [
+      "boat",
+      "chimney",
+      "front-pier",
+      "pylon",
+      "span"
+    ],
+    "landmark_names": [
+      "boat",
+      "chimney",
+      "front-pier",
+      "pylon",
+      "span"
+    ],
+    "shared": [
+      "boat",
+      "chimney",
+      "front-pier",
+      "pylon",
+      "span"
+    ],
+    "start_aspect": 1.3217938630999213,
+    "start_aspect_vs_painting": 0.0
+  },
+  "page_overlays_diagnostic": [
+    {
+      "selector": ".hud",
+      "present": true,
+      "shown": true,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        1100,
+        832
+      ]
+    },
+    {
+      "selector": "#stage-status",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#stage-poster",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": ".stage-poster",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#source",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#joystick",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#controls-help",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#open-compare",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "[data-reset]",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "dialog[open]",
+      "present": false
+    }
+  ],
+  "clean_capture": {
+    "method": "WebGL canvas read in the same task as an in-place re-render (setLook with the pose just read, which rounds yaw/pitch to 0.001 degree); no screenshot of the page",
+    "why": "page overlays (HUD, pad, caption, original thumbnail) cannot appear in these images",
+    "viewport_css": [
+      1100,
+      832
+    ],
+    "device_pixel_ratio": 1
+  },
+  "start_reading": {
+    "status": "ready",
+    "error": null,
+    "position": [
+      0,
+      1.6,
+      0
+    ],
+    "yaw": 0,
+    "pitch": 3.939,
+    "fov": 38,
+    "eyeHeight": 1.6,
+    "ground": {
+      "y": 0,
+      "canStand": true
+    },
+    "jump": {
+      "grounded": true,
+      "offset": 0,
+      "velocity": 0,
+      "apex": 0.6,
+      "jumps": 0,
+      "headroom": null
+    },
+    "start": {
+      "position": [
+        0,
+        1.6,
+        0
+      ],
+      "yaw": 0,
+      "pitch": 3.9394840431070044,
+      "fov": 38,
+      "aspect": 1.3217938630999213
+    },
+    "canvas": {
+      "cssWidth": 1100,
+      "cssHeight": 832,
+      "pixelWidth": 1100,
+      "pixelHeight": 832,
+      "pixelRatio": 1,
+      "aspect": 1.3221
+    },
+    "landmarks": [
+      {
+        "name": "chimney",
+        "world": [
+          5.8303,
+          15.7496,
+          -72.4
+        ],
+        "uv": [
+          0.5875,
+          0.3186
+        ],
+        "frameUv": [
+          0.5875,
+          0.3186
+        ],
+        "inFront": true,
+        "onCanvas": true
+      },
+      {
+        "name": "boat",
+        "world": [
+          2.2249,
+          -2.3296,
+          -51.0865
+        ],
+        "uv": [
+          0.5482,
+          0.7128
+        ],
+        "frameUv": [
+          0.5482,
+          0.7128
+        ],
+        "inFront": true,
+        "onCanvas": true
+      },
+      {
+        "name": "pylon",
+        "world": [
+          -10.7033,
+          12.4797,
+          -31.5
+        ],
+        "uv": [
+          0.1346,
+          0.1078
+        ],
+        "frameUv": [
+          0.1345,
+          0.1078
+        ],
+        "inFront": true,
+        "onCanvas": true
+      },
+      {
+        "name": "front-pier",
+        "world": [
+          -9.5706,
+          -3.1642,
+          -30.75
+        ],
+        "uv": [
+          0.1537,
+          0.8285
+        ],
+        "frameUv": [
+          0.1536,
+          0.8285
+        ],
+        "inFront": true,
+        "onCanvas": true
+      },
+      {
+        "name": "span",
+        "world": [
+          -6.588,
+          5.9216,
+          -53.631
+        ],
+        "uv": [
+          0.3655,
+          0.4831
+        ],
+        "frameUv": [
+          0.3655,
+          0.4831
+        ],
+        "inFront": true,
+        "onCanvas": true
+      }
+    ],
+    "renderer": {
+      "drawCalls": 2258,
+      "trianglesDrawn": 381107,
+      "geometries": 798,
+      "textures": 11,
+      "programs": 9
+    },
+    "scene": {
+      "objects": 2007,
+      "meshes": 1918,
+      "instancedMeshes": 0,
+      "triangles": 341405,
+      "materials": 138,
+      "textures": 6,
+      "lights": {
+        "HemisphereLight": 1,
+        "DirectionalLight": 1
+      },
+      "shadowCastingLights": 1,
+      "shadowCastingMeshes": 1912,
+      "fog": {
+        "type": "Fog",
+        "color": "#7f9bb0",
+        "near": 92.5,
+        "far": 264
+      },
+      "background": "#7f9bb0",
+      "bounds": {
+        "min": [
+          -120,
+          -4,
+          -120
+        ],
+        "max": [
+          120,
+          115.592,
+          120
+        ]
+      }
+    },
+    "frames": {
+      "frames": 50,
+      "sampleSize": 49,
+      "fps": 60,
+      "intervalMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.8,
+        "max": 16.8
+      },
+      "renderCpuMs": {
+        "mean": 2.63,
+        "p50": 2.5,
+        "p95": 3.4,
+        "max": 4.9
+      },
+      "longFrames": 0
+    },
+    "loadMs": 1645
+  },
+  "directions": {
+    "front": {
+      "file": "dir-front.jpg",
+      "pixels": [
+        1100,
+        832
+      ],
+      "bytes": 239449,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": 0.00024,
+      "requested": {
+        "yaw": 0,
+        "pitch": 3.9394840431070044
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 3.939,
+        "fov": 38,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        1100,
+        832
+      ],
+      "renderer": {
+        "drawCalls": 2258,
+        "trianglesDrawn": 381107,
+        "geometries": 798,
+        "textures": 11,
+        "programs": 9
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 3.939,
+        "fov": 38,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 3.9394840431070044,
+          "fov": 38,
+          "aspect": 1.3217938630999213
+        },
+        "canvas": {
+          "cssWidth": 1100,
+          "cssHeight": 832,
+          "pixelWidth": 1100,
+          "pixelHeight": 832,
+          "pixelRatio": 1,
+          "aspect": 1.3221
+        },
+        "landmarks": [
+          {
+            "name": "chimney",
+            "world": [
+              5.8303,
+              15.7496,
+              -72.4
+            ],
+            "uv": [
+              0.5875,
+              0.3186
+            ],
+            "frameUv": [
+              0.5875,
+              0.3186
+            ],
+            "inFront": true,
+            "onCanvas": true
+          },
+          {
+            "name": "boat",
+            "world": [
+              2.2249,
+              -2.3296,
+              -51.0865
+            ],
+            "uv": [
+              0.5482,
+              0.7128
+            ],
+            "frameUv": [
+              0.5482,
+              0.7128
+            ],
+            "inFront": true,
+            "onCanvas": true
+          },
+          {
+            "name": "pylon",
+            "world": [
+              -10.7033,
+              12.4797,
+              -31.5
+            ],
+            "uv": [
+              0.1346,
+              0.1078
+            ],
+            "frameUv": [
+              0.1345,
+              0.1078
+            ],
+            "inFront": true,
+            "onCanvas": true
+          },
+          {
+            "name": "front-pier",
+            "world": [
+              -9.5706,
+              -3.1642,
+              -30.75
+            ],
+            "uv": [
+              0.1537,
+              0.8285
+            ],
+            "frameUv": [
+              0.1536,
+              0.8285
+            ],
+            "inFront": true,
+            "onCanvas": true
+          },
+          {
+            "name": "span",
+            "world": [
+              -6.588,
+              5.9216,
+              -53.631
+            ],
+            "uv": [
+              0.3655,
+              0.4831
+            ],
+            "frameUv": [
+              0.3655,
+              0.4831
+            ],
+            "inFront": true,
+            "onCanvas": true
+          }
+        ],
+        "renderer": {
+          "drawCalls": 2258,
+          "trianglesDrawn": 381107,
+          "geometries": 798,
+          "textures": 11,
+          "programs": 9
+        },
+        "scene": {
+          "objects": 2007,
+          "meshes": 1918,
+          "instancedMeshes": 0,
+          "triangles": 341405,
+          "materials": 138,
+          "textures": 6,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 1912,
+          "fog": {
+            "type": "Fog",
+            "color": "#7f9bb0",
+            "near": 92.5,
+            "far": 264
+          },
+          "background": "#7f9bb0",
+          "bounds": {
+            "min": [
+              -120,
+              -4,
+              -120
+            ],
+            "max": [
+              120,
+              115.592,
+              120
+            ]
+          }
+        },
+        "frames": {
+          "frames": 68,
+          "sampleSize": 67,
+          "fps": 60,
+          "intervalMs": {
+            "mean": 16.67,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 16.8
+          },
+          "renderCpuMs": {
+            "mean": 2.51,
+            "p50": 2.4,
+            "p95": 3.3,
+            "max": 4.9
+          },
+          "longFrames": 0
+        },
+        "loadMs": 1645
+      }
+    },
+    "left": {
+      "file": "dir-left.jpg",
+      "pixels": [
+        1100,
+        832
+      ],
+      "bytes": 163255,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": 0.00024,
+      "requested": {
+        "yaw": 90,
+        "pitch": 3.9394840431070044
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 90,
+        "pitch": 3.939,
+        "fov": 38,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        1100,
+        832
+      ],
+      "renderer": {
+        "drawCalls": 1701,
+        "trianglesDrawn": 309031,
+        "geometries": 798,
+        "textures": 11,
+        "programs": 9
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 90,
+        "pitch": 3.939,
+        "fov": 38,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 3.9394840431070044,
+          "fov": 38,
+          "aspect": 1.3217938630999213
+        },
+        "canvas": {
+          "cssWidth": 1100,
+          "cssHeight": 832,
+          "pixelWidth": 1100,
+          "pixelHeight": 832,
+          "pixelRatio": 1,
+          "aspect": 1.3221
+        },
+        "landmarks": [
+          {
+            "name": "chimney",
+            "world": [
+              5.8303,
+              15.7496,
+              -72.4
+            ],
+            "uv": [
+              -15.914,
+              4.8512
+            ],
+            "frameUv": [
+              -15.918,
+              4.8512
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "boat",
+            "world": [
+              2.2249,
+              -2.3296,
+              -51.0865
+            ],
+            "uv": [
+              -22.0376,
+              -1.6975
+            ],
+            "frameUv": [
+              -22.0431,
+              -1.6975
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "pylon",
+            "world": [
+              -10.7033,
+              12.4797,
+              -31.5
+            ],
+            "uv": [
+              3.5281,
+              -0.786
+            ],
+            "frameUv": [
+              3.5288,
+              -0.786
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "front-pier",
+            "world": [
+              -9.5706,
+              -3.1642,
+              -30.75
+            ],
+            "uv": [
+              4.1628,
+              1.352
+            ],
+            "frameUv": [
+              4.1637,
+              1.352
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "span",
+            "world": [
+              -6.588,
+              5.9216,
+              -53.631
+            ],
+            "uv": [
+              9.0749,
+              -0.3157
+            ],
+            "frameUv": [
+              9.077,
+              -0.3157
+            ],
+            "inFront": true,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 1701,
+          "trianglesDrawn": 309031,
+          "geometries": 798,
+          "textures": 11,
+          "programs": 9
+        },
+        "scene": {
+          "objects": 2007,
+          "meshes": 1918,
+          "instancedMeshes": 0,
+          "triangles": 341405,
+          "materials": 138,
+          "textures": 6,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 1912,
+          "fog": {
+            "type": "Fog",
+            "color": "#7f9bb0",
+            "near": 92.5,
+            "far": 264
+          },
+          "background": "#7f9bb0",
+          "bounds": {
+            "min": [
+              -120,
+              -4,
+              -120
+            ],
+            "max": [
+              120,
+              115.592,
+              120
+            ]
+          }
+        },
+        "frames": {
+          "frames": 93,
+          "sampleSize": 92,
+          "fps": 59.3,
+          "intervalMs": {
+            "mean": 16.85,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 33.3
+          },
+          "renderCpuMs": {
+            "mean": 2.39,
+            "p50": 2.3,
+            "p95": 3.1,
+            "max": 4.9
+          },
+          "longFrames": 0
+        },
+        "loadMs": 1645
+      }
+    },
+    "right": {
+      "file": "dir-right.jpg",
+      "pixels": [
+        1100,
+        832
+      ],
+      "bytes": 181155,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": 0.00024,
+      "requested": {
+        "yaw": -90,
+        "pitch": 3.9394840431070044
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": -90,
+        "pitch": 3.939,
+        "fov": 38,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        1100,
+        832
+      ],
+      "renderer": {
+        "drawCalls": 1663,
+        "trianglesDrawn": 336199,
+        "geometries": 798,
+        "textures": 11,
+        "programs": 9
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": -90,
+        "pitch": 3.939,
+        "fov": 38,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 3.9394840431070044,
+          "fov": 38,
+          "aspect": 1.3217938630999213
+        },
+        "canvas": {
+          "cssWidth": 1100,
+          "cssHeight": 832,
+          "pixelWidth": 1100,
+          "pixelHeight": 832,
+          "pixelRatio": 1,
+          "aspect": 1.3221
+        },
+        "landmarks": [
+          {
+            "name": "chimney",
+            "world": [
+              5.8303,
+              15.7496,
+              -72.4
+            ],
+            "uv": [
+              -11.2136,
+              -2.4339
+            ],
+            "frameUv": [
+              -11.2165,
+              -2.4339
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "boat",
+            "world": [
+              2.2249,
+              -2.3296,
+              -51.0865
+            ],
+            "uv": [
+              -28.2784,
+              3.5336
+            ],
+            "frameUv": [
+              -28.2854,
+              3.5336
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "pylon",
+            "world": [
+              -10.7033,
+              12.4797,
+              -31.5
+            ],
+            "uv": [
+              3.9839,
+              2.1946
+            ],
+            "frameUv": [
+              3.9847,
+              2.1946
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "front-pier",
+            "world": [
+              -9.5706,
+              -3.1642,
+              -30.75
+            ],
+            "uv": [
+              3.92,
+              -0.1022
+            ],
+            "frameUv": [
+              3.9208,
+              -0.1022
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "span",
+            "world": [
+              -6.588,
+              5.9216,
+              -53.631
+            ],
+            "uv": [
+              9.8862,
+              1.6023
+            ],
+            "frameUv": [
+              9.8884,
+              1.6023
+            ],
+            "inFront": false,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 1663,
+          "trianglesDrawn": 336199,
+          "geometries": 798,
+          "textures": 11,
+          "programs": 9
+        },
+        "scene": {
+          "objects": 2007,
+          "meshes": 1918,
+          "instancedMeshes": 0,
+          "triangles": 341405,
+          "materials": 138,
+          "textures": 6,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 1912,
+          "fog": {
+            "type": "Fog",
+            "color": "#7f9bb0",
+            "near": 92.5,
+            "far": 264
+          },
+          "background": "#7f9bb0",
+          "bounds": {
+            "min": [
+              -120,
+              -4,
+              -120
+            ],
+            "max": [
+              120,
+              115.592,
+              120
+            ]
+          }
+        },
+        "frames": {
+          "frames": 117,
+          "sampleSize": 116,
+          "fps": 59,
+          "intervalMs": {
+            "mean": 16.95,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 33.3
+          },
+          "renderCpuMs": {
+            "mean": 2.29,
+            "p50": 2.2,
+            "p95": 3.1,
+            "max": 4.9
+          },
+          "longFrames": 0
+        },
+        "loadMs": 1645
+      }
+    },
+    "back": {
+      "file": "dir-back.jpg",
+      "pixels": [
+        1100,
+        832
+      ],
+      "bytes": 200446,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": 0.00024,
+      "requested": {
+        "yaw": 180,
+        "pitch": 3.9394840431070044
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 180,
+        "pitch": 3.939,
+        "fov": 38,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        1100,
+        832
+      ],
+      "renderer": {
+        "drawCalls": 1648,
+        "trianglesDrawn": 334899,
+        "geometries": 798,
+        "textures": 11,
+        "programs": 9
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 180,
+        "pitch": 3.939,
+        "fov": 38,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 3.9394840431070044,
+          "fov": 38,
+          "aspect": 1.3217938630999213
+        },
+        "canvas": {
+          "cssWidth": 1100,
+          "cssHeight": 832,
+          "pixelWidth": 1100,
+          "pixelHeight": 832,
+          "pixelRatio": 1,
+          "aspect": 1.3221
+        },
+        "landmarks": [
+          {
+            "name": "chimney",
+            "world": [
+              5.8303,
+              15.7496,
+              -72.4
+            ],
+            "uv": [
+              0.5899,
+              0.889
+            ],
+            "frameUv": [
+              0.5899,
+              0.889
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "boat",
+            "world": [
+              2.2249,
+              -2.3296,
+              -51.0865
+            ],
+            "uv": [
+              0.5477,
+              0.4884
+            ],
+            "frameUv": [
+              0.5477,
+              0.4884
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "pylon",
+            "world": [
+              -10.7033,
+              12.4797,
+              -31.5
+            ],
+            "uv": [
+              0.1168,
+              1.1162
+            ],
+            "frameUv": [
+              0.1167,
+              1.1162
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "front-pier",
+            "world": [
+              -9.5706,
+              -3.1642,
+              -30.75
+            ],
+            "uv": [
+              0.161,
+              0.3763
+            ],
+            "frameUv": [
+              0.1609,
+              0.3763
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "span",
+            "world": [
+              -6.588,
+              5.9216,
+              -53.631
+            ],
+            "uv": [
+              0.364,
+              0.7182
+            ],
+            "frameUv": [
+              0.364,
+              0.7182
+            ],
+            "inFront": false,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 1648,
+          "trianglesDrawn": 334899,
+          "geometries": 798,
+          "textures": 11,
+          "programs": 9
+        },
+        "scene": {
+          "objects": 2007,
+          "meshes": 1918,
+          "instancedMeshes": 0,
+          "triangles": 341405,
+          "materials": 138,
+          "textures": 6,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 1912,
+          "fog": {
+            "type": "Fog",
+            "color": "#7f9bb0",
+            "near": 92.5,
+            "far": 264
+          },
+          "background": "#7f9bb0",
+          "bounds": {
+            "min": [
+              -120,
+              -4,
+              -120
+            ],
+            "max": [
+              120,
+              115.592,
+              120
+            ]
+          }
+        },
+        "frames": {
+          "frames": 141,
+          "sampleSize": 140,
+          "fps": 58.8,
+          "intervalMs": {
+            "mean": 17.02,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 33.4
+          },
+          "renderCpuMs": {
+            "mean": 2.21,
+            "p50": 2.2,
+            "p95": 3,
+            "max": 4.9
+          },
+          "longFrames": 0
+        },
+        "loadMs": 1645
+      }
+    },
+    "up": {
+      "file": "dir-up.jpg",
+      "pixels": [
+        1100,
+        832
+      ],
+      "bytes": 42345,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": 0.00024,
+      "requested": {
+        "yaw": 0,
+        "pitch": 62
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 62,
+        "fov": 38,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        1100,
+        832
+      ],
+      "renderer": {
+        "drawCalls": 1593,
+        "trianglesDrawn": 296533,
+        "geometries": 798,
+        "textures": 11,
+        "programs": 9
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 62,
+        "fov": 38,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 3.9394840431070044,
+          "fov": 38,
+          "aspect": 1.3217938630999213
+        },
+        "canvas": {
+          "cssWidth": 1100,
+          "cssHeight": 832,
+          "pixelWidth": 1100,
+          "pixelHeight": 832,
+          "pixelRatio": 1,
+          "aspect": 1.3221
+        },
+        "landmarks": [
+          {
+            "name": "chimney",
+            "world": [
+              5.8303,
+              15.7496,
+              -72.4
+            ],
+            "uv": [
+              0.6378,
+              2.2895
+            ],
+            "frameUv": [
+              0.6378,
+              2.2895
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "boat",
+            "world": [
+              2.2249,
+              -2.3296,
+              -51.0865
+            ],
+            "uv": [
+              0.6191,
+              3.8235
+            ],
+            "frameUv": [
+              0.6192,
+              3.8235
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "pylon",
+            "world": [
+              -10.7033,
+              12.4797,
+              -31.5
+            ],
+            "uv": [
+              0.0181,
+              1.8515
+            ],
+            "frameUv": [
+              0.018,
+              1.8515
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "front-pier",
+            "world": [
+              -9.5706,
+              -3.1642,
+              -30.75
+            ],
+            "uv": [
+              -0.5275,
+              4.6715
+            ],
+            "frameUv": [
+              -0.5278,
+              4.6715
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "span",
+            "world": [
+              -6.588,
+              5.9216,
+              -53.631
+            ],
+            "uv": [
+              0.2504,
+              2.77
+            ],
+            "frameUv": [
+              0.2504,
+              2.77
+            ],
+            "inFront": true,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 1593,
+          "trianglesDrawn": 296533,
+          "geometries": 798,
+          "textures": 11,
+          "programs": 9
+        },
+        "scene": {
+          "objects": 2007,
+          "meshes": 1918,
+          "instancedMeshes": 0,
+          "triangles": 341405,
+          "materials": 138,
+          "textures": 6,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 1912,
+          "fog": {
+            "type": "Fog",
+            "color": "#7f9bb0",
+            "near": 92.5,
+            "far": 264
+          },
+          "background": "#7f9bb0",
+          "bounds": {
+            "min": [
+              -120,
+              -4,
+              -120
+            ],
+            "max": [
+              120,
+              115.592,
+              120
+            ]
+          }
+        },
+        "frames": {
+          "frames": 167,
+          "sampleSize": 166,
+          "fps": 58.6,
+          "intervalMs": {
+            "mean": 17.07,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 33.4
+          },
+          "renderCpuMs": {
+            "mean": 2.17,
+            "p50": 2.1,
+            "p95": 3,
+            "max": 4.9
+          },
+          "longFrames": 0
+        },
+        "loadMs": 1645
+      }
+    },
+    "zenith": {
+      "file": "dir-zenith.jpg",
+      "pixels": [
+        1100,
+        832
+      ],
+      "bytes": 22757,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": 0.00024,
+      "requested": {
+        "yaw": 0,
+        "pitch": 84
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 84,
+        "fov": 38,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        1100,
+        832
+      ],
+      "renderer": {
+        "drawCalls": 1594,
+        "trianglesDrawn": 320065,
+        "geometries": 798,
+        "textures": 11,
+        "programs": 9
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 84,
+        "fov": 38,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 3.9394840431070044,
+          "fov": 38,
+          "aspect": 1.3217938630999213
+        },
+        "canvas": {
+          "cssWidth": 1100,
+          "cssHeight": 832,
+          "pixelWidth": 1100,
+          "pixelHeight": 832,
+          "pixelRatio": 1,
+          "aspect": 1.3221
+        },
+        "landmarks": [
+          {
+            "name": "chimney",
+            "world": [
+              5.8303,
+              15.7496,
+              -72.4
+            ],
+            "uv": [
+              0.7959,
+              5.2324
+            ],
+            "frameUv": [
+              0.796,
+              5.2324
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "boat",
+            "world": [
+              2.2249,
+              -2.3296,
+              -51.0865
+            ],
+            "uv": [
+              2.2066,
+              52.4406
+            ],
+            "frameUv": [
+              2.207,
+              52.4406
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "pylon",
+            "world": [
+              -10.7033,
+              12.4797,
+              -31.5
+            ],
+            "uv": [
+              -0.333,
+              3.6064
+            ],
+            "frameUv": [
+              -0.3332,
+              3.6064
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "front-pier",
+            "world": [
+              -9.5706,
+              -3.1642,
+              -30.75
+            ],
+            "uv": [
+              7.3982,
+              -29.1172
+            ],
+            "frameUv": [
+              7.3999,
+              -29.1172
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "span",
+            "world": [
+              -6.588,
+              5.9216,
+              -53.631
+            ],
+            "uv": [
+              -0.2306,
+              8.2541
+            ],
+            "frameUv": [
+              -0.2308,
+              8.2541
+            ],
+            "inFront": true,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 1594,
+          "trianglesDrawn": 320065,
+          "geometries": 798,
+          "textures": 11,
+          "programs": 9
+        },
+        "scene": {
+          "objects": 2007,
+          "meshes": 1918,
+          "instancedMeshes": 0,
+          "triangles": 341405,
+          "materials": 138,
+          "textures": 6,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 1912,
+          "fog": {
+            "type": "Fog",
+            "color": "#7f9bb0",
+            "near": 92.5,
+            "far": 264
+          },
+          "background": "#7f9bb0",
+          "bounds": {
+            "min": [
+              -120,
+              -4,
+              -120
+            ],
+            "max": [
+              120,
+              115.592,
+              120
+            ]
+          }
+        },
+        "frames": {
+          "frames": 190,
+          "sampleSize": 189,
+          "fps": 58.8,
+          "intervalMs": {
+            "mean": 17.02,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 33.4
+          },
+          "renderCpuMs": {
+            "mean": 2.16,
+            "p50": 2.1,
+            "p95": 3,
+            "max": 4.9
+          },
+          "longFrames": 0
+        },
+        "loadMs": 1645
+      }
+    }
+  },
+  "reset_after_directions": {
+    "pose": {
+      "position": [
+        0,
+        1.6,
+        0
+      ],
+      "yaw": 0,
+      "pitch": 3.939,
+      "fov": 38,
+      "eyeHeight": 1.6,
+      "ground": {
+        "y": 0,
+        "canStand": true
+      }
+    },
+    "position_delta_m": 0.0,
+    "yaw_delta_deg": 0,
+    "pitch_delta_deg": 0.0
+  },
+  "projection_front": {
+    "anchors_file": "references/villeneuve-bridge/anchors.json",
+    "painting_size": [
+      1680,
+      1271
+    ],
+    "camera": {
+      "position": [
+        0,
+        1.6,
+        0
+      ],
+      "target": [
+        0.0,
+        1.6686943770031624,
+        -0.9976377511743165
+      ],
+      "fov": 38,
+      "aspect": 1.3221
+    },
+    "landmarks": [
+      {
+        "id": "chimney",
+        "world": [
+          5.8303,
+          15.7496,
+          -72.4
+        ],
+        "viewer_uv": [
+          0.5875,
+          0.3186
+        ],
+        "viewer_frame_uv": [
+          0.5875,
+          0.3186
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.5875,
+          0.318647
+        ],
+        "source_pixel": [
+          987,
+          405
+        ],
+        "frame_error_uv": 5e-05,
+        "frame_error_painting_px": 0.1,
+        "upstream_canvas_uv": [
+          0.58748,
+          0.31863
+        ],
+        "upstream_vs_viewer_uv": 4e-05
+      },
+      {
+        "id": "boat",
+        "world": [
+          2.2249,
+          -2.3296,
+          -51.0865
+        ],
+        "viewer_uv": [
+          0.5482,
+          0.7128
+        ],
+        "viewer_frame_uv": [
+          0.5482,
+          0.7128
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.548214,
+          0.712825
+        ],
+        "source_pixel": [
+          921,
+          906
+        ],
+        "frame_error_uv": 3e-05,
+        "frame_error_painting_px": 0.0,
+        "upstream_canvas_uv": [
+          0.5482,
+          0.71281
+        ],
+        "upstream_vs_viewer_uv": 1e-05
+      },
+      {
+        "id": "pylon",
+        "world": [
+          -10.7033,
+          12.4797,
+          -31.5
+        ],
+        "viewer_uv": [
+          0.1346,
+          0.1078
+        ],
+        "viewer_frame_uv": [
+          0.1345,
+          0.1078
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.134524,
+          0.107789
+        ],
+        "source_pixel": [
+          226,
+          137
+        ],
+        "frame_error_uv": 3e-05,
+        "frame_error_painting_px": 0.0,
+        "upstream_canvas_uv": [
+          0.13461,
+          0.10778
+        ],
+        "upstream_vs_viewer_uv": 2e-05
+      },
+      {
+        "id": "front-pier",
+        "world": [
+          -9.5706,
+          -3.1642,
+          -30.75
+        ],
+        "viewer_uv": [
+          0.1537,
+          0.8285
+        ],
+        "viewer_frame_uv": [
+          0.1536,
+          0.8285
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.153571,
+          0.828482
+        ],
+        "source_pixel": [
+          258,
+          1053
+        ],
+        "frame_error_uv": 3e-05,
+        "frame_error_painting_px": 0.1,
+        "upstream_canvas_uv": [
+          0.15365,
+          0.82847
+        ],
+        "upstream_vs_viewer_uv": 6e-05
+      },
+      {
+        "id": "span",
+        "world": [
+          -6.588,
+          5.9216,
+          -53.631
+        ],
+        "viewer_uv": [
+          0.3655,
+          0.4831
+        ],
+        "viewer_frame_uv": [
+          0.3655,
+          0.4831
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.365476,
+          0.483084
+        ],
+        "source_pixel": [
+          614,
+          614
+        ],
+        "frame_error_uv": 3e-05,
+        "frame_error_painting_px": 0.0,
+        "upstream_canvas_uv": [
+          0.36551,
+          0.48307
+        ],
+        "upstream_vs_viewer_uv": 3e-05
+      }
+    ],
+    "anchors_without_world_landmark": [],
+    "note": "frame_error compares frameUv (start.aspect frame) with the measured painting uv. Numbers only; composition is judged by looking at compare-front.jpg."
+  },
+  "frames_directions_viewer": {
+    "frames": 197,
+    "sampleSize": 196,
+    "fps": 58.8,
+    "intervalMs": {
+      "mean": 17.01,
+      "p50": 16.7,
+      "p95": 16.8,
+      "max": 33.4
+    },
+    "renderCpuMs": {
+      "mean": 2.17,
+      "p50": 2.1,
+      "p95": 3,
+      "max": 4.9
+    },
+    "longFrames": 0
+  },
+  "compare_front": {
+    "file": "/private/tmp/painting-worlds-six/releases/812159301a/captures/villeneuve-bridge/capture/compare-front.jpg",
+    "size": [
+      2256,
+      898
+    ],
+    "original_aspect": 1.32179,
+    "render_aspect": 1.32212,
+    "original_caption": "Alfred Sisley, The Bridge at Villeneuve-la-Garenne (1872). The Metropolitan Museum of Art, 64.287."
+  },
+  "walk_video": {
+    "file": "walks.mp4",
+    "start_s": 2.74,
+    "duration_s": 35.56,
+    "bytes": 5474274,
+    "codec": "h264 (libx264 crf 27), no audio",
+    "source": "Playwright screencast recording (about 25 fps); use capture.json for frame timings",
+    "frame_check": {
+      "samples": 7,
+      "band_rows": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rejected": false,
+      "status": "ok",
+      "times_s": [
+        2.84,
+        7.81,
+        12.79,
+        17.76,
+        22.73,
+        27.71,
+        32.68
+      ]
+    }
+  },
+  "routes": [
+    {
+      "id": "route-1-strand",
+      "purpose": "Down the grass bank on the worn track to the water's edge below the abutment, for the pier, the pylon and the rowing party seen from river level with the near span overhead.",
+      "steps": [
+        {
+          "walk_to": [
+            -3.2,
+            -5.5
+          ]
+        },
+        {
+          "walk_to": [
+            -6.2,
+            -9.5
+          ]
+        },
+        {
+          "walk_to": [
+            -8.6,
+            -14.6
+          ]
+        },
+        {
+          "face_toward": [
+            -10.6,
+            3,
+            -31.5
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "strand-view"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "input": "Real input from villeneuve-bridge.json: R reset, then walk to (-3.2, -5.5) by W holds and Q/E turns; walk to (-6.2, -9.5) by W holds and Q/E turns; walk to (-8.6, -14.6) by W holds and Q/E turns; face (-10.6, 3, -31.5) by mouse drag; stop 500 ms; snapshot strand-view; stop 300 ms",
+      "start_pose": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 3.939,
+        "fov": 38,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "snapshots": [
+        {
+          "file": "strand-view.jpg",
+          "pixels": [
+            1100,
+            832
+          ],
+          "bytes": 193483,
+          "source": "webgl canvas",
+          "overlays_in_image": false,
+          "aspect_error_vs_painting": 0.00024,
+          "pose": {
+            "position": [
+              -8.6651,
+              -0.4457,
+              -14.5019
+            ],
+            "yaw": 6.494,
+            "pitch": 11.429,
+            "fov": 38,
+            "eyeHeight": 1.6,
+            "ground": {
+              "y": -2.0457,
+              "canStand": true
+            }
+          },
+          "landmarks": [
+            {
+              "name": "chimney",
+              "world": [
+                5.8303,
+                15.7496,
+                -72.4
+              ],
+              "uv": [
+                0.8968,
+                0.3798
+              ],
+              "frameUv": [
+                0.8969,
+                0.3798
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "boat",
+              "world": [
+                2.2249,
+                -2.3296,
+                -51.0865
+              ],
+              "uv": [
+                0.9825,
+                0.8755
+              ],
+              "frameUv": [
+                0.9826,
+                0.8755
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "pylon",
+              "world": [
+                -10.7033,
+                12.4797,
+                -31.5
+              ],
+              "uv": [
+                0.4942,
+                -0.1965
+              ],
+              "frameUv": [
+                0.4942,
+                -0.1965
+              ],
+              "inFront": true,
+              "onCanvas": false
+            },
+            {
+              "name": "front-pier",
+              "world": [
+                -9.5706,
+                -3.1642,
+                -30.75
+              ],
+              "uv": [
+                0.567,
+                1.0553
+              ],
+              "frameUv": [
+                0.567,
+                1.0553
+              ],
+              "inFront": true,
+              "onCanvas": false
+            },
+            {
+              "name": "span",
+              "world": [
+                -6.588,
+                5.9216,
+                -53.631
+              ],
+              "uv": [
+                0.6821,
+                0.5525
+              ],
+              "frameUv": [
+                0.6821,
+                0.5525
+              ],
+              "inFront": true,
+              "onCanvas": true
+            }
+          ]
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "what": "walk to (-3.2, -5.5) by W holds and Q/E turns",
+          "position": [
+            -3.28,
+            1.5429,
+            -5.5958
+          ],
+          "yaw": -144,
+          "pitch": 3.939,
+          "can_stand": true,
+          "moved_m": 6.486,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false
+        },
+        {
+          "step": 1,
+          "what": "walk to (-6.2, -9.5) by W holds and Q/E turns",
+          "position": [
+            -6.1106,
+            -0.2402,
+            -9.4904
+          ],
+          "yaw": 36.009,
+          "pitch": 3.939,
+          "can_stand": true,
+          "moved_m": 4.815,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false
+        },
+        {
+          "step": 2,
+          "what": "walk to (-8.6, -14.6) by W holds and Q/E turns",
+          "position": [
+            -8.6651,
+            -0.4618,
+            -14.5019
+          ],
+          "yaw": 27.009,
+          "pitch": 3.939,
+          "can_stand": true,
+          "moved_m": 5.625,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false
+        },
+        {
+          "step": 3,
+          "what": "face (-10.6, 3, -31.5) by mouse drag",
+          "position": [
+            -8.6651,
+            -0.4457,
+            -14.5019
+          ],
+          "yaw": 6.494,
+          "pitch": 11.429,
+          "can_stand": true,
+          "moved_m": 0.0,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false
+        }
+      ],
+      "obstructions": [],
+      "walk_seconds_wall": 14.14,
+      "end_pose": {
+        "position": [
+          -8.6651,
+          -0.4457,
+          -14.5019
+        ],
+        "yaw": 6.494,
+        "pitch": 11.429,
+        "fov": 38,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": -2.0457,
+          "canStand": true
+        }
+      },
+      "straight_line_m": 16.893,
+      "path_length_m": 16.926,
+      "frames_raf": {
+        "frames": 845,
+        "mean_ms": 16.73,
+        "fps": 59.8,
+        "p50_ms": 16.7,
+        "p95_ms": 16.7,
+        "p99_ms": 16.8,
+        "max_ms": 66.7,
+        "over_50ms": 1,
+        "over_100ms": 0
+      },
+      "frames_viewer": {
+        "frames": 970,
+        "sampleSize": 240,
+        "fps": 59.3,
+        "intervalMs": {
+          "mean": 16.87,
+          "p50": 16.7,
+          "p95": 16.7,
+          "max": 66.7
+        },
+        "renderCpuMs": {
+          "mean": 3.35,
+          "p50": 3.2,
+          "p95": 4.6,
+          "max": 6.9
+        },
+        "longFrames": 1
+      },
+      "endpoint": {
+        "file": "route-1-strand.jpg",
+        "pixels": [
+          1100,
+          832
+        ],
+        "bytes": 193483,
+        "source": "webgl canvas",
+        "overlays_in_image": false,
+        "aspect_error_vs_painting": 0.00024
+      },
+      "endpoint_landmarks": [
+        {
+          "name": "chimney",
+          "world": [
+            5.8303,
+            15.7496,
+            -72.4
+          ],
+          "uv": [
+            0.8968,
+            0.3798
+          ],
+          "frameUv": [
+            0.8969,
+            0.3798
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "boat",
+          "world": [
+            2.2249,
+            -2.3296,
+            -51.0865
+          ],
+          "uv": [
+            0.9825,
+            0.8755
+          ],
+          "frameUv": [
+            0.9826,
+            0.8755
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "pylon",
+          "world": [
+            -10.7033,
+            12.4797,
+            -31.5
+          ],
+          "uv": [
+            0.4942,
+            -0.1965
+          ],
+          "frameUv": [
+            0.4942,
+            -0.1965
+          ],
+          "inFront": true,
+          "onCanvas": false
+        },
+        {
+          "name": "front-pier",
+          "world": [
+            -9.5706,
+            -3.1642,
+            -30.75
+          ],
+          "uv": [
+            0.567,
+            1.0553
+          ],
+          "frameUv": [
+            0.567,
+            1.0553
+          ],
+          "inFront": true,
+          "onCanvas": false
+        },
+        {
+          "name": "span",
+          "world": [
+            -6.588,
+            5.9216,
+            -53.631
+          ],
+          "uv": [
+            0.6821,
+            0.5525
+          ],
+          "frameUv": [
+            0.6821,
+            0.5525
+          ],
+          "inFront": true,
+          "onCanvas": true
+        }
+      ],
+      "end_region": {
+        "centre": [
+          -8.6,
+          -14.6
+        ],
+        "radius": 0.6,
+        "measured_xz": [
+          -8.6651,
+          -14.5019
+        ],
+        "distance_m": 0.118,
+        "inside": true
+      },
+      "video_window_s": [
+        3.04,
+        18.22
+      ]
+    },
+    {
+      "id": "route-2-bridge-head",
+      "purpose": "Left along the bank and up the 26 stone steps on the river side of the abutment to the landing and through the parapet onto the road between the near pylons, 4.8 m above the towpath, looking along the deck through the cables to the pier portal.",
+      "steps": [
+        {
+          "walk_to": [
+            -6.5,
+            -3
+          ]
+        },
+        {
+          "walk_to": [
+            -12.6,
+            -7.6
+          ]
+        },
+        {
+          "walk_to": [
+            -13.45,
+            -9.4
+          ]
+        },
+        {
+          "walk_to": [
+            -12.0,
+            -17.9
+          ]
+        },
+        {
+          "walk_to": [
+            -13.6,
+            -18.5
+          ]
+        },
+        {
+          "face_toward": [
+            -13.1,
+            9,
+            -31.5
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "bridge-head-view"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "input": "Real input from villeneuve-bridge.json: R reset, then walk to (-6.5, -3) by W holds and Q/E turns; walk to (-12.6, -7.6) by W holds and Q/E turns; walk to (-13.45, -9.4) by W holds and Q/E turns; walk to (-12, -17.9) by W holds and Q/E turns; walk to (-13.6, -18.5) by W holds and Q/E turns; face (-13.1, 9, -31.5) by mouse drag; stop 500 ms; snapshot bridge-head-view; stop 300 ms",
+      "start_pose": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 3.939,
+        "fov": 38,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "snapshots": [
+        {
+          "file": "bridge-head-view.jpg",
+          "pixels": [
+            1100,
+            832
+          ],
+          "bytes": 205695,
+          "source": "webgl canvas",
+          "overlays_in_image": false,
+          "aspect_error_vs_painting": 0.00024,
+          "pose": {
+            "position": [
+              -13.5036,
+              6.3891,
+              -18.4775
+            ],
+            "yaw": -1.775,
+            "pitch": 11.34,
+            "fov": 38,
+            "eyeHeight": 1.6,
+            "ground": {
+              "y": 4.7891,
+              "canStand": true
+            }
+          },
+          "landmarks": [
+            {
+              "name": "chimney",
+              "world": [
+                5.8303,
+                15.7496,
+                -72.4
+              ],
+              "uv": [
+                0.8508,
+                0.5404
+              ],
+              "frameUv": [
+                0.8509,
+                0.5404
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "boat",
+              "world": [
+                2.2249,
+                -2.3296,
+                -51.0865
+              ],
+              "uv": [
+                1.0259,
+                1.2115
+              ],
+              "frameUv": [
+                1.0261,
+                1.2115
+              ],
+              "inFront": true,
+              "onCanvas": false
+            },
+            {
+              "name": "pylon",
+              "world": [
+                -10.7033,
+                12.4797,
+                -31.5
+              ],
+              "uv": [
+                0.6873,
+                0.149
+              ],
+              "frameUv": [
+                0.6874,
+                0.149
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "front-pier",
+              "world": [
+                -9.5706,
+                -3.1642,
+                -30.75
+              ],
+              "uv": [
+                0.8798,
+                2.1691
+              ],
+              "frameUv": [
+                0.8799,
+                2.1691
+              ],
+              "inFront": true,
+              "onCanvas": false
+            },
+            {
+              "name": "span",
+              "world": [
+                -6.588,
+                5.9216,
+                -53.631
+              ],
+              "uv": [
+                0.685,
+                0.8112
+              ],
+              "frameUv": [
+                0.6851,
+                0.8112
+              ],
+              "inFront": true,
+              "onCanvas": true
+            }
+          ]
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "what": "walk to (-6.5, -3) by W holds and Q/E turns",
+          "position": [
+            -6.4577,
+            1.6,
+            -3.0797
+          ],
+          "yaw": 64.503,
+          "pitch": 3.939,
+          "can_stand": true,
+          "moved_m": 7.154,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false
+        },
+        {
+          "step": 1,
+          "what": "walk to (-12.6, -7.6) by W holds and Q/E turns",
+          "position": [
+            -12.6931,
+            2.2453,
+            -7.6161
+          ],
+          "yaw": -116.991,
+          "pitch": 3.939,
+          "can_stand": true,
+          "moved_m": 7.711,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false
+        },
+        {
+          "step": 2,
+          "what": "walk to (-13.45, -9.4) by W holds and Q/E turns",
+          "position": [
+            -13.3706,
+            1.6576,
+            -9.3805
+          ],
+          "yaw": 21.006,
+          "pitch": 3.939,
+          "can_stand": true,
+          "moved_m": 1.89,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false
+        },
+        {
+          "step": 3,
+          "what": "walk to (-12, -17.9) by W holds and Q/E turns",
+          "position": [
+            -12.0415,
+            6.3526,
+            -17.7805
+          ],
+          "yaw": -8.991,
+          "pitch": 3.939,
+          "can_stand": true,
+          "moved_m": 8.504,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false
+        },
+        {
+          "step": 4,
+          "what": "walk to (-13.6, -18.5) by W holds and Q/E turns",
+          "position": [
+            -13.5036,
+            6.3869,
+            -18.4775
+          ],
+          "yaw": 64.512,
+          "pitch": 3.939,
+          "can_stand": true,
+          "moved_m": 1.62,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false
+        },
+        {
+          "step": 5,
+          "what": "face (-13.1, 9, -31.5) by mouse drag",
+          "position": [
+            -13.5036,
+            6.3891,
+            -18.4775
+          ],
+          "yaw": -1.775,
+          "pitch": 11.34,
+          "can_stand": true,
+          "moved_m": 0.0,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false
+        }
+      ],
+      "obstructions": [],
+      "walk_seconds_wall": 18.69,
+      "end_pose": {
+        "position": [
+          -13.5036,
+          6.3891,
+          -18.4775
+        ],
+        "yaw": -1.775,
+        "pitch": 11.34,
+        "fov": 38,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 4.7891,
+          "canStand": true
+        }
+      },
+      "straight_line_m": 22.886,
+      "path_length_m": 26.88,
+      "frames_raf": {
+        "frames": 1119,
+        "mean_ms": 16.7,
+        "fps": 59.9,
+        "p50_ms": 16.7,
+        "p95_ms": 16.8,
+        "p99_ms": 16.8,
+        "max_ms": 50.0,
+        "over_50ms": 0,
+        "over_100ms": 0
+      },
+      "frames_viewer": {
+        "frames": 2147,
+        "sampleSize": 240,
+        "fps": 59.5,
+        "intervalMs": {
+          "mean": 16.81,
+          "p50": 16.7,
+          "p95": 16.8,
+          "max": 50
+        },
+        "renderCpuMs": {
+          "mean": 3.27,
+          "p50": 3.3,
+          "p95": 3.9,
+          "max": 4.9
+        },
+        "longFrames": 0
+      },
+      "endpoint": {
+        "file": "route-2-bridge-head.jpg",
+        "pixels": [
+          1100,
+          832
+        ],
+        "bytes": 205695,
+        "source": "webgl canvas",
+        "overlays_in_image": false,
+        "aspect_error_vs_painting": 0.00024
+      },
+      "endpoint_landmarks": [
+        {
+          "name": "chimney",
+          "world": [
+            5.8303,
+            15.7496,
+            -72.4
+          ],
+          "uv": [
+            0.8508,
+            0.5404
+          ],
+          "frameUv": [
+            0.8509,
+            0.5404
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "boat",
+          "world": [
+            2.2249,
+            -2.3296,
+            -51.0865
+          ],
+          "uv": [
+            1.0259,
+            1.2115
+          ],
+          "frameUv": [
+            1.0261,
+            1.2115
+          ],
+          "inFront": true,
+          "onCanvas": false
+        },
+        {
+          "name": "pylon",
+          "world": [
+            -10.7033,
+            12.4797,
+            -31.5
+          ],
+          "uv": [
+            0.6873,
+            0.149
+          ],
+          "frameUv": [
+            0.6874,
+            0.149
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "front-pier",
+          "world": [
+            -9.5706,
+            -3.1642,
+            -30.75
+          ],
+          "uv": [
+            0.8798,
+            2.1691
+          ],
+          "frameUv": [
+            0.8799,
+            2.1691
+          ],
+          "inFront": true,
+          "onCanvas": false
+        },
+        {
+          "name": "span",
+          "world": [
+            -6.588,
+            5.9216,
+            -53.631
+          ],
+          "uv": [
+            0.685,
+            0.8112
+          ],
+          "frameUv": [
+            0.6851,
+            0.8112
+          ],
+          "inFront": true,
+          "onCanvas": true
+        }
+      ],
+      "end_region": {
+        "centre": [
+          -13.6,
+          -18.5
+        ],
+        "radius": 0.6,
+        "measured_xz": [
+          -13.5036,
+          -18.4775
+        ],
+        "distance_m": 0.099,
+        "inside": true
+      },
+      "video_window_s": [
+        18.22,
+        37.8
+      ]
+    }
+  ],
+  "reached": {
+    "min_travel_m": 0.3,
+    "min_endpoint_separation_m": 0.3,
+    "floors_note": "defaults are the upstream validator floors (0.3 m); small rooms are not asked for more",
+    "endpoint_gap_m": {
+      "route-1-strand/route-2-bridge-head": 9.27
+    }
+  },
+  "public_desktop": {
+    "label": "real public page, desktop Chrome, 1440x900 CSS, mouse and keyboard",
+    "url": "http://127.0.0.1:50010/?world=villeneuve-bridge",
+    "viewport": [
+      1440,
+      900
+    ],
+    "shots": {
+      "initial": {
+        "file": "public-desktop-initial.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 259621,
+        "source": "page screenshot",
+        "note": "Public page at load, before any input"
+      },
+      "walked": {
+        "file": "public-desktop-walked.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 235121,
+        "source": "page screenshot",
+        "note": "After real key holds W 900 ms and E 500 ms"
+      },
+      "compare": {
+        "file": "public-desktop-compare.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 169194,
+        "source": "page screenshot",
+        "note": "Compare dialog opened with the mouse"
+      },
+      "original": {
+        "file": "public-desktop-original.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 186305,
+        "source": "page screenshot",
+        "note": "Original inspector opened with the mouse"
+      },
+      "reset": {
+        "file": "public-desktop-reset.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 259688,
+        "source": "page screenshot",
+        "note": "After clicking Reset"
+      }
+    },
+    "review_api_absent_on_public_page": true,
+    "layout": {
+      "inner": [
+        1440,
+        900
+      ],
+      "document": [
+        1440,
+        900
+      ],
+      "hasTouchClass": false,
+      "pointerCoarse": false,
+      "title": "The Bridge at Villeneuve-la-Garenne"
+    },
+    "difference_from_initial": {
+      "walked": 28.48,
+      "reset": 0.03
+    },
+    "has_touch_class_after_mouse_use": false
+  },
+  "mobile": {
+    "label": {
+      "emulated": true,
+      "real_device": false,
+      "method": "Desktop chrome with Playwright device emulation: 390x844 CSS viewport, DPR 3, touch, mobile user agent (Pixel 7 string). Touch via CDP Input.dispatchTouchEvent."
+    },
+    "url": "http://127.0.0.1:50010/?world=villeneuve-bridge",
+    "shots": {
+      "initial": {
+        "file": "mobile-emulated-initial.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 304046,
+        "source": "page screenshot",
+        "note": "Public page at load, before any input"
+      },
+      "joystick": {
+        "file": "mobile-emulated-joystick.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 321075,
+        "source": "page screenshot",
+        "note": "After holding the touch pad at [-0.427, -0.735] of travel for 1372 ms"
+      },
+      "drag": {
+        "file": "mobile-emulated-drag.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 278893,
+        "source": "page screenshot",
+        "note": "After a one-finger touch drag of (-140, +0) CSS px on the stage"
+      },
+      "together": {
+        "file": "mobile-emulated-together.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 338094,
+        "source": "page screenshot",
+        "note": "Pad held with one finger while a second finger drags the opposite way"
+      },
+      "compare": {
+        "file": "mobile-emulated-compare.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 221813,
+        "source": "page screenshot",
+        "note": "Compare dialog opened by tapping Compare"
+      },
+      "original": {
+        "file": "mobile-emulated-original.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 332070,
+        "source": "page screenshot",
+        "note": "Original inspector opened by tapping the original thumbnail"
+      },
+      "reset": {
+        "file": "mobile-emulated-reset.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 304533,
+        "source": "page screenshot",
+        "note": "After tapping Reset"
+      }
+    },
+    "viewport": [
+      390,
+      844
+    ],
+    "device_scale_factor": 3,
+    "review_api_absent_on_public_page": true,
+    "layout": {
+      "inner": [
+        390,
+        844
+      ],
+      "document": [
+        390,
+        844
+      ],
+      "hasTouchClass": false,
+      "pointerCoarse": true,
+      "title": "The Bridge at Villeneuve-la-Garenne"
+    },
+    "control_boxes_css_before_touch": {
+      "joystick": {
+        "x": 14.390625,
+        "y": 725.609375,
+        "width": 104,
+        "height": 104
+      },
+      "compare_open": {
+        "x": 211.015625,
+        "y": 70.65625,
+        "width": 90.859375,
+        "height": 44
+      },
+      "reset": {
+        "x": 309.875,
+        "y": 70.65625,
+        "width": 68.125,
+        "height": 44
+      },
+      "original_open": {
+        "x": 239.40625,
+        "y": 686.78125,
+        "width": 132.59375,
+        "height": 100.21875
+      }
+    },
+    "stage_box_css": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844
+    },
+    "joystick_visible": true,
+    "has_touch_class": false,
+    "look_start_css": [
+      253.5,
+      337.6
+    ],
+    "joystick_box_css": {
+      "x": 14.390625,
+      "y": 725.609375,
+      "width": 104,
+      "height": 104
+    },
+    "touch_frames": {
+      "label": "desktop Chrome touch emulation (CDP touch events), not a real device",
+      "method": "passive touch listeners + requestAnimationFrame; only intervals with a contact down at both ends",
+      "frames_total": 580,
+      "sample_count": 337,
+      "active_seconds": 5.62,
+      "mean_fps": 60.0,
+      "mean_ms": 16.67,
+      "p50_ms": 16.7,
+      "p95_ms": 16.7
+    },
+    "two_touch_proof": {
+      "method": "passive touch + pointer listeners in the page; every animation frame stamped with the number of live contacts",
+      "max_contacts_whole_run": 2,
+      "pointerdowns_whole_run": 9,
+      "window": "together",
+      "frames_in_window": 144,
+      "frames_with_two_contacts": 142,
+      "max_contacts_in_window": 2,
+      "distinct_pointer_ids": [
+        4,
+        5
+      ],
+      "pointer_types": [
+        "touch"
+      ],
+      "pointer_targets": [
+        "joystick",
+        "stage-view"
+      ],
+      "genuine_two_touch": true
+    },
+    "difference_from_initial": {
+      "joystick": 12.24,
+      "drag": 23.2,
+      "together": 16.13,
+      "reset": 0.11
+    },
+    "difference_note": "Mean absolute grey difference (0-255) against the initial screenshot; raw numbers, not a pass/fail threshold.",
+    "video": {
+      "file": "mobile.mp4",
+      "start_s": 2.32,
+      "duration_s": 9.89,
+      "bytes": 498533,
+      "codec": "h264 (libx264 crf 27), no audio",
+      "source": "Playwright screencast recording (about 25 fps); use capture.json for frame timings",
+      "frame_check": {
+        "samples": 7,
+        "band_rows": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejected": false,
+        "status": "ok",
+        "times_s": [
+          0.79,
+          2.18,
+          3.57,
+          4.96,
+          6.35,
+          7.74,
+          9.13
+        ]
+      }
+    }
+  },
+  "mobile_readings": {
+    "label": "phone emulation on the diagnostic page; camera read after each real touch gesture",
+    "url": "http://127.0.0.1:50010/?world=villeneuve-bridge&review=1&joystick=1",
+    "stage_box_css": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844
+    },
+    "joystick_visible": true,
+    "has_touch_class": false,
+    "look_start_css": [
+      253.5,
+      337.6
+    ],
+    "joystick_box_css": {
+      "x": 14.390625,
+      "y": 725.609375,
+      "width": 104,
+      "height": 104
+    },
+    "two_touch_proof": {
+      "method": "passive touch + pointer listeners in the page; every animation frame stamped with the number of live contacts",
+      "max_contacts_whole_run": 2,
+      "pointerdowns_whole_run": 4,
+      "window": "together",
+      "frames_in_window": 222,
+      "frames_with_two_contacts": 218,
+      "max_contacts_in_window": 2,
+      "distinct_pointer_ids": [
+        4,
+        5
+      ],
+      "pointer_types": [
+        "touch"
+      ],
+      "pointer_targets": [
+        "joystick",
+        "stage-view"
+      ],
+      "genuine_two_touch": true
+    },
+    "poses": {
+      "start": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 3.939,
+        "fov": 89.131,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "joystick": {
+        "position": [
+          -1.7853,
+          1.6,
+          -3.0731
+        ],
+        "yaw": 0,
+        "pitch": 3.939,
+        "fov": 89.131,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "note": "After holding the touch pad at [-0.427, -0.735] of travel for 1372 ms"
+      },
+      "drag": {
+        "position": [
+          -1.7853,
+          1.6,
+          -3.0731
+        ],
+        "yaw": -50.4,
+        "pitch": 3.939,
+        "fov": 89.131,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "note": "After a one-finger touch drag of (-140, +0) CSS px on the stage"
+      },
+      "together": {
+        "position": [
+          -5.6989,
+          -0.2703,
+          -9.4393
+        ],
+        "yaw": -0.0,
+        "pitch": 3.939,
+        "fov": 89.131,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": -1.8716,
+          "canStand": true
+        },
+        "note": "Pad held with one finger while a second finger drags the opposite way"
+      }
+    },
+    "effects": {
+      "joystick_moved_m": 3.554,
+      "drag_turned_deg": 50.4,
+      "together_moved_m": 7.473,
+      "together_turned_deg": 50.4
+    },
+    "status": "done"
+  },
+  "finished": "2026-12-11T05:35:11+00:00",
+  "status": "complete",
+  "browser_errors": [],
+  "failures": [],
+  "files": [
+    "bridge-head-view.jpg",
+    "compare-front.jpg",
+    "dir-back.jpg",
+    "dir-front.jpg",
+    "dir-left.jpg",
+    "dir-right.jpg",
+    "dir-up.jpg",
+    "dir-zenith.jpg",
+    "manifest.skeleton.json",
+    "mobile-emulated-compare.jpg",
+    "mobile-emulated-drag.jpg",
+    "mobile-emulated-initial.jpg",
+    "mobile-emulated-joystick.jpg",
+    "mobile-emulated-original.jpg",
+    "mobile-emulated-reset.jpg",
+    "mobile-emulated-together.jpg",
+    "mobile.mp4",
+    "public-desktop-compare.jpg",
+    "public-desktop-initial.jpg",
+    "public-desktop-original.jpg",
+    "public-desktop-reset.jpg",
+    "public-desktop-walked.jpg",
+    "route-1-strand.jpg",
+    "route-2-bridge-head.jpg",
+    "strand-view.jpg",
+    "walks.mp4"
+  ],
+  "total_output_bytes": 11313107
+}

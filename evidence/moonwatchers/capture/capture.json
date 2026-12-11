@@ -1,0 +1,3667 @@
+{
+  "tool": "tools/capture/capture.py",
+  "warning": "Raw capture record. Nothing here is a visual judgment; inspect every image and video.",
+  "started": "2026-12-11T05:33:50+00:00",
+  "world": "moonwatchers",
+  "sky_mode": "outdoor",
+  "plan_file": "tools/capture/moonwatchers.json",
+  "plan_sha256": "7c9bb032a1d0f2b31e4edd66958910c2b98fb18746b7281715e42488dc03ebcb",
+  "painting": {
+    "original": "public/art/moonwatchers/original.jpg",
+    "size": [
+      1680,
+      1341
+    ],
+    "aspect": 1.2528,
+    "orientation": "landscape",
+    "source_json": "references/moonwatchers/source.json",
+    "mismatches": [],
+    "caption": "Caspar David Friedrich, Two Men Contemplating the Moon (ca. 1825–30). The Metropolitan Museum of Art, 2000.51."
+  },
+  "viewport": {
+    "size_spec": "long:1100",
+    "css": [
+      1100,
+      878
+    ],
+    "aspect": 1.25285,
+    "aspect_error_vs_painting": 4e-05
+  },
+  "served": {
+    "dist": "dist",
+    "url": "http://127.0.0.1:50201/",
+    "mode": "local-dist",
+    "index_sha256": "0354c65af21dfc0f2e229897f8329ded8e7702631e4d7b75be8e2a7c802314f4",
+    "note": "Local uncompressed static server (no gzip/brotli); GitHub Pages compresses text."
+  },
+  "urls": {
+    "public": "http://127.0.0.1:50201/?world=moonwatchers",
+    "diagnostic": "http://127.0.0.1:50201/?world=moonwatchers&review=1"
+  },
+  "git": {
+    "head": "588a723ef6eba093fc84290ee820394e35c27882",
+    "dirty_paths": 0,
+    "describe": "588a723"
+  },
+  "environment": {
+    "browser": "chrome",
+    "browser_version": "159.0.8154.58",
+    "headless": true,
+    "playwright": "1.65.3",
+    "python": "3.12.14",
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "chrome_flags": [
+      "--disable-background-timer-throttling",
+      "--disable-backgrounding-occluded-windows",
+      "--disable-renderer-backgrounding"
+    ],
+    "gpu": {
+      "vendor": "Google Inc. (Apple)",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+  },
+  "cold_load": {
+    "context": "fresh browser context (empty cache), desktop diagnostic page at the painting aspect",
+    "ready_seconds_wall": 1.79,
+    "viewer_load_ms": 1651,
+    "resource_timing_same_origin": {
+      "count": 20,
+      "transfer_bytes": 2589919,
+      "navigation": {
+        "transferSize": 8511,
+        "encodedBodySize": 8211,
+        "domContentLoadedMs": 32,
+        "loadMs": 38
+      },
+      "resources": [
+        {
+          "name": "http://127.0.0.1:50201/fonts/baskervville-latin-400.woff2",
+          "type": "link",
+          "transferSize": 19052,
+          "encodedBodySize": 18752,
+          "decodedBodySize": 18752,
+          "durationMs": 6
+        },
+        {
+          "name": "http://127.0.0.1:50201/assets/index-rWqio7of.js",
+          "type": "script",
+          "transferSize": 37412,
+          "encodedBodySize": 37112,
+          "decodedBodySize": 37112,
+          "durationMs": 6
+        },
+        {
+          "name": "http://127.0.0.1:50201/assets/index-YzDfVC29.css",
+          "type": "link",
+          "transferSize": 19691,
+          "encodedBodySize": 19391,
+          "decodedBodySize": 19391,
+          "durationMs": 6
+        },
+        {
+          "name": "http://127.0.0.1:50201/assets/viewer-5jZF9Vlg.js",
+          "type": "script",
+          "transferSize": 373170,
+          "encodedBodySize": 372870,
+          "decodedBodySize": 372870,
+          "durationMs": 4
+        },
+        {
+          "name": "http://127.0.0.1:50201/assets/three.core-QsMSBUp-.js",
+          "type": "script",
+          "transferSize": 235550,
+          "encodedBodySize": 235250,
+          "decodedBodySize": 235250,
+          "durationMs": 3
+        },
+        {
+          "name": "http://127.0.0.1:50201/art/paris/thumb.webp",
+          "type": "img",
+          "transferSize": 58860,
+          "encodedBodySize": 58560,
+          "decodedBodySize": 58560,
+          "durationMs": 2
+        },
+        {
+          "name": "http://127.0.0.1:50201/art/bedroom/thumb.webp",
+          "type": "img",
+          "transferSize": 97490,
+          "encodedBodySize": 97190,
+          "decodedBodySize": 97190,
+          "durationMs": 2
+        },
+        {
+          "name": "http://127.0.0.1:50201/art/vermeer/thumb.webp",
+          "type": "img",
+          "transferSize": 61006,
+          "encodedBodySize": 60706,
+          "decodedBodySize": 60706,
+          "durationMs": 3
+        },
+        {
+          "name": "http://127.0.0.1:50201/art/moonwatchers/thumb.webp",
+          "type": "img",
+          "transferSize": 42914,
+          "encodedBodySize": 42614,
+          "decodedBodySize": 42614,
+          "durationMs": 4
+        },
+        {
+          "name": "http://127.0.0.1:50201/art/moonwatchers/original.jpg",
+          "type": "img",
+          "transferSize": 816675,
+          "encodedBodySize": 816375,
+          "decodedBodySize": 816375,
+          "durationMs": 6
+        },
+        {
+          "name": "http://127.0.0.1:50201/assets/review-CEorfTRw.js",
+          "type": "script",
+          "transferSize": 813,
+          "encodedBodySize": 513,
+          "decodedBodySize": 513,
+          "durationMs": 4
+        },
+        {
+          "name": "http://127.0.0.1:50201/favicon.svg",
+          "type": "other",
+          "transferSize": 649,
+          "encodedBodySize": 349,
+          "decodedBodySize": 349,
+          "durationMs": 1
+        },
+        {
+          "name": "http://127.0.0.1:50201/assets/moonwatchers-DHohpxFC.js",
+          "type": "script",
+          "transferSize": 49006,
+          "encodedBodySize": 48706,
+          "decodedBodySize": 48706,
+          "durationMs": 1
+        },
+        {
+          "name": "http://127.0.0.1:50201/assets/atelier-DE2qWqQ2.js",
+          "type": "script",
+          "transferSize": 79548,
+          "encodedBodySize": 79248,
+          "decodedBodySize": 79248,
+          "durationMs": 1
+        },
+        {
+          "name": "http://127.0.0.1:50201/art/moonwatchers/surround.webp",
+          "type": "img",
+          "transferSize": 210560,
+          "encodedBodySize": 210260,
+          "decodedBodySize": 210260,
+          "durationMs": 4
+        },
+        {
+          "name": "http://127.0.0.1:50201/art/moonwatchers/right.webp",
+          "type": "img",
+          "transferSize": 72316,
+          "encodedBodySize": 72016,
+          "decodedBodySize": 72016,
+          "durationMs": 7
+        },
+        {
+          "name": "http://127.0.0.1:50201/art/moonwatchers/back.webp",
+          "type": "img",
+          "transferSize": 98174,
+          "encodedBodySize": 97874,
+          "decodedBodySize": 97874,
+          "durationMs": 7
+        },
+        {
+          "name": "http://127.0.0.1:50201/art/moonwatchers/left.webp",
+          "type": "img",
+          "transferSize": 97962,
+          "encodedBodySize": 97662,
+          "decodedBodySize": 97662,
+          "durationMs": 7
+        },
+        {
+          "name": "http://127.0.0.1:50201/art/moonwatchers/surround.webp",
+          "type": "img",
+          "transferSize": 210560,
+          "encodedBodySize": 210260,
+          "decodedBodySize": 210260,
+          "durationMs": 2
+        }
+      ]
+    },
+    "cross_origin_requests": [],
+    "server_bytes_total": 2583919,
+    "server_requests": [
+      {
+        "path": "/?world=moonwatchers&review=1",
+        "status": 200,
+        "bytes": 8211
+      },
+      {
+        "path": "/fonts/baskervville-latin-400.woff2",
+        "status": 200,
+        "bytes": 18752
+      },
+      {
+        "path": "/assets/index-YzDfVC29.css",
+        "status": 200,
+        "bytes": 19391
+      },
+      {
+        "path": "/assets/index-rWqio7of.js",
+        "status": 200,
+        "bytes": 37112
+      },
+      {
+        "path": "/art/paris/thumb.webp",
+        "status": 200,
+        "bytes": 58560
+      },
+      {
+        "path": "/art/bedroom/thumb.webp",
+        "status": 200,
+        "bytes": 97190
+      },
+      {
+        "path": "/assets/three.core-QsMSBUp-.js",
+        "status": 200,
+        "bytes": 235250
+      },
+      {
+        "path": "/art/vermeer/thumb.webp",
+        "status": 200,
+        "bytes": 60706
+      },
+      {
+        "path": "/assets/viewer-5jZF9Vlg.js",
+        "status": 200,
+        "bytes": 372870
+      },
+      {
+        "path": "/art/moonwatchers/thumb.webp",
+        "status": 200,
+        "bytes": 42614
+      },
+      {
+        "path": "/assets/review-CEorfTRw.js",
+        "status": 200,
+        "bytes": 513
+      },
+      {
+        "path": "/art/moonwatchers/original.jpg",
+        "status": 200,
+        "bytes": 816375
+      },
+      {
+        "path": "/favicon.svg",
+        "status": 200,
+        "bytes": 349
+      },
+      {
+        "path": "/assets/atelier-DE2qWqQ2.js",
+        "status": 200,
+        "bytes": 79248
+      },
+      {
+        "path": "/assets/moonwatchers-DHohpxFC.js",
+        "status": 200,
+        "bytes": 48706
+      },
+      {
+        "path": "/art/moonwatchers/surround.webp",
+        "status": 200,
+        "bytes": 210260
+      },
+      {
+        "path": "/art/moonwatchers/right.webp",
+        "status": 200,
+        "bytes": 72016
+      },
+      {
+        "path": "/art/moonwatchers/back.webp",
+        "status": 200,
+        "bytes": 97874
+      },
+      {
+        "path": "/art/moonwatchers/left.webp",
+        "status": 200,
+        "bytes": 97662
+      },
+      {
+        "path": "/art/moonwatchers/surround.webp",
+        "status": 200,
+        "bytes": 210260
+      }
+    ]
+  },
+  "identity": {
+    "checked": true,
+    "anchor_ids": [
+      "boulder",
+      "far-cap",
+      "moon",
+      "near-cap",
+      "oak-fork"
+    ],
+    "landmark_names": [
+      "boulder",
+      "far-cap",
+      "moon",
+      "near-cap",
+      "oak-fork"
+    ],
+    "shared": [
+      "boulder",
+      "far-cap",
+      "moon",
+      "near-cap",
+      "oak-fork"
+    ],
+    "start_aspect": 1.2527964205816555,
+    "start_aspect_vs_painting": -0.0
+  },
+  "page_overlays_diagnostic": [
+    {
+      "selector": ".hud",
+      "present": true,
+      "shown": true,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        1100,
+        878
+      ]
+    },
+    {
+      "selector": "#stage-status",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#stage-poster",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": ".stage-poster",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#source",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#joystick",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#controls-help",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#open-compare",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "[data-reset]",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "dialog[open]",
+      "present": false
+    }
+  ],
+  "clean_capture": {
+    "method": "WebGL canvas read in the same task as an in-place re-render (setLook with the pose just read, which rounds yaw/pitch to 0.001 degree); no screenshot of the page",
+    "why": "page overlays (HUD, pad, caption, original thumbnail) cannot appear in these images",
+    "viewport_css": [
+      1100,
+      878
+    ],
+    "device_pixel_ratio": 1
+  },
+  "start_reading": {
+    "status": "ready",
+    "error": null,
+    "position": [
+      0,
+      1.6,
+      0
+    ],
+    "yaw": 0,
+    "pitch": 3,
+    "fov": 44,
+    "eyeHeight": 1.6,
+    "ground": {
+      "y": 0,
+      "canStand": true
+    },
+    "jump": {
+      "grounded": true,
+      "offset": 0,
+      "velocity": 0,
+      "apex": 0.6,
+      "jumps": 0,
+      "headroom": null
+    },
+    "start": {
+      "position": [
+        0,
+        1.6,
+        0
+      ],
+      "yaw": 0,
+      "pitch": 3,
+      "fov": 44,
+      "aspect": 1.2527964205816555
+    },
+    "canvas": {
+      "cssWidth": 1100,
+      "cssHeight": 878,
+      "pixelWidth": 1100,
+      "pixelHeight": 878,
+      "pixelRatio": 1,
+      "aspect": 1.2528
+    },
+    "landmarks": [
+      {
+        "name": "moon",
+        "world": [
+          -1.6317,
+          3.4193,
+          -57.6
+        ],
+        "uv": [
+          0.472,
+          0.5257
+        ],
+        "frameUv": [
+          0.472,
+          0.5257
+        ],
+        "inFront": true,
+        "onCanvas": true
+      },
+      {
+        "name": "near-cap",
+        "world": [
+          -1.4362,
+          2.637,
+          -6.21
+        ],
+        "uv": [
+          0.2732,
+          0.3594
+        ],
+        "frameUv": [
+          0.2732,
+          0.3594
+        ],
+        "inFront": true,
+        "onCanvas": true
+      },
+      {
+        "name": "far-cap",
+        "world": [
+          -1.7873,
+          2.5701,
+          -6.42
+        ],
+        "uv": [
+          0.2268,
+          0.3788
+        ],
+        "frameUv": [
+          0.2268,
+          0.3788
+        ],
+        "inFront": true,
+        "onCanvas": true
+      },
+      {
+        "name": "oak-fork",
+        "world": [
+          1.6604,
+          2.7858,
+          -7.18
+        ],
+        "uv": [
+          0.7268,
+          0.3617
+        ],
+        "frameUv": [
+          0.7268,
+          0.3617
+        ],
+        "inFront": true,
+        "onCanvas": true
+      },
+      {
+        "name": "boulder",
+        "world": [
+          2.5446,
+          1.3857,
+          -8.02
+        ],
+        "uv": [
+          0.8143,
+          0.5981
+        ],
+        "frameUv": [
+          0.8143,
+          0.5981
+        ],
+        "inFront": true,
+        "onCanvas": true
+      }
+    ],
+    "renderer": {
+      "drawCalls": 132,
+      "trianglesDrawn": 783778,
+      "geometries": 52,
+      "textures": 15,
+      "programs": 15
+    },
+    "scene": {
+      "objects": 112,
+      "meshes": 75,
+      "instancedMeshes": 5,
+      "triangles": 556358,
+      "materials": 45,
+      "textures": 10,
+      "lights": {
+        "HemisphereLight": 1,
+        "DirectionalLight": 1
+      },
+      "shadowCastingLights": 1,
+      "shadowCastingMeshes": 58,
+      "fog": {
+        "type": "Fog",
+        "color": "#c8a08a",
+        "near": 40,
+        "far": 220
+      },
+      "background": "#c8a08a",
+      "bounds": {
+        "min": [
+          -60,
+          -57.2,
+          -60
+        ],
+        "max": [
+          60,
+          61.596,
+          60
+        ]
+      }
+    },
+    "frames": {
+      "frames": 51,
+      "sampleSize": 50,
+      "fps": 60,
+      "intervalMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.8,
+        "max": 33.3
+      },
+      "renderCpuMs": {
+        "mean": 0.96,
+        "p50": 0.5,
+        "p95": 1,
+        "max": 20.1
+      },
+      "longFrames": 0
+    },
+    "loadMs": 1651
+  },
+  "directions": {
+    "front": {
+      "file": "dir-front.jpg",
+      "pixels": [
+        1100,
+        878
+      ],
+      "bytes": 179338,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": 4e-05,
+      "requested": {
+        "yaw": 0,
+        "pitch": 3
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 3,
+        "fov": 44,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        1100,
+        878
+      ],
+      "renderer": {
+        "drawCalls": 132,
+        "trianglesDrawn": 783778,
+        "geometries": 52,
+        "textures": 15,
+        "programs": 15
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 3,
+        "fov": 44,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 3,
+          "fov": 44,
+          "aspect": 1.2527964205816555
+        },
+        "canvas": {
+          "cssWidth": 1100,
+          "cssHeight": 878,
+          "pixelWidth": 1100,
+          "pixelHeight": 878,
+          "pixelRatio": 1,
+          "aspect": 1.2528
+        },
+        "landmarks": [
+          {
+            "name": "moon",
+            "world": [
+              -1.6317,
+              3.4193,
+              -57.6
+            ],
+            "uv": [
+              0.472,
+              0.5257
+            ],
+            "frameUv": [
+              0.472,
+              0.5257
+            ],
+            "inFront": true,
+            "onCanvas": true
+          },
+          {
+            "name": "near-cap",
+            "world": [
+              -1.4362,
+              2.637,
+              -6.21
+            ],
+            "uv": [
+              0.2732,
+              0.3594
+            ],
+            "frameUv": [
+              0.2732,
+              0.3594
+            ],
+            "inFront": true,
+            "onCanvas": true
+          },
+          {
+            "name": "far-cap",
+            "world": [
+              -1.7873,
+              2.5701,
+              -6.42
+            ],
+            "uv": [
+              0.2268,
+              0.3788
+            ],
+            "frameUv": [
+              0.2268,
+              0.3788
+            ],
+            "inFront": true,
+            "onCanvas": true
+          },
+          {
+            "name": "oak-fork",
+            "world": [
+              1.6604,
+              2.7858,
+              -7.18
+            ],
+            "uv": [
+              0.7268,
+              0.3617
+            ],
+            "frameUv": [
+              0.7268,
+              0.3617
+            ],
+            "inFront": true,
+            "onCanvas": true
+          },
+          {
+            "name": "boulder",
+            "world": [
+              2.5446,
+              1.3857,
+              -8.02
+            ],
+            "uv": [
+              0.8143,
+              0.5981
+            ],
+            "frameUv": [
+              0.8143,
+              0.5981
+            ],
+            "inFront": true,
+            "onCanvas": true
+          }
+        ],
+        "renderer": {
+          "drawCalls": 132,
+          "trianglesDrawn": 783778,
+          "geometries": 52,
+          "textures": 15,
+          "programs": 15
+        },
+        "scene": {
+          "objects": 112,
+          "meshes": 75,
+          "instancedMeshes": 5,
+          "triangles": 556358,
+          "materials": 45,
+          "textures": 10,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 58,
+          "fog": {
+            "type": "Fog",
+            "color": "#c8a08a",
+            "near": 40,
+            "far": 220
+          },
+          "background": "#c8a08a",
+          "bounds": {
+            "min": [
+              -60,
+              -57.2,
+              -60
+            ],
+            "max": [
+              60,
+              61.596,
+              60
+            ]
+          }
+        },
+        "frames": {
+          "frames": 69,
+          "sampleSize": 68,
+          "fps": 60,
+          "intervalMs": {
+            "mean": 16.67,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 33.3
+          },
+          "renderCpuMs": {
+            "mean": 0.86,
+            "p50": 0.5,
+            "p95": 0.9,
+            "max": 20.1
+          },
+          "longFrames": 0
+        },
+        "loadMs": 1651
+      }
+    },
+    "left": {
+      "file": "dir-left.jpg",
+      "pixels": [
+        1100,
+        878
+      ],
+      "bytes": 156480,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": 4e-05,
+      "requested": {
+        "yaw": 90,
+        "pitch": 3
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 90,
+        "pitch": 3,
+        "fov": 44,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        1100,
+        878
+      ],
+      "renderer": {
+        "drawCalls": 77,
+        "trianglesDrawn": 688202,
+        "geometries": 52,
+        "textures": 15,
+        "programs": 15
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 90,
+        "pitch": 3,
+        "fov": 44,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 3,
+          "fov": 44,
+          "aspect": 1.2527964205816555
+        },
+        "canvas": {
+          "cssWidth": 1100,
+          "cssHeight": 878,
+          "pixelWidth": 1100,
+          "pixelHeight": 878,
+          "pixelRatio": 1,
+          "aspect": 1.2528
+        },
+        "landmarks": [
+          {
+            "name": "moon",
+            "world": [
+              -1.6317,
+              3.4193,
+              -57.6
+            ],
+            "uv": [
+              33.4888,
+              -0.7423
+            ],
+            "frameUv": [
+              33.4902,
+              -0.7423
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "near-cap",
+            "world": [
+              -1.4362,
+              2.637,
+              -6.21
+            ],
+            "uv": [
+              4.621,
+              -0.2985
+            ],
+            "frameUv": [
+              4.6212,
+              -0.2985
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "far-cap",
+            "world": [
+              -1.7873,
+              2.5701,
+              -6.42
+            ],
+            "uv": [
+              3.9548,
+              -0.0901
+            ],
+            "frameUv": [
+              3.9549,
+              -0.0901
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "oak-fork",
+            "world": [
+              1.6604,
+              2.7858,
+              -7.18
+            ],
+            "uv": [
+              -3.9437,
+              1.4856
+            ],
+            "frameUv": [
+              -3.9438,
+              1.4856
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "boulder",
+            "world": [
+              2.5446,
+              1.3857,
+              -8.02
+            ],
+            "uv": [
+              -2.6039,
+              0.4608
+            ],
+            "frameUv": [
+              -2.604,
+              0.4608
+            ],
+            "inFront": false,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 77,
+          "trianglesDrawn": 688202,
+          "geometries": 52,
+          "textures": 15,
+          "programs": 15
+        },
+        "scene": {
+          "objects": 112,
+          "meshes": 75,
+          "instancedMeshes": 5,
+          "triangles": 556358,
+          "materials": 45,
+          "textures": 10,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 58,
+          "fog": {
+            "type": "Fog",
+            "color": "#c8a08a",
+            "near": 40,
+            "far": 220
+          },
+          "background": "#c8a08a",
+          "bounds": {
+            "min": [
+              -60,
+              -57.2,
+              -60
+            ],
+            "max": [
+              60,
+              61.596,
+              60
+            ]
+          }
+        },
+        "frames": {
+          "frames": 94,
+          "sampleSize": 93,
+          "fps": 58.8,
+          "intervalMs": {
+            "mean": 17.02,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 50
+          },
+          "renderCpuMs": {
+            "mean": 0.76,
+            "p50": 0.5,
+            "p95": 0.9,
+            "max": 20.1
+          },
+          "longFrames": 0
+        },
+        "loadMs": 1651
+      }
+    },
+    "right": {
+      "file": "dir-right.jpg",
+      "pixels": [
+        1100,
+        878
+      ],
+      "bytes": 186209,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": 4e-05,
+      "requested": {
+        "yaw": -90,
+        "pitch": 3
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": -90,
+        "pitch": 3,
+        "fov": 44,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        1100,
+        878
+      ],
+      "renderer": {
+        "drawCalls": 79,
+        "trianglesDrawn": 717162,
+        "geometries": 52,
+        "textures": 15,
+        "programs": 15
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": -90,
+        "pitch": 3,
+        "fov": 44,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 3,
+          "fov": 44,
+          "aspect": 1.2527964205816555
+        },
+        "canvas": {
+          "cssWidth": 1100,
+          "cssHeight": 878,
+          "pixelWidth": 1100,
+          "pixelHeight": 878,
+          "pixelRatio": 1,
+          "aspect": 1.2528
+        },
+        "landmarks": [
+          {
+            "name": "moon",
+            "world": [
+              -1.6317,
+              3.4193,
+              -57.6
+            ],
+            "uv": [
+              37.5832,
+              2.0343
+            ],
+            "frameUv": [
+              37.5847,
+              2.0343
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "near-cap",
+            "world": [
+              -1.4362,
+              2.637,
+              -6.21
+            ],
+            "uv": [
+              4.9451,
+              1.4961
+            ],
+            "frameUv": [
+              4.9453,
+              1.4961
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "far-cap",
+            "world": [
+              -1.7873,
+              2.5701,
+              -6.42
+            ],
+            "uv": [
+              4.1571,
+              1.2581
+            ],
+            "frameUv": [
+              4.1573,
+              1.2581
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "oak-fork",
+            "world": [
+              1.6604,
+              2.7858,
+              -7.18
+            ],
+            "uv": [
+              -3.623,
+              -0.2894
+            ],
+            "frameUv": [
+              -3.6232,
+              -0.2894
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "boulder",
+            "world": [
+              2.5446,
+              1.3857,
+              -8.02
+            ],
+            "uv": [
+              -2.6314,
+              0.6698
+            ],
+            "frameUv": [
+              -2.6315,
+              0.6698
+            ],
+            "inFront": true,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 79,
+          "trianglesDrawn": 717162,
+          "geometries": 52,
+          "textures": 15,
+          "programs": 15
+        },
+        "scene": {
+          "objects": 112,
+          "meshes": 75,
+          "instancedMeshes": 5,
+          "triangles": 556358,
+          "materials": 45,
+          "textures": 10,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 58,
+          "fog": {
+            "type": "Fog",
+            "color": "#c8a08a",
+            "near": 40,
+            "far": 220
+          },
+          "background": "#c8a08a",
+          "bounds": {
+            "min": [
+              -60,
+              -57.2,
+              -60
+            ],
+            "max": [
+              60,
+              61.596,
+              60
+            ]
+          }
+        },
+        "frames": {
+          "frames": 118,
+          "sampleSize": 117,
+          "fps": 58.5,
+          "intervalMs": {
+            "mean": 17.09,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 50
+          },
+          "renderCpuMs": {
+            "mean": 0.69,
+            "p50": 0.5,
+            "p95": 0.8,
+            "max": 20.1
+          },
+          "longFrames": 0
+        },
+        "loadMs": 1651
+      }
+    },
+    "back": {
+      "file": "dir-back.jpg",
+      "pixels": [
+        1100,
+        878
+      ],
+      "bytes": 159436,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": 4e-05,
+      "requested": {
+        "yaw": 180,
+        "pitch": 3
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 180,
+        "pitch": 3,
+        "fov": 44,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        1100,
+        878
+      ],
+      "renderer": {
+        "drawCalls": 78,
+        "trianglesDrawn": 698756,
+        "geometries": 53,
+        "textures": 15,
+        "programs": 15
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 180,
+        "pitch": 3,
+        "fov": 44,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 3,
+          "fov": 44,
+          "aspect": 1.2527964205816555
+        },
+        "canvas": {
+          "cssWidth": 1100,
+          "cssHeight": 878,
+          "pixelWidth": 1100,
+          "pixelHeight": 878,
+          "pixelRatio": 1,
+          "aspect": 1.2528
+        },
+        "landmarks": [
+          {
+            "name": "moon",
+            "world": [
+              -1.6317,
+              3.4193,
+              -57.6
+            ],
+            "uv": [
+              0.4719,
+              0.6041
+            ],
+            "frameUv": [
+              0.4719,
+              0.6041
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "near-cap",
+            "world": [
+              -1.4362,
+              2.637,
+              -6.21
+            ],
+            "uv": [
+              0.2692,
+              0.7739
+            ],
+            "frameUv": [
+              0.2692,
+              0.7739
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "far-cap",
+            "world": [
+              -1.7873,
+              2.5701,
+              -6.42
+            ],
+            "uv": [
+              0.2224,
+              0.7539
+            ],
+            "frameUv": [
+              0.2224,
+              0.7539
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "oak-fork",
+            "world": [
+              1.6604,
+              2.7858,
+              -7.18
+            ],
+            "uv": [
+              0.7307,
+              0.7716
+            ],
+            "frameUv": [
+              0.7307,
+              0.7716
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "boulder",
+            "world": [
+              2.5446,
+              1.3857,
+              -8.02
+            ],
+            "uv": [
+              0.8134,
+              0.5317
+            ],
+            "frameUv": [
+              0.8134,
+              0.5317
+            ],
+            "inFront": false,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 78,
+          "trianglesDrawn": 698756,
+          "geometries": 53,
+          "textures": 15,
+          "programs": 15
+        },
+        "scene": {
+          "objects": 112,
+          "meshes": 75,
+          "instancedMeshes": 5,
+          "triangles": 556358,
+          "materials": 45,
+          "textures": 10,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 58,
+          "fog": {
+            "type": "Fog",
+            "color": "#c8a08a",
+            "near": 40,
+            "far": 220
+          },
+          "background": "#c8a08a",
+          "bounds": {
+            "min": [
+              -60,
+              -57.2,
+              -60
+            ],
+            "max": [
+              60,
+              61.596,
+              60
+            ]
+          }
+        },
+        "frames": {
+          "frames": 142,
+          "sampleSize": 141,
+          "fps": 58.3,
+          "intervalMs": {
+            "mean": 17.14,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 50
+          },
+          "renderCpuMs": {
+            "mean": 0.65,
+            "p50": 0.5,
+            "p95": 0.8,
+            "max": 20.1
+          },
+          "longFrames": 0
+        },
+        "loadMs": 1651
+      }
+    },
+    "up": {
+      "file": "dir-up.jpg",
+      "pixels": [
+        1100,
+        878
+      ],
+      "bytes": 71744,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": 4e-05,
+      "requested": {
+        "yaw": 0,
+        "pitch": 62
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 62,
+        "fov": 44,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        1100,
+        878
+      ],
+      "renderer": {
+        "drawCalls": 82,
+        "trianglesDrawn": 739684,
+        "geometries": 53,
+        "textures": 15,
+        "programs": 15
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 62,
+        "fov": 44,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 3,
+          "fov": 44,
+          "aspect": 1.2527964205816555
+        },
+        "canvas": {
+          "cssWidth": 1100,
+          "cssHeight": 878,
+          "pixelWidth": 1100,
+          "pixelHeight": 878,
+          "pixelRatio": 1,
+          "aspect": 1.2528
+        },
+        "landmarks": [
+          {
+            "name": "moon",
+            "world": [
+              -1.6317,
+              3.4193,
+              -57.6
+            ],
+            "uv": [
+              0.4437,
+              2.6601
+            ],
+            "frameUv": [
+              0.4437,
+              2.6601
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "near-cap",
+            "world": [
+              -1.4362,
+              2.637,
+              -6.21
+            ],
+            "uv": [
+              0.1297,
+              2.114
+            ],
+            "frameUv": [
+              0.1297,
+              2.114
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "far-cap",
+            "world": [
+              -1.7873,
+              2.5701,
+              -6.42
+            ],
+            "uv": [
+              0.0439,
+              2.1668
+            ],
+            "frameUv": [
+              0.0439,
+              2.1668
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "oak-fork",
+            "world": [
+              1.6604,
+              2.7858,
+              -7.18
+            ],
+            "uv": [
+              0.8712,
+              2.1199
+            ],
+            "frameUv": [
+              0.8713,
+              2.1199
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "boulder",
+            "world": [
+              2.5446,
+              1.3857,
+              -8.02
+            ],
+            "uv": [
+              1.2029,
+              2.9854
+            ],
+            "frameUv": [
+              1.2029,
+              2.9854
+            ],
+            "inFront": true,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 82,
+          "trianglesDrawn": 739684,
+          "geometries": 53,
+          "textures": 15,
+          "programs": 15
+        },
+        "scene": {
+          "objects": 112,
+          "meshes": 75,
+          "instancedMeshes": 5,
+          "triangles": 556358,
+          "materials": 45,
+          "textures": 10,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 58,
+          "fog": {
+            "type": "Fog",
+            "color": "#c8a08a",
+            "near": 40,
+            "far": 220
+          },
+          "background": "#c8a08a",
+          "bounds": {
+            "min": [
+              -60,
+              -57.2,
+              -60
+            ],
+            "max": [
+              60,
+              61.596,
+              60
+            ]
+          }
+        },
+        "frames": {
+          "frames": 169,
+          "sampleSize": 168,
+          "fps": 58.3,
+          "intervalMs": {
+            "mean": 17.16,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 50
+          },
+          "renderCpuMs": {
+            "mean": 0.62,
+            "p50": 0.5,
+            "p95": 0.8,
+            "max": 20.1
+          },
+          "longFrames": 0
+        },
+        "loadMs": 1651
+      }
+    },
+    "zenith": {
+      "file": "dir-zenith.jpg",
+      "pixels": [
+        1100,
+        878
+      ],
+      "bytes": 11429,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": 4e-05,
+      "requested": {
+        "yaw": 0,
+        "pitch": 84
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 84,
+        "fov": 44,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        1100,
+        878
+      ],
+      "renderer": {
+        "drawCalls": 81,
+        "trianglesDrawn": 721876,
+        "geometries": 53,
+        "textures": 15,
+        "programs": 15
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 84,
+        "fov": 44,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 3,
+          "fov": 44,
+          "aspect": 1.2527964205816555
+        },
+        "canvas": {
+          "cssWidth": 1100,
+          "cssHeight": 878,
+          "pixelWidth": 1100,
+          "pixelHeight": 878,
+          "pixelRatio": 1,
+          "aspect": 1.2528
+        },
+        "landmarks": [
+          {
+            "name": "moon",
+            "world": [
+              -1.6317,
+              3.4193,
+              -57.6
+            ],
+            "uv": [
+              0.2942,
+              9.5237
+            ],
+            "frameUv": [
+              0.2941,
+              9.5237
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "near-cap",
+            "world": [
+              -1.4362,
+              2.637,
+              -6.21
+            ],
+            "uv": [
+              -0.3442,
+              4.9684
+            ],
+            "frameUv": [
+              -0.3443,
+              4.9684
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "far-cap",
+            "world": [
+              -1.7873,
+              2.5701,
+              -6.42
+            ],
+            "uv": [
+              -0.5792,
+              5.2536
+            ],
+            "frameUv": [
+              -0.5793,
+              5.2536
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "oak-fork",
+            "world": [
+              1.6604,
+              2.7858,
+              -7.18
+            ],
+            "uv": [
+              1.3499,
+              4.9996
+            ],
+            "frameUv": [
+              1.3499,
+              4.9996
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "boulder",
+            "world": [
+              2.5446,
+              1.3857,
+              -8.02
+            ],
+            "uv": [
+              4.5203,
+              16.3324
+            ],
+            "frameUv": [
+              4.5205,
+              16.3324
+            ],
+            "inFront": true,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 81,
+          "trianglesDrawn": 721876,
+          "geometries": 53,
+          "textures": 15,
+          "programs": 15
+        },
+        "scene": {
+          "objects": 112,
+          "meshes": 75,
+          "instancedMeshes": 5,
+          "triangles": 556358,
+          "materials": 45,
+          "textures": 10,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 58,
+          "fog": {
+            "type": "Fog",
+            "color": "#c8a08a",
+            "near": 40,
+            "far": 220
+          },
+          "background": "#c8a08a",
+          "bounds": {
+            "min": [
+              -60,
+              -57.2,
+              -60
+            ],
+            "max": [
+              60,
+              61.596,
+              60
+            ]
+          }
+        },
+        "frames": {
+          "frames": 192,
+          "sampleSize": 191,
+          "fps": 58.5,
+          "intervalMs": {
+            "mean": 17.1,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 50
+          },
+          "renderCpuMs": {
+            "mean": 0.61,
+            "p50": 0.5,
+            "p95": 0.7,
+            "max": 20.1
+          },
+          "longFrames": 0
+        },
+        "loadMs": 1651
+      }
+    }
+  },
+  "reset_after_directions": {
+    "pose": {
+      "position": [
+        0,
+        1.6,
+        0
+      ],
+      "yaw": 0,
+      "pitch": 3,
+      "fov": 44,
+      "eyeHeight": 1.6,
+      "ground": {
+        "y": 0,
+        "canStand": true
+      }
+    },
+    "position_delta_m": 0.0,
+    "yaw_delta_deg": 0,
+    "pitch_delta_deg": 0
+  },
+  "projection_front": {
+    "anchors_file": "references/moonwatchers/anchors.json",
+    "painting_size": [
+      1680,
+      1341
+    ],
+    "camera": {
+      "position": [
+        0,
+        1.6,
+        0
+      ],
+      "target": [
+        0.0,
+        1.6523359562429438,
+        -0.9986295347545738
+      ],
+      "fov": 44,
+      "aspect": 1.2528
+    },
+    "landmarks": [
+      {
+        "id": "moon",
+        "world": [
+          -1.6317,
+          3.4193,
+          -57.6
+        ],
+        "viewer_uv": [
+          0.472,
+          0.5257
+        ],
+        "viewer_frame_uv": [
+          0.472,
+          0.5257
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.472024,
+          0.525727
+        ],
+        "source_pixel": [
+          793,
+          705
+        ],
+        "frame_error_uv": 4e-05,
+        "frame_error_painting_px": 0.1,
+        "upstream_canvas_uv": [
+          0.47202,
+          0.52573
+        ],
+        "upstream_vs_viewer_uv": 4e-05
+      },
+      {
+        "id": "near-cap",
+        "world": [
+          -1.4362,
+          2.637,
+          -6.21
+        ],
+        "viewer_uv": [
+          0.2732,
+          0.3594
+        ],
+        "viewer_frame_uv": [
+          0.2732,
+          0.3594
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.273214,
+          0.359433
+        ],
+        "source_pixel": [
+          459,
+          482
+        ],
+        "frame_error_uv": 4e-05,
+        "frame_error_painting_px": 0.1,
+        "upstream_canvas_uv": [
+          0.27322,
+          0.35943
+        ],
+        "upstream_vs_viewer_uv": 3e-05
+      },
+      {
+        "id": "far-cap",
+        "world": [
+          -1.7873,
+          2.5701,
+          -6.42
+        ],
+        "viewer_uv": [
+          0.2268,
+          0.3788
+        ],
+        "viewer_frame_uv": [
+          0.2268,
+          0.3788
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.226786,
+          0.378822
+        ],
+        "source_pixel": [
+          381,
+          508
+        ],
+        "frame_error_uv": 3e-05,
+        "frame_error_painting_px": 0.0,
+        "upstream_canvas_uv": [
+          0.22678,
+          0.37882
+        ],
+        "upstream_vs_viewer_uv": 3e-05
+      },
+      {
+        "id": "oak-fork",
+        "world": [
+          1.6604,
+          2.7858,
+          -7.18
+        ],
+        "viewer_uv": [
+          0.7268,
+          0.3617
+        ],
+        "viewer_frame_uv": [
+          0.7268,
+          0.3617
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.726786,
+          0.36167
+        ],
+        "source_pixel": [
+          1221,
+          485
+        ],
+        "frame_error_uv": 3e-05,
+        "frame_error_painting_px": 0.0,
+        "upstream_canvas_uv": [
+          0.72679,
+          0.36167
+        ],
+        "upstream_vs_viewer_uv": 3e-05
+      },
+      {
+        "id": "boulder",
+        "world": [
+          2.5446,
+          1.3857,
+          -8.02
+        ],
+        "viewer_uv": [
+          0.8143,
+          0.5981
+        ],
+        "viewer_frame_uv": [
+          0.8143,
+          0.5981
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.814286,
+          0.598061
+        ],
+        "source_pixel": [
+          1368,
+          802
+        ],
+        "frame_error_uv": 4e-05,
+        "frame_error_painting_px": 0.1,
+        "upstream_canvas_uv": [
+          0.81429,
+          0.59806
+        ],
+        "upstream_vs_viewer_uv": 4e-05
+      }
+    ],
+    "anchors_without_world_landmark": [],
+    "note": "frame_error compares frameUv (start.aspect frame) with the measured painting uv. Numbers only; composition is judged by looking at compare-front.jpg."
+  },
+  "frames_directions_viewer": {
+    "frames": 199,
+    "sampleSize": 198,
+    "fps": 58.5,
+    "intervalMs": {
+      "mean": 17.09,
+      "p50": 16.7,
+      "p95": 16.8,
+      "max": 50
+    },
+    "renderCpuMs": {
+      "mean": 0.62,
+      "p50": 0.5,
+      "p95": 0.8,
+      "max": 20.1
+    },
+    "longFrames": 0
+  },
+  "compare_front": {
+    "file": "/private/tmp/painting-worlds-six/releases/588a723ef6/captures/moonwatchers/capture/compare-front.jpg",
+    "size": [
+      2256,
+      944
+    ],
+    "original_aspect": 1.2528,
+    "render_aspect": 1.25285,
+    "original_caption": "Caspar David Friedrich, Two Men Contemplating the Moon (ca. 1825–30). The Metropolitan Museum of Art, 2000.51."
+  },
+  "walk_video": {
+    "file": "walks.mp4",
+    "start_s": 2.75,
+    "duration_s": 13.92,
+    "bytes": 2180054,
+    "codec": "h264 (libx264 crf 27), no audio",
+    "source": "Playwright screencast recording (about 25 fps); use capture.json for frame timings",
+    "frame_check": {
+      "samples": 7,
+      "band_rows": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rejected": false,
+      "status": "ok",
+      "times_s": [
+        1.11,
+        3.06,
+        5.01,
+        6.96,
+        8.91,
+        10.86,
+        12.81
+      ]
+    }
+  },
+  "routes": [
+    {
+      "id": "route-1",
+      "purpose": "Walk up the path toward the outlook, climbing half a metre, and stop three metres behind the two men, close enough to read the cloak folds, the beret and the stick. The view keeps the painter's sight line: the men on the left, the oak on the right, and the one crescent in the open dusk sky between them, over the fir valley.",
+      "steps": [
+        {
+          "walk_to": [
+            0.1,
+            -1.6
+          ]
+        },
+        {
+          "walk_to": [
+            -0.1,
+            -2.6
+          ]
+        },
+        {
+          "walk_to": [
+            -0.45,
+            -3.3
+          ]
+        },
+        {
+          "face_toward": [
+            -0.75,
+            2.45,
+            -7.4
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "route-1-view"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "input": "Real input from moonwatchers.json: R reset, then walk to (0.1, -1.6) by W holds and Q/E turns; walk to (-0.1, -2.6) by W holds and Q/E turns; walk to (-0.45, -3.3) by W holds and Q/E turns; face (-0.75, 2.45, -7.4) by mouse drag; stop 500 ms; snapshot route-1-view; stop 300 ms",
+      "start_pose": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 3,
+        "fov": 44,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "snapshots": [
+        {
+          "file": "route-1-view.jpg",
+          "pixels": [
+            1100,
+            878
+          ],
+          "bytes": 164110,
+          "source": "webgl canvas",
+          "overlays_in_image": false,
+          "aspect_error_vs_painting": 4e-05,
+          "pose": {
+            "position": [
+              -0.45,
+              2.1445,
+              -3.3438
+            ],
+            "yaw": 4.23,
+            "pitch": 4.507,
+            "fov": 44,
+            "eyeHeight": 1.6,
+            "ground": {
+              "y": 0.5445,
+              "canStand": true
+            }
+          },
+          "landmarks": [
+            {
+              "name": "moon",
+              "world": [
+                -1.6317,
+                3.4193,
+                -57.6
+              ],
+              "uv": [
+                0.5515,
+                0.5683
+              ],
+              "frameUv": [
+                0.5515,
+                0.5683
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "near-cap",
+              "world": [
+                -1.4362,
+                2.637,
+                -6.21
+              ],
+              "uv": [
+                0.2424,
+                0.3911
+              ],
+              "frameUv": [
+                0.2424,
+                0.3911
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "far-cap",
+              "world": [
+                -1.7873,
+                2.5701,
+                -6.42
+              ],
+              "uv": [
+                0.1573,
+                0.4319
+              ],
+              "frameUv": [
+                0.1573,
+                0.4319
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "oak-fork",
+              "world": [
+                1.6604,
+                2.7858,
+                -7.18
+              ],
+              "uv": [
+                1.1358,
+                0.3829
+              ],
+              "frameUv": [
+                1.1359,
+                0.3829
+              ],
+              "inFront": true,
+              "onCanvas": false
+            },
+            {
+              "name": "boulder",
+              "world": [
+                2.5446,
+                1.3857,
+                -8.02
+              ],
+              "uv": [
+                1.2531,
+                0.8131
+              ],
+              "frameUv": [
+                1.2532,
+                0.8131
+              ],
+              "inFront": true,
+              "onCanvas": false
+            }
+          ]
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "what": "walk to (0.1, -1.6) by W holds and Q/E turns",
+          "position": [
+            0,
+            1.778,
+            -1.6197
+          ],
+          "yaw": 0,
+          "pitch": 3,
+          "can_stand": true,
+          "moved_m": 1.62,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false
+        },
+        {
+          "step": 1,
+          "what": "walk to (-0.1, -2.6) by W holds and Q/E turns",
+          "position": [
+            0,
+            1.9862,
+            -2.5645
+          ],
+          "yaw": 0,
+          "pitch": 3,
+          "can_stand": true,
+          "moved_m": 0.945,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false
+        },
+        {
+          "step": 2,
+          "what": "walk to (-0.45, -3.3) by W holds and Q/E turns",
+          "position": [
+            -0.45,
+            2.1254,
+            -3.3438
+          ],
+          "yaw": 30.006,
+          "pitch": 3,
+          "can_stand": true,
+          "moved_m": 0.9,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false
+        },
+        {
+          "step": 3,
+          "what": "face (-0.75, 2.45, -7.4) by mouse drag",
+          "position": [
+            -0.45,
+            2.1445,
+            -3.3438
+          ],
+          "yaw": 4.23,
+          "pitch": 4.507,
+          "can_stand": true,
+          "moved_m": 0.0,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false
+        }
+      ],
+      "obstructions": [],
+      "walk_seconds_wall": 3.19,
+      "end_pose": {
+        "position": [
+          -0.45,
+          2.1445,
+          -3.3438
+        ],
+        "yaw": 4.23,
+        "pitch": 4.507,
+        "fov": 44,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0.5445,
+          "canStand": true
+        }
+      },
+      "straight_line_m": 3.374,
+      "path_length_m": 3.464,
+      "frames_raf": {
+        "frames": 191,
+        "mean_ms": 16.84,
+        "fps": 59.4,
+        "p50_ms": 16.7,
+        "p95_ms": 16.7,
+        "p99_ms": 16.8,
+        "max_ms": 50,
+        "over_50ms": 0,
+        "over_100ms": 0
+      },
+      "frames_viewer": {
+        "frames": 284,
+        "sampleSize": 240,
+        "fps": 59.5,
+        "intervalMs": {
+          "mean": 16.81,
+          "p50": 16.7,
+          "p95": 16.8,
+          "max": 50
+        },
+        "renderCpuMs": {
+          "mean": 0.67,
+          "p50": 0.6,
+          "p95": 0.9,
+          "max": 1.2
+        },
+        "longFrames": 0
+      },
+      "endpoint": {
+        "file": "route-1.jpg",
+        "pixels": [
+          1100,
+          878
+        ],
+        "bytes": 164086,
+        "source": "webgl canvas",
+        "overlays_in_image": false,
+        "aspect_error_vs_painting": 4e-05
+      },
+      "endpoint_landmarks": [
+        {
+          "name": "moon",
+          "world": [
+            -1.6317,
+            3.4193,
+            -57.6
+          ],
+          "uv": [
+            0.5515,
+            0.5683
+          ],
+          "frameUv": [
+            0.5515,
+            0.5683
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "near-cap",
+          "world": [
+            -1.4362,
+            2.637,
+            -6.21
+          ],
+          "uv": [
+            0.2424,
+            0.3911
+          ],
+          "frameUv": [
+            0.2424,
+            0.3911
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "far-cap",
+          "world": [
+            -1.7873,
+            2.5701,
+            -6.42
+          ],
+          "uv": [
+            0.1573,
+            0.4319
+          ],
+          "frameUv": [
+            0.1573,
+            0.4319
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "oak-fork",
+          "world": [
+            1.6604,
+            2.7858,
+            -7.18
+          ],
+          "uv": [
+            1.1358,
+            0.3829
+          ],
+          "frameUv": [
+            1.1359,
+            0.3829
+          ],
+          "inFront": true,
+          "onCanvas": false
+        },
+        {
+          "name": "boulder",
+          "world": [
+            2.5446,
+            1.3857,
+            -8.02
+          ],
+          "uv": [
+            1.2531,
+            0.8131
+          ],
+          "frameUv": [
+            1.2532,
+            0.8131
+          ],
+          "inFront": true,
+          "onCanvas": false
+        }
+      ],
+      "end_region": {
+        "centre": [
+          -0.45,
+          -3.3
+        ],
+        "radius": 0.6,
+        "measured_xz": [
+          -0.45,
+          -3.3438
+        ],
+        "distance_m": 0.044,
+        "inside": true
+      },
+      "video_window_s": [
+        3.05,
+        7.12
+      ]
+    },
+    {
+      "id": "route-2",
+      "purpose": "Leave the path to the left, follow the lateral trail under the spruces over the root and round the mound, and climb 2.1 m onto the granite ledge above it. From there look back down across the two men, now seen from their left side with their faces, to the oak leaning out over the drop.",
+      "steps": [
+        {
+          "walk_to": [
+            -1.8,
+            0.6
+          ]
+        },
+        {
+          "walk_to": [
+            -4.2,
+            -0.6
+          ]
+        },
+        {
+          "walk_to": [
+            -5.8,
+            -2.6
+          ]
+        },
+        {
+          "walk_to": [
+            -5.5,
+            -5.2
+          ]
+        },
+        {
+          "face_toward": [
+            -0.9,
+            2.5,
+            -6.6
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "route-2-view"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "input": "Real input from moonwatchers.json: R reset, then walk to (-1.8, 0.6) by W holds and Q/E turns; walk to (-4.2, -0.6) by W holds and Q/E turns; walk to (-5.8, -2.6) by W holds and Q/E turns; walk to (-5.5, -5.2) by W holds and Q/E turns; face (-0.9, 2.5, -6.6) by mouse drag; stop 500 ms; snapshot route-2-view; stop 300 ms",
+      "start_pose": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 3,
+        "fov": 44,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "snapshots": [
+        {
+          "file": "route-2-view.jpg",
+          "pixels": [
+            1100,
+            878
+          ],
+          "bytes": 175173,
+          "source": "webgl canvas",
+          "overlays_in_image": false,
+          "aspect_error_vs_painting": 4e-05,
+          "pose": {
+            "position": [
+              -5.5364,
+              3.653,
+              -5.1474
+            ],
+            "yaw": -72.604,
+            "pitch": -13.147,
+            "fov": 44,
+            "eyeHeight": 1.6,
+            "ground": {
+              "y": 2.053,
+              "canStand": true
+            }
+          },
+          "landmarks": [
+            {
+              "name": "moon",
+              "world": [
+                -1.6317,
+                3.4193,
+                -57.6
+              ],
+              "uv": [
+                -2.0479,
+                0.2266
+              ],
+              "frameUv": [
+                -2.048,
+                0.2266
+              ],
+              "inFront": true,
+              "onCanvas": false
+            },
+            {
+              "name": "near-cap",
+              "world": [
+                -1.4362,
+                2.637,
+                -6.21
+              ],
+              "uv": [
+                0.5481,
+                0.5077
+              ],
+              "frameUv": [
+                0.5481,
+                0.5077
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "far-cap",
+              "world": [
+                -1.7873,
+                2.5701,
+                -6.42
+              ],
+              "uv": [
+                0.4775,
+                0.5465
+              ],
+              "frameUv": [
+                0.4775,
+                0.5465
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "oak-fork",
+              "world": [
+                1.6604,
+                2.7858,
+                -7.18
+              ],
+              "uv": [
+                0.528,
+                0.3583
+              ],
+              "frameUv": [
+                0.528,
+                0.3583
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "boulder",
+              "world": [
+                2.5446,
+                1.3857,
+                -8.02
+              ],
+              "uv": [
+                0.4637,
+                0.5361
+              ],
+              "frameUv": [
+                0.4637,
+                0.5361
+              ],
+              "inFront": true,
+              "onCanvas": true
+            }
+          ]
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "what": "walk to (-1.8, 0.6) by W holds and Q/E turns",
+          "position": [
+            -1.7547,
+            1.6298,
+            0.5698
+          ],
+          "yaw": 107.991,
+          "pitch": 3,
+          "can_stand": true,
+          "moved_m": 1.845,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false
+        },
+        {
+          "step": 1,
+          "what": "walk to (-4.2, -0.6) by W holds and Q/E turns",
+          "position": [
+            -4.1799,
+            1.8265,
+            -0.5105
+          ],
+          "yaw": 65.988,
+          "pitch": 3,
+          "can_stand": true,
+          "moved_m": 2.655,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false
+        },
+        {
+          "step": 2,
+          "what": "walk to (-5.8, -2.6) by W holds and Q/E turns",
+          "position": [
+            -5.7411,
+            2.6735,
+            -2.5456
+          ],
+          "yaw": 37.494,
+          "pitch": 3,
+          "can_stand": true,
+          "moved_m": 2.565,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false
+        },
+        {
+          "step": 3,
+          "what": "walk to (-5.5, -5.2) by W holds and Q/E turns",
+          "position": [
+            -5.5364,
+            3.6301,
+            -5.1474
+          ],
+          "yaw": -4.5,
+          "pitch": 3,
+          "can_stand": true,
+          "moved_m": 2.61,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false
+        },
+        {
+          "step": 4,
+          "what": "face (-0.9, 2.5, -6.6) by mouse drag",
+          "position": [
+            -5.5364,
+            3.653,
+            -5.1474
+          ],
+          "yaw": -72.604,
+          "pitch": -13.147,
+          "can_stand": true,
+          "moved_m": 0.0,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false
+        }
+      ],
+      "obstructions": [],
+      "walk_seconds_wall": 8.09,
+      "end_pose": {
+        "position": [
+          -5.5364,
+          3.653,
+          -5.1474
+        ],
+        "yaw": -72.604,
+        "pitch": -13.147,
+        "fov": 44,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 2.053,
+          "canStand": true
+        }
+      },
+      "straight_line_m": 7.56,
+      "path_length_m": 9.675,
+      "frames_raf": {
+        "frames": 484,
+        "mean_ms": 16.73,
+        "fps": 59.8,
+        "p50_ms": 16.7,
+        "p95_ms": 16.8,
+        "p99_ms": 16.8,
+        "max_ms": 33.4,
+        "over_50ms": 0,
+        "over_100ms": 0
+      },
+      "frames_viewer": {
+        "frames": 818,
+        "sampleSize": 240,
+        "fps": 59.5,
+        "intervalMs": {
+          "mean": 16.81,
+          "p50": 16.7,
+          "p95": 16.8,
+          "max": 33.4
+        },
+        "renderCpuMs": {
+          "mean": 0.45,
+          "p50": 0.4,
+          "p95": 0.6,
+          "max": 0.9
+        },
+        "longFrames": 0
+      },
+      "endpoint": {
+        "file": "route-2.jpg",
+        "pixels": [
+          1100,
+          878
+        ],
+        "bytes": 175173,
+        "source": "webgl canvas",
+        "overlays_in_image": false,
+        "aspect_error_vs_painting": 4e-05
+      },
+      "endpoint_landmarks": [
+        {
+          "name": "moon",
+          "world": [
+            -1.6317,
+            3.4193,
+            -57.6
+          ],
+          "uv": [
+            -2.0479,
+            0.2266
+          ],
+          "frameUv": [
+            -2.048,
+            0.2266
+          ],
+          "inFront": true,
+          "onCanvas": false
+        },
+        {
+          "name": "near-cap",
+          "world": [
+            -1.4362,
+            2.637,
+            -6.21
+          ],
+          "uv": [
+            0.5481,
+            0.5077
+          ],
+          "frameUv": [
+            0.5481,
+            0.5077
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "far-cap",
+          "world": [
+            -1.7873,
+            2.5701,
+            -6.42
+          ],
+          "uv": [
+            0.4775,
+            0.5465
+          ],
+          "frameUv": [
+            0.4775,
+            0.5465
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "oak-fork",
+          "world": [
+            1.6604,
+            2.7858,
+            -7.18
+          ],
+          "uv": [
+            0.528,
+            0.3583
+          ],
+          "frameUv": [
+            0.528,
+            0.3583
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "boulder",
+          "world": [
+            2.5446,
+            1.3857,
+            -8.02
+          ],
+          "uv": [
+            0.4637,
+            0.5361
+          ],
+          "frameUv": [
+            0.4637,
+            0.5361
+          ],
+          "inFront": true,
+          "onCanvas": true
+        }
+      ],
+      "end_region": {
+        "centre": [
+          -5.5,
+          -5.2
+        ],
+        "radius": 0.6,
+        "measured_xz": [
+          -5.5364,
+          -5.1474
+        ],
+        "distance_m": 0.064,
+        "inside": true
+      },
+      "video_window_s": [
+        7.12,
+        16.17
+      ]
+    }
+  ],
+  "reached": {
+    "min_travel_m": 0.3,
+    "min_endpoint_separation_m": 0.3,
+    "floors_note": "defaults are the upstream validator floors (0.3 m); small rooms are not asked for more",
+    "endpoint_gap_m": {
+      "route-1/route-2": 5.604
+    }
+  },
+  "public_desktop": {
+    "label": "real public page, desktop Chrome, 1440x900 CSS, mouse and keyboard",
+    "url": "http://127.0.0.1:50201/?world=moonwatchers",
+    "viewport": [
+      1440,
+      900
+    ],
+    "shots": {
+      "initial": {
+        "file": "public-desktop-initial.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 182637,
+        "source": "page screenshot",
+        "note": "Public page at load, before any input"
+      },
+      "walked": {
+        "file": "public-desktop-walked.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 202628,
+        "source": "page screenshot",
+        "note": "After real key holds W 900 ms and E 500 ms"
+      },
+      "compare": {
+        "file": "public-desktop-compare.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 126002,
+        "source": "page screenshot",
+        "note": "Compare dialog opened with the mouse"
+      },
+      "original": {
+        "file": "public-desktop-original.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 138712,
+        "source": "page screenshot",
+        "note": "Original inspector opened with the mouse"
+      },
+      "reset": {
+        "file": "public-desktop-reset.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 182727,
+        "source": "page screenshot",
+        "note": "After clicking Reset"
+      }
+    },
+    "review_api_absent_on_public_page": true,
+    "layout": {
+      "inner": [
+        1440,
+        900
+      ],
+      "document": [
+        1440,
+        900
+      ],
+      "hasTouchClass": false,
+      "pointerCoarse": false,
+      "title": "Two Men Contemplating the Moon"
+    },
+    "difference_from_initial": {
+      "walked": 26.11,
+      "reset": 0.04
+    },
+    "has_touch_class_after_mouse_use": false
+  },
+  "mobile": {
+    "label": {
+      "emulated": true,
+      "real_device": false,
+      "method": "Desktop chrome with Playwright device emulation: 390x844 CSS viewport, DPR 3, touch, mobile user agent (Pixel 7 string). Touch via CDP Input.dispatchTouchEvent."
+    },
+    "url": "http://127.0.0.1:50201/?world=moonwatchers",
+    "shots": {
+      "initial": {
+        "file": "mobile-emulated-initial.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 250733,
+        "source": "page screenshot",
+        "note": "Public page at load, before any input"
+      },
+      "joystick": {
+        "file": "mobile-emulated-joystick.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 268251,
+        "source": "page screenshot",
+        "note": "After holding the touch pad at [0.053, -0.848] of travel for 500 ms"
+      },
+      "drag": {
+        "file": "mobile-emulated-drag.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 274465,
+        "source": "page screenshot",
+        "note": "After a one-finger touch drag of (-140, +0) CSS px on the stage"
+      },
+      "together": {
+        "file": "mobile-emulated-together.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 258422,
+        "source": "page screenshot",
+        "note": "Pad held with one finger while a second finger drags the opposite way"
+      },
+      "compare": {
+        "file": "mobile-emulated-compare.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 178658,
+        "source": "page screenshot",
+        "note": "Compare dialog opened by tapping Compare"
+      },
+      "original": {
+        "file": "mobile-emulated-original.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 268554,
+        "source": "page screenshot",
+        "note": "Original inspector opened by tapping the original thumbnail"
+      },
+      "reset": {
+        "file": "mobile-emulated-reset.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 250950,
+        "source": "page screenshot",
+        "note": "After tapping Reset"
+      }
+    },
+    "viewport": [
+      390,
+      844
+    ],
+    "device_scale_factor": 3,
+    "review_api_absent_on_public_page": true,
+    "layout": {
+      "inner": [
+        390,
+        844
+      ],
+      "document": [
+        390,
+        844
+      ],
+      "hasTouchClass": false,
+      "pointerCoarse": true,
+      "title": "Two Men Contemplating the Moon"
+    },
+    "control_boxes_css_before_touch": {
+      "joystick": {
+        "x": 14.390625,
+        "y": 725.609375,
+        "width": 104,
+        "height": 104
+      },
+      "compare_open": {
+        "x": 211.015625,
+        "y": 70.65625,
+        "width": 90.859375,
+        "height": 44
+      },
+      "reset": {
+        "x": 309.875,
+        "y": 70.65625,
+        "width": 68.125,
+        "height": 44
+      },
+      "original_open": {
+        "x": 239.40625,
+        "y": 681.125,
+        "width": 132.59375,
+        "height": 105.875
+      }
+    },
+    "stage_box_css": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844
+    },
+    "joystick_visible": true,
+    "has_touch_class": false,
+    "look_start_css": [
+      253.5,
+      337.6
+    ],
+    "joystick_box_css": {
+      "x": 14.390625,
+      "y": 725.609375,
+      "width": 104,
+      "height": 104
+    },
+    "touch_frames": {
+      "label": "desktop Chrome touch emulation (CDP touch events), not a real device",
+      "method": "passive touch listeners + requestAnimationFrame; only intervals with a contact down at both ends",
+      "frames_total": 444,
+      "sample_count": 207,
+      "active_seconds": 3.45,
+      "mean_fps": 60.0,
+      "mean_ms": 16.67,
+      "p50_ms": 16.7,
+      "p95_ms": 16.7
+    },
+    "two_touch_proof": {
+      "method": "passive touch + pointer listeners in the page; every animation frame stamped with the number of live contacts",
+      "max_contacts_whole_run": 2,
+      "pointerdowns_whole_run": 9,
+      "window": "together",
+      "frames_in_window": 66,
+      "frames_with_two_contacts": 64,
+      "max_contacts_in_window": 2,
+      "distinct_pointer_ids": [
+        4,
+        5
+      ],
+      "pointer_types": [
+        "touch"
+      ],
+      "pointer_targets": [
+        "joystick",
+        "stage-view"
+      ],
+      "genuine_two_touch": true
+    },
+    "difference_from_initial": {
+      "joystick": 16.22,
+      "drag": 19.68,
+      "together": 20.18,
+      "reset": 0.18
+    },
+    "difference_note": "Mean absolute grey difference (0-255) against the initial screenshot; raw numbers, not a pass/fail threshold.",
+    "video": {
+      "file": "mobile.mp4",
+      "start_s": 2.54,
+      "duration_s": 7.62,
+      "bytes": 382829,
+      "codec": "h264 (libx264 crf 27), no audio",
+      "source": "Playwright screencast recording (about 25 fps); use capture.json for frame timings",
+      "frame_check": {
+        "samples": 7,
+        "band_rows": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejected": false,
+        "status": "ok",
+        "times_s": [
+          0.61,
+          1.67,
+          2.74,
+          3.8,
+          4.86,
+          5.93,
+          6.99
+        ]
+      }
+    }
+  },
+  "mobile_readings": {
+    "label": "phone emulation on the diagnostic page; camera read after each real touch gesture",
+    "url": "http://127.0.0.1:50201/?world=moonwatchers&review=1&joystick=1",
+    "stage_box_css": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844
+    },
+    "joystick_visible": true,
+    "has_touch_class": false,
+    "look_start_css": [
+      253.5,
+      337.6
+    ],
+    "joystick_box_css": {
+      "x": 14.390625,
+      "y": 725.609375,
+      "width": 104,
+      "height": 104
+    },
+    "two_touch_proof": {
+      "method": "passive touch + pointer listeners in the page; every animation frame stamped with the number of live contacts",
+      "max_contacts_whole_run": 2,
+      "pointerdowns_whole_run": 4,
+      "window": "together",
+      "frames_in_window": 102,
+      "frames_with_two_contacts": 98,
+      "max_contacts_in_window": 2,
+      "distinct_pointer_ids": [
+        4,
+        5
+      ],
+      "pointer_types": [
+        "touch"
+      ],
+      "pointer_targets": [
+        "joystick",
+        "stage-view"
+      ],
+      "genuine_two_touch": true
+    },
+    "poses": {
+      "start": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 3,
+        "fov": 95.213,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "joystick": {
+        "position": [
+          0.1006,
+          1.8081,
+          -1.609
+        ],
+        "yaw": 0,
+        "pitch": 3,
+        "fov": 95.213,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0.209,
+          "canStand": true
+        },
+        "note": "After holding the touch pad at [0.053, -0.848] of travel for 500 ms"
+      },
+      "drag": {
+        "position": [
+          0.1006,
+          1.809,
+          -1.609
+        ],
+        "yaw": -50.4,
+        "pitch": 3,
+        "fov": 95.213,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0.209,
+          "canStand": true
+        },
+        "note": "After a one-finger touch drag of (-140, +0) CSS px on the stage"
+      },
+      "together": {
+        "position": [
+          0.1097,
+          2.3624,
+          -4.743
+        ],
+        "yaw": -0.0,
+        "pitch": 3,
+        "fov": 95.213,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0.7631,
+          "canStand": true
+        },
+        "note": "Pad held with one finger while a second finger drags the opposite way"
+      }
+    },
+    "effects": {
+      "joystick_moved_m": 1.612,
+      "drag_turned_deg": 50.4,
+      "together_moved_m": 3.134,
+      "together_turned_deg": 50.4
+    },
+    "status": "done"
+  },
+  "finished": "2026-12-11T05:35:06+00:00",
+  "status": "complete",
+  "browser_errors": [],
+  "failures": [],
+  "files": [
+    "compare-front.jpg",
+    "dir-back.jpg",
+    "dir-front.jpg",
+    "dir-left.jpg",
+    "dir-right.jpg",
+    "dir-up.jpg",
+    "dir-zenith.jpg",
+    "manifest.skeleton.json",
+    "mobile-emulated-compare.jpg",
+    "mobile-emulated-drag.jpg",
+    "mobile-emulated-initial.jpg",
+    "mobile-emulated-joystick.jpg",
+    "mobile-emulated-original.jpg",
+    "mobile-emulated-reset.jpg",
+    "mobile-emulated-together.jpg",
+    "mobile.mp4",
+    "public-desktop-compare.jpg",
+    "public-desktop-initial.jpg",
+    "public-desktop-original.jpg",
+    "public-desktop-reset.jpg",
+    "public-desktop-walked.jpg",
+    "route-1-view.jpg",
+    "route-1.jpg",
+    "route-2-view.jpg",
+    "route-2.jpg",
+    "walks.mp4"
+  ],
+  "total_output_bytes": 6958262
+}
