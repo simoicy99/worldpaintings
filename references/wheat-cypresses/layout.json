@@ -1,0 +1,310 @@
+{
+ "title": "Wheat Field with Cypresses: as-built plan",
+ "bounds": [
+  -26,
+  -30,
+  24,
+  19
+ ],
+ "painter": [
+  0,
+  0
+ ],
+ "key": "Metres. +X right, -Z ahead toward the cypresses and the Alpilles. Painter stands at the origin on the field path, eye 1.6 m, 50 degree vertical field, pitch +10.05 degrees. The field rises 0.5 m between z = -4 and z = -20. The terrace behind is 1.25 m above the stubble. Walk limit 28 m from the painter; the limestone wall at x = 16, the terrace retaining wall at z = 9.75 and the stair cheeks cannot be crossed.",
+ "features": [
+  {
+   "id": "cypress",
+   "label": "Tall cypress: round flame column 15.3 m high, 3.4 m across, trunk and roots under the skirt",
+   "at": [
+    9.7,
+    -22.0
+   ],
+   "radius": 1.5
+  },
+  {
+   "id": "small-cypress",
+   "label": "Short cypress, 7.7 m, standing in front and left of the tall one with a gap between the two columns",
+   "at": [
+    7.3,
+    -21.2
+   ],
+   "radius": 1.2
+  },
+  {
+   "id": "low-cypress",
+   "label": "Low cypress on the left shoulder of the group, 4 m",
+   "at": [
+    5.9,
+    -20.5
+   ],
+   "radius": 0.6
+  },
+  {
+   "id": "cypress-bushes",
+   "label": "Two round bushes and the striped mound at the cypress foot",
+   "at": [
+    9.4,
+    -20.3
+   ],
+   "radius": 1.9
+  },
+  {
+   "id": "scrub",
+   "label": "Silver scrub between the wheat and the cypresses",
+   "at": [
+    6.8,
+    -19.6
+   ],
+   "radius": 1.7
+  },
+  {
+   "id": "shrubs",
+   "label": "Spiky green shrubs, 4.2 m high",
+   "at": [
+    4.4,
+    -27.0
+   ],
+   "radius": 2.1
+  },
+  {
+   "id": "olive",
+   "label": "Near olive: sixteen leaf-dab clusters on their own boughs between z = -8.75 and -10.9, 4.4 m across and 2.7 m high, over two twisted trunks at (-2.3, -9.05) and (-1.6, -10.3)",
+   "at": [
+    -2.7,
+    -9.6
+   ],
+   "radius": 1.9
+  },
+  {
+   "id": "track",
+   "label": "Pale boundary track curling past the painter along the near edge of the wheat, 1 m wide",
+   "at": [
+    0.4,
+    -7.7
+   ],
+   "radius": 0.5
+  },
+  {
+   "id": "wheat",
+   "label": "Standing wheat, 0.5 m high, from the track to z = -19.2 and from x = -13.2 to 12.6",
+   "at": [
+    -5.0,
+    -14.0
+   ],
+   "radius": 4.0
+  },
+  {
+   "id": "swath",
+   "label": "Trodden swath into the wheat beside the olive",
+   "at": [
+    0.45,
+    -8.0
+   ],
+   "radius": 0.45
+  },
+  {
+   "id": "tussocks",
+   "label": "Two grass tussocks with poppies and cornflowers on the right-hand bank",
+   "at": [
+    3.3,
+    -7.7
+   ],
+   "radius": 0.7
+  },
+  {
+   "id": "stook-east",
+   "label": "Stook of seven wheat sheaves",
+   "at": [
+    6.2,
+    4.2
+   ],
+   "radius": 0.5
+  },
+  {
+   "id": "stook-west",
+   "label": "Stook of seven wheat sheaves",
+   "at": [
+    -3.5,
+    3.2
+   ],
+   "radius": 0.5
+  },
+  {
+   "id": "stook-wall",
+   "label": "Stook of seven wheat sheaves near the terrace wall",
+   "at": [
+    -1.8,
+    7.4
+   ],
+   "radius": 0.5
+  },
+  {
+   "id": "stooks-far",
+   "label": "Three more stooks at (-7.5, 6.5), (-10, 1.5) and (10.2, 6.4)",
+   "at": [
+    -7.5,
+    6.5
+   ],
+   "radius": 0.5
+  },
+  {
+   "id": "terrace-wall",
+   "label": "Dry-stone retaining wall with coping, 1.5 m high, from x = -16 to 6 at z = 9.75",
+   "at": [
+    -5.0,
+    9.75
+   ],
+   "radius": 0.3
+  },
+  {
+   "id": "terrace-stair",
+   "label": "Eight stone steps, 1.5 m wide, rising 1.25 m from z = 8.3 to 11.3 between stone cheeks",
+   "at": [
+    2.3,
+    9.8
+   ],
+   "radius": 0.8
+  },
+  {
+   "id": "terrace",
+   "label": "Terrace lookout, 1.25 m above the stubble: stone bench with a hay fork at (-1.4, 12.9), old olive at (-5.2, 13.8)",
+   "at": [
+    -1.4,
+    12.9
+   ],
+   "radius": 0.9
+  },
+  {
+   "id": "gate",
+   "label": "Five-bar wooden gate standing open between two stone pillars at x = 6.45 and 8.5",
+   "at": [
+    7.4,
+    9.8
+   ],
+   "radius": 1.0
+  },
+  {
+   "id": "lane-wall",
+   "label": "Low wall from the gate to the corner at (16, 9.8)",
+   "at": [
+    12.3,
+    9.8
+   ],
+   "radius": 0.3
+  },
+  {
+   "id": "limestone-wall",
+   "label": "Limestone field wall, 1 m high, along x = 16 from z = -24 to 9.8, with the two ruts of the cart track beside it at x = 13.7 and 14.7",
+   "at": [
+    16.0,
+    -7.0
+   ],
+   "radius": 0.3
+  },
+  {
+   "id": "wall-olives",
+   "label": "Three olives beyond the limestone wall at (19.2, -9), (20, -1) and (19, 7.5)",
+   "at": [
+    20.0,
+    -1.0
+   ],
+   "radius": 1.6
+  },
+  {
+   "id": "orchard",
+   "label": "Olive orchard: six gnarled trees in two rows at x = -18 and -23",
+   "at": [
+    -20.5,
+    -3.0
+   ],
+   "radius": 3.0
+  },
+  {
+   "id": "orchard-path",
+   "label": "Narrow dirt path between wheat and orchard along x = -14.2",
+   "at": [
+    -14.2,
+    -8.0
+   ],
+   "radius": 0.35
+  },
+  {
+   "id": "hedge-west",
+   "label": "Low hedge behind the wheat running west from x = -14.6 at about z = -21",
+   "at": [
+    -22.0,
+    -21.0
+   ],
+   "radius": 1.0
+  },
+  {
+   "id": "hedge-east",
+   "label": "Low hedge behind the wheat running east from x = 14.6 at about z = -21",
+   "at": [
+    21.0,
+    -21.0
+   ],
+   "radius": 1.0
+  }
+ ],
+ "routes": [
+  {
+   "id": "route-1",
+   "purpose": "Walk the field path forward to the pale boundary track at the edge of the wheat, then step left along it to stand under the near olive, close enough to see its two twisted trunks, the boughs running into the separate leaf clusters, the slanted leaf dabs and the sky between them.",
+   "waypoints": [
+    [
+     0.0,
+     -3.1
+    ],
+    [
+     0.0,
+     -6.2
+    ],
+    [
+     -0.86,
+     -7.07
+    ]
+   ],
+   "lookAt": [
+    -2.3,
+    1.3,
+    -9.1
+   ],
+   "target": "olive"
+  },
+  {
+   "id": "route-2",
+   "purpose": "Turn round and follow the path across the stubble, past the fork to the wooden gate, climb the eight stone steps through the retaining wall and stand on the terrace 1.25 m above the field, looking back over the stooks and the whole wheat field to the cypress group and the blue ridge.",
+   "waypoints": [
+    [
+     0.8,
+     2.6
+    ],
+    [
+     2.0,
+     6.0
+    ],
+    [
+     2.3,
+     8.2
+    ],
+    [
+     2.3,
+     11.6
+    ],
+    [
+     3.4,
+     12.45
+    ]
+   ],
+   "lookAt": [
+    9.6,
+    7.0,
+    -22.0
+   ],
+   "target": "cypress"
+  }
+ ],
+ "sky_mode": "outdoor",
+ "map_note": "Route 1 is 7.4 m on rising ground and ends on the track 2.5 m from the first olive trunk. Route 2 is 13.3 m; the stair corridor is 1.0 m wide at x = 2.3 and the terrace can be walked for z > 11.25 and x < 4.35. Alternate second photograph from the same route-2 end (3.4, 12.45): lookAt [-2.9, 2.2, -10.0], target olive, back over the bench side of the terrace, the stooks and the grain to the near olive with the western ridges behind it; it lies wholly on modelled ground and authored ridges. Outside this plan: the blue ridge relief 230 m ahead at about (16, -222); authored ridge, sky, grain and far-field sheets from 29 to 297 m on both sides of the frame, with further hedges at about 58 and 96 m. The wheat can be walked through anywhere; trunks, bushes, stooks, walls, pillars and the open gate leaf block."
+}

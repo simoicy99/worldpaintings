@@ -1,0 +1,189 @@
+{
+  "_generated_by": "tools/atelier_plan.py",
+  "_about": "Generated from references/wheat-cypresses/layout.json. Routes use walk_to and face_toward: closed-loop real keyboard and pointer input, never a teleport. Run with --size native for the painting's own pixel size. Mobile pad vectors are aimed at the artist-marked first waypoint and are unverified until the capture run reads the camera. ",
+  "world": "wheat-cypresses",
+  "original": "public/art/wheat-cypresses/original.jpg",
+  "anchors": "references/wheat-cypresses/anchors.json",
+  "sky_mode": "outdoor",
+  "comparison_title": "Wheat Field with Cypresses",
+  "settle_ms": 700,
+  "limits": {
+    "max_route_seconds": 40,
+    "max_walk_video_seconds": 80,
+    "max_mobile_video_seconds": 40,
+    "obstruction_ratio": 0.35
+  },
+  "directions": [
+    {
+      "view": "front",
+      "yaw_offset": 0,
+      "pitch": "start"
+    },
+    {
+      "view": "left",
+      "yaw_offset": 90,
+      "pitch": "start"
+    },
+    {
+      "view": "right",
+      "yaw_offset": -90,
+      "pitch": "start"
+    },
+    {
+      "view": "back",
+      "yaw_offset": 180,
+      "pitch": "start"
+    },
+    {
+      "view": "up",
+      "yaw_offset": 0,
+      "pitch": 62
+    },
+    {
+      "view": "zenith",
+      "yaw_offset": 0,
+      "pitch": 84
+    }
+  ],
+  "routes": [
+    {
+      "id": "route-1",
+      "purpose": "Walk the field path forward to the pale boundary track at the edge of the wheat, then step left along it to stand under the near olive, close enough to see its two twisted trunks, the boughs running into the separate leaf clusters, the slanted leaf dabs and the sky between them.",
+      "target": "olive",
+      "start_xz": [
+        0,
+        0
+      ],
+      "end_region": {
+        "centre": [
+          -0.86,
+          -7.07
+        ],
+        "radius": 0.6
+      },
+      "steps": [
+        {
+          "walk_to": [
+            0.0,
+            -3.1
+          ]
+        },
+        {
+          "walk_to": [
+            0.0,
+            -6.2
+          ]
+        },
+        {
+          "walk_to": [
+            -0.86,
+            -7.07
+          ]
+        },
+        {
+          "face_toward": [
+            -2.3,
+            1.3,
+            -9.1
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "route-1-view"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "route-2",
+      "purpose": "Turn round and follow the path across the stubble, past the fork to the wooden gate, climb the eight stone steps through the retaining wall and stand on the terrace 1.25 m above the field, looking back over the stooks and the whole wheat field to the cypress group and the blue ridge.",
+      "target": "cypress",
+      "start_xz": [
+        0,
+        0
+      ],
+      "end_region": {
+        "centre": [
+          3.4,
+          12.45
+        ],
+        "radius": 0.6
+      },
+      "steps": [
+        {
+          "walk_to": [
+            0.8,
+            2.6
+          ]
+        },
+        {
+          "walk_to": [
+            2.0,
+            6.0
+          ]
+        },
+        {
+          "walk_to": [
+            2.3,
+            8.2
+          ]
+        },
+        {
+          "walk_to": [
+            2.3,
+            11.6
+          ]
+        },
+        {
+          "walk_to": [
+            3.4,
+            12.45
+          ]
+        },
+        {
+          "face_toward": [
+            9.6,
+            7.0,
+            -22.0
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "route-2-view"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    }
+  ],
+  "mobile": {
+    "viewport": [
+      390,
+      844
+    ],
+    "device_scale_factor": 3,
+    "screenshot_scale": "device",
+    "joystick_vector": [
+      0.0,
+      -0.85
+    ],
+    "joystick_ms": 668,
+    "drag_px": [
+      -140,
+      0
+    ],
+    "drag_ms": 700,
+    "together_vector": [
+      -0.362,
+      -0.769
+    ],
+    "together_ms": 547
+  }
+}
