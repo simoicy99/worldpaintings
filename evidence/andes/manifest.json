@@ -1,0 +1,223 @@
+{
+  "worlds": [
+    {
+      "id": "andes",
+      "revision": "fd33174c8ed8955e51b7d80f544d8c837748c003",
+      "status": "passed",
+      "sky_mode": "outdoor",
+      "issues": [],
+      "plan": {
+        "left": "Cross-side footpath beside ferns and forest trunks, valley glimpse at right edge.",
+        "right": "Boulders above the cascade, thick warm-leaved forest with distant gorge at left.",
+        "back": "Damp hillside path with moss, roots and tall tree canopy, distant cooling light through gaps.",
+        "front": "Dense Andean vista, narrow hillside track by a cross at left, bright cascade right, snow summit far.",
+        "up": "Close the view overhead as recorded for sky_mode 'outdoor' in the capture plan."
+      },
+      "hero_features": [
+        {
+          "feature": "Snow massif and valley",
+          "source_basis": "Bright snow rises beyond a succession of much darker slopes.",
+          "implementation": "A registered distant landscape aligns the snowy crest above the valley throughout the walk.",
+          "passed": true
+        },
+        {
+          "feature": "Wayside cross",
+          "source_basis": "A tiny pale cross stands among the rocks to the left of the waterfall.",
+          "implementation": "The downhill path approaches a physical wayside cross against the forest and pool.",
+          "passed": true
+        },
+        {
+          "feature": "Cascade and hillside trees",
+          "source_basis": "White water cuts into the dark bank behind tall spreading trees.",
+          "implementation": "Stone steps lead up between trunks to a different view of the fall and separate pool.",
+          "passed": true
+        }
+      ],
+      "captures": [
+        {
+          "view": "front",
+          "file": "capture/dir-front.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 2,
+          "viewport": [
+            1100,
+            600
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The distant snow, layered brown ridges, tiny wayside cross and waterfall retain their positions from the original."
+        },
+        {
+          "view": "left",
+          "file": "capture/dir-left.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 90,
+          "pitch": 2,
+          "viewport": [
+            1100,
+            600
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Large buttressed tree trunks stand separately along the grassy hillside, with the distant ridge visible through the openings."
+        },
+        {
+          "view": "right",
+          "file": "capture/dir-right.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": -90,
+          "pitch": 2,
+          "viewport": [
+            1100,
+            600
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Stone steps climb the other side of the path. A lit mountain crest is visible between the big trunks."
+        },
+        {
+          "view": "back",
+          "file": "capture/dir-back.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 180,
+          "pitch": 2,
+          "viewport": [
+            1100,
+            600
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "A pale footpath winds between exposed roots, stones and the shadows of widely spaced trees."
+        },
+        {
+          "view": "up",
+          "file": "capture/dir-up.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 62,
+          "viewport": [
+            1100,
+            600
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Blue and pink cloud opens up between the nearest leaves."
+        },
+        {
+          "view": "zenith",
+          "file": "capture/dir-zenith.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 84,
+          "viewport": [
+            1100,
+            600
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The overhead view shows the dark undersides of broad leaves against the light cloud."
+        }
+      ],
+      "routes": [
+        {
+          "purpose": "Leave the ledge and walk down the hillside track, dropping 4.2 m, to stand below the broken ivy-clad trunk with the quetzal perched at eye level two metres to the left, and look on along the path to the wayside cross.",
+          "input": "Real input from andes.json: R reset, then walk to (-1.1, -4.5) by W holds and stage-drag turns; walk to (-3.2, -10) by W holds and stage-drag turns; walk to (-5.2, -15) by W holds and stage-drag turns; walk to (-6.4, -19) by W holds and stage-drag turns; face (-13.7, -8.2, -60.2) by mouse drag; stop 500 ms; snapshot route-1-view; stop 300 ms",
+          "start": [
+            0,
+            1.6,
+            0
+          ],
+          "end": [
+            -6.3565,
+            -2.5346,
+            -18.859
+          ],
+          "file": "capture/route-1.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "Walking forward separates the little cross from the foliage and rocks beyond it. Looking down beside it brings the pool and individual stones into the same view."
+        },
+        {
+          "purpose": "Turn right along the ledge, climb the nine stone steps up the flank of the rock lookout and stand on its level top 2.3 m above the ledge, looking out over the gorge to the cascade, the pool and the right-bank trees.",
+          "input": "Real input from andes.json: R reset, then walk to (2.4, 1.4) by W holds and stage-drag turns; walk to (4.6, 1.15) by W holds and stage-drag turns; walk to (6.75, -0.3) by W holds and stage-drag turns; walk to (8.5, -1.5) by W holds and stage-drag turns; walk to (10, -2.5) by W holds and stage-drag turns; face (11.4, -11, -86) by mouse drag; stop 500 ms; snapshot route-2-view; stop 300 ms",
+          "start": [
+            0,
+            1.6,
+            0
+          ],
+          "end": [
+            9.9002,
+            3.9,
+            -2.4283
+          ],
+          "file": "capture/route-2.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "The stairs and hillside trail lead to a different angle on the cascade. Its white upper lip, plunge and pool separate between the right-hand trees and the foreground bank."
+        }
+      ],
+      "checks": {
+        "composition": {
+          "passed": true,
+          "note": "The distant snow, layered brown ridges, tiny wayside cross and waterfall retain their positions from the original. Measured landmarks project within 0.00006 of the museum image (worst: high-ridge)."
+        },
+        "sky": {
+          "passed": true,
+          "note": "Blue and pink cloud opens up between the nearest leaves. The overhead view shows the dark undersides of broad leaves against the light cloud."
+        },
+        "surroundings": {
+          "passed": true,
+          "note": "Large buttressed tree trunks stand separately along the grassy hillside, with the distant ridge visible through the openings. Stone steps climb the other side of the path. A lit mountain crest is visible between the big trunks. A pale footpath winds between exposed roots, stones and the shadows of widely spaced trees."
+        },
+        "hero_detail": {
+          "passed": true,
+          "note": "Snow massif and valley: Bright snow rises beyond a succession of much darker slopes. A registered distant landscape aligns the snowy crest above the valley throughout the walk. Wayside cross: A tiny pale cross stands among the rocks to the left of the waterfall. The downhill path approaches a physical wayside cross against the forest and pool. Cascade and hillside trees: White water cuts into the dark bank behind tall spreading trees. Stone steps lead up between trunks to a different view of the fall and separate pool."
+        },
+        "runtime": {
+          "passed": true,
+          "note": "Finite geometry: 80 geometries (141 drawable, 63 materials), no invalid or non-finite transforms, 894 standable samples within 8 m, start standable. route-1 ended 0.15 m from its target after 19.90 m (path 19.93 m), route-2 ended 0.12 m from its target after 10.19 m (path 11.34 m). Frame rate on the walks: 60 fps; 60 fps; long frames [0, 0]. No browser errors and no capture failures; 104 of 106 frames in the together window held two touch contacts (pointer ids [4, 5], touch)."
+        },
+        "mobile": {
+          "passed": true,
+          "note": "The waterfall and snowy ridge remain legible in the portrait viewer. A touch drag exposes the stand of trees beside the painter. Walking and turning together changes the valley angle; Original, Compare and Reset work. The recorded touches changed the view (mean grey difference from the initial shot: joystick 10.60, drag 36.93, together 12.91, reset 0.10), and 104 of 106 frames in the together window held two touch contacts (pointer ids [4, 5], touch).",
+          "file": "capture/mobile-emulated-initial.jpg",
+          "viewport": [
+            390,
+            844
+          ]
+        },
+        "lighting": {
+          "passed": true,
+          "note": "Sun catches the waterfall, wayside cross and the exposed slopes on the far side of the valley. At the cross, the nearest dark boulder is shaded against bright foliage behind it.",
+          "file": "capture/dir-front.jpg",
+          "moved_file": "capture/route-1.jpg"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "scene": "campo-angelo",
+  "opening": {
+    "position": [
+      0,
+      5.6,
+      0
+    ],
+    "yaw": 0,
+    "pitch": 7.002931178224502,
+    "fov": 42,
+    "aspect": 1.6584402764067128
+  },
+  "geometry_count": 68,
+  "drawable_count": 103,
+  "instanced_objects": 0,
+  "materials": 58,
+  "invalid": [],
+  "walkable_0_5m_samples_within_8m": 578,
+  "sampled_ground_range": [
+    0,
+    3.9
+  ],
+  "start_walkable": true,
+  "anchors": [
+    {
+      "id": "spire",
+      "world": [
+        -8.029914537384382,
+        43.240961787168345,
+        -74.45
+      ],
+      "in_scene": true,
+      "parent": "campanile"
+    },
+    {
+      "id": "church-door",
+      "world": [
+        5.656668989665894,
+        4.730298561540395,
+        -71.05
+      ],
+      "in_scene": true,
+      "parent": "oratory"
+    },
+    {
+      "id": "right-roof",
+      "world": [
+        34.53342103877958,
+        27.3235568690328,
+        -57.5
+      ],
+      "in_scene": true,
+      "parent": "right-palazzo"
+    },
+    {
+      "id": "well-left",
+      "world": [
+        -8.545033434549275,
+        1.1065355002527903,
+        -36.50050314971296
+      ],
+      "in_scene": true,
+      "parent": "well-left"
+    },
+    {
+      "id": "well-right",
+      "world": [
+        15.067900948185478,
+        1.0747487282935975,
+        -36.97621038890605
+      ],
+      "in_scene": true,
+      "parent": "well-right"
+    }
+  ],
+  "checked_at": "2026-12-11T05:46:15.501268+00:00"
+}

@@ -1,0 +1,223 @@
+{
+  "worlds": [
+    {
+      "id": "campo-angelo",
+      "revision": "7dd8dbb7ec1ec6ccd041f6ac4cdb904a9de1e462",
+      "status": "passed",
+      "sky_mode": "outdoor",
+      "issues": [],
+      "plan": {
+        "left": "Continue shaded side façades along an alley, arched openings and worn paving.",
+        "right": "Sunlit warm palazzi and a narrow opening between buildings, one little shop at street level.",
+        "back": "Reverse side of campo with irregular stone pavement, a merging alley and modest façade, sky above the roofs.",
+        "front": "Venetian campo with two wells and a tall brick campanile, warm masonry, small pedestrians in August daylight.",
+        "up": "Close the view overhead as recorded for sky_mode 'outdoor' in the capture plan."
+      },
+      "hero_features": [
+        {
+          "feature": "Campanile and church",
+          "source_basis": "A narrow stone bell tower dominates the centre of the campo.",
+          "implementation": "The tower, roof and flanking façades remain visible over the figures and well as the viewpoint crosses the square.",
+          "passed": true
+        },
+        {
+          "feature": "Stone wellhead",
+          "source_basis": "A low circular well interrupts the open space in front of the church.",
+          "implementation": "The rim and base separate in the close view, beside an individual standing figure.",
+          "passed": true
+        },
+        {
+          "feature": "Venetian façades and side gallery",
+          "source_basis": "Rows of windows and strong shadows lead back through the square.",
+          "implementation": "Arched doors, shutters, a white parapet and a raised walkway enclose the route around the edge.",
+          "passed": true
+        }
+      ],
+      "captures": [
+        {
+          "view": "front",
+          "file": "capture/dir-front.jpg",
+          "position": [
+            0,
+            5.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 7.003,
+          "viewport": [
+            1100,
+            663
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The tall campanile, church roof, small square figures and sunlit façades keep their places across the painter’s wide view."
+        },
+        {
+          "view": "left",
+          "file": "capture/dir-left.jpg",
+          "position": [
+            0,
+            5.6,
+            0
+          ],
+          "yaw": 90,
+          "pitch": 7.003,
+          "viewport": [
+            1100,
+            663
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "A white parapet follows shuttered façades toward a red building with arched openings."
+        },
+        {
+          "view": "right",
+          "file": "capture/dir-right.jpg",
+          "position": [
+            0,
+            5.6,
+            0
+          ],
+          "yaw": -90,
+          "pitch": 7.003,
+          "viewport": [
+            1100,
+            663
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The other side opens onto a subsidiary court. A striped awning and regularly spaced shutters face the walkway."
+        },
+        {
+          "view": "back",
+          "file": "capture/dir-back.jpg",
+          "position": [
+            0,
+            5.6,
+            0
+          ],
+          "yaw": 180,
+          "pitch": 7.003,
+          "viewport": [
+            1100,
+            663
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "A dark wooden door fills an arched stone opening behind the painter."
+        },
+        {
+          "view": "up",
+          "file": "capture/dir-up.jpg",
+          "position": [
+            0,
+            5.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 62,
+          "viewport": [
+            1100,
+            663
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Muted turquoise sky lightens to a bank of broken cream clouds."
+        },
+        {
+          "view": "zenith",
+          "file": "capture/dir-zenith.jpg",
+          "position": [
+            0,
+            5.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 84,
+          "viewport": [
+            1100,
+            663
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The directly overhead view is a soft blue with gentle cloud variation."
+        }
+      ],
+      "routes": [
+        {
+          "purpose": "Go down the twenty steps from the landing into the campo, cross the paving between the man in the olive coat and the man in the blue cloak, and stop 8 m short of the left well, with the campanile rising 37 m behind it.",
+          "input": "Real input from campo-angelo.json: R reset, then walk to (0, -2.2) by W holds and stage-drag turns; walk to (0, -8.9) by W holds and stage-drag turns; walk to (-2.7, -24.5) by W holds and stage-drag turns; walk to (-4.6, -30.6) by W holds and stage-drag turns; face (-8.36, 2.2, -37.5) by mouse drag; stop 500 ms; snapshot route-1-view; stop 300 ms",
+          "start": [
+            0,
+            5.6,
+            0
+          ],
+          "end": [
+            -4.5665,
+            1.7,
+            -30.4916
+          ],
+          "file": "capture/route-1.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "Crossing the campo brought the circular stone well, its rim, a standing figure and a receding side street into separate planes. The large tower continues above and beyond the well."
+        },
+        {
+          "purpose": "Stay at first-floor level: turn left off the landing, walk the balustraded gallery along the house front and step out under the pergola of the corner belvedere, 15 m to the left of the painter, for the oblique view over the whole campo to the campanile.",
+          "input": "Real input from campo-angelo.json: R reset, then walk to (-1.6, 1.6) by W holds and stage-drag turns; walk to (-12.6, 1.65) by W holds and stage-drag turns; walk to (-14.6, 0.6) by W holds and stage-drag turns; walk to (-15.4, -0.9) by W holds and stage-drag turns; face (-7.6, 16, -74.4) by mouse drag; stop 500 ms; snapshot route-2-view; stop 300 ms",
+          "start": [
+            0,
+            5.6,
+            0
+          ],
+          "end": [
+            -15.3342,
+            5.6,
+            -0.7909
+          ],
+          "file": "capture/route-2.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "I climbed to the side gallery and looked back across the roofline toward the campanile. The extended façades now ran down the left and the people in the square were below me."
+        }
+      ],
+      "checks": {
+        "composition": {
+          "passed": true,
+          "note": "The tall campanile, church roof, small square figures and sunlit façades keep their places across the painter’s wide view. Measured landmarks project within 0.00004 of the museum image (worst: spire)."
+        },
+        "sky": {
+          "passed": true,
+          "note": "Muted turquoise sky lightens to a bank of broken cream clouds. The directly overhead view is a soft blue with gentle cloud variation."
+        },
+        "surroundings": {
+          "passed": true,
+          "note": "A white parapet follows shuttered façades toward a red building with arched openings. The other side opens onto a subsidiary court. A striped awning and regularly spaced shutters face the walkway. A dark wooden door fills an arched stone opening behind the painter."
+        },
+        "hero_detail": {
+          "passed": true,
+          "note": "Campanile and church: A narrow stone bell tower dominates the centre of the campo. The tower, roof and flanking façades remain visible over the figures and well as the viewpoint crosses the square. Stone wellhead: A low circular well interrupts the open space in front of the church. The rim and base separate in the close view, beside an individual standing figure. Venetian façades and side gallery: Rows of windows and strong shadows lead back through the square. Arched doors, shutters, a white parapet and a raised walkway enclose the route around the edge."
+        },
+        "runtime": {
+          "passed": true,
+          "note": "Finite geometry: 68 geometries (103 drawable, 58 materials), no invalid or non-finite transforms, 578 standable samples within 8 m, start standable. route-1 ended 0.11 m from its target after 30.83 m (path 31.00 m), route-2 ended 0.13 m from its target after 15.36 m (path 17.01 m). Frame rate on the walks: 60 fps; 60 fps; long frames [0, 0]. No browser errors and no capture failures; 64 of 66 frames in the together window held two touch contacts (pointer ids [4, 5], touch)."
+        },
+        "mobile": {
+          "passed": true,
+          "note": "The tower and plaza stay near the centre of the tall opening. A touch drag reveals the side façade and simultaneous walking and turning passes the white parapet. Compare, Original and Reset return to the square. The recorded touches changed the view (mean grey difference from the initial shot: joystick 9.16, drag 22.12, together 12.80, reset 0.11), and 64 of 66 frames in the together window held two touch contacts (pointer ids [4, 5], touch).",
+          "file": "capture/mobile-emulated-initial.jpg",
+          "viewport": [
+            390,
+            844
+          ]
+        },
+        "lighting": {
+          "passed": true,
+          "note": "Warm sunlight strikes the far façade and the stone well. From the well the shaded left-hand street reads much darker than the figures on the open paving.",
+          "file": "capture/dir-front.jpg",
+          "moved_file": "capture/route-1.jpg"
+        }
+      }
+    }
+  ]
+}
