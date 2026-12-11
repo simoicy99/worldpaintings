@@ -1,0 +1,35 @@
+{
+  "id": "card-players",
+  "object": 435868,
+  "museum": "The Metropolitan Museum of Art",
+  "record": "https://www.metmuseum.org/art/collection/search/435868",
+  "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/435868",
+  "accession": "61.101.1",
+  "title": "The Card Players",
+  "museum_title": "The Card Players",
+  "artist": "Paul Cézanne",
+  "date": "1890–92",
+  "medium": "Oil on canvas",
+  "credit_line": "Bequest of Stephen C. Clark, 1960",
+  "rights": "Public domain. Open Access.",
+  "rights_url": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+  "original_dimensions": [
+    3909,
+    3112
+  ],
+  "source_sha256": "839b88c12f5d86f716fa30933335fde3bd4681c6e0f3727ccdaeb185d2dac7fb",
+  "crop_source_pixels": [
+    39,
+    44,
+    3858,
+    3056
+  ],
+  "image_url": "https://images.metmuseum.org/CRDImages/ep/original/DP231550.jpg",
+  "size": [
+    1680,
+    1325
+  ],
+  "sha256": "c5a9b79b8441e2166429ca17ca0cda2a69a522c9f5f74984a187e1d3bf002f06",
+  "preparation": "Box in the museum JPEG, in source pixels with exclusive right and bottom. Trim photographic surround where visible. Fit within 1680 × 1650 using Lanczos and encode at JPEG quality 93 with 4:4:4 sampling.",
+  "comparison_label": "Paul Cézanne, The Card Players (1890–92). The Metropolitan Museum of Art, 61.101.1."
+}

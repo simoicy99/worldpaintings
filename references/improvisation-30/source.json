@@ -1,0 +1,35 @@
+{
+  "id": "improvisation-30",
+  "object": 8991,
+  "museum": "The Art Institute of Chicago",
+  "record": "https://www.artic.edu/artworks/8991",
+  "api": "https://api.artic.edu/api/v1/artworks/8991",
+  "accession": "1931.511",
+  "title": "Improvisation No. 30 (Cannons)",
+  "museum_title": "Improvisation No. 30 (Cannons)",
+  "artist": "Vasily Kandinsky",
+  "date": "1913",
+  "medium": "Oil on canvas",
+  "credit_line": "Arthur Jerome Eddy Memorial Collection",
+  "rights": "Public domain. Open Access.",
+  "rights_url": "https://www.artic.edu/open-access/open-access-images",
+  "original_dimensions": [
+    1686,
+    1693
+  ],
+  "source_sha256": "9f1c00bfb966eb3ba012f1418202f6b1875c41981f919985d961d664b8a4b35a",
+  "crop_source_pixels": [
+    0,
+    0,
+    1686,
+    1693
+  ],
+  "image_url": "https://www.artic.edu/iiif/2/b5bc6b66-9e6e-fe57-dcec-fc49e820e904/full/1686,/0/default.jpg",
+  "size": [
+    1643,
+    1650
+  ],
+  "sha256": "6ae8a2cf1aa14ca0569a88e9c53e0f12034e5fb10ee1f9c8d3bbfceb977f50a1",
+  "preparation": "Box in the museum JPEG, in source pixels with exclusive right and bottom. Trim photographic surround where visible. Fit within 1680 × 1650 using Lanczos and encode at JPEG quality 93 with 4:4:4 sampling.",
+  "comparison_label": "Vasily Kandinsky, Improvisation No. 30 (Cannons) (1913). The Art Institute of Chicago, 1931.511."
+}

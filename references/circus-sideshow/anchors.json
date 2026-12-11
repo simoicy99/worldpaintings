@@ -1,0 +1,84 @@
+{
+  "crop": {
+    "image": "public/art/circus-sideshow/original.jpg",
+    "museum": "The Metropolitan Museum of Art",
+    "object": 437654,
+    "accession": "61.101.17",
+    "region": [
+      31,
+      42,
+      3881,
+      2587
+    ],
+    "rotation": 0,
+    "size": [
+      1680,
+      1111
+    ],
+    "sha256": "38233c8e57c3aabe84c831481d4da8259f6fc7a5328fe516180f0052b9c2de90",
+    "url": "https://images.metmuseum.org/CRDImages/ep/original/DP375450_cropped.jpg"
+  },
+  "coordinates": "Origin at upper left of the saved crop. The five landmarks were marked on the museum image before building.",
+  "anchors": [
+    {
+      "id": "cone",
+      "description": "Point of the soloist’s high hat",
+      "pixel": [
+        842,
+        200
+      ],
+      "uv": [
+        0.50119,
+        0.180018
+      ]
+    },
+    {
+      "id": "slide",
+      "description": "Low curved brass slide against the coat",
+      "pixel": [
+        849,
+        680
+      ],
+      "uv": [
+        0.505357,
+        0.612061
+      ]
+    },
+    {
+      "id": "lamp",
+      "description": "Bright gas flame in the top row",
+      "pixel": [
+        1199,
+        39
+      ],
+      "uv": [
+        0.71369,
+        0.035104
+      ]
+    },
+    {
+      "id": "rail",
+      "description": "Dark horizontal rail in front of the seated band",
+      "pixel": [
+        414,
+        672
+      ],
+      "uv": [
+        0.246429,
+        0.60486
+      ]
+    },
+    {
+      "id": "hat",
+      "description": "Rounded hat above the foreground spectators",
+      "pixel": [
+        541,
+        938
+      ],
+      "uv": [
+        0.322024,
+        0.844284
+      ]
+    }
+  ]
+}

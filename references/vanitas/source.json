@@ -1,0 +1,35 @@
+{
+  "id": "vanitas",
+  "object": 435904,
+  "museum": "The Metropolitan Museum of Art",
+  "record": "https://www.metmuseum.org/art/collection/search/435904",
+  "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/435904",
+  "accession": "49.107",
+  "title": "Still Life with a Skull and a Writing Quill",
+  "museum_title": "Still Life with a Skull and a Writing Quill",
+  "artist": "Pieter Claesz",
+  "date": "1628",
+  "medium": "Oil on wood",
+  "credit_line": "Rogers Fund, 1949",
+  "rights": "Public domain. Open Access.",
+  "rights_url": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+  "original_dimensions": [
+    3811,
+    2569
+  ],
+  "source_sha256": "344e95e1c3aa552d46c615df4b7cef37f3aea471e2e0444ddb25c79d0eacbfb9",
+  "crop_source_pixels": [
+    69,
+    46,
+    3731,
+    2492
+  ],
+  "image_url": "https://images.metmuseum.org/CRDImages/ep/original/DP145929.jpg",
+  "size": [
+    1680,
+    1122
+  ],
+  "sha256": "7a3dc621814aee191b741bb7cdd2a56b0968285e69849226997bd2ace1c1bf48",
+  "preparation": "Box in the museum JPEG, in source pixels with exclusive right and bottom. Trim photographic surround where visible. Fit within 1680 × 1650 using Lanczos and encode at JPEG quality 93 with 4:4:4 sampling.",
+  "comparison_label": "Pieter Claesz, Still Life with a Skull and a Writing Quill (1628). The Metropolitan Museum of Art, 49.107."
+}

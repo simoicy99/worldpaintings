@@ -1,0 +1,35 @@
+{
+  "id": "harvesters",
+  "object": 435809,
+  "museum": "The Metropolitan Museum of Art",
+  "record": "https://www.metmuseum.org/art/collection/search/435809",
+  "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/435809",
+  "accession": "19.164",
+  "title": "The Harvesters",
+  "museum_title": "The Harvesters",
+  "artist": "Pieter Bruegel the Elder",
+  "date": "1565",
+  "medium": "Oil on oak",
+  "credit_line": "Rogers Fund, 1919",
+  "rights": "Public domain. Open Access.",
+  "rights_url": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+  "original_dimensions": [
+    3811,
+    2809
+  ],
+  "source_sha256": "3d2a611f7787bee1a38ba1e9976535ea5497c2e4a26cd52ae2142c5f74dc6a49",
+  "crop_source_pixels": [
+    27,
+    17,
+    3792,
+    2781
+  ],
+  "image_url": "https://images.metmuseum.org/CRDImages/ep/original/DP119115.jpg",
+  "size": [
+    1680,
+    1233
+  ],
+  "sha256": "60d5b774e83f7cd801eaa4b17bd57c516a60a0a6506e9beca6257426fd0114e5",
+  "preparation": "Box in the museum JPEG, in source pixels with exclusive right and bottom. Trim photographic surround where visible. Fit within 1680 × 1650 using Lanczos and encode at JPEG quality 93 with 4:4:4 sampling.",
+  "comparison_label": "Pieter Bruegel the Elder, The Harvesters (1565). The Metropolitan Museum of Art, 19.164."
+}

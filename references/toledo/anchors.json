@@ -1,0 +1,84 @@
+{
+  "crop": {
+    "image": "public/art/toledo/original.jpg",
+    "museum": "The Metropolitan Museum of Art",
+    "object": 436575,
+    "accession": "29.100.6",
+    "region": [
+      31,
+      24,
+      3468,
+      3906
+    ],
+    "rotation": 0,
+    "size": [
+      1461,
+      1650
+    ],
+    "sha256": "d81207ae071eecc834a631e4330ebcdad823aaae860b7939fdbd584566814dbe",
+    "url": "https://images.metmuseum.org/CRDImages/ep/original/DP349564.jpg"
+  },
+  "coordinates": "Origin at upper left of the saved crop. The five landmarks were marked on the museum image before building.",
+  "anchors": [
+    {
+      "id": "spire",
+      "description": "Tip of the dark cathedral spire",
+      "pixel": [
+        1012,
+        550
+      ],
+      "uv": [
+        0.692676,
+        0.333333
+      ]
+    },
+    {
+      "id": "palace",
+      "description": "Pale squared upper face of the Alcázar",
+      "pixel": [
+        1235,
+        543
+      ],
+      "uv": [
+        0.845311,
+        0.329091
+      ]
+    },
+    {
+      "id": "bridge",
+      "description": "Upright masonry at the bridge end",
+      "pixel": [
+        424,
+        955
+      ],
+      "uv": [
+        0.290212,
+        0.578788
+      ]
+    },
+    {
+      "id": "river",
+      "description": "Small light pool in the dark gorge",
+      "pixel": [
+        693,
+        1348
+      ],
+      "uv": [
+        0.474333,
+        0.81697
+      ]
+    },
+    {
+      "id": "hill",
+      "description": "Bright church walls on the far left ridge",
+      "pixel": [
+        168,
+        786
+      ],
+      "uv": [
+        0.11499,
+        0.476364
+      ]
+    }
+  ]
+}

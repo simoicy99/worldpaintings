@@ -1,0 +1,84 @@
+{
+  "crop": {
+    "image": "public/art/flowering-orchard/original.jpg",
+    "museum": "The Metropolitan Museum of Art",
+    "object": 436527,
+    "accession": "56.13",
+    "region": [
+      113,
+      100,
+      2866,
+      3856
+    ],
+    "rotation": 0,
+    "size": [
+      1209,
+      1650
+    ],
+    "sha256": "fb59b00c0d6a17681b2134dc2d1eb7053a77418cea976948573d6aaaf04c0520",
+    "url": "https://images.metmuseum.org/CRDImages/ep/original/DP-14936-045.jpg"
+  },
+  "coordinates": "Origin at upper left of the saved crop. The five landmarks were marked on the museum image before building.",
+  "anchors": [
+    {
+      "id": "trunk",
+      "description": "Near trunk where dark boughs meet",
+      "pixel": [
+        955,
+        1002
+      ],
+      "uv": [
+        0.789909,
+        0.607273
+      ]
+    },
+    {
+      "id": "fork",
+      "description": "Elbow of the long diagonal branch",
+      "pixel": [
+        515,
+        622
+      ],
+      "uv": [
+        0.425972,
+        0.37697
+      ]
+    },
+    {
+      "id": "tool",
+      "description": "Ochre crosspiece at the foot of the trunk",
+      "pixel": [
+        944,
+        1281
+      ],
+      "uv": [
+        0.780811,
+        0.776364
+      ]
+    },
+    {
+      "id": "left-tree",
+      "description": "Trunk of the small blue-green tree",
+      "pixel": [
+        249,
+        868
+      ],
+      "uv": [
+        0.205955,
+        0.526061
+      ]
+    },
+    {
+      "id": "blossom",
+      "description": "Light spring blossom on the upper right bough",
+      "pixel": [
+        939,
+        401
+      ],
+      "uv": [
+        0.776675,
+        0.24303
+      ]
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "crop": {
+    "image": "public/art/basket-apples/original.jpg",
+    "museum": "The Art Institute of Chicago",
+    "object": 111436,
+    "accession": "1926.252",
+    "region": [
+      0,
+      0,
+      1686,
+      1346
+    ],
+    "rotation": 0,
+    "size": [
+      1680,
+      1341
+    ],
+    "sha256": "c9aba5c5a1c0ff569d672ed992994b0a8b61fce549be3902fe9b9f89dca792f1",
+    "url": "https://www.artic.edu/iiif/2/52ac8996-3460-cf71-cb42-5c4d0aa29b74/full/1686,/0/default.jpg"
+  },
+  "coordinates": "Origin at upper left of the saved crop. The five landmarks were marked on the museum image before building.",
+  "anchors": [
+    {
+      "id": "bottle",
+      "description": "Dark mouth of the upright bottle",
+      "pixel": [
+        778,
+        74
+      ],
+      "uv": [
+        0.463095,
+        0.055183
+      ]
+    },
+    {
+      "id": "basket",
+      "description": "Upper arch of the woven handle",
+      "pixel": [
+        150,
+        145
+      ],
+      "uv": [
+        0.089286,
+        0.108128
+      ]
+    },
+    {
+      "id": "green-apple",
+      "description": "Largest green apple in the left basket",
+      "pixel": [
+        302,
+        369
+      ],
+      "uv": [
+        0.179762,
+        0.275168
+      ]
+    },
+    {
+      "id": "plate",
+      "description": "Front of the stacked biscuits on the plate",
+      "pixel": [
+        1223,
+        519
+      ],
+      "uv": [
+        0.727976,
+        0.387025
+      ]
+    },
+    {
+      "id": "red-apple",
+      "description": "Large orange-red apple on the near cloth",
+      "pixel": [
+        492,
+        866
+      ],
+      "uv": [
+        0.292857,
+        0.645787
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "id": "basket-apples",
+  "object": 111436,
+  "museum": "The Art Institute of Chicago",
+  "record": "https://www.artic.edu/artworks/111436",
+  "api": "https://api.artic.edu/api/v1/artworks/111436",
+  "accession": "1926.252",
+  "title": "The Basket of Apples",
+  "museum_title": "The Basket of Apples",
+  "artist": "Paul Cezanne",
+  "date": "c. 1893",
+  "medium": "Oil on canvas",
+  "credit_line": "Helen Birch Bartlett Memorial Collection",
+  "rights": "Public domain. Open Access.",
+  "rights_url": "https://www.artic.edu/open-access/open-access-images",
+  "original_dimensions": [
+    1686,
+    1346
+  ],
+  "source_sha256": "1b0679b1534163f79c5c8b5a96632e67555ee88f67ee5278d19a7b96bf0e952c",
+  "crop_source_pixels": [
+    0,
+    0,
+    1686,
+    1346
+  ],
+  "image_url": "https://www.artic.edu/iiif/2/52ac8996-3460-cf71-cb42-5c4d0aa29b74/full/1686,/0/default.jpg",
+  "size": [
+    1680,
+    1341
+  ],
+  "sha256": "c9aba5c5a1c0ff569d672ed992994b0a8b61fce549be3902fe9b9f89dca792f1",
+  "preparation": "Box in the museum JPEG, in source pixels with exclusive right and bottom. Trim photographic surround where visible. Fit within 1680 × 1650 using Lanczos and encode at JPEG quality 93 with 4:4:4 sampling.",
+  "comparison_label": "Paul Cezanne, The Basket of Apples (c. 1893). The Art Institute of Chicago, 1926.252."
+}

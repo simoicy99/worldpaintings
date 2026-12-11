@@ -1,0 +1,35 @@
+{
+  "id": "socrates",
+  "object": 436105,
+  "museum": "The Metropolitan Museum of Art",
+  "record": "https://www.metmuseum.org/art/collection/search/436105",
+  "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/436105",
+  "accession": "31.45",
+  "title": "The Death of Socrates",
+  "museum_title": "The Death of Socrates",
+  "artist": "Jacques Louis David",
+  "date": "1787",
+  "medium": "Oil on canvas",
+  "credit_line": "Catharine Lorillard Wolfe Collection, Wolfe Fund, 1931",
+  "rights": "Public domain. Open Access.",
+  "rights_url": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+  "original_dimensions": [
+    4000,
+    2663
+  ],
+  "source_sha256": "eaff5a04103361fed9fba6f10ea7bed80ccdc595d664b6997c6bd32f0eee06a6",
+  "crop_source_pixels": [
+    48,
+    29,
+    3952,
+    2626
+  ],
+  "image_url": "https://images.metmuseum.org/CRDImages/ep/original/DP-13139-001.jpg",
+  "size": [
+    1680,
+    1118
+  ],
+  "sha256": "d66da28b04dac5a1bf2f6e051f27c28f0b0679f7c3c7afa2a6fefcafa1a4aac7",
+  "preparation": "Box in the museum JPEG, in source pixels with exclusive right and bottom. Trim photographic surround where visible. Fit within 1680 × 1650 using Lanczos and encode at JPEG quality 93 with 4:4:4 sampling.",
+  "comparison_label": "Jacques Louis David, The Death of Socrates (1787). The Metropolitan Museum of Art, 31.45."
+}

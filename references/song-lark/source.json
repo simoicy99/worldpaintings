@@ -1,0 +1,35 @@
+{
+  "id": "song-lark",
+  "object": 94841,
+  "museum": "The Art Institute of Chicago",
+  "record": "https://www.artic.edu/artworks/94841",
+  "api": "https://api.artic.edu/api/v1/artworks/94841",
+  "accession": "1894.1033",
+  "title": "The Song of the Lark",
+  "museum_title": "The Song of the Lark",
+  "artist": "Jules Breton",
+  "date": "1884",
+  "medium": "Oil on canvas",
+  "credit_line": "Henry Field Memorial Collection",
+  "rights": "Public domain. Open Access.",
+  "rights_url": "https://www.artic.edu/open-access/open-access-images",
+  "original_dimensions": [
+    1686,
+    2186
+  ],
+  "source_sha256": "0e443529e1990441d8a68379bcf70289abede19b890714b967e30278f96056b6",
+  "crop_source_pixels": [
+    0,
+    0,
+    1686,
+    2186
+  ],
+  "image_url": "https://www.artic.edu/iiif/2/48b2de88-ba73-8e19-f448-d1cef4a1c847/full/1686,/0/default.jpg",
+  "size": [
+    1273,
+    1650
+  ],
+  "sha256": "1d0f5ce5a029630528e2cc8b5d913409164b2f6821fcf85cc2e3b745b6d62f36",
+  "preparation": "Box in the museum JPEG, in source pixels with exclusive right and bottom. Trim photographic surround where visible. Fit within 1680 × 1650 using Lanczos and encode at JPEG quality 93 with 4:4:4 sampling.",
+  "comparison_label": "Jules Breton, The Song of the Lark (1884). The Art Institute of Chicago, 1894.1033."
+}

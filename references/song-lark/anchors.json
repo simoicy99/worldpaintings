@@ -1,0 +1,84 @@
+{
+  "crop": {
+    "image": "public/art/song-lark/original.jpg",
+    "museum": "The Art Institute of Chicago",
+    "object": 94841,
+    "accession": "1894.1033",
+    "region": [
+      0,
+      0,
+      1686,
+      2186
+    ],
+    "rotation": 0,
+    "size": [
+      1273,
+      1650
+    ],
+    "sha256": "1d0f5ce5a029630528e2cc8b5d913409164b2f6821fcf85cc2e3b745b6d62f36",
+    "url": "https://www.artic.edu/iiif/2/48b2de88-ba73-8e19-f448-d1cef4a1c847/full/1686,/0/default.jpg"
+  },
+  "coordinates": "Origin at upper left of the saved crop. The five landmarks were marked on the museum image before building.",
+  "anchors": [
+    {
+      "id": "sun",
+      "description": "Red semicircle at the horizon",
+      "pixel": [
+        451,
+        521
+      ],
+      "uv": [
+        0.354281,
+        0.315758
+      ]
+    },
+    {
+      "id": "face",
+      "description": "Upturned face of the reaper",
+      "pixel": [
+        727,
+        335
+      ],
+      "uv": [
+        0.571092,
+        0.20303
+      ]
+    },
+    {
+      "id": "sickle",
+      "description": "Curved point of the sickle",
+      "pixel": [
+        323,
+        908
+      ],
+      "uv": [
+        0.253731,
+        0.550303
+      ]
+    },
+    {
+      "id": "foot",
+      "description": "Leading bare foot on the brown earth",
+      "pixel": [
+        661,
+        1490
+      ],
+      "uv": [
+        0.519246,
+        0.90303
+      ]
+    },
+    {
+      "id": "hay",
+      "description": "Conical haystack at the far left",
+      "pixel": [
+        143,
+        538
+      ],
+      "uv": [
+        0.112333,
+        0.326061
+      ]
+    }
+  ]
+}

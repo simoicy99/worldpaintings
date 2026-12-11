@@ -1,0 +1,84 @@
+{
+  "crop": {
+    "image": "public/art/horse-fair/original.jpg",
+    "museum": "The Metropolitan Museum of Art",
+    "object": 435702,
+    "accession": "87.25",
+    "region": [
+      124,
+      121,
+      3872,
+      1920
+    ],
+    "rotation": 0,
+    "size": [
+      1680,
+      806
+    ],
+    "sha256": "92463c401935cfea165a7f50ac5441e6cfcd4d9915557df733333ccb0aa421cf",
+    "url": "https://images.metmuseum.org/CRDImages/ep/original/DP-23550-001.jpg"
+  },
+  "coordinates": "Origin at upper left of the saved crop. The five landmarks were marked on the museum image before building.",
+  "anchors": [
+    {
+      "id": "rearing",
+      "description": "Near shoulder of the rearing dark horse",
+      "pixel": [
+        665,
+        305
+      ],
+      "uv": [
+        0.395833,
+        0.378412
+      ]
+    },
+    {
+      "id": "white-head",
+      "description": "Pale horse head beside the rearing black",
+      "pixel": [
+        803,
+        353
+      ],
+      "uv": [
+        0.477976,
+        0.437965
+      ]
+    },
+    {
+      "id": "lead-horse",
+      "description": "Neck of the broad white horse",
+      "pixel": [
+        1271,
+        404
+      ],
+      "uv": [
+        0.756548,
+        0.501241
+      ]
+    },
+    {
+      "id": "dome",
+      "description": "Distant dome beyond the left avenue",
+      "pixel": [
+        163,
+        320
+      ],
+      "uv": [
+        0.097024,
+        0.397022
+      ]
+    },
+    {
+      "id": "handler",
+      "description": "Dark-mounted handler at the right of the line",
+      "pixel": [
+        1567,
+        442
+      ],
+      "uv": [
+        0.932738,
+        0.548387
+      ]
+    }
+  ]
+}

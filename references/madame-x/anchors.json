@@ -1,0 +1,84 @@
+{
+  "crop": {
+    "image": "public/art/madame-x/original.jpg",
+    "museum": "The Metropolitan Museum of Art",
+    "object": 12127,
+    "accession": "16.53",
+    "region": [
+      215,
+      168,
+      2126,
+      3832
+    ],
+    "rotation": 0,
+    "size": [
+      861,
+      1650
+    ],
+    "sha256": "af84e4257b9ec096dde638d25f8a70845dd14aa67a215d021d253ea6c0416058",
+    "url": "https://images.metmuseum.org/CRDImages/ad/original/DP-29006-001.jpg"
+  },
+  "coordinates": "Origin at upper left of the saved crop. The five landmarks were marked on the museum image before building.",
+  "anchors": [
+    {
+      "id": "profile",
+      "description": "Tipped nose in the sitter’s right-facing profile",
+      "pixel": [
+        479,
+        317
+      ],
+      "uv": [
+        0.55633,
+        0.192121
+      ]
+    },
+    {
+      "id": "strap",
+      "description": "Right shoulder strap",
+      "pixel": [
+        486,
+        458
+      ],
+      "uv": [
+        0.56446,
+        0.277576
+      ]
+    },
+    {
+      "id": "hand",
+      "description": "Hand gathering the skirt",
+      "pixel": [
+        593,
+        929
+      ],
+      "uv": [
+        0.688734,
+        0.56303
+      ]
+    },
+    {
+      "id": "table",
+      "description": "Near-left edge of the dark tabletop",
+      "pixel": [
+        145,
+        1020
+      ],
+      "uv": [
+        0.168409,
+        0.618182
+      ]
+    },
+    {
+      "id": "hem",
+      "description": "Black satin near the floor",
+      "pixel": [
+        550,
+        1522
+      ],
+      "uv": [
+        0.638792,
+        0.922424
+      ]
+    }
+  ]
+}

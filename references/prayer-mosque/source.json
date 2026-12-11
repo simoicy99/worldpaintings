@@ -1,0 +1,35 @@
+{
+  "id": "prayer-mosque",
+  "object": 436482,
+  "museum": "The Metropolitan Museum of Art",
+  "record": "https://www.metmuseum.org/art/collection/search/436482",
+  "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/436482",
+  "accession": "87.15.130",
+  "title": "Prayer in the Mosque",
+  "museum_title": "Prayer in the Mosque",
+  "artist": "Jean-Léon Gérôme",
+  "date": "by 1874",
+  "medium": "Oil on canvas",
+  "credit_line": "Catharine Lorillard Wolfe Collection, Bequest of Catharine Lorillard Wolfe, 1887",
+  "rights": "Public domain. Open Access.",
+  "rights_url": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+  "original_dimensions": [
+    3137,
+    3707
+  ],
+  "source_sha256": "97768084d9a664b6f28ef05e560d2356b3c4587123f4721253c66b156d6f48ea",
+  "crop_source_pixels": [
+    28,
+    41,
+    3087,
+    3622
+  ],
+  "image_url": "https://images.metmuseum.org/CRDImages/ep/original/DT1971.jpg",
+  "size": [
+    1409,
+    1650
+  ],
+  "sha256": "d8f5218026b9f702703c5640291a9705cdfe70fae17c4c073f72560204d3a866",
+  "preparation": "Box in the museum JPEG, in source pixels with exclusive right and bottom. Trim photographic surround where visible. Fit within 1680 × 1650 using Lanczos and encode at JPEG quality 93 with 4:4:4 sampling.",
+  "comparison_label": "Jean-Léon Gérôme, Prayer in the Mosque (by 1874). The Metropolitan Museum of Art, 87.15.130."
+}

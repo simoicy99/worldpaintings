@@ -1,0 +1,84 @@
+{
+  "crop": {
+    "image": "public/art/card-players/original.jpg",
+    "museum": "The Metropolitan Museum of Art",
+    "object": 435868,
+    "accession": "61.101.1",
+    "region": [
+      39,
+      44,
+      3858,
+      3056
+    ],
+    "rotation": 0,
+    "size": [
+      1680,
+      1325
+    ],
+    "sha256": "c5a9b79b8441e2166429ca17ca0cda2a69a522c9f5f74984a187e1d3bf002f06",
+    "url": "https://images.metmuseum.org/CRDImages/ep/original/DP231550.jpg"
+  },
+  "coordinates": "Origin at upper left of the saved crop. The five landmarks were marked on the museum image before building.",
+  "anchors": [
+    {
+      "id": "pipe",
+      "description": "Short pipe from the standing observer’s mouth",
+      "pixel": [
+        626,
+        142
+      ],
+      "uv": [
+        0.372619,
+        0.10717
+      ]
+    },
+    {
+      "id": "left-hat",
+      "description": "Chestnut brim of the left player",
+      "pixel": [
+        494,
+        406
+      ],
+      "uv": [
+        0.294048,
+        0.306415
+      ]
+    },
+    {
+      "id": "center-hat",
+      "description": "Crown of the seated middle player",
+      "pixel": [
+        896,
+        434
+      ],
+      "uv": [
+        0.533333,
+        0.327547
+      ]
+    },
+    {
+      "id": "cards",
+      "description": "Small cards at the centre of the grey tabletop",
+      "pixel": [
+        887,
+        857
+      ],
+      "uv": [
+        0.527976,
+        0.646792
+      ]
+    },
+    {
+      "id": "drawer",
+      "description": "Face of the drawer below the table",
+      "pixel": [
+        851,
+        1036
+      ],
+      "uv": [
+        0.506548,
+        0.781887
+      ]
+    }
+  ]
+}

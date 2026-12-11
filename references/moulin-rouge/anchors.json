@@ -1,0 +1,84 @@
+{
+  "crop": {
+    "image": "public/art/moulin-rouge/original.jpg",
+    "museum": "The Art Institute of Chicago",
+    "object": 61128,
+    "accession": "1928.610",
+    "region": [
+      0,
+      0,
+      1686,
+      1473
+    ],
+    "rotation": 0,
+    "size": [
+      1680,
+      1468
+    ],
+    "sha256": "f411e3048abde80a52ecce94666994674f249dcaa349ee38f6e7703d35057234",
+    "url": "https://www.artic.edu/iiif/2/defb4004-b500-218d-3d9b-9a02423f097d/full/1686,/0/default.jpg"
+  },
+  "coordinates": "Origin at upper left of the saved crop. The five landmarks were marked on the museum image before building.",
+  "anchors": [
+    {
+      "id": "green-face",
+      "description": "Pale green face entering at far right",
+      "pixel": [
+        1604,
+        633
+      ],
+      "uv": [
+        0.954762,
+        0.431199
+      ]
+    },
+    {
+      "id": "red-hair",
+      "description": "Orange hair gathered at the back of the seated woman",
+      "pixel": [
+        751,
+        556
+      ],
+      "uv": [
+        0.447024,
+        0.378747
+      ]
+    },
+    {
+      "id": "hat",
+      "description": "High dark hat of the bearded diner",
+      "pixel": [
+        1050,
+        430
+      ],
+      "uv": [
+        0.625,
+        0.292916
+      ]
+    },
+    {
+      "id": "table",
+      "description": "Bright glass at the near table edge",
+      "pixel": [
+        415,
+        862
+      ],
+      "uv": [
+        0.247024,
+        0.587193
+      ]
+    },
+    {
+      "id": "dancer",
+      "description": "Raised arms and light hair behind the table",
+      "pixel": [
+        1099,
+        197
+      ],
+      "uv": [
+        0.654167,
+        0.134196
+      ]
+    }
+  ]
+}

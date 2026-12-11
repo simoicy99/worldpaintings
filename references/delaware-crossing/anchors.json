@@ -1,0 +1,84 @@
+{
+  "crop": {
+    "image": "public/art/delaware-crossing/original.jpg",
+    "museum": "The Metropolitan Museum of Art",
+    "object": 11417,
+    "accession": "97.34",
+    "region": [
+      8,
+      7,
+      1923,
+      1126
+    ],
+    "rotation": 0,
+    "size": [
+      1680,
+      982
+    ],
+    "sha256": "0120523cdaffc41779b13138c264492ce2594006be4afc27ac13e4a7cf0e2b94",
+    "url": "https://images.metmuseum.org/CRDImages/ad/original/DP215410.jpg"
+  },
+  "coordinates": "Origin at upper left of the saved crop. The five landmarks were marked on the museum image before building.",
+  "anchors": [
+    {
+      "id": "hat",
+      "description": "Dark brim above Washington’s face",
+      "pixel": [
+        715,
+        320
+      ],
+      "uv": [
+        0.425595,
+        0.325866
+      ]
+    },
+    {
+      "id": "flag",
+      "description": "Blue folded field of the rising flag",
+      "pixel": [
+        1031,
+        266
+      ],
+      "uv": [
+        0.61369,
+        0.270876
+      ]
+    },
+    {
+      "id": "bow",
+      "description": "Upturned right end of the loaded hull",
+      "pixel": [
+        1512,
+        736
+      ],
+      "uv": [
+        0.9,
+        0.749491
+      ]
+    },
+    {
+      "id": "ice",
+      "description": "White ice ridge beside the bow wave",
+      "pixel": [
+        686,
+        815
+      ],
+      "uv": [
+        0.408333,
+        0.829939
+      ]
+    },
+    {
+      "id": "rower",
+      "description": "Green-coated standing figure at the oar",
+      "pixel": [
+        470,
+        544
+      ],
+      "uv": [
+        0.279762,
+        0.553971
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "id": "circus-sideshow",
+  "object": 437654,
+  "museum": "The Metropolitan Museum of Art",
+  "record": "https://www.metmuseum.org/art/collection/search/437654",
+  "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/437654",
+  "accession": "61.101.17",
+  "title": "Circus Sideshow (Parade de cirque)",
+  "museum_title": "Circus Sideshow (Parade de cirque)",
+  "artist": "Georges Seurat",
+  "date": "1887–88",
+  "medium": "Oil on canvas",
+  "credit_line": "Bequest of Stephen C. Clark, 1960",
+  "rights": "Public domain. Open Access.",
+  "rights_url": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+  "original_dimensions": [
+    3920,
+    2621
+  ],
+  "source_sha256": "8453f4fa9f01ad532c045807aae99a39edfd137629bace3cb4c1f65b00b9af42",
+  "crop_source_pixels": [
+    31,
+    42,
+    3881,
+    2587
+  ],
+  "image_url": "https://images.metmuseum.org/CRDImages/ep/original/DP375450_cropped.jpg",
+  "size": [
+    1680,
+    1111
+  ],
+  "sha256": "38233c8e57c3aabe84c831481d4da8259f6fc7a5328fe516180f0052b9c2de90",
+  "preparation": "Box in the museum JPEG, in source pixels with exclusive right and bottom. Trim photographic surround where visible. Fit within 1680 × 1650 using Lanczos and encode at JPEG quality 93 with 4:4:4 sampling.",
+  "comparison_label": "Georges Seurat, Circus Sideshow (Parade de cirque) (1887–88). The Metropolitan Museum of Art, 61.101.17."
+}

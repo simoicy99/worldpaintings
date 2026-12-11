@@ -1,0 +1,37 @@
+{
+  "id": "eight-bridges",
+  "object": 39664,
+  "museum": "The Metropolitan Museum of Art",
+  "record": "https://www.metmuseum.org/art/collection/search/39664",
+  "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/39664",
+  "accession": "53.7.1, .2",
+  "title": "Irises at Yatsuhashi (Eight Bridges)",
+  "museum_title": "Irises at Yatsuhashi (Eight Bridges)",
+  "artist": "Ogata Kōrin",
+  "date": "after 1709",
+  "medium": "Pair of six-panel folding screens; ink and color on gold leaf on paper",
+  "credit_line": "Purchase, Louisa Eldridge McBurney Gift, 1953",
+  "rights": "Public domain. Open Access.",
+  "rights_url": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+  "original_dimensions": [
+    2000,
+    970
+  ],
+  "source_sha256": "fe0d3180cc6743532e20aaafe6dd59f3ce1d68757222ef1562a5ba339014136f",
+  "crop_source_pixels": [
+    50,
+    52,
+    1954,
+    922
+  ],
+  "image_url": "https://images.metmuseum.org/CRDImages/as/original/DT231.jpg",
+  "size": [
+    1680,
+    768
+  ],
+  "sha256": "3b85178d5d7f1be86d6aad36a27fcd17ba579800c5e0b3cd8d42251b5e2f4e2a",
+  "preparation": "Box in the museum JPEG, in source pixels with exclusive right and bottom. Trim photographic surround where visible. Fit within 1680 × 1650 using Lanczos and encode at JPEG quality 93 with 4:4:4 sampling.",
+  "comparison_label": "Ogata Kōrin, Irises at Yatsuhashi (Eight Bridges) (after 1709). The Metropolitan Museum of Art, 53.7.1, .2.",
+  "source_note": "The uploaded Met reproduction (DT231.jpg, 2000 × 970) shows one six-panel screen of the pair (Met 53.7.1, .2), not both. The Met's accession 53.7.1, .2 and credit line cover the pair.",
+  "crop_note": "Letterboxing crop: source pixels x 50–1954, y 52–922 (exclusive right/bottom; 1904 × 870) removes the photographic surround around the screen frame, then scales to 1680 × 768. No painted area is cropped."
+}

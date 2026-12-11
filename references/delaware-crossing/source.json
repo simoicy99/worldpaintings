@@ -1,0 +1,35 @@
+{
+  "id": "delaware-crossing",
+  "object": 11417,
+  "museum": "The Metropolitan Museum of Art",
+  "record": "https://www.metmuseum.org/art/collection/search/11417",
+  "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/11417",
+  "accession": "97.34",
+  "title": "Washington Crossing the Delaware",
+  "museum_title": "Washington Crossing the Delaware",
+  "artist": "Emanuel Leutze",
+  "date": "1851",
+  "medium": "Oil on canvas",
+  "credit_line": "Gift of John Stewart Kennedy, 1897",
+  "rights": "Public domain. Open Access.",
+  "rights_url": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+  "original_dimensions": [
+    1937,
+    1135
+  ],
+  "source_sha256": "f421242b2362d204ea8718d8eff36e04fb1cba04f7b0e32cc077b2b5a4dbfc46",
+  "crop_source_pixels": [
+    8,
+    7,
+    1923,
+    1126
+  ],
+  "image_url": "https://images.metmuseum.org/CRDImages/ad/original/DP215410.jpg",
+  "size": [
+    1680,
+    982
+  ],
+  "sha256": "0120523cdaffc41779b13138c264492ce2594006be4afc27ac13e4a7cf0e2b94",
+  "preparation": "Box in the museum JPEG, in source pixels with exclusive right and bottom. Trim photographic surround where visible. Fit within 1680 × 1650 using Lanczos and encode at JPEG quality 93 with 4:4:4 sampling.",
+  "comparison_label": "Emanuel Leutze, Washington Crossing the Delaware (1851). The Metropolitan Museum of Art, 97.34."
+}

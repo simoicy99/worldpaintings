@@ -1,0 +1,35 @@
+{
+  "id": "moulin-rouge",
+  "object": 61128,
+  "museum": "The Art Institute of Chicago",
+  "record": "https://www.artic.edu/artworks/61128",
+  "api": "https://api.artic.edu/api/v1/artworks/61128",
+  "accession": "1928.610",
+  "title": "At the Moulin Rouge",
+  "museum_title": "At the Moulin Rouge",
+  "artist": "Henri de Toulouse-Lautrec",
+  "date": "1892–95",
+  "medium": "Oil on canvas",
+  "credit_line": "Helen Birch Bartlett Memorial Collection",
+  "rights": "Public domain. Open Access.",
+  "rights_url": "https://www.artic.edu/open-access/open-access-images",
+  "original_dimensions": [
+    1686,
+    1473
+  ],
+  "source_sha256": "0bf6bc568f5b92ee44151ef26daa9f5d2bb9baed74a7765edfe39f9d74a55e9e",
+  "crop_source_pixels": [
+    0,
+    0,
+    1686,
+    1473
+  ],
+  "image_url": "https://www.artic.edu/iiif/2/defb4004-b500-218d-3d9b-9a02423f097d/full/1686,/0/default.jpg",
+  "size": [
+    1680,
+    1468
+  ],
+  "sha256": "f411e3048abde80a52ecce94666994674f249dcaa349ee38f6e7703d35057234",
+  "preparation": "Box in the museum JPEG, in source pixels with exclusive right and bottom. Trim photographic surround where visible. Fit within 1680 × 1650 using Lanczos and encode at JPEG quality 93 with 4:4:4 sampling.",
+  "comparison_label": "Henri de Toulouse-Lautrec, At the Moulin Rouge (1892–95). The Art Institute of Chicago, 1928.610."
+}

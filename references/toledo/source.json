@@ -1,0 +1,35 @@
+{
+  "id": "toledo",
+  "object": 436575,
+  "museum": "The Metropolitan Museum of Art",
+  "record": "https://www.metmuseum.org/art/collection/search/436575",
+  "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/436575",
+  "accession": "29.100.6",
+  "title": "View of Toledo",
+  "museum_title": "View of Toledo",
+  "artist": "El Greco (Domenikos Theotokopoulos)",
+  "date": "ca. 1599–1600",
+  "medium": "Oil on canvas",
+  "credit_line": "H. O. Havemeyer Collection, Bequest of Mrs. H. O. Havemeyer, 1929",
+  "rights": "Public domain. Open Access.",
+  "rights_url": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+  "original_dimensions": [
+    3496,
+    3934
+  ],
+  "source_sha256": "c3c374cf56e99bfbe16c45c9b152f8fc3821d2bbc1cd30655fc966e6771cc35a",
+  "crop_source_pixels": [
+    31,
+    24,
+    3468,
+    3906
+  ],
+  "image_url": "https://images.metmuseum.org/CRDImages/ep/original/DP349564.jpg",
+  "size": [
+    1461,
+    1650
+  ],
+  "sha256": "d81207ae071eecc834a631e4330ebcdad823aaae860b7939fdbd584566814dbe",
+  "preparation": "Box in the museum JPEG, in source pixels with exclusive right and bottom. Trim photographic surround where visible. Fit within 1680 × 1650 using Lanczos and encode at JPEG quality 93 with 4:4:4 sampling.",
+  "comparison_label": "El Greco (Domenikos Theotokopoulos), View of Toledo (ca. 1599–1600). The Metropolitan Museum of Art, 29.100.6."
+}

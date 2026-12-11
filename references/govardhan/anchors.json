@@ -1,0 +1,84 @@
+{
+  "crop": {
+    "image": "public/art/govardhan/original.jpg",
+    "museum": "The Metropolitan Museum of Art",
+    "object": 448183,
+    "accession": "28.63.1",
+    "region": [
+      366,
+      480,
+      2443,
+      3540
+    ],
+    "rotation": 0,
+    "size": [
+      1120,
+      1650
+    ],
+    "sha256": "e5613a798ee5c40a084526630db17a883e76e29be65d5cd52d2735fb7e9566a1",
+    "url": "https://images.metmuseum.org/CRDImages/is/original/DP231327.jpg"
+  },
+  "coordinates": "Origin at upper left of the saved crop. The five landmarks were marked on the museum image before building.",
+  "anchors": [
+    {
+      "id": "krishna",
+      "description": "Blue head above the saffron robe",
+      "pixel": [
+        603,
+        1003
+      ],
+      "uv": [
+        0.538393,
+        0.607879
+      ]
+    },
+    {
+      "id": "hand",
+      "description": "Raised hand beneath the underside of the mountain",
+      "pixel": [
+        629,
+        898
+      ],
+      "uv": [
+        0.561607,
+        0.544242
+      ]
+    },
+    {
+      "id": "peak",
+      "description": "Pink crest below the band of dark sky",
+      "pixel": [
+        669,
+        148
+      ],
+      "uv": [
+        0.597321,
+        0.089697
+      ]
+    },
+    {
+      "id": "cattle",
+      "description": "White cow reclining at the lower edge",
+      "pixel": [
+        675,
+        1587
+      ],
+      "uv": [
+        0.602679,
+        0.961818
+      ]
+    },
+    {
+      "id": "villager",
+      "description": "Orange-clad figure on the near right",
+      "pixel": [
+        784,
+        1420
+      ],
+      "uv": [
+        0.7,
+        0.860606
+      ]
+    }
+  ]
+}

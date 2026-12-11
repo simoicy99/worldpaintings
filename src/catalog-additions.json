@@ -522,5 +522,725 @@
       1271
     ],
     "note": "The museum painting sets the opening view. The paths beyond its edges are imagined."
+  },
+  {
+    "id": "harvesters",
+    "title": "The Harvesters",
+    "aliases": [
+      "Harvesters",
+      "The Harvesters — Month of August",
+      "Bruegel wheat field"
+    ],
+    "artist": "Pieter Bruegel the Elder",
+    "date": "1565",
+    "museum": "The Metropolitan Museum of Art",
+    "museumIds": [
+      "Met",
+      "435809",
+      "19.164"
+    ],
+    "keywords": [
+      "Met",
+      "Oil on oak",
+      "Bruegel",
+      "Netherlandish",
+      "harvest",
+      "wheat",
+      "landscape"
+    ],
+    "description": "A wheat field gives way to a meal beneath a pear tree and a far harbour.",
+    "medium": "Oil on oak",
+    "credit": "Rogers Fund, 1919, 19.164",
+    "href": "https://www.metmuseum.org/art/collection/search/435809",
+    "size": [
+      1680,
+      1233
+    ],
+    "note": "The museum painting sets the opening view. The paths beyond its edges are imagined."
+  },
+  {
+    "id": "toledo",
+    "title": "View of Toledo",
+    "aliases": [
+      "El Greco Toledo",
+      "Toledo in a Storm"
+    ],
+    "artist": "El Greco (Domenikos Theotokopoulos)",
+    "date": "ca. 1599–1600",
+    "museum": "The Metropolitan Museum of Art",
+    "museumIds": [
+      "Met",
+      "436575",
+      "29.100.6"
+    ],
+    "keywords": [
+      "Met",
+      "Oil on canvas",
+      "El Greco",
+      "Greek",
+      "Spain",
+      "cityscape",
+      "storm"
+    ],
+    "description": "A white bridge and the city of Toledo rise above a dark river gorge under a storm.",
+    "medium": "Oil on canvas",
+    "credit": "H. O. Havemeyer Collection, Bequest of Mrs. H. O. Havemeyer, 1929, 29.100.6",
+    "href": "https://www.metmuseum.org/art/collection/search/436575",
+    "size": [
+      1461,
+      1650
+    ],
+    "note": "The museum painting sets the opening view. The paths beyond its edges are imagined."
+  },
+  {
+    "id": "delaware-crossing",
+    "title": "Washington Crossing the Delaware",
+    "aliases": [
+      "Washington Crossing the Delaware River",
+      "Leutze Delaware"
+    ],
+    "artist": "Emanuel Leutze",
+    "date": "1851",
+    "museum": "The Metropolitan Museum of Art",
+    "museumIds": [
+      "Met",
+      "11417",
+      "97.34"
+    ],
+    "keywords": [
+      "Met",
+      "Oil on canvas",
+      "Leutze",
+      "American",
+      "Revolutionary War",
+      "history painting",
+      "ice",
+      "boat"
+    ],
+    "description": "A crowded wooden boat cuts between pale slabs of ice on the Delaware.",
+    "medium": "Oil on canvas",
+    "credit": "Gift of John Stewart Kennedy, 1897, 97.34",
+    "href": "https://www.metmuseum.org/art/collection/search/11417",
+    "size": [
+      1680,
+      982
+    ],
+    "note": "The museum painting sets the opening view. The paths beyond its edges are imagined."
+  },
+  {
+    "id": "socrates",
+    "title": "The Death of Socrates",
+    "aliases": [
+      "Death of Socrates",
+      "Socrates and the hemlock",
+      "La Mort de Socrate"
+    ],
+    "artist": "Jacques Louis David",
+    "date": "1787",
+    "museum": "The Metropolitan Museum of Art",
+    "museumIds": [
+      "Met",
+      "436105",
+      "31.45"
+    ],
+    "keywords": [
+      "Met",
+      "Oil on canvas",
+      "David",
+      "French",
+      "Neoclassical",
+      "prison",
+      "hemlock",
+      "history painting"
+    ],
+    "description": "Warm side light falls across a prison bed, the raised hand and the cup.",
+    "medium": "Oil on canvas",
+    "credit": "Catharine Lorillard Wolfe Collection, Wolfe Fund, 1931, 31.45",
+    "href": "https://www.metmuseum.org/art/collection/search/436105",
+    "size": [
+      1680,
+      1118
+    ],
+    "note": "The museum painting sets the opening view. The paths beyond its edges are imagined."
+  },
+  {
+    "id": "madame-x",
+    "title": "Madame X (Virginie Amélie Avegno Gautreau)",
+    "aliases": [
+      "Madame X",
+      "Madame Gautreau",
+      "Portrait of Madame X"
+    ],
+    "artist": "John Singer Sargent",
+    "date": "1883–84",
+    "museum": "The Metropolitan Museum of Art",
+    "museumIds": [
+      "Met",
+      "12127",
+      "16.53"
+    ],
+    "keywords": [
+      "Met",
+      "Oil on canvas",
+      "Sargent",
+      "American",
+      "portrait",
+      "black dress"
+    ],
+    "description": "A black satin dress and a pale profile stand beside a small wooden table.",
+    "medium": "Oil on canvas",
+    "credit": "Arthur Hoppock Hearn Fund, 1916, 16.53",
+    "href": "https://www.metmuseum.org/art/collection/search/12127",
+    "size": [
+      861,
+      1650
+    ],
+    "note": "The museum painting sets the opening view. The paths beyond its edges are imagined."
+  },
+  {
+    "id": "card-players",
+    "title": "The Card Players",
+    "aliases": [
+      "Card Players",
+      "Les Joueurs de cartes",
+      "Cezanne card players"
+    ],
+    "artist": "Paul Cézanne",
+    "date": "1890–92",
+    "museum": "The Metropolitan Museum of Art",
+    "museumIds": [
+      "Met",
+      "435868",
+      "61.101.1"
+    ],
+    "keywords": [
+      "Met",
+      "Oil on canvas",
+      "Cezanne",
+      "Cézanne",
+      "French",
+      "Post-Impressionist",
+      "genre scene"
+    ],
+    "description": "A card table, seated players and watching figures fill a quiet room.",
+    "medium": "Oil on canvas",
+    "credit": "Bequest of Stephen C. Clark, 1960, 61.101.1",
+    "href": "https://www.metmuseum.org/art/collection/search/435868",
+    "size": [
+      1680,
+      1325
+    ],
+    "note": "The museum painting sets the opening view. The paths beyond its edges are imagined."
+  },
+  {
+    "id": "horse-fair",
+    "title": "The Horse Fair",
+    "aliases": [
+      "Horse Fair",
+      "Le Marché aux chevaux",
+      "Rosa Bonheur Horse Fair"
+    ],
+    "artist": "Rosa Bonheur",
+    "date": "1852–55",
+    "museum": "The Metropolitan Museum of Art",
+    "museumIds": [
+      "Met",
+      "435702",
+      "87.25"
+    ],
+    "keywords": [
+      "Met",
+      "Oil on canvas",
+      "Bonheur",
+      "French",
+      "horses",
+      "animal painting"
+    ],
+    "description": "Handlers bring a procession of heavy horses down the tree-lined avenue.",
+    "medium": "Oil on canvas",
+    "credit": "Gift of Cornelius Vanderbilt, 1887, 87.25",
+    "href": "https://www.metmuseum.org/art/collection/search/435702",
+    "size": [
+      1680,
+      806
+    ],
+    "note": "The museum painting sets the opening view. The paths beyond its edges are imagined."
+  },
+  {
+    "id": "circus-sideshow",
+    "title": "Circus Sideshow (Parade de cirque)",
+    "aliases": [
+      "Parade de cirque",
+      "Circus Sideshow",
+      "Seurat Parade"
+    ],
+    "artist": "Georges Seurat",
+    "date": "1887–88",
+    "museum": "The Metropolitan Museum of Art",
+    "museumIds": [
+      "Met",
+      "437654",
+      "61.101.17"
+    ],
+    "keywords": [
+      "Met",
+      "Oil on canvas",
+      "Seurat",
+      "French",
+      "Pointillism",
+      "Neo-Impressionist",
+      "night",
+      "trombone"
+    ],
+    "description": "A trombonist stands on a gaslit platform above the spectators’ hats.",
+    "medium": "Oil on canvas",
+    "credit": "Bequest of Stephen C. Clark, 1960, 61.101.17",
+    "href": "https://www.metmuseum.org/art/collection/search/437654",
+    "size": [
+      1680,
+      1111
+    ],
+    "note": "The museum painting sets the opening view. The paths beyond its edges are imagined."
+  },
+  {
+    "id": "oude-kerk",
+    "title": "Interior of the Oude Kerk, Delft",
+    "aliases": [
+      "Oude Kerk Delft",
+      "De Witte Delft church interior",
+      "Interior of the Oude Kerk"
+    ],
+    "artist": "Emanuel de Witte",
+    "date": "probably 1650",
+    "museum": "The Metropolitan Museum of Art",
+    "museumIds": [
+      "Met",
+      "438490",
+      "2001.403"
+    ],
+    "keywords": [
+      "Met",
+      "Oil on wood",
+      "de Witte",
+      "Dutch",
+      "church interior",
+      "Delft",
+      "Dutch Golden Age"
+    ],
+    "description": "White columns, sun and shadow divide the nave of Delft’s old church.",
+    "medium": "Oil on wood",
+    "credit": "Purchase, Lila Acheson Wallace, Virgilia and Walter C. Klein, The Walter C. Klein Foundation, Edwin Weisl Jr., and Frank E. Richardson Gifts, and Bequest of Theodore Rousseau and Gift of Lincoln Kirstein, by exchange, 2001, 2001.403",
+    "href": "https://www.metmuseum.org/art/collection/search/438490",
+    "size": [
+      1179,
+      1650
+    ],
+    "note": "The museum painting sets the opening view. The paths beyond its edges are imagined."
+  },
+  {
+    "id": "island-dead",
+    "title": "Island of the Dead",
+    "aliases": [
+      "Die Toteninsel",
+      "Isle of the Dead",
+      "Toteninsel"
+    ],
+    "artist": "Arnold Böcklin",
+    "date": "1880",
+    "museum": "The Metropolitan Museum of Art",
+    "museumIds": [
+      "Met",
+      "435683",
+      "26.90"
+    ],
+    "keywords": [
+      "Met",
+      "Oil on wood",
+      "Bocklin",
+      "Böcklin",
+      "Swiss",
+      "Symbolism",
+      "cypress",
+      "boat"
+    ],
+    "description": "A small white boat approaches the stone landing of a cypress island.",
+    "medium": "Oil on wood",
+    "credit": "Reisinger Fund, 1926, 26.90",
+    "href": "https://www.metmuseum.org/art/collection/search/435683",
+    "size": [
+      1680,
+      1016
+    ],
+    "note": "The museum painting sets the opening view. The paths beyond its edges are imagined."
+  },
+  {
+    "id": "basket-apples",
+    "title": "The Basket of Apples",
+    "aliases": [
+      "Basket of Apples",
+      "Cézanne Basket of Apples",
+      "Le Panier de pommes"
+    ],
+    "artist": "Paul Cezanne",
+    "date": "c. 1893",
+    "museum": "The Art Institute of Chicago",
+    "museumIds": [
+      "AIC",
+      "111436",
+      "1926.252"
+    ],
+    "keywords": [
+      "AIC",
+      "Oil on canvas",
+      "Cezanne",
+      "Cézanne",
+      "French",
+      "Post-Impressionist",
+      "still life",
+      "apples"
+    ],
+    "description": "Apples spill from a tipped basket onto a striped cloth beside a dark bottle.",
+    "medium": "Oil on canvas",
+    "credit": "Helen Birch Bartlett Memorial Collection, 1926.252",
+    "href": "https://www.artic.edu/artworks/111436",
+    "size": [
+      1680,
+      1341
+    ],
+    "note": "The museum painting sets the opening view. The paths beyond its edges are imagined."
+  },
+  {
+    "id": "song-lark",
+    "title": "The Song of the Lark",
+    "aliases": [
+      "Song of the Lark",
+      "Breton Song of the Lark",
+      "Le Chant de l’alouette"
+    ],
+    "artist": "Jules Breton",
+    "date": "1884",
+    "museum": "The Art Institute of Chicago",
+    "museumIds": [
+      "AIC",
+      "94841",
+      "1894.1033"
+    ],
+    "keywords": [
+      "AIC",
+      "Oil on canvas",
+      "Breton",
+      "French",
+      "Realism",
+      "reaper",
+      "fields",
+      "dawn"
+    ],
+    "description": "A young reaper pauses with her sickle as dawn reaches the open fields.",
+    "medium": "Oil on canvas",
+    "credit": "Henry Field Memorial Collection, 1894.1033",
+    "href": "https://www.artic.edu/artworks/94841",
+    "size": [
+      1273,
+      1650
+    ],
+    "note": "The museum painting sets the opening view. The paths beyond its edges are imagined."
+  },
+  {
+    "id": "eight-bridges",
+    "title": "Irises at Yatsuhashi (Eight Bridges)",
+    "aliases": [
+      "Yatsuhashi",
+      "Eight Bridges",
+      "Irises at Yatsuhashi",
+      "Korin irises",
+      "Kakitsubata screens"
+    ],
+    "artist": "Ogata Kōrin",
+    "date": "after 1709",
+    "museum": "The Metropolitan Museum of Art",
+    "museumIds": [
+      "Met",
+      "39664",
+      "53.7.1, .2"
+    ],
+    "keywords": [
+      "Met",
+      "Pair of six-panel folding screens; ink and color on gold leaf on paper",
+      "Kōrin",
+      "Korin",
+      "Ogata Korin",
+      "Rinpa",
+      "Japanese",
+      "Edo period",
+      "irises",
+      "folding screen",
+      "gold leaf"
+    ],
+    "description": "Angular timber bridges cross clusters of blue irises against gold leaf.",
+    "medium": "Pair of six-panel folding screens; ink and color on gold leaf on paper",
+    "credit": "Purchase, Louisa Eldridge McBurney Gift, 1953, 53.7.1, .2",
+    "href": "https://www.metmuseum.org/art/collection/search/39664",
+    "size": [
+      1680,
+      768
+    ],
+    "note": "The Met’s uploaded reproduction shows one screen of a pair, letterboxed to the painted surface. The paths beyond its edges are imagined."
+  },
+  {
+    "id": "gulf-stream",
+    "title": "The Gulf Stream",
+    "aliases": [
+      "Gulf Stream",
+      "Homer Gulf Stream",
+      "The Gulf Stream (Winslow Homer)"
+    ],
+    "artist": "Winslow Homer",
+    "date": "1899; reworked by 1906",
+    "museum": "The Metropolitan Museum of Art",
+    "museumIds": [
+      "Met",
+      "11122",
+      "06.1234"
+    ],
+    "keywords": [
+      "Met",
+      "Oil on canvas",
+      "Homer",
+      "American",
+      "seascape",
+      "sailboat",
+      "waterspout"
+    ],
+    "description": "A dismasted sailboat rolls between turquoise swells beneath a distant waterspout.",
+    "medium": "Oil on canvas",
+    "credit": "Catharine Lorillard Wolfe Collection, Wolfe Fund, 1906, 06.1234",
+    "href": "https://www.metmuseum.org/art/collection/search/11122",
+    "size": [
+      1680,
+      1005
+    ],
+    "note": "The museum painting sets the opening view. The paths beyond its edges are imagined."
+  },
+  {
+    "id": "improvisation-30",
+    "title": "Improvisation No. 30 (Cannons)",
+    "aliases": [
+      "Improvisation 30",
+      "Cannons",
+      "Improvisation No. 30"
+    ],
+    "artist": "Vasily Kandinsky",
+    "date": "1913",
+    "museum": "The Art Institute of Chicago",
+    "museumIds": [
+      "AIC",
+      "8991",
+      "1931.511"
+    ],
+    "keywords": [
+      "AIC",
+      "Oil on canvas",
+      "Kandinsky",
+      "Russian",
+      "Abstract",
+      "Expressionism",
+      "Blaue Reiter"
+    ],
+    "description": "Black diagonals, red and yellow forms and curling strokes open into a painted landscape.",
+    "medium": "Oil on canvas",
+    "credit": "Arthur Jerome Eddy Memorial Collection, 1931.511",
+    "href": "https://www.artic.edu/artworks/8991",
+    "size": [
+      1643,
+      1650
+    ],
+    "note": "The museum painting sets the opening view. The paths beyond its edges are imagined."
+  },
+  {
+    "id": "moulin-rouge",
+    "title": "At the Moulin Rouge",
+    "aliases": [
+      "Moulin Rouge",
+      "Au Moulin Rouge",
+      "Toulouse-Lautrec Moulin Rouge"
+    ],
+    "artist": "Henri de Toulouse-Lautrec",
+    "date": "1892–95",
+    "museum": "The Art Institute of Chicago",
+    "museumIds": [
+      "AIC",
+      "61128",
+      "1928.610"
+    ],
+    "keywords": [
+      "AIC",
+      "Oil on canvas",
+      "Toulouse-Lautrec",
+      "Lautrec",
+      "French",
+      "Post-Impressionist",
+      "Paris",
+      "café",
+      "dance hall"
+    ],
+    "description": "Lamplight catches the faces around a café table in the Paris dance hall.",
+    "medium": "Oil on canvas",
+    "credit": "Helen Birch Bartlett Memorial Collection, 1928.610",
+    "href": "https://www.artic.edu/artworks/61128",
+    "size": [
+      1680,
+      1468
+    ],
+    "note": "The museum painting sets the opening view. The paths beyond its edges are imagined."
+  },
+  {
+    "id": "flowering-orchard",
+    "title": "The Flowering Orchard",
+    "aliases": [
+      "Flowering Orchard",
+      "Van Gogh orchard",
+      "Blossoming orchard"
+    ],
+    "artist": "Vincent van Gogh",
+    "date": "1888",
+    "museum": "The Metropolitan Museum of Art",
+    "museumIds": [
+      "Met",
+      "436527",
+      "56.13"
+    ],
+    "keywords": [
+      "Met",
+      "Oil on canvas",
+      "van Gogh",
+      "Van Gogh",
+      "Dutch",
+      "Arles",
+      "Provence",
+      "blossom",
+      "Post-Impressionist"
+    ],
+    "description": "A pale, blossoming orchard stands on furrowed ground under a light Provençal sky.",
+    "medium": "Oil on canvas",
+    "credit": "The Mr. and Mrs. Henry Ittleson Jr. Purchase Fund, 1956, 56.13",
+    "href": "https://www.metmuseum.org/art/collection/search/436527",
+    "size": [
+      1209,
+      1650
+    ],
+    "note": "The museum painting sets the opening view. The paths beyond its edges are imagined."
+  },
+  {
+    "id": "vanitas",
+    "title": "Still Life with a Skull and a Writing Quill",
+    "aliases": [
+      "Vanitas",
+      "Skull and Writing Quill",
+      "Claesz vanitas",
+      "Still Life with a Skull"
+    ],
+    "artist": "Pieter Claesz",
+    "date": "1628",
+    "museum": "The Metropolitan Museum of Art",
+    "museumIds": [
+      "Met",
+      "435904",
+      "49.107"
+    ],
+    "keywords": [
+      "Met",
+      "Oil on wood",
+      "Claesz",
+      "Dutch",
+      "still life",
+      "skull",
+      "memento mori",
+      "Dutch Golden Age"
+    ],
+    "description": "A skull, overturned glass, books and quill sit on a table in cool side light.",
+    "medium": "Oil on wood",
+    "credit": "Rogers Fund, 1949, 49.107",
+    "href": "https://www.metmuseum.org/art/collection/search/435904",
+    "size": [
+      1680,
+      1122
+    ],
+    "note": "The museum painting sets the opening view. The paths beyond its edges are imagined."
+  },
+  {
+    "id": "prayer-mosque",
+    "title": "Prayer in the Mosque",
+    "aliases": [
+      "Prayer in the Mosque",
+      "Gérôme mosque",
+      "La Prière dans la mosquée"
+    ],
+    "artist": "Jean-Léon Gérôme",
+    "date": "by 1874",
+    "museum": "The Metropolitan Museum of Art",
+    "museumIds": [
+      "Met",
+      "436482",
+      "87.15.130"
+    ],
+    "keywords": [
+      "Met",
+      "Oil on canvas",
+      "Gérôme",
+      "Gerome",
+      "French",
+      "Orientalism",
+      "mosque",
+      "interior"
+    ],
+    "description": "Worshippers and repeating columns occupy a sunlit mosque interior.",
+    "medium": "Oil on canvas",
+    "credit": "Catharine Lorillard Wolfe Collection, Bequest of Catharine Lorillard Wolfe, 1887, 87.15.130",
+    "href": "https://www.metmuseum.org/art/collection/search/436482",
+    "size": [
+      1409,
+      1650
+    ],
+    "note": "The museum painting sets the opening view. The paths beyond its edges are imagined."
+  },
+  {
+    "id": "govardhan",
+    "title": "Krishna Lifts Mount Govardhan",
+    "aliases": [
+      "\"Krishna Holds Up Mount Govardhan to Shelter the Villagers of Braj\", Folio from a Harivamsa (The Legend of Hari (Krishna))",
+      "Krishna Holds Up Mount Govardhan",
+      "Govardhan",
+      "Harivamsa folio",
+      "Legend of Hari"
+    ],
+    "artist": "Mughal court workshop (artist unrecorded)",
+    "date": "ca. 1590–95",
+    "museum": "The Metropolitan Museum of Art",
+    "museumIds": [
+      "Met",
+      "448183",
+      "28.63.1"
+    ],
+    "keywords": [
+      "Met",
+      "Ink, opaque watercolor, and gold on paper",
+      "Krishna",
+      "Govardhan",
+      "Harivamsa",
+      "Mughal",
+      "Indian",
+      "manuscript",
+      "miniature",
+      "folio"
+    ],
+    "description": "Krishna holds a mountain above villagers and cattle sheltering from the storm.",
+    "medium": "Ink, opaque watercolor, and gold on paper",
+    "credit": "Purchase, Edward C. Moore Jr. Gift, 1928, 28.63.1",
+    "href": "https://www.metmuseum.org/art/collection/search/448183",
+    "size": [
+      1120,
+      1650
+    ],
+    "note": "The museum painting sets the opening view. The paths beyond its edges are imagined."
   }
 ]

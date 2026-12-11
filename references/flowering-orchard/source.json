@@ -1,0 +1,35 @@
+{
+  "id": "flowering-orchard",
+  "object": 436527,
+  "museum": "The Metropolitan Museum of Art",
+  "record": "https://www.metmuseum.org/art/collection/search/436527",
+  "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/436527",
+  "accession": "56.13",
+  "title": "The Flowering Orchard",
+  "museum_title": "The Flowering Orchard",
+  "artist": "Vincent van Gogh",
+  "date": "1888",
+  "medium": "Oil on canvas",
+  "credit_line": "The Mr. and Mrs. Henry Ittleson Jr. Purchase Fund, 1956",
+  "rights": "Public domain. Open Access.",
+  "rights_url": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+  "original_dimensions": [
+    2985,
+    4000
+  ],
+  "source_sha256": "cc5d568752a390f16ba6ac1c922827e87d298a1defa6573740a99e02b8ee1cf8",
+  "crop_source_pixels": [
+    113,
+    100,
+    2866,
+    3856
+  ],
+  "image_url": "https://images.metmuseum.org/CRDImages/ep/original/DP-14936-045.jpg",
+  "size": [
+    1209,
+    1650
+  ],
+  "sha256": "fb59b00c0d6a17681b2134dc2d1eb7053a77418cea976948573d6aaaf04c0520",
+  "preparation": "Box in the museum JPEG, in source pixels with exclusive right and bottom. Trim photographic surround where visible. Fit within 1680 × 1650 using Lanczos and encode at JPEG quality 93 with 4:4:4 sampling.",
+  "comparison_label": "Vincent van Gogh, The Flowering Orchard (1888). The Metropolitan Museum of Art, 56.13."
+}

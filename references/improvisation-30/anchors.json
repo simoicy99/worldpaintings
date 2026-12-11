@@ -1,0 +1,84 @@
+{
+  "crop": {
+    "image": "public/art/improvisation-30/original.jpg",
+    "museum": "The Art Institute of Chicago",
+    "object": 8991,
+    "accession": "1931.511",
+    "region": [
+      0,
+      0,
+      1686,
+      1693
+    ],
+    "rotation": 0,
+    "size": [
+      1643,
+      1650
+    ],
+    "sha256": "6ae8a2cf1aa14ca0569a88e9c53e0f12034e5fb10ee1f9c8d3bbfceb977f50a1",
+    "url": "https://www.artic.edu/iiif/2/b5bc6b66-9e6e-fe57-dcec-fc49e820e904/full/1686,/0/default.jpg"
+  },
+  "coordinates": "Origin at upper left of the saved crop. The five landmarks were marked on the museum image before building.",
+  "anchors": [
+    {
+      "id": "blue",
+      "description": "Central ultramarine mound",
+      "pixel": [
+        766,
+        889
+      ],
+      "uv": [
+        0.46622,
+        0.538788
+      ]
+    },
+    {
+      "id": "sun",
+      "description": "Pale yellow disk at upper right",
+      "pixel": [
+        1423,
+        295
+      ],
+      "uv": [
+        0.866099,
+        0.178788
+      ]
+    },
+    {
+      "id": "red",
+      "description": "Upright vermilion shape",
+      "pixel": [
+        1158,
+        693
+      ],
+      "uv": [
+        0.704808,
+        0.42
+      ]
+    },
+    {
+      "id": "wheel",
+      "description": "Black curved wheel stroke below right",
+      "pixel": [
+        1452,
+        1366
+      ],
+      "uv": [
+        0.883749,
+        0.827879
+      ]
+    },
+    {
+      "id": "white",
+      "description": "White jagged form in the lower centre",
+      "pixel": [
+        820,
+        1234
+      ],
+      "uv": [
+        0.499087,
+        0.747879
+      ]
+    }
+  ]
+}

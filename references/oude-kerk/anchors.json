@@ -1,0 +1,84 @@
+{
+  "crop": {
+    "image": "public/art/oude-kerk/original.jpg",
+    "museum": "The Metropolitan Museum of Art",
+    "object": 438490,
+    "accession": "2001.403",
+    "region": [
+      59,
+      67,
+      2611,
+      3640
+    ],
+    "rotation": 0,
+    "size": [
+      1179,
+      1650
+    ],
+    "sha256": "95e700bf3b70c2658c6d400568b2999f74727915888e48fe0a1ec60f1b48a86f",
+    "url": "https://images.metmuseum.org/CRDImages/ep/original/DP145954.jpg"
+  },
+  "coordinates": "Origin at upper left of the saved crop. The five landmarks were marked on the museum image before building.",
+  "anchors": [
+    {
+      "id": "shield",
+      "description": "Gold and black memorial on the central column",
+      "pixel": [
+        635,
+        559
+      ],
+      "uv": [
+        0.538592,
+        0.338788
+      ]
+    },
+    {
+      "id": "dog",
+      "description": "Pale dog on the paving",
+      "pixel": [
+        975,
+        1380
+      ],
+      "uv": [
+        0.826972,
+        0.836364
+      ]
+    },
+    {
+      "id": "column",
+      "description": "Lower moulding of the near central pier",
+      "pixel": [
+        567,
+        1059
+      ],
+      "uv": [
+        0.480916,
+        0.641818
+      ]
+    },
+    {
+      "id": "boys",
+      "description": "Dark hat of the figure at the pier",
+      "pixel": [
+        519,
+        1327
+      ],
+      "uv": [
+        0.440204,
+        0.804242
+      ]
+    },
+    {
+      "id": "window",
+      "description": "Light inside the tall traceried window",
+      "pixel": [
+        782,
+        749
+      ],
+      "uv": [
+        0.663274,
+        0.453939
+      ]
+    }
+  ]
+}
