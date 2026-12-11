@@ -8,7 +8,7 @@ import { Painter } from './painter';
 import { dilate, fillPolygon, inpaint, meanColor, type Outline } from './raster';
 import { convexHull, reliefGeometry, type ReliefShape } from './relief';
 import { makeGrain, painterUniforms, reliefMaterial, studyHorizon, type ShaderShared } from './shaders';
-import { surroundComposite, surroundGuide, surroundRect } from './surround';
+import { registerSurround, surroundComposite, surroundGuide, surroundRect, type SurroundRect } from './surround';
 
 export type { TreeStyle } from './flora';
 export type { ReliefShape } from './relief';
@@ -223,7 +223,8 @@ export function makeAtelier(spec: AtelierSpec): WorldFactory {
 async function createAtelierWorld(scene: THREE.Scene, spec: AtelierSpec): Promise<WalkableWorld> {
   const interior = spec.kind === 'interior';
   const surRect = surroundRect(spec.id);
-  const [img, surImg, ...sides] = await Promise.all([
+  // (let: the decoded surround is dropped once composited, so the world's closures do not keep it)
+  let [img, surImg, ...sides] = await Promise.all([
     loadImage(artUrl(spec.id, 'original.jpg')),
     surRect ? loadImage(artUrl(spec.id, 'surround.webp')).catch(() => null) : Promise.resolve(null),
     ...(['left', 'right', 'back'] as const).map((s) => loadImage(artUrl(spec.id, `${s}.webp`)).catch(() => null)),
@@ -467,8 +468,12 @@ async function createAtelierWorld(scene: THREE.Scene, spec: AtelierSpec): Promis
         dilate(m, W, H, pad);
         for (let i = 0; i < m.length; i++) if (m[i]) mask[i] = 1;
       }
+    }
+    // the surround's rect as delivered, refined by a small translation onto the original's own edges
+    const surFit: SurroundRect | null = surImg && surRect ? registerSurround(surImg, surRect, img, mask, W, H, horizon) : null;
+    if (mask) {
       // a registered surround supplies the empty landscape behind the erased objects
-      const guide = surImg && surRect ? surroundGuide(surImg, surRect, W, H) : null;
+      const guide = surImg && surFit ? surroundGuide(surImg, surFit, W, H) : null;
       inpaint(image.data, W, H, mask, horizon * H, guide);
       c2d.putImageData(image, 0, 0);
     }
@@ -479,13 +484,14 @@ async function createAtelierWorld(scene: THREE.Scene, spec: AtelierSpec): Promis
 
     /* ----- registered surround: the cleaned plate inside, the generated landscape around ----- */
     let surround: THREE.Texture | null = null;
-    if (surImg && surRect) {
-      const comp = surroundComposite(surImg, surRect, canvas);
+    if (surImg && surFit) {
+      const comp = surroundComposite(surImg, surFit, canvas);
       if (comp) {
         surround = colorTexture(comp, 4);
         ownedTextures.push(surround);
       }
     }
+    surImg = null;
 
     /* ----- relief occlusion ranks: nearer reliefs hide their paint from farther ones ----- */
     const sorted = reliefs.slice().sort((a, b) => a.depth - b.depth);
@@ -540,7 +546,7 @@ async function createAtelierWorld(scene: THREE.Scene, spec: AtelierSpec): Promis
       uRimR: { value: R },
       uSur: { value: surround ?? plate },
       uSurOn: { value: surround ? 1 : 0 },
-      uSurRect: { value: new THREE.Vector4(...(surRect ?? [0, 0, 1, 1])) },
+      uSurRect: { value: new THREE.Vector4(...(surFit ?? [0, 0, 1, 1])) },
     };
     const shadowRadius = Math.min(70, range + 14);
     const shell = room ? buildRoom(room, surface, envUniforms) : buildOutdoorShell(painter, R, surface, envUniforms, shadowRadius);

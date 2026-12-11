@@ -128,7 +128,7 @@ export function inpaint(
   fillBand(plain, W, mask, 0, s, coarseMean(plain, W, mask, 0, s));
   fillBand(plain, W, mask, s, H, coarseMean(plain, W, mask, s, H));
   if (!guide) return;
-  const F = Math.max(6, Math.round(0.014 * Math.max(W, H)));
+  const F = Math.max(6, Math.round(0.03 * Math.max(W, H)));
   guideBand(data, plain, W, mask, 0, s, guide, F);
   guideBand(data, plain, W, mask, s, H, guide, F);
 }
@@ -192,7 +192,7 @@ function guideBand(
   const w = x1 - x0 + 1;
   const h = y1 - y0 + 1;
   const n = w * h;
-  const LIM = 32;
+  const LIM = 26;
   const dif = new Float32Array(n * 3);
   const wk = new Float32Array(n);
   for (let y = 0; y < h; y++) {

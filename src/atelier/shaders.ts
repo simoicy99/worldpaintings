@@ -233,7 +233,9 @@ export function reliefMaterial(
         float atObj = smoothstep(0.035, 0.09, length(sqrt(textureLod(uOrig, atT, 1.0).rgb) - sqrt(textureLod(uBg, atT, 1.0).rgb)));
         // 0 at the painter's eye (the opening keeps the original exactly), 1 once well off his line of sight
         float atOff = smoothstep(0.003, 0.04, 1.0 - dot(normalize(cameraPosition - vAtW), atToEye));
-        float atFront = clamp(vAtPaint, 0.0, 1.0) * (1.0 - atHidden) * step(1e-3, atC.z) * mix(1.0, atFace * atObj, atOff);
+        vec2 atUv = atUV(vec3(atC.xy, max(atC.z, 1e-3)));
+        float atIn = smoothstep(0.0, 0.012, min(min(atUv.x, 1.0 - atUv.x), min(atUv.y, 1.0 - atUv.y)));
+        float atFront = clamp(vAtPaint, 0.0, 1.0) * (1.0 - atHidden) * step(1e-3, atC.z) * atIn * mix(1.0, atFace * atObj, atOff);
         vec3 atSide = mix(diffuseColor.rgb, uOwn, 0.6) * atGrain();
         diffuseColor.rgb = mix(atSide, atPaint, atFront);`,
       )
@@ -494,15 +496,25 @@ vec3 viewPaint(sampler2D tex, vec3 d, float elev, float heading, float pitch, ve
     c = mix(c, sky, smoothstep(0.0, 0.3, top - v));
     return mix(c, lowFar(), smoothstep(0.0, 0.3, v - 1.0 + top));
   }
+  // the top rows of the plate (or surround) dissolve, along a brushy line, into a sky continuation
+  // that holds only the low-frequency colour of its own top band (no copied rows) and relaxes upward
+  // (a surround's top is far above the canvas; a plate's own top is the canvas edge: keep it short)
+  float DT = uSurOn > 0.5 ? 0.07 : 0.032;
+  float jt = (atFbm(d * vec3(23.0, 9.0, 23.0) + 4.2) - 0.5) * DT * 0.7;
+  if (!study && v < top + DT + 0.03) {
+    vec3 tm;
+    vec3 over = skyOver(tex, d, max(top - v, 0.0), elev, sky, false, tm);
+    vec3 band = textureLod(tex, atTex(vec2(u, top + 0.06)), lod + 7.0).rgb;
+    vec3 r = clamp(band / max(tm, vec3(0.02)), vec3(0.85), vec3(1.18));
+    over *= mix(r, vec3(1.0), smoothstep(0.0, 0.3, top - v));
+    float k = smoothstep(top - 0.01, top + DT, v + jt);
+    if (k <= 0.0) return over;
+    vec3 c0 = textureLod(tex, atTex(vec2(u, max(v, top))), lod).rgb;
+    return mix(over, c0, k);
+  }
   if (v < top) {
     vec3 tm;
-    vec3 over = skyOver(tex, d, top - v, elev, sky, study, tm);
-    if (study) return over;
-    // above the plate: no copy of its rows, only the low-frequency colour of its own top band
-    // (heavily softened, bounded) under the brushy cloud continuation, relaxing upward
-    vec3 band = textureLod(tex, atTex(vec2(u, top + 0.05)), lod + 5.5).rgb;
-    vec3 r = clamp(band / max(tm, vec3(0.02)), vec3(0.72), vec3(1.35));
-    return over * mix(r, vec3(1.0), smoothstep(0.0, 0.35, top - v));
+    return skyOver(tex, d, top - v, elev, sky, study, tm);
   }
   float low = min(hz + crop, 1.0 - top);
   float vb = min(v, low);
@@ -644,7 +656,12 @@ vec3 farField(vec3 d, vec3 c, float elev, float az) {
     vec2 uv = atUV(c);
     float e = min(min(uv.x, 1.0 - uv.x), min(uv.y, 1.0 - uv.y));
     float jt = (atFbm(d * vec3(31.0, 63.0, 31.0) + 1.3) - 0.5) * 0.024;
-    float w = smoothstep(0.006, 0.03, e + jt) * step(0.0, e);
+    // with a registered surround the trim clears slivers of frame and primed margins (the surround
+    // carries on there, colour-matched); without one only the narrowest sliver is given up
+    vec2 trim = uSurOn > 0.5 ? vec2(0.03, 0.058) : vec2(0.006, 0.03);
+    float w = smoothstep(trim.x, trim.y, e + jt) * step(0.0, e);
+    // at the top the far function is the same plate dissolving into its sky continuation: let it lead
+    if (uSurOn < 0.5) w *= smoothstep(0.0, 0.045, uv.y + jt);
     vec3 p = texture(uPlate, atTex(clamp(uv, 0.0, 1.0))).rgb;
     col = mix(col, p, w);
   }
@@ -670,12 +687,20 @@ vec3 ground(vec3 c) {
   m.y = max(m.y, hz);
   vec3 low = textureLod(uPlate, atTex(m), 5.5 + (behind ? 1.0 : 0.0)).rgb;
   float k = smoothstep(0.0, 0.35, outside);
+  float surW = 0.0;
+  vec3 surC = vec3(0.0);
   if (uSurOn > 0.5 && !behind) {
     vec2 sz = uSurRect.zw - uSurRect.xy;
     vec2 s = uSurRect.xy + uv * sz;
     float ws = smoothstep(0.0, 0.12, min(min(s.x, 1.0 - s.x), min(s.y, 1.0 - s.y)));
     low = mix(low, textureLod(uSur, atTex(clamp(s, 0.0, 1.0)), 5.0).rgb, ws);
     k = min(k, 1.0 - ws);
+    // seen from (near) the painter's eye the surround's own ground continues the painting past
+    // its frame (tall phones); once the walk moves away it gives way to world-space ground paint,
+    // so no picture is left lying on the terrain
+    float near = 1.0 - smoothstep(0.35, 2.2, length(cameraPosition - uEye));
+    surW = ws * near;
+    if (surW > 0.0) surC = texture(uSur, atTex(clamp(s, 0.0, 1.0))).rgb;
   }
   // solid ground paint: broad, non-directional patches of the floor colours in world space,
   // tinted toward each directional study's own ground
@@ -700,6 +725,7 @@ vec3 ground(vec3 c) {
   float dist = length(vW.xz - uEye.xz);
   float far = smoothstep(25.0, 110.0, dist);
   vec3 col = low * mix(ratio, vec3(1.0), far);
+  col = mix(col, surC, surW);
   if (!behind && outside <= 0.0) col = mix(col, plate, wf);
   if (uKind < 1.5) {
     // Distant ground (just under the painted horizon, well out from the walk) is the far field
