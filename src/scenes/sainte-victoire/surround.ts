@@ -192,9 +192,7 @@ export function buildSurround(a: AtelierContext): void {
   const scatter = a.group('garrigue');
   const m = new Masses();
   const shrub = (x: number, z: number, r: number, leaf: string) => {
-    const gy = a.ground(x, z);
-    m.pad(R, [x, gy + r * 0.45, z], [r, r * 0.75, r * 0.9], new THREE.Color(leaf), 0.3);
-    m.pad(R, [x + r * 0.55, gy + r * 0.3, z + r * 0.3], [r * 0.6, r * 0.5, r * 0.6], new THREE.Color(leaf).offsetHSL(0.02, 0, 0.03), 0.3);
+    m.bush(R, x, a.ground(x, z), z, r, new THREE.Color(leaf));
     a.block(x, z, r * 0.6);
   };
   const rock = (x: number, z: number, s: V3) => {

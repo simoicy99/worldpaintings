@@ -1,0 +1,189 @@
+{
+  "_generated_by": "tools/atelier_plan.py",
+  "_about": "Generated from references/villeneuve-bridge/layout.json. Routes use walk_to and face_toward: closed-loop real keyboard and pointer input, never a teleport. Run with --size native for the painting's own pixel size. Mobile pad vectors are aimed at the artist-marked first waypoint and are unverified until the capture run reads the camera. ",
+  "world": "villeneuve-bridge",
+  "original": "public/art/villeneuve-bridge/original.jpg",
+  "anchors": "references/villeneuve-bridge/anchors.json",
+  "sky_mode": "outdoor",
+  "comparison_title": "The Bridge at Villeneuve-la-Garenne",
+  "settle_ms": 700,
+  "limits": {
+    "max_route_seconds": 40,
+    "max_walk_video_seconds": 80,
+    "max_mobile_video_seconds": 40,
+    "obstruction_ratio": 0.35
+  },
+  "directions": [
+    {
+      "view": "front",
+      "yaw_offset": 0,
+      "pitch": "start"
+    },
+    {
+      "view": "left",
+      "yaw_offset": 90,
+      "pitch": "start"
+    },
+    {
+      "view": "right",
+      "yaw_offset": -90,
+      "pitch": "start"
+    },
+    {
+      "view": "back",
+      "yaw_offset": 180,
+      "pitch": "start"
+    },
+    {
+      "view": "up",
+      "yaw_offset": 0,
+      "pitch": 62
+    },
+    {
+      "view": "zenith",
+      "yaw_offset": 0,
+      "pitch": 84
+    }
+  ],
+  "routes": [
+    {
+      "id": "route-1-strand",
+      "purpose": "Down the grass bank on the worn track to the water's edge below the abutment, for the pier, the pylon and the rowing party seen from river level with the near span overhead.",
+      "target": "pier",
+      "start_xz": [
+        0,
+        0
+      ],
+      "end_region": {
+        "centre": [
+          -8.6,
+          -14.6
+        ],
+        "radius": 0.6
+      },
+      "steps": [
+        {
+          "walk_to": [
+            -3.2,
+            -5.5
+          ]
+        },
+        {
+          "walk_to": [
+            -6.2,
+            -9.5
+          ]
+        },
+        {
+          "walk_to": [
+            -8.6,
+            -14.6
+          ]
+        },
+        {
+          "face_toward": [
+            -10.6,
+            3,
+            -31.5
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "strand-view"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "route-2-bridge-head",
+      "purpose": "Left along the bank and up the 26 stone steps on the river side of the abutment to the landing and through the parapet onto the road between the near pylons, 4.8 m above the towpath, looking along the deck through the cables to the pier portal.",
+      "target": "pylon",
+      "start_xz": [
+        0,
+        0
+      ],
+      "end_region": {
+        "centre": [
+          -13.6,
+          -18.5
+        ],
+        "radius": 0.6
+      },
+      "steps": [
+        {
+          "walk_to": [
+            -6.5,
+            -3
+          ]
+        },
+        {
+          "walk_to": [
+            -12.6,
+            -7.6
+          ]
+        },
+        {
+          "walk_to": [
+            -13.45,
+            -9.4
+          ]
+        },
+        {
+          "walk_to": [
+            -12.0,
+            -17.9
+          ]
+        },
+        {
+          "walk_to": [
+            -13.6,
+            -18.5
+          ]
+        },
+        {
+          "face_toward": [
+            -13.1,
+            9,
+            -31.5
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "bridge-head-view"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    }
+  ],
+  "mobile": {
+    "viewport": [
+      390,
+      844
+    ],
+    "device_scale_factor": 3,
+    "screenshot_scale": "device",
+    "joystick_vector": [
+      -0.427,
+      -0.735
+    ],
+    "joystick_ms": 1372,
+    "drag_px": [
+      -140,
+      0
+    ],
+    "drag_ms": 700,
+    "together_vector": [
+      -0.699,
+      -0.483
+    ],
+    "together_ms": 1122
+  }
+}

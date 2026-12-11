@@ -1,0 +1,60 @@
+{
+  "title": "The Bridge at Villeneuve-la-Garenne",
+  "bounds": [-66, -126, 40, 30],
+  "painter": [0, 0],
+  "key": "Sun high from the right and a little behind the painter, direction toward the light [0.55, 0.8, 0.3]. House fronts and the right side of the pier column are lit, the pier wall and the underside of the deck are in shade.",
+  "features": [
+    { "id": "painter", "label": "Painter on the towpath bank, 2.5 m above the river", "at": [0, 0] },
+    { "id": "pier", "label": "Stone river pier, 5.1 m between column centres, 1.8 m thick", "at": [-13.1, -31.5], "radius": 3.5 },
+    { "id": "pylon", "label": "Anchor: cap of the right pier pylon, 12.5 m up", "at": [-10.85, -31.5] },
+    { "id": "front-pier", "label": "Anchor: footing of the right pier column", "at": [-9.36, -30.75] },
+    { "id": "near-span", "label": "Near span, timber deck 5.1 m wide rising 8.5% to the pier", "at": [-14.9, -25.5], "radius": 6 },
+    { "id": "toll-bar", "label": "Toll bar, end of the walkable deck", "at": [-12.6, -34.5] },
+    { "id": "main-span", "label": "Main span to the far posts, 27 m", "at": [-10.6, -45], "radius": 13 },
+    { "id": "span", "label": "Anchor: main cable meeting the right railing", "at": [-6.59, -53.63] },
+    { "id": "far-posts", "label": "Far posts and abutment wing", "at": [-8.2, -58.6], "radius": 3 },
+    { "id": "near-pylons", "label": "Two near-bank pylons on the abutment", "at": [-15.3, -19.5], "radius": 2.8 },
+    { "id": "abutment", "label": "Stone abutment with parapets, 14.1 m by 5.7 m, top 4.1 to 4.9 m", "at": [-16.4, -13.3], "radius": 7.5 },
+    { "id": "stair", "label": "Stone stair, 26 steps, 1.65 m wide, with timber handrail", "at": [-12.7, -13.4], "radius": 4.3 },
+    { "id": "landing", "label": "Landing at deck height, opening onto the road", "at": [-12.0, -18.5] },
+    { "id": "ramp", "label": "Earth ramp carrying the bridge road down to the towpath, 27 m", "at": [-18.9, 7], "radius": 13 },
+    { "id": "strand", "label": "Strand at the water's edge with three mooring posts", "at": [-8.6, -15.4], "radius": 2 },
+    { "id": "moored-skiff", "label": "Moored green skiff, 4.3 m", "at": [-9.9, -19.6], "radius": 2.2 },
+    { "id": "rowing-boat", "label": "Rowing boat with a standing man and two seated", "at": [-6.6, -30.8], "radius": 2 },
+    { "id": "hauled-skiff", "label": "Skiff hauled out on the grass", "at": [9.5, -7.4], "radius": 2.2 },
+    { "id": "bank-fence", "label": "Fence of nine posts along the top of the bank", "at": [15.9, -3.4], "radius": 10.5 },
+    { "id": "bench", "label": "Bench on the towpath", "at": [3.4, 3.6] },
+    { "id": "plane-tree", "label": "Plane tree, five boughs, crown to 11 m", "at": [3.4, 6.9], "radius": 4.5 },
+    { "id": "garden-gate", "label": "Green gate in the garden wall (wall runs x -4 to 26 at z 8.6)", "at": [6.8, 8.6] },
+    { "id": "house-cream", "label": "Cream house, 9 m by 6 m", "at": [14, 14.5], "radius": 5.4 },
+    { "id": "house-grey", "label": "Grey-roofed house, 6 m by 5 m", "at": [24, 13], "radius": 3.9 },
+    { "id": "boat", "label": "Anchor: bow of the low riverboat off the far shore", "at": [2.22, -51.09] },
+    { "id": "toll-kiosk", "label": "Octagonal kiosk at the far bridge head", "at": [-7.9, -63], "radius": 2.5 },
+    { "id": "main-house", "label": "Main house on the far bank", "at": [9, -74], "radius": 7 },
+    { "id": "chimney", "label": "Anchor: dark chimney peak on the main house", "at": [5.83, -72.4] },
+    { "id": "far-shore", "label": "Far shore, seven boats along the waterline", "at": [0, -56.7] },
+    { "id": "far-bridge-head", "label": "Far bridge head, embankment carrying the road beyond the far posts", "at": [-7, -65.5], "radius": 6 },
+    { "id": "cream-building", "label": "Cream building upstream of the bridge, painted upper storeys on a modelled body", "at": [-37.1, -113], "radius": 9.9 },
+    { "id": "poplar", "label": "Poplar on the far bank, trunk and lower sprays under the painted crown", "at": [-4.6, -114], "radius": 3 },
+    { "id": "upstream-village", "label": "Upstream far bank: four houses, two terraces and a tree line", "at": [-60, -100], "radius": 40 },
+    { "id": "upstream-river", "label": "Upstream river with three skiffs and a wash-boat", "at": [-45, -38], "radius": 30 }
+  ],
+  "routes": [
+    {
+      "id": "strand",
+      "purpose": "Down the grass bank on the worn track to the water's edge below the abutment, for the pier, the pylon and the rowing party seen from river level with the near span overhead.",
+      "waypoints": [[0, 0], [-3.2, -5.5], [-6.2, -9.5], [-8.6, -14.6]],
+      "lookAt": [-10.6, 3, -31.5],
+      "target": "pier"
+    },
+    {
+      "id": "bridge-head",
+      "purpose": "Left along the bank and up the 26 stone steps on the river side of the abutment to the landing and through the parapet onto the road between the near pylons, 4.8 m above the towpath, looking along the deck through the cables to the pier portal.",
+      "waypoints": [[0, 0], [-6.5, -3], [-12.6, -7.6], [-13.45, -9.4], [-12.0, -17.9], [-13.6, -18.5]],
+      "lookAt": [-13.1, 9, -31.5],
+      "target": "pylon"
+    }
+  ],
+  "sky_mode": "outdoor",
+  "map_note": "Positive X is downstream (right), negative Z is across the river. Near shore runs along z = -11.8 and swings out to z = -19 left of x = -10, where the abutment stands in the shallows; the far shore is at z = -56.7. The bridge's right railing line runs from (-14.7, -8) through (-12.7, -19.5) and (-10.6, -31.5) to (-5.7, -58.5); the road is 5.1 m wide to its left. Walkable: the bank down to the water, the towpath, the stair and landing, the abutment road, the ramp behind it and the timber deck as far as the toll bar just past the pier; the river and the far bank are not, but both are built out to 118 m either side so they read from the deck. Route 1 is 17 m. Route 2 is 27 m because the stair has to climb 4.8 m; the deck then continues another 16 m to the pier for anyone who walks on. The earth ramp at (-18.9, 7) is a second way up from the towpath behind the painter."
+}

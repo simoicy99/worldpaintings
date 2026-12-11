@@ -11,7 +11,7 @@
     { "id": "left-pine-3", "label": "Left pine trunk", "at": [-6.59, -19.0], "radius": 0.2 },
     { "id": "left-pine-4", "label": "Left pine trunk", "at": [-8.09, -25.0], "radius": 0.2 },
     { "id": "left-pine-5", "label": "Leaning left pine trunk", "at": [-4.8, -17.5], "radius": 0.25 },
-    { "id": "left-pines", "label": "Crowns of the five left pines, five separate masses 16 to 22 m out", "at": [-7.0, -19.0], "radius": 4.0 },
+    { "id": "left-pines", "label": "Crowns of the left pines: patches of needles round the three front trunks, 14 to 20 m out, hidden needles on the two rear trunks", "at": [-7.0, -19.0], "radius": 4.0 },
     { "id": "understory", "label": "Three lower canopies behind the left trunks", "at": [-10.5, -28.0], "radius": 2.6 },
     { "id": "shrub-far-left", "label": "Shrub on the lip", "at": [-2.4, -6.2], "radius": 1.0 },
     { "id": "shrub-left", "label": "Shrub on the lip", "at": [-1.9, -7.4], "radius": 1.0 },

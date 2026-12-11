@@ -201,8 +201,7 @@ export function buildValley(a: AtelierContext): void {
   const clumps: [number, number, number][] = [[0.06, 0.6, 8], [0.11, 0.56, 7], [0.08, 0.68, 7], [0.125, 0.655, 6], [0.05, 0.525, 6], [0.115, 0.505, 5]];
   for (const [u, v, r] of clumps) {
     const p = a.fromGround(u, v);
-    m.pad(R, [p.x, p.y + r * 0.45, p.z], [r, r * 0.7, r * 0.9], new THREE.Color(R() > 0.5 ? '#3f6b3c' : '#567f42'), 0.3);
-    m.pad(R, [p.x + r * 0.8, p.y + r * 0.3, p.z - r * 0.4], [r * 0.6, r * 0.45, r * 0.6], new THREE.Color('#4b7440'), 0.3);
+    m.bush(R, p.x, p.y, p.z, r * 1.25, new THREE.Color(R() > 0.5 ? '#2f5a3a' : '#44703c'));
   }
   m.flush(a, 'valley:west-plain', hidden);
   const farm = a.fromGround(0.09, 0.63);
@@ -215,7 +214,7 @@ export function buildValley(a: AtelierContext): void {
   // its left flank, which the pines hide from the painter, continues as plain modelled rock
   const flank = polyGeometry(T.MOUNTAIN_FLANK.map((ring) => ring.map(([u, v]) => a.pixel(u, v, 548))));
   flank.deleteAttribute('aPaint');
-  const rockMat = a.material('#a9a2b6');
+  const rockMat = a.material('#94827f');
   rockMat.side = THREE.DoubleSide;
   addMesh('mont-sainte-victoire:west-flank', flank, rockMat, mountain);
   a.mark('mountain', mountain, a.pixel(0.34881, 0.226597, 540));

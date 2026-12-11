@@ -60,4 +60,3 @@ Checked in the browser on the dev server: the five anchors project within 0.0002
 | Sky and distance | Outdoor sky; the panel's tree mass and sky patch stay on the far field; side and rear studies supply distance over the walls | No tunnel around the painter. |
 
 Counts by direction as built. Front: 3 figures, chair, table, bower, 0.45 m of fence, rose bed, green walk and small tree behind. Left: fence run and gate, hedge, long bench, 1 tree outside. Right: fence run and gate, sundial, brick wall with border, 1 tree outside. Rear: 2 ball piers, low wall, opening and path, 2 trees outside.
-
