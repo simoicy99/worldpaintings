@@ -19,6 +19,13 @@
           <h1 class="masthead-title">Painting Worlds</h1>
           <p class="masthead-lede">Paintings and the worlds inside them, each shown beside its original.</p>
           <p class="masthead-count" id="collection-count"></p>
+          <p class="masthead-create">
+            <a class="create-entry" id="create-link" href="?create=1" aria-describedby="create-link-hint">
+              Create a world
+              <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" /></svg>
+            </a>
+            <span class="create-entry-hint" id="create-link-hint">from a painting you name, or a picture of your own</span>
+          </p>
         </div>
         <form class="finder" role="search" id="finder" aria-label="Find a work">
           <div class="finder-field finder-field-search">
@@ -41,7 +48,13 @@
 
         <div class="finder-empty" id="search-empty" hidden>
           <p id="search-empty-text">Nothing in the collection matches.</p>
-          <button class="ink-button" type="button" id="search-clear">Show every work</button>
+          <div class="finder-empty-actions">
+            <button class="ink-button" type="button" id="search-clear">Show every work</button>
+            <a class="ink-button" id="search-create" href="?create=1">Look in open collections</a>
+            <button class="ink-button" type="button" id="search-upload-button" aria-describedby="search-empty-note">Upload a picture</button>
+            <input class="sr-only" type="file" id="search-upload" accept="image/*" tabindex="-1" aria-hidden="true" />
+          </div>
+          <p class="finder-empty-note" id="search-empty-note">Either way a new world is built from the image, here in this browser. Your own picture is not uploaded.</p>
         </div>
 
         <section class="elsewhere" id="elsewhere" aria-labelledby="elsewhere-title">
@@ -55,7 +68,87 @@
       </footer>
     </div>
 
-    <!-- World: full viewport, entered from the gallery or ?world=<id>. -->
+    <!-- Create a world (?create=1, ?create=1&q=<query>): plain HTML; its script loads on demand. -->
+    <div class="create" id="create" hidden>
+      <header class="create-head">
+        <a class="create-back" id="create-back" href="./" aria-keyshortcuts="Escape">
+          <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" /></svg>
+          Gallery
+        </a>
+        <h1 class="create-title" id="create-title" tabindex="-1">Create a world</h1>
+        <p class="create-lede">Find a work by title, or upload a picture to walk through it.</p>
+      </header>
+
+      <main class="create-main">
+        <div class="create-ways">
+          <section class="create-way" aria-labelledby="create-find-title">
+            <h2 class="create-way-title" id="create-find-title">Find a painting</h2>
+            <form class="create-search" id="create-search" role="search" aria-labelledby="create-find-title" novalidate>
+              <label class="finder-label" for="create-query">Title or artist</label>
+              <div class="create-search-row">
+                <input class="finder-input" type="search" id="create-query" name="q" maxlength="200" placeholder="The Great Wave, Rembrandt…" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-describedby="create-find-note" disabled />
+                <button class="solid-button" type="submit" id="create-submit" disabled>Search</button>
+              </div>
+            </form>
+            <p class="create-note" id="create-find-note">The National Gallery of Art, the Art Institute of Chicago and Wikimedia Commons.</p>
+          </section>
+
+          <section class="create-way create-own" id="create-drop" aria-labelledby="create-own-title">
+            <h2 class="create-way-title" id="create-own-title">Upload a picture</h2>
+            <div class="create-drop-row">
+              <button class="solid-button" type="button" id="create-choose" aria-describedby="create-own-note" disabled>Choose a picture</button>
+              <span class="create-drop-hint" aria-hidden="true">or drop one here</span>
+              <input class="sr-only" type="file" id="create-file" accept="image/*" tabindex="-1" aria-hidden="true" disabled />
+            </div>
+            <p class="create-note" id="create-own-note">JPEG, PNG, WebP or GIF, up to <span data-limit>50 MB</span>. Your picture stays in this browser.<span class="create-note-tab"> This browser is not keeping site data, so a world made now lasts only while this tab is open.</span></p>
+          </section>
+        </div>
+
+        <section class="create-try" id="create-try" aria-labelledby="create-try-title" hidden>
+          <h2 class="create-way-title" id="create-try-title">Try a painting</h2>
+          <ul class="create-try-list">
+            <li><a class="create-try-link" href="?create=1&amp;q=The%20Great%20Wave%20off%20Kanagawa" data-query="The Great Wave off Kanagawa" data-thumb="great-wave-thumb.jpg"><span class="create-try-frame"><img alt="" width="400" height="269" /></span><span class="create-try-title">The Great Wave off Kanagawa</span><span class="create-try-by">Katsushika Hokusai</span></a></li>
+            <li><a class="create-try-link" href="?create=1&amp;q=Mona%20Lisa" data-query="Mona Lisa" data-thumb="mona-lisa-thumb.jpg"><span class="create-try-frame"><img alt="" width="268" height="400" /></span><span class="create-try-title">Mona Lisa</span><span class="create-try-by">Leonardo da Vinci</span></a></li>
+            <li><a class="create-try-link" href="?create=1&amp;q=Girl%20with%20a%20Pearl%20Earring" data-query="Girl with a Pearl Earring" data-thumb="girl-pearl-thumb.jpg"><span class="create-try-frame"><img alt="" width="338" height="400" /></span><span class="create-try-title">Girl with a Pearl Earring</span><span class="create-try-by">Johannes Vermeer</span></a></li>
+          </ul>
+        </section>
+
+        <div class="create-progress" id="create-progress" data-state="idle">
+          <span class="create-progress-bar" aria-hidden="true"></span>
+          <p class="create-progress-text" id="create-progress-text" role="status" aria-live="polite"></p>
+          <div class="create-progress-actions">
+            <button class="ink-button" type="button" id="create-cancel" hidden>Cancel</button>
+            <button class="solid-button" type="button" id="create-retry" hidden>Try again</button>
+            <button class="ink-button" type="button" id="create-choose-again" hidden>Choose another picture</button>
+          </div>
+        </div>
+
+        <section class="create-results" id="create-results" aria-labelledby="create-results-title" hidden>
+          <h2 class="create-section-title" id="create-results-title">Results</h2>
+          <div class="create-curated" id="create-curated" hidden>
+            <h3 class="create-group-title">In the collection</h3>
+            <p class="create-note">Worlds made by hand for these paintings.</p>
+            <ul class="picks picks-curated" id="create-curated-list"></ul>
+          </div>
+          <p class="create-results-status" id="create-results-status" role="status" aria-live="polite"></p>
+          <div class="create-results-actions" id="create-results-actions" hidden></div>
+          <div class="create-sourced" id="create-sourced" hidden>
+            <h3 class="create-group-title">From open collections</h3>
+            <p class="create-note">Built into a world from the image alone, in this browser.</p>
+            <ul class="picks" id="create-sourced-list"></ul>
+          </div>
+        </section>
+
+        <section class="create-library" id="create-library" aria-labelledby="create-library-title" hidden>
+          <h2 class="create-section-title" id="create-library-title">Your worlds</h2>
+          <p class="create-note" id="create-library-note"></p>
+          <p class="sr-only" id="create-library-status" role="status" aria-live="polite"></p>
+          <ul class="keeps" id="create-library-list"></ul>
+        </section>
+      </main>
+    </div>
+
+    <!-- World: full viewport, entered from the gallery or ?world=<id>; studio worlds at ?studio=<id>. -->
     <section class="stage" id="stage" aria-labelledby="world-title" data-status="idle" hidden>
       <img class="stage-poster" id="stage-poster" alt="" decoding="async" />
       <div
@@ -72,7 +165,8 @@
         <p class="stage-status-text" id="stage-status-text">Opening the world…</p>
         <div class="stage-status-actions" id="stage-status-actions" hidden>
           <button class="plate-button" type="button" id="retry">Try again</button>
-          <button class="plate-button" type="button" data-open-original>View the original</button>
+          <button class="plate-button" type="button" id="status-original" data-open-original>View the original</button>
+          <button class="plate-button" type="button" id="stage-cancel" hidden>Cancel</button>
         </div>
       </div>
 
@@ -84,6 +178,7 @@
             <span class="back-label">Gallery</span>
           </button>
           <div class="hud-title">
+            <p class="hud-title-kind" id="world-kind" hidden>Studio world</p>
             <h2 class="hud-title-name" id="world-title"></h2>
             <p class="hud-title-by" id="world-by"></p>
           </div>

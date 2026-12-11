@@ -588,6 +588,751 @@ kbd {
   }
 }
 
+/* ================================================================ create a world */
+
+/*
+ * The entrance sits with the collection's name, apart from the finder: the
+ * finder narrows the collection, this makes something new.
+ */
+.masthead-create {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.9rem;
+  row-gap: 0.35rem;
+  margin: 0.85rem 0 0;
+}
+
+.create-entry {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: var(--target);
+  padding: 0 0.8rem 0 1rem;
+  border: 1px solid var(--oxblood);
+  color: var(--oxblood);
+  font: 500 0.875rem/1 var(--sans);
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.create-entry:hover {
+  background: var(--oxblood);
+  color: var(--paper);
+}
+
+.create-entry-hint {
+  font: italic 400 1rem/1.35 var(--serif);
+  color: var(--ink-soft);
+}
+
+.solid-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: var(--target);
+  padding: 0 1.1rem;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font: 500 0.8125rem/1 var(--sans);
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.solid-button:hover {
+  border-color: var(--oxblood);
+  background: var(--oxblood);
+  color: var(--paper);
+}
+
+a.ink-button {
+  text-decoration: none;
+}
+
+.text-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-soft);
+  font: 500 0.8125rem/1 var(--sans);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.text-button:hover {
+  color: var(--oxblood);
+}
+
+.finder-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
+}
+
+.finder-empty .finder-empty-note {
+  max-width: 56ch;
+  font: 400 0.8125rem/1.5 var(--sans);
+  color: var(--ink-mute);
+}
+
+/* ---------------------------------------------------------------- the create page */
+
+.create {
+  max-width: 1680px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 0 var(--margin) max(2.5rem, env(safe-area-inset-bottom));
+}
+
+.create-head {
+  max-width: 50rem;
+  padding-top: clamp(0.75rem, 1.6vw, 1.5rem);
+  margin-bottom: clamp(1.5rem, 2.6vw, 2.5rem);
+}
+
+.create-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: var(--target);
+  margin-left: -0.3rem;
+  padding: 0 0.3rem;
+  color: var(--ink);
+  font: 500 0.8125rem/1 var(--sans);
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.create-back:hover {
+  color: var(--oxblood);
+}
+
+.create-title {
+  margin: 0.6rem 0 0;
+  font: 400 clamp(2.2rem, 3.5vw, 3.25rem) / 1 var(--serif);
+  letter-spacing: -0.015em;
+}
+
+.create-title:focus {
+  outline: none;
+}
+
+.create-lede {
+  max-width: 40rem;
+  margin: 0.55rem 0 0;
+  font: italic 400 clamp(1rem, 1.15vw, 1.125rem) / 1.45 var(--serif);
+  color: var(--ink-soft);
+}
+
+.create-ways {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+
+.create-way {
+  display: grid;
+  align-content: start;
+  gap: 0.7rem;
+  min-width: 0;
+}
+
+.create-own {
+  padding-left: var(--col-gap);
+  border-left: 1px solid var(--rule);
+  outline: 2px dashed transparent;
+  outline-offset: 6px;
+}
+
+.create-own.is-over {
+  background: var(--paper-2);
+  outline-color: var(--oxblood);
+}
+
+.create-way-title {
+  margin: 0;
+  font: italic 400 clamp(1.3rem, 1.6vw, 1.5rem) / 1.25 var(--serif);
+}
+
+.create-search {
+  display: grid;
+  gap: 0.1rem;
+  max-width: 36rem;
+  margin: 0;
+}
+
+.create-search-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+
+.create-search-row .finder-input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.create-drop-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  min-height: calc(var(--target) + 0.8rem);
+  align-content: flex-end;
+}
+
+.create-drop-hint {
+  font: italic 400 1rem/1.3 var(--serif);
+  color: var(--ink-mute);
+}
+
+@media (pointer: coarse) {
+  .create-drop-hint {
+    display: none;
+  }
+}
+
+.create-note {
+  max-width: 54ch;
+  margin: 0;
+  font: 400 0.8125rem/1.5 var(--sans);
+  color: var(--ink-mute);
+  text-wrap: pretty;
+}
+
+.create-note-tab {
+  display: none;
+}
+
+.create-note[data-tab='true'] .create-note-tab {
+  display: inline;
+  color: var(--oxblood-deep);
+}
+
+.create-try {
+  display: grid;
+  gap: 0.9rem;
+  max-width: 50rem;
+  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.create-try[hidden] {
+  display: none;
+}
+
+.create-try-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem var(--col-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.create-try-link {
+  display: grid;
+  grid-template-rows: auto auto auto;
+  align-content: start;
+  gap: 0.2rem;
+  min-height: var(--target);
+  color: inherit;
+  text-decoration: none;
+}
+
+.create-try-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: clamp(7rem, 12vw, 9.5rem);
+  margin-bottom: 0.4rem;
+  background: var(--paper-2);
+  outline: 2px solid transparent;
+  outline-offset: 3px;
+}
+
+.create-try-frame img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.create-try-link.is-missing .create-try-frame img {
+  display: none;
+}
+
+.create-try-title {
+  font: 400 1.0625rem/1.25 var(--serif);
+}
+
+.create-try-by {
+  font: 400 0.8125rem/1.4 var(--sans);
+  color: var(--ink-mute);
+}
+
+.create-try-link:hover .create-try-title {
+  color: var(--oxblood);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.create-try-link:focus-visible {
+  outline: none;
+}
+
+.create-try-link:focus-visible .create-try-frame {
+  outline-color: var(--oxblood);
+}
+
+/* Progress, errors and notices: always in the tree (its text is the live region), drawn only when it has something to say. */
+.create-progress {
+  position: relative;
+  display: grid;
+  gap: 0.75rem;
+  max-width: 50rem;
+  margin-top: 1.75rem;
+  padding: 1rem 1.15rem;
+  overflow: hidden;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  scroll-margin: 1rem;
+}
+
+.create-progress[data-state='idle'] {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.create-progress[data-state='error'] {
+  border-color: var(--oxblood);
+}
+
+.create-progress[data-state='notice'] {
+  border-color: var(--rule);
+}
+
+.create-progress-text {
+  margin: 0;
+  font: italic 400 1.0625rem/1.45 var(--serif);
+}
+
+.create-progress-text:empty {
+  display: none;
+}
+
+.create-progress[data-state='error'] .create-progress-text {
+  color: var(--oxblood-deep);
+}
+
+.create-progress-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.create-progress-actions:not(:has(> :not([hidden]))) {
+  display: none;
+}
+
+.create-progress-bar {
+  display: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0 30%, var(--oxblood) 30% 55%, transparent 55% 100%) 0 0 / 200% 100%;
+  animation: create-progress 1.4s linear infinite;
+}
+
+.create-progress[data-state='busy'] .create-progress-bar {
+  display: block;
+}
+
+@keyframes create-progress {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .create-progress-bar {
+    animation: none;
+    background: var(--oxblood);
+    opacity: 0.5;
+  }
+}
+
+.create-results,
+.create-library {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+}
+
+.create-section-title {
+  margin: 0;
+  font: 400 clamp(1.4rem, 2vw, 1.75rem) / 1.2 var(--serif);
+  overflow-wrap: break-word;
+}
+
+.create-group-title {
+  margin: 1.5rem 0 0.15rem;
+  font: 600 0.6875rem/1.8 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.create-results-status {
+  max-width: 60ch;
+  margin: 1.25rem 0 0;
+  font: italic 400 1.0625rem/1.45 var(--serif);
+}
+
+.create-results-status:empty {
+  display: none;
+}
+
+.create-results-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.create-results[aria-busy='true'] .create-results-status::after {
+  content: '';
+  display: inline-block;
+  width: 0.9em;
+  height: 1px;
+  margin-left: 0.4em;
+  vertical-align: middle;
+  background: var(--oxblood);
+}
+
+/* Results: picture left, record right; two columns where there is room. */
+.picks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem var(--col-gap);
+  margin: 0.9rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pick,
+.pick-link {
+  display: grid;
+  grid-template-columns: clamp(6.5rem, 11vw, 9.5rem) minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.pick-curated {
+  display: block;
+}
+
+.pick-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.pick-link:focus-visible {
+  outline: none;
+}
+
+.pick-frame {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--paper-2);
+  outline: 2px solid transparent;
+  outline-offset: 3px;
+}
+
+.pick-frame img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  margin: auto;
+}
+
+.pick-frame-missing {
+  display: none;
+  position: absolute;
+  inset: 0;
+  place-items: center;
+  font: italic 400 0.875rem/1.3 var(--serif);
+  color: var(--ink-mute);
+}
+
+.pick-frame.is-missing img {
+  visibility: hidden;
+}
+
+.pick-frame.is-missing .pick-frame-missing {
+  display: grid;
+}
+
+.pick-link:hover .pick-frame {
+  outline-color: rgb(108 29 38 / 0.35);
+}
+
+.pick-link:focus-visible .pick-frame {
+  outline-color: var(--oxblood);
+}
+
+.pick-body {
+  display: grid;
+  align-content: start;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.pick-body > p {
+  margin: 0;
+}
+
+.pick-title {
+  margin: 0;
+  font: 400 1.125rem/1.25 var(--serif);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+.pick-link:hover .pick-title,
+.pick-link:focus-visible .pick-title {
+  color: var(--oxblood);
+}
+
+.pick-by {
+  font: 400 0.8125rem/1.4 var(--sans);
+  color: var(--ink-mute);
+}
+
+.pick-source {
+  font: italic 400 0.9375rem/1.4 var(--serif);
+  color: var(--ink-soft);
+}
+
+.pick-credit {
+  display: -webkit-box;
+  overflow: hidden;
+  font: 400 0.75rem/1.45 var(--sans);
+  color: var(--ink-mute);
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.pick-body > .pick-match {
+  margin-top: 0.45rem;
+  padding-left: 0.65rem;
+  border-left: 2px solid var(--oxblood);
+  font: 400 0.8125rem/1.45 var(--sans);
+  color: var(--ink);
+}
+
+.pick-go {
+  margin-top: 0.35rem;
+  font: 500 0.8125rem/1.3 var(--sans);
+  color: var(--oxblood);
+}
+
+.pick-go::after {
+  content: ' →';
+}
+
+.pick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.65rem;
+}
+
+/* Your worlds: small 4:3 pictures like the gallery's, each with Remove. */
+.keeps {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(11rem, 100%), 1fr));
+  gap: 1.5rem var(--col-gap);
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.keep {
+  display: grid;
+  align-content: start;
+  min-width: 0;
+}
+
+.keep-link {
+  display: grid;
+  gap: 0.15rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.keep-link:focus-visible {
+  outline: none;
+}
+
+.keep-frame {
+  position: relative;
+  display: block;
+  margin-bottom: 0.45rem;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--paper-2);
+  outline: 2px solid transparent;
+  outline-offset: 3px;
+}
+
+.keep-frame img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  margin: auto;
+}
+
+.keep-link:hover .keep-frame {
+  outline-color: rgb(108 29 38 / 0.35);
+}
+
+.keep-link:focus-visible .keep-frame {
+  outline-color: var(--oxblood);
+}
+
+.keep-title {
+  font: 400 1.0625rem/1.25 var(--serif);
+  overflow-wrap: break-word;
+}
+
+.keep-link:hover .keep-title,
+.keep-link:focus-visible .keep-title {
+  color: var(--oxblood);
+}
+
+.keep-meta {
+  font: 400 0.75rem/1.4 var(--sans);
+  color: var(--ink-mute);
+}
+
+.keep-remove {
+  justify-self: start;
+}
+
+/* The tag that tells a studio world from the collection's own. */
+.hud-title-kind {
+  margin: 0 0 0.15rem;
+  font: 600 0.625rem/1.2 var(--sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--oxblood);
+}
+
+@media (max-width: 899px) {
+  .picks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 639px) {
+  .masthead-create {
+    margin-top: 1rem;
+  }
+
+  .create-entry {
+    flex: 1 1 100%;
+    justify-content: space-between;
+    min-height: 3rem;
+    font-size: 0.9375rem;
+  }
+
+  .create-entry-hint {
+    font-size: 0.9375rem;
+  }
+
+  .create-ways {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.5rem;
+  }
+
+  .create-own {
+    padding: 1.25rem 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .create-try-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .create-try-link {
+    grid-template-columns: 4rem minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: 1rem;
+    align-items: center;
+    padding: 0.5rem 0;
+    min-height: 4rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .create-try-frame {
+    grid-row: 1 / 3;
+    height: 4rem;
+    margin: 0;
+  }
+
+  .create-drop-row .solid-button {
+    flex: 1 1 100%;
+    min-height: 3rem;
+    font-size: 0.9375rem;
+  }
+
+  .pick {
+    grid-template-columns: 6rem minmax(0, 1fr);
+    gap: 0.85rem;
+  }
+
+  .pick-link {
+    grid-template-columns: 6rem minmax(0, 1fr);
+  }
+
+  .keeps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 /* ================================================================ world */
 
 .in-world,

@@ -1,10 +1,15 @@
 import './styles.css';
 import { artistIndex, artPath, external, matches, parseWorldId, worldEntry, worlds, type CatalogEntry, type ExternalEntry, type WorldEntry, type WorldId } from './catalog';
+import { STUDIO_ID_PATTERN, studioStore, type StudioWorldRecord } from './studio/storage';
+import type { StudioUi } from './studio/ui';
 import type { Viewer, ViewerStatus } from './viewer';
 import { hasScene, loadWorldFactory, MissingSceneError } from './world';
 
 // The gallery must stay free of three.js: ./viewer and ./review are imported
 // on demand when a world opens. Only types are imported from them above.
+// The create page (./studio/ui), the open-collection search and the
+// image-built worlds (./studio/image-world) load on demand too; only the
+// small local store (./studio/storage, no network) is part of this entry.
 
 const params = new URLSearchParams(location.search);
 /** ?review=1 — chrome-free evidence mode with window.__paintingReview. */
@@ -44,6 +49,10 @@ const statusBox = $('stage-status');
 const statusText = $('stage-status-text');
 const statusActions = $('stage-status-actions');
 const retryButton = $<HTMLButtonElement>('retry');
+const statusOriginal = $<HTMLButtonElement>('status-original');
+const stageCancel = $<HTMLButtonElement>('stage-cancel');
+const worldKind = $('world-kind');
+const createPage = $('create');
 const originalDialog = $<HTMLDialogElement>('original');
 const compareDialog = $<HTMLDialogElement>('compare');
 
@@ -53,25 +62,59 @@ history.scrollRestoration = 'manual';
 
 // ================================================================ routing
 
-type Route = { kind: 'gallery' } | { kind: 'world'; id: WorldId };
+type Route =
+  | { kind: 'gallery' }
+  | { kind: 'world'; id: WorldId }
+  /** The create page; `query` is the last search submitted there. */
+  | { kind: 'create'; query: string }
+  /** A world made in the studio and kept in this browser. */
+  | { kind: 'studio'; id: string };
 
 interface HistoryState {
   world?: WorldId;
+  studio?: string;
+  create?: boolean;
   /** This entry was pushed from the gallery, so Back returns there. */
   fromGallery?: boolean;
+  /** This entry was pushed from the create page. */
+  fromCreate?: boolean;
   /** Gallery scroll position to restore. */
   scrollY?: number;
 }
+
+/** What the page shows besides the route itself (not part of the address). */
+interface RenderExtra {
+  /** A picture chosen in the gallery, to prepare on the create page. */
+  file?: File;
+  /** The ?studio= link named a world this browser does not have. */
+  notice?: 'missing';
+}
+
+const MAX_QUERY = 200;
 
 function historyState(): HistoryState {
   const state: unknown = history.state;
   return state && typeof state === 'object' ? (state as HistoryState) : {};
 }
 
+function stateFor(route: Route): HistoryState {
+  if (route.kind === 'world') return { world: route.id };
+  if (route.kind === 'studio') return { studio: route.id };
+  if (route.kind === 'create') return { create: true };
+  return {};
+}
+
+function parseStudioId(value: string): string | null {
+  const id = value.trim().toLowerCase();
+  return STUDIO_ID_PATTERN.test(id) ? id : null;
+}
+
 /**
  * Gallery at the root. ?world=<id> opens a world (or, for a work whose world
- * is not built, its original full window). The legacy #paris link and
- * ?review=1 without a world both open Paris.
+ * is not built, its original full window). ?create=1 (with &q=<query>) is the
+ * create page and ?studio=<id> a world made there; a studio id this browser
+ * cannot parse opens the create page. The legacy #paris link and ?review=1
+ * without a world both open Paris.
  */
 function readRoute(): Route {
   const search = new URLSearchParams(location.search);
@@ -79,6 +122,14 @@ function readRoute(): Route {
   if (world !== null) {
     const id = parseWorldId(world);
     return id ? { kind: 'world', id } : { kind: 'gallery' };
+  }
+  const studio = search.get('studio');
+  if (studio !== null) {
+    const id = parseStudioId(studio);
+    return id ? { kind: 'studio', id } : { kind: 'create', query: '' };
+  }
+  if (search.get('create') === '1') {
+    return { kind: 'create', query: (search.get('q') ?? '').replace(/\s+/g, ' ').trim().slice(0, MAX_QUERY) };
   }
   if (location.hash === '#paris') return { kind: 'world', id: 'paris' };
   if (search.get('review') === '1') return { kind: 'world', id: 'paris' };
@@ -89,19 +140,34 @@ function readRoute(): Route {
 function urlFor(route: Route): string {
   const url = new URL(location.href);
   url.hash = '';
+  for (const key of ['world', 'studio', 'create', 'q']) url.searchParams.delete(key);
   if (route.kind === 'world') {
     url.searchParams.set('world', route.id);
+  } else if (route.kind === 'studio') {
+    url.searchParams.set('studio', route.id);
   } else {
-    url.searchParams.delete('world');
+    if (route.kind === 'create') {
+      url.searchParams.set('create', '1');
+      if (route.query !== '') url.searchParams.set('q', route.query);
+    }
     url.searchParams.delete('review');
   }
   return url.pathname + url.search;
 }
 
+let activeRoute: Route = { kind: 'gallery' };
+
+/** Pushes a route; Back returns to the page it was opened from. */
+function go(route: Route, extra: RenderExtra = {}): void {
+  const from = activeRoute.kind;
+  if (from === 'gallery') history.replaceState({ ...historyState(), scrollY: window.scrollY }, '');
+  const state: HistoryState = { ...stateFor(route), ...(from === 'gallery' ? { fromGallery: true } : {}), ...(from === 'create' ? { fromCreate: true } : {}) };
+  history.pushState(state, '', urlFor(route));
+  render(route, extra);
+}
+
 function openWorld(id: WorldId): void {
-  history.replaceState({ ...historyState(), scrollY: window.scrollY }, '');
-  history.pushState({ world: id, fromGallery: true } satisfies HistoryState, '', urlFor({ kind: 'world', id }));
-  render({ kind: 'world', id });
+  go({ kind: 'world', id });
 }
 
 function backToGallery(): void {
@@ -113,13 +179,20 @@ function backToGallery(): void {
   }
 }
 
-let currentWorld: WorldId | null = null;
-let lastWorld: WorldId | null = null;
+/** What is on the stage: an authored world, or a studio world (with its record once read). */
+type StageSubject = { kind: 'world'; id: WorldId } | { kind: 'studio'; id: string };
+
+let current: StageSubject | null = null;
+/** The page or world left most recently, so returning can restore focus there. */
+let lastLeft: StageSubject | { kind: 'create' } | null = null;
 /** Increments on every route change and retry; stale async work checks it. */
 let routeToken = 0;
 
-function render(route: Route): void {
+function render(route: Route, extra: RenderExtra = {}): void {
+  activeRoute = route;
   if (route.kind === 'world') showWorld(route.id);
+  else if (route.kind === 'studio') showStudio(route.id);
+  else if (route.kind === 'create') showCreate(route, extra);
   else showGallery();
 }
 
@@ -289,6 +362,11 @@ function applyFilters(): void {
   const parts = [query !== '' ? `“${query}”` : '', artist !== '' ? `by ${artist}` : ''].filter(Boolean);
   $('search-empty-text').textContent = `Nothing in the collection matches ${parts.join(' ')}.`;
   searchCount.textContent = !filtered ? '' : shown === 0 ? 'No matches' : `${shown} of ${listed.length}`;
+  // Not in the collection: offer to look further, never to conjure a match.
+  const wanted = query.replace(/\s+/g, ' ').slice(0, MAX_QUERY);
+  searchCreate.hidden = wanted === '';
+  searchCreate.textContent = `Look for “${wanted}” in open collections`;
+  searchCreate.href = urlFor({ kind: 'create', query: wanted });
 }
 
 function clearFilters(): void {
@@ -312,24 +390,141 @@ $('search-clear').addEventListener('click', () => {
 });
 
 function showGallery(): void {
-  routeToken += 1;
-  currentWorld = null;
-  closeDialogs();
-  if (viewer) {
-    viewer.controls.setEnabled(false);
-    viewer.unload();
-  }
-  root.classList.remove('in-world');
-  stage.hidden = true;
+  leaveStage();
+  leaveCreate();
   gallery.hidden = false;
   document.title = 'Painting Worlds';
-  poster.removeAttribute('src');
-  // Restore the reading position, then return focus to the painting just left.
+  // Restore the reading position, then return focus to what was just left.
   const y = historyState().scrollY ?? 0;
-  const link = lastWorld ? worldCards.get(lastWorld)?.querySelector<HTMLAnchorElement>('a') : null;
+  const link = lastLeft?.kind === 'world'
+    ? worldCards.get(lastLeft.id)?.querySelector<HTMLAnchorElement>('a')
+    : lastLeft
+      ? createLink
+      : null;
   link?.focus({ preventScroll: true });
   window.scrollTo(0, y);
 }
+
+// ---------------------------------------------------------------- create entrance
+
+const createLink = $<HTMLAnchorElement>('create-link');
+const searchCreate = $<HTMLAnchorElement>('search-create');
+const searchUpload = $<HTMLInputElement>('search-upload');
+
+createLink.href = urlFor({ kind: 'create', query: '' });
+createLink.addEventListener('click', (e) => {
+  if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  go({ kind: 'create', query: '' });
+});
+searchCreate.addEventListener('click', (e) => {
+  if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  go({ kind: 'create', query: search.value.replace(/\s+/g, ' ').trim().slice(0, MAX_QUERY) });
+});
+$('search-upload-button').addEventListener('click', () => searchUpload.click());
+searchUpload.addEventListener('change', () => {
+  const file = searchUpload.files?.[0];
+  searchUpload.value = '';
+  // One action: the picture is checked and prepared on the create page straight away.
+  if (file) go({ kind: 'create', query: '' }, { file });
+});
+
+// ================================================================ create page
+
+let studioUi: StudioUi | null = null;
+let studioUiPromise: Promise<StudioUi> | null = null;
+let createShown = false;
+
+function loadStudioUi(): Promise<StudioUi> {
+  studioUiPromise ??= import('./studio/ui').then(({ createStudioUi }) => {
+    studioUi = createStudioUi({
+      root: createPage,
+      worlds: listedWorlds,
+      hrefWorld: (id) => urlFor({ kind: 'world', id }),
+      hrefStudio: (id) => urlFor({ kind: 'studio', id }),
+      openWorld: (id) => go({ kind: 'world', id }),
+      openStudio: (id) => go({ kind: 'studio', id }),
+      setQuery: (query) => {
+        activeRoute = { kind: 'create', query };
+        history.replaceState({ ...historyState(), create: true }, '', urlFor(activeRoute));
+      },
+    });
+    return studioUi;
+  });
+  const pending = studioUiPromise;
+  pending.catch(() => {
+    if (studioUiPromise === pending) studioUiPromise = null;
+  });
+  return pending;
+}
+
+function leaveCreate(): void {
+  if (!createShown) return;
+  createShown = false;
+  studioUi?.deactivate();
+  createPage.hidden = true;
+}
+
+function showCreate(route: { kind: 'create'; query: string }, extra: RenderExtra): void {
+  const back = lastLeft;
+  leaveStage();
+  const token = routeToken;
+  gallery.hidden = true;
+  createPage.hidden = false;
+  createShown = true;
+  lastLeft = { kind: 'create' };
+  document.title = 'Create a world | Painting Worlds';
+  window.scrollTo(0, 0);
+  // Until the creator script has activated, the query field is disabled in markup and shows the routed
+  // query (or nothing), so nothing a visitor types can be lost to activation.
+  const queryField = $('create-query') as HTMLInputElement;
+  if (!studioUi) {
+    queryField.disabled = true;
+    queryField.value = route.query.slice(0, 200);
+    createPage.setAttribute('aria-busy', 'true');
+    $('create-progress').dataset.state = extra.notice === 'missing' ? 'notice' : 'busy';
+    $('create-progress-text').textContent = extra.notice === 'missing'
+      ? 'That world is not in this browser. Worlds made here are kept only in the browser that made them, until removed.'
+      : 'Opening the search…';
+  } else {
+    createPage.removeAttribute('aria-busy');
+  }
+  void loadStudioUi().then(
+    (ui) => {
+      if (token !== routeToken || !createShown) return;
+      createPage.removeAttribute('aria-busy');
+      ui.activate({
+        query: route.query,
+        file: extra.file ?? null,
+        notice: extra.notice ?? null,
+        focusStudio: back?.kind === 'studio' ? back.id : null,
+      });
+    },
+    (error: unknown) => {
+      console.error(error);
+      if (token !== routeToken || !createShown) return;
+      createPage.setAttribute('aria-busy', 'false');
+      $('create-progress').dataset.state = 'error';
+      $('create-progress-text').textContent = 'The studio could not be opened. Check the connection and reload the page.';
+    },
+  );
+  $('create-title').focus({ preventScroll: true });
+}
+
+// Until the create page's script has loaded, a picture dropped on it must not replace the page.
+for (const type of ['dragover', 'drop'] as const) {
+  createPage.addEventListener(type, (e) => {
+    if (!studioUi && e.dataTransfer?.types.includes('Files')) e.preventDefault();
+  });
+}
+
+$('create-back').setAttribute('href', urlFor({ kind: 'gallery' }));
+$('create-back').addEventListener('click', (e) => {
+  if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  backToGallery();
+});
 
 // ================================================================ world
 
@@ -362,8 +557,10 @@ function ensureViewer(): Promise<Viewer> {
   return pending;
 }
 
+const isStudio = (): boolean => current?.kind === 'studio';
+
 function showStatus(status: ViewerStatus, error?: unknown): void {
-  if (currentWorld === null) {
+  if (current === null) {
     stage.dataset.status = 'idle';
     return;
   }
@@ -371,14 +568,24 @@ function showStatus(status: ViewerStatus, error?: unknown): void {
   for (const button of stage.querySelectorAll<HTMLButtonElement>('[data-reset], #open-compare')) {
     button.disabled = status !== 'ready';
   }
+  const studio = isStudio();
+  const opening = status === 'loading' || status === 'idle';
   statusBox.hidden = status === 'ready';
-  statusActions.hidden = status !== 'error';
-  if (status === 'loading' || status === 'idle') statusText.textContent = 'Opening the world…';
+  // A studio world can take a while to build: it can be cancelled while it does.
+  statusActions.hidden = !(status === 'error' || (studio && opening));
+  stageCancel.hidden = !(studio && opening);
+  statusOriginal.hidden = status !== 'error';
+  retryButton.hidden = status !== 'error';
+  if (opening) {
+    statusText.textContent = !studio ? 'Opening the world…' : stageRecord ? 'Building a world from the picture…' : 'Opening your world…';
+  }
   if (status === 'error') {
     const missing = error instanceof MissingSceneError;
-    statusText.textContent = missing
-      ? 'This world is not open yet. Its original is here to look at.'
-      : 'The world could not be opened.';
+    statusText.textContent = studio
+      ? 'The world could not be built from this picture.'
+      : missing
+        ? 'This world is not open yet. Its original is here to look at.'
+        : 'The world could not be opened.';
     retryButton.hidden = missing;
   }
 }
@@ -388,6 +595,8 @@ function showUnsupported(): void {
   statusBox.hidden = false;
   statusActions.hidden = false;
   retryButton.hidden = true;
+  stageCancel.hidden = true;
+  statusOriginal.hidden = false;
   statusText.textContent = 'This browser cannot display the world (WebGL is unavailable). The original is here to look at.';
 }
 
@@ -402,7 +611,7 @@ async function startWorld(id: WorldId): Promise<void> {
     if (token === routeToken) showUnsupported();
     return;
   }
-  if (token !== routeToken || currentWorld !== id) return;
+  if (token !== routeToken || current?.kind !== 'world' || current.id !== id) return;
   active.controls.setEnabled(true);
   await active.load(() => loadWorldFactory(id));
 }
@@ -453,16 +662,56 @@ function fillCredits(entry: WorldEntry): void {
   box.replaceChildren(...parts);
 }
 
-function showWorld(id: WorldId): void {
-  const entry = worldEntry(id);
-  const changed = currentWorld !== id;
-  currentWorld = id;
-  lastWorld = id;
-  closeDialogs();
+// ---------------------------------------------------------------- stage lifecycle
 
+/** The studio record on the stage and the object URL of its picture (poster, source, original, compare). */
+let stageRecord: StudioWorldRecord | null = null;
+let stageImageUrl: string | null = null;
+/** Cancels the image world being built (passed to createImageWorld). */
+let buildAbort: AbortController | null = null;
+
+function releaseStageImage(): void {
+  buildAbort?.abort();
+  buildAbort = null;
+  stageRecord = null;
+  if (!stageImageUrl) return;
+  for (const id of ['stage-poster', 'source-thumb', 'original-image', 'compare-original']) $<HTMLImageElement>(id).removeAttribute('src');
+  URL.revokeObjectURL(stageImageUrl);
+  stageImageUrl = null;
+}
+
+/** Back to a page: the renderer stays, the world and any studio picture are released. */
+function leaveStage(): void {
+  routeToken += 1;
+  current = null;
+  closeDialogs();
+  if (viewer) {
+    viewer.controls.setEnabled(false);
+    viewer.unload();
+  }
+  releaseStageImage();
+  root.classList.remove('in-world');
+  stage.hidden = true;
+  poster.removeAttribute('src');
+}
+
+function enterStage(subject: StageSubject): void {
+  leaveCreate();
+  current = subject;
+  lastLeft = subject;
+  closeDialogs();
   root.classList.add('in-world');
   gallery.hidden = true;
   stage.hidden = false;
+  stage.dataset.kind = subject.kind;
+  worldKind.hidden = subject.kind !== 'studio';
+}
+
+function showWorld(id: WorldId): void {
+  const entry = worldEntry(id);
+  const changed = current?.kind !== 'world' || current.id !== id;
+  if (changed) releaseStageImage();
+  enterStage({ kind: 'world', id });
   document.title = `${entry.title}, ${entry.artist} | Painting Worlds`;
 
   if (changed || !poster.getAttribute('src')) {
@@ -504,9 +753,150 @@ function showWorld(id: WorldId): void {
   void startWorld(id);
 }
 
+// ---------------------------------------------------------------- studio worlds
+
+function fillStudioCredits(record: StudioWorldRecord): void {
+  const parts: HTMLElement[] = [];
+  const line = el('p', 'credit-work');
+  if (record.source) {
+    const s = record.source;
+    line.append(el('cite', undefined, s.title), s.artist ? `, ${s.artist}.` : '.');
+    parts.push(line);
+    const held = el('p', 'credit-museum');
+    if (s.sourceUrl) {
+      const a = el('a', undefined, s.source);
+      a.href = s.sourceUrl;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.append(newTabHint());
+      held.append(a);
+    } else {
+      held.append(s.source);
+    }
+    if (s.credit) held.append(`. ${s.credit.replace(/\.$/, '')}.`);
+    parts.push(held);
+  } else {
+    line.append(el('cite', undefined, record.title), ', your picture.');
+    parts.push(line, el('p', 'credit-about', 'Kept only in this browser. It has not been uploaded or published.'));
+  }
+  parts.push(el('p', 'credit-note', 'A studio world, built automatically from the picture’s own shapes and tones; it is not one of the collection’s worlds made by hand. What lies beyond the picture is imagined.'));
+  $('original-credits').replaceChildren(...parts);
+}
+
+function fillStudio(record: StudioWorldRecord): void {
+  releaseStageImage();
+  const url = URL.createObjectURL(record.image);
+  stageImageUrl = url;
+  stageRecord = record;
+  const { width: w, height: h } = record;
+  const by = record.source ? [record.source.artist, record.source.source].filter(Boolean).join(' · ') : 'Your picture, kept in this browser';
+  const longAlt = record.source ? [record.source.artist, record.source.title].filter(Boolean).join(', ') : `Your picture: ${record.title}`;
+  document.title = `${record.title} (studio world) | Painting Worlds`;
+  stage.style.setProperty('--ar', String(w / h));
+  poster.src = url;
+  $('world-title').textContent = record.title;
+  $('world-by').textContent = by;
+  stageView.setAttribute('aria-label', `Studio world: ${record.title}`);
+
+  const thumb = $<HTMLImageElement>('source-thumb');
+  thumb.onerror = null;
+  thumb.width = w;
+  thumb.height = h;
+  thumb.src = url;
+  thumb.alt = `Original: ${longAlt}`;
+  $('source').style.setProperty('--ar', String(w / h));
+
+  const big = $<HTMLImageElement>('original-image');
+  big.src = url;
+  big.alt = longAlt;
+  big.width = w;
+  big.height = h;
+  $('original-title').textContent = record.title;
+
+  const compareOriginal = $<HTMLImageElement>('compare-original');
+  compareOriginal.src = url;
+  compareOriginal.alt = `Original: ${longAlt}`;
+  fillStudioCredits(record);
+}
+
+function showStudio(id: string): void {
+  releaseStageImage();
+  enterStage({ kind: 'studio', id });
+  const token = ++routeToken;
+  if (viewer) viewer.unload(); // nothing of the previous world stays on the canvas while the record is read
+  poster.removeAttribute('src');
+  $('world-title').textContent = '';
+  $('world-by').textContent = '';
+  stageView.setAttribute('aria-label', 'Studio world');
+  document.title = 'Studio world | Painting Worlds';
+  setSourceHidden(sourceHidden);
+  showStatus('loading');
+  if (!reviewMode) stageView.focus({ preventScroll: true });
+  window.scrollTo(0, 0);
+
+  void (async () => {
+    let record: StudioWorldRecord | null = null;
+    try {
+      record = await (await studioStore()).get(id);
+    } catch (error) {
+      console.error(error);
+    }
+    if (token !== routeToken || current?.kind !== 'studio' || current.id !== id) return;
+    if (!record) {
+      // Made in another browser, removed, or this site's data was cleared.
+      const route: Route = { kind: 'create', query: '' };
+      history.replaceState({ ...historyState(), studio: undefined, create: true }, '', urlFor(route));
+      activeRoute = route;
+      showCreate(route, { notice: 'missing' });
+      return;
+    }
+    fillStudio(record);
+    void startStudio(record);
+  })();
+}
+
+function decodePicture(url: string): Promise<HTMLImageElement> {
+  const image = new Image();
+  image.decoding = 'async';
+  image.src = url;
+  return image.decode().then(() => image);
+}
+
+async function startStudio(record: StudioWorldRecord): Promise<void> {
+  const token = ++routeToken;
+  buildAbort?.abort();
+  const abort = new AbortController();
+  buildAbort = abort;
+  const url = stageImageUrl;
+  showStatus('loading');
+  let active: Viewer;
+  try {
+    active = await ensureViewer();
+  } catch (error) {
+    console.error(error);
+    if (token === routeToken) showUnsupported();
+    return;
+  }
+  if (token !== routeToken || current?.kind !== 'studio' || current.id !== record.id || !url) return;
+  active.controls.setEnabled(true);
+  await active.load(async () => {
+    // The image-world module (and anything it needs) loads only here, for studio worlds.
+    const [{ createImageWorld }, image] = await Promise.all([import('./studio/image-world'), decodePicture(url)]);
+    abort.signal.throwIfAborted();
+    return (scene) => createImageWorld(scene, image, { title: record.title, signal: abort.signal });
+  });
+}
+
 $('back').addEventListener('click', backToGallery);
 retryButton.addEventListener('click', () => {
-  if (currentWorld) void startWorld(currentWorld);
+  if (current?.kind === 'world') void startWorld(current.id);
+  else if (current?.kind === 'studio' && stageRecord) void startStudio(stageRecord);
+  else if (current?.kind === 'studio') showStudio(current.id);
+});
+stageCancel.addEventListener('click', () => {
+  // Back to the create page it came from, or to a fresh one.
+  if (historyState().fromCreate) history.back();
+  else go({ kind: 'create', query: '' });
 });
 for (const button of stage.querySelectorAll<HTMLButtonElement>('[data-reset]')) {
   button.addEventListener('click', () => {
@@ -518,10 +908,16 @@ $('source-hide').addEventListener('click', () => setSourceHidden(true, true));
 $('source-show').addEventListener('click', () => setSourceHidden(false, true));
 
 window.addEventListener('keydown', (e) => {
-  if (e.key !== 'Escape' || e.defaultPrevented || currentWorld === null || reviewMode) return;
+  if (e.key !== 'Escape' || e.defaultPrevented || reviewMode) return;
   if (document.querySelector('dialog[open]')) return;
-  e.preventDefault();
-  backToGallery();
+  if (current !== null) {
+    e.preventDefault();
+    backToGallery();
+  } else if (createShown) {
+    e.preventDefault();
+    // First Esc cancels a picture being prepared; otherwise back to the gallery.
+    if (!studioUi?.handleEscape()) backToGallery();
+  }
 });
 window.addEventListener('pointerdown', (e) => {
   if (e.pointerType === 'touch') root.classList.add('has-touch');
@@ -617,10 +1013,12 @@ function setSplit(percent: number): void {
 
 $('open-compare').addEventListener('click', () => {
   const frame = viewer?.captureStartFrame();
-  if (!frame || !currentWorld) return;
+  if (!frame || !current) return;
   frame.setAttribute('role', 'img');
   frame.setAttribute('aria-label', 'The world at its starting view');
-  const [w, h] = worldEntry(currentWorld).size;
+  const size = current.kind === 'world' ? worldEntry(current.id).size : stageRecord ? [stageRecord.width, stageRecord.height] : null;
+  if (!size) return;
+  const [w, h] = size;
   compareFrame.style.setProperty('--ar', String(w / h));
   compareWorld.replaceChildren(frame);
   setSplit(50);
@@ -651,15 +1049,20 @@ compareDialog.addEventListener('close', () => compareWorld.replaceChildren());
 {
   const route = readRoute();
   const canonical = urlFor(route);
-  // Normalise legacy and unknown links (#paris, ?world=unknown, ?world=Paris) in place.
-  const loose = route.kind === 'world' && params.has('world') && params.get('world') !== route.id;
-  if (location.hash === '#paris' || loose || (route.kind === 'gallery' && params.has('world'))) {
-    history.replaceState({ ...(route.kind === 'world' ? { world: route.id } : {}) } satisfies HistoryState, '', canonical);
+  // Normalise legacy and unknown links (#paris, ?world=unknown, ?world=Paris,
+  // ?studio=<malformed>, ?create=1&q=<untidy>) in place.
+  const loose =
+    (route.kind === 'world' && params.has('world') && params.get('world') !== route.id) ||
+    (route.kind === 'studio' && params.get('studio') !== route.id) ||
+    (route.kind === 'create' && (params.has('studio') || params.has('review') || (params.get('q') ?? '') !== route.query));
+  const missingStudio = route.kind === 'create' && params.has('studio');
+  if (location.hash === '#paris' || loose || (route.kind === 'gallery' && (params.has('world') || params.has('studio') || params.has('create')))) {
+    history.replaceState(stateFor(route), '', canonical);
   } else {
-    history.replaceState({ ...historyState(), ...(route.kind === 'world' ? { world: route.id } : {}) }, '');
+    history.replaceState({ ...historyState(), ...stateFor(route) }, '');
   }
   applyFilters();
-  render(route);
+  render(route, missingStudio ? { notice: 'missing' } : {});
 }
 
 window.addEventListener('pagehide', (e) => {
