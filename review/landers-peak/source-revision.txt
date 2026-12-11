@@ -1,0 +1,7 @@
+world: landers-peak
+manifest revision: 8be717b368ddbb9c486bffd28eb072264eeadd88
+capture git head: 8be717b368ddbb9c486bffd28eb072264eeadd88
+capture dirty paths: 0
+capture finished: 2026-12-11T05:57:16+00:00
+plan sha256: af20dc332d71e7bc61a16598d34475ea2657d0091394d90dc2a6739c4b8f1020
+validation: validation.json passed

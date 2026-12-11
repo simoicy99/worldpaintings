@@ -1,0 +1,7 @@
+world: andes
+manifest revision: fd33174c8ed8955e51b7d80f544d8c837748c003
+capture git head: fd33174c8ed8955e51b7d80f544d8c837748c003
+capture dirty paths: 0
+capture finished: 2026-12-11T05:47:53+00:00
+plan sha256: 0c31e02a77ef79184a1f7a6fc931e4162f8049eb17d6c0a29f1a307d29203678
+validation: validation.json passed

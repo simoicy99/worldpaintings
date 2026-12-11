@@ -1,0 +1,7 @@
+world: campo-angelo
+manifest revision: 7dd8dbb7ec1ec6ccd041f6ac4cdb904a9de1e462
+capture git head: 7dd8dbb7ec1ec6ccd041f6ac4cdb904a9de1e462
+capture dirty paths: 0
+capture finished: 2026-12-11T05:47:20+00:00
+plan sha256: b436d9f5774c7f10c07e2ef6545d6154dde455d2f5e740a635b858efa5d5f5a2
+validation: validation.json passed

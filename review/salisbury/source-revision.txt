@@ -1,0 +1,7 @@
+world: salisbury
+manifest revision: 6b52debcb7e0d79d04d01f1a941688d647ead065
+capture git head: 6b52debcb7e0d79d04d01f1a941688d647ead065
+capture dirty paths: 0
+capture finished: 2026-12-11T05:52:00+00:00
+plan sha256: 0348ed6c217045169d2752a5ba85fbf92252fb84ed97208652c59730ec3a149c
+validation: validation.json passed

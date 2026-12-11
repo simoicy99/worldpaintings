@@ -1,0 +1,7 @@
+world: seashore
+manifest revision: a77e3cfc6f2217e7e2b82fab1ab9731d0fec0567
+capture git head: a77e3cfc6f2217e7e2b82fab1ab9731d0fec0567
+capture dirty paths: 0
+capture finished: 2026-12-11T05:54:37+00:00
+plan sha256: 0991825530579406835487656077370b32b5d39c64d39ec66912701a329a4bbd
+validation: validation.json passed

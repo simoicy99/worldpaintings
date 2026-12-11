@@ -1,7 +1,7 @@
 world: villeneuve-bridge
-manifest revision: 812159301ab5f52c965e4ed98326826fdc3e68c6
-capture git head: 812159301ab5f52c965e4ed98326826fdc3e68c6
+manifest revision: 1f799ba738adb06a5d3ffcc5d6b3bb2f900b7b04
+capture git head: 1f799ba738adb06a5d3ffcc5d6b3bb2f900b7b04
 capture dirty paths: 0
-capture finished: 2026-12-11T05:35:11+00:00
+capture finished: 2026-12-11T05:52:56+00:00
 plan sha256: 8c7efce00bbe2c4b10913f7013e63a95585272a5d0d4834369f980c4dbe1b333
 validation: validation.json passed
