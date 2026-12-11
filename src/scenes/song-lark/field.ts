@@ -79,10 +79,10 @@ const C = (h: string) => new THREE.Color(h);
 /** Tracks draped on the earth where the canvas does not already paint them. */
 function tracks(a: AtelierContext): void {
   const out = TRACK.slice(0, 8); // from the far right back to just outside the right edge
-  a.path('field-track:right', out.reverse(), 0.5, '#7a6650');
-  a.path('field-track:behind', [[-0.2, -2.72], ...TRACK.slice(12)], 0.52, '#76624c');
-  a.path('field-track:hedge-back', BRANCH_BACK, 0.46, '#6f6048');
-  a.path('field-track:hedge-right', BRANCH_RIGHT, 0.46, '#6f6048');
+  a.path('field-track:right', out.reverse(), 0.5, '#857258');
+  a.path('field-track:behind', [[-0.2, -2.72], ...TRACK.slice(12)], 0.52, '#857258');
+  a.path('field-track:hedge-back', BRANCH_BACK, 0.46, '#7e6c52');
+  a.path('field-track:hedge-right', BRANCH_RIGHT, 0.46, '#7e6c52');
   // grass verges between the forks and the hedges
   a.path('verge:back', [[5.6, 8.6], [6.3, 14], [6.55, 20], [6.6, 28]], 1.6, '#56603c');
   a.path('verge:right', [[8.6, 5.6], [14, 6.3], [20, 6.55], [28, 6.6]], 1.6, '#56603c');
@@ -121,23 +121,25 @@ function rosette(s: Sculpt, x: number, y: number, z: number, size: number, rnd: 
 
 /** Beet / clover crop in rows across the green field beyond the plough. */
 function cropPlant(s: Sculpt, x: number, y: number, z: number, rnd: () => number): void {
+  // young beet or clover: a low spread of leaves, never more than a hand high, so the crop
+  // stays a field and not a wall when seen along the rows
   const leaves = 4 + Math.floor(rnd() * 3);
   const rot = rnd() * Math.PI * 2;
   const g0 = ['#7cb05a', '#8cc062', '#6aa04e', '#9cc46c'];
   for (let i = 0; i < leaves; i++) {
     const az = rot + (i / leaves) * Math.PI * 2;
-    const len = 0.16 + rnd() * 0.12;
+    const len = 0.09 + rnd() * 0.08;
     const wid = len * 0.42;
     const dx = Math.cos(az);
     const dz = Math.sin(az);
     const g = C(g0[Math.floor(rnd() * g0.length)]);
-    const b = s.vert(x, y + 0.01, z, g.clone().multiplyScalar(0.65));
+    const b = s.vert(x, y + 0.005, z, g.clone().multiplyScalar(0.75));
     const mx = x + dx * len * 0.55;
     const mz = z + dz * len * 0.55;
-    const my = y + 0.12 + rnd() * 0.08;
+    const my = y + 0.04 + rnd() * 0.04;
     const l = s.vert(mx - dz * wid, my, mz + dx * wid, g);
-    const r = s.vert(mx + dz * wid, my, mz - dx * wid, g.clone().multiplyScalar(0.88));
-    const t = s.vert(x + dx * len, y + 0.07 + rnd() * 0.06, z + dz * len, g.clone().multiplyScalar(1.12));
+    const r = s.vert(mx + dz * wid, my, mz - dx * wid, g.clone().multiplyScalar(0.9));
+    const t = s.vert(x + dx * len, y + 0.02 + rnd() * 0.03, z + dz * len, g.clone().multiplyScalar(1.15));
     s.quad(b, l, t, r);
   }
 }
@@ -184,27 +186,41 @@ export function buildField(a: AtelierContext, inFigure: (x: number, z: number) =
   const mEarth = paintSource(a, 'field:clod', T.CLOD, 60, '#6a5640');
   const clods = new Sculpt();
   const krnd = seeded(1050);
-  const earth = ['#8a7458', '#7a664c', '#9a8262', '#6e5a42'];
+  const earth = ['#6e5c46', '#5e4e3c', '#7a664e', '#54463a'];
   for (let k = -24; k <= 24; k++) {
-    for (let x = -16; x < 16; x += 0.22 + krnd() * 0.3) {
-      const z = 0.72 * k - 0.35 * Math.sin(x * 0.21) + (krnd() - 0.5) * 0.16;
+    for (let x = -16; x < 16; x += 0.12 + krnd() * 0.22) {
+      // turned slices of earth lie along the crest and spill down its sides
+      const z = 0.72 * k - 0.35 * Math.sin(x * 0.21) + (krnd() - 0.5) * 0.3;
       const r = Math.hypot(x, z);
       if (r > 16 || r < 1.2) continue;
       if (trackDist(x, z) < 0.5 || hedgeDist(x, z) < 2.4 || Math.hypot(x - MOUND.x, z - MOUND.z) < MOUND.foot + 0.3) continue;
       if (inFigure(x, z) || !fieldBounded(x, z)) continue;
-      if (krnd() < r / 40) continue;
-      const sz = 0.025 + krnd() * 0.05;
-      const tone = new THREE.Color(earth[Math.floor(krnd() * earth.length)]).multiplyScalar(1.5);
-      blob(clods, [x, a.ground(x, z) + sz * 0.25, z], [sz * 1.3, sz * 0.7, sz], krnd, (n) => tone.clone().multiplyScalar(n.y > 0.3 ? 1.08 : 0.8), 0.35, 0, 0, true);
+      if (krnd() < r / 32) continue;
+      const sz = 0.018 + krnd() * krnd() * 0.06;
+      const tone = new THREE.Color(earth[Math.floor(krnd() * earth.length)]).multiplyScalar(1.15);
+      const yaw = krnd() * Math.PI;
+      const lx = sz * (1.2 + krnd() * 0.9);
+      const lz = sz * (0.7 + krnd() * 0.5);
+      blob(
+        clods,
+        [x, a.ground(x, z) + sz * 0.08, z],
+        [Math.abs(Math.cos(yaw)) * lx + Math.abs(Math.sin(yaw)) * lz, sz * 0.45, Math.abs(Math.sin(yaw)) * lx + Math.abs(Math.cos(yaw)) * lz],
+        krnd,
+        (n) => tone.clone().multiplyScalar(n.y > 0.4 ? 1.05 : 0.72),
+        0.55,
+        0,
+        0,
+        true,
+      );
     }
   }
   clods.mesh('field:clods', mEarth, a.scene, true, false);
 
   const crop = new Sculpt();
   const crnd = seeded(77);
-  for (let zr = -23.4; zr > -37; zr -= 0.55) {
+  for (let zr = -23.4; zr > -37; zr -= 0.62) {
     const half = Math.sqrt(Math.max(0, 37 * 37 - zr * zr));
-    for (let x = -half; x < half; x += 0.42 + crnd() * 0.12) {
+    for (let x = -half; x < half; x += 0.5 + crnd() * 0.25) {
       const z = zr + (crnd() - 0.5) * 0.12;
       cropPlant(crop, x + (crnd() - 0.5) * 0.1, a.ground(x, z), z, crnd);
     }

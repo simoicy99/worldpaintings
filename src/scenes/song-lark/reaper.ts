@@ -35,17 +35,22 @@ export function buildReaper(a: AtelierContext): Reaper {
   const D = BODY_DEPTH;
   const yAt = (v: number, d = D) => a.pixel(0.57, v, d).y;
 
-  /* ----- paint sources: each garment and limb ranked by its depth in front of the others ----- */
-  const mSickle = paintSource(a, 'reaper:sickle', T.SICKLE, 3.3, '#57514a');
+  /* ----- paint sources ----- */
+  // Garments and the sickle lend their paint from a patch inside each traced part, so the body's
+  // triangles that straddle a boundary between two garments never hide one another; their full
+  // outlines are erased from the background below. Forearms and legs keep their whole outlines and
+  // the nearer rank, so the cloth behind them never carries their paint once the walk moves off.
+  const mSickle = paintSource(a, 'reaper:sickle', T.PATCH.sickle, 3.3, '#57514a');
   const mArmR = paintSource(a, 'reaper:right-forearm', T.ARM_R, 3.33, '#8a6450');
   const mArmL = paintSource(a, 'reaper:left-forearm', T.ARM_L, 3.36, '#7d5a48');
   const mLegF = paintSource(a, 'reaper:leading-leg', T.LEG_FRONT, 3.4, '#8a6652');
-  const mApron = paintSource(a, 'reaper:apron', T.APRON, 3.5, '#33405a');
-  const mFace = paintSource(a, 'reaper:face', T.FACE, 3.55, '#9a705c');
-  const mBlouse = paintSource(a, 'reaper:blouse', T.BLOUSE, 3.56, '#b6b2a6');
-  const mSkirt = paintSource(a, 'reaper:skirt', T.SKIRT, 3.6, '#4a3a32');
-  const mScarf = paintSource(a, 'reaper:kerchief', T.SCARF, 3.62, '#6a3c30');
+  const mApron = paintSource(a, 'reaper:apron', T.PATCH.apron, 3.5, '#33405a');
+  const mFace = paintSource(a, 'reaper:face', T.PATCH.face, 3.55, '#9a705c');
+  const mBlouse = paintSource(a, 'reaper:blouse', T.PATCH.blouse, 3.56, '#b6b2a6');
+  const mSkirt = paintSource(a, 'reaper:skirt', T.PATCH.skirt, 3.6, '#4a3a32');
+  const mScarf = paintSource(a, 'reaper:kerchief', T.PATCH.scarf, 3.62, '#6a3c30');
   const mLegB = paintSource(a, 'reaper:trailing-leg', T.LEG_BACK, 3.9, '#7a5a48');
+  for (const o of [T.FACE, T.SCARF, T.BLOUSE, T.APRON, T.SKIRT, T.SICKLE]) a.erase(o);
   mSkirt.side = THREE.DoubleSide;
 
   const SKIN = C('#a87a62');
@@ -130,7 +135,6 @@ export function buildReaper(a: AtelierContext): Reaper {
     depth: (y) => D + (y > yChin ? 0.035 * smooth(yChin, yTop, y) : 0) - (y < yKnee ? 0.04 * smooth(yKnee, yHem, y) : 0),
     front: (y) => prof(y, 1),
     back: (y) => prof(y, 2),
-    shift: (y) => (y > yChin ? 0.012 * smooth(yChin, yTop, y) : 0),
     fold: (y, th) => {
       if (y < yApron) {
         // pleated wool: vertical folds deepening toward the hem

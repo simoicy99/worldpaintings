@@ -26,8 +26,8 @@ function leafTone(n: THREE.Vector3, lit: string, mid: string, dark: string, rr: 
 
 /** Crown mass: a dark lumpy core with leafy tufts over it. */
 function crown(s: Sculpt, c: V3, r: V3, rr: () => number, tufts: number, lit = '#6e7442', mid = '#4a5534', dark = '#2c3626'): void {
-  blob(s, c, r, rr, (n) => leafTone(n, lit, mid, dark, rr).multiplyScalar(0.85), 0.28, 2);
-  for (let i = 0; i < tufts; i++) {
+  blob(s, c, [r[0] * 0.88, r[1] * 0.88, r[2] * 0.88], rr, (n) => leafTone(n, lit, mid, dark, rr).multiplyScalar(0.8), 0.32, 2);
+  for (let i = 0; i < tufts * 2; i++) {
     let dx = rr() * 2 - 1;
     let dy = rr() * 1.8 - 0.6;
     let dz = rr() * 2 - 1;
@@ -35,9 +35,9 @@ function crown(s: Sculpt, c: V3, r: V3, rr: () => number, tufts: number, lit = '
     dx /= l;
     dy /= l;
     dz /= l;
-    const k = 0.82 + rr() * 0.25;
-    const sz = (0.22 + rr() * 0.2) * (r[0] + r[1] + r[2]) / 3;
-    blob(s, [c[0] + dx * r[0] * k, c[1] + dy * r[1] * k, c[2] + dz * r[2] * k], [sz * 1.25, sz * 0.75, sz * 1.15], rr, (n) => leafTone(n, lit, mid, dark, rr), 0.3, 1);
+    const k = 0.78 + rr() * 0.32;
+    const sz = (0.13 + rr() * 0.16) * (r[0] + r[1] + r[2]) / 3;
+    blob(s, [c[0] + dx * r[0] * k, c[1] + dy * r[1] * k, c[2] + dz * r[2] * k], [sz * 1.3, sz * 0.7, sz * 1.2], rr, (n) => leafTone(n, lit, mid, dark, rr), 0.45, 1);
   }
 }
 
@@ -154,7 +154,7 @@ function hedges(a: AtelierContext, wood: Sculpt, leaves: Sculpt): void {
       const n = 2 + Math.floor(rr() * 2);
       for (let k = 0; k < n; k++) {
         const r = 0.55 + rr() * 0.45;
-        crown(leaves, [x + (rr() - 0.5) * 0.6, y + h * (0.45 + k * 0.25), z + (rr() - 0.5) * 0.6], [r, r * 0.8, r], rr, 4, '#65703e', '#45532f', '#2a3424');
+        crown(leaves, [x + (rr() - 0.5) * 0.6, y + h * (0.45 + k * 0.25), z + (rr() - 0.5) * 0.6], [r, r * 0.8, r], rr, 7, '#65703e', '#45532f', '#2a3424');
       }
     }
   }
@@ -164,7 +164,7 @@ function hedges(a: AtelierContext, wood: Sculpt, leaves: Sculpt): void {
 function verges(a: AtelierContext, s: Sculpt): void {
   const rr = seeded(777);
   const grass = ['#6a7444', '#5a6a3a', '#7e8450', '#8a8a58', '#4e5e34'];
-  const clump = (x: number, z: number, h: number): void => {
+  const clump = (x: number, z: number, h: number, flowers = true): void => {
     const y = a.ground(x, z);
     const blades = 5 + Math.floor(rr() * 5);
     for (let i = 0; i < blades; i++) {
@@ -180,19 +180,19 @@ function verges(a: AtelierContext, s: Sculpt): void {
       const p2 = s.vert(bx + Math.cos(az) * hh * lean, y + hh, bz + Math.sin(az) * hh * lean, col.clone().multiplyScalar(1.15));
       s.tri(p0, p1, p2);
     }
-    const f = rr();
-    if (f < 0.22) {
+    const f = flowers ? rr() : 1;
+    if (f < 0.14) {
       // cow parsley: a stalk with a flat white umbel
       const hh = h * (1.4 + rr() * 0.5);
       const top = new THREE.Vector3(x + (rr() - 0.5) * 0.1, y + hh, z + (rr() - 0.5) * 0.1);
       tube(s, [new THREE.Vector3(x, y, z), top], [0.005, 0.003], () => '#5e6a3e', 4, 0, 1, false);
-      blob(s, [top.x, top.y + 0.01, top.z], [0.07, 0.02, 0.07], rr, (n) => (n.y > 0 ? C('#ddd8c6') : C('#9a9a84')), 0.25, 1);
-    } else if (f < 0.3) {
+      blob(s, [top.x, top.y + 0.01, top.z], [0.05, 0.008, 0.05], rr, (n) => (n.y > 0 ? C('#cfcab6') : C('#8a8a74')), 0.35, 1);
+    } else if (f < 0.2) {
       const hh = h * 1.1;
       const top = new THREE.Vector3(x, y + hh, z);
       tube(s, [new THREE.Vector3(x, y, z), top], [0.004, 0.003], () => '#5a663a', 4, 0, 1, false);
-      blob(s, [top.x, top.y, top.z], [0.035, 0.012, 0.035], rr, () => C('#cfc8b4'), 0.2, 1);
-    } else if (f < 0.34) {
+      blob(s, [top.x, top.y, top.z], [0.028, 0.008, 0.028], rr, () => C('#c4bea8'), 0.3, 1);
+    } else if (f < 0.23) {
       // a late poppy
       const top = new THREE.Vector3(x, y + h * 0.9, z);
       tube(s, [new THREE.Vector3(x, y, z), top], [0.003, 0.002], () => '#5a663a', 4, 0, 1, false);
@@ -217,7 +217,7 @@ function verges(a: AtelierContext, s: Sculpt): void {
     const z = MOUND.z + Math.sin(az) * r;
     if (x > HEDGE - 0.6 && z > HEDGE - 0.6) continue;
     if (trackDist(x, z) < 0.3) continue;
-    clump(x, z, 0.12 + 0.3 * smooth(MOUND.top, MOUND.foot, r));
+    clump(x, z, 0.1 + 0.3 * smooth(MOUND.top, MOUND.foot, r), r > MOUND.foot - 0.3);
   }
 }
 
