@@ -1,0 +1,99 @@
+import * as THREE from 'three';
+
+/**
+ * The painter's camera and the room's measured planes.
+ *
+ * Solved from the painting itself:
+ *  - the two arches seen one through the other (the prison door and the far
+ *    arch over the stair) are the same opening at twice the distance: their
+ *    crowns and thresholds converge on the eye line at v 0.42, a little above
+ *    the canvas centre (pitch -2.63 deg, the verticals stay vertical);
+ *  - the same pair puts the vanishing point of the passage at u 0.27, left of
+ *    centre, while the back wall's courses stay level: the passage behind the
+ *    door is skewed 11.2 deg to the left (a biais passé), which is also why its
+ *    right reveal is lit and visible and its left reveal is not;
+ *  - with a 1.55 m eye the standing boy measures 1.7 m and the masonry courses
+ *    of the back wall are 0.314 m, exactly five courses to the eye; a 32 deg
+ *    vertical field makes the bed 0.95 m deep and leaves the 0.6 m strip
+ *    between bed and wall that the lamp stand and the man at the door need.
+ *
+ * Ground contacts (from the painting's feet, block and leg bases):
+ *  boy's feet 5.5 m, bed legs 5.9 m, Crito's block 5.2 m, Plato's block
+ *  6.1 m, back wall 7.55 m, far arch 15 m.
+ */
+export const EYE = 1.55;
+export const FOV = 32;
+export const EYE_LINE = 0.42;
+const TAN_V = Math.tan(((FOV / 2) * Math.PI) / 180);
+export const PITCH = (Math.atan((EYE_LINE - 0.5) * 2 * TAN_V) * 180) / Math.PI;
+
+/** back wall plane (the painted wall), forward distance */
+export const WALL_Z = -7.55;
+/** wall thickness at the prison door */
+export const WALL_T = 0.6;
+/** far end of the passage behind the door (the painted far arch) */
+export const FAR_Z = -15;
+/** skew of the passage: x shift per metre of depth (toward -x as z falls) */
+export const SKEW = 0.198;
+/** prison door: jambs on the wall plane, springing and crown heights */
+export const DOOR = { x0: -2.895, x1: -0.911, spring: 2.5, crown: 3.25 };
+
+/** the room the painter stands in */
+export const ROOM = { x0: -4.8, x1: 4.8, back: WALL_Z, front: 4.8, ceiling: 4.45 };
+
+/** masonry course height of the painted wall (five courses to the eye) */
+export const COURSE = 0.3136;
+
+/** left door into the transverse corridor of the left study */
+export const SIDE_DOOR = { z0: -0.2, z1: 1.7, spring: 1.9, crown: 2.75, depth: 1.15 };
+
+/** x of the passage's left and right walls at depth z (z <= WALL_Z) */
+export function passage(z: number): [number, number] {
+  const s = SKEW * (z - WALL_Z);
+  return [DOOR.x0 + s, DOOR.x1 + s];
+}
+
+/** height of the door's opening above x (0 outside the opening) */
+export function doorHeight(x: number): number {
+  const c = (DOOR.x0 + DOOR.x1) / 2;
+  const hw = (DOOR.x1 - DOOR.x0) / 2;
+  const t = (x - c) / hw;
+  if (Math.abs(t) > 1) return 0;
+  return DOOR.spring + (DOOR.crown - DOOR.spring) * Math.sqrt(1 - t * t);
+}
+
+/**
+ * The barred window high in the reverse wall (back study), the painting's own
+ * light: it falls from high on the left and a little in front of the group.
+ * `dir` is the direction the daylight travels; the key light points back along it.
+ */
+export const WINDOW = {
+  x0: -1.05,
+  x1: 0.45,
+  y0: 2.6,
+  y1: 3.55,
+  z: ROOM.front + 0.75,
+  dir: new THREE.Vector3(0.52, -0.76, -0.4).normalize(),
+};
+export const CAST: [number, number, number] = [-WINDOW.dir.x, -WINDOW.dir.y, -WINDOW.dir.z];
+
+/** grows a traced outline by `px` source pixels (1680 x 1118), so a nearer figure covers the id map's steps */
+export function grow(outline: [number, number][], px = 5): [number, number][] {
+  const W = 1680;
+  const H = 1118;
+  const pts = outline.map(([u, v]) => [u * W, v * H] as [number, number]);
+  let area = 0;
+  for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) area += pts[j][0] * pts[i][1] - pts[i][0] * pts[j][1];
+  const sgn = area > 0 ? 1 : -1;
+  return pts.map((p, i) => {
+    const a = pts[(i - 1 + pts.length) % pts.length];
+    const b = pts[(i + 1) % pts.length];
+    const tx = b[0] - a[0];
+    const ty = b[1] - a[1];
+    const l = Math.hypot(tx, ty) || 1;
+    // outward normal for this winding (y down)
+    const nx = (sgn * ty) / l;
+    const ny = (-sgn * tx) / l;
+    return [Math.min(1, Math.max(0, (p[0] + nx * px) / W)), Math.min(1, Math.max(0, (p[1] + ny * px) / H))] as [number, number];
+  });
+}

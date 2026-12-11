@@ -1,0 +1,1153 @@
+import * as THREE from 'three';
+import { makeAtelier, type AtelierContext } from '../../atelier';
+import { bounded, height, LOOKOUT, onSteps, RANGE, REAR_END, rearX, RIVER, RIVER_LINE, shore, STEPS, trackY, trackZ } from './ground';
+import { C, cypress, fbm, flagPaint, inRing, join, leafMass, noise3, prep, rock, sequence, tube, tuftGeometry, V } from './parts';
+import * as T from './traces';
+
+/**
+ * El Greco, View of Toledo (ca. 1599–1600).
+ *
+ * The painter stands on a track cut into the right bank of the Tagus, 22.5 m
+ * above the water, and looks 4° up at the city under the storm. The world is
+ * built at about 0.63 of true size, the scale at which one level river runs
+ * through both the painted pool and the painted bridge piers:
+ *
+ *   8–10 m   the grass spur: great tussock, its neighbour, the signed stone lying in the grass
+ *  10–14 m   the young flowering thicket on the left bank, stems standing free below it
+ *  80 m      the dark tree on the near bank
+ *  92–107 m  the mills on their weir, the light pool, the boulder in the river
+ *  138 m     the farmhouse on its terrace, far left
+ *  157–177 m the trees and the fence of the green hill
+ *  300–430 m the Alcántara bridge with its open arches and the wall climbing to the city
+ *  405 m     the castle of San Servando on the left ridge
+ *  370–520 m the lower town, the high city, the cathedral spire and the Alcázar
+ *
+ * Everything painted as a separate object is traced on the canvas (traces.ts)
+ * and stands as a closed solid at its distance; the faces toward the painter
+ * carry the canvas, everything else is lit stone, bark, grass and leaf. Behind
+ * and beside the painter (none of it inside his frame): the track with its
+ * river parapet, the crag with a stair cut into it, the walled lookout with its
+ * wayside cross, olives and cypresses, a muleteer with his donkey.
+ */
+
+type Ring = T.Ring;
+
+const EYE = 1.65;
+const FOV = 50;
+const PITCH = 4;
+const HORIZON = 0.425;
+const FAR = 900;
+
+// palette read off the canvas (lit side colours are a little brighter than the painted means)
+const STONE = C('#8d9895');
+const STONE_DARK = C('#3b4645');
+const STONE_WET = C('#5d6866');
+const LICHEN = C('#6d7448');
+const GRASS = C('#5f6c34');
+const BARK = C('#2a241b');
+const BARK_LIT = C('#6a604c');
+const OLIVE_DARK = C('#283326');
+const OLIVE_LIT = C('#7d8a6e');
+const LEAF_DARK = C('#1c2718');
+const LEAF_LIT = C('#55683a');
+
+function build(a: AtelierContext): void {
+  const eye = a.eye.clone();
+  const project = (p: THREE.Vector3) => a.project(p);
+  const inFrame = (p: THREE.Vector3, pad = 0.02) => {
+    const q = a.project(p);
+    return !!q && q.u > -pad && q.u < 1 + pad && q.v > -pad && q.v < 1 + pad;
+  };
+  const depthAt = (u: number, v: number) => -a.fromGround(u, v).z;
+  const span = (d: number) => a.pixel(1, 0.5, d).x - a.pixel(0, 0.5, d).x;
+  const onGround = (x: number, z: number, lift = 0) => V(x, a.ground(x, z) + lift, z);
+  /** where the painter's ray through (u, v) meets the level y */
+  const rayAtY = (u: number, v: number, y: number) => {
+    const d = a.pixel(u, v, 1).sub(eye);
+    return eye.clone().addScaledVector(d, (y - eye.y) / d.y);
+  };
+
+  const vc = a.material('#ffffff');
+  vc.vertexColors = true;
+  vc.roughness = 1;
+  const vc2 = a.material('#ffffff');
+  vc2.vertexColors = true;
+  vc2.roughness = 1;
+  vc2.side = THREE.DoubleSide;
+
+  const mesh = (name: string, geo: THREE.BufferGeometry, material: THREE.Material, parent: THREE.Object3D, shadow = true): THREE.Mesh => {
+    const m = new THREE.Mesh(geo, material);
+    m.name = name;
+    m.castShadow = shadow;
+    m.receiveShadow = true;
+    parent.add(m);
+    return m;
+  };
+  const lit = (name: string, parts: THREE.BufferGeometry[], parent: THREE.Object3D, material: THREE.Material = vc) => mesh(name, join(parts), material, parent);
+
+  const matOf = (g: THREE.Object3D): THREE.MeshStandardMaterial => {
+    let found: THREE.MeshStandardMaterial | null = null;
+    g.traverse((o) => {
+      const m = o as THREE.Mesh;
+      if (!found && m.isMesh) found = m.material as THREE.MeshStandardMaterial;
+    });
+    if (!found) throw new Error(`toledo: ${g.name} has no material`);
+    return found;
+  };
+  /** the kit's painter-projecting material, lit on its other faces by vertex colour */
+  const coloured = (m: THREE.MeshStandardMaterial, twoSided = false): THREE.MeshStandardMaterial => {
+    const c = m.clone();
+    c.onBeforeCompile = m.onBeforeCompile;
+    c.customProgramCacheKey = m.customProgramCacheKey;
+    c.color.set('#ffffff');
+    c.vertexColors = true;
+    if (twoSided) c.side = THREE.DoubleSide;
+    return c;
+  };
+  /**
+   * Registers a traced outline with the kit (erased from the far paint, ranked
+   * for occlusion) and returns its painter-projecting material for modelled
+   * solids. The kit's own thin slab is hidden.
+   */
+  const paintOf = (name: string, outline: Ring, depth: number, color: string): THREE.MeshStandardMaterial => {
+    const g = a.relief({ name: `${name}:trace`, outline, depth, thickness: 0.02, color, shape: 'hard', base: false });
+    const m = matOf(g);
+    g.visible = false;
+    return coloured(m);
+  };
+  /** modelled solid whose faces toward the painter carry the canvas */
+  const painted = (name: string, parts: THREE.BufferGeometry[], parent: THREE.Object3D, material: THREE.Material, ring: Ring | null = null, all = false): THREE.Mesh =>
+    mesh(name, flagPaint(join(parts), eye, project, ring, 0.003, all), material, parent);
+  /** the visible point of a built object on the painter's ray through (u, v) */
+  const hit = (g: THREE.Object3D, u: number, v: number, fallback: number): THREE.Vector3 => {
+    g.updateWorldMatrix(true, true);
+    const dir = a.pixel(u, v, 100).sub(eye).normalize();
+    const hits = new THREE.Raycaster(eye.clone(), dir).intersectObject(g, true);
+    return hits.length ? hits[0].point.clone() : a.pixel(u, v, fallback);
+  };
+  const stoneColour = (base: THREE.Color, light: THREE.Color, seed: number) => (p: THREE.Vector3, n: THREE.Vector3) => {
+    const g = fbm(p.x * 0.35 + seed, p.y * 0.6, p.z * 0.35);
+    return base.clone().lerp(light, Math.max(0, Math.min(1, 0.25 + 0.55 * g + 0.25 * n.y))).multiplyScalar(0.85 + 0.3 * noise3(p.x * 2.3, p.y * 3.1, p.z * 2.3));
+  };
+  const shade = (g: THREE.BufferGeometry, f: (p: THREE.Vector3, n: THREE.Vector3) => THREE.Color) => {
+    const h = prep(g);
+    const pos = h.getAttribute('position');
+    const nor = h.getAttribute('normal');
+    const col = h.getAttribute('color');
+    const p = new THREE.Vector3();
+    const n = new THREE.Vector3();
+    for (let i = 0; i < pos.count; i++) {
+      p.fromBufferAttribute(pos, i);
+      n.fromBufferAttribute(nor, i);
+      const c = f(p, n);
+      col.setXYZ(i, c.r, c.g, c.b);
+    }
+    return h;
+  };
+
+  /**
+   * A traced outline made a solid: its front is the outline seen from the eye,
+   * each point at its own forward depth (so a wall can climb away up a slope),
+   * pushed back `thickness` metres. Feet are carried straight down into the
+   * ground below them, so nothing hangs in the air when seen from the side.
+   */
+  const prism = (ring: Ring, depthOf: (u: number, v: number) => number, thickness: number, feet: number[], base: THREE.Color, light: THREE.Color, seed: number): THREE.BufferGeometry => {
+    const front = ring.map(([u, v], i) => {
+      const p = a.pixel(u, v, depthOf(u, v));
+      if (feet.includes(i)) p.y = Math.min(p.y, a.ground(p.x, p.z) - 2.5);
+      return p;
+    });
+    const back = front.map((p, i) => {
+      const q = p.clone().add(V(0, 0, -thickness));
+      if (feet.includes(i)) q.y = Math.min(q.y, a.ground(q.x, q.z) - 2.5);
+      return q;
+    });
+    const flat = front.map((p) => {
+      const q = project(p) ?? { u: 0, v: 0 };
+      return new THREE.Vector2(q.u, -q.v);
+    });
+    const tris = THREE.ShapeUtils.triangulateShape(flat, []);
+    const pos: number[] = [];
+    const tri = (p: THREE.Vector3, q: THREE.Vector3, r: THREE.Vector3, want: THREE.Vector3) => {
+      const n = q.clone().sub(p).cross(r.clone().sub(p));
+      if (n.dot(want) < 0) pos.push(p.x, p.y, p.z, r.x, r.y, r.z, q.x, q.y, q.z);
+      else pos.push(p.x, p.y, p.z, q.x, q.y, q.z, r.x, r.y, r.z);
+    };
+    const fwd = V(0, 0, 1);
+    const bwd = V(0, 0, -1);
+    for (const [i, j, k] of tris) {
+      tri(front[i], front[j], front[k], fwd);
+      tri(back[i], back[j], back[k], bwd);
+    }
+    // winding of the outline as seen (x right, y up): sides face outward
+    let area = 0;
+    for (let i = 0, j = front.length - 1; i < front.length; j = i++) area += (front[j].x - front[i].x) * (front[j].y + front[i].y);
+    const ccw = area < 0;
+    for (let i = 0; i < front.length; i++) {
+      const j = (i + 1) % front.length;
+      const dx = front[j].x - front[i].x;
+      const dy = front[j].y - front[i].y;
+      const out = ccw ? V(dy, -dx, 0) : V(-dy, dx, 0);
+      tri(front[i], front[j], back[j], out);
+      tri(front[i], back[j], back[i], out);
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    g.computeVertexNormals();
+    return shade(g, stoneColour(base, light, seed));
+  };
+  const box = (c: THREE.Vector3, s: THREE.Vector3, rotY = 0) => {
+    const g = new THREE.BoxGeometry(s.x, s.y, s.z);
+    g.rotateY(rotY);
+    g.translate(c.x, c.y, c.z);
+    return g;
+  };
+  const stoneBox = (c: THREE.Vector3, s: THREE.Vector3, rotY: number, seed: number, base = STONE_WET, light = STONE) => shade(box(c, s, rotY), stoneColour(base, light, seed));
+
+  /* ================================================================== the city on the ridge */
+
+  const city = a.group('city');
+  city.add(a.relief({ name: 'city:west-quarter', outline: T.CITY_WEST, depth: 450, thickness: 45, color: '#6f7b7a', shape: 'hard', base: false }));
+  city.add(a.relief({ name: 'city:high-town', outline: T.CITY_HIGH, depth: 465, thickness: 70, color: '#6c7877', shape: 'hard', base: false }));
+  city.add(a.relief({ name: 'city:lower-town', outline: T.CITY_LOW, depth: 368, thickness: 35, color: '#6a7472', shape: 'hard', base: false }));
+
+  {
+    // the cathedral: octagonal belfry stages, pinnacles at each, the needle spire
+    const D = 500;
+    const mat = paintOf('cathedral', T.SPIRE, D, '#8e9a98');
+    const g = a.group('cathedral');
+    city.add(g);
+    const yAt = (v: number) => a.pixel(0.6845, v, D).y;
+    const cx = a.pixel(0.6845, 0.36, D).x;
+    const cz = -D - 6;
+    const parts: THREE.BufferGeometry[] = [];
+    const stages: Array<[number, number, number]> = [
+      [0.395, 0.36, 6.4], [0.36, 0.345, 5.4], [0.345, 0.328, 4.4], [0.328, 0.318, 3.2],
+    ];
+    stages.forEach(([v0, v1, r], i) => {
+      const y0 = i === 0 ? yAt(v0) - 30 : yAt(v0);
+      const y1 = yAt(v1);
+      const s = new THREE.CylinderGeometry(r * 0.96, r, y1 - y0, 8, 2);
+      s.rotateY(Math.PI / 8);
+      s.translate(cx, (y0 + y1) / 2, cz);
+      parts.push(s);
+      // cornice and eight pinnacles
+      const c = new THREE.CylinderGeometry(r * 1.04, r * 1.04, 0.7, 8);
+      c.rotateY(Math.PI / 8);
+      c.translate(cx, y1 - 0.35, cz);
+      parts.push(c);
+      for (let k = 0; k < 8; k++) {
+        const ang = (k / 8) * Math.PI * 2 + Math.PI / 8;
+        const p = new THREE.ConeGeometry(0.45, 3.2 - i * 0.4, 6);
+        p.translate(cx + Math.sin(ang) * r * 0.9, y1 + 1.5, cz + Math.cos(ang) * r * 0.9);
+        parts.push(p);
+      }
+    });
+    const top = yAt(0.318);
+    const needle = new THREE.ConeGeometry(2.5, yAt(0.298) - top, 8, 4);
+    needle.rotateY(Math.PI / 8);
+    needle.translate(cx, top + (yAt(0.298) - top) / 2, cz);
+    parts.push(needle);
+    const tower = painted('cathedral:tower-and-spire', parts.map((p) => shade(p, stoneColour(STONE_DARK, STONE, 3))), g, mat);
+    a.mark('spire', tower, hit(tower, T.ANCHOR.spire[0], T.ANCHOR.spire[1], D));
+  }
+  {
+    // the Alcázar: four wings round a court, square corner towers, the belfry on the roof
+    const D = 520;
+    const mat = paintOf('alcazar', T.ALCAZAR, D, '#8f9a97');
+    const g = a.group('alcazar');
+    city.add(g);
+    const P = (u: number, v: number, d = D) => a.pixel(u, v, d);
+    const x0 = P(0.808, 0.34).x;
+    const x1 = P(0.906, 0.34).x;
+    const yTop = P(0.845, 0.307).y;
+    const yBot = yTop - 55;
+    const deep = 44;
+    const wing = 9;
+    const parts: THREE.BufferGeometry[] = [];
+    const W = x1 - x0;
+    const cxm = (x0 + x1) / 2;
+    const cyy = (yTop + yBot) / 2;
+    const hh = yTop - yBot;
+    parts.push(box(V(cxm, cyy, -D - wing / 2), V(W, hh, wing)));
+    parts.push(box(V(cxm, cyy, -D - deep + wing / 2), V(W, hh, wing)));
+    parts.push(box(V(x0 + wing / 2, cyy, -D - deep / 2), V(wing, hh, deep)));
+    parts.push(box(V(x1 - wing / 2, cyy, -D - deep / 2), V(wing, hh, deep)));
+    // court floor
+    parts.push(box(V(cxm, yTop - 22, -D - deep / 2), V(W - 2 * wing, 1, deep - 2 * wing)));
+    const towers: Array<[number, number, number]> = [[0.8026, 0.8207, 0.3131], [0.886, 0.9055, 0.3115], [0.906, 0.914, 0.3225]];
+    for (const [u0, u1, vt] of towers) {
+      const d = D - 1.5;
+      const tx0 = P(u0, vt, d).x;
+      const tx1 = P(u1, vt, d).x;
+      const ty = P(u0, vt, d).y;
+      parts.push(box(V((tx0 + tx1) / 2, (ty + yBot) / 2, -d - 5), V(tx1 - tx0, ty - yBot, 10)));
+    }
+    // rear corner towers (lower in the view, hidden behind the front)
+    for (const x of [x0 + 4.5, x1 - 4.5]) parts.push(box(V(x, yTop - 25, -D - deep + 4), V(10, 52, 10)));
+    {
+      const d = D + 4;
+      const bx0 = P(0.8325, 0.3, d).x;
+      const bx1 = P(0.8375, 0.3, d).x;
+      const by = P(0.835, 0.3, d).y;
+      parts.push(box(V((bx0 + bx1) / 2, (by + yTop - 4) / 2, -d - 2.5), V(bx1 - bx0, by - yTop + 4, 5)));
+    }
+    const palace = painted('alcazar:wings-and-towers', parts.map((p) => shade(p, stoneColour(STONE_DARK, STONE, 7))), g, mat);
+    a.mark('palace', palace, hit(palace, T.ANCHOR.palace[0], T.ANCHOR.palace[1], D));
+  }
+
+  /* ================================================================== the bridge and the wall to the city */
+
+  const bridgeG = a.group('bridge');
+  {
+    const D = 315;
+    const mat = paintOf('bridge', T.BRIDGE, D, '#8a9692');
+    const body = prism(T.BRIDGE, () => D, 9, T.BRIDGE_FOOT, STONE_WET, STONE, 11);
+    // cutwater on the upstream face of the pier and the paved road on the deck
+    const pierL = a.pixel(0.383, 0.64, D).x;
+    const pierR = a.pixel(0.403, 0.64, D).x;
+    const pierTop = a.pixel(0.39, 0.62, D).y;
+    const cut = new THREE.CylinderGeometry(0.01, (pierR - pierL) * 0.62, pierTop - RIVER + 2, 3, 1);
+    cut.rotateY(Math.PI / 6);
+    cut.translate((pierL + pierR) / 2, (pierTop + RIVER - 2) / 2, -D - 9 - 1.2);
+    const parts = [body, shade(cut, stoneColour(STONE_DARK, STONE, 12))];
+    const b = painted('bridge:arches-pier-tower', parts, bridgeG, mat);
+    a.mark('bridge', b, hit(b, T.ANCHOR.bridge[0], T.ANCHOR.bridge[1], D));
+    // the gate tower's passage: a dark arch through it along the road, on its far side
+    const gx = (a.pixel(0.258, 0.57, D).x + a.pixel(0.29, 0.57, D).x) / 2;
+    const gy = a.pixel(0.27, 0.597, D).y;
+    lit('bridge:gate-passage-back', [shade(box(V(gx, gy + 2.6, -D - 9.05), V(4.2, 5.2, 0.12)), () => C('#141a19'))], bridgeG);
+  }
+  {
+    // the great tower at the bridge end and its neighbours, then the wall climbing to the gate
+    const matT = paintOf('towers', T.TOWERS, 300, '#8a9692');
+    painted('walls:bridge-towers', [prism(T.TOWERS, () => 300, 18, T.TOWERS_FOOT, STONE_WET, STONE, 13)], bridgeG, matT);
+    const wallDepth = (u: number) => {
+      const k: Array<[number, number]> = [[0.5, 312], [0.53, 336], [0.56, 368], [0.6, 430]];
+      for (let i = 0; i + 1 < k.length; i++) if (u <= k[i + 1][0]) return k[i][1] + ((u - k[i][0]) / (k[i + 1][0] - k[i][0])) * (k[i + 1][1] - k[i][1]);
+      return 430;
+    };
+    const matW = paintOf('wall', T.WALL, 312, '#8a9692');
+    painted('walls:climbing-wall', [prism(T.WALL, (u) => wallDepth(u), 14, T.WALL_FOOT, STONE_WET, STONE, 14)], bridgeG, matW);
+  }
+  {
+    // San Servando on its hill: the traced front, and the far halves of its six towers
+    const D = 405;
+    const g = a.group('castle');
+    const mat = paintOf('castle', T.CASTLE, D, '#8a9590');
+    const parts = [prism(T.CASTLE, () => D, 12, T.CASTLE_FOOT, STONE_WET, STONE, 21)];
+    for (const [u0, u1, vt] of T.CASTLE_TOWERS) {
+      const d = D + 12;
+      const p0 = a.pixel(u0, vt, d);
+      const p1 = a.pixel(u1, vt, d);
+      const yb = a.ground((p0.x + p1.x) / 2, -d - 4) - 3;
+      parts.push(stoneBox(V((p0.x + p1.x) / 2, (p0.y + yb) / 2, -d - 4), V(p1.x - p0.x, p0.y - yb, 8), 0, 22));
+    }
+    const castle = painted('castle:towers-and-curtain', parts, g, mat);
+    a.mark('hill', castle, hit(castle, T.ANCHOR.hill[0], T.ANCHOR.hill[1], D));
+  }
+  {
+    // the farmhouse on its terrace at the far left
+    const D = depthAt(0.06, 0.68);
+    const mat = paintOf('farmhouse', T.HOUSE, D, '#7c8580');
+    painted('farmhouse', [prism(T.HOUSE, () => D, 9, [10, 11, 12], STONE_WET, STONE, 31)], a.group('farmhouse'), mat);
+  }
+
+  /* ================================================================== the green hill: its trees */
+
+  const hillTrees = a.group('green-hill-trees');
+  const lowest = (r: Ring) => r.reduce((b, p) => (p[1] > b[1] ? p : b), r[0]);
+  const crownTree = (name: string, ring: Ring, color: string, seed: number, trunkUV: T.UV[] | null = null, depthOverride?: number) => {
+    const [lu, lv] = lowest(ring);
+    const d = depthOverride ?? depthAt(lu, Math.min(0.999, lv + 0.004));
+    const us = ring.map((p) => p[0]);
+    const wide = (Math.max(...us) - Math.min(...us)) * span(d);
+    const crown = a.relief({ name: `${name}:crown`, outline: ring, depth: d, thickness: wide * 0.85, color, shape: 'foliage', relief: 0.3, base: false });
+    hillTrees.add(crown);
+    const m = coloured(matOf(crown));
+    // trunk from the ground into the heart of the crown, two boughs
+    const rand = sequence(seed);
+    const pts = (trunkUV ?? [[lu, lv], [lu, lv - 0.03]]).map(([u, v]) => a.pixel(u, v, d + wide * 0.3));
+    const foot = onGround(pts[0].x, pts[0].z, -0.4);
+    const [cu, cv] = [ring.reduce((s, p) => s + p[0], 0) / ring.length, ring.reduce((s, p) => s + p[1], 0) / ring.length];
+    const heart = a.pixel(cu, cv, d + wide * 0.35);
+    const wood = [tube([foot, ...pts.slice(1), heart], wide * 0.045 + 0.12, wide * 0.02, BARK, BARK_LIT, 7, 0.2, seed)];
+    for (let k = 0; k < 3; k++) {
+      const end = heart.clone().add(V((rand() - 0.5) * wide * 0.7, (rand() - 0.2) * wide * 0.5, (rand() - 0.5) * wide * 0.5));
+      wood.push(tube([heart.clone(), heart.clone().lerp(end, 0.5).add(V(0, wide * 0.05, 0)), end], wide * 0.02, wide * 0.006, BARK, BARK_LIT, 6, 0.2, seed + k));
+    }
+    painted(`${name}:trunk-and-boughs`, wood, crown, m);
+    return { crown, depth: d };
+  };
+  crownTree('hill-tree:west', T.HILL_TREE_A, '#2b3a22', 41);
+  crownTree('hill-tree:east', T.HILL_TREE_B, '#2b3a22', 42);
+  crownTree('hill-tree:tall', T.POPLAR, '#26331e', 43, [[0.765, 0.668], [0.764, 0.64], [0.766, 0.6]]);
+  crownTree('hill-tree:middle', T.MID_TREE, '#2a3720', 44);
+  crownTree('hill-tree:right', T.RIGHT_TREE, '#28351f', 45, [[0.935, 0.7], [0.937, 0.665], [0.94, 0.62]]);
+  {
+    // the fence along the road on the hill: posts and two rails
+    const g = a.group('hill-fence');
+    const ends: Array<[number, number]> = [[0.705, 0.684], [0.8, 0.662]];
+    const p0 = a.fromGround(ends[0][0], ends[0][1]);
+    const p1 = a.fromGround(ends[1][0], ends[1][1]);
+    const parts: THREE.BufferGeometry[] = [];
+    const n = 14;
+    for (let i = 0; i <= n; i++) {
+      const p = p0.clone().lerp(p1, i / n);
+      p.y = a.ground(p.x, p.z);
+      parts.push(tube([p.clone().add(V(0, -0.3, 0)), p.clone().add(V(0, 1.3, 0))], 0.09, 0.07, BARK, BARK_LIT, 5, 0.1, i));
+    }
+    for (const h of [0.75, 1.2]) {
+      const pts: THREE.Vector3[] = [];
+      for (let i = 0; i <= n; i += 2) {
+        const p = p0.clone().lerp(p1, i / n);
+        pts.push(V(p.x, a.ground(p.x, p.z) + h, p.z));
+      }
+      parts.push(tube(pts, 0.05, 0.05, BARK, BARK_LIT, 5, 0.1, 9));
+    }
+    lit('hill-fence:posts-and-rails', parts, g);
+  }
+
+  /* ================================================================== the gorge: mills, weir, pool, rock, the dark tree */
+
+  const gorge = a.group('gorge');
+  {
+    const mills: Array<[string, Ring, number, number, number[]]> = [
+      ['mill:upstream', T.MILL_L, depthAt(0.495, 0.88), 3.6, [3, 4, 5, 6]],
+      ['mill:downstream', T.MILL_R, depthAt(0.55, 0.862), 3.8, [3, 4, 5, 6]],
+      ['mill:hut', T.HUT, depthAt(0.518, 0.858), 1.8, [3, 4]],
+    ];
+    for (const [name, ring, d, thick, feet] of mills) {
+      const mat = paintOf(name, ring, d, '#7f8a86');
+      // the house, and its wheel race on the far side
+      const body = prism(ring, () => d, thick, feet, STONE_WET, STONE, 51);
+      const parts = [body];
+      if (thick > 3) {
+        const c = a.pixel(ring[0][0] + 0.012, ring[4][1] - 0.01, d + thick + 0.5);
+        const wheel = new THREE.TorusGeometry(1.1, 0.12, 6, 14);
+        wheel.translate(c.x, RIVER + 0.5, c.z);
+        parts.push(shade(wheel, () => C('#2f2a22')));
+        for (let k = 0; k < 6; k++) {
+          const ang = (k / 6) * Math.PI;
+          const spoke = box(V(0, 0, 0), V(0.06, 2.1, 0.22));
+          spoke.rotateZ(ang);
+          spoke.translate(c.x, RIVER + 0.5, c.z);
+          parts.push(shade(spoke, () => C('#3a3328')));
+        }
+      }
+      painted(`${name}:house`, parts, gorge, mat);
+    }
+    // the weir: a stone sill across the river with the white water spilling over it
+    const w0 = rayAtY(T.WEIR[0][0], T.WEIR[0][1], RIVER + 0.25);
+    const w1 = rayAtY(T.WEIR[1][0], T.WEIR[1][1], RIVER + 0.25);
+    const ring: Ring = [
+      [T.WEIR[0][0] - 0.004, T.WEIR[0][1] - 0.005], [T.WEIR[1][0], T.WEIR[1][1] - 0.006], [T.WEIR[1][0] + 0.004, T.WEIR[1][1] + 0.003], [T.WEIR[0][0], T.WEIR[0][1] + 0.006],
+    ];
+    const mat = paintOf('weir', ring, -w0.z, '#c9d2ce');
+    const dir = w1.clone().sub(w0);
+    const len = dir.length();
+    const yaw = Math.atan2(-dir.z, dir.x);
+    const mid = w0.clone().lerp(w1, 0.5);
+    const sill = shade(box(V(mid.x, RIVER - 0.5, mid.z), V(len + 2, 1.5, 1.4), yaw), stoneColour(STONE_DARK, STONE_WET, 52));
+    const spill = shade(box(V(mid.x, RIVER + 0.05, mid.z + 0.9), V(len + 1.5, 0.35, 1.0), yaw), () => C('#c3cfcc'));
+    painted('weir:sill-and-spill', [sill, spill], gorge, mat);
+  }
+  {
+    // the light pool: a sheet of water lying on the river, carrying the paint
+    const pts = T.POOL.map(([u, v]) => rayAtY(u, v, RIVER + 0.03));
+    const d = -pts.reduce((s, p) => s + p.z, 0) / pts.length;
+    const mat = paintOf('pool', T.POOL, d, '#86a09c');
+    const shape = pts.map((p) => new THREE.Vector2(p.x, p.z));
+    const tris = THREE.ShapeUtils.triangulateShape(shape, []);
+    const pos: number[] = [];
+    for (const [i, j, k] of tris) {
+      const [p, q, r] = [pts[i], pts[j], pts[k]];
+      const n = q.clone().sub(p).cross(r.clone().sub(p));
+      if (n.y < 0) pos.push(p.x, p.y, p.z, r.x, r.y, r.z, q.x, q.y, q.z);
+      else pos.push(p.x, p.y, p.z, q.x, q.y, q.z, r.x, r.y, r.z);
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    g.computeVertexNormals();
+    const pool = painted('river:pool', [shade(g, () => C('#6f8a87'))], gorge, mat);
+    pool.castShadow = false;
+    a.mark('river', pool, rayAtY(T.ANCHOR.river[0], T.ANCHOR.river[1], RIVER + 0.03));
+  }
+  {
+    const d = depthAt(0.42, 0.838) - 2;
+    const r = a.relief({ name: 'river:boulder', outline: T.ROCK, depth: d, thickness: 7.5, color: '#8a8470', shape: 'rounded', relief: 0.35, base: false });
+    gorge.add(r);
+  }
+  {
+    // the dark tree on the near bank: crown lobes, the trunk bending down behind the tussock
+    const d = depthAt(0.671, 0.86);
+    const crown = a.relief({ name: 'dark-tree:crown', outline: T.DARK_TREE, depth: d, thickness: 7, color: '#1f2b1b', shape: 'foliage', relief: 0.3, base: false });
+    gorge.add(crown);
+    const m = coloured(matOf(crown));
+    const pts = T.DARK_TRUNK.map(([u, v]) => a.pixel(u, v, d + 1.2));
+    const foot = onGround(pts[pts.length - 1].x, pts[pts.length - 1].z, -0.5);
+    const wood = [tube([foot, ...pts.slice().reverse().slice(1)], 0.42, 0.2, BARK, BARK_LIT, 9, 0.25, 61)];
+    const fork = pts[0];
+    const rand = sequence(62);
+    const boughs: Array<[number, number]> = [[0.65, 0.64], [0.7, 0.635], [0.715, 0.7], [0.635, 0.74], [0.705, 0.76]];
+    for (const [u, v] of boughs) {
+      const end = a.pixel(u, v, d + 2 + rand() * 2.5);
+      wood.push(tube([fork.clone(), fork.clone().lerp(end, 0.5).add(V(0, 0.6, 0.3)), end], 0.2, 0.05, BARK, BARK_LIT, 7, 0.25, 63 + u * 100));
+    }
+    painted('dark-tree:trunk-and-boughs', wood, crown, m);
+    // the far half of the crown, kept inside its outline from the painter's eye
+    const back: THREE.BufferGeometry[] = [];
+    for (let k = 0, tries = 0; k < 8 && tries < 300; tries++) {
+      const u = 0.63 + rand() * 0.09;
+      const v = 0.62 + rand() * 0.17;
+      if (!inRing(T.DARK_TREE, u, v) || !inRing(T.DARK_TREE, u + 0.018, v) || !inRing(T.DARK_TREE, u - 0.018, v) || !inRing(T.DARK_TREE, u, v - 0.02) || !inRing(T.DARK_TREE, u, v + 0.02)) continue;
+      const c = a.pixel(u, v, d + 4.5 + rand() * 2);
+      back.push(leafMass(c, V(1.4, 1.2, 1.6), 70 + k, LEAF_DARK, LEAF_LIT));
+      k++;
+    }
+    if (back.length) painted('dark-tree:far-crown', back, crown, m);
+    a.block(foot.x, foot.z, 0.6);
+  }
+
+  /* ================================================================== the near spur and the thicket */
+
+  const spur = a.group('spur');
+  const tussock = a.relief({ name: 'spur:great-tussock', outline: T.TUSSOCK, depth: depthAt(0.62, 0.99) + 0.8, thickness: 1.1, color: '#556332', shape: 'foliage', relief: 0.45 });
+  spur.add(tussock);
+  const tussockSmall = a.relief({ name: 'spur:small-tussock', outline: T.TUSSOCK_SMALL, depth: depthAt(0.44, 0.99) + 0.6, thickness: 0.7, color: '#4c5a2e', shape: 'foliage', relief: 0.45 });
+  spur.add(tussockSmall);
+  // grass of the spur: real blades that show the canvas toward the painter's eye and grass everywhere else
+  const spurGrass = coloured(matOf(tussock), true);
+  {
+    const blades: THREE.BufferGeometry[] = [];
+    const rand = sequence(81);
+    for (const [ring, d, w, count] of [[T.TUSSOCK, depthAt(0.62, 0.99) + 0.8, 1.1, 760], [T.TUSSOCK_SMALL, depthAt(0.44, 0.99) + 0.6, 0.7, 420]] as const) {
+      const us = ring.map((p) => p[0]);
+      const u0 = Math.min(...us);
+      const u1 = Math.max(...us);
+      const heart = a.pixel((u0 + u1) / 2, 0.95, d + w * 0.35);
+      const hy = a.ground(heart.x, heart.z);
+      const R = (u1 - u0) * span(d) * 0.42;
+      for (let k = 0; k < count; k++) {
+        const ang = rand() * Math.PI * 2;
+        const rr = Math.sqrt(rand()) * R * 0.55;
+        const base = onGround(heart.x + Math.cos(ang) * rr, heart.z + Math.sin(ang) * rr * 0.7, -0.05);
+        const out = 0.35 + rand() * 0.9;
+        const tall = 0.7 + rand() * 0.85;
+        const tip = V(base.x + Math.cos(ang) * out, hy + tall, base.z + Math.sin(ang) * out * 0.8);
+        const mid = base.clone().lerp(tip, 0.5).add(V(0, tall * 0.25, 0));
+        blades.push(tube([base, mid, tip], 0.022, 0.003, C('#34401f'), C('#b0ad62'), 3, 0, k));
+      }
+    }
+    painted('spur:tussock-blades', blades, spur, spurGrass, null, true);
+  }
+  {
+    // the spur's own grass, ahead of and around the descent, also in the painter's frame
+    const tuft = tuftGeometry(77, 9);
+    tuft.setAttribute('aPaint', new THREE.BufferAttribute(new Float32Array(tuft.getAttribute('position').count).fill(1), 1));
+    const rand = sequence(82);
+    const places: THREE.Matrix4[] = [];
+    const cols: THREE.Color[] = [];
+    const q = new THREE.Quaternion();
+    // never in the band along the frame's edge, where the canvas gives way to lit paint
+    const edgeBand = (p: THREE.Vector3) => inFrame(p, 0.03) && !inFrame(p, -0.035);
+    for (let i = 0; i < 6000 && places.length < 760; i++) {
+      const x = -4 + rand() * 13;
+      const z = -1.6 - rand() * 13;
+      const s = z - trackZ(x);
+      if (s > -1.5 || !bounded(x, z)) continue;
+      if (noise3(x * 0.7, 2.5, z * 0.7) < 0.35) continue;
+      const p = onGround(x, z, -0.03);
+      if ([[0, 0, 0], [0, 0.5, 0], [0.5, 0.4, 0], [-0.5, 0.4, 0], [0, 0.4, 0.5], [0, 0.4, -0.5]].some(([dx, dy, dz]) => edgeBand(V(p.x + dx, p.y + dy, p.z + dz)))) continue;
+      q.setFromAxisAngle(V(0, 1, 0), rand() * Math.PI * 2);
+      places.push(new THREE.Matrix4().compose(p, q, V(0.6 + rand() * 0.5, 0.28 + rand() * 0.35, 0.6 + rand() * 0.5)));
+      cols.push(C('#6b7a3a').lerp(C('#a9a35e'), rand() * rand()).multiplyScalar(0.8 + rand() * 0.4));
+    }
+    const grass = new THREE.InstancedMesh(tuft, spurGrass, places.length);
+    grass.name = 'spur:grass';
+    grass.receiveShadow = true;
+    places.forEach((m4, i) => {
+      grass.setMatrixAt(i, m4);
+      grass.setColorAt(i, cols[i]);
+    });
+    grass.instanceMatrix.needsUpdate = true;
+    if (grass.instanceColor) grass.instanceColor.needsUpdate = true;
+    grass.computeBoundingSphere();
+    spur.add(grass);
+  }
+  {
+    // the signed stone lies in the grass: its top is the painted face, its body goes into the ground
+    const g = a.group('spur:signed-stone');
+    spur.add(g);
+    const centre = a.fromGround(0.86, 0.935);
+    const tops = T.LEDGE.map(([u, v]) => rayAtY(u, v, centre.y + 0.28));
+    const d = -tops.reduce((s, p) => s + p.z, 0) / tops.length;
+    const mat = paintOf('signed-stone', T.LEDGE, d, '#a39c86');
+    const shape = tops.map((p) => new THREE.Vector2(p.x, p.z));
+    const tris = THREE.ShapeUtils.triangulateShape(shape, []);
+    const pos: number[] = [];
+    const push = (p: THREE.Vector3, q: THREE.Vector3, r: THREE.Vector3, want: THREE.Vector3) => {
+      const n = q.clone().sub(p).cross(r.clone().sub(p));
+      if (n.dot(want) < 0) pos.push(p.x, p.y, p.z, r.x, r.y, r.z, q.x, q.y, q.z);
+      else pos.push(p.x, p.y, p.z, q.x, q.y, q.z, r.x, r.y, r.z);
+    };
+    const bottoms = tops.map((p) => V(p.x, a.ground(p.x, p.z) - 0.45, p.z));
+    const cx = tops.reduce((s, p) => s + p.x, 0) / tops.length;
+    const cz = tops.reduce((s, p) => s + p.z, 0) / tops.length;
+    for (const [i, j, k] of tris) {
+      push(tops[i], tops[j], tops[k], V(0, 1, 0));
+      push(bottoms[i], bottoms[j], bottoms[k], V(0, -1, 0));
+    }
+    for (let i = 0; i < tops.length; i++) {
+      const j = (i + 1) % tops.length;
+      const out = tops[i].clone().add(tops[j]).multiplyScalar(0.5).sub(V(cx, 0, cz)).setY(0);
+      push(tops[i], tops[j], bottoms[j], out);
+      push(tops[i], bottoms[j], bottoms[i], out);
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    geo.computeVertexNormals();
+    painted('spur:signed-stone:slab', [shade(geo, stoneColour(C('#6e6a5a'), C('#bdb6a0'), 91))], g, mat, T.LEDGE);
+    // three smaller stones broken off along its foot
+    const rest: THREE.BufferGeometry[] = [];
+    [[0.6, 0.55], [-0.35, 0.9], [1.4, 0.2]].forEach(([dx, dz], i) => {
+      const p = onGround(cx + dx, cz - 0.9 - dz, 0.05);
+      rest.push(rock(p, V(0.32, 0.2, 0.28), 92 + i, { base: C('#5d5a4c'), light: C('#a8a18a'), moss: LICHEN, mossy: 0.5, seat: 0.3 }));
+    });
+    lit('spur:signed-stone:fragments', rest, g);
+    let minX = Infinity;
+    let maxX = -Infinity;
+    for (const p of tops) {
+      minX = Math.min(minX, p.x);
+      maxX = Math.max(maxX, p.x);
+    }
+    for (let t = 0; t <= 1.001; t += 0.25) {
+      const x = minX + (maxX - minX) * t;
+      let zs = tops.filter((p) => Math.abs(p.x - x) < 0.6).map((p) => p.z);
+      if (!zs.length) zs = [cz];
+      a.block(x, (Math.min(...zs) + Math.max(...zs)) / 2, Math.max(0.3, (Math.max(...zs) - Math.min(...zs)) / 2));
+    }
+  }
+  {
+    // the young trees of the thicket: three flowering masses at their own distances, stems free below
+    const masses: Array<[string, Ring, number]> = [['thicket:left', T.THICKET_L, 13.6], ['thicket:middle', T.THICKET_M, 12.2], ['thicket:right', T.THICKET_R, 10.8]];
+    const groups: THREE.Group[] = [];
+    for (const [name, ring, d] of masses) {
+      const g = a.relief({ name, outline: ring, depth: d, thickness: 2.4, color: '#3e4c2c', shape: 'foliage', relief: 0.4 });
+      spur.add(g);
+      groups.push(g);
+      // flower sprays on its far side
+      const rand = sequence(Math.round(d * 10));
+      const flowers: THREE.BufferGeometry[] = [];
+      for (let k = 0, tries = 0; k < 26 && tries < 400; tries++) {
+        const u = Math.min(...ring.map((p) => p[0])) + rand() * 0.13;
+        const v = 0.8 + rand() * 0.19;
+        if (!inRing(ring, u, v) || !inRing(ring, u + 0.012, v - 0.014) || !inRing(ring, u - 0.012, v - 0.014)) continue;
+        const c = a.pixel(u, v, d + 1.6 + rand() * 0.6);
+        flowers.push(leafMass(c, V(0.18, 0.12, 0.18), 100 + k, C('#8f9466'), C('#e3e0b8')));
+        k++;
+      }
+      lit(`${name}:flowers`, flowers, g);
+    }
+    const stems: THREE.BufferGeometry[] = [];
+    T.THICKET_STEMS.forEach((s, i) => {
+      const d = i < 1 ? 13.9 : 12.5;
+      const pts = s.map(([u, v]) => a.pixel(u, v, d));
+      if (i < 3) {
+        const f = onGround(pts[0].x, pts[0].z, -0.2);
+        pts[0] = f;
+      }
+      stems.push(tube(pts, i < 3 ? 0.09 : 0.05, 0.03, BARK, C('#8c7b5c'), 7, 0.2, 110 + i));
+    });
+    painted('thicket:stems', stems, groups[1], coloured(matOf(groups[1])));
+  }
+
+  /* ================================================================== the track, the parapet, the crag */
+
+  const track = a.group('track');
+  const nearSteps = (x: number, z: number) => {
+    let best = Infinity;
+    for (let i = 0; i + 1 < STEPS.length; i++) {
+      const [ax, az] = STEPS[i];
+      const [bx, bz] = STEPS[i + 1];
+      const ex = bx - ax;
+      const ez = bz - az;
+      const t = Math.max(0, Math.min(1, ((x - ax) * ex + (z - az) * ez) / (ex * ex + ez * ez)));
+      best = Math.min(best, Math.hypot(x - ax - ex * t, z - az - ez * t));
+    }
+    return Math.min(best, Math.hypot(x - LOOKOUT.x, z - LOOKOUT.z) - LOOKOUT.r);
+  };
+  /** dry-stone rubble: two stones below, one above, a flat coping stone, set along `yaw` */
+  const rubble = (parts: THREE.BufferGeometry[], px: number, pz: number, yaw: number, seed: number, h = 0.72) => {
+    const y = a.ground(px, pz);
+    const rand = sequence(seed);
+    const along = (d: number, up: number) => V(px + Math.cos(yaw) * d, y + up, pz - Math.sin(yaw) * d);
+    const st = { base: C('#4a5250'), light: C('#9a9d90'), moss: LICHEN, mossy: 0.5, seat: 0.6, detail: 2, yaw, block: 0.6 };
+    parts.push(rock(along(-0.27, 0.12), V(0.3, 0.26, 0.24), seed, { ...st, turn: rand() }));
+    parts.push(rock(along(0.29, 0.12), V(0.29, 0.25, 0.25), seed + 1, { ...st, turn: rand() }));
+    parts.push(rock(along(0.02 + (rand() - 0.5) * 0.2, h * 0.58), V(0.36, 0.2, 0.23), seed + 2, { ...st, turn: rand() }));
+    parts.push(rock(along(0, h), V(0.56, 0.085, 0.28), seed + 3, { ...st, turn: 0, block: 0.8, moss: C('#7c8150'), mossy: 0.9 }));
+  };
+  {
+    const pts: [number, number][] = [];
+    for (let x = -27; x <= 27.01; x += 1.5) pts.push([x, trackZ(x)]);
+    a.path('track:bed', pts, 2.5, '#8d8a78');
+    const rear: [number, number][] = [];
+    for (let z = 0.6; z <= REAR_END + 0.01; z += 1.2) rear.push([rearX(z), z]);
+    a.path('track:rear', rear, 2.1, '#88846f');
+    // the river parapet of the main track, broken by the gap down onto the spur
+    const parts: THREE.BufferGeometry[] = [];
+    let k = 0;
+    for (let x = -26.5; x <= 26.5; x += 1.12) {
+      if (x > -2.6 && x < 4.8) continue;
+      const z = trackZ(x);
+      const slope = (trackZ(x + 0.1) - trackZ(x - 0.1)) / 0.2;
+      const nl = Math.hypot(slope, 1);
+      const px = x + (slope / nl) * 1.62;
+      const pz = z - (1 / nl) * 1.62;
+      rubble(parts, px, pz, -Math.atan(slope), 1200 + k++);
+      a.block(px, pz, 0.45);
+    }
+    // the parapet of the rear track on its river side
+    for (let z = 2.6; z <= REAR_END; z += 1.12) {
+      const x = rearX(z);
+      const slope = (rearX(z + 0.1) - rearX(z - 0.1)) / 0.2;
+      const nl = Math.hypot(slope, 1);
+      const px = x - (1 / nl) * 1.38;
+      const pz = z + (slope / nl) * 1.38;
+      rubble(parts, px, pz, Math.PI / 2 - Math.atan(slope), 1500 + k++);
+      a.block(px, pz, 0.45);
+    }
+    lit('track:parapets', parts, track);
+  }
+  {
+    // the crag: wet stone along its faces over both tracks, boulders on the plateau
+    const crag = a.group('crag');
+    const parts: THREE.BufferGeometry[] = [];
+    const rand = sequence(141);
+    const isCrag = (x: number, z: number) => z - trackZ(x) > 1.3 && x - rearX(z) > 1.1;
+    let n = 0;
+    const put = (x: number, z: number, r: number, tall: number) => {
+      if (!isCrag(x, z) || nearSteps(x, z) < 1.8) return;
+      const p = onGround(x, z, r * 0.1);
+      if (inFrame(p, 0.05)) return;
+      parts.push(rock(p, V(r * 1.15, r * tall, r), 150 + n, { base: C('#3c4442'), light: C('#8d938a'), moss: LICHEN, mossy: 0.7, seat: 0.3 }));
+      n++;
+    };
+    for (let x = 1.5; x <= 26; x += 1.5) for (const s of [2.2, 3.7]) put(x + (rand() - 0.5) * 0.8, trackZ(x) + s + (rand() - 0.5) * 0.5, 0.55 + rand() * 0.6, s < 3 ? 1.3 : 0.8);
+    for (let z = 2.5; z <= 21; z += 1.4) for (const o of [2.1, 3.5]) put(rearX(z) + o + (rand() - 0.5) * 0.5, z + (rand() - 0.5) * 0.6, 0.55 + rand() * 0.6, o < 3 ? 1.35 : 0.8);
+    const plateau: Array<[number, number, number]> = [
+      [9.5, 10, 1.0], [4, 15, 0.9], [12.5, 15.5, 1.2], [16, 12, 1.3], [8, 18, 1.0], [20, 11, 1.2], [1.5, 19, 0.9],
+      [-6.5, 6.5, 0.9], [-10, 10, 1.2], [-15, 7, 0.8], [-20, 12, 1.3], [-8.5, 16, 1.0],
+    ];
+    plateau.forEach(([x, z, r], i) => {
+      if (nearSteps(x, z) < 1.4 || Math.abs(x - rearX(z)) < 1.4 + r) return;
+      parts.push(rock(onGround(x, z, r * 0.15), V(r * 1.3, r, r * 1.1), 190 + i, { base: C('#3c4442'), light: C('#8d938a'), moss: LICHEN, mossy: 0.8, seat: 0.35 }));
+      a.block(x, z, r);
+    });
+    lit('crag:stones', parts, crag);
+  }
+  {
+    // the stair cut into the crag: treads, kerbs of rough stone either side
+    const g = a.group('stair');
+    const parts: THREE.BufferGeometry[] = [];
+    let k = 0;
+    for (let i = 0; i + 1 < STEPS.length; i++) {
+      const [ax, az] = STEPS[i];
+      const [bx, bz] = STEPS[i + 1];
+      const len = Math.hypot(bx - ax, bz - az);
+      const yaw = Math.atan2(-(bz - az), bx - ax) + Math.PI / 2;
+      const nx = -(bz - az) / len;
+      const nz = (bx - ax) / len;
+      const n = Math.round(len / 0.42);
+      for (let j = 0; j < n; j++) {
+        const t = (j + 0.5) / n;
+        const x = ax + (bx - ax) * t;
+        const z = az + (bz - az) * t;
+        const y = height(x, z);
+        parts.push(stoneBox(V(x, y - 0.25 + 0.1, z), V(1.75, 0.5, 0.46), yaw, 200 + k++, C('#5b605a'), C('#b3b2a4')));
+      }
+      for (let j = 0; j <= Math.round(len / 1.1); j++) {
+        const t = j / Math.max(1, Math.round(len / 1.1));
+        for (const side of [-1, 1]) {
+          const x = ax + (bx - ax) * t + nx * side * 1.15;
+          const z = az + (bz - az) * t + nz * side * 1.15;
+          parts.push(rock(onGround(x, z, 0.15), V(0.42, 0.45, 0.4), 260 + k++, { base: C('#4c5350'), light: C('#a1a49a'), moss: LICHEN, mossy: 0.7, seat: 0.4 }));
+        }
+      }
+    }
+    lit('stair:treads-and-kerbs', parts, g);
+  }
+  {
+    // the lookout: a round paved bastion with a crenellated parapet, a bench and a wayside cross
+    const g = a.group('lookout');
+    const { x: cx, z: cz, y: cy, r: R } = LOOKOUT;
+    const parts: THREE.BufferGeometry[] = [];
+    const pave = new THREE.CylinderGeometry(R + 0.2, R + 0.45, 3.4, 32, 1);
+    pave.translate(cx, cy + 0.03 - 1.7, cz);
+    parts.push(shade(pave, stoneColour(C('#5f625a'), C('#a9a797'), 301)));
+    const gap = Math.atan2(STEPS[2][1] - cz, STEPS[2][0] - cx);
+    const segs = 28;
+    for (let i = 0; i < segs; i++) {
+      const ang = (i / segs) * Math.PI * 2;
+      const dAng = Math.abs(((ang - gap + Math.PI * 3) % (Math.PI * 2)) - Math.PI);
+      if (dAng < 0.42) continue;
+      const x = cx + Math.cos(ang) * (R + 0.15);
+      const z = cz + Math.sin(ang) * (R + 0.15);
+      // lower toward the city, so the view over it stays open
+      const toward = Math.max(0, -Math.sin(ang));
+      rubble(parts, x, z, -ang + Math.PI / 2, 2000 + i, 0.78 - 0.18 * toward);
+    }
+    // stone bench against the back of the parapet
+    const bAng = gap + Math.PI;
+    const bx = cx + Math.cos(bAng) * (R - 0.55);
+    const bz = cz + Math.sin(bAng) * (R - 0.55);
+    parts.push(stoneBox(V(bx, cy + 0.42, bz), V(1.7, 0.12, 0.5), -bAng + Math.PI / 2, 380));
+    for (const s of [-0.65, 0.65]) {
+      const px = bx + Math.cos(bAng + Math.PI / 2) * s;
+      const pz = bz + Math.sin(bAng + Math.PI / 2) * s;
+      parts.push(stoneBox(V(px, cy + 0.19, pz), V(0.3, 0.38, 0.42), -bAng + Math.PI / 2, 381));
+    }
+    lit('lookout:bastion', parts, g);
+    // the wayside cross outside the parapet on the uphill side
+    const crossAng = bAng + 0.7;
+    const kx = cx + Math.cos(crossAng) * (R + 1.5);
+    const kz = cz + Math.sin(crossAng) * (R + 1.5);
+    const ky = a.ground(kx, kz);
+    const cross = [
+      stoneBox(V(kx, ky + 0.2, kz), V(1.2, 0.4, 1.2), crossAng, 390, STONE_DARK, STONE),
+      stoneBox(V(kx, ky + 0.55, kz), V(0.8, 0.3, 0.8), crossAng, 391, STONE_DARK, STONE),
+      stoneBox(V(kx, ky + 1.75, kz), V(0.22, 2.2, 0.22), crossAng, 392, STONE_DARK, STONE),
+      stoneBox(V(kx, ky + 2.45, kz), V(0.95, 0.18, 0.2), crossAng, 393, STONE_DARK, STONE),
+    ];
+    lit('lookout:wayside-cross', cross, g);
+    a.block(kx, kz, 0.6);
+  }
+
+  /* ================================================================== olives, cypresses, scrub */
+
+  const trees = a.group('bank-trees');
+  const olive = (name: string, x: number, z: number, h: number, seed: number) => {
+    const rand = sequence(seed);
+    const foot = onGround(x, z, -0.3);
+    const wood: THREE.BufferGeometry[] = [];
+    const leaves: THREE.BufferGeometry[] = [];
+    // the old trunk twists and splits low into three limbs
+    const split = foot.clone().add(V((rand() - 0.5) * 0.5, h * 0.3, (rand() - 0.5) * 0.5));
+    wood.push(tube([foot, foot.clone().add(V(0.15, h * 0.12, -0.1)), split], 0.36, 0.26, BARK, BARK_LIT, 10, 0.35, seed));
+    for (let i = 0; i < 4; i++) {
+      const ang = (i / 4) * Math.PI * 2 + rand();
+      const reach = h * (0.25 + rand() * 0.15);
+      const end = split.clone().add(V(Math.cos(ang) * reach, h * (0.3 + rand() * 0.25), Math.sin(ang) * reach));
+      const elbow = split.clone().lerp(end, 0.5).add(V((rand() - 0.5) * 0.4, 0.2, (rand() - 0.5) * 0.4));
+      wood.push(tube([split.clone(), elbow, end], 0.2, 0.06, BARK, BARK_LIT, 8, 0.3, seed + i));
+      for (let k = 0; k < 3; k++) {
+        const c = end.clone().add(V((rand() - 0.5) * 1.2, (rand() - 0.2) * 0.6, (rand() - 0.5) * 1.2));
+        const r = h * (0.12 + rand() * 0.06);
+        leaves.push(leafMass(c, V(r * 1.25, r * 0.8, r * 1.25), seed * 7 + i * 3 + k, OLIVE_DARK, OLIVE_LIT));
+      }
+    }
+    const g = a.group(name);
+    trees.add(g);
+    lit(`${name}:wood`, wood, g);
+    lit(`${name}:leaves`, leaves, g);
+    a.block(x, z, 0.45);
+  };
+  olive('olive:bank-1', -12.5, 4.2, 4.6, 401);
+  olive('olive:bank-2', -17.5, 6.2, 5.2, 402);
+  olive('olive:plateau', -7.5, 14.5, 4.8, 403);
+  olive('olive:by-the-lookout', 10.5, 14.2, 4.2, 404);
+  olive('olive:track-end', 23, 8.5, 5.0, 405);
+  [[9.5, 6.8, 11, 1.25], [13.5, 8.2, 9, 1.0], [18.5, 7.0, 12.5, 1.35], [-21.5, 8.5, 10, 1.1], [3.5, 15.5, 10.5, 1.2]].forEach(([x, z, h, w], i) => {
+    const g = a.group(`cypress:${i + 1}`);
+    trees.add(g);
+    lit(`cypress:${i + 1}:tree`, cypress(onGround(x, z, -0.2), h, w, 420 + i), g);
+    a.block(x, z, 0.5);
+  });
+  {
+    // broom and thyme on the banks beside the spur, all outside the painter's frame
+    const parts: THREE.BufferGeometry[] = [];
+    const rand = sequence(441);
+    let made = 0;
+    for (let i = 0; i < 400 && made < 34; i++) {
+      const x = -13 + rand() * 25;
+      const z = trackZ(x) - 2.4 - rand() * 14;
+      const r = 0.35 + rand() * 0.45;
+      const p = onGround(x, z, r * 0.4);
+      if (inFrame(p.clone().add(V(0, r, 0)), 0.04) || inFrame(p.clone().add(V(0, -r, 0)), 0.04)) continue;
+      if (Math.abs(x - 1.2) < 2.2 && z > -9) continue; // keep the descent clear
+      parts.push(leafMass(p, V(r * 1.3, r * 0.8, r * 1.2), 450 + i, C('#2c3720'), C('#7c8048')));
+      a.block(x, z, r * 0.8);
+      made++;
+    }
+    lit('bank:scrub', parts, trees);
+  }
+
+  /* ================================================================== the muleteer and his donkey on the track */
+
+  {
+    const g = a.group('muleteer');
+    const x = -13.5;
+    const z = trackZ(x) + 0.1;
+    const y = a.ground(x, z);
+    g.position.set(x, y, z);
+    g.rotation.y = 0.35;
+    const coat = '#6b6358';
+    const dark = '#2e2a24';
+    // donkey, walking toward the painter
+    a.ellipsoid('donkey:barrel', [0, 0.82, 0], [0.62, 0.3, 0.27], coat, g);
+    a.ellipsoid('donkey:chest', [0.45, 0.85, 0], [0.28, 0.3, 0.25], coat, g);
+    a.ellipsoid('donkey:croup', [-0.48, 0.88, 0], [0.3, 0.28, 0.26], coat, g);
+    a.limb('donkey:neck', [0.55, 0.95, 0], [0.82, 1.25, 0], 0.17, 0.12, coat, g);
+    a.limb('donkey:head', [0.82, 1.25, 0], [1.1, 1.02, 0], 0.12, 0.08, coat, g);
+    a.ellipsoid('donkey:muzzle', [1.12, 1.0, 0], [0.08, 0.07, 0.07], '#c8bfae', g);
+    for (const s of [-1, 1]) {
+      a.limb('donkey:ear', [0.8, 1.33, s * 0.05], [0.72, 1.62, s * 0.11], 0.04, 0.02, coat, g);
+      a.limb('donkey:foreleg', [0.48, 0.7, s * 0.13], [0.5, 0.05, s * 0.13], 0.06, 0.04, coat, g);
+      a.limb('donkey:hindleg', [-0.5, 0.75, s * 0.14], [-0.55, 0.05, s * 0.14], 0.08, 0.04, coat, g);
+      // panniers of esparto either side
+      a.ellipsoid('donkey:pannier', [-0.05, 0.82, s * 0.4], [0.34, 0.28, 0.16], '#8a6e44', g);
+    }
+    a.box('donkey:pack-saddle', [-0.05, 1.12, 0], [0.7, 0.14, 0.6], '#5a3a28', g);
+    a.limb('donkey:tail', [-0.75, 0.95, 0], [-0.88, 0.5, 0], 0.03, 0.02, dark, g);
+    a.limb('donkey:mane', [0.55, 1.05, 0], [0.8, 1.34, 0], 0.04, 0.03, dark, g);
+    // the muleteer in a dark cloak and wide hat, staff in hand, at the donkey's head
+    const m = new THREE.Group();
+    m.position.set(1.35, 0, 0.55);
+    g.add(m);
+    a.limb('muleteer:cloak', [0, 0.05, 0], [0, 1.42, 0], 0.36, 0.2, '#2c2a2c', m);
+    a.ellipsoid('muleteer:shoulders', [0, 1.4, 0], [0.24, 0.12, 0.18], '#2c2a2c', m);
+    a.ellipsoid('muleteer:head', [0, 1.6, 0], [0.1, 0.12, 0.1], '#8a6a52', m);
+    a.limb('muleteer:hat-brim', [0, 1.7, 0], [0, 1.72, 0], 0.27, 0.27, '#1f1d1b', m);
+    a.limb('muleteer:hat-crown', [0, 1.71, 0], [0, 1.84, 0], 0.12, 0.1, '#1f1d1b', m);
+    a.limb('muleteer:arm', [0.18, 1.35, 0.05], [0.3, 1.05, 0.2], 0.06, 0.05, '#2c2a2c', m);
+    a.limb('muleteer:staff', [0.34, 0.0, 0.25], [0.28, 1.75, 0.2], 0.022, 0.018, '#5a4a36', m);
+    a.limb('muleteer:halter', [0.25, 1.0, 0.1], [-0.25, 1.0, -0.55], 0.008, 0.008, '#3a2c20', m);
+    a.block(x, z, 0.9);
+  }
+
+  /* ================================================================== rain-dark hills beyond the river, left and behind */
+
+  {
+    // folds of olive hillside over the river, outside the painter's frame: from 27° left of his
+    // line round behind him to 35° on his right. They stand in front of the turned studies' lower
+    // band, so the bridge and city those studies repeat are not seen twice.
+    const rows: Array<[number, number]> = [[-110, 0], [-60, 0.5], [-25, 0.88], [0, 1], [30, 0.86], [80, 0.45], [140, 0.1]];
+    const N = 220;
+    const pos: number[] = [];
+    const col: number[] = [];
+    const grid: THREE.Vector3[][] = [];
+    const gc: THREE.Color[][] = [];
+    const deg = Math.PI / 180;
+    for (let i = 0; i <= N; i++) {
+      const t = i / N;
+      const az = (-27 - t * 298) * deg;
+      const azd = ((az / deg + 540) % 360) - 180;
+      const r = 300 + 120 * noise3(t * 5, 0.3, 1.7);
+      // higher on the left, over the bridge road; lower behind, over the next bend
+      const left = azd < 0 ? Math.max(0, Math.min(1, (azd + 120) / 40)) : 0;
+      const ramp = Math.max(0, Math.min(1, (-az / deg - 27) / 15));
+      // the dark ridge rising on the right toward the outer flank of the city
+      const right = azd > 0 ? Math.max(0, Math.min(1, (110 - azd) / 50)) : 0;
+      const e = (3 + 3.5 * noise3(t * 11, 4.2, 0.5) + 4.5 * left * ramp + 6 * right) * deg;
+      // both ends sink into the ground
+      const ends = Math.min(1, t / 0.04, (1 - t) / 0.04);
+      const top = -24 + (eye.y + r * Math.tan(e) + 24) * (ends * ends * (3 - 2 * ends));
+      const row: THREE.Vector3[] = [];
+      const rc: THREE.Color[] = [];
+      for (const [off, f] of rows) {
+        const rr = r + off;
+        const x = Math.sin(az) * rr;
+        const z = -Math.cos(az) * rr;
+        const y = -24 + (top + 24) * f + 6 * (noise3(x * 0.02, z * 0.02, 3.3) - 0.5) * f;
+        row.push(V(x, y, z));
+        const n = noise3(x * 0.03, y * 0.05, z * 0.03);
+        const c = C('#1f2822').lerp(C('#56634a'), Math.min(1, 0.15 + 0.55 * n * f + 0.2 * f));
+        if (n > 0.62) c.lerp(C('#3b4a3d'), 0.6);
+        rc.push(c);
+      }
+      grid.push(row);
+      gc.push(rc);
+    }
+    for (let i = 0; i < N; i++) {
+      for (let k = 0; k + 1 < rows.length; k++) {
+        const quad = [grid[i][k], grid[i + 1][k], grid[i + 1][k + 1], grid[i][k + 1]];
+        const qc = [gc[i][k], gc[i + 1][k], gc[i + 1][k + 1], gc[i][k + 1]];
+        for (const j of [0, 2, 1, 0, 3, 2]) {
+          pos.push(quad[j].x, quad[j].y, quad[j].z);
+          col.push(qc[j].r, qc[j].g, qc[j].b);
+        }
+      }
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+    geo.computeVertexNormals();
+    const hillMat = a.material('#ffffff');
+    hillMat.vertexColors = true;
+    hillMat.roughness = 1;
+    hillMat.side = THREE.DoubleSide;
+    mesh('far-hills:over-the-river', geo, hillMat, a.scene, false).receiveShadow = false;
+  }
+
+  /* ================================================================== olive groves on the banks, outside the frame */
+
+  {
+    // one old olive, instanced in loose groves over the shoulder and the far bank
+    const rand = sequence(777);
+    const parts: THREE.BufferGeometry[] = [];
+    const foot = V(0, -0.4, 0);
+    const split = V(0.1, 1.5, 0.05);
+    parts.push(tube([foot, V(0.12, 0.7, -0.05), split], 0.26, 0.18, BARK, BARK_LIT, 7, 0.3, 5));
+    for (let i = 0; i < 4; i++) {
+      const ang = (i / 4) * Math.PI * 2 + 0.4;
+      const end = split.clone().add(V(Math.cos(ang) * 1.3, 1.3 + rand() * 0.6, Math.sin(ang) * 1.3));
+      parts.push(tube([split.clone(), split.clone().lerp(end, 0.5).add(V(0, 0.2, 0)), end], 0.13, 0.05, BARK, BARK_LIT, 6, 0.3, 6 + i));
+      parts.push(leafMass(end.clone().add(V(0, 0.25, 0)), V(1.3, 0.85, 1.3), 30 + i, OLIVE_DARK, OLIVE_LIT));
+    }
+    parts.push(leafMass(V(0.1, 3.4, 0), V(1.4, 0.9, 1.4), 40, OLIVE_DARK, OLIVE_LIT));
+    const proto = join(parts);
+    const mats: THREE.Matrix4[] = [];
+    const cols: THREE.Color[] = [];
+    const q = new THREE.Quaternion();
+    for (let i = 0; i < 9000 && mats.length < 320; i++) {
+      const ang = (rand() * 2 - 1) * Math.PI;
+      if (Math.abs(ang) < 0.52) continue;
+      const r = 36 + Math.pow(rand(), 0.7) * 230;
+      const x = Math.sin(ang) * r;
+      const z = -Math.cos(ang) * r;
+      if (shore(x, z).d < 6) continue;
+      // in groves: rows of the terraces where the noise is high
+      if (noise3(x * 0.025, 0.7, z * 0.025) < 0.5 || Math.abs(Math.sin(x * 0.13 + z * 0.07)) < 0.25) continue;
+      const y = a.ground(x, z);
+      if (y < RIVER + 1.5) continue;
+      const p = V(x, y, z);
+      const sc = 0.75 + rand() * 0.6;
+      if (inFrame(p, 0.04) || inFrame(V(x, y + 4.5 * sc, z), 0.04)) continue;
+      q.setFromAxisAngle(V(0, 1, 0), rand() * Math.PI * 2);
+      mats.push(new THREE.Matrix4().compose(p, q, V(sc, sc * (0.85 + rand() * 0.3), sc)));
+      cols.push(new THREE.Color(1, 1, 1).multiplyScalar(0.75 + rand() * 0.4));
+    }
+    const groves = new THREE.InstancedMesh(proto, vc, mats.length);
+    groves.name = 'olive-groves';
+    groves.castShadow = true;
+    groves.receiveShadow = true;
+    mats.forEach((m4, i) => {
+      groves.setMatrixAt(i, m4);
+      groves.setColorAt(i, cols[i]);
+    });
+    groves.instanceMatrix.needsUpdate = true;
+    if (groves.instanceColor) groves.instanceColor.needsUpdate = true;
+    groves.computeBoundingSphere();
+    a.scene.add(groves);
+  }
+
+  /* ================================================================== the river passing below the painter's left */
+
+  {
+    const pos: number[] = [];
+    const col: number[] = [];
+    const pts: THREE.Vector3[] = [];
+    const widths: number[] = [];
+    for (let i = 9; i < RIVER_LINE.length; i++) {
+      const [x, z, w] = RIVER_LINE[i];
+      pts.push(V(x, 0, z));
+      widths.push(w + 3);
+    }
+    const curve = new THREE.CatmullRomCurve3(pts);
+    const n = 80;
+    const deep = C('#14262a');
+    const light = C('#5f7c7a');
+    for (let i = 0; i < n; i++) {
+      const t0 = i / n;
+      const t1 = (i + 1) / n;
+      const quad: THREE.Vector3[] = [];
+      for (const t of [t0, t1]) {
+        const p = curve.getPointAt(t);
+        const tg = curve.getTangentAt(t);
+        const w = widths[Math.min(widths.length - 1, Math.floor(t * (widths.length - 1)))];
+        quad.push(V(p.x - tg.z * w, RIVER - 0.08, p.z + tg.x * w), V(p.x + tg.z * w, RIVER - 0.08, p.z - tg.x * w));
+      }
+      const [a0, b0, a1, b1] = quad;
+      for (const p of [a0, a1, b0, b0, a1, b1]) {
+        pos.push(p.x, p.y, p.z);
+        const c = deep.clone().lerp(light, 0.5 * noise3(p.x * 0.08, 0, p.z * 0.3) * noise3(p.x * 0.5, 1, p.z * 0.12));
+        col.push(c.r, c.g, c.b);
+      }
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+    geo.computeVertexNormals();
+    const water = a.material('#ffffff');
+    water.vertexColors = true;
+    water.roughness = 0.22;
+    water.metalness = 0.15;
+    water.side = THREE.DoubleSide;
+    mesh('river:downstream', geo, water, a.scene, false);
+  }
+
+  /* ================================================================== grass over the banks, the crag and the plateau */
+
+  {
+    const tuft = tuftGeometry(1599);
+    const places: Array<{ p: THREE.Vector3; s: number; sy: number; c: THREE.Color }> = [];
+    const rand = sequence(1600);
+    const g0 = C('#4e5c2a');
+    const g1 = C('#a19a58');
+    for (let i = 0; i < 20000 && places.length < 3600; i++) {
+      const x = -27 + rand() * 54;
+      const z = -20 + rand() * 40;
+      if (x * x + z * z > RANGE * RANGE) continue;
+      const s = z - trackZ(x);
+      if (Math.abs(s) < 1.45) continue;
+      if (onSteps(x, z) || Math.hypot(x - LOOKOUT.x, z - LOOKOUT.z) < LOOKOUT.r + 0.6) continue;
+      if (s > 0 && z < REAR_END + 0.5 && Math.abs(x - rearX(z)) < 1.6) continue;
+      if (s < -21) continue;
+      if (noise3(x * 0.4, 0.5, z * 0.4) < 0.3) continue;
+      const p = onGround(x, z);
+      if ([[0, 0, 0], [0, 1.2, 0], [1, 0.9, 0], [-1, 0.9, 0], [0, 0.9, 1], [0, 0.9, -1]].some(([dx, dy, dz]) => inFrame(V(p.x + dx, p.y + dy, p.z + dz), 0.07))) continue;
+      places.push({ p, s: 0.7 + rand() * 0.7, sy: 0.45 + rand() * 0.7, c: g0.clone().lerp(g1, rand() * rand()).multiplyScalar(0.8 + rand() * 0.45) });
+    }
+    const grass = new THREE.InstancedMesh(tuft, vc2, places.length);
+    grass.name = 'grass';
+    grass.receiveShadow = true;
+    const m4 = new THREE.Matrix4();
+    const q = new THREE.Quaternion();
+    const up = V(0, 1, 0);
+    places.forEach((gp, i) => {
+      q.setFromAxisAngle(up, rand() * Math.PI * 2);
+      m4.compose(gp.p, q, V(gp.s, gp.sy, gp.s));
+      grass.setMatrixAt(i, m4);
+      grass.setColorAt(i, gp.c);
+    });
+    grass.instanceMatrix.needsUpdate = true;
+    if (grass.instanceColor) grass.instanceColor.needsUpdate = true;
+    grass.computeBoundingSphere();
+    a.scene.add(grass);
+  }
+  void GRASS;
+  void trackY;
+  void bounded;
+}
+
+export const createWorld = makeAtelier({
+  id: 'toledo',
+  eye: EYE,
+  fov: FOV,
+  pitch: PITCH,
+  kind: 'outdoor',
+  // storm: dark blue-green overhead, the low sky a little lighter behind the city, slate below
+  sky: ['#33494b', '#55706f', '#2d3b3b'],
+  floor: ['#3f4a2c', '#232a1b'],
+  horizon: HORIZON,
+  range: RANGE,
+  depth: FAR,
+  height,
+  bounded,
+  // the storm light breaks through behind the painter on his left: the city's faces toward him and the hill tops are lit
+  cast: [-0.5, 0.8, 0.55],
+  // one storm sky over every turn; the side studies' repeats of the city and its pale bridge are cleared to it
+  continuity: { cloud: '#a9b8b3', shade: '#2a3b3c', clearRange: [0.95, 0.8] },
+  build,
+});

@@ -1,0 +1,201 @@
+{
+  "_generated_by": "tools/atelier_plan.py",
+  "_about": "Generated from references/toledo/layout.json. Routes use walk_to and face_toward: closed-loop real keyboard and pointer input, never a teleport. Run with --size native for the painting's own pixel size. Mobile pad vectors are aimed at the artist-marked first waypoint and are unverified until the capture run reads the camera. ",
+  "world": "toledo",
+  "original": "public/art/toledo/original.jpg",
+  "anchors": "references/toledo/anchors.json",
+  "sky_mode": "outdoor",
+  "comparison_title": "View of Toledo",
+  "settle_ms": 700,
+  "limits": {
+    "max_route_seconds": 40,
+    "max_walk_video_seconds": 80,
+    "max_mobile_video_seconds": 40,
+    "obstruction_ratio": 0.35
+  },
+  "directions": [
+    {
+      "view": "front",
+      "yaw_offset": 0,
+      "pitch": "start"
+    },
+    {
+      "view": "left",
+      "yaw_offset": 90,
+      "pitch": "start"
+    },
+    {
+      "view": "right",
+      "yaw_offset": -90,
+      "pitch": "start"
+    },
+    {
+      "view": "back",
+      "yaw_offset": 180,
+      "pitch": "start"
+    },
+    {
+      "view": "up",
+      "yaw_offset": 0,
+      "pitch": 62
+    },
+    {
+      "view": "zenith",
+      "yaw_offset": 0,
+      "pitch": 84
+    }
+  ],
+  "routes": [
+    {
+      "id": "route-1-down-the-spur",
+      "purpose": "Close detail: leave the track through the parapet gap and walk down the grassy spur between the great tussock and the crag edge to stand over the pale signed stone, looking down on it with the thicket and gorge beyond.",
+      "target": "signed-stone",
+      "start_xz": [
+        0,
+        0
+      ],
+      "end_region": {
+        "centre": [
+          2.5,
+          -6.9
+        ],
+        "radius": 0.6
+      },
+      "steps": [
+        {
+          "walk_to": [
+            0.4,
+            -1.6
+          ]
+        },
+        {
+          "walk_to": [
+            1.2,
+            -3.6
+          ]
+        },
+        {
+          "walk_to": [
+            2.0,
+            -5.6
+          ]
+        },
+        {
+          "walk_to": [
+            2.5,
+            -6.9
+          ]
+        },
+        {
+          "face_toward": [
+            2.9,
+            -1.4,
+            -9.6
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "down-the-spur-view"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "route-2-up-to-the-lookout",
+      "purpose": "Behind and over: turn round onto the rear track above the open river bend, climb the rock-cut stair up the crag and step onto the lookout bastion, then look back over the parapet across the gorge to the whole city, bridge and Alcázar from above the painter's view.",
+      "target": "lookout",
+      "start_xz": [
+        0,
+        0
+      ],
+      "end_region": {
+        "centre": [
+          6.0,
+          11.6
+        ],
+        "radius": 0.6
+      },
+      "steps": [
+        {
+          "walk_to": [
+            0.4,
+            0.6
+          ]
+        },
+        {
+          "walk_to": [
+            0.3,
+            4.4
+          ]
+        },
+        {
+          "walk_to": [
+            1.6,
+            5.6
+          ]
+        },
+        {
+          "walk_to": [
+            3.4,
+            7.8
+          ]
+        },
+        {
+          "walk_to": [
+            5.0,
+            10.4
+          ]
+        },
+        {
+          "walk_to": [
+            6.0,
+            11.6
+          ]
+        },
+        {
+          "face_toward": [
+            0,
+            18,
+            -400
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "up-to-the-lookout-view"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    }
+  ],
+  "mobile": {
+    "viewport": [
+      390,
+      844
+    ],
+    "device_scale_factor": 3,
+    "screenshot_scale": "device",
+    "joystick_vector": [
+      0.206,
+      -0.825
+    ],
+    "joystick_ms": 500,
+    "drag_px": [
+      -140,
+      0
+    ],
+    "drag_ms": 700,
+    "together_vector": [
+      -0.165,
+      -0.834
+    ],
+    "together_ms": 500
+  }
+}

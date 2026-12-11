@@ -1,0 +1,42 @@
+{
+  "title": "View of Toledo — the painter's hillside track above the Tagus gorge, as built",
+  "bounds": [-27.0, -20.5, 27.0, 20.0],
+  "painter": [0, 0],
+  "key": "The painter stands on a dry-stone-walled mule track (2.5 m bed) that runs across a hillside high over the Tagus gorge; the river is 22.5 m below eye level. Ahead the grassy spur falls gently for about 10 m (signed stone, two tussocks, the flowering thicket) and then drops steeply to the river; walkable ground stops 19 m ahead of the track. Left the track bends forward and down toward the river (rubble parapet on the gorge side, muleteer with donkey); right it rises along a rock crag. Behind, a narrower rear track (2.1 m) leaves at the painter's feet and runs 19.5 m back along the shoulder above the open river bend; at z 5.2 a rock-cut stair climbs the crag to a round paved lookout bastion (top 4.6 m above the track). Off the map ahead, all solid and on their painted depths: river pool and weir with the two mills (92-97 m), dark tree (80 m), bridge of Alcántara (315 m), tower chain climbing 300-430 m, castle on the left hill (405 m), city 368-465 m, cathedral spire (500 m), Alcázar (520 m). Circles are solid obstacles with approximate radius in metres; routes are eye-level walking lines (eye 1.65 m).",
+  "features": [
+    { "id": "signed-stone", "label": "Pale flat stone at the foot of the spur where the signature sits (fragments around it)", "at": [2.7, -9.6], "radius": 1.1 },
+    { "id": "great-tussock", "label": "Great grass tussock, traced from the canvas with blade fountains", "at": [1.0, -9.4], "radius": 0.95 },
+    { "id": "small-tussock", "label": "Smaller tussock left of it", "at": [-0.5, -9.8], "radius": 0.55 },
+    { "id": "thicket", "label": "Flowering thicket of three traced masses with free stems (left foreground)", "at": [-3.3, -12.2], "radius": 2.2 },
+    { "id": "main-track", "label": "Mule track with dry-stone parapet on the gorge side (gap ahead of the painter, x -2.6 to 4.8)", "at": [0, 0], "radius": 1.3 },
+    { "id": "muleteer", "label": "Muleteer leading a donkey along the track toward the painter", "at": [-13.5, 1.0], "radius": 1.0 },
+    { "id": "crag", "label": "Rock crag right of the rear track, rising to a plateau", "at": [6.5, 6.0], "radius": 3.0 },
+    { "id": "rear-track", "label": "Rear track along the shoulder above the open river bend, parapet on the river side", "at": [-1.0, 10.0], "radius": 1.1 },
+    { "id": "stair", "label": "Rock-cut stair of three flights with stone kerbs, from the rear track up the crag", "at": [3.2, 7.8], "radius": 1.0 },
+    { "id": "lookout", "label": "Round paved lookout bastion with crenellated rubble parapet and stone bench (4.6 m above the track)", "at": [6.4, 12.0], "radius": 2.6 },
+    { "id": "wayside-cross", "label": "Stone wayside cross outside the lookout parapet", "at": [6.5, 16.1], "radius": 0.6 },
+    { "id": "olive-bank", "label": "Olive trees on the slope left of the painter", "at": [-12.5, 4.2], "radius": 1.6 },
+    { "id": "olive-plateau", "label": "Olive on the shoulder behind", "at": [-7.5, 14.5], "radius": 1.6 },
+    { "id": "olive-lookout", "label": "Olive beside the lookout", "at": [10.5, 14.2], "radius": 1.5 },
+    { "id": "cypress-right", "label": "Cypresses along the crag right of the track", "at": [9.5, 6.8], "radius": 1.3 },
+    { "id": "cypress-rear", "label": "Cypress behind the stair", "at": [3.5, 15.5], "radius": 1.2 }
+  ],
+  "routes": [
+    {
+      "id": "down-the-spur",
+      "purpose": "Close detail: leave the track through the parapet gap and walk down the grassy spur between the great tussock and the crag edge to stand over the pale signed stone, looking down on it with the thicket and gorge beyond.",
+      "waypoints": [[0.4, -1.6], [1.2, -3.6], [2.0, -5.6], [2.5, -6.9]],
+      "lookAt": [2.9, -1.4, -9.6],
+      "target": "signed-stone"
+    },
+    {
+      "id": "up-to-the-lookout",
+      "purpose": "Behind and over: turn round onto the rear track above the open river bend, climb the rock-cut stair up the crag and step onto the lookout bastion, then look back over the parapet across the gorge to the whole city, bridge and Alcázar from above the painter's view.",
+      "waypoints": [[0.4, 0.6], [0.3, 4.4], [1.6, 5.6], [3.4, 7.8], [5.0, 10.4], [6.0, 11.6]],
+      "lookAt": [0, 18, -400],
+      "target": "lookout"
+    }
+  ],
+  "sky_mode": "outdoor",
+  "map_note": "Route 1 is about 7.3 m and descends about 1 m on the 0.22/m spur; it passes 0.6 m right of the great tussock and ends 2.3 m short of the stone (stone and tussocks are solid; walkable ground ends 19 m ahead of the track, x -14 to 12). Route 2 is about 13.7 m: 4 m back along the flat rear track (1.0 m either side of its centreline), then three stair flights (treads at y -0.55, 2.3 and 4.45 m at the waypoints (1.2,5.2), (3.4,7.8), (5.0,10.4)) onto the lookout floor at y 4.6 (eye 6.25); the parapet opening faces the top of the stair. Walking is restricted to the main track (|x| <= 27), the rear track to z 19.5, the stair, the lookout and the spur ahead; the crag, the shoulder below the rear track and the gorge are not walkable. Measured in the build: route 1 ends at (2.45, -6.76), route 2 at (5.92, 11.5)."
+}

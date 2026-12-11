@@ -1,0 +1,46 @@
+{
+  "title": "The Death of Socrates — the prison cell, as built",
+  "bounds": [-6.0, -15.0, 4.8, 4.8],
+  "painter": [0, 0],
+  "key": "One stone cell 9.6 m wide (x -4.8 to 4.8) from the painted back wall at z -7.55 to the reverse wall at z 4.8, ceiling 4.45 m on three stone beams. The prison door (x -2.9 to -0.91 on the wall, crown 3.25 m) opens into a vaulted passage skewed 11 deg to the left, ending at the painted far arch at z -15. Side door to the dark transverse corridor in the left wall (z -0.2 to 1.7). Circles are solid obstacles with their approximate radius in metres; routes are eye-level walking lines (eye 1.55 m).",
+  "features": [
+    { "id": "socrates", "label": "Socrates on the bed edge, finger raised (anchors finger, bed)", "at": [0.75, -6.1], "radius": 0.45 },
+    { "id": "cup", "label": "The hemlock cup (anchor cup)", "at": [0.13, -5.88], "radius": 0.08 },
+    { "id": "bed", "label": "Bed on four turned legs with carved head end, bedding, lyre", "at": [0.25, -6.42], "radius": 1.1 },
+    { "id": "step", "label": "Wooden step under Socrates' foot", "at": [0.64, -6.0], "radius": 0.25 },
+    { "id": "boy", "label": "Boy in red handing the cup", "at": [-0.55, -5.6], "radius": 0.4 },
+    { "id": "crito", "label": "Crito on his stone block (owl panel), hand on Socrates' thigh", "at": [1.15, -5.45], "radius": 0.5 },
+    { "id": "plato", "label": "Plato at the foot of the bed (anchor plato), on the bench signed L.D", "at": [-1.6, -6.35], "radius": 0.65 },
+    { "id": "mourners-near", "label": "Man in yellow and blue with the weeping youth", "at": [2.2, -6.35], "radius": 0.55 },
+    { "id": "mourners-far", "label": "Five mourners against the wall; the man in red continues past the frame", "at": [2.6, -7.1], "radius": 0.8 },
+    { "id": "door-man", "label": "Man leaning at the prison door", "at": [-1.15, -7.35], "radius": 0.3 },
+    { "id": "lamp-stand", "label": "Bronze lamp stand with lit lamp", "at": [-0.22, -7.2], "radius": 0.22 },
+    { "id": "prison-door", "label": "Prison door in the back wall (anchor arch on its passage vault)", "at": [-1.9, -7.55], "radius": 1.0 },
+    { "id": "far-arch", "label": "Far arch over the stair where the disciples leave (painted)", "at": [-3.4, -15.0], "radius": 1.0 },
+    { "id": "wall-ring", "label": "Iron ring on the back wall", "at": [2.05, -7.5], "radius": 0.1 },
+    { "id": "chain", "label": "Struck-off chain and open shackle on the floor", "at": [0.2, -5.69], "radius": 0.1 },
+    { "id": "scrolls", "label": "Scrolls, inkpot and stylus", "at": [-1.31, -5.63], "radius": 0.2 },
+    { "id": "side-door", "label": "Side door to the transverse corridor (left study)", "at": [-4.8, 0.75], "radius": 0.95 },
+    { "id": "piers", "label": "Two buttress piers on the right wall (right study)", "at": [4.64, 0.25], "radius": 0.4 },
+    { "id": "stool", "label": "Three-legged stool", "at": [4.3, 2.5], "radius": 0.22 },
+    { "id": "window-seat", "label": "Stone seat under the barred daylight recess, mantle laid on it (back study)", "at": [-0.3, 4.55], "radius": 2.1 }
+  ],
+  "routes": [
+    {
+      "id": "to-the-cup",
+      "purpose": "Close detail: walk up the open floor between the boy and Crito to the foot of the bed, over the struck-off chain, and stop under the cup passing between the two hands.",
+      "waypoints": [[0, 0], [0.55, -2.2], [0.3, -4.7]],
+      "lookAt": [0.13, 1.46, -5.88],
+      "target": "cup"
+    },
+    {
+      "id": "through-the-prison-door",
+      "purpose": "Behind and beside the group: go along the left of the cell past Plato's feet, slip behind his back and into the prison door, then turn and look back out over Plato and the boy to Socrates, past the man leaning at the door.",
+      "waypoints": [[0, 0], [-3.15, -4.2], [-2.95, -7.0], [-2.45, -7.3], [-2.35, -8.0]],
+      "lookAt": [0.97, 1.6, -6.0],
+      "target": "socrates"
+    }
+  ],
+  "sky_mode": "interior",
+  "map_note": "Route 1 is 4.8 m on the flat. Route 2 is 9.4 m: it keeps 0.35 m or more from Plato's feet (x -2.3 at z -6.5), passes behind his back in the 0.6 m strip before the wall and enters the door 0.3 m inside its left jamb; the door is walkable up to 0.3 m from either jamb and the passage beyond to z -13.8. The bed, Socrates' step and both stone blocks are solid furniture; the window seat (0.48 m) and the stool stand behind the painter. Ceiling 4.45 m in the cell, vault crown 3.25 m in the passage."
+}

@@ -1,0 +1,172 @@
+{
+  "_generated_by": "tools/atelier_plan.py",
+  "_about": "Generated from references/socrates/layout.json. Routes use walk_to and face_toward: closed-loop real keyboard and pointer input, never a teleport. Run with --size native for the painting's own pixel size. Mobile pad vectors are aimed at the artist-marked first waypoint and are unverified until the capture run reads the camera. ",
+  "world": "socrates",
+  "original": "public/art/socrates/original.jpg",
+  "anchors": "references/socrates/anchors.json",
+  "sky_mode": "interior",
+  "comparison_title": "The Death of Socrates",
+  "settle_ms": 700,
+  "limits": {
+    "max_route_seconds": 40,
+    "max_walk_video_seconds": 80,
+    "max_mobile_video_seconds": 40,
+    "obstruction_ratio": 0.35
+  },
+  "directions": [
+    {
+      "view": "front",
+      "yaw_offset": 0,
+      "pitch": "start"
+    },
+    {
+      "view": "left",
+      "yaw_offset": 90,
+      "pitch": "start"
+    },
+    {
+      "view": "right",
+      "yaw_offset": -90,
+      "pitch": "start"
+    },
+    {
+      "view": "back",
+      "yaw_offset": 180,
+      "pitch": "start"
+    },
+    {
+      "view": "up",
+      "yaw_offset": 0,
+      "pitch": 62
+    }
+  ],
+  "routes": [
+    {
+      "id": "route-1-to-the-cup",
+      "purpose": "Close detail: walk up the open floor between the boy and Crito to the foot of the bed, over the struck-off chain, and stop under the cup passing between the two hands.",
+      "target": "cup",
+      "start_xz": [
+        0,
+        0
+      ],
+      "end_region": {
+        "centre": [
+          0.3,
+          -4.7
+        ],
+        "radius": 0.6
+      },
+      "steps": [
+        {
+          "walk_to": [
+            0.55,
+            -2.2
+          ]
+        },
+        {
+          "walk_to": [
+            0.3,
+            -4.7
+          ]
+        },
+        {
+          "face_toward": [
+            0.13,
+            1.46,
+            -5.88
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "to-the-cup-view"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "route-2-through-the-prison-door",
+      "purpose": "Behind and beside the group: go along the left of the cell past Plato's feet, slip behind his back and into the prison door, then turn and look back out over Plato and the boy to Socrates, past the man leaning at the door.",
+      "target": "socrates",
+      "start_xz": [
+        0,
+        0
+      ],
+      "end_region": {
+        "centre": [
+          -2.35,
+          -8.0
+        ],
+        "radius": 0.6
+      },
+      "steps": [
+        {
+          "walk_to": [
+            -3.15,
+            -4.2
+          ]
+        },
+        {
+          "walk_to": [
+            -2.95,
+            -7.0
+          ]
+        },
+        {
+          "walk_to": [
+            -2.45,
+            -7.3
+          ]
+        },
+        {
+          "walk_to": [
+            -2.35,
+            -8.0
+          ]
+        },
+        {
+          "face_toward": [
+            0.97,
+            1.6,
+            -6.0
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "through-the-prison-door-view"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    }
+  ],
+  "mobile": {
+    "viewport": [
+      390,
+      844
+    ],
+    "device_scale_factor": 3,
+    "screenshot_scale": "device",
+    "joystick_vector": [
+      0.206,
+      -0.825
+    ],
+    "joystick_ms": 500,
+    "drag_px": [
+      -140,
+      0
+    ],
+    "drag_ms": 700,
+    "together_vector": [
+      -0.165,
+      -0.834
+    ],
+    "together_ms": 500
+  }
+}
