@@ -22,7 +22,6 @@ const URLS = {
   sky: new URL('./assets/sky.jpg', import.meta.url).href,
   brush: new URL('./assets/brush.jpg', import.meta.url).href,
   setts: new URL('./assets/setts.jpg', import.meta.url).href,
-  setts_wet: new URL('./assets/setts_wet.jpg', import.meta.url).href,
   flags: new URL('./assets/flags.jpg', import.meta.url).href,
   windows: new URL('./assets/windows.jpg', import.meta.url).href,
   rail: new URL('./assets/rail.png', import.meta.url).href,
@@ -33,8 +32,8 @@ const URLS = {
 export type TexName = keyof typeof URLS;
 export type Textures = Record<TexName, THREE.Texture>;
 
-const LINEAR: TexName[] = ['brush', 'setts_wet', 'rail'];
-const REPEAT: TexName[] = ['brush', 'setts', 'setts_wet', 'flags', 'rail'];
+const LINEAR: TexName[] = ['brush', 'rail'];
+const REPEAT: TexName[] = ['brush', 'setts', 'flags', 'rail'];
 
 export async function loadTextures(): Promise<Textures> {
   const loader = new THREE.TextureLoader();

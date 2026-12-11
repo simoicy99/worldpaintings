@@ -51,7 +51,13 @@ export class Builder {
   private idx: number[] = [];
   private count = 0;
 
-  vert(p: V3, uv: UV, c?: V3): number {
+  /** With a `tint`, every vertex carries a colour (for a vertex-coloured material); uncoloured vertices take the tint. */
+  private readonly tint: V3 | undefined;
+  constructor(tint?: V3) {
+    this.tint = tint;
+  }
+
+  vert(p: V3, uv: UV, c: V3 | undefined = this.tint): number {
     this.pos.push(p[0], p[1], p[2]);
     this.uv.push(uv[0], uv[1]);
     if (c) this.col.push(c[0], c[1], c[2]);
@@ -117,9 +123,25 @@ export class Builder {
       const j = (i + 1) % 4;
       this.patch(r0[i], r0[j], r1[j], r1[i], 1, 1, tex);
     }
-    const mid: UVFn = () => pxUV((strip[0] + strip[2]) / 2, (strip[1] + strip[3]) / 2);
-    this.patch(r0[0], r0[1], r0[2], r0[3], 1, 1, mid);
-    this.patch(r1[0], r1[1], r1[2], r1[3], 1, 1, mid);
+    // end grain: a square of the same strip, so a cut end shows brushwork instead of one flat colour
+    const cx = (strip[0] + strip[2]) / 2;
+    const cy = (strip[1] + strip[3]) / 2;
+    const h = Math.min(strip[2] - strip[0], strip[3] - strip[1]) / 2;
+    const end: UVFn = (_p, u, v) => pxUV(cx + (u - 0.5) * 2 * h, cy + (v - 0.5) * 2 * h);
+    this.patch(r0[0], r0[1], r0[2], r0[3], 1, 1, end);
+    this.patch(r1[0], r1[1], r1[2], r1[3], 1, 1, end);
+  }
+
+  /**
+   * A drawn contour: a thin ribbon of canvas ink through `pts`, its weight changing from point to point
+   * (`weights` in metres, cycled) so no two lines read alike.  `hint` is the surface normal it lies on.
+   */
+  line(pts: V3[], weights: number[], strip: Rect, hint: V3, depth = 0.006): void {
+    for (let i = 0; i < pts.length - 1; i += 1) {
+      const d = norm(sub(pts[i + 1], pts[i]));
+      // neighbours overlap a little, as two strokes of one brush do
+      this.bar(sub(pts[i], mul(d, 0.004)), add(pts[i + 1], mul(d, 0.004)), weights[i % weights.length], depth, strip, hint);
+    }
   }
 
   /** Surface of revolution about a vertical axis through `base`; profile is [radius, height] pairs. */

@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { Sampler, paintedAt, type Textures } from './assets';
-import { toPixel } from './calib';
+import { inFrame, toPixel } from './calib';
 import { DAB_CELLS, dabAtlas } from './brushcards';
 import type { Blob, Dab } from './garden';
 import { C, Mesher, clamp, lerp, mixC, mulC, noise, rng, smooth, type RGB } from './geo';
@@ -154,6 +154,43 @@ export function buildPlanting(tex: Textures, plate: Sampler, paintMat: THREE.Mat
     const ochre = C(0.93, 0.76, 0.2);
     dabs.push({ x: irisAnchor.x, y: irisAnchor.y - 0.03, z: irisAnchor.z, s: 0.06, c: ochre });
     for (let i = 0; i < 5; i += 1) dabs.push({ x: irisAnchor.x + (r() - 0.5) * 0.34, y: irisAnchor.y - 0.05 - r() * 0.12, z: irisAnchor.z + (r() - 0.5) * 0.2, s: lerp(0.04, 0.06, r()), c: mulC(ochre, 0.85 + 0.25 * r()) });
+  }
+
+  // 6. Groups standing across the water's edge where the canvas does not look: a few tall reeds
+  // out in the shallows, low iris and grass on the bared bank, each group its own height and
+  // spread, with open stretches between. Its own sequence, so every earlier tuft keeps its place.
+  // On the painter's bank nothing may rise into the frame, so those groups stay knee-high.
+  {
+    const g = rng(1899);
+    const TOP: Record<Kind, number> = { reed: 1.25, grass: 0.82, iris: 0.82 };
+    const hidden = (x: number, y: number, z: number, top: number): boolean => !inFrame(x, y, z, 50) && !inFrame(x, y + top, z, 50) && !inFrame(x, y + top * 0.5, z, 90);
+    let i = Math.floor(g() * 6);
+    while (i < POND.length) {
+      const [ex, ez] = POND[i];
+      i += 2 + Math.floor(g() * 7); // outline points are about 0.2 m apart: a group every 0.4 to 1.6 m
+      const near = clear(ex, ez);
+      // beyond the painter's bank the margin rows already stand; there only the odd taller group steps out
+      if (!near && g() < 0.55) continue;
+      const kind: Kind = near ? (g() < 0.4 ? 'reed' : g() < 0.6 ? 'iris' : 'grass') : g() < 0.7 ? 'reed' : 'iris';
+      const size = near ? lerp(0.3, 0.78, g()) : lerp(1.05, 1.45, g());
+      const spread = lerp(0.25, 0.7, g());
+      const wade = near ? lerp(-0.2, 0.3, g()) : lerp(-0.5, -0.2, g()); // how far the group stands from the edge, negative in the water
+      const pal = kind === 'reed' ? (g() < 0.3 ? PAL.russet : PAL.reed) : kind === 'iris' ? PAL.iris : PAL.grass;
+      const n = 2 + Math.floor(g() * (near ? 6 : 4));
+      for (let q = 0; q < n; q += 1) {
+        const a = g() * 6.283, rad = spread * Math.sqrt(g());
+        const x = ex + Math.cos(a) * rad, z = ez + Math.sin(a) * rad;
+        const dist = pondDist(x, z);
+        if (dist < wade - 0.35 || dist > wade + 0.4 || dist < -0.6 || dist > 0.5 || canStand(x, z)) continue;
+        const y = Math.max(-0.42, terrainY(x, z));
+        let s = size * lerp(0.55, 1.1, g());
+        while (s > 0.24 && !hidden(x, y, z, TOP[kind] * s)) s *= 0.85;
+        if (s <= 0.24 || !hidden(x, y, z, TOP[kind] * s)) continue;
+        if (Math.abs(x) < BRIDGE.half + 0.2 && Math.abs(z - BRIDGE.zMid) < 1.15) s = Math.min(s, Math.max(0.2, (deckY(x) - 0.42 - y) / TOP[kind]));
+        const c = mulC(pick(pal, g), lerp(0.74, 1.1, g()));
+        clumps.push({ kind, x, y: y - 0.03, z, s, yaw: g() * 6.28, c });
+      }
+    }
   }
 
   const bladeMat = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });

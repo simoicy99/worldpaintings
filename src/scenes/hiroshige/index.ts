@@ -28,7 +28,8 @@ export function createWorld(scene: THREE.Scene): WalkableWorld {
   textures.push(paper, planks);
   const mats: Mats = {
     solid: new THREE.MeshBasicMaterial({ vertexColors: true, map: paper, side: THREE.DoubleSide }),
-    key: new THREE.LineBasicMaterial({ color: PAL.key, transparent: true, opacity: 0.85 }),
+    // key-block lines sit a little under full ink so close timber and cloth edges read cut, not ruled; the rain keeps its own weight
+    key: new THREE.LineBasicMaterial({ color: PAL.key, transparent: true, opacity: 0.68 }),
     deck: new THREE.MeshBasicMaterial({ map: planks, side: THREE.DoubleSide }),
   };
 

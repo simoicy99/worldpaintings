@@ -158,10 +158,26 @@ function mound(x: number, z: number): number {
   return deckY(BRIDGE.half) * fx * fz;
 }
 /** Earth surface, including the pond bed and the low rise at each bridgehead. */
+/**
+ * 0 where the painter's frame holds the shore (it keeps the line the canvas was fitted to),
+ * rising to 1 on the near bank below the frame and on the banks to either side of it.
+ */
+export function offCanvas(x: number, z: number): number {
+  return Math.max(smooth((z + 3.7) / 0.7), smooth((Math.abs(x) - 0.4 * -z - 0.15) / 0.8));
+}
+/**
+ * The bank's slow in-and-out, in metres: small bays and tongues of earth a stride or two long.
+ * Applied only below standing clearance (pondDist < 0.55), so no walkable height changes.
+ */
+export function shoreDrift(x: number, z: number): number {
+  const w = 0.17 * Math.sin(x * 1.9 + z * 0.7 + 0.4) + 0.12 * Math.sin(z * 2.7 - x * 1.2 + 2.0) + 0.07 * Math.sin(x * 4.3 + z * 3.1 + 5.1);
+  return w * offCanvas(x, z);
+}
 export function terrainY(x: number, z: number): number {
   const base = mound(x, z) + 0.018 * Math.sin(x * 1.7 + z * 0.6) * Math.cos(z * 1.3 - x * 0.4);
-  const d = pondDist(x, z);
-  if (d > 0.6) return base;
+  const d0 = pondDist(x, z);
+  if (d0 > 0.6) return base;
+  const d = d0 + shoreDrift(x, z) * (1 - smooth((d0 - 0.18) / 0.37));
   const t = smooth((d + 0.5) / 1.1);
   return -0.8 + (base + 0.8) * t;
 }

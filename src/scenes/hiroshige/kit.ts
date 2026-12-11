@@ -251,33 +251,67 @@ export function paperTexture(): THREE.CanvasTexture {
   return tex(c, true);
 }
 
-/** Deck boards: seams across the walkway, faint grain along each board. u across, v along the bridge. */
+/**
+ * Deck boards: seams across the walkway, faint grain along each board. u across, v along the bridge.
+ * Boards are of uneven width and tone and their seams are broken brown key strokes of uneven weight,
+ * so the deck reads as hand-cut lines on a flat buff block rather than a ruled grid.
+ */
 export function plankTexture(): THREE.CanvasTexture {
-  const [c, g] = canvas(256, 256);
+  const [c, g] = canvas(512, 1024);
   const r = rng(11);
   g.fillStyle = hex(PAL.deck);
-  g.fillRect(0, 0, 256, 256);
-  for (let i = 0; i < 8; i += 1) {
-    const y = i * 32;
-    g.fillStyle = `rgba(${r() < 0.5 ? '214,176,126' : '246,222,176'},${0.12 + r() * 0.2})`;
-    g.fillRect(0, y, 256, 32);
-    for (let k = 0; k < 14; k += 1) {
-      g.strokeStyle = `rgba(150,112,78,${0.08 + r() * 0.14})`;
-      g.lineWidth = 0.7;
-      const yy = y + 3 + r() * 26;
-      const x0 = r() * 180;
+  g.fillRect(0, 0, 512, 1024);
+  // board edges: 28 boards of 24 to 50 px (about 0.24 to 0.5 m), closing exactly on the tile
+  const cuts: number[] = [0];
+  for (let i = 1; i < 28; i += 1) cuts.push(cuts[i - 1] + 24 + r() * 26);
+  const fit = 1024 / (cuts[27] + 24 + r() * 26);
+  const edge = cuts.map((y) => y * fit);
+  edge.push(1024);
+  for (let i = 0; i < 28; i += 1) {
+    const y = edge[i];
+    const h = edge[i + 1] - y;
+    // quiet tone shift per board, now and then a clearly paler or browner one
+    const strong = r() < 0.22;
+    g.fillStyle = `rgba(${r() < 0.5 ? '214,176,126' : '246,222,176'},${strong ? 0.2 + r() * 0.12 : 0.04 + r() * 0.1})`;
+    g.fillRect(0, y, 512, h);
+    for (let k = 0; k < 9; k += 1) {
+      g.strokeStyle = `rgba(150,112,78,${0.05 + r() * 0.1})`;
+      g.lineWidth = 0.8 + r() * 0.5;
+      const yy = y + 3 + r() * (h - 6);
+      const x0 = r() * 400;
       g.beginPath();
       g.moveTo(x0, yy);
-      g.lineTo(x0 + 30 + r() * 110, yy + (r() - 0.5) * 2);
+      g.lineTo(x0 + 50 + r() * 200, yy + (r() - 0.5) * 3);
       g.stroke();
     }
-    g.fillStyle = 'rgba(96,72,58,0.55)';
-    g.fillRect(0, y, 256, 1.3);
+    // the seam: two to four strokes with lifts between them, wavering a little, wrapped across the tile edge
+    let x = -r() * 60;
+    while (x < 512) {
+      const len = 90 + r() * 240;
+      g.strokeStyle = `rgba(104,78,60,${0.3 + r() * 0.3})`;
+      g.lineWidth = 1.2 + r() * 1.2;
+      const dy = (r() - 0.5) * 1.6;
+      for (const wrap of [0, 512]) {
+        g.beginPath();
+        g.moveTo(x - wrap, y + 0.8);
+        g.lineTo(x + len - wrap, y + 0.8 + dy);
+        g.stroke();
+      }
+      x += len + (r() < 0.3 ? 14 + r() * 50 : 0);
+    }
   }
-  // wet sheen strokes like the print's rubbed highlights
-  for (let i = 0; i < 26; i += 1) {
-    g.fillStyle = `rgba(255,244,214,${0.08 + r() * 0.1})`;
-    g.fillRect(r() * 256, r() * 256, 20 + r() * 60, 2 + r() * 3);
+  // wet sheen: long pale rubbed patches lying across several boards, and darker damp ones
+  for (let i = 0; i < 46; i += 1) {
+    const pale = r() < 0.65;
+    g.fillStyle = pale ? `rgba(255,244,214,${0.05 + r() * 0.08})` : `rgba(176,140,104,${0.04 + r() * 0.06})`;
+    const w = 60 + r() * 170;
+    const h = pale ? 3 + r() * 9 : 14 + r() * 50;
+    const x = r() * 512;
+    const y = r() * 1024;
+    g.beginPath();
+    g.ellipse(x, y, w / 2, h / 2, (r() - 0.5) * 0.12, 0, Math.PI * 2);
+    g.fill();
+    if (x + w / 2 > 512) { g.beginPath(); g.ellipse(x - 512, y, w / 2, h / 2, 0, 0, Math.PI * 2); g.fill(); }
   }
   return tex(c, true);
 }

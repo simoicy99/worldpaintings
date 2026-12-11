@@ -20,7 +20,9 @@ const SKY = C(0.66, 0.78, 0.7);
  * near pad: it keeps its place, size and sampled colour. A few broken dashes of reflection lie
  * between the nearest pads.
  */
-export function buildLilyPads(pads: PadSpot[], water: WaterRead, r: () => number): { mesh: THREE.Mesh; material: THREE.Material } {
+export function buildLilyPads(pads: PadSpot[], water: WaterRead, r0: () => number, own = pads.length, later: () => number = r0): { mesh: THREE.Mesh; material: THREE.Material } {
+  // pads after the first `own` draw from `later`, so adding them leaves every earlier pad as it was
+  let r = r0;
   const m = new Mesher();
   const cellUV = (i: number): [number, number, number, number] => {
     const cx = i % PAD_COLS, cy = Math.floor(i / PAD_COLS);
@@ -52,6 +54,7 @@ export function buildLilyPads(pads: PadSpot[], water: WaterRead, r: () => number
   }
 
   pads.forEach((p, i) => {
+    r = i < own ? r0 : later;
     const y = water.y + 0.012 + (i % 5) * 0.0015;
     if (i === 0) {
       lay(p.x, y, p.z, (p.s * 1.25) / PAD_FILL, (p.s * 0.85) / PAD_FILL, 0.4, 0, p.c, p.c);

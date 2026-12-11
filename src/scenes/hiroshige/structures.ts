@@ -30,7 +30,7 @@ export function buildBridge(mats: Mats): { group: THREE.Group; pierFoot: THREE.O
       const s = DECK_START + (i / n) * (L - DECK_START);
       const y = deckY(s) + (s < 0 ? 0.02 : 0);
       pos.push(s, y, -edge, s, y, edge);
-      uv.push(0, s / 2.56, 1.6, s / 2.56);
+      uv.push(0.1, s / 10.24, 0.1 + (2 * edge) / 5.12, s / 10.24); // 1 px = 1 cm; no repeat across the walkway
       if (i < n) idx.push(i * 2, i * 2 + 1, i * 2 + 3, i * 2, i * 2 + 3, i * 2 + 2);
     }
     const g = new THREE.BufferGeometry();

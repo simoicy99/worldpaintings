@@ -19,6 +19,10 @@ export interface Skin {
   world?: [number, number];
   /** Skip the baked window shading. */
   flat?: boolean;
+  /** Facing range [n·view at zero weight, at full weight] for the projection fade (default 0.06 → 0.42). */
+  face?: [number, number];
+  /** Hand-painted light for the swatch: replaces tint × window shade with an rgb multiplier per point. */
+  shade?: (p: THREE.Vector3, n: THREE.Vector3) => [number, number, number];
 }
 
 export interface SurfaceOpts {
@@ -27,6 +31,8 @@ export interface SurfaceOpts {
   normal?: THREE.Vector3;
   mirrorU?: boolean;
   st?: (u: number, v: number) => [number, number];
+  /** Outward reference direction at a point, for open or concave shells where one centre is not enough. */
+  orient?: (p: THREE.Vector3) => THREE.Vector3;
 }
 
 const sstep = (a: number, b: number, x: number): number => {
@@ -65,10 +71,11 @@ export class Builder {
         } else {
           n = raw.clone();
           if (n.length() < 1e-10) {
-            n = c ? p.clone().sub(c) : new THREE.Vector3(0, 1, 0);
+            n = c ? p.clone().sub(c) : o.orient ? o.orient(p) : new THREE.Vector3(0, 1, 0);
           } else if (o.flip) n.negate();
           n.normalize();
           if (c && n.dot(p.clone().sub(c)) < 0) n.negate();
+          if (o.orient && n.dot(o.orient(p)) < 0) n.negate();
         }
         if (raw.length() > 1e-10) wind += raw.normalize().dot(n);
         this.pos.push(p.x, p.y, p.z);
@@ -87,13 +94,15 @@ export class Builder {
         // baked window shade
         const shade = skin.flat ? 1 : AMBIENT + KEY * Math.max(0, n.dot(LIGHT)) + 0.08 * n.y;
         // tints are authored as display-space multipliers; the texture is sampled linear
-        this.col.push(Math.pow(tint[0] * shade, 2.2), Math.pow(tint[1] * shade, 2.2), Math.pow(tint[2] * shade, 2.2));
+        const rgb = skin.shade ? skin.shade(p, n) : [tint[0] * shade, tint[1] * shade, tint[2] * shade];
+        this.col.push(Math.pow(rgb[0], 2.2), Math.pow(rgb[1], 2.2), Math.pow(rgb[2], 2.2));
         // projection from the painter's eye
         const [px, py] = toPixel(p);
         this.uv2.push(px / CAL.W, 1 - py / CAL.H);
         let w = skin.proj ?? 0;
         if (w > 0) {
-          if (skin.facing !== false) w *= sstep(0.06, 0.42, n.dot(EYE.clone().sub(p).normalize()));
+          const [f0, f1] = skin.face ?? [0.06, 0.42];
+          if (skin.facing !== false) w *= sstep(f0, f1, n.dot(EYE.clone().sub(p).normalize()));
           w *= sstep(34, 62, px) * sstep(1432, 1404, px) * sstep(28, 56, py) * sstep(1612, 1584, py);
           if (skin.mask) w *= skin.mask(px, py);
         }

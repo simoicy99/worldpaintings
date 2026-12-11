@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { Batch, PAL, cylGeo, mix } from './kit';
-import { BANK_Y, DECK_FIGURES, HUT, LAND_FIGURES, WATER_Y, hitY, toLocal, type DeckFigure } from './layout';
+import { BANK_Y, DECK_FIGURES, HUT, LAND_FIGURES, POSTS, WATER_Y, addPost, deckY, hitY, toLocal, type DeckFigure } from './layout';
 import type { Mats } from './structures';
 
 const V = (x: number, y: number, z: number): THREE.Vector3 => new THREE.Vector3(x, y, z);
@@ -137,6 +137,250 @@ function addBody(b: Batch, o: Body): THREE.Vector3 {
 
 interface Built { group: THREE.Group; apexNode: THREE.Object3D }
 
+// ---- the parasol pair: the two walkers one meets first on the deck ---------------------------
+interface Hero {
+  top: number; // jacket (kimono hitched up through the sash)
+  fold: number; // its fold and hem colour
+  sleeve?: number;
+  skirt: number;
+  skirtFold: number;
+  lean: number; // trunk pitched into the rain, radians
+  hipY: number;
+  lead: 1 | -1; // which leg is planted ahead (+1 = the walker's right)
+  reach: number; // half stride, metres
+  hem: number; // length of the under-robe below the hip
+  grip: [number, number, number]; // lower hand on the shaft
+  upper: 1 | -1; // which hand takes the shaft higher up
+  gap: number; // distance between the hands along the shaft
+  tilt: number; // parasol tipped forward
+  roll: number; // and a little to one side
+  rad: number;
+  rise: number;
+  pleats: number;
+  shaft: number; // upper hand to ferrule
+}
+interface Ring { c: THREE.Vector3; u: THREE.Vector3; rx: number; rz: number; pleat?: number; drop?: (a: number) => number }
+const TABI = 0xe9e1d0;
+const GETA = 0x6b5a48;
+
+/** Faceted cloth tube through elliptical rings: alternate facets take the fold colour, like a second block. */
+function loft(b: Batch, rings: Ring[], n: number, colour: number, fold: number): THREE.Vector3[][] {
+  const pts = rings.map((r) => {
+    const row: THREE.Vector3[] = [];
+    for (let i = 0; i < n; i += 1) {
+      const a = (i / n) * Math.PI * 2;
+      const m = 1 + (r.pleat ?? 0) * (i % 2 ? 1 : -1);
+      row.push(V(r.c.x + r.u.x * r.rx * m * Math.cos(a), r.c.y + r.u.y * r.rx * m * Math.cos(a) - (r.drop ? r.drop(a) : 0), r.c.z + r.rz * m * Math.sin(a)));
+    }
+    return row;
+  });
+  for (let j = 0; j + 1 < pts.length; j += 1) {
+    for (let i = 0; i < n; i += 1) {
+      const i1 = (i + 1) % n;
+      b.quad(pts[j][i], pts[j][i1], pts[j + 1][i1], pts[j + 1][i], i % 2 ? fold : colour);
+    }
+  }
+  return pts;
+}
+const closed = (row: THREE.Vector3[]): THREE.Vector3[] => [...row, row[0]];
+
+/**
+ * A walker braced against the rain: bent trunk, long bent-kneed stride with one clog planted and the
+ * other pushing off its front tooth, both hands on the shaft of a steep pleated parasol carried low ahead.
+ * Built facing +x with the deck at y = slope * x; returns the ferrule and where the two clogs bear.
+ */
+function addParasolWalker(b: Batch, o: Hero, slope: number): { apex: THREE.Vector3; feet: THREE.Vector3[] } {
+  const gy = (x: number): number => slope * x;
+  const sl = Math.sin(o.lean);
+  const cl = Math.cos(o.lean);
+  const fore = V(cl, -sl, 0); // forward, square to the trunk
+  const along = (d: number, off = 0, z = 0): THREE.Vector3 => V(sl * d + cl * off, o.hipY + cl * d - sl * off, z);
+  const feet: THREE.Vector3[] = [];
+
+  // ---- legs, split-toe socks and two-toothed clogs
+  for (const side of [-1, 1]) {
+    const z = side * 0.085;
+    const front = side === o.lead;
+    const pitch = front ? 0 : 0.5; // the trailing clog rocks onto its front tooth
+    const px = front ? o.reach + 0.115 : -o.reach * 0.92;
+    const m = new THREE.Matrix4().makeRotationZ(-pitch).setPosition(px, gy(px), z + side * 0.012);
+    const L = (x: number, y: number, zz = 0): THREE.Vector3 => V(x, y, zz).applyMatrix4(m);
+    const part = (x: number, y: number, sx: number, sy: number, sz: number): void => {
+      b.boxM(m.clone().multiply(new THREE.Matrix4().compose(V(x, y, 0), new THREE.Quaternion(), V(sx, sy, sz))), GETA);
+    };
+    part(-0.055, 0.056, 0.225, 0.02, 0.092); // sole board
+    part(0, 0.023, 0.02, 0.046, 0.082); // front tooth
+    part(-0.112, 0.023, 0.02, 0.046, 0.082); // back tooth
+    b.poly([L(-0.03, 0.068, -0.03), L(-0.075, 0.11, 0), L(-0.03, 0.068, 0.03)]); // thong
+    const ankle = L(-0.13, 0.135);
+    b.rod(L(-0.15, 0.097), L(0.04, 0.09), 0.033, 0.026, TABI, 6); // foot
+    b.ball(L(-0.148, 0.1), 0.035, 0.035, 0.035, TABI);
+    const hipP = V(-0.02, o.hipY - 0.03, z);
+    const knee = front ? V(ankle.x * 0.6 + 0.1, o.hipY * 0.565 + gy(ankle.x) * 0.5, z) : V(ankle.x * 0.2 + 0.03, o.hipY * 0.5, z);
+    b.rod(hipP, knee, 0.066, 0.052, PAL.skin);
+    b.rod(knee, ankle, 0.05, 0.036, PAL.skin);
+    b.ball(knee, 0.052, 0.052, 0.052, PAL.skin);
+    b.rod(ankle.clone().lerp(knee, 0.2), ankle, 0.044, 0.041, TABI, 6); // sock cuff
+    feet.push(L(-0.055, 0));
+  }
+
+  // ---- under-robe: the hem rides up over the leading knee and trails behind the other
+  const up = V(1, 0, 0);
+  const lead = o.lead;
+  const hemY = o.hipY - o.hem;
+  const hemDrop = (a: number): number => -0.07 * Math.max(0, Math.cos(a - lead * 0.5)) + 0.05 * Math.max(0, -Math.cos(a + lead * 0.4)) + 0.018 * Math.sin(a * 3 + lead);
+  const skirt = loft(b, [
+    { c: V(0, o.hipY + 0.03, 0), u: up, rx: 0.15, rz: 0.168 },
+    { c: V(0.035, o.hipY - o.hem * 0.45, 0), u: up, rx: 0.235, rz: 0.195, pleat: 0.035 },
+    { c: V(0.05, hemY, 0), u: up, rx: 0.345, rz: 0.225, pleat: 0.075, drop: hemDrop },
+  ], 12, o.skirt, o.skirtFold);
+  b.poly(closed(skirt[2]));
+  for (const i of [1, 5, 9]) b.poly([skirt[1][i], skirt[2][i]]);
+  // the wrap opens at the front over the leading leg
+  const open = lead > 0 ? 1 : 11;
+  b.poly([skirt[0][open], skirt[1][open].clone().add(V(0.012, 0, 0)), skirt[2][open === 1 ? 0 : 11]]);
+
+  // ---- jacket: bunched hem at the hips, sash, chest, shoulders
+  const body = loft(b, [
+    { c: along(-0.1, 0.0), u: fore, rx: 0.19, rz: 0.212, pleat: 0.07, drop: (a) => 0.025 * Math.sin(a * 2 + lead) + 0.02 * Math.max(0, -Math.cos(a)) },
+    { c: along(0.04), u: fore, rx: 0.165, rz: 0.178 },
+    { c: along(0.3, 0.01), u: fore, rx: 0.152, rz: 0.19, pleat: 0.03 },
+    { c: along(0.47), u: fore, rx: 0.118, rz: 0.205 },
+    { c: along(0.56, 0.02), u: fore, rx: 0.06, rz: 0.07 },
+  ], 10, o.top, mix(o.top, o.fold, 0.55));
+  b.poly(closed(body[0]));
+  for (const i of [2, 7]) b.poly([body[0][i], body[1][i]]);
+  b.poly([body[4][0], body[3][1], body[2][0], body[1][0]]); // collar crossing to the sash
+  const sash = loft(b, [
+    { c: along(0.035), u: fore, rx: 0.172, rz: 0.186 },
+    { c: along(0.15), u: fore, rx: 0.166, rz: 0.19 },
+  ], 10, o.fold, mix(o.fold, PAL.key, 0.3));
+  b.poly(closed(sash[0]));
+  b.poly(closed(sash[1]));
+  b.boxM(new THREE.Matrix4().compose(along(0.095, -0.185), new THREE.Quaternion().setFromAxisAngle(V(0, 0, 1), -o.lean), V(0.06, 0.13, 0.2)), o.fold); // knot at the back
+
+  // ---- bowed head, hair and bun
+  const head = along(0.665, 0.075);
+  b.ball(head, 0.092, 0.1, 0.086, PAL.skin);
+  b.ball(along(0.7, 0.03), 0.094, 0.09, 0.092, PAL.key, 1, 0.4);
+  b.ball(along(0.8, -0.03), 0.045, 0.04, 0.045, PAL.key, 1, 0.4);
+  // a few cut lines for the face: brows over lowered eyes, mouth
+  const face = (d: number, z: number): THREE.Vector3 => head.clone().addScaledVector(fore, 0.088 - Math.abs(z) * 0.35).add(V(sl * d, cl * d, z));
+  for (const side of [-1, 1]) {
+    b.poly([face(0.022, side * 0.016), face(0.03, side * 0.045)]);
+    b.poly([face(0.004, side * 0.02), face(0.001, side * 0.042)]);
+  }
+  b.poly([face(-0.048, -0.014), face(-0.05, 0.014)]);
+
+  // ---- parasol: shaft through both fists, steep pleated cone tipped into the rain
+  const axis = V(Math.sin(o.tilt) * Math.cos(o.roll), Math.cos(o.tilt) * Math.cos(o.roll), Math.sin(o.roll)).normalize();
+  const lower = V(o.grip[0], o.grip[1], o.grip[2]);
+  const upper = lower.clone().addScaledVector(axis, o.gap);
+  const apex = upper.clone().addScaledVector(axis, o.shaft);
+  b.rod(lower.clone().addScaledVector(axis, -0.13), apex, 0.013, 0.012, PAL.key, 5);
+  const sleeve = o.sleeve ?? o.top;
+  const sleeveFold = mix(sleeve, o.fold, 0.5);
+  for (const side of [-1, 1]) {
+    const hand = side === o.upper ? upper : lower;
+    const s = along(0.45, 0.02, side * 0.18);
+    const elbow = V((s.x + hand.x) / 2 - 0.05, Math.min(s.y, hand.y) - 0.11, (s.z + hand.z) / 2 + side * 0.1);
+    const wrist = elbow.clone().lerp(hand, 0.82);
+    b.rod(s, elbow, 0.062, 0.052, sleeve);
+    b.rod(elbow, wrist, 0.052, 0.045, sleeve);
+    b.rod(wrist, hand, 0.03, 0.028, PAL.skin, 6);
+    // fist closed round the shaft, thumb side uppermost
+    b.ball(hand, 0.043, 0.047, 0.043, PAL.skin);
+    b.ball(hand.clone().addScaledVector(axis, 0.035).add(V(0.012, 0, side * -0.012)), 0.026, 0.026, 0.026, PAL.skin);
+    // hanging sleeve: a narrow trough of cloth below the forearm, inked along its edge
+    const e0 = elbow.clone().lerp(s, 0.25);
+    const dropE = V(e0.x - 0.03, e0.y - 0.25, e0.z);
+    const dropW = V(wrist.x - 0.02, wrist.y - 0.2, wrist.z);
+    const out = V(0, 0, side * 0.04);
+    b.quad(e0, wrist, dropW.clone().add(out), dropE.clone().add(out), sleeve);
+    b.quad(e0, wrist, dropW.clone().sub(out), dropE.clone().sub(out), sleeveFold);
+    b.quad(dropE.clone().add(out), dropW.clone().add(out), dropW.clone().sub(out), dropE.clone().sub(out), sleeveFold);
+    b.poly([e0, dropE.clone().add(out), dropW.clone().add(out), wrist]);
+  }
+  // canopy
+  const e1 = new THREE.Vector3().crossVectors(axis, V(0, 0, 1)).normalize();
+  const e2 = new THREE.Vector3().crossVectors(axis, e1).normalize();
+  const n = o.pleats * 2;
+  const rim: THREE.Vector3[] = [];
+  for (let i = 0; i < n; i += 1) {
+    const a = (i / n) * Math.PI * 2;
+    const ridge = i % 2 === 0;
+    const rr = o.rad * (ridge ? 1 : 0.94);
+    rim.push(apex.clone().addScaledVector(axis, -o.rise - (ridge ? 0 : 0.03)).addScaledVector(e1, Math.cos(a) * rr).addScaledVector(e2, Math.sin(a) * rr));
+  }
+  const paper = PAL.parasol;
+  const tones = [paper, mix(paper, PAL.key, 0.4), mix(paper, PAL.plaster, 0.1), mix(paper, PAL.key, 0.25)];
+  for (let i = 0; i < n; i += 1) b.quad(apex, rim[i], rim[(i + 1) % n], rim[(i + 1) % n], tones[i % 4]);
+  b.poly(closed(rim));
+  for (let i = 0; i < n; i += 4) b.poly([apex, rim[i]]);
+  // runner and stretchers seen from beneath, ferrule cap above
+  const hub = apex.clone().addScaledVector(axis, -o.rise * 0.72);
+  b.rod(hub.clone().addScaledVector(axis, -0.03), hub.clone().addScaledVector(axis, 0.03), 0.028, 0.028, PAL.key, 6);
+  for (let i = 0; i < n; i += 2) b.poly([hub, apex.clone().lerp(rim[i], 0.6)]);
+  b.rod(apex.clone().addScaledVector(axis, -0.07), apex, 0.04, 0.022, PAL.key, 6);
+  b.ball(apex, 0.026, 0.026, 0.026, PAL.key);
+  return { apex, feet };
+}
+
+const INDIGO = 0x4b4f7c;
+const HEROES: Record<string, { heading: number; look: Hero }> = {
+  // taller walker in violet over red, right foot planted, parasol carried high and steep
+  parasol: {
+    heading: Math.PI + 0.1,
+    look: {
+      top: PAL.purple, fold: INDIGO, skirt: PAL.red, skirtFold: mix(PAL.red, INDIGO, 0.3), lean: 0.46, hipY: 0.74, lead: 1, reach: 0.3, hem: 0.4,
+      grip: [0.43, 0.98, 0.03], upper: 1, gap: 0.17, tilt: 0.46, roll: -0.12, rad: 0.52, rise: 0.38, pleats: 11, shaft: 0.54,
+    },
+  },
+  // smaller companion in green with a violet sleeve, bent lower, left foot planted, parasol dropped and canted
+  'parasol-b': {
+    heading: Math.PI + 0.34,
+    look: {
+      top: PAL.green, fold: 0x4f6a55, sleeve: PAL.purple, skirt: PAL.red, skirtFold: mix(PAL.red, PAL.key, 0.3), lean: 0.64, hipY: 0.7, lead: -1, reach: 0.34, hem: 0.34,
+      grip: [0.5, 0.86, -0.02], upper: -1, gap: 0.24, tilt: 0.62, roll: 0.3, rad: 0.41, rise: 0.47, pleats: 9, shaft: 0.56,
+    },
+  },
+};
+
+/** Places a hero so its ferrule stays on the measured ray and both clogs stand on the cambered deck. */
+function heroFigure(mats: Mats, f: DeckFigure, contacts: Array<[number, number, number, number]>): Built {
+  const { heading, look } = HEROES[f.id];
+  const probe = addParasolWalker(new Batch(), look, 0).apex;
+  const target = V(f.s, f.y + f.h, f.w);
+  let k = f.h / probe.y;
+  let base = V(0, 0, 0);
+  for (let i = 0; i < 8; i += 1) {
+    const off = probe.clone().multiplyScalar(k).applyAxisAngle(THREE.Object3D.DEFAULT_UP, heading);
+    base = V(target.x - off.x, 0, target.z - off.z);
+    base.y = deckY(base.x);
+    k = (target.y - base.y) / probe.y;
+  }
+  const slope = ((deckY(base.x + 0.25) - deckY(base.x - 0.25)) / 0.5) * Math.cos(heading);
+  const b = new Batch();
+  const made = addParasolWalker(b, look, slope);
+  const group = b.group(mats.solid, mats.key, 'figure:' + f.id);
+  group.scale.setScalar(k);
+  group.rotation.y = heading;
+  group.position.copy(base);
+  const apexNode = new THREE.Object3D();
+  apexNode.name = 'apex:' + f.id;
+  apexNode.position.copy(made.apex);
+  group.add(apexNode);
+  // the collision disc from the plan sits under the ferrule; the body now stands behind it, so it gets its own
+  if (!POSTS.some((q) => q[0] === base.x && q[1] === base.z)) addPost(base.x, base.z, 0.3);
+  // one broad soft shade under the body and a close one under each clog
+  contacts.push([base.x, base.y, base.z, 0.4]);
+  for (const foot of made.feet) {
+    const p = foot.clone().multiplyScalar(k).applyAxisAngle(THREE.Object3D.DEFAULT_UP, heading).add(base);
+    contacts.push([p.x - 0.11, p.y, p.z - 0.09, 0.14], [p.x - 0.115, p.y, p.z - 0.095, 0.085]);
+  }
+  return { group, apexNode };
+}
+
 /** Builds a group whose gear apex lands on `target` (group-parent coordinates) with total height h. */
 function figure(mats: Mats, name: string, bodies: Body[], h: number, heading: number, target: THREE.Vector3 | null, at?: THREE.Vector3): Built {
   const b = new Batch();
@@ -161,9 +405,7 @@ function figure(mats: Mats, name: string, bodies: Body[], h: number, heading: nu
 }
 
 const DECK_LOOKS: Record<string, { bodies: Body[]; heading: number }> = {
-  // the pair hurrying toward Edo under two dark parasols
-  parasol: { heading: Math.PI + 0.12, bodies: [{ lean: 0.3, top: PAL.purple, skirt: PAL.red, hem: 0.75, gear: 'parasol', stride: 1.1 }] },
-  'parasol-b': { heading: Math.PI + 0.12, bodies: [{ lean: 0.34, top: PAL.green, skirt: PAL.red, hem: 0.7, gear: 'parasol', stride: 1.2 }] },
+  // (the pair hurrying toward Edo under two dark parasols is built by addParasolWalker, see HEROES)
   // bent man in a straw hat and short black coat
   kasa: { heading: Math.PI - 0.1, bodies: [{ lean: 0.62, top: PAL.black, skirt: PAL.black, hem: 0.12, gear: 'kasa', gearColor: PAL.straw, stride: 1.5 }] },
   // three sharing one large oiled-paper umbrella, walking toward Atake
@@ -192,6 +434,12 @@ export function buildPeople(mats: Mats): People {
   const contacts: Array<[number, number, number, number]> = [];
 
   DECK_FIGURES.forEach((f: DeckFigure) => {
+    if (HEROES[f.id]) {
+      const hero = heroFigure(mats, f, contacts);
+      group.add(hero.group);
+      apex[f.id] = hero.apexNode;
+      return;
+    }
     const look = DECK_LOOKS[f.id];
     const built = figure(mats, f.id, look.bodies, f.h, look.heading, V(f.s, f.y + f.h, f.w));
     group.add(built.group);

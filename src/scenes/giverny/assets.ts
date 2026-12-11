@@ -9,6 +9,7 @@ const URLS = {
   water: new URL('./assets/water.webp', import.meta.url).href,
   plate: new URL('./assets/plate.webp', import.meta.url).href,
   bridge: new URL('./assets/bridge.webp', import.meta.url).href,
+  deck: new URL('./assets/deck.webp', import.meta.url).href,
   leaves: new URL('./assets/leaves.webp', import.meta.url).href,
   brush: new URL('./assets/brush.jpg', import.meta.url).href,
 } as const;

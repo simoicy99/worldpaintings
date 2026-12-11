@@ -49,7 +49,7 @@ export async function createWorld(scene: THREE.Scene): Promise<WalkableWorld> {
   root.add(ground.mesh);
   const pond = buildPond(tex);
   root.add(pond.group);
-  const bridge = buildBridge(tex);
+  const bridge = buildBridge(tex, plate);
   root.add(bridge.mesh);
   const garden = buildGarden();
   const furniture = new THREE.Mesh(garden.single, paintMat);
@@ -80,7 +80,7 @@ export async function createWorld(scene: THREE.Scene): Promise<WalkableWorld> {
   root.userData.counts = { ...planting.counts, ...pond.counts };
   root.updateMatrixWorld(true);
 
-  const materials: THREE.Material[] = [ground.material, bridge.material, paintMat, paintMatDouble, ...pond.materials, ...planting.materials];
+  const materials: THREE.Material[] = [ground.material, ...bridge.materials, paintMat, paintMatDouble, ...pond.materials, ...planting.materials];
   return {
     start: { position: [0, EYE, 0], yaw: 0, pitch: (PITCH_RAD * 180) / Math.PI, fov: FOV_DEG, aspect: ASPECT },
     canStand,
