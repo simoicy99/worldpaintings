@@ -1,0 +1,21 @@
+{
+  "id": "madame-x",
+  "guidance_rect_uv": [
+    0.3325,
+    0.18,
+    0.6666667,
+    0.82
+  ],
+  "source_rect_uv": [
+    0.36,
+    0.461,
+    0.639,
+    0.996
+  ],
+  "purpose": "Supplementary empty background under and beyond physically reconstructed subjects.",
+  "prompt": "Paint one SQUARE (1:1) raster image for revealing a painting’s background when modelled subjects are moved out of the way. The first reference places the museum image at normalized rectangle [0.3325, 0.18, 0.6666667, 0.82] inside the full square. Treat the margins as working space and extend into them naturally. Keep horizon and plane relationships in that exact original internal rectangle. Second photo shows the full artwork for genuine paint, scale, colour and light. This is a continuous extended CLEAN background; do not leave any frame, breaks at that rectangle, letters, labels, watermarks, empty margin or title. An empty spare nineteenth-century Paris portrait studio in the handling of John Singer Sargent. Remove the seated or standing sitter entirely, black gown, pale body, her hair, hands, dark train, tabletop, thin gilt-bronze legs, and any subject shadows. Paint a unique uninterrupted, graduated lampblack-umber and warm greige plaster wall behind them, matte scraped and softly dragged oil surface, no reproductions or human-shaped patches. Low down is a dark warm floor in shadow following the single existing intersection seen in the guide. Side-light softly enters from outside the left of the square but do not show a window or added furnishings, stool, table or mirror. Entire outer square connects smoothly at all edges in the same room.",
+  "registered_guide_sha256": "fb562137781ed368746230733ca6a5581a0409fd09d8a8fa077d998b73cf9887",
+  "final_webp_sha256": "892ee38dcbdd56b899b630d2bb40544838db7472e98763493b88e47ed80d1e79",
+  "generation": "OpenAI ImageGen, source-registered edit; used solely as front disocclusion infill.",
+  "review": "Effective rectangle places the plate's back-wall/floor seam behind the portrait, so the existing intersection lines up. Empty graduated umber/greige plaster wall and dark floor with no sitter, table or furniture; side-light from the left."
+}

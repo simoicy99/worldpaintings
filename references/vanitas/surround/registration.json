@@ -1,0 +1,21 @@
+{
+  "id": "vanitas",
+  "guidance_rect_uv": [
+    0.18,
+    0.2858333,
+    0.82,
+    0.7133333
+  ],
+  "source_rect_uv": [
+    0.02,
+    0.24,
+    0.98,
+    0.88
+  ],
+  "purpose": "Supplementary empty background under and beyond physically reconstructed subjects.",
+  "prompt": "Paint one SQUARE (1:1) raster image for revealing a painting’s background when modelled subjects are moved out of the way. The first reference places the museum image at normalized rectangle [0.18, 0.2858333, 0.82, 0.7133333] inside the full square. Treat the margins as working space and extend into them naturally. Keep horizon and plane relationships in that exact original internal rectangle. Second photo shows the full artwork for genuine paint, scale, colour and light. This is a continuous extended CLEAN background; do not leave any frame, breaks at that rectangle, letters, labels, watermarks, empty margin or title. An empty Dutch Haarlem seventeenth-century tabletop and dim studio wall under left daylight. Remove the entire skull, every bone/teeth, quill, lamp, smoke, book and curled papers, glass, pen case, inkwell, cord, all silhouettes and object shadows. Continue the muted dark, warm-brown mottled back wall behind them. Let the worn level ochre-brown horizontal table continue in the lower part, softly lit across the grain from the left. The boundary and tonal direction between wall and tabletop follow the registered museum picture. The top half remains quiet negative space with weak light from off-frame left; the outer left/right/bottom extend unbroken material. No new props, period furniture, highlights resembling eyes, or frame.",
+  "registered_guide_sha256": "8fb535fb039e5be1546beec370786ba643582d47904dc59a8138b37e80ae90c1",
+  "final_webp_sha256": "3ca8833bd9b4feefbe6bac990356068c8a1c1c9aabb8d84eef290ac6daadbd76",
+  "generation": "OpenAI ImageGen, source-registered edit; used solely as front disocclusion infill.",
+  "review": "Effective rectangle matches the table/wall line; the wooden table lip falls outside the rectangle. Empty muted brown wall and ochre-brown tabletop continue; skull, quill, lamp, book and papers are gone."
+}

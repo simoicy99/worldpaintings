@@ -1,0 +1,21 @@
+{
+  "id": "socrates",
+  "guidance_rect_uv": [
+    0.18,
+    0.2866667,
+    0.82,
+    0.7125
+  ],
+  "source_rect_uv": [
+    0.006,
+    0.207,
+    0.986,
+    0.861
+  ],
+  "purpose": "Supplementary empty background under and beyond physically reconstructed subjects.",
+  "prompt": "Paint one SQUARE (1:1) raster image for revealing a painting’s background when modelled subjects are moved out of the way. The first reference places the museum image at normalized rectangle [0.18, 0.2866667, 0.82, 0.7125] inside the full square. Treat the margins as working space and extend into them naturally. Keep horizon and plane relationships in that exact original internal rectangle. Second photo shows the full artwork for genuine paint, scale, colour and light. This is a continuous extended CLEAN background; do not leave any frame, breaks at that rectangle, letters, labels, watermarks, empty margin or title. The empty eighteenth-century neoclassical reading of an ancient Athenian prison cell in Jacques-Louis David’s warm chiaroscuro. Remove ALL people, skin, robes, bed, stool, lamp, cup and books from the source, including every partial silhouette and any shadow from human figures. Behind the people is the actual dim warm-grey finely mottled ashlar back wall with horizontal block courses and the dark round stone passage on the far LEFT, whose position and floor line must correspond to the registered original. The lower section is worn dark ochre-brown stone flooring, warm key from upper left, a delicate graduated theatre-like falloff. Wide margins extend existing bare walls and floor across the whole square. No new openings, repeating arches, furniture, freestanding person or drawing outline.",
+  "registered_guide_sha256": "6a647aae064c95490535219c942b4bd9ebb40777aa5199cb4238a876722a9763",
+  "final_webp_sha256": "3caf6099c67846684f5b2c5682d3f94fc0779e5e3619956ac628a9302ffded7e",
+  "generation": "OpenAI ImageGen, source-registered edit; used solely as front disocclusion infill.",
+  "review": "Effective rectangle matches the source arch crown and floor line in the plate rather than the nominal guidance rectangle. The empty ashlar wall, left round stone passage and ochre floor continue unbroken into the margins; all figures, bed, stool and props are gone."
+}

@@ -1,0 +1,21 @@
+{
+  "id": "govardhan",
+  "guidance_rect_uv": [
+    0.2825,
+    0.18,
+    0.7166667,
+    0.82
+  ],
+  "source_rect_uv": [
+    0.2825,
+    0.18,
+    0.7166667,
+    0.82
+  ],
+  "purpose": "Supplementary empty background under and beyond physically reconstructed subjects.",
+  "prompt": "Paint one SQUARE (1:1) raster image for revealing a painting’s background when modelled subjects are moved out of the way. The first reference places the museum image at normalized rectangle [0.2825, 0.18, 0.7166667, 0.82] inside the full square. Treat the margins as working space and extend into them naturally. Keep horizon and plane relationships in that exact original internal rectangle. Second photo shows the full artwork for genuine paint, scale, colour and light. This is a continuous extended CLEAN background; do not leave any frame, breaks at that rectangle, letters, labels, watermarks, empty margin or title. A Mughal imperial album miniature of the distant, empty, sheltered grazing field underneath Govardhan. Majestic opaque watercolour and gold pigment, flecks and softly delineated contour, soft quiet colours of the source. The people and cows, Krishna, ALL human and animal figures, jewellery, robes and trees in the foreground AND the overhanging mountain are temporarily REMOVED to show the otherwise hidden world BEHIND the deep crowd. Instead paint an unoccupied gently undulating Indian pasture below the midpoint, with unobtrusive irregular leafy shrubs toward the outer margins; upper area a soft distant green-violet rainy hillside, muted rain and dark sky, extremely finely drawn in miniature technique. NO second mountain overhang or floating bale of rock, no heads or silhouettes. The dramatic pink canopy and people are separately modelled by the artist; leave clean diffuse atmospheric daylight at the former figure and rock positions. No architectural frame, paper, calligraphy or flowers spotting in rows.",
+  "registered_guide_sha256": "163feda75393fb46f36eb47a6e1155b80d9ef1be579ce92ff0c3657eb726c61e",
+  "final_webp_sha256": "82719d6bc160e45d56d9417ad9266928a40917f581ed8cce62e9f794eccc64df",
+  "generation": "OpenAI ImageGen, source-registered edit; used solely as front disocclusion infill.",
+  "review": "Guidance rectangle used as-is. The empty rain sky, distant green-violet hillside and grass pasture continue behind the hillside figures; figures, cows, mountain overhang and canopy are removed."
+}
