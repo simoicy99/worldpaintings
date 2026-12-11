@@ -25,7 +25,47 @@ interface Alignment {
   readonly v?: readonly Knot[];
 }
 
-const ALIGN: Readonly<Record<string, Alignment>> = {};
+// Measured on public/art/<id>/original.jpg and surround.webp: "museum (u, v)" is the feature in the
+// museum image, p = rect.xy + museum uv × rect size, q its position in the generated square. Knots
+// inside the rect are hidden behind the museum plate; the margins beyond it keep uniform scales.
+const ALIGN: Readonly<Record<string, Alignment>> = {
+  // far waterline: museum v .205 → p .373, generated .255 (its Seine floated above the canvas);
+  // near shore at the canvas's left edge: museum (0, .60) → p (.18, .543), generated u .14 there
+  'grande-jatte': { u: [[0.18, 0.14]], v: [[0.373, 0.255]] },
+  // main peak museum v .10 → p .347, generated .24; lake waterline museum .725 → p .586, generated .595
+  // (the generated range is a 1.5× enlargement about the lake: its peaks towered over the canvas)
+  'landers-peak': { v: [[0.347, 0.24], [0.586, 0.595]] },
+  // highest peak museum v .14 → p .314, generated .205; meadow line under the range museum .27 → p .381,
+  // generated .325 (generated range 1.8× too tall)
+  calves: { v: [[0.314, 0.205], [0.381, 0.325]] },
+  // wall/floor line behind the dresser museum v ≈ .33 → p .39, generated .325; dresser left end
+  // museum u .38 → p .449, generated .445; right end museum .95 → p .69, generated .86
+  'childs-bath': { u: [[0.449, 0.445], [0.69, 0.86]], v: [[0.39, 0.325]] },
+  // arbor's left post museum u .19 → p .329, generated .235 (vertical already within .02)
+  'dutch-arbor': { u: [[0.329, 0.235]] },
+  // far haze line behind the sun museum v .31 → p .414, generated .31; top of the undergrowth museum .65
+  // → p .567, generated .58
+  'lion-repast': { v: [[0.414, 0.31], [0.567, 0.58]] },
+  // distant ridge museum v .61 → p .556, generated .60; fir group museum u .90 → p .756, generated .90
+  // (moved most of the way, so the margin is not smeared)
+  moonwatchers: { u: [[0.765, 0.85]], v: [[0.556, 0.6]] },
+  // far ridge museum v .535 → p .515, generated .455; far river bend museum .66 → p .569, generated .55;
+  // oxbow loop museum u .60 → p .564, generated .60; right hill museum .92 → p .769, generated .90 (partly)
+  oxbow: { u: [[0.564, 0.6], [0.77, 0.87]], v: [[0.52, 0.46], [0.575, 0.555]] },
+  // mountain peak museum (.27, .22) → p (.353, .356), generated (.20, .27); viaduct museum v .495 →
+  // p .497, generated .465 (u knot short of .20 so the left margin is not stretched too far)
+  'sainte-victoire': { u: [[0.353, 0.215]], v: [[0.356, 0.27], [0.497, 0.465]] },
+  // far tree line base museum v .475 → p .49, generated .465
+  'snap-the-whip': { v: [[0.49, 0.465]] },
+  // sea horizon museum v .70 → p .571, generated .55
+  trouville: { v: [[0.571, 0.55]] },
+  // main house roof museum v .37 → p .437, generated .34; waterline under the bank museum .745 → p .618,
+  // generated .60; right-hand house museum u .92 → p .769, generated .90 (partly)
+  'villeneuve-bridge': { u: [[0.769, 0.85]], v: [[0.4367, 0.34], [0.6182, 0.6]] },
+  // vanishing point of the boulevard museum (.32, .30) → p (.385, .396), generated (.255, .305): lines
+  // through it stay straight; shop awnings at the right edge museum v .57 → p .536, generated .535
+  'winter-boulevard': { u: [[0.385, 0.255]], v: [[0.396, 0.305], [0.536, 0.535]] },
+};
 
 export interface SurroundWarp {
   /** registered-square coordinate → generated-image coordinate, per axis (both normalised, top-left) */
