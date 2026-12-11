@@ -1,0 +1,223 @@
+{
+  "worlds": [
+    {
+      "id": "eight-bridges",
+      "revision": "8cc3fa4270ea5c046b6f1259ac23e9ac34af3eb7",
+      "status": "passed",
+      "sky_mode": "outdoor",
+      "issues": [],
+      "plan": {
+        "left": "Look along the low timber bridge from a side entrance, indigo irises thicker near the posts, golden wetland light beyond.",
+        "right": "Face an iris-filled marsh beside the far bend, sharp blades and a low angular bank silhouetted against the gold.",
+        "back": "Return view towards the first plain plank span, sparse iris clumps, reflective gold water and stepped low timber supports.",
+        "front": "One gold-leaf painted screen from Kōrin’s pair, with angular plank footbridge turning among iris banks. Rhythm of vertical leaves, ultramarine flower heads and gold negative space.",
+        "up": "Close the view overhead as recorded for sky_mode 'outdoor' in the capture plan."
+      },
+      "hero_features": [
+        {
+          "feature": "Zigzag bridge",
+          "source_basis": "The painted spans make sharp angle changes across a low diagonal.",
+          "implementation": "Planks and projecting timber supports meet at a walkable mitred corner.",
+          "passed": true
+        },
+        {
+          "feature": "Indigo iris beds",
+          "source_basis": "Blue and violet blossoms sit above long blade-like green leaves.",
+          "implementation": "The player can pass one bank and look back through the leaves to another.",
+          "passed": true
+        },
+        {
+          "feature": "Gold ground",
+          "source_basis": "The fold seams and uninterrupted warm gold tie the flowers together.",
+          "implementation": "The ground carries the gold into openings between the beds and the air above the bridge.",
+          "passed": true
+        }
+      ],
+      "captures": [
+        {
+          "view": "front",
+          "file": "capture/dir-front.jpg",
+          "position": [
+            0,
+            3.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -24,
+          "viewport": [
+            1100,
+            503
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The dark diagonal boards make two sharp turns between banks of indigo irises. Vertical joints divide the uninterrupted gold of the folding screen."
+        },
+        {
+          "view": "left",
+          "file": "capture/dir-left.jpg",
+          "position": [
+            0,
+            3.6,
+            0
+          ],
+          "yaw": 90,
+          "pitch": -24,
+          "viewport": [
+            1100,
+            503
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Tall reeds now stand among the near irises. Beyond them, runs of purple blooms rise across the gold bank, with clear gaps between the clumps."
+        },
+        {
+          "view": "right",
+          "file": "capture/dir-right.jpg",
+          "position": [
+            0,
+            3.6,
+            0
+          ],
+          "yaw": -90,
+          "pitch": -24,
+          "viewport": [
+            1100,
+            503
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "A timber edge and a tied post stand behind tall reeds. Blue flowers enter from the near bank and give that timber a distinct distance."
+        },
+        {
+          "view": "back",
+          "file": "capture/dir-back.jpg",
+          "position": [
+            0,
+            3.6,
+            0
+          ],
+          "yaw": 180,
+          "pitch": -24,
+          "viewport": [
+            1100,
+            503
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Dense blue-green beds frame the angled run of the boardwalk. The far end is visible through a break in the leaves."
+        },
+        {
+          "view": "up",
+          "file": "capture/dir-up.jpg",
+          "position": [
+            0,
+            3.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 62,
+          "viewport": [
+            1100,
+            503
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "A quiet haze of mottled gold extends overhead, matching the tone of the painted ground."
+        },
+        {
+          "view": "zenith",
+          "file": "capture/dir-zenith.jpg",
+          "position": [
+            0,
+            3.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 84,
+          "viewport": [
+            1100,
+            503
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "At the zenith the gold is lightly clouded. The painted screen has no represented ceiling or distinct blue sky."
+        }
+      ],
+      "routes": [
+        {
+          "purpose": "Close detail: walk down the front dike from the knoll to the low bank, step onto the planks of span A and stop 0.9 m short of the elbow. The view is the A/B mitre at your feet, the deck edge and pile heads, the lashed lattice bent, and the diagonal climbing to the upper turn, with irises below and beside the deck.",
+          "input": "Real input from eight-bridges.json: R reset, then walk to (-2.45, -1.35) by W holds and stage-drag turns; walk to (-3.55, -3.4) by W holds and stage-drag turns; walk to (-3.75, -6.3) by W holds and stage-drag turns; walk to (-2.75, -6.33) by W holds and stage-drag turns; face (-1.3, 0.4, -9.9) by mouse drag; stop 500 ms; snapshot onto-the-elbow-view; stop 300 ms",
+          "start": [
+            0,
+            3.6,
+            0
+          ],
+          "end": [
+            -2.8638,
+            2,
+            -6.3399
+          ],
+          "file": "capture/route-1-onto-the-elbow.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "From the first elbow you can look along the oblique grain of the planks to the change in direction. Short upright piles and the near petals overlap the deck edge."
+        },
+        {
+          "purpose": "Behind the beds: cross the elbow on the deck, climb span B to the upper turn behind the painted beds, then turn back down the diagonal to the elbow. The view takes in the backs and sides of the iris beds, the knoll and the dike.",
+          "input": "Real input from eight-bridges.json: R reset, then walk to (-2.45, -1.35) by W holds and stage-drag turns; walk to (-3.55, -3.4) by W holds and stage-drag turns; walk to (-3.75, -6.3) by W holds and stage-drag turns; walk to (-1.95, -6.35) by W holds and stage-drag turns; walk to (-1.3, -9.9) by W holds and stage-drag turns; face (-1.95, 0.4, -6.35) by mouse drag; stop 500 ms; snapshot up-the-diagonal-and-back-view; stop 300 ms",
+          "start": [
+            0,
+            3.6,
+            0
+          ],
+          "end": [
+            -1.3177,
+            2,
+            -9.8029
+          ],
+          "file": "capture/route-2-up-the-diagonal-and-back.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "From the next span, looking back reveals the thickness of the elbow and the backs of dense leaves that hid its posts from the start."
+        }
+      ],
+      "checks": {
+        "composition": {
+          "passed": true,
+          "note": "The dark diagonal boards make two sharp turns between banks of indigo irises. Vertical joints divide the uninterrupted gold of the folding screen. Measured landmarks project within 0.00006 of the museum image (worst: iris-right)."
+        },
+        "sky": {
+          "passed": true,
+          "note": "A quiet haze of mottled gold extends overhead, matching the tone of the painted ground. At the zenith the gold is lightly clouded. The painted screen has no represented ceiling or distinct blue sky."
+        },
+        "surroundings": {
+          "passed": true,
+          "note": "Tall reeds now stand among the near irises. Beyond them, runs of purple blooms rise across the gold bank, with clear gaps between the clumps. A timber edge and a tied post stand behind tall reeds. Blue flowers enter from the near bank and give that timber a distinct distance. Dense blue-green beds frame the angled run of the boardwalk. The far end is visible through a break in the leaves."
+        },
+        "hero_detail": {
+          "passed": true,
+          "note": "Zigzag bridge: The painted spans make sharp angle changes across a low diagonal. Planks and projecting timber supports meet at a walkable mitred corner. Indigo iris beds: Blue and violet blossoms sit above long blade-like green leaves. The player can pass one bank and look back through the leaves to another. Gold ground: The fold seams and uninterrupted warm gold tie the flowers together. The ground carries the gold into openings between the beds and the air above the bridge."
+        },
+        "runtime": {
+          "passed": true,
+          "note": "Finite geometry: 39 geometries (44 drawable, 28 materials), no invalid or non-finite transforms, 142 standable samples within 8 m, start standable. route-1-onto-the-elbow ended 0.11 m from its target after 6.96 m (path 10.12 m), route-2-up-the-diagonal-and-back ended 0.10 m from its target after 9.89 m (path 13.23 m). Frame rate on the walks: 60 fps; 60 fps; long frames [0, 0]. No browser errors and no capture failures; 73 of 75 frames in the together window held two touch contacts (pointer ids [4, 5], touch)."
+        },
+        "mobile": {
+          "passed": true,
+          "note": "The touch run starts with the bridge visible across the iris beds. A drag swings through a close bank of leaves, and comparison, original and reset return to the folding screen. The recorded touches changed the view (mean grey difference from the initial shot: joystick 36.33, drag 30.16, together 33.62, reset 0.07), and 73 of 75 frames in the together window held two touch contacts (pointer ids [4, 5], touch).",
+          "file": "capture/mobile-emulated-initial.jpg",
+          "viewport": [
+            390,
+            844
+          ]
+        },
+        "lighting": {
+          "passed": true,
+          "note": "The flat gold carries a soft warm light against the cool blue flowers. At the first turn the darker plank edge and shaded side of the posts give the deck visible thickness.",
+          "file": "capture/dir-front.jpg",
+          "moved_file": "capture/route-1-onto-the-elbow.jpg"
+        }
+      }
+    }
+  ]
+}

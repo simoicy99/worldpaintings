@@ -1,0 +1,78 @@
+{
+  "scene": "eight-bridges",
+  "opening": {
+    "position": [
+      0,
+      3.6,
+      0
+    ],
+    "yaw": 0,
+    "pitch": -24,
+    "fov": 20,
+    "aspect": 2.1875
+  },
+  "geometry_count": 39,
+  "drawable_count": 44,
+  "instanced_objects": 0,
+  "materials": 28,
+  "invalid": [],
+  "walkable_0_5m_samples_within_8m": 142,
+  "sampled_ground_range": [
+    0.4,
+    2
+  ],
+  "start_walkable": true,
+  "anchors": [
+    {
+      "id": "elbow",
+      "world": [
+        -1.8751198271566794,
+        0.4,
+        -6.2955428986515924
+      ],
+      "in_scene": true,
+      "parent": "span-B:rising diagonal"
+    },
+    {
+      "id": "upper-turn",
+      "world": [
+        -1.270100789321016,
+        0.4,
+        -9.957799162685998
+      ],
+      "in_scene": true,
+      "parent": "span-B:rising diagonal"
+    },
+    {
+      "id": "iris-left",
+      "world": [
+        -2.4965977053991666,
+        0.9538940882007445,
+        -7.599999999999999
+      ],
+      "in_scene": true,
+      "parent": "iris-bed:left-top"
+    },
+    {
+      "id": "iris-mid",
+      "world": [
+        -0.011364106812206145,
+        1.4157324950278332,
+        -5.8
+      ],
+      "in_scene": true,
+      "parent": "iris-bed:center"
+    },
+    {
+      "id": "iris-right",
+      "world": [
+        2.5236045745931244,
+        1.3934974117896832,
+        -7.800000000000001
+      ],
+      "in_scene": true,
+      "parent": "iris-bed:right"
+    }
+  ],
+  "checked_at": "2026-12-11T07:53:33.562528+00:00"
+}
