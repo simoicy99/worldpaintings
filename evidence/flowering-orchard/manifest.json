@@ -1,0 +1,223 @@
+{
+  "worlds": [
+    {
+      "id": "flowering-orchard",
+      "revision": "03f0dbd5c9e0e042c36345e9043e2714085ee46d",
+      "status": "passed",
+      "sky_mode": "outdoor",
+      "issues": [],
+      "plan": {
+        "left": "Rows of smaller orchard trunks run into the blue fence with streaks of grass and warm disturbed earth.",
+        "right": "Walk beside the near tree across the furrows to another open row, white flowers catching the late sun.",
+        "back": "An orchard lane leads back between pale flowering trees to a simple windbreak; raised branches arch over the track.",
+        "front": "A sparse branching fruit tree in a bright Provençal orchard, a tool below it, cream-pink bloom, vertical green and red soil strokes. Build a proper branching tree, separate small trees and furrows.",
+        "up": "Close the view overhead as recorded for sky_mode 'outdoor' in the capture plan."
+      },
+      "hero_features": [
+        {
+          "feature": "Flowering tree",
+          "source_basis": "A forked russet trunk supports a crown of light, scattered blossom.",
+          "implementation": "At the end of the front walk you can look up along the fork with the next row standing clear behind it.",
+          "passed": true
+        },
+        {
+          "feature": "Rake and prop",
+          "source_basis": "The long handle crosses the grass and leans towards the near tree.",
+          "implementation": "The low route follows its diagonal towards the crotch of the trunk.",
+          "passed": true
+        },
+        {
+          "feature": "Orchard rows",
+          "source_basis": "The high background row and the small fruit trees give the canvas its sense of enclosure.",
+          "implementation": "The rear lane climbs to a bank from which the smaller trees, tracks and distant fence can be seen together.",
+          "passed": true
+        }
+      ],
+      "captures": [
+        {
+          "view": "front",
+          "file": "capture/dir-front.jpg",
+          "position": [
+            0,
+            1.55,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -1.23,
+          "viewport": [
+            806,
+            1100
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The dark branching tree opens like a fan across the pale sky. Its blossom is cream, lilac and green. In front, diagonal strokes in the turf pick up the angle of the rake."
+        },
+        {
+          "view": "left",
+          "file": "capture/dir-left.jpg",
+          "position": [
+            0,
+            1.55,
+            0
+          ],
+          "yaw": 90,
+          "pitch": -1.23,
+          "viewport": [
+            806,
+            1100
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "A strip of reddish path curves between the lower fruit trees. Their spreading crowns overlap the taller, narrow windbreak beyond the pale fence."
+        },
+        {
+          "view": "right",
+          "file": "capture/dir-right.jpg",
+          "position": [
+            0,
+            1.55,
+            0
+          ],
+          "yaw": -90,
+          "pitch": -1.23,
+          "viewport": [
+            806,
+            1100
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Dark trunks rise above the grass at different depths. Another rust-coloured path traces the gap between the small trees and the line of poplars."
+        },
+        {
+          "view": "back",
+          "file": "capture/dir-back.jpg",
+          "position": [
+            0,
+            1.55,
+            0
+          ],
+          "yaw": 180,
+          "pitch": -1.23,
+          "viewport": [
+            806,
+            1100
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "A pair of wheel tracks leads beneath the orchard boughs towards a fence and a bank. Facing this way, one looks down a lane between two ranks of trees."
+        },
+        {
+          "view": "up",
+          "file": "capture/dir-up.jpg",
+          "position": [
+            0,
+            1.55,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 62,
+          "viewport": [
+            806,
+            1100
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The pale sky is broken by small strokes of slightly warmer and cooler grey-green."
+        },
+        {
+          "view": "zenith",
+          "file": "capture/dir-zenith.jpg",
+          "position": [
+            0,
+            1.55,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 84,
+          "viewport": [
+            806,
+            1100
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Overhead the visible changes are small and soft, like thin patches of cloud against the light ground of the canvas."
+        }
+      ],
+      "routes": [
+        {
+          "purpose": "Close detail: walk 5.6 m ahead past the hay rake head and under the long diagonal bough, then turn right onto the trunk, crotch, rake handle and prop pole of the flowering tree.",
+          "input": "Real input from flowering-orchard.json: R reset, then walk to (0.1, -2.5) by W holds and stage-drag turns; walk to (-0.1, -4.4) by W holds and stage-drag turns; walk to (-0.2, -5.6) by W holds and stage-drag turns; face (1.75, 2, -8.2) by mouse drag; stop 500 ms; snapshot to-the-rake-and-trunk-view; stop 300 ms",
+          "start": [
+            0,
+            1.55,
+            0
+          ],
+          "end": [
+            -0.193,
+            1.55,
+            -5.5111
+          ],
+          "file": "capture/route-1-to-the-rake-and-trunk.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "Walking beneath the low branch brings the crook of the trunk and the angled length of the rake close together. The flowering branches and their alternating light and dark brush marks occupy most of the view."
+        },
+        {
+          "purpose": "Behind the painter: turn round and walk the cart lane between the arching lane trees and up the earth-bank ramp. From the bank top (eye 3.3 m) look back over the grove toward the flowering tree.",
+          "input": "Real input from flowering-orchard.json: R reset, then walk to (-0.2, 3) by W holds and stage-drag turns; walk to (-0.25, 7.5) by W holds and stage-drag turns; walk to (-0.2, 12.4) by W holds and stage-drag turns; walk to (-0.2, 15.3) by W holds and stage-drag turns; face (1.8, 2.4, -8.3) by mouse drag; stop 500 ms; snapshot rear-lane-to-the-bank-view; stop 300 ms",
+          "start": [
+            0,
+            1.55,
+            0
+          ],
+          "end": [
+            -0.1695,
+            3.2997,
+            15.3816
+          ],
+          "file": "capture/route-2-rear-lane-to-the-bank.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "I followed the twin wheel ruts up to the bank and turned. The ruts drawn out in front of me separate two flowering trees, and the high viewpoint opens onto the row beyond."
+        }
+      ],
+      "checks": {
+        "composition": {
+          "passed": true,
+          "note": "The dark branching tree opens like a fan across the pale sky. Its blossom is cream, lilac and green. In front, diagonal strokes in the turf pick up the angle of the rake. Measured landmarks project within 0.00605 of the museum image (worst: tool)."
+        },
+        "sky": {
+          "passed": true,
+          "note": "The pale sky is broken by small strokes of slightly warmer and cooler grey-green. Overhead the visible changes are small and soft, like thin patches of cloud against the light ground of the canvas."
+        },
+        "surroundings": {
+          "passed": true,
+          "note": "A strip of reddish path curves between the lower fruit trees. Their spreading crowns overlap the taller, narrow windbreak beyond the pale fence. Dark trunks rise above the grass at different depths. Another rust-coloured path traces the gap between the small trees and the line of poplars. A pair of wheel tracks leads beneath the orchard boughs towards a fence and a bank. Facing this way, one looks down a lane between two ranks of trees."
+        },
+        "hero_detail": {
+          "passed": true,
+          "note": "Flowering tree: A forked russet trunk supports a crown of light, scattered blossom. At the end of the front walk you can look up along the fork with the next row standing clear behind it. Rake and prop: The long handle crosses the grass and leans towards the near tree. The low route follows its diagonal towards the crotch of the trunk. Orchard rows: The high background row and the small fruit trees give the canvas its sense of enclosure. The rear lane climbs to a bank from which the smaller trees, tracks and distant fence can be seen together."
+        },
+        "runtime": {
+          "passed": true,
+          "note": "Finite geometry: 81 geometries (112 drawable, 41 materials), no invalid or non-finite transforms, 1062 standable samples within 8 m, start standable. route-1-to-the-rake-and-trunk ended 0.09 m from its target after 5.51 m (path 5.62 m), route-2-rear-lane-to-the-bank ended 0.09 m from its target after 15.38 m (path 15.39 m). Frame rate on the walks: 60 fps; 60 fps; long frames [1, 1]. No browser errors and no capture failures; 91 of 95 frames in the together window held two touch contacts (pointer ids [4, 5], touch)."
+        },
+        "mobile": {
+          "passed": true,
+          "note": "The upright painting fills the portrait frame. The nearby branch makes the change in position visible when walking, and looking sideways opens the lane between trees. The recorded touches changed the view (mean grey difference from the initial shot: joystick 24.73, drag 21.62, together 21.51, reset 0.08), and 91 of 95 frames in the together window held two touch contacts (pointer ids [4, 5], touch).",
+          "file": "capture/mobile-emulated-initial.jpg",
+          "viewport": [
+            390,
+            844
+          ]
+        },
+        "lighting": {
+          "passed": true,
+          "note": "Pale blossom catches light against the dark limbs in the first view. Beside the trunk, small ochre and cream flecks rise out of the deep reddish bark, while the lawn beyond stays lighter.",
+          "file": "capture/dir-front.jpg",
+          "moved_file": "capture/route-1-to-the-rake-and-trunk.jpg"
+        }
+      }
+    }
+  ]
+}

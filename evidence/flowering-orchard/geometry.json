@@ -1,0 +1,78 @@
+{
+  "scene": "flowering-orchard",
+  "opening": {
+    "position": [
+      0,
+      1.55,
+      0
+    ],
+    "yaw": 0,
+    "pitch": -1.23,
+    "fov": 52,
+    "aspect": 0.7327272727272728
+  },
+  "geometry_count": 81,
+  "drawable_count": 112,
+  "instanced_objects": 231546,
+  "materials": 41,
+  "invalid": [],
+  "walkable_0_5m_samples_within_8m": 1062,
+  "sampled_ground_range": [
+    -0.11407836314469552,
+    0.08611913263290825
+  ],
+  "start_walkable": true,
+  "anchors": [
+    {
+      "id": "tool",
+      "world": [
+        1.0529534962795628,
+        0.065,
+        -5.168449511632088
+      ],
+      "in_scene": true,
+      "parent": "rake:wood"
+    },
+    {
+      "id": "trunk",
+      "world": [
+        1.664034426578364,
+        0.5374824653194101,
+        -8.01068324926762
+      ],
+      "in_scene": true,
+      "parent": "flowering-tree:trunk"
+    },
+    {
+      "id": "fork",
+      "world": [
+        -0.3756569195988039,
+        2.249449741766664,
+        -7.116374532541407
+      ],
+      "in_scene": true,
+      "parent": "flowering-tree:long-diagonal"
+    },
+    {
+      "id": "blossom",
+      "world": [
+        1.5102510101897346,
+        3.299963872711324,
+        -7.676373757308132
+      ],
+      "in_scene": true,
+      "parent": "flowering-tree:blossom-left"
+    },
+    {
+      "id": "left-tree",
+      "world": [
+        -2.341216763738889,
+        1.0277523350386164,
+        -11.131059526575038
+      ],
+      "in_scene": true,
+      "parent": "left-tree:trunk"
+    }
+  ],
+  "checked_at": "2026-12-11T08:33:20.951028+00:00"
+}
