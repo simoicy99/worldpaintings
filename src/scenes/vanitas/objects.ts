@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import type { AtelierContext } from '../../atelier';
-import { atDepth, onPlane } from './camera';
+import { atDepth, onPlane, toSource } from './camera';
 import { MASK_ID, mesh, type Paint } from './paint';
 import { alignY, box, lathe, sheet, tube } from './shapes';
 import { skullGeometry, SKULL_LOCAL, teethTips } from './skull';
@@ -309,6 +309,18 @@ function buildQuill(paint: Paint, parent: THREE.Group): { group: THREE.Group; va
   // vane: from 0.36 of the length to the tip, wider on the lower side, gently cupped
   const L = curve.getLength();
   const t0 = 0.36;
+  // the painted vane's lower (painter-side) edge, source px by x; the sheet's lower edge is the
+  // painter's ray through that edge, at the height of the rachis
+  const LOWER: [number, number][] = [[600, 938], [700, 915], [750, 903], [800, 885], [850, 868], [900, 850], [950, 830], [1000, 810], [1050, 788], [1100, 762], [1135, 737]];
+  const lowerY = (x: number): number => {
+    for (let i = 1; i < LOWER.length; i++)
+      if (x <= LOWER[i][0] || i === LOWER.length - 1) {
+        const [x0, y0] = LOWER[i - 1];
+        const [x1, y1] = LOWER[i];
+        return y0 + ((y1 - y0) * (Math.min(Math.max(x, x0), x1) - x0)) / (x1 - x0);
+      }
+    return LOWER[LOWER.length - 1][1];
+  };
   const vaneGeo = sheet(
     (s, w) => {
       const u = t0 + (1 - t0) * s;
@@ -321,6 +333,11 @@ function buildQuill(paint: Paint, parent: THREE.Group): { group: THREE.Group; va
       const prof = Math.sin(Math.min(1, s * 1.25) * Math.PI * 0.5) * Math.pow(1 - s, 0.35);
       const width = (across < 0 ? 0.085 : 0.06) * prof;
       const p = c.clone().addScaledVector(side, across * width);
+      if (across < 0) {
+        const px = toSource(c);
+        if (px) p.copy(c).lerp(onPlane(px[0], lowerY(px[0]), c.y), -across);
+        return p;
+      }
       p.y += 0.085 * Math.sin(50 * DEG) * prof + 0.02 * across * across * prof + 0.004;
       return p;
     },
