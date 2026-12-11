@@ -5,7 +5,7 @@ import { buildParty, fitInside, rayOnto } from './party';
 import { jug } from './people';
 import { bounded, EYE, inWheat, FOV, height, HORIZON, PITCH, SPIRE_DEPTH } from './terrain';
 import * as T from './traces';
-import { buildCrownSky, buildSky } from './sky';
+import { buildSky } from './sky';
 import { buildPear } from './tree';
 import { addMesh, distPolyline, loft, makeSampler, merge, paintOf, paintToward, tone, type P2, type Ring } from './util';
 import { buildField, buildStubble, buildSwaths, paintedShock } from './wheat';
@@ -183,8 +183,10 @@ function build(a: AtelierContext): void {
   buildLeft(a, field.edge);
   buildRight(a);
   const back = buildBack(a);
+  // the scene's own closed sky dome stands outside the canvas and keeps its summer sky right
+  // across the frame (sky.ts); it carries the sky behind the pear's crown too, so the crown's
+  // erased gaps never show the shell's smeared plate and no separate panel seams against it
   buildSky(a, { fov: FOV, pitch: PITCH });
-  buildCrownSky(a, T.CROWN, 0.33);
   log.push(`gate ${fmt(back.gate)}`);
   // swaths in the strip under the canvas, between the painter and the meal
   buildSwaths(a, [

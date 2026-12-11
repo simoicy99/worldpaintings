@@ -146,14 +146,24 @@ export function buildSky(a: AtelierContext, cam: { fov: number; pitch: number })
           // ripe fields in it, all under a summer haze that thickens toward the skyline
           float patchy = fbm(vec3(az * 14.0, e * 60.0, 2.0));
           vec3 land = mix(uValley, col, 0.35) * (0.85 + 0.3 * patchy);
-          col = mix(land, uHaze, 0.25 + 0.7 * smoothstep(-0.12, 0.0, e));
+          // a silvery haze that thickens toward the skyline and settles into the sky itself at
+          // the horizon, so the far country meets the sky as haze, not a bright seam
+          float h = smoothstep(-0.14, 0.0, e);
+          vec3 hz = mix(uHaze, col, h);
+          col = mix(land, hz, 0.25 + 0.72 * h);
         }
-        // over the canvas, as the painter sees it, the shell's plate stands
+        // over the canvas, as the painter sees it, the shell's plate stands for the land;
+        // the dome keeps its own summer sky right across the frame, so no straight edge
+        // cuts the skyline where the canvas meets the open country around it
         vec3 q = painterUV(d);
         float alpha = 1.0;
         if (q.z > 0.5) {
           float m = min(min(q.x, 1.0 - q.x), min(q.y, 1.0 - q.y));
-          alpha = 1.0 - smoothstep(-0.012, 0.004, m);
+          float window = 1.0 - smoothstep(-0.012, 0.004, m);
+          // reveal the painted fields, village and foreground only well below the skyline;
+          // the dome's own hazed country carries the pale skyline band, in frame and out, as one
+          float land = smoothstep(-0.005, -0.05, e);
+          alpha = 1.0 - window * land;
         }
         // once the visitor has left the painter's place the dome closes over the canvas too,
         // so the shell's plate (with its erased, smeared crown) never stands as a far wall
