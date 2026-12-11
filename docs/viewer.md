@@ -19,7 +19,7 @@ Three.js + TypeScript + Vite. `npm run dev` · `npm run typecheck` · `npm run b
 | URL | Shows |
 | --- | --- |
 | `./` | Gallery |
-| `?world=<id>` (any catalogue id: `paris`, `bedroom`, `vermeer`, `hiroshige`, `giverny` and every id in `src/catalog-additions.json`) | That world, full window. A work whose scene is not in the build is not listed in the gallery, but its direct link still opens its original full window with the status *This world is not open yet. Its original is here to look at.* (no Reset/Compare; **View the original** and **Gallery** work) |
+| `?world=<id>` (any catalogue id: the five core ids `paris`, `bedroom`, `vermeer`, `hiroshige`, `giverny` and every id in `src/catalog-additions.json`, 25 in total) | That world, full window. A work whose scene is not in the build is not listed in the gallery, but its direct link still opens its original full window with the status *This world is not open yet. Its original is here to look at.* (no Reset/Compare; **View the original** and **Gallery** work) |
 | `?world=Paris` (other case, stray spaces) | That world; the address is rewritten to the exact id |
 | `#paris` (legacy) | Paris; the address is rewritten to `?world=paris` |
 | `?review=1` | Paris in review mode (backwards compatible) |
@@ -163,7 +163,7 @@ Routes must use real input (keyboard, mouse, or touch via CDP `Input.dispatchTou
 
 ## Collection and search
 
-`src/catalog.ts` holds the five core worlds, then every valid row of `src/catalog-additions.json` in file order, then one external entry. Each work has a title, aliases, artist, date, museum, object and accession numbers, a medium, a credit line, a museum link, a one-sentence description, the fitted source size and a note on what is imagined (core worlds may also have an uncropped sheet and further links).
+`src/catalog.ts` holds the five core worlds (Paris, Bedroom, Vermeer, Hiroshige, Giverny), then every valid row of `src/catalog-additions.json` in file order, then one external entry. The intended release has 25 worlds: 5 core and 20 additions, which is 24 paintings and the Hiroshige woodblock print. Each work has a title, aliases, artist, date, museum, object and accession numbers, a medium, a credit line, a museum link, a one-sentence description, the fitted source size and a note on what is imagined (core worlds may also have an uncropped sheet and further links).
 
 **Additions.** `src/catalog-additions.json` is data supplied by the coordinator from official museum metadata: `{id, title, aliases, artist, date, museum, museumIds, keywords, description, medium, credit, href, size, note}[]`. Do not edit its rows here. Each row is validated at load: `id` must be a lower-case slug not already taken, and the strings, string lists, an `https` `href` and an integer `[width, height]` `size` must be present (`aliases`, `museumIds` and `keywords` may be missing and default to empty; a missing `note` gets the standard one). A bad row is left out with a console error naming the row and the problem; the rest of the gallery is unaffected. An empty `[]` is valid. Art for an addition goes in `public/art/<id>/original.jpg` (the fitted image whose pixel size is `size`) and `thumb.webp`.
 
@@ -180,5 +180,24 @@ The gallery lists the playable worlds (catalogue works with a scene in this buil
 - **Cards.** Image and caption are one link (one tap target on phones). The caption is the title (serif), artist and date, and the one-line description. Museum and credit line are in the original dialog.
 - **Loading.** The first three cards load eagerly (the first two at high priority) and the rest lazily, from `thumb.webp` (680–820 px). The original replaces a thumbnail only when the card is drawn at under 1.25 image pixels per CSS pixel, and is the fallback when a thumbnail is missing.
 - **Finding a work.** **Search** filters as you type; it ignores case and diacritics, and every word must match the title, aliases, artist, date, museum, object or accession number, or keywords (`ohashi`, `hiroshige`, `JP3174`, `1889`, `nga`, `met`, `monet giverny`). **Artist** is a native select of the artists on the list (alphabetical, with a count where there is more than one; hidden if there is only one). Both apply together. The live status reads `<shown> of <total>`; with nothing left, one line says what did not match and **Show every work** clears both. Esc in the search box clears it.
-- *The Starry Night* (Vincent van Gogh, 1889, MoMA) is listed under **Elsewhere**. It is credited as a world made and hosted by Rockeymen, and it opens https://painting3d.rockeymen.xyz/starry-night/?lang=en in a new tab. It has no thumbnail. It answers the search and the artist filter like any work.
+- *The Starry Night* (Vincent van Gogh, 1889, MoMA) is listed under **Elsewhere** as the external benchmark, counted separately from the 25 worlds. The live site informed the gallery presentation, parallax, movement, controls and reset; each original scene is compared to its own museum painting. It is credited as a world made and hosted by Rockeymen, and it opens https://painting3d.rockeymen.xyz/starry-night/?lang=en in a new tab. It has no thumbnail. It answers the search and the artist filter like any work.
 - **Footer.** The colophon links *Sources and recorded walks* to the public review index, https://simoicy99.github.io/worldpaintings/review/ (published by the release tool).
+
+## Adding a scene
+
+A new work needs data, art, references and a scene module. Nothing in `src/main.ts`, `src/viewer.ts` or the gallery changes.
+
+1. **Catalogue row.** The coordinator adds a metadata row with a new `id` to `src/catalog-additions.json` (fields above). The `id` is a lower-case slug. Without the row, a scene is not in the catalogue and the gallery does not list it.
+2. **Art.** `public/art/<id>/original.jpg` (its pixel size equals the row's `size`) and `thumb.webp` (the gallery thumbnail).
+3. **References.** In `references/<id>/`: `source.json` (museum record, image URL, checksum, crop, rights), `anchors.json` (five individually measured anchors), `layout.json` (bounds, painter, features and two routes, see `tools/README.md`), the three direction studies in `concepts/` with `prompts.json`, and `frozen-brief.md`.
+4. **Scene.** `src/scenes/<id>/index.ts` exports the scene factory `createWorld(scene)`. The glob in `src/world.ts` picks it up at build time. Its landmark names must include each anchor id in `anchors.json`, because the capture run checks that.
+5. **Plan and capture.** `python3 tools/atelier_plan.py <id>` writes `tools/capture/<id>.json` and the overhead map. Build, then run `tools/capture/capture.py <id>`, inspect the output, write `evidence/<id>/manifest.json` and validate with `--require-passed`.
+6. **Release checks.** The list of worlds in the README commands comes from the catalogue, so the new work is covered. Raise the `25` guards (README and `publish_review.py --expect`) to the new total.
+
+## Testing the viewer
+
+- **Keyboard.** Real key presses through the browser. Space jumps once per press from the ground.
+- **Touch.** The capture tool sends touch events through the Chrome DevTools protocol (`Input.dispatchTouchEvent`) to the pad, the stage and `#jump`. This is Chrome touch emulation on a desktop (390 × 844 CSS px, device pixel ratio 3). It is **not a physical device**, and public WebKit iPhone emulation is likewise not one. Performance on physical phones has not been measured. Each phone file is named `mobile-emulated-*`, and `capture.json` records `emulated: true` and `real_device: false`. The review index says the same. Only a recording made on a physical phone would be labelled a real device.
+- **Review mode.** `?review=1` exposes `window.__paintingReview` so a run can read the pose, check anchors and look in fixed directions. Walks use real input only.
+- **Suites without a browser.** `python3 tools/test_capture.py`, `test_capture_steps.py`, `test_capture_atelier.py`, `test_validate.py`, `test_publish_review.py` and the vendored `test_world_evidence.py`. The README lists the full loop over all 25 worlds.
+- **Public site.** The viewer is published on GitHub Pages at https://simoicy99.github.io/worldpaintings/, with the review index at `/review/`. Capture tools accept `--url` to run against it.

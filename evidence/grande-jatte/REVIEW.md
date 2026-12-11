@@ -6,8 +6,8 @@ Seurat’s islanders stand in strips of sun and cool shade beside the Seine. Fro
 
 ## Two recorded walks
 
-- Walk 1 (0.30–11.09 s of the walk video). At the central tree a branching trunk cuts across the little figures and the river. The opposite bank stays below their heads, with open sky visible through the crown. The endpoint was 8.77 m from the start, 0.04 m inside its target region. [Play this walk](https://simoicy99.github.io/worldpaintings/review/grande-jatte/walks.mp4#t=0.30,11.09) · [Endpoint](capture/route-1-central-tree.jpg).
-- Walk 2 (11.09–20.45 s of the walk video). From the planks I could see along the water to the seated groups and the standing couple. The foreground trunk moved clear of the woman and her parasol. The endpoint was 5.92 m from the start, 0.15 m inside its target region. [Play this walk](https://simoicy99.github.io/worldpaintings/review/grande-jatte/walks.mp4#t=11.09,20.45) · [Endpoint](capture/route-2-jetty.jpg).
+- Walk 1 (0.30–11.09 s of the walk video). At the central tree a branching trunk cuts across the little figures and the river. The opposite bank stays below their heads, with open sky visible through the crown. The endpoint was 8.77 m from the start, 0.04 m from the centre of its target region. [Play this walk](https://simoicy99.github.io/worldpaintings/review/grande-jatte/walks.mp4#t=0.30,11.09) · [Endpoint](capture/route-1-central-tree.jpg).
+- Walk 2 (11.09–20.45 s of the walk video). From the planks I could see along the water to the seated groups and the standing couple. The foreground trunk moved clear of the woman and her parasol. The endpoint was 5.92 m from the start, 0.15 m from the centre of its target region. [Play this walk](https://simoicy99.github.io/worldpaintings/review/grande-jatte/walks.mp4#t=11.09,20.45) · [Endpoint](capture/route-2-jetty.jpg).
 
 Both walks come from one continuous recording that starts at 4.67 s; the times above already subtract that start. Each walk begins at reset and uses the public keyboard and look controls. [Watch both walks](https://simoicy99.github.io/worldpaintings/review/grande-jatte/walks.mp4).
 

@@ -6,8 +6,8 @@ Rousseau’s lion crouches low beneath a wall of dark foliage. Two narrow paths 
 
 ## Two recorded walks
 
-- Walk 1 (0.30–5.97 s of the walk video). The first approach brings the lion’s face and forepaws into view through stems. The nearer leaves slide past its muzzle while the head and darker mane remain together. The endpoint was 5.02 m from the start, 0.08 m inside its target region. [Play this walk](https://simoicy99.github.io/worldpaintings/review/lion-repast/walks.mp4#t=0.30,5.97) · [Endpoint](capture/route-1.jpg).
-- Walk 2 (5.97–14.47 s of the walk video). The second route approaches across the animal’s flank. The recumbent body, mane and feeding head overlap the near foliage differently here. The endpoint was 6.06 m from the start, 0.15 m inside its target region. [Play this walk](https://simoicy99.github.io/worldpaintings/review/lion-repast/walks.mp4#t=5.97,14.47) · [Endpoint](capture/route-2.jpg).
+- Walk 1 (0.30–5.97 s of the walk video). The first approach brings the lion’s face and forepaws into view through stems. The nearer leaves slide past its muzzle while the head and darker mane remain together. The endpoint was 5.02 m from the start, 0.08 m from the centre of its target region. [Play this walk](https://simoicy99.github.io/worldpaintings/review/lion-repast/walks.mp4#t=0.30,5.97) · [Endpoint](capture/route-1.jpg).
+- Walk 2 (5.97–14.47 s of the walk video). The second route approaches across the animal’s flank. The recumbent body, mane and feeding head overlap the near foliage differently here. The endpoint was 6.06 m from the start, 0.15 m from the centre of its target region. [Play this walk](https://simoicy99.github.io/worldpaintings/review/lion-repast/walks.mp4#t=5.97,14.47) · [Endpoint](capture/route-2.jpg).
 
 Both walks come from one continuous recording that starts at 3.23 s; the times above already subtract that start. Each walk begins at reset and uses the public keyboard and look controls. [Watch both walks](https://simoicy99.github.io/worldpaintings/review/lion-repast/walks.mp4).
 

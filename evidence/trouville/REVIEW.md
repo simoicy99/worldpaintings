@@ -6,8 +6,8 @@ The tall marker, horse and bathing machine stand against a long grey-green stran
 
 ## Two recorded walks
 
-- Walk 1 (0.30–15.27 s of the walk video). The horse, its rider and the cabin separate as I walk up. At the endpoint the horse’s head and legs stand clear of the two cabin wheels. The endpoint was 12.33 m from the start, 0.06 m inside its target region. [Play this walk](https://simoicy99.github.io/worldpaintings/review/trouville/walks.mp4#t=0.30,15.27) · [Endpoint](capture/route-1.jpg).
-- Walk 2 (15.27–32.46 s of the walk video). I climbed the timber steps and turned back from behind the rail. The wet strand, horse and other beachgoers now lie below me, with sand and footsteps in the foreground. The endpoint was 14.34 m from the start, 0.14 m inside its target region. [Play this walk](https://simoicy99.github.io/worldpaintings/review/trouville/walks.mp4#t=15.27,32.46) · [Endpoint](capture/route-2.jpg).
+- Walk 1 (0.30–15.27 s of the walk video). The horse, its rider and the cabin separate as I walk up. At the endpoint the horse’s head and legs stand clear of the two cabin wheels. The endpoint was 12.33 m from the start, 0.06 m from the centre of its target region. [Play this walk](https://simoicy99.github.io/worldpaintings/review/trouville/walks.mp4#t=0.30,15.27) · [Endpoint](capture/route-1.jpg).
+- Walk 2 (15.27–32.46 s of the walk video). I climbed the timber steps and turned back from behind the rail. The wet strand, horse and other beachgoers now lie below me, with sand and footsteps in the foreground. The endpoint was 14.34 m from the start, 0.14 m from the centre of its target region. [Play this walk](https://simoicy99.github.io/worldpaintings/review/trouville/walks.mp4#t=15.27,32.46) · [Endpoint](capture/route-2.jpg).
 
 Both walks come from one continuous recording that starts at 2.20 s; the times above already subtract that start. Each walk begins at reset and uses the public keyboard and look controls. [Watch both walks](https://simoicy99.github.io/worldpaintings/review/trouville/walks.mp4).
 

@@ -6,8 +6,8 @@ Two friends in dark cloaks look through a twisted oak at the crescent moon. The 
 
 ## Two recorded walks
 
-- Walk 1 (0.30–4.37 s of the walk video). Standing beside the two cloaks brings their caps, shoulders and the space between them forward. The single crescent remains in the valley opening beyond the roots. The endpoint was 3.37 m from the start, 0.04 m inside its target region. [Play this walk](https://simoicy99.github.io/worldpaintings/review/moonwatchers/walks.mp4#t=0.30,4.37) · [Endpoint](capture/route-1.jpg).
-- Walk 2 (4.37–13.42 s of the walk video). I climbed to the oak-side rocks and looked back at the companions beneath the broader trunk. The nearer boulder and branch cross them differently from this position. The endpoint was 7.56 m from the start, 0.06 m inside its target region. [Play this walk](https://simoicy99.github.io/worldpaintings/review/moonwatchers/walks.mp4#t=4.37,13.42) · [Endpoint](capture/route-2.jpg).
+- Walk 1 (0.30–4.37 s of the walk video). Standing beside the two cloaks brings their caps, shoulders and the space between them forward. The single crescent remains in the valley opening beyond the roots. The endpoint was 3.37 m from the start, 0.04 m from the centre of its target region. [Play this walk](https://simoicy99.github.io/worldpaintings/review/moonwatchers/walks.mp4#t=0.30,4.37) · [Endpoint](capture/route-1.jpg).
+- Walk 2 (4.37–13.42 s of the walk video). I climbed to the oak-side rocks and looked back at the companions beneath the broader trunk. The nearer boulder and branch cross them differently from this position. The endpoint was 7.56 m from the start, 0.06 m from the centre of its target region. [Play this walk](https://simoicy99.github.io/worldpaintings/review/moonwatchers/walks.mp4#t=4.37,13.42) · [Endpoint](capture/route-2.jpg).
 
 Both walks come from one continuous recording that starts at 2.75 s; the times above already subtract that start. Each walk begins at reset and uses the public keyboard and look controls. [Watch both walks](https://simoicy99.github.io/worldpaintings/review/moonwatchers/walks.mp4).
 

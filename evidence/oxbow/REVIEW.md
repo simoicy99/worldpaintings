@@ -6,8 +6,8 @@ From Mount Holyoke the river turns through golden fields beyond Cole’s storm-d
 
 ## Two recorded walks
 
-- Walk 1 (0.30–11.73 s of the walk video). Near the blasted trunk, looking up shows the hooked crown, splintered branch ends and broken limbs against the storm cloud. The endpoint was 10.32 m from the start, 0.14 m inside its target region. [Play this walk](https://simoicy99.github.io/worldpaintings/review/oxbow/walks.mp4#t=0.30,11.73) · [Endpoint](capture/route-1.jpg).
-- Walk 2 (11.73–24.96 s of the walk video). I followed the stone steps to the higher clearing. The nearest treads, ferns and branches frame the full river bend when looking back. The endpoint was 13.22 m from the start, 0.14 m inside its target region. [Play this walk](https://simoicy99.github.io/worldpaintings/review/oxbow/walks.mp4#t=11.73,24.96) · [Endpoint](capture/route-2.jpg).
+- Walk 1 (0.30–11.73 s of the walk video). Near the blasted trunk, looking up shows the hooked crown, splintered branch ends and broken limbs against the storm cloud. The endpoint was 10.32 m from the start, 0.14 m from the centre of its target region. [Play this walk](https://simoicy99.github.io/worldpaintings/review/oxbow/walks.mp4#t=0.30,11.73) · [Endpoint](capture/route-1.jpg).
+- Walk 2 (11.73–24.96 s of the walk video). I followed the stone steps to the higher clearing. The nearest treads, ferns and branches frame the full river bend when looking back. The endpoint was 13.22 m from the start, 0.14 m from the centre of its target region. [Play this walk](https://simoicy99.github.io/worldpaintings/review/oxbow/walks.mp4#t=11.73,24.96) · [Endpoint](capture/route-2.jpg).
 
 Both walks come from one continuous recording that starts at 3.96 s; the times above already subtract that start. Each walk begins at reset and uses the public keyboard and look controls. [Watch both walks](https://simoicy99.github.io/worldpaintings/review/oxbow/walks.mp4).
 

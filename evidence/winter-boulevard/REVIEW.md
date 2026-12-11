@@ -6,8 +6,8 @@ Pissarro’s boulevard opens from a fourth-floor hotel. One walk follows the iro
 
 ## Two recorded walks
 
-- Walk 1 (0.30–11.91 s of the walk video). I walked around the corner overlooking the café. A bright street lamp and the nearest bare branches moved in front of the horse traffic and separate stone façades below. The endpoint was 9.45 m from the start, 0.12 m inside its target region. [Play this walk](https://simoicy99.github.io/worldpaintings/review/winter-boulevard/walks.mp4#t=0.30,11.91) · [Endpoint](capture/route-1.jpg).
-- Walk 2 (11.91–22.49 s of the walk video). I walked back through the salon to the other opening. The window jambs and the shorter iron rail frame the passing carriages and pedestrians from a second position. The endpoint was 4.17 m from the start, 0.09 m inside its target region. [Play this walk](https://simoicy99.github.io/worldpaintings/review/winter-boulevard/walks.mp4#t=11.91,22.49) · [Endpoint](capture/route-2.jpg).
+- Walk 1 (0.30–11.91 s of the walk video). I walked around the corner overlooking the café. A bright street lamp and the nearest bare branches moved in front of the horse traffic and separate stone façades below. The endpoint was 9.45 m from the start, 0.12 m from the centre of its target region. [Play this walk](https://simoicy99.github.io/worldpaintings/review/winter-boulevard/walks.mp4#t=0.30,11.91) · [Endpoint](capture/route-1.jpg).
+- Walk 2 (11.91–22.49 s of the walk video). I walked back through the salon to the other opening. The window jambs and the shorter iron rail frame the passing carriages and pedestrians from a second position. The endpoint was 4.17 m from the start, 0.09 m from the centre of its target region. [Play this walk](https://simoicy99.github.io/worldpaintings/review/winter-boulevard/walks.mp4#t=11.91,22.49) · [Endpoint](capture/route-2.jpg).
 
 Both walks come from one continuous recording that starts at 1.91 s; the times above already subtract that start. Each walk begins at reset and uses the public keyboard and look controls. [Watch both walks](https://simoicy99.github.io/worldpaintings/review/winter-boulevard/walks.mp4).
 

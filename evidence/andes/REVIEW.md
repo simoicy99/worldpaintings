@@ -6,8 +6,8 @@ Church’s snowy Andean peak rises well behind the sunlit valley. One walk appro
 
 ## Two recorded walks
 
-- Walk 1 (0.30–11.82 s of the walk video). Walking forward separates the little cross from the foliage and rocks beyond it. Looking down beside it brings the pool and individual stones into the same view. The endpoint was 19.90 m from the start, 0.15 m inside its target region. [Play this walk](https://simoicy99.github.io/worldpaintings/review/andes/walks.mp4#t=0.30,11.82) · [Endpoint](capture/route-1.jpg).
-- Walk 2 (11.82–21.00 s of the walk video). The stairs and hillside trail lead to a different angle on the cascade. Its white upper lip, plunge and pool separate between the right-hand trees and the foreground bank. The endpoint was 10.19 m from the start, 0.12 m inside its target region. [Play this walk](https://simoicy99.github.io/worldpaintings/review/andes/walks.mp4#t=11.82,21.00) · [Endpoint](capture/route-2.jpg).
+- Walk 1 (0.30–11.82 s of the walk video). Walking forward separates the little cross from the foliage and rocks beyond it. Looking down beside it brings the pool and individual stones into the same view. The endpoint was 19.90 m from the start, 0.15 m from the centre of its target region. [Play this walk](https://simoicy99.github.io/worldpaintings/review/andes/walks.mp4#t=0.30,11.82) · [Endpoint](capture/route-1.jpg).
+- Walk 2 (11.82–21.00 s of the walk video). The stairs and hillside trail lead to a different angle on the cascade. Its white upper lip, plunge and pool separate between the right-hand trees and the foreground bank. The endpoint was 10.19 m from the start, 0.12 m from the centre of its target region. [Play this walk](https://simoicy99.github.io/worldpaintings/review/andes/walks.mp4#t=11.82,21.00) · [Endpoint](capture/route-2.jpg).
 
 Both walks come from one continuous recording that starts at 1.69 s; the times above already subtract that start. Each walk begins at reset and uses the public keyboard and look controls. [Watch both walks](https://simoicy99.github.io/worldpaintings/review/andes/walks.mp4).
 

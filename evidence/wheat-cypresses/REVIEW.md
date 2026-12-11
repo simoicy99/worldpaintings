@@ -6,8 +6,8 @@ Van Gogh’s dark cypresses rise above the blue Alpilles and a band of golden wh
 
 ## Two recorded walks
 
-- Walk 1 (0.30–6.99 s of the walk video). From beside the olive I could look into gaps between the silver-green leaf masses. The two dark trunks now interrupt the gold field independently. The endpoint was 7.05 m from the start, 0.09 m inside its target region. [Play this walk](https://simoicy99.github.io/worldpaintings/review/wheat-cypresses/walks.mp4#t=0.30,6.99) · [Endpoint](capture/route-1.jpg).
-- Walk 2 (6.99–21.96 s of the walk video). The rear steps led above the wall to a view across two fields. The dark cypresses stood apart from the blue ridge, with an upright wheat sheaf at the near edge. The endpoint was 12.81 m from the start, 0.11 m inside its target region. [Play this walk](https://simoicy99.github.io/worldpaintings/review/wheat-cypresses/walks.mp4#t=6.99,21.96) · [Endpoint](capture/route-2.jpg).
+- Walk 1 (0.30–6.99 s of the walk video). From beside the olive I could look into gaps between the silver-green leaf masses. The two dark trunks now interrupt the gold field independently. The endpoint was 7.05 m from the start, 0.09 m from the centre of its target region. [Play this walk](https://simoicy99.github.io/worldpaintings/review/wheat-cypresses/walks.mp4#t=0.30,6.99) · [Endpoint](capture/route-1.jpg).
+- Walk 2 (6.99–21.96 s of the walk video). The rear steps led above the wall to a view across two fields. The dark cypresses stood apart from the blue ridge, with an upright wheat sheaf at the near edge. The endpoint was 12.81 m from the start, 0.11 m from the centre of its target region. [Play this walk](https://simoicy99.github.io/worldpaintings/review/wheat-cypresses/walks.mp4#t=6.99,21.96) · [Endpoint](capture/route-2.jpg).
 
 Both walks come from one continuous recording that starts at 1.96 s; the times above already subtract that start. Each walk begins at reset and uses the public keyboard and look controls. [Watch both walks](https://simoicy99.github.io/worldpaintings/review/wheat-cypresses/walks.mp4).
 

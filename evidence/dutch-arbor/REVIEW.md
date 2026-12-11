@@ -6,8 +6,8 @@ The woman in a red fur-trimmed jacket stands between the visitor and a table lai
 
 ## Two recorded walks
 
-- Walk 1 (0.30–8.30 s of the walk video). The first walk ends at the threshold. The woman’s red sleeve and pale cuffs stand apart from the cards and bowls on the dark tabletop and the man holding his pipe. The endpoint was 3.02 m from the start, 0.07 m inside its target region. [Play this walk](https://simoicy99.github.io/worldpaintings/review/dutch-arbor/walks.mp4#t=0.30,8.30) · [Endpoint](capture/route-1-threshold.jpg).
-- Walk 2 (8.30–17.87 s of the walk video). The second walk goes beyond the party. Turning back shows the modelled bonnet, shoulders, cream fur hem and skirt from behind, in front of the sunny opening between the pillars. The endpoint was 6.75 m from the start, 0.08 m inside its target region. [Play this walk](https://simoicy99.github.io/worldpaintings/review/dutch-arbor/walks.mp4#t=8.30,17.87) · [Endpoint](capture/route-2-green-walk.jpg).
+- Walk 1 (0.30–8.30 s of the walk video). The first walk ends at the threshold. The woman’s red sleeve and pale cuffs stand apart from the cards and bowls on the dark tabletop and the man holding his pipe. The endpoint was 3.02 m from the start, 0.07 m from the centre of its target region. [Play this walk](https://simoicy99.github.io/worldpaintings/review/dutch-arbor/walks.mp4#t=0.30,8.30) · [Endpoint](capture/route-1-threshold.jpg).
+- Walk 2 (8.30–17.87 s of the walk video). The second walk goes beyond the party. Turning back shows the modelled bonnet, shoulders, cream fur hem and skirt from behind, in front of the sunny opening between the pillars. The endpoint was 6.75 m from the start, 0.08 m from the centre of its target region. [Play this walk](https://simoicy99.github.io/worldpaintings/review/dutch-arbor/walks.mp4#t=8.30,17.87) · [Endpoint](capture/route-2-green-walk.jpg).
 
 Both walks come from one continuous recording that starts at 1.91 s; the times above already subtract that start. Each walk begins at reset and uses the public keyboard and look controls. [Watch both walks](https://simoicy99.github.io/worldpaintings/review/dutch-arbor/walks.mp4).
 

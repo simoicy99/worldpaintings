@@ -6,8 +6,8 @@ Bonheur’s calves gather in front of their mother and a long wooden pole. You c
 
 ## Two recorded walks
 
-- Walk 1 (0.30–5.57 s of the walk video). From near the first group the tawny, dark and reclining calves separate into individual animals. Their heads, legs and the wooden rail overlap differently from the museum view. The endpoint was 2.78 m from the start, 0.08 m inside its target region. [Play this walk](https://simoicy99.github.io/worldpaintings/review/calves/walks.mp4#t=0.30,5.57) · [Endpoint](capture/route-1-among-the-calves.jpg).
-- Walk 2 (5.57–15.76 s of the walk video). Circling the boulder brings the mother cow’s flank, belly, hind legs and tail into view. The calves stand beyond her shoulder, with the fence and distant pasture behind. The endpoint was 11.37 m from the start, 0.13 m inside its target region. [Play this walk](https://simoicy99.github.io/worldpaintings/review/calves/walks.mp4#t=5.57,15.76) · [Endpoint](capture/route-2-behind-the-mother.jpg).
+- Walk 1 (0.30–5.57 s of the walk video). From near the first group the tawny, dark and reclining calves separate into individual animals. Their heads, legs and the wooden rail overlap differently from the museum view. The endpoint was 2.78 m from the start, 0.08 m from the centre of its target region. [Play this walk](https://simoicy99.github.io/worldpaintings/review/calves/walks.mp4#t=0.30,5.57) · [Endpoint](capture/route-1-among-the-calves.jpg).
+- Walk 2 (5.57–15.76 s of the walk video). Circling the boulder brings the mother cow’s flank, belly, hind legs and tail into view. The calves stand beyond her shoulder, with the fence and distant pasture behind. The endpoint was 11.37 m from the start, 0.13 m from the centre of its target region. [Play this walk](https://simoicy99.github.io/worldpaintings/review/calves/walks.mp4#t=5.57,15.76) · [Endpoint](capture/route-2-behind-the-mother.jpg).
 
 Both walks come from one continuous recording that starts at 2.60 s; the times above already subtract that start. Each walk begins at reset and uses the public keyboard and look controls. [Watch both walks](https://simoicy99.github.io/worldpaintings/review/calves/walks.mp4).
 

@@ -6,8 +6,8 @@ Canaletto’s bell tower rises above the Venetian campo. The long walk crosses t
 
 ## Two recorded walks
 
-- Walk 1 (0.30–15.01 s of the walk video). Crossing the campo brought the circular stone well, its rim, a standing figure and a receding side street into separate planes. The large tower continues above and beyond the well. The endpoint was 30.83 m from the start, 0.11 m inside its target region. [Play this walk](https://simoicy99.github.io/worldpaintings/review/campo-angelo/walks.mp4#t=0.30,15.01) · [Endpoint](capture/route-1.jpg).
-- Walk 2 (15.01–26.53 s of the walk video). I climbed to the side gallery and looked back across the roofline toward the campanile. The extended façades now ran down the left and the people in the square were below me. The endpoint was 15.36 m from the start, 0.13 m inside its target region. [Play this walk](https://simoicy99.github.io/worldpaintings/review/campo-angelo/walks.mp4#t=15.01,26.53) · [Endpoint](capture/route-2.jpg).
+- Walk 1 (0.30–15.01 s of the walk video). Crossing the campo brought the circular stone well, its rim, a standing figure and a receding side street into separate planes. The large tower continues above and beyond the well. The endpoint was 30.83 m from the start, 0.11 m from the centre of its target region. [Play this walk](https://simoicy99.github.io/worldpaintings/review/campo-angelo/walks.mp4#t=0.30,15.01) · [Endpoint](capture/route-1.jpg).
+- Walk 2 (15.01–26.53 s of the walk video). I climbed to the side gallery and looked back across the roofline toward the campanile. The extended façades now ran down the left and the people in the square were below me. The endpoint was 15.36 m from the start, 0.13 m from the centre of its target region. [Play this walk](https://simoicy99.github.io/worldpaintings/review/campo-angelo/walks.mp4#t=15.01,26.53) · [Endpoint](capture/route-2.jpg).
 
 Both walks come from one continuous recording that starts at 1.12 s; the times above already subtract that start. Each walk begins at reset and uses the public keyboard and look controls. [Watch both walks](https://simoicy99.github.io/worldpaintings/review/campo-angelo/walks.mp4).
 

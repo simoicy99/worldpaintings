@@ -6,8 +6,8 @@ Morisot’s sitter knits between the green rose bed and a spare rush chair. Walk
 
 ## Two recorded walks
 
-- Walk 1 (0.30–6.68 s of the walk video). At the empty chair the rails, turned spindles, woven seat and cross stretchers separate. The woman’s skirt and shoes remain just to its left. The endpoint was 2.14 m from the start, 0.04 m inside its target region. [Play this walk](https://simoicy99.github.io/worldpaintings/review/knitting/walks.mp4#t=0.30,6.68) · [Endpoint](capture/route-1.jpg).
-- Walk 2 (6.68–15.44 s of the walk video). I followed the gravel between the lawns to the back bench, turned and saw both chairs well away across the path. The sitter stays beside the roses while the trees and garden borders stretch behind her. The endpoint was 7.88 m from the start, 0.06 m inside its target region. [Play this walk](https://simoicy99.github.io/worldpaintings/review/knitting/walks.mp4#t=6.68,15.44) · [Endpoint](capture/route-2.jpg).
+- Walk 1 (0.30–6.68 s of the walk video). At the empty chair the rails, turned spindles, woven seat and cross stretchers separate. The woman’s skirt and shoes remain just to its left. The endpoint was 2.14 m from the start, 0.04 m from the centre of its target region. [Play this walk](https://simoicy99.github.io/worldpaintings/review/knitting/walks.mp4#t=0.30,6.68) · [Endpoint](capture/route-1.jpg).
+- Walk 2 (6.68–15.44 s of the walk video). I followed the gravel between the lawns to the back bench, turned and saw both chairs well away across the path. The sitter stays beside the roses while the trees and garden borders stretch behind her. The endpoint was 7.88 m from the start, 0.06 m from the centre of its target region. [Play this walk](https://simoicy99.github.io/worldpaintings/review/knitting/walks.mp4#t=6.68,15.44) · [Endpoint](capture/route-2.jpg).
 
 Both walks come from one continuous recording that starts at 2.27 s; the times above already subtract that start. Each walk begins at reset and uses the public keyboard and look controls. [Watch both walks](https://simoicy99.github.io/worldpaintings/review/knitting/walks.mp4).
 
