@@ -1,0 +1,177 @@
+{
+  "_generated_by": "tools/atelier_plan.py",
+  "_about": "Generated from references/dutch-arbor/layout.json. Routes use walk_to and face_toward: closed-loop real keyboard and pointer input, never a teleport. Run with --size native for the painting's own pixel size. Mobile pad vectors are aimed at the artist-marked first waypoint and are unverified until the capture run reads the camera. ",
+  "world": "dutch-arbor",
+  "original": "public/art/dutch-arbor/original.jpg",
+  "anchors": "references/dutch-arbor/anchors.json",
+  "sky_mode": "outdoor",
+  "comparison_title": "A Woman and Two Men in an Arbor",
+  "settle_ms": 700,
+  "limits": {
+    "max_route_seconds": 40,
+    "max_walk_video_seconds": 80,
+    "max_mobile_video_seconds": 40,
+    "obstruction_ratio": 0.35
+  },
+  "directions": [
+    {
+      "view": "front",
+      "yaw_offset": 0,
+      "pitch": "start"
+    },
+    {
+      "view": "left",
+      "yaw_offset": 90,
+      "pitch": "start"
+    },
+    {
+      "view": "right",
+      "yaw_offset": -90,
+      "pitch": "start"
+    },
+    {
+      "view": "back",
+      "yaw_offset": 180,
+      "pitch": "start"
+    },
+    {
+      "view": "up",
+      "yaw_offset": 0,
+      "pitch": 62
+    },
+    {
+      "view": "zenith",
+      "yaw_offset": 0,
+      "pitch": 84
+    }
+  ],
+  "routes": [
+    {
+      "id": "route-1-threshold",
+      "purpose": "Straight across the lit court to the shadow edge at the mouth of the bower, an arm's length from the jug, the raised glass and the table between the woman and the seated man.",
+      "target": "table",
+      "start_xz": [
+        0,
+        0
+      ],
+      "end_region": {
+        "centre": [
+          0.12,
+          -2.95
+        ],
+        "radius": 0.6
+      },
+      "steps": [
+        {
+          "walk_to": [
+            0.3,
+            -1.5
+          ]
+        },
+        {
+          "walk_to": [
+            0.12,
+            -2.95
+          ]
+        },
+        {
+          "face_toward": [
+            0.1,
+            0.85,
+            -4.3
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "threshold-view"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "route-2-green-walk",
+      "purpose": "Left across the court, through the left gate of the garden fence, past the rose bed and in by the side arch of the vine tunnel, then along the shaded walk to the window in the back of the bower: the party seen from behind against the sunlit court.",
+      "target": "back-window",
+      "start_xz": [
+        0,
+        0
+      ],
+      "end_region": {
+        "centre": [
+          0.17,
+          -6.75
+        ],
+        "radius": 0.6
+      },
+      "steps": [
+        {
+          "walk_to": [
+            -1.9,
+            -2.5
+          ]
+        },
+        {
+          "walk_to": [
+            -2.7,
+            -4.05
+          ]
+        },
+        {
+          "walk_to": [
+            -2.7,
+            -6.75
+          ]
+        },
+        {
+          "walk_to": [
+            0.17,
+            -6.75
+          ]
+        },
+        {
+          "face_toward": [
+            -0.1,
+            1.25,
+            -3.8
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "green-walk-view"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    }
+  ],
+  "mobile": {
+    "viewport": [
+      390,
+      844
+    ],
+    "device_scale_factor": 3,
+    "screenshot_scale": "device",
+    "joystick_vector": [
+      0.167,
+      -0.833
+    ],
+    "joystick_ms": 500,
+    "drag_px": [
+      -140,
+      0
+    ],
+    "drag_ms": 700,
+    "together_vector": [
+      -0.204,
+      -0.825
+    ],
+    "together_ms": 500
+  }
+}

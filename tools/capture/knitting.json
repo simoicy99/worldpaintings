@@ -1,0 +1,171 @@
+{
+  "_generated_by": "tools/atelier_plan.py",
+  "_about": "Generated from references/knitting/layout.json. Routes use walk_to and face_toward: closed-loop real keyboard and pointer input, never a teleport. Run with --size native for the painting's own pixel size. Mobile pad vectors are aimed at the artist-marked first waypoint and are unverified until the capture run reads the camera. ",
+  "world": "knitting",
+  "original": "public/art/knitting/original.jpg",
+  "anchors": "references/knitting/anchors.json",
+  "sky_mode": "outdoor",
+  "comparison_title": "Young Woman Knitting",
+  "settle_ms": 700,
+  "limits": {
+    "max_route_seconds": 40,
+    "max_walk_video_seconds": 80,
+    "max_mobile_video_seconds": 40,
+    "obstruction_ratio": 0.35
+  },
+  "directions": [
+    {
+      "view": "front",
+      "yaw_offset": 0,
+      "pitch": "start"
+    },
+    {
+      "view": "left",
+      "yaw_offset": 90,
+      "pitch": "start"
+    },
+    {
+      "view": "right",
+      "yaw_offset": -90,
+      "pitch": "start"
+    },
+    {
+      "view": "back",
+      "yaw_offset": 180,
+      "pitch": "start"
+    },
+    {
+      "view": "up",
+      "yaw_offset": 0,
+      "pitch": 62
+    },
+    {
+      "view": "zenith",
+      "yaw_offset": 0,
+      "pitch": 84
+    }
+  ],
+  "routes": [
+    {
+      "id": "route-1",
+      "purpose": "Step forward and right across the gravel, then turn in beside the empty rush chair and stand a little over a metre from it: the bamboo-jointed posts, spindles and woven rush seat close to, with the sitter's skirt and shoes just beyond its near post.",
+      "target": "empty-chair",
+      "start_xz": [
+        0,
+        0
+      ],
+      "end_region": {
+        "centre": [
+          1.55,
+          -1.5
+        ],
+        "radius": 0.6
+      },
+      "steps": [
+        {
+          "walk_to": [
+            0.9,
+            -0.6
+          ]
+        },
+        {
+          "walk_to": [
+            1.55,
+            -1.5
+          ]
+        },
+        {
+          "face_toward": [
+            0.66,
+            0.55,
+            -2.3
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "route-1-view"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "route-2",
+      "purpose": "Turn round and walk back down the gravel walk between the two lawn panels to the bench under the south wall, then look back up the garden: the sitter and both chairs from behind, the rose bed and wall on the left, the lawn and the far hedge beyond.",
+      "target": "sitter",
+      "start_xz": [
+        0,
+        0
+      ],
+      "end_region": {
+        "centre": [
+          0.75,
+          7.9
+        ],
+        "radius": 0.6
+      },
+      "steps": [
+        {
+          "walk_to": [
+            0.6,
+            2.5
+          ]
+        },
+        {
+          "walk_to": [
+            0.75,
+            5.5
+          ]
+        },
+        {
+          "walk_to": [
+            0.75,
+            7.9
+          ]
+        },
+        {
+          "face_toward": [
+            -0.05,
+            0.95,
+            -2.2
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "route-2-view"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    }
+  ],
+  "mobile": {
+    "viewport": [
+      390,
+      844
+    ],
+    "device_scale_factor": 3,
+    "screenshot_scale": "device",
+    "joystick_vector": [
+      0.707,
+      -0.471
+    ],
+    "joystick_ms": 500,
+    "drag_px": [
+      -140,
+      0
+    ],
+    "drag_ms": 700,
+    "together_vector": [
+      0.439,
+      -0.727
+    ],
+    "together_ms": 500
+  }
+}
