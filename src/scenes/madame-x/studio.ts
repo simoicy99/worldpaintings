@@ -1,12 +1,15 @@
 import * as THREE from 'three';
 import type { AtelierContext } from '../../atelier';
-import { BENCH, EASEL, ROOM, SCREEN, STOOL, TABORET, WINDOW } from './plan';
+import { BENCH, DOOR, EASEL, ROOM, SCREEN, STOOL, TABORET, WINDOW } from './plan';
 
 const WOOD = '#4d3828';
 const WOOD_DARK = '#2f2219';
 const WOOD_WORN = '#6a5038';
 const IVORY = '#ddd2b8';
-const SKIRT = '#3a2b20';
+const SKIRT = '#46362a';
+const SKIRT_SOFT = '#4f3f31';
+/** where the back skirting starts (x from the axis, m) and how far it takes to arrive */
+const SKIRT_EASE = { from: 1.5, len: 0.9 } as const;
 
 /** inside the painter's frame (seen in the original): nothing of the studio may stand there */
 function inFrame(a: AtelierContext, p: THREE.Vector3): boolean {
@@ -24,9 +27,10 @@ export function buildStudio(a: AtelierContext): void {
   easel(a);
   taboret(a);
   screen(a);
+  door(a);
   // the furniture is lit but casts no shadow: its shadows would fall into the painted floor
   a.scene.traverse((o) => {
-    if (/^madame-x:(skirting|skylight|window|bench|stool|easel|taboret|screen)/.test(o.name)) {
+    if (/^madame-x:(skirting|skylight|window|bench|stool|easel|taboret|screen|door)/.test(o.name)) {
       o.traverse((m) => (m.castShadow = false));
     }
   });
@@ -46,11 +50,33 @@ function skirting(a: AtelierContext): void {
   a.box('skirting-right-cap', [hw - t, h + 0.008, zc], [0.012, 0.016, L], WOOD_WORN, g);
   a.box('skirting-front', [0, h / 2, ROOM.front - t / 2], [2 * hw, h, t], SKIRT, g);
   a.box('skirting-front-cap', [0, h + 0.008, ROOM.front - t], [2 * hw, 0.016, 0.012], WOOD_WORN, g);
-  // the back wall keeps its skirting only in the corners the painter did not see
+  // the back wall keeps its skirting only outside the painter's frame, easing in from nothing so no
+  // dark bar starts abruptly beside the painted wall
+  const t0 = SKIRT_EASE;
   for (const s of [-1, 1]) {
-    const x0 = s * 1.35;
-    const x1 = s * hw;
-    a.box(`skirting-back-${s}`, [(x0 + x1) / 2, h / 2, -ROOM.back + t / 2], [Math.abs(x1 - x0), h, t], SKIRT, g);
+    const xa = s * t0.from;
+    const xb = s * (t0.from + t0.len);
+    const xc = s * hw;
+    const g2 = new THREE.PlaneGeometry(1, 1, 24, 1);
+    const p = g2.getAttribute('position') as THREE.BufferAttribute;
+    const al = new Float32Array(p.count);
+    for (let i = 0; i < p.count; i++) {
+      const u = p.getX(i) + 0.5;
+      p.setXYZ(i, xa + (xc - xa) * u, (p.getY(i) + 0.5) * h, 0);
+      const e = Math.min(1, (u * Math.abs(xc - xa)) / Math.abs(xb - xa));
+      al[i] = e * e * (3 - 2 * e);
+    }
+    g2.setAttribute('aA', new THREE.BufferAttribute(al, 1));
+    const m = new THREE.MeshBasicMaterial({ color: new THREE.Color(SKIRT_SOFT), transparent: true, depthWrite: false });
+    m.onBeforeCompile = (sh) => {
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float aA;\nvarying float vA;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvA = aA;');
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vA;').replace('#include <opaque_fragment>', 'gl_FragColor = vec4(outgoingLight, diffuseColor.a * vA);');
+    };
+    const fade = new THREE.Mesh(g2, m);
+    fade.name = `skirting-back-fade-${s}`;
+    fade.position.z = -ROOM.back + 0.006;
+    fade.renderOrder = 4;
+    g.add(fade);
   }
 }
 
@@ -62,7 +88,7 @@ function floorboards(a: AtelierContext): void {
   const quad = (x0: number, z0: number, x1: number, z1: number, c: number, y: number) => {
     const b = pos.length / 3;
     pos.push(x0, y, z0, x1, y, z0, x1, y, z1, x0, y, z1);
-    for (let k = 0; k < 4; k++) col.push(c, c * 0.92, c * 0.85, 1);
+    for (let k = 0; k < 4; k++) col.push(c, c * 0.84, c * 0.66, 1);
     return b;
   };
   const idx: number[] = [];
@@ -76,11 +102,11 @@ function floorboards(a: AtelierContext): void {
       const z1 = Math.min(ROOM.front, z + seg);
       const ends = [z, (z + z1) / 2, z1].flatMap((zz) => [new THREE.Vector3(x - board, 0, zz), new THREE.Vector3(x + 0.01, 0, zz)]);
       if (!ends.some((p) => inFrame(a, p))) {
-        const b = quad(x - 0.004, z, x + 0.004, z1, 0.18, 0.0015);
+        const b = quad(x - 0.0025, z, x + 0.0025, z1, 0.05, 0.0015);
         idx.push(b, b + 2, b + 1, b, b + 3, b + 2);
         // butt joints every few metres, staggered per board
         if (Math.abs(((z + n * 0.9) % 1.8) - 0.0) < seg * 0.5) {
-          const c = quad(x - board, z - 0.004, x, z + 0.004, 0.2, 0.0016);
+          const c = quad(x - board, z - 0.004, x, z + 0.004, 0.05, 0.0016);
           idx.push(c, c + 2, c + 1, c, c + 3, c + 2);
         }
       }
@@ -92,7 +118,7 @@ function floorboards(a: AtelierContext): void {
   geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 4));
   geo.setIndex(idx);
   geo.computeVertexNormals();
-  const m = new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.55, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+  const m = new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.4, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
   const mesh = new THREE.Mesh(geo, m);
   mesh.name = 'madame-x:floor-seams';
   mesh.renderOrder = 1;
@@ -325,4 +351,26 @@ function screen(a: AtelierContext): void {
   // a dark drape thrown over the middle leaf
   const drape = a.box('screen-drape', [x - leaf * 0.1, H - 0.25, z + 0.05], [0.3, 0.6, 0.06], '#2a2320', g);
   drape.rotation.y = -0.25;
+}
+
+/** a plain panelled door in the right wall: the studio goes on there, off the painter's axis */
+function door(a: AtelierContext): void {
+  const g = a.group('madame-x:door');
+  const x = ROOM.halfWidth;
+  const z = DOOR.z;
+  const w = 0.96;
+  const h = 2.18;
+  const D = '#3c2e23';
+  const face = (name: string, y: number, hh: number, dz: number, ww: number) => a.box(name, [x - 0.03, y, z + dz], [0.02, hh, ww], '#4a392b', g);
+  a.box('door-leaf', [x - 0.022, h / 2, z], [0.03, h, w], '#43342a', g);
+  // casing and a lintel
+  a.box('door-casing-a', [x - 0.03, h / 2, z - w / 2 - 0.05], [0.04, h + 0.06, 0.1], D, g);
+  a.box('door-casing-b', [x - 0.03, h / 2, z + w / 2 + 0.05], [0.04, h + 0.06, 0.1], D, g);
+  a.box('door-lintel', [x - 0.03, h + 0.05, z], [0.045, 0.1, w + 0.2], D, g);
+  // four quiet panels
+  face('door-panel-top-a', 1.7, 0.5, -0.22, 0.3);
+  face('door-panel-top-b', 1.7, 0.5, 0.22, 0.3);
+  face('door-panel-low-a', 0.75, 0.9, -0.22, 0.3);
+  face('door-panel-low-b', 0.75, 0.9, 0.22, 0.3);
+  a.ellipsoid('door-knob', [x - 0.075, 1.0, z + w / 2 - 0.09], [0.028, 0.028, 0.028], '#8a6d45', g);
 }

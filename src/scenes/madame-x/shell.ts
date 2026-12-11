@@ -15,7 +15,7 @@ type UV = readonly [number, number];
  */
 export function buildShell(a: AtelierContext, paint: Painting): void {
   const g = a.group('madame-x:plaster');
-  const wall = paint.material(0, { fill: fillIndex('wall'), shade: [0.78, 0.32, 1.0], tile: 2.2, detail: 0.9 });
+  const wall = paint.material(0, { fill: fillIndex('wall'), shade: [0.7, 0.3, 0.95], tile: 2.2, detail: 0.9 });
   const ceil = paint.material(0, { fill: fillIndex('wall'), shade: [0.62, 0.1, 0.7], tile: 2.6, detail: 0.6, side: THREE.DoubleSide });
   const hw = ROOM.halfWidth - 0.004;
   const H = ROOM.ceiling;
@@ -64,14 +64,95 @@ export function buildShell(a: AtelierContext, paint: Painting): void {
     const x = pos.getX(i);
     const y = pos.getY(i) + H / 2;
     const out = Math.max(xL - x, x - xR, y - yTop(x));
-    alpha[i] = Math.min(1, Math.max(0, (out - 0.01) / 0.2));
+    alpha[i] = Math.min(1, Math.max(0, (out - 0.01) / 0.9));
   }
   geo.setAttribute('aAlpha', new THREE.BufferAttribute(alpha, 1));
-  const cover = new THREE.Mesh(geo, paint.material(0, { fill: fillIndex('wall'), shade: [0.78, 0.32, 1.0], tile: 2.2, detail: 0.9, alpha: true }));
+  const cover = new THREE.Mesh(geo, paint.material(0, { fill: fillIndex('wall'), shade: [0.7, 0.3, 0.95], tile: 2.2, detail: 0.9, alpha: true }));
   cover.name = 'plaster-back';
   cover.position.set(0, H / 2, back + 0.002);
   cover.renderOrder = 3;
   g.add(cover);
+
+  // quiet warm mottling on each wall and the ceiling: damp stains and trowel drift, one unrepeated
+  // sheet per surface, kept out of the painter's frame so the opening stays the painting
+  const frameRect = { x0: xL, x1: xR, y1: yTop(0) };
+  const decal = (name: string, w: number, h: number, pos: [number, number, number], ry: number, rx: number, seed: number, keep?: typeof frameRect) => {
+    const m = new THREE.Mesh(
+      new THREE.PlaneGeometry(w, h),
+      new THREE.MeshBasicMaterial({ map: mottle(seed, w, h, keep), transparent: true, depthWrite: false, side: THREE.DoubleSide }),
+    );
+    m.name = name;
+    m.position.set(...pos);
+    m.rotation.set(rx, ry, 0, 'YXZ');
+    m.renderOrder = 2;
+    g.add(m);
+  };
+  decal('mottle-left', D, H, [-hw + 0.003, H / 2, zc], Math.PI / 2, 0, 11);
+  decal('mottle-right', D, H, [hw - 0.003, H / 2, zc], -Math.PI / 2, 0, 23);
+  decal('mottle-front', 2 * hw, H, [0, H / 2, front - 0.003], Math.PI, 0, 37);
+  decal('mottle-back', 2 * hw, H, [0, H / 2, back + 0.008], 0, 0, 41, frameRect);
+}
+
+/** soft warm blotches, darker toward the ceiling and the corners; transparent where `keep` (metres on the wall) is */
+function mottle(seed: number, w: number, h: number, keep?: { x0: number; x1: number; y1: number }): THREE.CanvasTexture {
+  const px = 96; // px per metre
+  const c = document.createElement('canvas');
+  c.width = Math.round(w * px);
+  c.height = Math.round(h * px);
+  const g = c.getContext('2d');
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  if (!g) return tex;
+  let st = seed * 2654435761 + 1;
+  const rnd = () => {
+    st = (st * 1664525 + 1013904223) >>> 0;
+    return st / 4294967296;
+  };
+  // a high gradient: the studio falls into shadow upward
+  const grad = g.createLinearGradient(0, 0, 0, c.height);
+  grad.addColorStop(0, 'rgba(24,16,10,0.34)');
+  grad.addColorStop(0.45, 'rgba(24,16,10,0.06)');
+  grad.addColorStop(1, 'rgba(24,16,10,0.0)');
+  g.fillStyle = grad;
+  g.fillRect(0, 0, c.width, c.height);
+  const n = Math.round(w * h * 1.1);
+  for (let i = 0; i < n; i++) {
+    const x = rnd() * c.width;
+    const y = rnd() * c.height;
+    const r = (0.25 + rnd() * rnd() * 1.1) * px;
+    const dark = rnd() < 0.55;
+    const a = (dark ? 0.03 : 0.018) + rnd() * 0.04;
+    const rg = g.createRadialGradient(x, y, 0, x, y, r);
+    const col = dark ? '36,25,16' : '196,170,128';
+    rg.addColorStop(0, `rgba(${col},${a})`);
+    rg.addColorStop(1, `rgba(${col},0)`);
+    g.fillStyle = rg;
+    g.fillRect(x - r, y - r * (0.5 + rnd()), r * 2, r * 2);
+  }
+  // a few faint vertical damp runs
+  for (let i = 0; i < Math.round(w * 0.6); i++) {
+    const x = rnd() * c.width;
+    const len = (0.6 + rnd() * 1.6) * px;
+    const y0 = rnd() * c.height * 0.5;
+    const lg = g.createLinearGradient(0, y0, 0, y0 + len);
+    lg.addColorStop(0, 'rgba(30,20,12,0.07)');
+    lg.addColorStop(1, 'rgba(30,20,12,0)');
+    g.fillStyle = lg;
+    g.fillRect(x, y0, (0.05 + rnd() * 0.12) * px, len);
+  }
+  if (keep) {
+    // erase over the painter's frame, feathered outward
+    const x0 = ((keep.x0 + w / 2) * px) - 0;
+    const x1 = (keep.x1 + w / 2) * px;
+    const y1 = (h - keep.y1) * px;
+    g.globalCompositeOperation = 'destination-out';
+    g.filter = `blur(${Math.round(0.35 * px)}px)`;
+    g.fillStyle = '#000';
+    g.fillRect(x0 - 0.3 * px, y1 - 0.3 * px, x1 - x0 + 0.6 * px, c.height - y1 + 0.3 * px + 80);
+    g.filter = 'none';
+    g.globalCompositeOperation = 'source-over';
+  }
+  return tex;
 }
 
 /**

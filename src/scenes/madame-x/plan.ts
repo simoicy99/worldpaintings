@@ -55,3 +55,4 @@ export const WINDOW = { x0: 2.45, x1: 3.2, sill: 0.95, head: 3.6 } as const;
 export const EASEL = { x: 1.25, z: 0.65 } as const;
 export const TABORET = { x: 0.7, z: 1.08 } as const;
 export const SCREEN = { x: -2.5, z: -5.9 } as const;
+export const DOOR = { z: -1.9 } as const;
