@@ -2,7 +2,7 @@
   "worlds": [
     {
       "id": "gulf-stream",
-      "revision": "5afb5bbafdde9672c170a09e79dc9d2d0c3e743a",
+      "revision": "60125dc0c4fb860e518ee2bf74b6f73862ea91b8",
       "status": "passed",
       "sky_mode": "outdoor",
       "issues": [],
@@ -153,9 +153,9 @@
             0
           ],
           "end": [
-            -1.2987,
+            -1.2914,
             2.1888,
-            -11.1621
+            -11.1752
           ],
           "file": "capture/route-1.jpg",
           "inspected": true,
@@ -171,14 +171,14 @@
             0
           ],
           "end": [
-            2.9042,
+            2.9151,
             2.1,
-            -8.2557
+            -8.2397
           ],
           "file": "capture/route-2.jpg",
           "inspected": true,
           "passed": true,
-          "observation": "Beside the stern the man is much closer and comes into profile. Water and fins are visible beyond the sheer of the hull."
+          "observation": "From alongside the hull, the man’s near shoulder, jaw and short hair appear in profile against the green water. The rail crosses in front of his torso and a shark fin breaks the surface farther out to the left."
         }
       ],
       "checks": {
@@ -200,11 +200,11 @@
         },
         "runtime": {
           "passed": true,
-          "note": "Finite geometry: 329 geometries (329 drawable, 18 materials), no invalid or non-finite transforms, 66 standable samples within 8 m, start standable. route-1 ended 0.12 m from its target after 11.24 m (path 16.07 m), route-2 ended 0.11 m from its target after 8.75 m (path 10.12 m). Frame rate on the walks: 60 fps; 60 fps; long frames [0, 0]. No browser errors and no capture failures; 110 of 112 frames in the together window held two touch contacts (pointer ids [4, 5], touch)."
+          "note": "Finite geometry: 323 geometries (323 drawable, 20 materials), no invalid or non-finite transforms, 66 standable samples within 8 m, start standable. route-1 ended 0.13 m from its target after 11.25 m (path 16.16 m), route-2 ended 0.13 m from its target after 8.74 m (path 10.12 m). Frame rate on the walks: 60 fps; 60 fps; long frames [0, 0]. No browser errors and no capture failures; 124 of 128 frames in the together window held two touch contacts (pointer ids [4, 5], touch)."
         },
         "mobile": {
           "passed": true,
-          "note": "The portrait opening fits the small hull under the sky. Walking and turning brings the rope and boarding planks into the foreground. Original, comparison and reset all complete. The recorded touches changed the view (mean grey difference from the initial shot: joystick 14.73, drag 22.57, together 19.06, reset 0.10), and 110 of 112 frames in the together window held two touch contacts (pointer ids [4, 5], touch).",
+          "note": "The portrait opening fits the small hull under the sky. Walking and turning brings the rope and boarding planks into the foreground. Original, comparison and reset all complete. The recorded touches changed the view (mean grey difference from the initial shot: joystick 15.15, drag 22.86, together 16.25, reset 0.10), and 124 of 128 frames in the together window held two touch contacts (pointer ids [4, 5], touch).",
           "file": "capture/mobile-emulated-initial.jpg",
           "viewport": [
             390,

@@ -3,7 +3,7 @@
   "worlds": [
     {
       "id": "gulf-stream",
-      "revision": "5afb5bb",
+      "revision": "60125dc",
       "status": "needs-work",
       "sky_mode": "outdoor",
       "issues": [
@@ -140,9 +140,9 @@
             0
           ],
           "end": [
-            -1.2987,
+            -1.2914,
             2.1888,
-            -11.1621
+            -11.1752
           ],
           "file": "capture/route-1.jpg",
           "inspected": false,
@@ -158,9 +158,9 @@
             0
           ],
           "end": [
-            2.9042,
+            2.9151,
             2.1,
-            -8.2557
+            -8.2397
           ],
           "file": "capture/route-2.jpg",
           "inspected": false,
