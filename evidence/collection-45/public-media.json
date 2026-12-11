@@ -1,0 +1,1897 @@
+{
+  "github_pages_revision": "39160ba776af8a263f622ef7b4e72425435f9b58",
+  "files": [
+    {
+      "world": "paris",
+      "file": "compare-front.jpg",
+      "url": "https://simoicy99.github.io/worldpaintings/review/paris/compare-front.jpg",
+      "bytes": 488455,
+      "sha256": "c7bb915f7985ee513d95317336744f153bdc46ff83e6c3ff949f551e966d67c1",
+      "content_type": "image/jpeg"
+    },
+    {
+      "world": "paris",
+      "file": "walks.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/paris/walks.mp4",
+      "bytes": 10714476,
+      "sha256": "09bddbb9288fa8cd615e3f7e91c1279710b4460772eb57b4f0b42bc8ec3143cd",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "paris",
+      "file": "mobile.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/paris/mobile.mp4",
+      "bytes": 697064,
+      "sha256": "0a69d76dccdffa5dc1d576aa3eadd1168e8fea55c57f6b9abb703ce80cc6fa2c",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "bedroom",
+      "file": "compare-front.jpg",
+      "url": "https://simoicy99.github.io/worldpaintings/review/bedroom/compare-front.jpg",
+      "bytes": 599402,
+      "sha256": "8c3695f447ed06347aa9e43154162163a35d7598de6bb7f38bb426f40a8eab3e",
+      "content_type": "image/jpeg"
+    },
+    {
+      "world": "bedroom",
+      "file": "walks.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/bedroom/walks.mp4",
+      "bytes": 3637380,
+      "sha256": "45fae79d10155407c551b3b4ac44d905d46abb0f94bc91a7c78181c794a52f7a",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "bedroom",
+      "file": "mobile.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/bedroom/mobile.mp4",
+      "bytes": 525436,
+      "sha256": "560cf8164142c88bcefb936d94b397b4b487fb3529e2775ff3cccd467cb9407f",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "vermeer",
+      "file": "compare-front.jpg",
+      "url": "https://simoicy99.github.io/worldpaintings/review/vermeer/compare-front.jpg",
+      "bytes": 295201,
+      "sha256": "e86b965a7fa07d7611e9f8745178d277303cb34a86d9ee01b67acdc91e01bb08",
+      "content_type": "image/jpeg"
+    },
+    {
+      "world": "vermeer",
+      "file": "walks.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/vermeer/walks.mp4",
+      "bytes": 3247727,
+      "sha256": "73466e86fe8f2aff6c167135c3a17f241c29cc8b64a362de65834b1fbf6204c5",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "vermeer",
+      "file": "mobile.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/vermeer/mobile.mp4",
+      "bytes": 302648,
+      "sha256": "e0471939972b7a82ee98cd61a9159412afa293ce82454bb63ebb8c226345257b",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "hiroshige",
+      "file": "compare-front.jpg",
+      "url": "https://simoicy99.github.io/worldpaintings/review/hiroshige/compare-front.jpg",
+      "bytes": 343248,
+      "sha256": "671920ba454923e451734731edf67412a80bfc2b6d0c1eee28b9f3bfaf12a71b",
+      "content_type": "image/jpeg"
+    },
+    {
+      "world": "hiroshige",
+      "file": "walks.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/hiroshige/walks.mp4",
+      "bytes": 8781350,
+      "sha256": "2c61e276d9950457108307010d40be81a638f1a9cb980b5c3063b130868318d9",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "hiroshige",
+      "file": "mobile.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/hiroshige/mobile.mp4",
+      "bytes": 613100,
+      "sha256": "ee14c271eb4b2993cdd73c6477b9b80f7f4451753df3fef0ed4998aa91d52cc6",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "giverny",
+      "file": "compare-front.jpg",
+      "url": "https://simoicy99.github.io/worldpaintings/review/giverny/compare-front.jpg",
+      "bytes": 733756,
+      "sha256": "9c168ad56e90eafd7a88bf2ad32206235da8a865fba3385290ef52a3b36174bc",
+      "content_type": "image/jpeg"
+    },
+    {
+      "world": "giverny",
+      "file": "walks.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/giverny/walks.mp4",
+      "bytes": 16716960,
+      "sha256": "49ec0e3b03e0549140a0cb52ead70df2a6463fcad67450ab8b8a03e4698fea5e",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "giverny",
+      "file": "mobile.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/giverny/mobile.mp4",
+      "bytes": 959413,
+      "sha256": "e1c09c463ade3decf5f88abe05008c7545ba724434b1cc85061ecbc919b953d7",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "moonwatchers",
+      "file": "compare-front.jpg",
+      "url": "https://simoicy99.github.io/worldpaintings/review/moonwatchers/compare-front.jpg",
+      "bytes": 363807,
+      "sha256": "674dee7feb8edfe5868a90e788ce7dcc27ca84ff21ce9457c9ea82a1e8e0b76d",
+      "content_type": "image/jpeg"
+    },
+    {
+      "world": "moonwatchers",
+      "file": "walks.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/moonwatchers/walks.mp4",
+      "bytes": 2180054,
+      "sha256": "4bf6d270e5612b723594fc083314313a5974ad98447bc7c5cd69db2a94560944",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "moonwatchers",
+      "file": "mobile.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/moonwatchers/mobile.mp4",
+      "bytes": 382829,
+      "sha256": "18cf888cd86f9c7af12a75dab49c0cb241fb8791f05405bab2a5b217f60710d2",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "grande-jatte",
+      "file": "compare-front.jpg",
+      "url": "https://simoicy99.github.io/worldpaintings/review/grande-jatte/compare-front.jpg",
+      "bytes": 416945,
+      "sha256": "43ff20dd00772a348413054ec26285434488c7caceb1b1ce5fa871eb24ed75b5",
+      "content_type": "image/jpeg"
+    },
+    {
+      "world": "grande-jatte",
+      "file": "walks.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/grande-jatte/walks.mp4",
+      "bytes": 2576276,
+      "sha256": "fa4da6f620117ba9c4f01f14da841bd3238fdf4d6a0b6cd08c6e77b9ff796444",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "grande-jatte",
+      "file": "mobile.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/grande-jatte/mobile.mp4",
+      "bytes": 717412,
+      "sha256": "4fa7817c399f89deaeb1381f67a69e2dc66eba0cffc5364cfea7c26875d3d1ba",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "wheat-cypresses",
+      "file": "compare-front.jpg",
+      "url": "https://simoicy99.github.io/worldpaintings/review/wheat-cypresses/compare-front.jpg",
+      "bytes": 691313,
+      "sha256": "522f3a9b534978a3bfec30f56e5fcb51b7e32aa09fab009e7a326926ea2972e5",
+      "content_type": "image/jpeg"
+    },
+    {
+      "world": "wheat-cypresses",
+      "file": "walks.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/wheat-cypresses/walks.mp4",
+      "bytes": 6183707,
+      "sha256": "89bd0e5ddadaaf9ca8183b9d108f9223d66fb4208c1f5057600896356887695a",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "wheat-cypresses",
+      "file": "mobile.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/wheat-cypresses/mobile.mp4",
+      "bytes": 647367,
+      "sha256": "24069509d3121442e6a9ac37a03438748f03ce29b205a4d88c6c3e4e43de583e",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "trouville",
+      "file": "compare-front.jpg",
+      "url": "https://simoicy99.github.io/worldpaintings/review/trouville/compare-front.jpg",
+      "bytes": 265394,
+      "sha256": "b1301ca779a8b299acb238fa30e6e85bb28549bf50b0c47603957f29123734a0",
+      "content_type": "image/jpeg"
+    },
+    {
+      "world": "trouville",
+      "file": "walks.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/trouville/walks.mp4",
+      "bytes": 2981916,
+      "sha256": "406354be3e43c3192df4ef26f89520fddd9375ac3e513d7f4f9411ae0cf86109",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "trouville",
+      "file": "mobile.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/trouville/mobile.mp4",
+      "bytes": 315130,
+      "sha256": "6aa66a367fc2098f48213c0b9d8b2a744fa3ff4515af6891cbd3fc9d8fa819dd",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "oxbow",
+      "file": "compare-front.jpg",
+      "url": "https://simoicy99.github.io/worldpaintings/review/oxbow/compare-front.jpg",
+      "bytes": 291767,
+      "sha256": "0b599352b3c4647e6bbc0818c97b69ec1633540811f4afd5735d1577dc6d9a3c",
+      "content_type": "image/jpeg"
+    },
+    {
+      "world": "oxbow",
+      "file": "walks.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/oxbow/walks.mp4",
+      "bytes": 2610185,
+      "sha256": "83a8f383db36f02e3d23bf4696dc91a2590e6d9195e3ed8188c0233af88b5629",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "oxbow",
+      "file": "mobile.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/oxbow/mobile.mp4",
+      "bytes": 265716,
+      "sha256": "675a3fe747da68b518bf8a91815459c2ab4c2b3718ac02a14296d2f6acb3877b",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "landers-peak",
+      "file": "compare-front.jpg",
+      "url": "https://simoicy99.github.io/worldpaintings/review/landers-peak/compare-front.jpg",
+      "bytes": 286306,
+      "sha256": "3d1fce7f72e0c322e9a1c4bd2b9a5c1914c052d3a1dcad4aba9a4b83a17780fa",
+      "content_type": "image/jpeg"
+    },
+    {
+      "world": "landers-peak",
+      "file": "walks.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/landers-peak/walks.mp4",
+      "bytes": 2419482,
+      "sha256": "e753843c0b4896c1ebd6c5c70efd8bfeb77b3c2552c3f9cc358410c2efc9e977",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "landers-peak",
+      "file": "mobile.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/landers-peak/mobile.mp4",
+      "bytes": 341249,
+      "sha256": "95f4e9a74e5989be91af0f3ba3099e8eb3b803b63d61a32445329faea5753635",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "andes",
+      "file": "compare-front.jpg",
+      "url": "https://simoicy99.github.io/worldpaintings/review/andes/compare-front.jpg",
+      "bytes": 370190,
+      "sha256": "fef1523cc86ec452eae742d56023a0f68e6e63c483003aa75d543070bd6cc6a5",
+      "content_type": "image/jpeg"
+    },
+    {
+      "world": "andes",
+      "file": "walks.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/andes/walks.mp4",
+      "bytes": 2311182,
+      "sha256": "3c0228dfecdea313fdcf3bc9c8dd0dd9c54343a0f6e26b8e11b481433b40b091",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "andes",
+      "file": "mobile.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/andes/mobile.mp4",
+      "bytes": 432018,
+      "sha256": "edc4a11e9a70205fd6f68fc26c20b2c3b09c612c65dc7c317635b0772ce9ad79",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "snap-the-whip",
+      "file": "compare-front.jpg",
+      "url": "https://simoicy99.github.io/worldpaintings/review/snap-the-whip/compare-front.jpg",
+      "bytes": 347022,
+      "sha256": "8fe07ced442d50c07bf81791d8598170696f2fe62eea11a9430a6956b501d773",
+      "content_type": "image/jpeg"
+    },
+    {
+      "world": "snap-the-whip",
+      "file": "walks.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/snap-the-whip/walks.mp4",
+      "bytes": 3263667,
+      "sha256": "bc396c514897a3b56ef41a5570410fb6c455718ea07dd003e59bd915d83da48a",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "snap-the-whip",
+      "file": "mobile.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/snap-the-whip/mobile.mp4",
+      "bytes": 585465,
+      "sha256": "a7db5ceb25adf53d2b00dafc1b160b7c6017b2d633b0bcf22cff3901973a761a",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "dance-class",
+      "file": "compare-front.jpg",
+      "url": "https://simoicy99.github.io/worldpaintings/review/dance-class/compare-front.jpg",
+      "bytes": 321898,
+      "sha256": "3e06780c73b06140318fc0fd288d3d610e7941a193743dd6ef33f15b949b6fa7",
+      "content_type": "image/jpeg"
+    },
+    {
+      "world": "dance-class",
+      "file": "walks.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/dance-class/walks.mp4",
+      "bytes": 2394641,
+      "sha256": "5bb05c2b1e3642ec276bea86ea28814663b0dc25eaad7887540658f3c1f3d2ae",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "dance-class",
+      "file": "mobile.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/dance-class/mobile.mp4",
+      "bytes": 311434,
+      "sha256": "bafa58420b6bdf2a889598706277e0e36b4c76cd2726d5cdf87d621abc7e39a0",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "winter-boulevard",
+      "file": "compare-front.jpg",
+      "url": "https://simoicy99.github.io/worldpaintings/review/winter-boulevard/compare-front.jpg",
+      "bytes": 647786,
+      "sha256": "2276eba5260440811f73d5fd8dd71240f0b9404c48281cf0c062f37c628f015d",
+      "content_type": "image/jpeg"
+    },
+    {
+      "world": "winter-boulevard",
+      "file": "walks.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/winter-boulevard/walks.mp4",
+      "bytes": 4926280,
+      "sha256": "617a47182171b910656fd3918781be4b3c2846ddebce9cb8a7f9411548091f07",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "winter-boulevard",
+      "file": "mobile.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/winter-boulevard/mobile.mp4",
+      "bytes": 839210,
+      "sha256": "456e27ae11af6366c31d09eb6d8c4397c2844de37d0c1c8df1159b0bc30d28ea",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "campo-angelo",
+      "file": "compare-front.jpg",
+      "url": "https://simoicy99.github.io/worldpaintings/review/campo-angelo/compare-front.jpg",
+      "bytes": 317251,
+      "sha256": "ff22378bb90a721318f9613046e4aa9a8cca68ef364664d6c045410c4879d28f",
+      "content_type": "image/jpeg"
+    },
+    {
+      "world": "campo-angelo",
+      "file": "walks.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/campo-angelo/walks.mp4",
+      "bytes": 2186709,
+      "sha256": "7704fd57a0c941fb50d90dc26b6d397c21756abd1429800c7a9ca5756bc2dbd4",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "campo-angelo",
+      "file": "mobile.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/campo-angelo/mobile.mp4",
+      "bytes": 360343,
+      "sha256": "c616da95cfe113758b3d891936d67027365d71fb3e9edbb5f4c8348d8d985ba4",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "salisbury",
+      "file": "compare-front.jpg",
+      "url": "https://simoicy99.github.io/worldpaintings/review/salisbury/compare-front.jpg",
+      "bytes": 504750,
+      "sha256": "c855d2a55b0e7d0c87e250cb52227ffd12510658eecfcfe96b03a0036f02e008",
+      "content_type": "image/jpeg"
+    },
+    {
+      "world": "salisbury",
+      "file": "walks.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/salisbury/walks.mp4",
+      "bytes": 4852736,
+      "sha256": "d29cbc3f4068800f639da3a2f6fa516fb91dc500b48dbca49c9673c024c2cca6",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "salisbury",
+      "file": "mobile.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/salisbury/mobile.mp4",
+      "bytes": 512867,
+      "sha256": "8f0f3424fae9509baeb62147c2926d5f4ca8831bcef9d79597ce7f359c6036b0",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "lion-repast",
+      "file": "compare-front.jpg",
+      "url": "https://simoicy99.github.io/worldpaintings/review/lion-repast/compare-front.jpg",
+      "bytes": 343204,
+      "sha256": "9c728ace5f101a3c66f706e2af365bf82dd510d8dff1edb63f1930f179418020",
+      "content_type": "image/jpeg"
+    },
+    {
+      "world": "lion-repast",
+      "file": "walks.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/lion-repast/walks.mp4",
+      "bytes": 2735308,
+      "sha256": "d3dee8fb3b3cc5eaa45e30b616da659c5d3e5b322d68f7cd10b0230388042dbd",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "lion-repast",
+      "file": "mobile.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/lion-repast/mobile.mp4",
+      "bytes": 457672,
+      "sha256": "3a4507b2a181f6a95bb1c71fb2d2237545f69ccbf95bc4ae17b5070b6d21c5cc",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "sainte-victoire",
+      "file": "compare-front.jpg",
+      "url": "https://simoicy99.github.io/worldpaintings/review/sainte-victoire/compare-front.jpg",
+      "bytes": 474974,
+      "sha256": "67af8091e65e3f58b8b5c35072122beb71609de00899e3bd50cf63484150f6be",
+      "content_type": "image/jpeg"
+    },
+    {
+      "world": "sainte-victoire",
+      "file": "walks.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/sainte-victoire/walks.mp4",
+      "bytes": 2433662,
+      "sha256": "6257e535913d93a7819f9cb8e9fc5c1e371eabbffeb75681d09f2c669d44bf42",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "sainte-victoire",
+      "file": "mobile.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/sainte-victoire/mobile.mp4",
+      "bytes": 454279,
+      "sha256": "7bf5371e31c89ab61c73f78860bf0125c261a7a58ba83fdb39a2597d668a1f4d",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "dutch-arbor",
+      "file": "compare-front.jpg",
+      "url": "https://simoicy99.github.io/worldpaintings/review/dutch-arbor/compare-front.jpg",
+      "bytes": 265730,
+      "sha256": "0580ca9e23350d66d38c609463123669d3a797a5805f9e831df2a0c386404f78",
+      "content_type": "image/jpeg"
+    },
+    {
+      "world": "dutch-arbor",
+      "file": "walks.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/dutch-arbor/walks.mp4",
+      "bytes": 2286980,
+      "sha256": "0606cc6db9449e5976f0fde1921f2f6fbddd44a70f9879627cc228e4cd2578e4",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "dutch-arbor",
+      "file": "mobile.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/dutch-arbor/mobile.mp4",
+      "bytes": 376868,
+      "sha256": "b0269879e5e1db4964ad959880b31e3f25044a30893f7e8b6d2290019322c829",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "calves",
+      "file": "compare-front.jpg",
+      "url": "https://simoicy99.github.io/worldpaintings/review/calves/compare-front.jpg",
+      "bytes": 420987,
+      "sha256": "7e06b6e66af3d46bea75a13f8dbfb3446caef50736e08ce7ace447c865358d2a",
+      "content_type": "image/jpeg"
+    },
+    {
+      "world": "calves",
+      "file": "walks.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/calves/walks.mp4",
+      "bytes": 2359048,
+      "sha256": "3393445a337dc7e96aa70da934e749546ffefbf4e9f802b810488a8eac87c2f4",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "calves",
+      "file": "mobile.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/calves/mobile.mp4",
+      "bytes": 378500,
+      "sha256": "b823321e355ff82317fa00b8ceabe65c216deec44da86eb562998593e7cd86ac",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "seashore",
+      "file": "compare-front.jpg",
+      "url": "https://simoicy99.github.io/worldpaintings/review/seashore/compare-front.jpg",
+      "bytes": 376684,
+      "sha256": "dd87d70160c5c428f20b0bff646109c1074a846a90bd800e4adfd840615d1e94",
+      "content_type": "image/jpeg"
+    },
+    {
+      "world": "seashore",
+      "file": "walks.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/seashore/walks.mp4",
+      "bytes": 2372932,
+      "sha256": "65c12d40add7d97cf8cfbe1434abe011f52075f8f918b95e7cb069839373d322",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "seashore",
+      "file": "mobile.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/seashore/mobile.mp4",
+      "bytes": 410235,
+      "sha256": "8b0f42447f7904f7ca147ed1b87db57e0d72ec4dea61561b5d194563077399fe",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "knitting",
+      "file": "compare-front.jpg",
+      "url": "https://simoicy99.github.io/worldpaintings/review/knitting/compare-front.jpg",
+      "bytes": 484636,
+      "sha256": "28d95583bd27e4a489d90ab4d015bc0ce95c856b06eac7c993ba5537122e4859",
+      "content_type": "image/jpeg"
+    },
+    {
+      "world": "knitting",
+      "file": "walks.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/knitting/walks.mp4",
+      "bytes": 2277749,
+      "sha256": "6231f08db805f9d46920066f9d2c7d589e4a6b141d7c7170416f56cf98159032",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "knitting",
+      "file": "mobile.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/knitting/mobile.mp4",
+      "bytes": 428944,
+      "sha256": "d4c0f5928be69f9b3a26650dbef0e14232e4e66286d962629e7c840837e05fd0",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "childs-bath",
+      "file": "compare-front.jpg",
+      "url": "https://simoicy99.github.io/worldpaintings/review/childs-bath/compare-front.jpg",
+      "bytes": 290616,
+      "sha256": "ddcb3c001161ecd64dee84c0eca2e90d724ecaf17508135df8aab6389e45bc51",
+      "content_type": "image/jpeg"
+    },
+    {
+      "world": "childs-bath",
+      "file": "walks.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/childs-bath/walks.mp4",
+      "bytes": 1649882,
+      "sha256": "25d326e6e56fb5ac4ec579d8facc5c9ac7d3f253f0a202f571a2e301792d6dd9",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "childs-bath",
+      "file": "mobile.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/childs-bath/mobile.mp4",
+      "bytes": 395175,
+      "sha256": "e8147b26d7185dac4470998e74186e7800e5ca9731ba3092ea8ad7ac95c7d60c",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "villeneuve-bridge",
+      "file": "compare-front.jpg",
+      "url": "https://simoicy99.github.io/worldpaintings/review/villeneuve-bridge/compare-front.jpg",
+      "bytes": 473663,
+      "sha256": "922cbec6019246dcf6f987be739eeb773974581021a3ec808fc8492f69e61a70",
+      "content_type": "image/jpeg"
+    },
+    {
+      "world": "villeneuve-bridge",
+      "file": "walks.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/villeneuve-bridge/walks.mp4",
+      "bytes": 3720457,
+      "sha256": "86c7f08b0178bbfafc23220e91b4a73ea1d6fd70b947e13e8e42bf8f2b97c4e2",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "villeneuve-bridge",
+      "file": "mobile.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/villeneuve-bridge/mobile.mp4",
+      "bytes": 527038,
+      "sha256": "71721751779098753d01f57329a5dc4b1380c38bd3a3edff56a8b425df9a3ccb",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "harvesters",
+      "file": "compare-front.jpg",
+      "url": "https://simoicy99.github.io/worldpaintings/review/harvesters/compare-front.jpg",
+      "bytes": 498388,
+      "sha256": "c69eb7fcee601482d4584b1d38bdb25bbaa7dae2c203ec374042f04355d03a9c",
+      "content_type": "image/jpeg"
+    },
+    {
+      "world": "harvesters",
+      "file": "walks.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/harvesters/walks.mp4",
+      "bytes": 6863965,
+      "sha256": "0d4b8dc383e1fd6e243d2218165a2ced977089c733265240830c2594d890297c",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "harvesters",
+      "file": "mobile.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/harvesters/mobile.mp4",
+      "bytes": 1041681,
+      "sha256": "85f2b7d4b069b55657d841d68e3e629ffa54b403a31fee40bfbcfded6baf34d2",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "toledo",
+      "file": "compare-front.jpg",
+      "url": "https://simoicy99.github.io/worldpaintings/review/toledo/compare-front.jpg",
+      "bytes": 298970,
+      "sha256": "0d60b58a915da712896f4cbaacb6aa8a19f14555468ecb6f9376261f1c44eb41",
+      "content_type": "image/jpeg"
+    },
+    {
+      "world": "toledo",
+      "file": "walks.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/toledo/walks.mp4",
+      "bytes": 3603306,
+      "sha256": "fe2194e4475d471290255378e9651ac181fb6d78d96f91e212018e22b33bbbaa",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "toledo",
+      "file": "mobile.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/toledo/mobile.mp4",
+      "bytes": 526842,
+      "sha256": "a7807784b1370208058d5fa000a5f37080704e29bc59ed9eb97ef65b386e4208",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "delaware-crossing",
+      "file": "compare-front.jpg",
+      "url": "https://simoicy99.github.io/worldpaintings/review/delaware-crossing/compare-front.jpg",
+      "bytes": 271735,
+      "sha256": "792c335417d0c44d603454b211989df90c8816c8bdc4d2bd316f64ee0388e2c7",
+      "content_type": "image/jpeg"
+    },
+    {
+      "world": "delaware-crossing",
+      "file": "walks.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/delaware-crossing/walks.mp4",
+      "bytes": 1596070,
+      "sha256": "0fd56803a51942e969077a345a5d7fcfcaca92e4d845b5b02864e0e5006e56c4",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "delaware-crossing",
+      "file": "mobile.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/delaware-crossing/mobile.mp4",
+      "bytes": 388116,
+      "sha256": "079d11bb3758e500e8f96cba5d2e6f57a2b8e3bed59a8ac647dc28485991c1ad",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "socrates",
+      "file": "compare-front.jpg",
+      "url": "https://simoicy99.github.io/worldpaintings/review/socrates/compare-front.jpg",
+      "bytes": 213330,
+      "sha256": "647e7856d0fc82879a5a4434e234a2a76c6c2ad5a96034880f7d6dc90acb026f",
+      "content_type": "image/jpeg"
+    },
+    {
+      "world": "socrates",
+      "file": "walks.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/socrates/walks.mp4",
+      "bytes": 1516130,
+      "sha256": "2c7182bfa4ca41e8e5f1f56f3720468ad3355979dc6fb5f581f5cac4a4b5edd7",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "socrates",
+      "file": "mobile.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/socrates/mobile.mp4",
+      "bytes": 349050,
+      "sha256": "ecea7517b46817623d0d12ee7b2af9919de42200ee7e2b1402cf79a9d98e1ff0",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "madame-x",
+      "file": "compare-front.jpg",
+      "url": "https://simoicy99.github.io/worldpaintings/review/madame-x/compare-front.jpg",
+      "bytes": 122498,
+      "sha256": "7cfdde64a969b715d22756448dceec965f40a0355c02b90116de9d2583d7dcef",
+      "content_type": "image/jpeg"
+    },
+    {
+      "world": "madame-x",
+      "file": "walks.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/madame-x/walks.mp4",
+      "bytes": 730352,
+      "sha256": "2f7c9c37390885e7e3d3d3502f8f3c4f8d33d2c739f95fceac78408516199ff4",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "madame-x",
+      "file": "mobile.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/madame-x/mobile.mp4",
+      "bytes": 361706,
+      "sha256": "db04eb5168c7d1fa0c41de8f8ac080b3f721a18087b4d00126f08e7d40df445d",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "card-players",
+      "file": "compare-front.jpg",
+      "url": "https://simoicy99.github.io/worldpaintings/review/card-players/compare-front.jpg",
+      "bytes": 406602,
+      "sha256": "ed31116d674b8c503ff454713bfac89d94d3f1ca153288da7a56283a263f8c3f",
+      "content_type": "image/jpeg"
+    },
+    {
+      "world": "card-players",
+      "file": "walks.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/card-players/walks.mp4",
+      "bytes": 2858838,
+      "sha256": "e46a950eaa9e7d6e069aa8d5e4034498398785161578b283df46ab4fac7d2cd8",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "card-players",
+      "file": "mobile.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/card-players/mobile.mp4",
+      "bytes": 785381,
+      "sha256": "69ea54c473945b3b4b5305a2379cd99a5bf7ef120673a2a19619bceab6e37cab",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "horse-fair",
+      "file": "compare-front.jpg",
+      "url": "https://simoicy99.github.io/worldpaintings/review/horse-fair/compare-front.jpg",
+      "bytes": 244823,
+      "sha256": "197ac915ebd01c6061268bcd40cdca026d2d9920fd24e57b6294f793a3050479",
+      "content_type": "image/jpeg"
+    },
+    {
+      "world": "horse-fair",
+      "file": "walks.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/horse-fair/walks.mp4",
+      "bytes": 1443036,
+      "sha256": "0f1cb1fe11437e881882d6cd5174791247d2e3c3ef39ba6470915204db92c688",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "horse-fair",
+      "file": "mobile.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/horse-fair/mobile.mp4",
+      "bytes": 294373,
+      "sha256": "5d0005ffefe1ebe5d539ad7163fd2f533b9aeefcbed2acd2199f6639b9d86d3f",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "circus-sideshow",
+      "file": "compare-front.jpg",
+      "url": "https://simoicy99.github.io/worldpaintings/review/circus-sideshow/compare-front.jpg",
+      "bytes": 523158,
+      "sha256": "fa9334458a81ce54d4002ab899a2b578056082cd863db11defb3e8387a764b23",
+      "content_type": "image/jpeg"
+    },
+    {
+      "world": "circus-sideshow",
+      "file": "walks.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/circus-sideshow/walks.mp4",
+      "bytes": 2375066,
+      "sha256": "1de68647f5e137741b186de645b585a5aeb2381da0c291dac09a9ba783687d93",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "circus-sideshow",
+      "file": "mobile.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/circus-sideshow/mobile.mp4",
+      "bytes": 783291,
+      "sha256": "12e9de2fc38a92f0e37e8c8196daa302441956d167b198aed23dd0d48f2d7ca7",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "oude-kerk",
+      "file": "compare-front.jpg",
+      "url": "https://simoicy99.github.io/worldpaintings/review/oude-kerk/compare-front.jpg",
+      "bytes": 272689,
+      "sha256": "d2d451a68bce2a4782269036a9ac4187189af2bd02cb5cfd52ac884cc2ee5861",
+      "content_type": "image/jpeg"
+    },
+    {
+      "world": "oude-kerk",
+      "file": "walks.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/oude-kerk/walks.mp4",
+      "bytes": 1862948,
+      "sha256": "8afb8c4bbd8b2c16d301dc177ae107b2d925002aa8ddd01f14ede8724081fdb7",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "oude-kerk",
+      "file": "mobile.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/oude-kerk/mobile.mp4",
+      "bytes": 389927,
+      "sha256": "6e6dde20f4711cf7866d18bf37f93c9531e83cf3542a0221ad57dada21caf305",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "island-dead",
+      "file": "compare-front.jpg",
+      "url": "https://simoicy99.github.io/worldpaintings/review/island-dead/compare-front.jpg",
+      "bytes": 182192,
+      "sha256": "b1210b4bd327da79d54ebb51d23b27df9e8285a0a52b44dcc052556feea56d87",
+      "content_type": "image/jpeg"
+    },
+    {
+      "world": "island-dead",
+      "file": "walks.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/island-dead/walks.mp4",
+      "bytes": 965181,
+      "sha256": "c0465a8ffd10b2257e8c8b7945dc56574ced18ff35babe284ea5072462203816",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "island-dead",
+      "file": "mobile.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/island-dead/mobile.mp4",
+      "bytes": 202483,
+      "sha256": "833b45de32ae781406daf71be55f779188cc143cf06fbc3e428ccc2e40160850",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "basket-apples",
+      "file": "compare-front.jpg",
+      "url": "https://simoicy99.github.io/worldpaintings/review/basket-apples/compare-front.jpg",
+      "bytes": 367211,
+      "sha256": "f7c1c07f3c8a5567ade7c6abb884209c53a14f8e6c3c72e44fda5c097ff9bcb5",
+      "content_type": "image/jpeg"
+    },
+    {
+      "world": "basket-apples",
+      "file": "walks.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/basket-apples/walks.mp4",
+      "bytes": 1709059,
+      "sha256": "7f7bcb071ed17b5ce1d4a036c3ccedbd0aa0588731f978474cf559648046378a",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "basket-apples",
+      "file": "mobile.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/basket-apples/mobile.mp4",
+      "bytes": 357764,
+      "sha256": "708a1de5283026ee3986c55a6bc26d4447f858697e2c7911b1985bdfe0219731",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "song-lark",
+      "file": "compare-front.jpg",
+      "url": "https://simoicy99.github.io/worldpaintings/review/song-lark/compare-front.jpg",
+      "bytes": 267102,
+      "sha256": "cd8723ac52b41d09b9beb6a1779c3d71e0f587c88d74f6c57737afdf7976d9b9",
+      "content_type": "image/jpeg"
+    },
+    {
+      "world": "song-lark",
+      "file": "walks.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/song-lark/walks.mp4",
+      "bytes": 2275812,
+      "sha256": "82dfdc6147d408c65ed8cd8e11ff1fb7d95514ce923587039271a814cd14b98d",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "song-lark",
+      "file": "mobile.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/song-lark/mobile.mp4",
+      "bytes": 488898,
+      "sha256": "5f0590dc0c1039da83cd9416f0b50e1a49f794fb74182e44fb120c87b1dcfdca",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "eight-bridges",
+      "file": "compare-front.jpg",
+      "url": "https://simoicy99.github.io/worldpaintings/review/eight-bridges/compare-front.jpg",
+      "bytes": 347636,
+      "sha256": "23d554d09fbbfa756928e264cb47cd000dd197d35e6b6e0a7fe43284c51876e1",
+      "content_type": "image/jpeg"
+    },
+    {
+      "world": "eight-bridges",
+      "file": "walks.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/eight-bridges/walks.mp4",
+      "bytes": 4479867,
+      "sha256": "a19c73eb206331b259a63b4c4a8676b44875a6375b947fb94d9ef207db4dd320",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "eight-bridges",
+      "file": "mobile.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/eight-bridges/mobile.mp4",
+      "bytes": 876241,
+      "sha256": "b596e3ebef9b16db04b3e6eb56c5c814d65e0200e1a6fe3a90bbab51733036cb",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "gulf-stream",
+      "file": "compare-front.jpg",
+      "url": "https://simoicy99.github.io/worldpaintings/review/gulf-stream/compare-front.jpg",
+      "bytes": 333389,
+      "sha256": "3ab1eceeb0fefbb4c2d5685fbe76b8e49b874996935ec52272f084a2d4f08089",
+      "content_type": "image/jpeg"
+    },
+    {
+      "world": "gulf-stream",
+      "file": "walks.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/gulf-stream/walks.mp4",
+      "bytes": 2074976,
+      "sha256": "01abd82eb2b2a06fcb5826f15c8b6f3920858849bf7d477c2055911ea0c1af56",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "gulf-stream",
+      "file": "mobile.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/gulf-stream/mobile.mp4",
+      "bytes": 442887,
+      "sha256": "ba699e79f585e13613a114c48f7d4560ba08cfbf8d581c5884835261a3f46f9e",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "improvisation-30",
+      "file": "compare-front.jpg",
+      "url": "https://simoicy99.github.io/worldpaintings/review/improvisation-30/compare-front.jpg",
+      "bytes": 432382,
+      "sha256": "5d2fb4a3e3fd54f5815214139146bdbe84a282c24bf388425362a297cb9a2c13",
+      "content_type": "image/jpeg"
+    },
+    {
+      "world": "improvisation-30",
+      "file": "walks.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/improvisation-30/walks.mp4",
+      "bytes": 4400307,
+      "sha256": "e43464b487705cdc90d0d0e6d73c4d61c04f1384a87b2ed0a4a48749cc2854e6",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "improvisation-30",
+      "file": "mobile.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/improvisation-30/mobile.mp4",
+      "bytes": 583847,
+      "sha256": "ed5130aa55506c9ac44b6b6bb7631202bd1133b71e5e256d41a5c30d27e79a90",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "moulin-rouge",
+      "file": "compare-front.jpg",
+      "url": "https://simoicy99.github.io/worldpaintings/review/moulin-rouge/compare-front.jpg",
+      "bytes": 349880,
+      "sha256": "1b7aed7cb67af71371b5ac31f4103f3e395d7518e56b8f68bf87ffe52153d66d",
+      "content_type": "image/jpeg"
+    },
+    {
+      "world": "moulin-rouge",
+      "file": "walks.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/moulin-rouge/walks.mp4",
+      "bytes": 3172884,
+      "sha256": "9dc9b3381b677a1f870bf275211cdc7b87c0807906b1df538c5d0d481c17ba38",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "moulin-rouge",
+      "file": "mobile.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/moulin-rouge/mobile.mp4",
+      "bytes": 646903,
+      "sha256": "d92e5eb5ae6fd59238abb7a4af34f9019c406e2658773306975410d53200b102",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "flowering-orchard",
+      "file": "compare-front.jpg",
+      "url": "https://simoicy99.github.io/worldpaintings/review/flowering-orchard/compare-front.jpg",
+      "bytes": 570465,
+      "sha256": "1dba59e40013f0fe352bfed8f8189d2a21b44b176180abb643a617cf69d39d04",
+      "content_type": "image/jpeg"
+    },
+    {
+      "world": "flowering-orchard",
+      "file": "walks.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/flowering-orchard/walks.mp4",
+      "bytes": 12757663,
+      "sha256": "83840cce9050a101573047f9a68e956de44d1f4472fbc10c559ea7e9add89405",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "flowering-orchard",
+      "file": "mobile.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/flowering-orchard/mobile.mp4",
+      "bytes": 1818298,
+      "sha256": "461013eed66353038885ca7175e74c5c5048ec034dc5758e32880970d7c0a3f3",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "vanitas",
+      "file": "compare-front.jpg",
+      "url": "https://simoicy99.github.io/worldpaintings/review/vanitas/compare-front.jpg",
+      "bytes": 270962,
+      "sha256": "bbf2d23cde2cced976e662f173bed97f3aebaf6e191123426c6f20e7236639b7",
+      "content_type": "image/jpeg"
+    },
+    {
+      "world": "vanitas",
+      "file": "walks.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/vanitas/walks.mp4",
+      "bytes": 620746,
+      "sha256": "ebdfc43793ee26878d5d21711bac5089449bdf78c1312532bf30b481a82fb19d",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "vanitas",
+      "file": "mobile.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/vanitas/mobile.mp4",
+      "bytes": 242185,
+      "sha256": "92496014d927abb61d2c810a6ebb647806e4599e181104499ed3a1c0341a3a2a",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "prayer-mosque",
+      "file": "compare-front.jpg",
+      "url": "https://simoicy99.github.io/worldpaintings/review/prayer-mosque/compare-front.jpg",
+      "bytes": 429302,
+      "sha256": "50410fd8af2bb680e6eeea4a9fed42b228b14872941501de877d3e1ba5495f81",
+      "content_type": "image/jpeg"
+    },
+    {
+      "world": "prayer-mosque",
+      "file": "walks.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/prayer-mosque/walks.mp4",
+      "bytes": 2584111,
+      "sha256": "0a58f2eb9b3c07d8564c0fb85a3d4b4b7f10e75d1ff161bd659281428818649b",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "prayer-mosque",
+      "file": "mobile.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/prayer-mosque/mobile.mp4",
+      "bytes": 657457,
+      "sha256": "925f274943cd2a615752d794b6525390988affa12972c06941046e6413c619cb",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "govardhan",
+      "file": "compare-front.jpg",
+      "url": "https://simoicy99.github.io/worldpaintings/review/govardhan/compare-front.jpg",
+      "bytes": 385987,
+      "sha256": "d9df3928c3482e183b6308b49854b65ef8bb39891c3eb3361381c66f933ecd53",
+      "content_type": "image/jpeg"
+    },
+    {
+      "world": "govardhan",
+      "file": "walks.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/govardhan/walks.mp4",
+      "bytes": 3632627,
+      "sha256": "03e3bfb9955c0b74258a34dcd397fc4608b6266e3f2325274701c5d89b80d414",
+      "content_type": "video/mp4"
+    },
+    {
+      "world": "govardhan",
+      "file": "mobile.mp4",
+      "url": "https://simoicy99.github.io/worldpaintings/review/govardhan/mobile.mp4",
+      "bytes": 1051591,
+      "sha256": "5ff5f2df0756e4e15a18c65dc083c3dfd6c9430478483f5bbdff831c0513a4f5",
+      "content_type": "video/mp4"
+    }
+  ],
+  "playback": [
+    {
+      "world": "paris",
+      "file": "walks.mp4",
+      "seconds": 28.4,
+      "width": 1686,
+      "height": 1308,
+      "playhead": 1.3534,
+      "decoded": 34
+    },
+    {
+      "world": "paris",
+      "file": "mobile.mp4",
+      "seconds": 9.44,
+      "width": 390,
+      "height": 844,
+      "playhead": 1.3526,
+      "decoded": 34
+    },
+    {
+      "world": "bedroom",
+      "file": "walks.mp4",
+      "seconds": 11.64,
+      "width": 1686,
+      "height": 1320,
+      "playhead": 1.3523,
+      "decoded": 35
+    },
+    {
+      "world": "bedroom",
+      "file": "mobile.mp4",
+      "seconds": 7.84,
+      "width": 390,
+      "height": 844,
+      "playhead": 1.3519,
+      "decoded": 34
+    },
+    {
+      "world": "vermeer",
+      "file": "walks.mp4",
+      "seconds": 17,
+      "width": 1466,
+      "height": 1650,
+      "playhead": 1.352,
+      "decoded": 34
+    },
+    {
+      "world": "vermeer",
+      "file": "mobile.mp4",
+      "seconds": 7.04,
+      "width": 390,
+      "height": 844,
+      "playhead": 1.352,
+      "decoded": 34
+    },
+    {
+      "world": "hiroshige",
+      "file": "walks.mp4",
+      "seconds": 41.84,
+      "width": 1074,
+      "height": 1650,
+      "playhead": 1.3525,
+      "decoded": 35
+    },
+    {
+      "world": "hiroshige",
+      "file": "mobile.mp4",
+      "seconds": 10,
+      "width": 390,
+      "height": 844,
+      "playhead": 1.3522,
+      "decoded": 34
+    },
+    {
+      "world": "giverny",
+      "file": "walks.mp4",
+      "seconds": 25.76,
+      "width": 1600,
+      "height": 1290,
+      "playhead": 1.353,
+      "decoded": 35
+    },
+    {
+      "world": "giverny",
+      "file": "mobile.mp4",
+      "seconds": 10.08,
+      "width": 390,
+      "height": 844,
+      "playhead": 1.353,
+      "decoded": 35
+    },
+    {
+      "world": "moonwatchers",
+      "file": "walks.mp4",
+      "seconds": 13.92,
+      "width": 1100,
+      "height": 878,
+      "playhead": 1.3526,
+      "decoded": 35
+    },
+    {
+      "world": "moonwatchers",
+      "file": "mobile.mp4",
+      "seconds": 7.6,
+      "width": 390,
+      "height": 844,
+      "playhead": 1.3519,
+      "decoded": 34
+    },
+    {
+      "world": "grande-jatte",
+      "file": "walks.mp4",
+      "seconds": 20.96,
+      "width": 1100,
+      "height": 736,
+      "playhead": 1.3518,
+      "decoded": 35
+    },
+    {
+      "world": "grande-jatte",
+      "file": "mobile.mp4",
+      "seconds": 11.6,
+      "width": 390,
+      "height": 844,
+      "playhead": 1.353,
+      "decoded": 35
+    },
+    {
+      "world": "wheat-cypresses",
+      "file": "walks.mp4",
+      "seconds": 22.48,
+      "width": 1100,
+      "height": 860,
+      "playhead": 1.3515,
+      "decoded": 35
+    },
+    {
+      "world": "wheat-cypresses",
+      "file": "mobile.mp4",
+      "seconds": 7.8,
+      "width": 390,
+      "height": 844,
+      "playhead": 1.3519,
+      "decoded": 34
+    },
+    {
+      "world": "trouville",
+      "file": "walks.mp4",
+      "seconds": 32.96,
+      "width": 1100,
+      "height": 610,
+      "playhead": 1.3521,
+      "decoded": 35
+    },
+    {
+      "world": "trouville",
+      "file": "mobile.mp4",
+      "seconds": 9.88,
+      "width": 390,
+      "height": 844,
+      "playhead": 1.3525,
+      "decoded": 35
+    },
+    {
+      "world": "oxbow",
+      "file": "walks.mp4",
+      "seconds": 25.48,
+      "width": 1100,
+      "height": 748,
+      "playhead": 1.3527,
+      "decoded": 35
+    },
+    {
+      "world": "oxbow",
+      "file": "mobile.mp4",
+      "seconds": 7.84,
+      "width": 390,
+      "height": 844,
+      "playhead": 1.3525,
+      "decoded": 34
+    },
+    {
+      "world": "landers-peak",
+      "file": "walks.mp4",
+      "seconds": 23.96,
+      "width": 1100,
+      "height": 658,
+      "playhead": 1.3517,
+      "decoded": 35
+    },
+    {
+      "world": "landers-peak",
+      "file": "mobile.mp4",
+      "seconds": 8.92,
+      "width": 390,
+      "height": 844,
+      "playhead": 1.353,
+      "decoded": 35
+    },
+    {
+      "world": "andes",
+      "file": "walks.mp4",
+      "seconds": 21.48,
+      "width": 1100,
+      "height": 600,
+      "playhead": 1.3514,
+      "decoded": 34
+    },
+    {
+      "world": "andes",
+      "file": "mobile.mp4",
+      "seconds": 8.6,
+      "width": 390,
+      "height": 844,
+      "playhead": 1.3524,
+      "decoded": 34
+    },
+    {
+      "world": "snap-the-whip",
+      "file": "walks.mp4",
+      "seconds": 27.28,
+      "width": 1100,
+      "height": 672,
+      "playhead": 1.3506,
+      "decoded": 34
+    },
+    {
+      "world": "snap-the-whip",
+      "file": "mobile.mp4",
+      "seconds": 40,
+      "width": 390,
+      "height": 844,
+      "playhead": 1.3515,
+      "decoded": 35
+    },
+    {
+      "world": "dance-class",
+      "file": "walks.mp4",
+      "seconds": 19.28,
+      "width": 1010,
+      "height": 1100,
+      "playhead": 1.3511,
+      "decoded": 35
+    },
+    {
+      "world": "dance-class",
+      "file": "mobile.mp4",
+      "seconds": 7.48,
+      "width": 390,
+      "height": 844,
+      "playhead": 1.3525,
+      "decoded": 35
+    },
+    {
+      "world": "winter-boulevard",
+      "file": "walks.mp4",
+      "seconds": 23,
+      "width": 1100,
+      "height": 886,
+      "playhead": 1.3523,
+      "decoded": 35
+    },
+    {
+      "world": "winter-boulevard",
+      "file": "mobile.mp4",
+      "seconds": 11,
+      "width": 390,
+      "height": 844,
+      "playhead": 1.3511,
+      "decoded": 35
+    },
+    {
+      "world": "campo-angelo",
+      "file": "walks.mp4",
+      "seconds": 27.04,
+      "width": 1100,
+      "height": 662,
+      "playhead": 1.3526,
+      "decoded": 35
+    },
+    {
+      "world": "campo-angelo",
+      "file": "mobile.mp4",
+      "seconds": 7.6,
+      "width": 390,
+      "height": 844,
+      "playhead": 1.3522,
+      "decoded": 35
+    },
+    {
+      "world": "salisbury",
+      "file": "walks.mp4",
+      "seconds": 21.76,
+      "width": 1100,
+      "height": 864,
+      "playhead": 1.3515,
+      "decoded": 35
+    },
+    {
+      "world": "salisbury",
+      "file": "mobile.mp4",
+      "seconds": 8.48,
+      "width": 390,
+      "height": 844,
+      "playhead": 1.3517,
+      "decoded": 35
+    },
+    {
+      "world": "lion-repast",
+      "file": "walks.mp4",
+      "seconds": 15,
+      "width": 1100,
+      "height": 772,
+      "playhead": 1.3531,
+      "decoded": 35
+    },
+    {
+      "world": "lion-repast",
+      "file": "mobile.mp4",
+      "seconds": 7.6,
+      "width": 390,
+      "height": 844,
+      "playhead": 1.3522,
+      "decoded": 34
+    },
+    {
+      "world": "sainte-victoire",
+      "file": "walks.mp4",
+      "seconds": 22.84,
+      "width": 1100,
+      "height": 880,
+      "playhead": 1.3512,
+      "decoded": 35
+    },
+    {
+      "world": "sainte-victoire",
+      "file": "mobile.mp4",
+      "seconds": 8.56,
+      "width": 390,
+      "height": 844,
+      "playhead": 1.3527,
+      "decoded": 34
+    },
+    {
+      "world": "dutch-arbor",
+      "file": "walks.mp4",
+      "seconds": 18.4,
+      "width": 942,
+      "height": 1100,
+      "playhead": 1.3522,
+      "decoded": 35
+    },
+    {
+      "world": "dutch-arbor",
+      "file": "mobile.mp4",
+      "seconds": 7.8,
+      "width": 390,
+      "height": 844,
+      "playhead": 1.3503,
+      "decoded": 35
+    },
+    {
+      "world": "calves",
+      "file": "walks.mp4",
+      "seconds": 16.28,
+      "width": 1100,
+      "height": 884,
+      "playhead": 1.3527,
+      "decoded": 35
+    },
+    {
+      "world": "calves",
+      "file": "mobile.mp4",
+      "seconds": 8.12,
+      "width": 390,
+      "height": 844,
+      "playhead": 1.3523,
+      "decoded": 34
+    },
+    {
+      "world": "seashore",
+      "file": "walks.mp4",
+      "seconds": 13.6,
+      "width": 870,
+      "height": 1100,
+      "playhead": 1.3521,
+      "decoded": 34
+    },
+    {
+      "world": "seashore",
+      "file": "mobile.mp4",
+      "seconds": 7.48,
+      "width": 390,
+      "height": 844,
+      "playhead": 1.3512,
+      "decoded": 34
+    },
+    {
+      "world": "knitting",
+      "file": "walks.mp4",
+      "seconds": 15.96,
+      "width": 1100,
+      "height": 912,
+      "playhead": 1.3517,
+      "decoded": 35
+    },
+    {
+      "world": "knitting",
+      "file": "mobile.mp4",
+      "seconds": 7.6,
+      "width": 390,
+      "height": 844,
+      "playhead": 1.3529,
+      "decoded": 35
+    },
+    {
+      "world": "childs-bath",
+      "file": "walks.mp4",
+      "seconds": 12.72,
+      "width": 724,
+      "height": 1100,
+      "playhead": 1.3522,
+      "decoded": 34
+    },
+    {
+      "world": "childs-bath",
+      "file": "mobile.mp4",
+      "seconds": 7.52,
+      "width": 390,
+      "height": 844,
+      "playhead": 1.3525,
+      "decoded": 34
+    },
+    {
+      "world": "villeneuve-bridge",
+      "file": "walks.mp4",
+      "seconds": 26.92,
+      "width": 1100,
+      "height": 832,
+      "playhead": 1.3528,
+      "decoded": 34
+    },
+    {
+      "world": "villeneuve-bridge",
+      "file": "mobile.mp4",
+      "seconds": 10.76,
+      "width": 390,
+      "height": 844,
+      "playhead": 1.3513,
+      "decoded": 34
+    },
+    {
+      "world": "harvesters",
+      "file": "walks.mp4",
+      "seconds": 35.96,
+      "width": 1100,
+      "height": 806,
+      "playhead": 1.3508,
+      "decoded": 34
+    },
+    {
+      "world": "harvesters",
+      "file": "mobile.mp4",
+      "seconds": 12.64,
+      "width": 390,
+      "height": 844,
+      "playhead": 1.3528,
+      "decoded": 35
+    },
+    {
+      "world": "toledo",
+      "file": "walks.mp4",
+      "seconds": 41.56,
+      "width": 974,
+      "height": 1100,
+      "playhead": 1.3518,
+      "decoded": 34
+    },
+    {
+      "world": "toledo",
+      "file": "mobile.mp4",
+      "seconds": 16.8,
+      "width": 390,
+      "height": 844,
+      "playhead": 1.3523,
+      "decoded": 35
+    },
+    {
+      "world": "delaware-crossing",
+      "file": "walks.mp4",
+      "seconds": 26.28,
+      "width": 1100,
+      "height": 642,
+      "playhead": 1.3523,
+      "decoded": 34
+    },
+    {
+      "world": "delaware-crossing",
+      "file": "mobile.mp4",
+      "seconds": 11.04,
+      "width": 390,
+      "height": 844,
+      "playhead": 1.3525,
+      "decoded": 34
+    },
+    {
+      "world": "socrates",
+      "file": "walks.mp4",
+      "seconds": 37.6,
+      "width": 1100,
+      "height": 732,
+      "playhead": 1.3529,
+      "decoded": 34
+    },
+    {
+      "world": "socrates",
+      "file": "mobile.mp4",
+      "seconds": 16.4,
+      "width": 390,
+      "height": 844,
+      "playhead": 1.353,
+      "decoded": 35
+    },
+    {
+      "world": "madame-x",
+      "file": "walks.mp4",
+      "seconds": 24.72,
+      "width": 574,
+      "height": 1100,
+      "playhead": 1.3532,
+      "decoded": 34
+    },
+    {
+      "world": "madame-x",
+      "file": "mobile.mp4",
+      "seconds": 17.52,
+      "width": 390,
+      "height": 844,
+      "playhead": 1.3529,
+      "decoded": 34
+    },
+    {
+      "world": "card-players",
+      "file": "walks.mp4",
+      "seconds": 44.88,
+      "width": 1100,
+      "height": 868,
+      "playhead": 1.3526,
+      "decoded": 34
+    },
+    {
+      "world": "card-players",
+      "file": "mobile.mp4",
+      "seconds": 21.44,
+      "width": 390,
+      "height": 844,
+      "playhead": 1.3527,
+      "decoded": 35
+    },
+    {
+      "world": "horse-fair",
+      "file": "walks.mp4",
+      "seconds": 19.12,
+      "width": 1100,
+      "height": 528,
+      "playhead": 1.3529,
+      "decoded": 35
+    },
+    {
+      "world": "horse-fair",
+      "file": "mobile.mp4",
+      "seconds": 8.04,
+      "width": 390,
+      "height": 844,
+      "playhead": 1.3524,
+      "decoded": 34
+    },
+    {
+      "world": "circus-sideshow",
+      "file": "walks.mp4",
+      "seconds": 27.52,
+      "width": 1100,
+      "height": 726,
+      "playhead": 1.3525,
+      "decoded": 34
+    },
+    {
+      "world": "circus-sideshow",
+      "file": "mobile.mp4",
+      "seconds": 40,
+      "width": 390,
+      "height": 844,
+      "playhead": 1.3526,
+      "decoded": 35
+    },
+    {
+      "world": "oude-kerk",
+      "file": "walks.mp4",
+      "seconds": 15.72,
+      "width": 786,
+      "height": 1100,
+      "playhead": 1.3527,
+      "decoded": 34
+    },
+    {
+      "world": "oude-kerk",
+      "file": "mobile.mp4",
+      "seconds": 7.88,
+      "width": 390,
+      "height": 844,
+      "playhead": 1.3516,
+      "decoded": 35
+    },
+    {
+      "world": "island-dead",
+      "file": "walks.mp4",
+      "seconds": 15.56,
+      "width": 1100,
+      "height": 664,
+      "playhead": 1.3505,
+      "decoded": 35
+    },
+    {
+      "world": "island-dead",
+      "file": "mobile.mp4",
+      "seconds": 7.96,
+      "width": 390,
+      "height": 844,
+      "playhead": 1.3522,
+      "decoded": 34
+    },
+    {
+      "world": "basket-apples",
+      "file": "walks.mp4",
+      "seconds": 16.68,
+      "width": 1100,
+      "height": 878,
+      "playhead": 1.3528,
+      "decoded": 35
+    },
+    {
+      "world": "basket-apples",
+      "file": "mobile.mp4",
+      "seconds": 10.68,
+      "width": 390,
+      "height": 844,
+      "playhead": 1.3528,
+      "decoded": 34
+    },
+    {
+      "world": "song-lark",
+      "file": "walks.mp4",
+      "seconds": 19.64,
+      "width": 848,
+      "height": 1100,
+      "playhead": 1.3527,
+      "decoded": 35
+    },
+    {
+      "world": "song-lark",
+      "file": "mobile.mp4",
+      "seconds": 13.8,
+      "width": 390,
+      "height": 844,
+      "playhead": 1.3511,
+      "decoded": 35
+    },
+    {
+      "world": "eight-bridges",
+      "file": "walks.mp4",
+      "seconds": 32.64,
+      "width": 1100,
+      "height": 502,
+      "playhead": 1.3527,
+      "decoded": 34
+    },
+    {
+      "world": "eight-bridges",
+      "file": "mobile.mp4",
+      "seconds": 10.4,
+      "width": 390,
+      "height": 844,
+      "playhead": 1.353,
+      "decoded": 34
+    },
+    {
+      "world": "gulf-stream",
+      "file": "walks.mp4",
+      "seconds": 22.12,
+      "width": 1100,
+      "height": 658,
+      "playhead": 1.3505,
+      "decoded": 35
+    },
+    {
+      "world": "gulf-stream",
+      "file": "mobile.mp4",
+      "seconds": 11.48,
+      "width": 390,
+      "height": 844,
+      "playhead": 1.3529,
+      "decoded": 34
+    },
+    {
+      "world": "improvisation-30",
+      "file": "walks.mp4",
+      "seconds": 36.32,
+      "width": 1094,
+      "height": 1100,
+      "playhead": 1.3531,
+      "decoded": 35
+    },
+    {
+      "world": "improvisation-30",
+      "file": "mobile.mp4",
+      "seconds": 12.28,
+      "width": 390,
+      "height": 844,
+      "playhead": 1.3534,
+      "decoded": 34
+    },
+    {
+      "world": "moulin-rouge",
+      "file": "walks.mp4",
+      "seconds": 55.56,
+      "width": 1100,
+      "height": 960,
+      "playhead": 1.3512,
+      "decoded": 35
+    },
+    {
+      "world": "moulin-rouge",
+      "file": "mobile.mp4",
+      "seconds": 21.76,
+      "width": 390,
+      "height": 844,
+      "playhead": 1.3517,
+      "decoded": 35
+    },
+    {
+      "world": "flowering-orchard",
+      "file": "walks.mp4",
+      "seconds": 51.6,
+      "width": 806,
+      "height": 1100,
+      "playhead": 1.3523,
+      "decoded": 35
+    },
+    {
+      "world": "flowering-orchard",
+      "file": "mobile.mp4",
+      "seconds": 18.68,
+      "width": 390,
+      "height": 844,
+      "playhead": 1.3522,
+      "decoded": 34
+    },
+    {
+      "world": "vanitas",
+      "file": "walks.mp4",
+      "seconds": 14.88,
+      "width": 1100,
+      "height": 734,
+      "playhead": 1.3525,
+      "decoded": 35
+    },
+    {
+      "world": "vanitas",
+      "file": "mobile.mp4",
+      "seconds": 11.44,
+      "width": 390,
+      "height": 844,
+      "playhead": 1.3515,
+      "decoded": 35
+    },
+    {
+      "world": "prayer-mosque",
+      "file": "walks.mp4",
+      "seconds": 22.6,
+      "width": 938,
+      "height": 1100,
+      "playhead": 1.3522,
+      "decoded": 34
+    },
+    {
+      "world": "prayer-mosque",
+      "file": "mobile.mp4",
+      "seconds": 9.92,
+      "width": 390,
+      "height": 844,
+      "playhead": 1.3527,
+      "decoded": 34
+    },
+    {
+      "world": "govardhan",
+      "file": "walks.mp4",
+      "seconds": 39.24,
+      "width": 746,
+      "height": 1100,
+      "playhead": 1.3515,
+      "decoded": 35
+    },
+    {
+      "world": "govardhan",
+      "file": "mobile.mp4",
+      "seconds": 23,
+      "width": 390,
+      "height": 844,
+      "playhead": 1.3509,
+      "decoded": 34
+    }
+  ]
+}

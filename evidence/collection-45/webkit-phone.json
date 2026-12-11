@@ -1,0 +1,916 @@
+{
+  "site": "https://simoicy99.github.io/worldpaintings/",
+  "device": "Playwright WebKit on macOS using an iPhone 13 profile",
+  "worlds": {
+    "paris": {
+      "canvas": [
+        585,
+        996
+      ],
+      "webgl": "WebGL 2.0",
+      "joystick": 104,
+      "title": "Paris Street; Rainy Day",
+      "tapped_jump": true,
+      "comparison_rgb_stddev": [
+        61.79,
+        56.58,
+        50.85
+      ],
+      "comparison_px": [
+        585,
+        454
+      ],
+      "tapped_compare_original_zoom_reset_back": true
+    },
+    "bedroom": {
+      "canvas": [
+        585,
+        996
+      ],
+      "webgl": "WebGL 2.0",
+      "joystick": 104,
+      "title": "The Bedroom",
+      "tapped_jump": true,
+      "comparison_rgb_stddev": [
+        27.51,
+        22.73,
+        52.89
+      ],
+      "comparison_px": [
+        585,
+        458
+      ],
+      "tapped_compare_original_zoom_reset_back": true
+    },
+    "vermeer": {
+      "canvas": [
+        585,
+        996
+      ],
+      "webgl": "WebGL 2.0",
+      "joystick": 104,
+      "title": "Young Woman with a Water Pitcher",
+      "tapped_jump": true,
+      "comparison_rgb_stddev": [
+        41.6,
+        39.73,
+        35.69
+      ],
+      "comparison_px": [
+        585,
+        658
+      ],
+      "tapped_compare_original_zoom_reset_back": true
+    },
+    "hiroshige": {
+      "canvas": [
+        585,
+        996
+      ],
+      "webgl": "WebGL 2.0",
+      "joystick": 104,
+      "title": "Sudden Shower over Shin-\u014chashi Bridge and Atake",
+      "tapped_jump": true,
+      "comparison_rgb_stddev": [
+        49.53,
+        41.91,
+        30.18
+      ],
+      "comparison_px": [
+        585,
+        898
+      ],
+      "tapped_compare_original_zoom_reset_back": true
+    },
+    "giverny": {
+      "canvas": [
+        585,
+        996
+      ],
+      "webgl": "WebGL 2.0",
+      "joystick": 104,
+      "title": "The Japanese Footbridge",
+      "tapped_jump": true,
+      "comparison_rgb_stddev": [
+        33.67,
+        29.71,
+        37.46
+      ],
+      "comparison_px": [
+        585,
+        472
+      ],
+      "tapped_compare_original_zoom_reset_back": true
+    },
+    "moonwatchers": {
+      "canvas": [
+        585,
+        996
+      ],
+      "webgl": "WebGL 2.0",
+      "joystick": 104,
+      "title": "Two Men Contemplating the Moon",
+      "tapped_jump": true,
+      "comparison_rgb_stddev": [
+        30.98,
+        25.19,
+        23.76
+      ],
+      "comparison_px": [
+        585,
+        467
+      ],
+      "tapped_compare_original_zoom_reset_back": true
+    },
+    "grande-jatte": {
+      "canvas": [
+        585,
+        996
+      ],
+      "webgl": "WebGL 2.0",
+      "joystick": 104,
+      "title": "A Sunday on La Grande Jatte",
+      "tapped_jump": true,
+      "comparison_rgb_stddev": [
+        34.56,
+        30.1,
+        25.35
+      ],
+      "comparison_px": [
+        585,
+        392
+      ],
+      "tapped_compare_original_zoom_reset_back": true
+    },
+    "wheat-cypresses": {
+      "canvas": [
+        585,
+        996
+      ],
+      "webgl": "WebGL 2.0",
+      "joystick": 104,
+      "title": "Wheat Field with Cypresses",
+      "tapped_jump": true,
+      "comparison_rgb_stddev": [
+        43.25,
+        36.56,
+        48.03
+      ],
+      "comparison_px": [
+        585,
+        457
+      ],
+      "tapped_compare_original_zoom_reset_back": true
+    },
+    "trouville": {
+      "canvas": [
+        585,
+        996
+      ],
+      "webgl": "WebGL 2.0",
+      "joystick": 104,
+      "title": "On the Beach at Trouville",
+      "tapped_jump": true,
+      "comparison_rgb_stddev": [
+        49.53,
+        48.05,
+        41.6
+      ],
+      "comparison_px": [
+        585,
+        325
+      ],
+      "tapped_compare_original_zoom_reset_back": true
+    },
+    "oxbow": {
+      "canvas": [
+        585,
+        996
+      ],
+      "webgl": "WebGL 2.0",
+      "joystick": 104,
+      "title": "The Oxbow",
+      "tapped_jump": true,
+      "comparison_rgb_stddev": [
+        48.19,
+        47.23,
+        54.08
+      ],
+      "comparison_px": [
+        585,
+        398
+      ],
+      "tapped_compare_original_zoom_reset_back": true
+    },
+    "landers-peak": {
+      "canvas": [
+        585,
+        996
+      ],
+      "webgl": "WebGL 2.0",
+      "joystick": 104,
+      "title": "The Rocky Mountains, Lander's Peak",
+      "tapped_jump": true,
+      "comparison_rgb_stddev": [
+        61.72,
+        69.09,
+        83.78
+      ],
+      "comparison_px": [
+        585,
+        350
+      ],
+      "tapped_compare_original_zoom_reset_back": true
+    },
+    "andes": {
+      "canvas": [
+        585,
+        996
+      ],
+      "webgl": "WebGL 2.0",
+      "joystick": 104,
+      "title": "Heart of the Andes",
+      "tapped_jump": true,
+      "comparison_rgb_stddev": [
+        49.42,
+        54.82,
+        72.22
+      ],
+      "comparison_px": [
+        585,
+        319
+      ],
+      "tapped_compare_original_zoom_reset_back": true
+    },
+    "snap-the-whip": {
+      "canvas": [
+        585,
+        996
+      ],
+      "webgl": "WebGL 2.0",
+      "joystick": 104,
+      "title": "Snap the Whip",
+      "tapped_jump": true,
+      "comparison_rgb_stddev": [
+        27.94,
+        31.81,
+        36.09
+      ],
+      "comparison_px": [
+        585,
+        357
+      ],
+      "tapped_compare_original_zoom_reset_back": true
+    },
+    "dance-class": {
+      "canvas": [
+        585,
+        996
+      ],
+      "webgl": "WebGL 2.0",
+      "joystick": 104,
+      "title": "The Dance Class",
+      "tapped_jump": true,
+      "comparison_rgb_stddev": [
+        28.57,
+        29.71,
+        25.22
+      ],
+      "comparison_px": [
+        585,
+        637
+      ],
+      "tapped_compare_original_zoom_reset_back": true
+    },
+    "winter-boulevard": {
+      "canvas": [
+        585,
+        996
+      ],
+      "webgl": "WebGL 2.0",
+      "joystick": 104,
+      "title": "The Boulevard Montmartre on a Winter Morning",
+      "tapped_jump": true,
+      "comparison_rgb_stddev": [
+        38.46,
+        36.69,
+        33.28
+      ],
+      "comparison_px": [
+        585,
+        471
+      ],
+      "tapped_compare_original_zoom_reset_back": true
+    },
+    "campo-angelo": {
+      "canvas": [
+        585,
+        996
+      ],
+      "webgl": "WebGL 2.0",
+      "joystick": 104,
+      "title": "Campo Sant'Angelo, Venice",
+      "tapped_jump": true,
+      "comparison_rgb_stddev": [
+        40.58,
+        47.55,
+        48.18
+      ],
+      "comparison_px": [
+        585,
+        353
+      ],
+      "tapped_compare_original_zoom_reset_back": true
+    },
+    "salisbury": {
+      "canvas": [
+        585,
+        996
+      ],
+      "webgl": "WebGL 2.0",
+      "joystick": 104,
+      "title": "Salisbury Cathedral from the Bishop's Grounds",
+      "tapped_jump": true,
+      "comparison_rgb_stddev": [
+        37.94,
+        38.42,
+        40.67
+      ],
+      "comparison_px": [
+        585,
+        459
+      ],
+      "tapped_compare_original_zoom_reset_back": true
+    },
+    "lion-repast": {
+      "canvas": [
+        585,
+        996
+      ],
+      "webgl": "WebGL 2.0",
+      "joystick": 104,
+      "title": "The Repast of the Lion",
+      "tapped_jump": true,
+      "comparison_rgb_stddev": [
+        39.79,
+        36.96,
+        41.91
+      ],
+      "comparison_px": [
+        585,
+        411
+      ],
+      "tapped_compare_original_zoom_reset_back": true
+    },
+    "sainte-victoire": {
+      "canvas": [
+        585,
+        996
+      ],
+      "webgl": "WebGL 2.0",
+      "joystick": 104,
+      "title": "Mont Sainte-Victoire and the Viaduct of the Arc River Valley",
+      "tapped_jump": true,
+      "comparison_rgb_stddev": [
+        37.71,
+        31.19,
+        37.37
+      ],
+      "comparison_px": [
+        585,
+        469
+      ],
+      "tapped_compare_original_zoom_reset_back": true
+    },
+    "dutch-arbor": {
+      "canvas": [
+        585,
+        996
+      ],
+      "webgl": "WebGL 2.0",
+      "joystick": 104,
+      "title": "A Woman and Two Men in an Arbor",
+      "tapped_jump": true,
+      "comparison_rgb_stddev": [
+        27.1,
+        20.88,
+        15.58
+      ],
+      "comparison_px": [
+        585,
+        682
+      ],
+      "tapped_compare_original_zoom_reset_back": true
+    },
+    "calves": {
+      "canvas": [
+        585,
+        996
+      ],
+      "webgl": "WebGL 2.0",
+      "joystick": 104,
+      "title": "Weaning the Calves",
+      "tapped_jump": true,
+      "comparison_rgb_stddev": [
+        37.69,
+        36.94,
+        39.5
+      ],
+      "comparison_px": [
+        585,
+        470
+      ],
+      "tapped_compare_original_zoom_reset_back": true
+    },
+    "seashore": {
+      "canvas": [
+        585,
+        996
+      ],
+      "webgl": "WebGL 2.0",
+      "joystick": 104,
+      "title": "By the Seashore",
+      "tapped_jump": true,
+      "comparison_rgb_stddev": [
+        44.19,
+        32.57,
+        36.37
+      ],
+      "comparison_px": [
+        585,
+        740
+      ],
+      "tapped_compare_original_zoom_reset_back": true
+    },
+    "knitting": {
+      "canvas": [
+        585,
+        996
+      ],
+      "webgl": "WebGL 2.0",
+      "joystick": 104,
+      "title": "Young Woman Knitting",
+      "tapped_jump": true,
+      "comparison_rgb_stddev": [
+        44.11,
+        29.74,
+        34.12
+      ],
+      "comparison_px": [
+        585,
+        485
+      ],
+      "tapped_compare_original_zoom_reset_back": true
+    },
+    "childs-bath": {
+      "canvas": [
+        585,
+        996
+      ],
+      "webgl": "WebGL 2.0",
+      "joystick": 104,
+      "title": "The Child's Bath",
+      "tapped_jump": true,
+      "comparison_rgb_stddev": [
+        39.01,
+        38.82,
+        42.75
+      ],
+      "comparison_px": [
+        585,
+        887
+      ],
+      "tapped_compare_original_zoom_reset_back": true
+    },
+    "villeneuve-bridge": {
+      "canvas": [
+        585,
+        996
+      ],
+      "webgl": "WebGL 2.0",
+      "joystick": 104,
+      "title": "The Bridge at Villeneuve-la-Garenne",
+      "tapped_jump": true,
+      "comparison_rgb_stddev": [
+        32.38,
+        26.42,
+        34.94
+      ],
+      "comparison_px": [
+        585,
+        443
+      ],
+      "tapped_compare_original_zoom_reset_back": true
+    },
+    "harvesters": {
+      "canvas": [
+        585,
+        996
+      ],
+      "webgl": "WebGL 2.0",
+      "joystick": 104,
+      "title": "The Harvesters",
+      "tapped_jump": true,
+      "comparison_rgb_stddev": [
+        50.03,
+        46.85,
+        50.55
+      ],
+      "comparison_px": [
+        585,
+        429
+      ],
+      "tapped_compare_original_zoom_reset_back": true
+    },
+    "toledo": {
+      "canvas": [
+        585,
+        996
+      ],
+      "webgl": "WebGL 2.0",
+      "joystick": 104,
+      "title": "View of Toledo",
+      "tapped_jump": true,
+      "comparison_rgb_stddev": [
+        21.93,
+        23.64,
+        26.55
+      ],
+      "comparison_px": [
+        585,
+        661
+      ],
+      "tapped_compare_original_zoom_reset_back": true
+    },
+    "delaware-crossing": {
+      "canvas": [
+        585,
+        996
+      ],
+      "webgl": "WebGL 2.0",
+      "joystick": 104,
+      "title": "Washington Crossing the Delaware",
+      "tapped_jump": true,
+      "comparison_rgb_stddev": [
+        51.06,
+        49.11,
+        40.97
+      ],
+      "comparison_px": [
+        585,
+        342
+      ],
+      "tapped_compare_original_zoom_reset_back": true
+    },
+    "socrates": {
+      "canvas": [
+        585,
+        996
+      ],
+      "webgl": "WebGL 2.0",
+      "joystick": 104,
+      "title": "The Death of Socrates",
+      "tapped_jump": true,
+      "comparison_rgb_stddev": [
+        26.39,
+        19.98,
+        13.51
+      ],
+      "comparison_px": [
+        585,
+        389
+      ],
+      "tapped_compare_original_zoom_reset_back": true
+    },
+    "madame-x": {
+      "canvas": [
+        585,
+        996
+      ],
+      "webgl": "WebGL 2.0",
+      "joystick": 104,
+      "title": "Madame X (Virginie Am\u00e9lie Avegno Gautreau)",
+      "tapped_jump": true,
+      "comparison_rgb_stddev": [
+        33.69,
+        29.58,
+        25.27
+      ],
+      "comparison_px": [
+        520,
+        996
+      ],
+      "tapped_compare_original_zoom_reset_back": true
+    },
+    "card-players": {
+      "canvas": [
+        585,
+        996
+      ],
+      "webgl": "WebGL 2.0",
+      "joystick": 104,
+      "title": "The Card Players",
+      "tapped_jump": true,
+      "comparison_rgb_stddev": [
+        42.36,
+        41.2,
+        41.43
+      ],
+      "comparison_px": [
+        585,
+        461
+      ],
+      "tapped_compare_original_zoom_reset_back": true
+    },
+    "horse-fair": {
+      "canvas": [
+        585,
+        996
+      ],
+      "webgl": "WebGL 2.0",
+      "joystick": 104,
+      "title": "The Horse Fair",
+      "tapped_jump": true,
+      "comparison_rgb_stddev": [
+        37.39,
+        35.27,
+        33.59
+      ],
+      "comparison_px": [
+        585,
+        281
+      ],
+      "tapped_compare_original_zoom_reset_back": true
+    },
+    "circus-sideshow": {
+      "canvas": [
+        585,
+        996
+      ],
+      "webgl": "WebGL 2.0",
+      "joystick": 104,
+      "title": "Circus Sideshow (Parade de cirque)",
+      "tapped_jump": true,
+      "comparison_rgb_stddev": [
+        29.07,
+        21.91,
+        18.15
+      ],
+      "comparison_px": [
+        585,
+        387
+      ],
+      "tapped_compare_original_zoom_reset_back": true
+    },
+    "oude-kerk": {
+      "canvas": [
+        585,
+        996
+      ],
+      "webgl": "WebGL 2.0",
+      "joystick": 104,
+      "title": "Interior of the Oude Kerk, Delft",
+      "tapped_jump": true,
+      "comparison_rgb_stddev": [
+        41.76,
+        40.15,
+        36.39
+      ],
+      "comparison_px": [
+        585,
+        819
+      ],
+      "tapped_compare_original_zoom_reset_back": true
+    },
+    "island-dead": {
+      "canvas": [
+        585,
+        996
+      ],
+      "webgl": "WebGL 2.0",
+      "joystick": 104,
+      "title": "Island of the Dead",
+      "tapped_jump": true,
+      "comparison_rgb_stddev": [
+        22.94,
+        10.38,
+        10.31
+      ],
+      "comparison_px": [
+        585,
+        354
+      ],
+      "tapped_compare_original_zoom_reset_back": true
+    },
+    "basket-apples": {
+      "canvas": [
+        585,
+        996
+      ],
+      "webgl": "WebGL 2.0",
+      "joystick": 104,
+      "title": "The Basket of Apples",
+      "tapped_jump": true,
+      "comparison_rgb_stddev": [
+        33.59,
+        36.05,
+        38.33
+      ],
+      "comparison_px": [
+        585,
+        467
+      ],
+      "tapped_compare_original_zoom_reset_back": true
+    },
+    "song-lark": {
+      "canvas": [
+        585,
+        996
+      ],
+      "webgl": "WebGL 2.0",
+      "joystick": 104,
+      "title": "The Song of the Lark",
+      "tapped_jump": true,
+      "comparison_rgb_stddev": [
+        60.07,
+        47.04,
+        31.4
+      ],
+      "comparison_px": [
+        585,
+        758
+      ],
+      "tapped_compare_original_zoom_reset_back": true
+    },
+    "eight-bridges": {
+      "canvas": [
+        585,
+        996
+      ],
+      "webgl": "WebGL 2.0",
+      "joystick": 104,
+      "title": "Irises at Yatsuhashi (Eight Bridges)",
+      "tapped_jump": true,
+      "comparison_rgb_stddev": [
+        76.14,
+        42.9,
+        25.77
+      ],
+      "comparison_px": [
+        585,
+        267
+      ],
+      "tapped_compare_original_zoom_reset_back": true
+    },
+    "gulf-stream": {
+      "canvas": [
+        585,
+        996
+      ],
+      "webgl": "WebGL 2.0",
+      "joystick": 104,
+      "title": "The Gulf Stream",
+      "tapped_jump": true,
+      "comparison_rgb_stddev": [
+        50.68,
+        42.05,
+        32.8
+      ],
+      "comparison_px": [
+        585,
+        350
+      ],
+      "tapped_compare_original_zoom_reset_back": true
+    },
+    "improvisation-30": {
+      "canvas": [
+        585,
+        996
+      ],
+      "webgl": "WebGL 2.0",
+      "joystick": 104,
+      "title": "Improvisation No. 30 (Cannons)",
+      "tapped_jump": true,
+      "comparison_rgb_stddev": [
+        43.49,
+        34.88,
+        31.49
+      ],
+      "comparison_px": [
+        585,
+        587
+      ],
+      "tapped_compare_original_zoom_reset_back": true
+    },
+    "moulin-rouge": {
+      "canvas": [
+        585,
+        996
+      ],
+      "webgl": "WebGL 2.0",
+      "joystick": 104,
+      "title": "At the Moulin Rouge",
+      "tapped_jump": true,
+      "comparison_rgb_stddev": [
+        29.09,
+        25.1,
+        22.61
+      ],
+      "comparison_px": [
+        585,
+        511
+      ],
+      "tapped_compare_original_zoom_reset_back": true
+    },
+    "flowering-orchard": {
+      "canvas": [
+        585,
+        996
+      ],
+      "webgl": "WebGL 2.0",
+      "joystick": 104,
+      "title": "The Flowering Orchard",
+      "tapped_jump": true,
+      "comparison_rgb_stddev": [
+        39.73,
+        35.96,
+        40.68
+      ],
+      "comparison_px": [
+        585,
+        798
+      ],
+      "tapped_compare_original_zoom_reset_back": true
+    },
+    "vanitas": {
+      "canvas": [
+        585,
+        996
+      ],
+      "webgl": "WebGL 2.0",
+      "joystick": 104,
+      "title": "Still Life with a Skull and a Writing Quill",
+      "tapped_jump": true,
+      "comparison_rgb_stddev": [
+        38.56,
+        29.58,
+        19.93
+      ],
+      "comparison_px": [
+        585,
+        391
+      ],
+      "tapped_compare_original_zoom_reset_back": true
+    },
+    "prayer-mosque": {
+      "canvas": [
+        585,
+        996
+      ],
+      "webgl": "WebGL 2.0",
+      "joystick": 104,
+      "title": "Prayer in the Mosque",
+      "tapped_jump": true,
+      "comparison_rgb_stddev": [
+        38.58,
+        36.87,
+        29.7
+      ],
+      "comparison_px": [
+        585,
+        685
+      ],
+      "tapped_compare_original_zoom_reset_back": true
+    },
+    "govardhan": {
+      "canvas": [
+        585,
+        996
+      ],
+      "webgl": "WebGL 2.0",
+      "joystick": 104,
+      "title": "Krishna Lifts Mount Govardhan",
+      "tapped_jump": true,
+      "comparison_rgb_stddev": [
+        31.82,
+        24.41,
+        22.44
+      ],
+      "comparison_px": [
+        585,
+        862
+      ],
+      "tapped_compare_original_zoom_reset_back": true
+    }
+  },
+  "page_errors": [],
+  "http_errors": [],
+  "browser_version": "27.2",
+  "gallery": {
+    "width": 390,
+    "height": 664,
+    "scrollWidth": 390,
+    "touchPoints": 0,
+    "works": 45
+  }
+}

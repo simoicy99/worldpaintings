@@ -1,0 +1,69 @@
+{
+  "release": "39160ba776af8a263f622ef7b4e72425435f9b58",
+  "checks": {
+    "public-jump45": 0,
+    "public-gallery45": 0,
+    "public-webkit45": 0,
+    "public-render45": 0,
+    "public-creator-desktop": 0,
+    "public-creator-webkit-phone": 0,
+    "public-creator-photo-and-titles": 0,
+    "public-jump-at-destinations-1": 0,
+    "public-jump-at-destinations-2": 0,
+    "public-jump-at-destinations-3": 0,
+    "public-jump-at-destinations-4": 0,
+    "public-media45": 0,
+    "public-walk-links45": 0,
+    "public-title-lookup": 0
+  },
+  "initial_checks": {
+    "public-jump45": 1,
+    "public-gallery45": 0,
+    "public-webkit45": 0,
+    "public-render45": 0,
+    "public-creator-desktop": 0,
+    "public-creator-webkit-phone": 1,
+    "public-creator-photo-and-titles": 0,
+    "public-jump-at-destinations-1": 0,
+    "public-jump-at-destinations-2": 0,
+    "public-jump-at-destinations-3": 0,
+    "public-jump-at-destinations-4": 0,
+    "public-media45": 0,
+    "public-walk-links45": 1,
+    "public-title-lookup": 0
+  },
+  "verified_reruns": {
+    "public-jump45": {
+      "check": "public-jump45",
+      "exit": 0,
+      "worlds": 45,
+      "retried": [
+        "grande-jatte",
+        "dutch-arbor"
+      ],
+      "reason": "Two page navigations were interrupted while the test Mac slept. All walking, keyboard jump and touch checks were repeated in those worlds."
+    },
+    "public-walk-links45": {
+      "check": "public-walk-links45",
+      "exit": 0,
+      "all": 90,
+      "targeted": [
+        "https://simoicy99.github.io/worldpaintings/review/hiroshige/walks.mp4#t=16.13,41.32",
+        "https://simoicy99.github.io/worldpaintings/review/moonwatchers/walks.mp4#t=0.30,4.37"
+      ],
+      "reason": "Two intermittent media decoder or network failures. Each affected public time range was independently replayed and decoded."
+    },
+    "public-creator-webkit-phone": {
+      "check": "public-creator-webkit-phone",
+      "exit": 0,
+      "reason": "The original test accumulated integer-pixel estimates of very short joystick holds. In the public world a 30 ms hold moved 0.089 m, less than one measured pixel. Longer physical holds produced measurable optical travel. Repeated the full named-world and upload flow with the revised observation.",
+      "real_probe_m": [
+        0.089,
+        0.675,
+        1.755
+      ],
+      "optical_strafe_px": -38.0,
+      "landing_difference": 0.0
+    }
+  }
+}

@@ -1,0 +1,408 @@
+{
+  "base": "https://simoicy99.github.io/worldpaintings/",
+  "screens": {
+    "gallery-desktop": "gallery-desktop.jpg",
+    "gallery-phone": "gallery-phone.jpg"
+  },
+  "errors": [],
+  "responses": [],
+  "navigation": {
+    "initial": [
+      "paris",
+      "bedroom",
+      "vermeer",
+      "hiroshige",
+      "giverny",
+      "moonwatchers",
+      "grande-jatte",
+      "wheat-cypresses",
+      "trouville",
+      "oxbow",
+      "landers-peak",
+      "andes",
+      "snap-the-whip",
+      "dance-class",
+      "winter-boulevard",
+      "campo-angelo",
+      "salisbury",
+      "lion-repast",
+      "sainte-victoire",
+      "dutch-arbor",
+      "calves",
+      "seashore",
+      "knitting",
+      "childs-bath",
+      "villeneuve-bridge",
+      "harvesters",
+      "toledo",
+      "delaware-crossing",
+      "socrates",
+      "madame-x",
+      "card-players",
+      "horse-fair",
+      "circus-sideshow",
+      "oude-kerk",
+      "island-dead",
+      "basket-apples",
+      "song-lark",
+      "eight-bridges",
+      "gulf-stream",
+      "improvisation-30",
+      "moulin-rouge",
+      "flowering-orchard",
+      "vanitas",
+      "prayer-mosque",
+      "govardhan"
+    ],
+    "gallery_downloads": [
+      "baskervville-latin-400.woff2",
+      "index-CF-MxAAx.css",
+      "index-SZpiOeyY.js",
+      "instrument-sans-latin-400.woff2",
+      "baskervville-italic-latin-400.woff2",
+      "instrument-sans-latin-500.woff2",
+      "instrument-sans-latin-600.woff2",
+      "thumb.webp",
+      "thumb.webp",
+      "thumb.webp"
+    ],
+    "Ohashi": [
+      "/worldpaintings/?world=hiroshige"
+    ],
+    "Monet": [
+      "/worldpaintings/?world=giverny"
+    ],
+    "Vermeer": [
+      "/worldpaintings/?world=vermeer"
+    ],
+    "The Bedroom": [
+      "/worldpaintings/?world=bedroom"
+    ],
+    "436535": [
+      "/worldpaintings/?world=wheat-cypresses"
+    ],
+    "Cassatt": [
+      "/worldpaintings/?world=childs-bath"
+    ],
+    "Caillebotte": [
+      "/worldpaintings/?world=paris"
+    ],
+    "435809": [
+      "/worldpaintings/?world=harvesters"
+    ],
+    "Yatsuhashi": [
+      "/worldpaintings/?world=eight-bridges"
+    ],
+    "Mount Govardhan": [
+      "/worldpaintings/?world=govardhan"
+    ],
+    "desktop_grid": [
+      [
+        46.078125,
+        236.703125,
+        428.15625
+      ],
+      [
+        505.90625,
+        236.703125,
+        428.171875
+      ],
+      [
+        965.75,
+        236.703125,
+        428.15625
+      ],
+      [
+        46.078125,
+        712.5,
+        428.15625
+      ],
+      [
+        505.90625,
+        712.5,
+        428.171875
+      ]
+    ],
+    "combined_artist_filter": true,
+    "back_forward": true,
+    "legacy_paris": true,
+    "legacy_review": true
+  },
+  "worlds": {
+    "paris": {
+      "title": "Paris Street; Rainy Day",
+      "controls": true
+    },
+    "bedroom": {
+      "title": "The Bedroom",
+      "controls": true
+    },
+    "vermeer": {
+      "title": "Young Woman with a Water Pitcher",
+      "controls": true
+    },
+    "hiroshige": {
+      "title": "Sudden Shower over Shin-Ōhashi Bridge and Atake",
+      "controls": true
+    },
+    "giverny": {
+      "title": "The Japanese Footbridge",
+      "controls": true
+    },
+    "moonwatchers": {
+      "title": "Two Men Contemplating the Moon",
+      "controls": true
+    },
+    "grande-jatte": {
+      "title": "A Sunday on La Grande Jatte",
+      "controls": true
+    },
+    "wheat-cypresses": {
+      "title": "Wheat Field with Cypresses",
+      "controls": true
+    },
+    "trouville": {
+      "title": "On the Beach at Trouville",
+      "controls": true
+    },
+    "oxbow": {
+      "title": "The Oxbow",
+      "controls": true
+    },
+    "landers-peak": {
+      "title": "The Rocky Mountains, Lander's Peak",
+      "controls": true
+    },
+    "andes": {
+      "title": "Heart of the Andes",
+      "controls": true
+    },
+    "snap-the-whip": {
+      "title": "Snap the Whip",
+      "controls": true
+    },
+    "dance-class": {
+      "title": "The Dance Class",
+      "controls": true
+    },
+    "winter-boulevard": {
+      "title": "The Boulevard Montmartre on a Winter Morning",
+      "controls": true
+    },
+    "campo-angelo": {
+      "title": "Campo Sant'Angelo, Venice",
+      "controls": true
+    },
+    "salisbury": {
+      "title": "Salisbury Cathedral from the Bishop's Grounds",
+      "controls": true
+    },
+    "lion-repast": {
+      "title": "The Repast of the Lion",
+      "controls": true
+    },
+    "sainte-victoire": {
+      "title": "Mont Sainte-Victoire and the Viaduct of the Arc River Valley",
+      "controls": true
+    },
+    "dutch-arbor": {
+      "title": "A Woman and Two Men in an Arbor",
+      "controls": true
+    },
+    "calves": {
+      "title": "Weaning the Calves",
+      "controls": true
+    },
+    "seashore": {
+      "title": "By the Seashore",
+      "controls": true
+    },
+    "knitting": {
+      "title": "Young Woman Knitting",
+      "controls": true
+    },
+    "childs-bath": {
+      "title": "The Child's Bath",
+      "controls": true
+    },
+    "villeneuve-bridge": {
+      "title": "The Bridge at Villeneuve-la-Garenne",
+      "controls": true
+    },
+    "harvesters": {
+      "title": "The Harvesters",
+      "controls": true
+    },
+    "toledo": {
+      "title": "View of Toledo",
+      "controls": true
+    },
+    "delaware-crossing": {
+      "title": "Washington Crossing the Delaware",
+      "controls": true
+    },
+    "socrates": {
+      "title": "The Death of Socrates",
+      "controls": true
+    },
+    "madame-x": {
+      "title": "Madame X (Virginie Amélie Avegno Gautreau)",
+      "controls": true
+    },
+    "card-players": {
+      "title": "The Card Players",
+      "controls": true
+    },
+    "horse-fair": {
+      "title": "The Horse Fair",
+      "controls": true
+    },
+    "circus-sideshow": {
+      "title": "Circus Sideshow (Parade de cirque)",
+      "controls": true
+    },
+    "oude-kerk": {
+      "title": "Interior of the Oude Kerk, Delft",
+      "controls": true
+    },
+    "island-dead": {
+      "title": "Island of the Dead",
+      "controls": true
+    },
+    "basket-apples": {
+      "title": "The Basket of Apples",
+      "controls": true
+    },
+    "song-lark": {
+      "title": "The Song of the Lark",
+      "controls": true
+    },
+    "eight-bridges": {
+      "title": "Irises at Yatsuhashi (Eight Bridges)",
+      "controls": true
+    },
+    "gulf-stream": {
+      "title": "The Gulf Stream",
+      "controls": true
+    },
+    "improvisation-30": {
+      "title": "Improvisation No. 30 (Cannons)",
+      "controls": true
+    },
+    "moulin-rouge": {
+      "title": "At the Moulin Rouge",
+      "controls": true
+    },
+    "flowering-orchard": {
+      "title": "The Flowering Orchard",
+      "controls": true
+    },
+    "vanitas": {
+      "title": "Still Life with a Skull and a Writing Quill",
+      "controls": true
+    },
+    "prayer-mosque": {
+      "title": "Prayer in the Mosque",
+      "controls": true
+    },
+    "govardhan": {
+      "title": "Krishna Lifts Mount Govardhan",
+      "controls": true
+    }
+  },
+  "screens_captured_in_browser_run": [
+    "gallery-desktop",
+    "paris-opening",
+    "bedroom-opening",
+    "vermeer-opening",
+    "hiroshige-opening",
+    "giverny-opening",
+    "moonwatchers-opening",
+    "grande-jatte-opening",
+    "wheat-cypresses-opening",
+    "trouville-opening",
+    "oxbow-opening",
+    "landers-peak-opening",
+    "andes-opening",
+    "snap-the-whip-opening",
+    "dance-class-opening",
+    "winter-boulevard-opening",
+    "campo-angelo-opening",
+    "salisbury-opening",
+    "lion-repast-opening",
+    "sainte-victoire-opening",
+    "dutch-arbor-opening",
+    "calves-opening",
+    "seashore-opening",
+    "knitting-opening",
+    "childs-bath-opening",
+    "villeneuve-bridge-opening",
+    "harvesters-opening",
+    "toledo-opening",
+    "delaware-crossing-opening",
+    "socrates-opening",
+    "madame-x-opening",
+    "card-players-opening",
+    "horse-fair-opening",
+    "circus-sideshow-opening",
+    "oude-kerk-opening",
+    "island-dead-opening",
+    "basket-apples-opening",
+    "song-lark-opening",
+    "eight-bridges-opening",
+    "gulf-stream-opening",
+    "improvisation-30-opening",
+    "moulin-rouge-opening",
+    "flowering-orchard-opening",
+    "vanitas-opening",
+    "prayer-mosque-opening",
+    "govardhan-opening",
+    "gallery-phone",
+    "paris-phone",
+    "bedroom-phone",
+    "vermeer-phone",
+    "hiroshige-phone",
+    "giverny-phone",
+    "moonwatchers-phone",
+    "grande-jatte-phone",
+    "wheat-cypresses-phone",
+    "trouville-phone",
+    "oxbow-phone",
+    "landers-peak-phone",
+    "andes-phone",
+    "snap-the-whip-phone",
+    "dance-class-phone",
+    "winter-boulevard-phone",
+    "campo-angelo-phone",
+    "salisbury-phone",
+    "lion-repast-phone",
+    "sainte-victoire-phone",
+    "dutch-arbor-phone",
+    "calves-phone",
+    "seashore-phone",
+    "knitting-phone",
+    "childs-bath-phone",
+    "villeneuve-bridge-phone",
+    "harvesters-phone",
+    "toledo-phone",
+    "delaware-crossing-phone",
+    "socrates-phone",
+    "madame-x-phone",
+    "card-players-phone",
+    "horse-fair-phone",
+    "circus-sideshow-phone",
+    "oude-kerk-phone",
+    "island-dead-phone",
+    "basket-apples-phone",
+    "song-lark-phone",
+    "eight-bridges-phone",
+    "gulf-stream-phone",
+    "improvisation-30-phone",
+    "moulin-rouge-phone",
+    "flowering-orchard-phone",
+    "vanitas-phone",
+    "prayer-mosque-phone",
+    "govardhan-phone"
+  ],
+  "screens_note": "The two linked gallery images were captured on the same public build after visible thumbnails decoded. Each world also has its own comparison, two walks and phone recording in the review index."
+}

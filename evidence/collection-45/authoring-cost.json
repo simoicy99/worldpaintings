@@ -1,0 +1,662 @@
+{
+  "scope": "Twenty further museum worlds and the on-device title and picture creator, local model, user interface, tools and visual revisions.",
+  "basis": "Claude Code reported USD estimates. Multiple receipts from the same conversation are counted once at their highest cumulative cost. Previous editions use their existing published ledgers.",
+  "new_recorded_sessions": 71,
+  "new_estimated_usd": 486.65,
+  "previous_estimated_usd": 491.35,
+  "project_recorded_estimate_usd": 978.0,
+  "image_generation_and_codex_pricing_available": false,
+  "actual_invoice": null,
+  "paid_remote_model_calls_per_world_creation": 0,
+  "sessions": [
+    {
+      "work": [
+        "artists/basket-apples"
+      ],
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "usage_usd": 16.38169
+    },
+    {
+      "work": [
+        "artists/card-players"
+      ],
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "usage_usd": 11.90035
+    },
+    {
+      "work": [
+        "artists/circus-sideshow"
+      ],
+      "models": [
+        "claude-fable-5-2",
+        "claude-opus-5-5"
+      ],
+      "usage_usd": 16.40876
+    },
+    {
+      "work": [
+        "artists/delaware-crossing"
+      ],
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "usage_usd": 24.54061
+    },
+    {
+      "work": [
+        "artists/eight-bridges"
+      ],
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "usage_usd": 12.85908
+    },
+    {
+      "work": [
+        "artists/flowering-orchard"
+      ],
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "usage_usd": 17.74955
+    },
+    {
+      "work": [
+        "artists/govardhan"
+      ],
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "usage_usd": 12.21936
+    },
+    {
+      "work": [
+        "artists/gulf-stream"
+      ],
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "usage_usd": 16.22458
+    },
+    {
+      "work": [
+        "artists/harvesters"
+      ],
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "usage_usd": 19.0312
+    },
+    {
+      "work": [
+        "artists/horse-fair"
+      ],
+      "models": [
+        "claude-fable-5-2",
+        "claude-opus-5-5"
+      ],
+      "usage_usd": 11.20838
+    },
+    {
+      "work": [
+        "artists/improvisation-30"
+      ],
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "usage_usd": 12.71778
+    },
+    {
+      "work": [
+        "artists/island-dead"
+      ],
+      "models": [
+        "claude-fable-5-2",
+        "claude-opus-5-5"
+      ],
+      "usage_usd": 14.35831
+    },
+    {
+      "work": [
+        "artists/madame-x"
+      ],
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "usage_usd": 12.45396
+    },
+    {
+      "work": [
+        "artists/moulin-rouge"
+      ],
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "usage_usd": 13.44402
+    },
+    {
+      "work": [
+        "artists/oude-kerk"
+      ],
+      "models": [
+        "claude-fable-5-2",
+        "claude-opus-5-5"
+      ],
+      "usage_usd": 14.97392
+    },
+    {
+      "work": [
+        "artists/prayer-mosque"
+      ],
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "usage_usd": 13.73303
+    },
+    {
+      "work": [
+        "artists/socrates"
+      ],
+      "models": [
+        "claude-fable-5-2",
+        "claude-opus-5-5"
+      ],
+      "usage_usd": 11.91024
+    },
+    {
+      "work": [
+        "artists/song-lark"
+      ],
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "usage_usd": 11.18437
+    },
+    {
+      "work": [
+        "artists/toledo"
+      ],
+      "models": [
+        "claude-fable-5-2",
+        "claude-opus-5-5"
+      ],
+      "usage_usd": 15.11087
+    },
+    {
+      "work": [
+        "artists/vanitas"
+      ],
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "usage_usd": 14.0649
+    },
+    {
+      "work": [
+        "work/cabaret-entry"
+      ],
+      "models": [
+        "claude-opus-4-8"
+      ],
+      "usage_usd": 5.70612
+    },
+    {
+      "work": [
+        "work/cabaret-figures"
+      ],
+      "models": [
+        "claude-opus-4-8"
+      ],
+      "usage_usd": 9.79957
+    },
+    {
+      "work": [
+        "work/catalog"
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "usage_usd": 0.29662
+    },
+    {
+      "work": [
+        "work/church-plan-ids"
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "usage_usd": 0.07921
+    },
+    {
+      "work": [
+        "work/creator-examples"
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "usage_usd": 0.39428
+    },
+    {
+      "work": [
+        "work/creator-readiness"
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "usage_usd": 0.35354
+    },
+    {
+      "work": [
+        "work/creator-sky-rays"
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "usage_usd": 0.27223
+    },
+    {
+      "work": [
+        "work/creator-visual-fix"
+      ],
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "usage_usd": 17.01101
+    },
+    {
+      "work": [
+        "work/dawn-background"
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "usage_usd": 0.09961
+    },
+    {
+      "work": [
+        "work/delaware-film"
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "usage_usd": 0.09292
+    },
+    {
+      "work": [
+        "work/delaware-map"
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "usage_usd": 0.10352
+    },
+    {
+      "work": [
+        "work/depth"
+      ],
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "usage_usd": 2.43649
+    },
+    {
+      "work": [
+        "work/docs"
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "usage_usd": 1.00769
+    },
+    {
+      "work": [
+        "work/early-art-review"
+      ],
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "usage_usd": 12.95883
+    },
+    {
+      "work": [
+        "work/edition-docs"
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "usage_usd": 0.79217
+    },
+    {
+      "work": [
+        "work/engine-finish",
+        "work/image-engine"
+      ],
+      "models": [
+        "claude-fable-5-2",
+        "claude-opus-5-5"
+      ],
+      "usage_usd": 17.07165
+    },
+    {
+      "work": [
+        "work/field-and-mosque-polish"
+      ],
+      "models": [
+        "claude-opus-4-8"
+      ],
+      "usage_usd": 12.02239
+    },
+    {
+      "work": [
+        "work/folio-caption"
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "usage_usd": 0.19578
+    },
+    {
+      "work": [
+        "work/foreground-model"
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "usage_usd": 0.75358
+    },
+    {
+      "work": [
+        "work/gulf-figure-joint"
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "usage_usd": 0.27215
+    },
+    {
+      "work": [
+        "work/gulf-profile"
+      ],
+      "models": [
+        "claude-opus-4-8"
+      ],
+      "usage_usd": 3.71002
+    },
+    {
+      "work": [
+        "work/horse-visual-fix"
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "usage_usd": 1.22344
+    },
+    {
+      "work": [
+        "work/iconic"
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "usage_usd": 0.648
+    },
+    {
+      "work": [
+        "work/input-evidence-timing"
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "usage_usd": 0.63458
+    },
+    {
+      "work": [
+        "work/iris-visual-review"
+      ],
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "usage_usd": 6.43595
+    },
+    {
+      "work": [
+        "work/island-church-review"
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "usage_usd": 1.4453
+    },
+    {
+      "work": [
+        "work/known-photograph"
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "usage_usd": 0.38969
+    },
+    {
+      "work": [
+        "work/local-images"
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "usage_usd": 0.2923
+    },
+    {
+      "work": [
+        "work/mountain-miniature-review"
+      ],
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "usage_usd": 10.30976
+    },
+    {
+      "work": [
+        "work/mountain-plan"
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "usage_usd": 0.13566
+    },
+    {
+      "work": [
+        "work/nga-index",
+        "work/nga-links"
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "usage_usd": 0.41755
+    },
+    {
+      "work": [
+        "work/offshore-and-abstract-polish"
+      ],
+      "models": [
+        "claude-opus-4-8"
+      ],
+      "usage_usd": 26.16944
+    },
+    {
+      "work": [
+        "work/orchard-map"
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "usage_usd": 0.12138
+    },
+    {
+      "work": [
+        "work/phone-strafe-verification"
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "usage_usd": 0.1177
+    },
+    {
+      "work": [
+        "work/preserve-test-output"
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "usage_usd": 0.08868
+    },
+    {
+      "work": [
+        "work/privacy-verdict"
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "usage_usd": 0.1147
+    },
+    {
+      "work": [
+        "work/qa-maintenance"
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "usage_usd": 1.68411
+    },
+    {
+      "work": [
+        "work/recorded-turn-cadence"
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "usage_usd": 0.24174
+    },
+    {
+      "work": [
+        "work/registered-backgrounds"
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "usage_usd": 0.15312
+    },
+    {
+      "work": [
+        "work/release-links"
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "usage_usd": 0.13433
+    },
+    {
+      "work": [
+        "work/river-and-still-life-review"
+      ],
+      "models": [
+        "claude-opus-4-8"
+      ],
+      "usage_usd": 13.40644
+    },
+    {
+      "work": [
+        "work/river-material-hook"
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "usage_usd": 0.17692
+    },
+    {
+      "work": [
+        "work/room-and-orchard-polish"
+      ],
+      "models": [
+        "claude-opus-4-8"
+      ],
+      "usage_usd": 11.43309
+    },
+    {
+      "work": [
+        "work/sargent-parallax"
+      ],
+      "models": [
+        "claude-opus-4-8"
+      ],
+      "usage_usd": 4.63974
+    },
+    {
+      "work": [
+        "work/sargent-studio-review"
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "usage_usd": 0.6446
+    },
+    {
+      "work": [
+        "work/search-merge"
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "usage_usd": 0.60457
+    },
+    {
+      "work": [
+        "work/skull-and-field-review"
+      ],
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "usage_usd": 9.74731
+    },
+    {
+      "work": [
+        "work/studio-check"
+      ],
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "usage_usd": 8.48586
+    },
+    {
+      "work": [
+        "work/studio-search"
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "usage_usd": 1.59296
+    },
+    {
+      "work": [
+        "work/studio-ui"
+      ],
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "usage_usd": 6.75307
+    },
+    {
+      "work": [
+        "work/vanitas-quill"
+      ],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "usage_usd": 0.50029
+    }
+  ],
+  "unfinished_or_unpriced_logs": []
+}

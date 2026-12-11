@@ -1,0 +1,66 @@
+{
+  "steps": [
+    {
+      "step": "build_named",
+      "status": "passed",
+      "title": "Woman with a Parasol - Madame Monet and Her Son",
+      "seconds": 7.0
+    },
+    {
+      "step": "compare",
+      "status": "passed",
+      "seconds": 0.7
+    },
+    {
+      "step": "walk",
+      "status": "passed",
+      "strafe_dx_px": -80.0,
+      "idle_dx_px": 0.0,
+      "forward_change": 2.23,
+      "idle_change": 0.0,
+      "seconds": 6.6
+    },
+    {
+      "step": "jump",
+      "status": "passed",
+      "airborne_s": 0.52,
+      "rise_px": 4.8,
+      "landed_diff": 0.0,
+      "frames": 140,
+      "seconds": 2.6
+    },
+    {
+      "step": "library_reload",
+      "status": "passed",
+      "seconds": 5.2
+    },
+    {
+      "step": "upload",
+      "status": "passed",
+      "title": "<upload>",
+      "seconds": 2.2
+    },
+    {
+      "step": "upload_reload",
+      "status": "passed",
+      "seconds": 3.0
+    },
+    {
+      "step": "privacy",
+      "status": "passed",
+      "requests_observed": 132,
+      "write_requests": 0,
+      "seconds": 0.0
+    }
+  ],
+  "result": "passed",
+  "dev_server_reloads": 0,
+  "base": "https://simoicy99.github.io/worldpaintings/",
+  "browser": "chromium",
+  "mode": "desktop",
+  "error": null,
+  "page_errors": [
+    "console: Access to fetch at 'https://api.artic.edu/api/v1/artworks/search?q=Woman+with+a+Parasol&limit=16&fields=id%2Ctitle%2Cartist_title%2Cimage_id%2Cis_public_domain%2Cdate_display%2Ccredit_line%2Cthumbnail",
+    "console: Failed to load resource: net::ERR_FAILED"
+  ]
+}

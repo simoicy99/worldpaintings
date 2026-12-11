@@ -1,0 +1,133 @@
+{
+  "site": "https://simoicy99.github.io/worldpaintings/",
+  "queries": {
+    "La Joconde": {
+      "top_titles": [
+        "Mona Lisa",
+        "Mona Lisa (La Joconde)",
+        "The Mona Lisa (or La Joconde, La Gioconda).",
+        "The Mona Lisa (or La Joconde, La Gioconda)."
+      ],
+      "result_count": 6,
+      "authored_results": [],
+      "seconds": 0.73,
+      "status": "6 images found in open collections. Choose one to build a world from it. (Not searched: Art Institute of Chicago: Art Institute of Chicago could not be reached.)"
+    },
+    "The Great Wave": {
+      "top_titles": [
+        "The Great Wave off Kanagawa",
+        "Great Wave off Kanagawa2",
+        "The Great Wave Off the Coast of Kanagawa",
+        "Katsushika Hokusai The Great Wave off Kanagawa 1830"
+      ],
+      "result_count": 5,
+      "authored_results": [],
+      "seconds": 0.07,
+      "status": "5 images found in open collections. Choose one to build a world from it. (Not searched: Art Institute of Chicago: Art Institute of Chicago could not be reached.)"
+    },
+    "The Scream": {
+      "top_titles": [
+        "The Scream",
+        "The scream of nature",
+        "The Scream of Nature",
+        "The Scream of Shrapnel at San Juan Hill"
+      ],
+      "result_count": 6,
+      "authored_results": [],
+      "seconds": 0.08,
+      "status": "6 images found in open collections. Choose one to build a world from it. (Not searched: Art Institute of Chicago: did not answer a moment ago, skipped for now.)"
+    },
+    "Woman with a Parasol": {
+      "top_titles": [
+        "Woman with a Parasol",
+        "Woman with a Parasol - Madame Monet and Her Son",
+        "Woman with a Parasol, facing left",
+        "Woman with a Parasol Seated in a Garden"
+      ],
+      "result_count": 9,
+      "authored_results": [],
+      "seconds": 0.1,
+      "status": "9 images found in open collections. Choose one to build a world from it. (Not searched: Art Institute of Chicago: did not answer a moment ago, skipped for now.)"
+    },
+    "Watson and the Shark": {
+      "top_titles": [
+        "Watson and the Shark",
+        "Watson and the Shark (detail)",
+        "Watson and the Shark (copy after John Singleton Copley)",
+        "Brook Watson Being Attacked by a Shark in Havana Harbour, 1749"
+      ],
+      "result_count": 4,
+      "authored_results": [],
+      "seconds": 0.08,
+      "status": "4 images found in open collections. Choose one to build a world from it. (Not searched: Art Institute of Chicago: did not answer a moment ago, skipped for now.)"
+    },
+    "Ginevra de Benci": {
+      "top_titles": [
+        "Ginevra de' Benci",
+        "Ginevra de' Benci",
+        "Ginevra de’ Benci",
+        "Ginevra de' Benci"
+      ],
+      "result_count": 7,
+      "authored_results": [],
+      "seconds": 0.1,
+      "status": "7 images found in open collections. Choose one to build a world from it. (Not searched: Art Institute of Chicago: did not answer a moment ago, skipped for now.)"
+    },
+    "Las Meninas": {
+      "top_titles": [
+        "Las Meninas",
+        "Las Meninas (detail)",
+        "Las Meninas (detail)",
+        "Las Meninas (detail)"
+      ],
+      "result_count": 11,
+      "authored_results": [],
+      "seconds": 0.11,
+      "status": "11 images found in open collections. Choose one to build a world from it. (Not searched: Art Institute of Chicago: did not answer a moment ago, skipped for now.)"
+    },
+    "Apollo 11": {
+      "top_titles": [
+        "Apollo 11 Moonwalk (Buzz Aldrin on the Moon), photograph AS11-40-5903",
+        "Aldrin Apollo 11 original"
+      ],
+      "result_count": 2,
+      "authored_results": [],
+      "seconds": 0.1,
+      "status": "2 images found in open collections. Choose one to build a world from it. (Not searched: Art Institute of Chicago: did not answer a moment ago, skipped for now.)"
+    },
+    "Portrait of a Lady": {
+      "top_titles": [
+        "Portrait of a Lady",
+        "Portrait of a Lady",
+        "Portrait of a Lady",
+        "Portrait of a Lady"
+      ],
+      "result_count": 13,
+      "authored_results": [],
+      "seconds": 0.09,
+      "status": "13 images found in open collections. Choose one to build a world from it. (Not searched: Art Institute of Chicago: did not answer a moment ago, skipped for now.)"
+    },
+    "Paris Street": {
+      "top_titles": [
+        "Paris street",
+        "Paris Street Scene",
+        "A Paris Street Scene",
+        "Paris Street; Rainy Day"
+      ],
+      "result_count": 15,
+      "authored_results": [
+        "Paris Street; Rainy Day"
+      ],
+      "seconds": 0.13,
+      "status": "15 images found in open collections. Choose one to build a world from it. (Not searched: Art Institute of Chicago: did not answer a moment ago, skipped for now.)"
+    },
+    "xxqzz-9876543": {
+      "top_titles": [],
+      "result_count": 0,
+      "authored_results": [],
+      "seconds": 0.15,
+      "status": "No image for “xxqzz-9876543” was found in the open collections searched. (Not searched: Art Institute of Chicago: did not answer a moment ago, skipped for now.) Try the artist’s name or another spelling, or use a picture of your own."
+    }
+  },
+  "errors": []
+}
