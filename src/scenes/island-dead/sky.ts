@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import type { AtelierContext } from '../../atelier';
 import type { Ring } from './traces';
+import { NOISE_GLSL } from './pigment';
 import { fbm, Merger, seeded } from './util';
 
 /**
@@ -194,6 +195,7 @@ export function buildSurroundings(a: AtelierContext, outlines: Ring[], cam: SkyC
         uniform float uHalfH;
         varying vec3 vW;
         ${PAINTER}
+        ${NOISE_GLSL}
         void main() {
           vec3 d = normalize(vW - uEye);
           float el = asin(clamp(d.y, -1.0, 1.0));
@@ -207,6 +209,19 @@ export function buildSurroundings(a: AtelierContext, outlines: Ring[], cam: SkyC
           vec3 col = mix(L, R, wr);
           col = mix(col, uZenith, smoothstep(0.0, 1.4, -vr));
           vec3 q = painterUV(d);
+          {
+            // long drifting cloud bands and a faint afterglow low on the side the light comes from;
+            // faded out toward the panel's own sky so the registered view keeps its plate
+            float outside = q.z > 0.5 ? max(max(-q.x, q.x - 1.0), max(-q.y, q.y - 1.0)) : 1.0;
+            float away = smoothstep(0.0, 0.35, outside);
+            float up = smoothstep(0.015, 0.2, el);
+            float band = idFbm(vec3(az * 2.6, el * 11.0, 4.0)) + 0.5 * idFbm(vec3(az * 7.0, el * 30.0, 9.0));
+            float cloud = smoothstep(0.55, 1.05, band);
+            col *= 1.0 + away * up * (0.34 * cloud - 0.1);
+            float glow = exp(-pow((az - 3.5) * 0.7, 2.0)) + exp(-pow((az + 2.8) * 0.7, 2.0));
+            col += vec3(0.05, 0.03, 0.018) * glow * exp(-max(el, 0.0) * 9.0) * away;
+            col *= 1.0 - 0.18 * away * smoothstep(0.0, 0.05, -el);
+          }
           if (q.z > 0.5) {
             float k = insideFrame(q.xy, 0.012);
             if (k > 0.0) col = mix(col, texture2D(uClean, vec2(q.x, 1.0 - q.y)).rgb, k);
@@ -242,19 +257,70 @@ export function buildSurroundings(a: AtelierContext, outlines: Ring[], cam: SkyC
       pos.setXYZ(i, x * k, 0.012, z * k);
     }
     const mat = new THREE.ShaderMaterial({
-      uniforms: { ...common, uDeep: { value: seaCol }, uSky: { value: hzCol } },
+      uniforms: { ...common, uDeep: { value: seaCol }, uSky: { value: hzCol }, uZen: { value: zenith } },
       vertexShader: VERT,
       fragmentShader: /* glsl */ `
         uniform vec3 uDeep;
         uniform vec3 uSky;
+        uniform vec3 uZen;
         varying vec3 vW;
         ${PAINTER}
+        ${NOISE_GLSL}
+        // reflected ray against an axis-aligned rock mass: returns entry distance or -1
+        float hitBox(vec3 ro, vec3 rd, vec3 lo, vec3 hi) {
+          vec3 inv = 1.0 / (rd + vec3(1e-5));
+          vec3 t0 = (lo - ro) * inv;
+          vec3 t1 = (hi - ro) * inv;
+          vec3 tn = min(t0, t1);
+          vec3 tf = max(t0, t1);
+          float a = max(max(tn.x, tn.y), tn.z);
+          float b = min(min(tf.x, tf.y), tf.z);
+          return (b > max(a, 0.0)) ? a : -1.0;
+        }
         void main() {
-          vec3 toCam = normalize(cameraPosition - vW);
-          float grazing = pow(1.0 - clamp(toCam.y, 0.0, 1.0), 4.0);
-          float rip = 0.5 + 0.5 * sin(vW.z * 1.7 + 1.9 * sin(vW.x * 0.23 + vW.z * 0.05));
-          rip *= 0.6 + 0.4 * sin(vW.x * 0.61 - vW.z * 0.37);
-          vec3 col = mix(uDeep * (0.92 + 0.14 * rip), uSky * 1.35, grazing * (0.55 + 0.3 * rip));
+          vec3 V = normalize(cameraPosition - vW);
+          float dist = length(vW.xz - cameraPosition.xz);
+          // low swell: long crests across the line of sight, broken by a slow warp, with fine
+          // chop riding on them; slopes grow with distance so the far lake still shows its ripple
+          vec2 w = vW.xz;
+          float warp = idNoise(vec3(w.x * 0.18, w.y * 0.4, 1.3)) * 2.0;
+          float h1 = sin(w.y * 2.3 + warp * 3.0 + sin(w.x * 0.37) * 1.6);
+          float h2 = sin(w.y * 5.7 - w.x * 0.9 + warp * 5.0);
+          float h3 = idNoise(vec3(w.x * 2.2, w.y * 7.0, 0.7)) - 0.5;
+          float slope = (0.5 + 0.5 * h1) * 0.5 + h2 * 0.2 + h3 * 0.6;
+          float gain = 0.035 + 0.05 * smoothstep(5.0, 90.0, dist);
+          vec3 n = normalize(vec3(
+            (h3 * 0.8 + 0.3 * h2) * gain * 0.7,
+            1.0,
+            (cos(w.y * 2.3 + warp * 3.0) * 0.32 + cos(w.y * 5.7 - w.x * 0.9 + warp * 5.0) * 0.5 + h3 * 0.7) * gain));
+          vec3 R = reflect(-V, n);
+          R.y = abs(R.y);
+          float fres = 0.04 + 0.96 * pow(1.0 - clamp(dot(n, V), 0.0, 1.0), 5.0);
+          fres = clamp(fres * 1.3, 0.0, 0.55);
+          // reflected sky: pale at the horizon, deepening upward
+          vec3 skyR = mix(uSky * 1.25, uZen * 0.9, smoothstep(0.0, 0.7, R.y));
+          // reflected rock: the warm masses stand in the water as broken, wavering bars
+          vec3 refl = skyR;
+          float warmMix = 0.0;
+          vec3 warmCol = vec3(0.0);
+          vec3 ro = vec3(vW.x, 0.0, vW.z);
+          float d0 = hitBox(ro, R, vec3(-12.6, 0.0, -3.5), vec3(-4.6, 10.6, 7.7));
+          float d1 = hitBox(ro, R, vec3(3.5, 0.0, -6.3), vec3(13.3, 5.7, 5.0));
+          float d2 = hitBox(ro, R, vec3(-18.0, 0.0, -44.0), vec3(-7.5, 15.0, -27.5));
+          float d3 = hitBox(ro, R, vec3(5.5, 0.0, -48.0), vec3(20.0, 13.0, -32.5));
+          vec3 hp;
+          if (d0 > 0.0) { hp = ro + R * d0; warmMix = 1.0; warmCol = mix(vec3(0.17, 0.065, 0.03), vec3(0.4, 0.17, 0.07), smoothstep(0.0, 8.0, hp.y)); }
+          else if (d1 > 0.0) { hp = ro + R * d1; warmMix = 1.0; warmCol = mix(vec3(0.13, 0.055, 0.03), vec3(0.3, 0.14, 0.06), smoothstep(0.0, 5.0, hp.y)); }
+          else if (d2 > 0.0) { hp = ro + R * d2; warmMix = 0.85; warmCol = mix(vec3(0.12, 0.05, 0.025), vec3(0.32, 0.13, 0.05), smoothstep(0.0, 14.0, hp.y)); }
+          else if (d3 > 0.0) { hp = ro + R * d3; warmMix = 0.85; warmCol = mix(vec3(0.1, 0.045, 0.02), vec3(0.28, 0.12, 0.05), smoothstep(0.0, 12.0, hp.y)); }
+          // broken by the ripple: bars thinned where the surface tilts away
+          float broken = smoothstep(0.1, 0.55, 0.55 + 0.9 * h3 + 0.35 * h2 * 0.5);
+          refl = mix(refl, warmCol * 0.5, warmMix * broken * 0.8);
+          vec3 body = uDeep * (0.88 + 0.22 * (0.5 + 0.5 * h1) + 0.1 * h3);
+          vec3 col = mix(body, refl, fres * (0.55 + 0.45 * smoothstep(-0.4, 0.6, slope)));
+          // glints: thin pale threads on crests, strongest toward the horizon glow
+          float thread = smoothstep(0.9, 1.0, h1 * 0.6 + h2 * 0.4 + h3 * 0.5);
+          col += uSky * 0.55 * thread * pow(1.0 - clamp(V.y, 0.0, 1.0), 3.0);
           vec3 q = painterUV(vW - uEye);
           float inside = q.z > 0.5 ? insideFrame(q.xy, 0.035) : 0.0;
           gl_FragColor = vec4(col, 1.0 - inside);
@@ -277,41 +343,58 @@ export function buildSurroundings(a: AtelierContext, outlines: Ring[], cam: SkyC
   /* ------------------------------------------------------------ far shore, villa and cypresses */
   {
     const m = new Merger();
-    const R0 = 190;
-    const a0 = (60 * Math.PI) / 180;
-    const a1 = (300 * Math.PI) / 180;
-    const n = 120;
-    const pos: number[] = [];
-    const col: number[] = [];
-    const idx: number[] = [];
-    const low = new THREE.Color('#10141d');
-    const high = new THREE.Color('#1a2130');
-    for (let j = 0; j <= n; j++) {
-      const az = a0 + ((a1 - a0) * j) / n;
-      const ends = Math.min(1, (az - a0) / 0.5, (a1 - az) / 0.5);
-      const hgt = (5 + 12 * (0.5 + 0.5 * fbm(az * 2.2, 0.3, 1.7, 4)) + 6 * Math.max(0, Math.sin(az * 1.3 + 0.8))) * Math.max(0, ends);
-      const x = Math.sin(az);
-      const z = -Math.cos(az);
-      const rows: Array<[number, number, THREE.Color]> = [
-        [R0, -1, low],
-        [R0 - 4, hgt * 0.55, low.clone().lerp(high, 0.5)],
-        [R0 - 7, Math.max(0.2, hgt), high],
-      ];
-      for (const [r, y, c] of rows) {
-        pos.push(x * r, y, z * r);
-        col.push(c.r, c.g, c.b);
+    /** One band of low hills round behind the painter, fading out at its ends. */
+    const layer = (R0: number, seedA: number, base: number, amp: number, low: THREE.Color, high: THREE.Color, from: number, to: number, jag = 0): void => {
+      const a0 = (from * Math.PI) / 180;
+      const a1 = (to * Math.PI) / 180;
+      const n = 140;
+      const pos: number[] = [];
+      const col: number[] = [];
+      const idx: number[] = [];
+      for (let j = 0; j <= n; j++) {
+        const az = a0 + ((a1 - a0) * j) / n;
+        const ends = Math.min(1, (az - a0) / 0.5, (a1 - az) / 0.5);
+        const hgt =
+          (base + amp * (0.5 + 0.5 * fbm(az * 2.2 + seedA, 0.3, 1.7 + seedA, 4)) + 0.5 * amp * Math.max(0, Math.sin(az * 1.3 + seedA)) + jag * fbm(az * 14 + seedA, 1.1, 0.4, 3)) *
+          Math.max(0, ends);
+        const x = Math.sin(az);
+        const z = -Math.cos(az);
+        const rows: Array<[number, number, THREE.Color]> = [
+          [R0, -1, low],
+          [R0 - 4, hgt * 0.55, low.clone().lerp(high, 0.5)],
+          [R0 - 7, Math.max(0.2, hgt), high],
+        ];
+        for (const [r, y, c] of rows) {
+          pos.push(x * r, y, z * r);
+          col.push(c.r, c.g, c.b);
+        }
+      }
+      for (let j = 0; j < n; j++) for (let k = 0; k < 2; k++) {
+        const p0 = j * 3 + k;
+        idx.push(p0, p0 + 3, p0 + 1, p0 + 1, p0 + 3, p0 + 4);
+      }
+      const ridge = new THREE.BufferGeometry();
+      ridge.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+      ridge.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+      ridge.setIndex(idx);
+      ridge.computeVertexNormals();
+      m.add(ridge);
+    };
+    // far blue range, nearer ridge, and a low dark shore at the waterline, each darker than the last
+    layer(208, 5.1, 9, 20, new THREE.Color('#1c2733'), new THREE.Color('#26344a'), 48, 312);
+    layer(190, 0, 5, 12, new THREE.Color('#10141d'), new THREE.Color('#1a2130'), 60, 300);
+    layer(128, 2.4, 0.8, 3.2, new THREE.Color('#0b0e13'), new THREE.Color('#12161d'), 78, 282, 1.2);
+    // small cypresses along the low shore
+    {
+      const r = seeded(77);
+      for (let k = 0; k < 14; k++) {
+        const az = ((95 + r() * 170) * Math.PI) / 180;
+        const hgt = 3.2 + r() * 3.4;
+        const cone = new THREE.ConeGeometry(0.32 + r() * 0.16, hgt, 6);
+        cone.translate(Math.sin(az) * 126, hgt / 2, -Math.cos(az) * 126);
+        m.add(cone, new THREE.Color('#080b0c'));
       }
     }
-    for (let j = 0; j < n; j++) for (let k = 0; k < 2; k++) {
-      const p0 = j * 3 + k;
-      idx.push(p0, p0 + 3, p0 + 1, p0 + 1, p0 + 3, p0 + 4);
-    }
-    const ridge = new THREE.BufferGeometry();
-    ridge.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-    ridge.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
-    ridge.setIndex(idx);
-    ridge.computeVertexNormals();
-    m.add(ridge);
     // the villa and its cypresses, behind and a little left of the painter (rear study)
     const vaz = (196 * Math.PI) / 180;
     const vx = Math.sin(vaz) * 172;
@@ -327,5 +410,37 @@ export function buildSurroundings(a: AtelierContext, outlines: Ring[], cam: SkyC
     const mat = a.material('#ffffff');
     mat.vertexColors = true;
     m.mesh('far shore, villa and cypresses', mat, a.scene);
+  }
+
+  /* ------------------------------------------------------------ horizon haze (aerial layering) */
+  {
+    const geo = new THREE.CylinderGeometry(200, 200, 40, 96, 1, true);
+    geo.translate(eye.x, 20, eye.z);
+    const mat = new THREE.ShaderMaterial({
+      uniforms: { ...common, uHaze: { value: hzCol } },
+      vertexShader: VERT,
+      fragmentShader: /* glsl */ `
+        uniform vec3 uHaze;
+        varying vec3 vW;
+        ${PAINTER}
+        void main() {
+          float y = vW.y;
+          float a = pow(1.0 - clamp(y / 40.0, 0.0, 1.0), 2.2) * 0.34;
+          vec3 q = painterUV(vW - uEye);
+          float inside = q.z > 0.5 ? insideFrame(q.xy, 0.035) : 0.0;
+          gl_FragColor = vec4(uHaze * 1.9, a * (1.0 - inside));
+          #include <colorspace_fragment>
+        }
+      `,
+      side: THREE.BackSide,
+      transparent: true,
+      depthWrite: false,
+      fog: false,
+    });
+    const haze = new THREE.Mesh(geo, mat);
+    haze.name = 'horizon haze';
+    haze.frustumCulled = false;
+    haze.renderOrder = 2;
+    a.scene.add(haze);
   }
 }

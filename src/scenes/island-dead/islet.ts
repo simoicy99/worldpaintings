@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import type { AtelierContext } from '../../atelier';
+import { roughenGeometry, weatherStone } from './pigment';
 import { coursedWall, cypressGeometry, dropOnto, limbGeometry, Merger, rockGeometry, seeded, type V3 } from './util';
 
 /**
@@ -32,7 +33,7 @@ const VOID = new THREE.Color('#050403');
 export function buildIslet(a: AtelierContext): void {
   const g = a.group('islet');
   const rnd = seeded(1880);
-  const mat = a.material('#ffffff');
+  const mat = weatherStone(a.material('#ffffff'));
   mat.vertexColors = true;
   const masonry = new Merger();
   const rocks = new Merger();
@@ -112,6 +113,21 @@ export function buildIslet(a: AtelierContext): void {
     masonry.box([fx - 0.02, sill + 2.68, 1.6], [0.5, 0.36, 1.75], pick(SLAB));
     masonry.box([fx + 0.02, sill + 2.92, 1.6], [0.6, 0.12, 1.98], COPING);
     masonry.box([-4.66, sill + 1.25, 1.6], [0.32, 2.5, 1.04], VOID);
+    // hewn detail: plinths and capitals on the jambs, a grooved frieze, dentils under the cornice,
+    // a stepped pediment, and 
+    for (const z of [0.95, 2.25]) {
+      masonry.box([fx - 0.01, sill + 0.09, z], [0.5, 0.18, 0.46], pick(SLAB));
+      masonry.box([fx - 0.01, sill + 2.43, z], [0.48, 0.14, 0.44], pick(SLAB));
+      masonry.box([fx - 0.03, sill + 2.33, z], [0.42, 0.07, 0.38], COPING);
+    }
+    for (let i = 0; i < 9; i++) masonry.box([fx + 0.16, sill + 2.66, 0.82 + i * 0.1875], [0.04, 0.24, 0.045], DARK);
+    for (let i = 0; i < 11; i++) masonry.box([fx + 0.12, sill + 2.46, 0.78 + i * 0.17], [0.16, 0.08, 0.09], pick(SLAB));
+    masonry.box([fx + 0.02, sill + 3.08, 1.6], [0.5, 0.1, 1.2], pick(SLAB));
+    masonry.box([fx + 0.03, sill + 3.18, 1.6], [0.4, 0.1, 0.62], COPING);
+    // inner reveal and a worn threshold slab, so the opening has depth
+    masonry.box([-4.6, sill + 1.2, 1.15], [0.2, 2.4, 0.1], DARK);
+    masonry.box([-4.6, sill + 1.2, 2.05], [0.2, 2.4, 0.1], DARK);
+    masonry.box([-4.5, sill + 0.03, 1.6], [0.5, 0.07, 1.0], pick(SLAB));
     // two steps up from the quay
     masonry.box([-3.85, (QUAY_TOP + 0.62) / 2, 1.6], [0.5, 0.62 - QUAY_TOP + 0.06, 1.8], pick(SLAB));
     masonry.box([-4.38, (QUAY_TOP + 0.84) / 2, 1.6], [0.56, 0.84 - QUAY_TOP + 0.06, 1.8], pick(SLAB));
@@ -179,7 +195,22 @@ export function buildIslet(a: AtelierContext): void {
     rocks.add(rockGeometry({ x: [x - r, x + r], z: [z - r * 0.8, z + r * 0.8], y: [-0.6, top], seed: 40 + i, amp: r * 0.25, taper: 0.4, freq: 1.4, lit: '#5a2f18', shade: '#24140b' }));
   });
 
-  masonry.mesh('islet: quay, mole, jetty, stairs and lookout', mat, g);
+  // a stone bench against the rock by the tomb steps: a slab on two block supports
+  masonry.box([-4.3, QUAY_TOP + 0.4, 3.15], [0.5, 0.1, 1.0], COPING);
+  for (const z of [2.75, 3.55]) masonry.box([-4.3, QUAY_TOP + 0.18, z], [0.38, 0.36, 0.14], pick(STONE));
+  a.rectBlock(-4.6, 2.55, -4.0, 3.75);
+  // chipped stones and rubble along the quay edge and at the stair foot
+  for (let i = 0; i < 12; i++) {
+    const zEdge = rnd() < 0.5;
+    const x = zEdge ? -4.4 + rnd() * 8.2 : (rnd() < 0.5 ? -4.5 : 3.9);
+    const z = zEdge ? (rnd() < 0.5 ? -1.95 : 3.7) : -1.8 + rnd() * 5.4;
+    if (!zEdge && x > 0 && z > 0.2 && z < 1.8) continue;
+    const sz = 0.04 + rnd() * 0.06;
+    masonry.box([x, QUAY_TOP + sz * 0.4, z], [sz * 1.6, sz * 0.8, sz * 1.2], pick(STONE), rnd() * 3);
+  }
+
+  const masonryMesh = masonry.mesh('islet: quay, mole, jetty, stairs and lookout', mat, g);
+  if (masonryMesh) roughenGeometry(masonryMesh.geometry, 0.016);
   const rockMesh = rocks.mesh('islet: rocks', mat, g);
   const ground = rockMesh ? [rockMesh] : [];
 

@@ -36,3 +36,11 @@ Inferred, not in any view: the far side of the island, the second oar, the insid
 - The left and right studies stand the viewer inside the cove, on the island. The panel fixes the painter out on the water, 25 m short of the nearest rock. The build keeps the panel. The studies are not shown as far paint: the scene's sky dome covers the kit's far wall in every direction. Their near features (landing steps, parapet, bollards, cypress stair) went into the painter's own islet: the stair and lookout come from the right study, the tomb door and rock from the left study.
 - The left and right studies each repeat the boat and figure in the distance. The build has one boat, ahead, and no other figure.
 - The rear study gives the footing: a stone quay with bollards and a low jetty. That is what the painter stands on.
+
+## Weathering revision (browser inspection)
+
+- Islet stone, quay, steps and rocks share a world-space pigment pass (`pigment.ts`): ochre against olive-grey mottling, vertical tool and weathering streaks, pitting, a stained wet foot, a warmer dry top. Masonry vertices are roughened by about 1.6 cm so block edges are no longer ruled. Overall value stays dim.
+- Tomb door gains plinths, capitals, a grooved frieze, dentils, a stepped cornice, inner reveals and a threshold. A plain stone bench (slab on two block supports) stands against the rock beside the tomb steps. No torches: none is attested for the painting.
+- Water outside the frame: shaded ripples (long crests with fine chop), and the reflected sky and warm rock masses (the left islet rock, the stair rocks and both far crags) as broken, wavering bars.
+- Sky outside the frame: faint drifting cloud bands and a low afterglow on the side the light comes from, faded out toward the panel so the registered view keeps its plate.
+- Shore: three layers (far blue range at 208 m, ridge at 190 m, a low dark shore with small cypresses at 128 m) under a thin horizon haze at 200 m. Nothing inside the frame changed.

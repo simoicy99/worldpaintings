@@ -1,0 +1,53 @@
+{
+  "title": "Interior of the Oude Kerk, Delft — Emanuel de Witte",
+  "bounds": [-15, -35, 15, 19],
+  "painter": [0, 0],
+  "key": "Metres, as built. Painter's eye 1.6 m at (0, 0) looking -Z, pitch +12°. Arcade A runs 27.7° across the view through P1 (0.02, -8.65) and P2 (3.2, -10.32), one bay 3.59 m. Arcade C, 13.4 m behind arcade A's line on the painter's side, closes the aisle behind him; an outer wall with lancet windows stands 5.6 m beyond it. Every pier blocks walking with its radius plus 0.2 m. The choir screen with its portal stands at z -17.7. The far window and the glazed screen stay painted on the back wall at z -35. Floor is flat paving at y 0; the timber barrel vault springs at 13 m and peaks at 18.85 m.",
+  "features": [
+    { "id": "p1", "label": "Tall pier P1 (hatchment, boys at its foot)", "at": [0.02, -8.65], "radius": 0.8 },
+    { "id": "p2", "label": "Shorter pier P2 (spaniel at its foot)", "at": [3.2, -10.32], "radius": 0.75 },
+    { "id": "shield", "label": "Black lozenge hatchment hung on P1", "at": [0.25, -8.07], "radius": 0.35 },
+    { "id": "boys", "label": "Two boys drawing on P1's plinth", "at": [-0.25, -7.0], "radius": 0.5 },
+    { "id": "dog", "label": "Pale spaniel at P2", "at": [2.27, -9.75], "radius": 0.4 },
+    { "id": "trestle", "label": "Gravedigger's trestle and plank, pole, straw and ropes (x -2.45..-0.76, z -7.2..-5.42)", "at": [-1.6, -6.4], "radius": 0.9 },
+    { "id": "grave-boards", "label": "Two grave boards lying on the paving (x -0.88..2.25, z -6.46..-5.34)", "at": [0.7, -5.9], "radius": 0.6 },
+    { "id": "men", "label": "Man in black and man in brown before the screen", "at": [2.8, -15.6], "radius": 0.6 },
+    { "id": "small-dog", "label": "Small brown dog crossing the paving", "at": [1.46, -14.4], "radius": 0.35 },
+    { "id": "choir-screen", "label": "Choir screen: balustrade, pedimented portal, two columns, urns", "at": [3.4, -17.7], "radius": 4.8 },
+    { "id": "window", "label": "Great traceried window (painted, back wall)", "at": [4.33, -35], "radius": 2.5 },
+    { "id": "chandelier-nave", "label": "Three-tier brass chandelier (hung)", "at": [-3.1, -11.0], "radius": 0.95 },
+    { "id": "chandelier-screen", "label": "Two-tier brass chandelier before the screen (hung)", "at": [1.1, -16.0], "radius": 0.5 },
+    { "id": "chandelier-aisle", "label": "Aisle chandelier behind the painter (hung)", "at": [-2.2, 3.2], "radius": 0.85 },
+    { "id": "pennant", "label": "Hanging funeral pennant (hung)", "at": [-3.3, -14.0], "radius": 0.5 },
+    { "id": "a-1", "label": "Arcade A pier a-1", "at": [-4.41, -6.32], "radius": 0.77 },
+    { "id": "a-2", "label": "Arcade A pier a-2", "at": [-8.65, -4.08], "radius": 0.72 },
+    { "id": "a-3", "label": "Arcade A pier a-3", "at": [-12.9, -1.84], "radius": 0.77 },
+    { "id": "a-plus-two", "label": "Arcade A pier a+2", "at": [7.43, -12.55], "radius": 0.77 },
+    { "id": "a-plus-three", "label": "Arcade A pier a+3", "at": [11.85, -14.88], "radius": 0.72 },
+    { "id": "bay-screen-a", "label": "Wooden bay screen between a-2 and a-1", "at": [-6.53, -5.2], "radius": 2.0 },
+    { "id": "c3", "label": "Arcade C pier c3", "at": [-1.35, 7.22], "radius": 0.7 },
+    { "id": "c4", "label": "Arcade C pier c4 with carved epitaph facing the aisle", "at": [2.72, 5.07], "radius": 0.7 },
+    { "id": "c5", "label": "Arcade C pier c5", "at": [6.79, 2.93], "radius": 0.7 },
+    { "id": "bay-screens-c", "label": "Wooden bay screens in arcade C (bays c2-c3 and c4-c5)", "at": [-3.39, 8.29], "radius": 2.0 },
+    { "id": "outer-wall", "label": "Outer aisle wall: lancet windows, black dado, two epitaphs", "at": [3.3, 11.1], "radius": 2.0 },
+    { "id": "far-figures", "label": "Man and woman with child in the far left aisle", "at": [-7.0, -21.0], "radius": 0.8 }
+  ],
+  "routes": [
+    {
+      "id": "to-the-boys",
+      "purpose": "Close detail: walk forward and right of the grave gear and stop about 2.5 m from P1, 28° off the painter's line, looking down at the two boys, P1's plinth and the hatchment above them.",
+      "waypoints": [[0, 0], [1.6, -2.6], [1.05, -4.95]],
+      "lookAt": [-0.1, 1.3, -7.6],
+      "target": "boys"
+    },
+    {
+      "id": "through-the-arcade",
+      "purpose": "Beside and behind the subject: pass right of the grave boards, go behind P1 between it and P2 (behind the dog), cross the bay and end beside the two men, looking up at the choir screen's portal and pediment.",
+      "waypoints": [[0, 0], [3.4, -3.6], [3.0, -7.6], [1.55, -9.45], [0.9, -13.0]],
+      "lookAt": [3.35, 2.4, -17.7],
+      "target": "choir-screen"
+    }
+  ],
+  "sky_mode": "interior",
+  "map_note": "Room shell x -15..15, z -35..19. Arcade A is a diagonal line of piers and arched bay walls (walk only through the bays); arcade C and the outer wall close the reverse aisle on the diagonal t = 13.4 m and t = 19 m from arcade A. The choir screen is solid except its portal opening (x 2.75..3.95). Hung features (chandeliers, pennant) do not block walking. Route 1 is 5.5 m long and route 2 is 14.9 m; both were walked with W/Q/E keys and reach each waypoint within 0.05 m."
+}
