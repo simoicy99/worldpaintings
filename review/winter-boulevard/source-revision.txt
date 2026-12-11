@@ -1,0 +1,7 @@
+world: winter-boulevard
+manifest revision: 588a723ef6eba093fc84290ee820394e35c27882
+capture git head: 588a723ef6eba093fc84290ee820394e35c27882
+capture dirty paths: 0
+capture finished: 2026-12-11T05:33:48+00:00
+plan sha256: 6e76bcfb0c067c73282d6ce12a14b8fe634b3ef0635214fdea3bfbfdc4720848
+validation: validation.json passed

@@ -1,0 +1,7 @@
+world: childs-bath
+manifest revision: 588a723ef6eba093fc84290ee820394e35c27882
+capture git head: 588a723ef6eba093fc84290ee820394e35c27882
+capture dirty paths: 0
+capture finished: 2026-12-11T05:30:45+00:00
+plan sha256: 7b0043af97057e87331ce1c4c2b8171a3c0d011bdb72f491b8b7aa9c6346b376
+validation: validation.json passed

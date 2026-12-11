@@ -1,0 +1,7 @@
+world: knitting
+manifest revision: 588a723ef6eba093fc84290ee820394e35c27882
+capture git head: 588a723ef6eba093fc84290ee820394e35c27882
+capture dirty paths: 0
+capture finished: 2026-12-11T05:32:33+00:00
+plan sha256: 480d2096593437843e47452fec882a50b07af8784a0a9ca2ff0fe85b44d39b57
+validation: validation.json passed
