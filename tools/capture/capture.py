@@ -1787,19 +1787,31 @@ class Runner:
 
 
 def regeneration_commands():
-    rows = []
+    """Core worlds first (original order), then every other tools/capture/<id>.json that loads as a valid plan."""
+    rows, seen = [], set()
     for world in WORLDS:
         plan = TOOLS / 'capture' / (world + '.json')
+        seen.add(world)
         rows.append('%-10s %s%s' % (
             world, '$PY tools/capture/capture.py %s --out evidence/%s/capture' % (world, world),
             '' if plan.exists() else '    # plan tools/capture/%s.json not written yet' % world))
+    for plan in sorted((TOOLS / 'capture').glob('*.json')):
+        world = plan.stem
+        if world in seen:
+            continue
+        try:
+            load_plan(plan)
+        except (CaptureError, ValueError, OSError, KeyError, TypeError, AttributeError) as exc:
+            rows.append('%-10s # tools/capture/%s.json skipped: %s' % (world, plan.name, str(exc).splitlines()[0]))
+            continue
+        rows.append('%-10s $PY tools/capture/capture.py %s --out evidence/%s/capture' % (world, world, world))
     return '\n'.join(rows)
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('plan', type=str, nargs='?', help='plan path (tools/capture/paris.json) or a world id '
-                                                          '(paris, vermeer, hiroshige, bedroom, giverny)')
+                                                          '(any tools/capture/<id>.json; --commands lists them)')
     parser.add_argument('--out', type=Path, help='output folder (default evidence/<world>/capture)')
     parser.add_argument('--commands', action='store_true', help='print the regeneration command of every world and exit')
     parser.add_argument('--url', help='base URL of a running site (dev server or deployment); the page is '

@@ -64,6 +64,24 @@ def read_json(path, problems):
     return None
 
 
+POINT_EPS = 0.01  # metres: a leading waypoint this close to layout.painter is the redundant start point
+
+
+def travel_points(painter, waypoints):
+    """Waypoints to walk: drops one optional leading point equal to the painter (the polyline convention)."""
+    if painter and waypoints and math.dist(waypoints[0], painter) <= POINT_EPS:
+        return list(waypoints[1:])
+    return list(waypoints)
+
+
+def normalized(layout):
+    """Copy of the layout whose routes hold only travelled points; the artist's data is never mutated."""
+    out = json.loads(json.dumps(layout))
+    for route in out['routes']:
+        route['waypoints'] = travel_points(out['painter'], route['waypoints'])
+    return out
+
+
 def route_length(start, waypoints):
     pts = [start] + waypoints
     return sum(math.dist(a, b) for a, b in zip(pts, pts[1:]))
@@ -124,10 +142,19 @@ def check_layout(layout, problems, warnings):
         seen.add(rid)
         if not isinstance(route.get('purpose'), str) or not route['purpose'].strip():
             problems.append('route %s needs a purpose' % rid)
-        wps = route.get('waypoints')
-        if not isinstance(wps, list) or not 1 <= len(wps) <= 6 or not all(nums(w, 2) for w in wps):
-            problems.append('route %s waypoints must be 1 to 6 [x, z] points (fewer than seven)' % rid)
+        raw = route.get('waypoints')
+        if not isinstance(raw, list) or not all(nums(w, 2) for w in raw):
+            problems.append('route %s waypoints must be [x, z] points' % rid)
             continue
+        wps = travel_points(painter, raw)
+        if not 1 <= len(wps) <= 6:
+            problems.append('route %s needs 1 to 6 travelled points (fewer than seven), not counting an optional '
+                            'leading point equal to the painter; it has %d' % (rid, len(wps)))
+            continue
+        for i in range(len(wps)):
+            for j in range(i + 1, len(wps)):
+                if math.dist(wps[i], wps[j]) <= POINT_EPS:
+                    problems.append('route %s repeats the point %s' % (rid, wps[i]))
         if inside:
             for w in wps:
                 if not inside(w):
@@ -217,6 +244,7 @@ def rotate_pad(vec, yaw_change_deg):
 
 
 def build_plan(world, layout, source):
+    layout = normalized(layout)
     painter = layout['painter']
     mode = layout['sky_mode']
     directions = [
@@ -399,6 +427,7 @@ def clip_to_rect(a, b, rect):
 
 
 def draw_overhead(world, layout, out_png):
+    layout = normalized(layout)
     from PIL import Image, ImageDraw
     minx, minz, maxx, maxz = layout['bounds']
     w_m, h_m = maxx - minx, maxz - minz
@@ -425,34 +454,38 @@ def draw_overhead(world, layout, out_png):
     notes = [('Key', layout['key']), ('Note', layout['map_note']),
              ('Obstacles', 'No obstacle polygons are drawn. This map shows only the points and paths the artist '
                            'marked; nothing here claims the floor between them is clear.')]
+    short = lambda f: f['label'] if len(f['label']) <= 22 else f['id']  # noqa: E731
+    long_feats = [f for f in layout['features'] if short(f) != f['label']]
+    if long_feats:
+        notes.append(('Features (map shows the id)', '; '.join('%s = %s' % (f['id'], f['label']) for f in long_feats)))
     legend_h = 330 + sum(30 + 22 * len(b[2]) for b in blocks) + sum(
         34 + 21 * len(wrap(probe, t, f_small, legend_w)) for _, t in notes)
-    H = int(max(margin_t + ph + margin_b, legend_h + 60))
+    H = int(max(margin_t + ph + margin_b, margin_t + legend_h + 40))
     img = Image.new('RGB', (W, H), PAPER)
     d = ImageDraw.Draw(img)
-    d.text((margin_l, 28), '%s: as-built overhead' % layout['title'], font=f_title, fill=INK)
+    title = re.sub(r'[:\s-]*as-built( plan)?\s*$', '', layout['title'], flags=re.I) or layout['title']
+    d.text((margin_l, 28), '%s: as-built overhead' % title, font=f_title, fill=INK)
     d.text((margin_l, 76), 'World %s. Metres. +X right, -Z ahead (up). Bounds [%g, %g] to [%g, %g] = %.1f x %.1f m. '
            'Sky: %s.' % (world, minx, minz, maxx, maxz, w_m, h_m, layout['sky_mode']), font=f_body, fill=MUTED)
     plot = (margin_l, margin_t, margin_l + pw, margin_t + ph)
     d.rectangle(plot, fill=(255, 255, 255))
-    # axes in metres
+    # axes in metres (tick text is drawn last, after anything that overran the plot has been trimmed)
+    ticks = []
     sx, sz = nice_step(w_m, pw), nice_step(h_m, ph, 48)
     x = math.ceil(minx / sx) * sx
     while x <= maxx + 1e-9:
         X = px((x, minz))[0]
         d.line([(X, plot[1]), (X, plot[3])], fill=GRID if abs(x) > 1e-9 else (170, 170, 170), width=1)
         t = '%g' % round(x, 3)
-        d.text((X - d.textlength(t, font=f_small) / 2, plot[3] + 8), t, font=f_small, fill=MUTED)
+        ticks.append(((X - d.textlength(t, font=f_small) / 2, plot[3] + 8), t))
         x += sx
     z = math.ceil(minz / sz) * sz
     while z <= maxz + 1e-9:
         Y = px((minx, z))[1]
         d.line([(plot[0], Y), (plot[2], Y)], fill=GRID if abs(z) > 1e-9 else (170, 170, 170), width=1)
         t = '%g' % round(z, 3)
-        d.text((plot[0] - 10 - d.textlength(t, font=f_small), Y - 9), t, font=f_small, fill=MUTED)
+        ticks.append(((plot[0] - 10 - d.textlength(t, font=f_small), Y - 9), t))
         z += sz
-    d.text((plot[0] + pw / 2 - 150, plot[3] + 36), 'X (metres, +right)', font=f_body, fill=INK)
-    d.text((14, plot[1] - 34), 'Z (metres, -Z is ahead, up)', font=f_body, fill=INK)
     d.rectangle(plot, outline=INK, width=3)
     placer = Placer((plot[0] + 4, plot[1] + 4, plot[2] - 4, plot[3] - 4))
 
@@ -520,7 +553,7 @@ def draw_overhead(world, layout, out_png):
 
     # labels: features first, then painter and routes
     for f, c, rad in feat_px:
-        placer.place(d, f['label'], f_body, (c[0], c[1]), gap=int(rad) + 6, name=f['id'])
+        placer.place(d, short(f), f_small if len(short(f)) > 14 else f_body, (c[0], c[1]), gap=int(rad) + 6, name=f['id'])
     placer.place(d, 'Painter (%g, %g) facing -Z' % (painter[0], painter[1]), f_head, (P[0], P[1] - 40), gap=22, name='painter')
     for i, r in enumerate(routes):
         pts = [P] + [px(wp) for wp in r['waypoints']]
@@ -529,6 +562,16 @@ def draw_overhead(world, layout, out_png):
         placer.place(d, 'R%d %s' % (i + 1, r['id']), f_head, m, gap=12, name='route %s' % r['id'])
         end = pts[-1]
         placer.place(d, 'R%d end: %s' % (i + 1, r['target']), f_small, end, gap=20, name='end %s' % r['id'])
+
+    # trim anything (a feature circle near the bounds) that ran past the plan bounds, then redraw the axes
+    for strip in ((0, 100, lx - 1, plot[1] - 2), (0, plot[1] - 2, plot[0] - 2, plot[3] + 2),
+                  (plot[2] + 2, plot[1] - 2, lx - 1, plot[3] + 2), (0, plot[3] + 2, lx - 1, H)):
+        d.rectangle(strip, fill=PAPER)
+    d.rectangle(plot, outline=INK, width=3)
+    for pos, t in ticks:
+        d.text(pos, t, font=f_small, fill=MUTED)
+    d.text((plot[0] + pw / 2 - 150, plot[3] + 36), 'X (metres, +right)', font=f_body, fill=INK)
+    d.text((14, plot[1] - 34), 'Z (metres, -Z is ahead, up)', font=f_body, fill=INK)
 
     # legend
     y = margin_t
@@ -576,6 +619,7 @@ def draw_overhead(world, layout, out_png):
 
 
 def overhead_text(world, layout):
+    layout = normalized(layout)
     painter = layout['painter']
     minx, minz, maxx, maxz = layout['bounds']
     out = ['%s  /  AS-BUILT OVERHEAD' % layout['title'].upper(),

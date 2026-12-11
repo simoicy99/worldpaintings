@@ -112,6 +112,33 @@ class Atelier(unittest.TestCase):
             atl.process('demo', root, False, False)
         atl.process('demo', root, True, False)
 
+    def test_leading_painter_point_is_optional_and_never_mutates(self):
+        lead = copy.deepcopy(LAYOUT)
+        for r in lead['routes']:
+            r['waypoints'] = [[0.004, 0]] + r['waypoints']
+        before = json.dumps(lead)
+        self.assertEqual(problems_for(lead), [])
+        a = atl.build_plan('demo', lead, {'title': 'T'})
+        b = atl.build_plan('demo', LAYOUT, {'title': 'T'})
+        self.assertEqual(a['routes'], b['routes'])
+        self.assertEqual(a['mobile'], b['mobile'])
+        self.assertEqual(atl.overhead_text('demo', lead), atl.overhead_text('demo', LAYOUT))
+        self.assertEqual(json.dumps(lead), before)
+        root = make_root(lead)
+        atl.process('demo', root, False, False)
+        self.assertEqual(json.loads((root / 'tools/capture/demo.json').read_text())['routes'][0]['steps'][0],
+                         {'walk_to': [-2, -3]})
+
+    def test_painter_only_or_repeated_points_still_rejected(self):
+        def bad(mutate, text):
+            lay = copy.deepcopy(LAYOUT)
+            mutate(lay)
+            self.assertTrue(any(text in p for p in problems_for(lay)), (text, problems_for(lay)))
+        bad(lambda l: l['routes'][0].update(waypoints=[[0, 0]]), 'travelled')
+        bad(lambda l: l['routes'][0].update(waypoints=[[0, 0], [0, 0], [-2, -3]]), 'under 0.3 m')
+        bad(lambda l: l['routes'][0].update(waypoints=[[0, 0], [-2, -3], [-4, -6], [-2, -3], [-5.5, -10.5]]), 'repeats')
+        bad(lambda l: l['routes'][0].update(waypoints=[[0, 0]] + [[-i, -i * 2 - 1] for i in range(1, 8)]), 'travelled')
+
     def test_source_anchor_mismatch(self):
         problems = []
         atl.check_source('demo', {'title': 't', 'museum': 'm', 'accession': 'a', 'size': [100, 50]},
