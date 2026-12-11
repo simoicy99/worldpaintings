@@ -1,0 +1,7 @@
+world: island-dead
+manifest revision: 79001ce48a1f6e57e6b552a93f6e7395d18f083e
+capture git head: 79001ce48a1f6e57e6b552a93f6e7395d18f083e
+capture dirty paths: 0
+capture finished: 2026-12-11T07:28:11+00:00
+plan sha256: 7de2816daeefb9d6ec1b94ddae96a08eb95413fbf729f1e1b9bae5906034de59
+validation: validation.json passed

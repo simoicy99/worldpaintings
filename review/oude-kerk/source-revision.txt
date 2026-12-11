@@ -1,0 +1,7 @@
+world: oude-kerk
+manifest revision: 79001ce48a1f6e57e6b552a93f6e7395d18f083e
+capture git head: 79001ce48a1f6e57e6b552a93f6e7395d18f083e
+capture dirty paths: 0
+capture finished: 2026-12-11T07:29:02+00:00
+plan sha256: e67c3624ae142f73d5495f6bfdafa44a004a1ba58c63e2e01bea8fbbd7de15d0
+validation: validation.json passed
