@@ -49,10 +49,17 @@ export const KEY: [number, number, number] = [-0.45, 0.8, 0.42];
  */
 export const SHADOW: [number, number, number] = [0.0, 0.6, 0.8];
 
-export const STOOL = { x: -3.0, z: 1.0 } as const;
-export const BENCH = { x0: 0.35, x1: 1.75, z: 3.58, depth: 0.32, h: 0.45 } as const;
-export const WINDOW = { x0: 2.45, x1: 3.2, sill: 0.95, head: 3.6 } as const;
+// Each fixed horizontal view is a narrow cone (28 deg vertical, ~14.8 deg horizontal at the
+// museum's 861:1650 aspect) from the painter's eye at yaw 0 / pitch -8.6. To frame a single
+// distinct item, its focal mass must sit on that cone's centerline: z~0 for the left (-X) and
+// right (+X) views, x~0 for the rear (+Z) view.
+// left cone: the low stool with a folded cloth, square to the left wall on the painter's x-axis
+export const STOOL = { x: -2.9, z: 0.0 } as const;
+// rear cone: the low bench centred under the high window behind the painter
+export const BENCH = { x0: -0.7, x1: 0.7, z: 3.58, depth: 0.32, h: 0.45 } as const;
+export const WINDOW = { x0: -0.375, x1: 0.375, sill: 0.95, head: 3.6 } as const;
 export const EASEL = { x: 1.25, z: 0.65 } as const;
 export const TABORET = { x: 0.7, z: 1.08 } as const;
 export const SCREEN = { x: -2.5, z: -5.9 } as const;
-export const DOOR = { z: -1.9 } as const;
+// right cone: the panelled door in the right wall, slid onto the painter's x-axis
+export const DOOR = { z: 0.0 } as const;

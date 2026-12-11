@@ -256,6 +256,11 @@ function stool(a: AtelierContext): void {
     const s = 0.62;
     a.limb('stool-rung', [x + (p[0] - x) * s, y, z + (p[1] - z) * s], [x + (q[0] - x) * s, y, z + (q[1] - z) * s], 0.011, 0.011, WOOD, g);
   }
+  // a folded ivory cloth over the seat, its near corner falling over the edge toward the painter
+  const cl = a.box('stool-cloth', [x - 0.01, h + 0.055, z], [0.3, 0.06, 0.26], IVORY, g);
+  cl.rotation.y = 0.14;
+  a.box('stool-cloth-fold', [x + 0.03, h + 0.1, z - 0.02], [0.22, 0.045, 0.18], '#d3c7ab', g);
+  a.box('stool-cloth-fall', [x + 0.15, h - 0.08, z + 0.02], [0.02, 0.2, 0.22], '#d8ccb1', g);
   a.block(x, z, 0.2);
 }
 

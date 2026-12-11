@@ -227,9 +227,16 @@ void main() {
   // 0 at the painter's eye (the opening shows the original exactly), 1 once off his line of sight
   float off = smoothstep(0.003, 0.04, 1.0 - dot(normalize(cameraPosition - vW), toEye));
   float w = mix(inFrame * step(0.5, uId), seen * face, off);
-  // a backdrop membrane is the original only from the painter's eye (where the solid in front
-  // carries the same paint); off that line it is its own clean brushed wall or floor
-  if (uBackdrop > 0.5) w = inFrame * (1.0 - off);
+  // a backdrop membrane is the original only while the viewer stands on the painter's exact spot
+  // (there the solid figure in front carries the same paint, so the opening is seamless); the
+  // instant the viewer walks off it, the membrane is its own clean brushed wall or floor. The
+  // per-fragment angle barely moves for the distant back wall under a small step, so the old gate
+  // kept projecting a whole second copy of the figure onto the wall; gate on how far the camera
+  // has actually travelled from the painter's eye instead, so any nonzero walk cleans the wall.
+  if (uBackdrop > 0.5) {
+    float moved = smoothstep(0.0, 0.015, length(cameraPosition - uEye));
+    w = inFrame * (1.0 - max(off, moved));
+  }
 
   int k = int(uFixedFill >= 0.0 ? uFixedFill : vFill + 0.5);
   if (uBackNeck < 0.0 && vW.z < uBackNeck && (k == 0 || k == 2)) {
