@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import type { AtelierContext } from '../../atelier';
-import { addMesh, coat, loft, vcMaterial, type Station, type V3 } from './sculpt';
+import { addMesh, coat, ell, lmb, loft, vcMaterial, type Station, type V3 } from './sculpt';
 
 /**
  * A heavy Percheron-type horse sculpted in the round for the parts of the fair
@@ -125,11 +125,11 @@ export function buildHorse(a: AtelierContext, o: HorseOptions): Horse {
   for (const sgn of [-1, 1]) {
     const eb = poll.clone().addScaledVector(side, 0.055 * sgn).add(V(0, 0.07, 0));
     const tip = eb.clone().addScaledVector(up, 0.13).addScaledVector(hd, -0.05).addScaledVector(side, 0.03 * sgn);
-    a.limb(`${o.name}:ear`, arr(eb), arr(tip), 0.032, 0.006, o.coat, g);
+    lmb(a, `${o.name}:ear`, arr(eb), arr(tip), 0.032, 0.006, o.coat, g);
     const eye = poll.clone().addScaledVector(hd, 0.16).addScaledVector(side, 0.105 * sgn).add(V(0, 0.03, 0));
-    a.ellipsoid(`${o.name}:eye`, arr(eye), [0.022, 0.018, 0.022], '#14100d', g);
+    ell(a, `${o.name}:eye`, arr(eye), [0.022, 0.018, 0.022], '#14100d', g);
     const nos = muzzle.clone().addScaledVector(side, 0.045 * sgn).addScaledVector(hd, 0.01);
-    a.ellipsoid(`${o.name}:nostril`, arr(nos), [0.02, 0.025, 0.02], '#2b2420', g);
+    ell(a, `${o.name}:nostril`, arr(nos), [0.02, 0.025, 0.02], '#2b2420', g);
   }
   // halter: noseband ring and cheek straps
   if (o.halter) {
@@ -143,7 +143,7 @@ export function buildHorse(a: AtelierContext, o: HorseOptions): Horse {
     for (const sgn of [-1, 1]) {
       const p0 = poll.clone().addScaledVector(side, 0.1 * sgn).add(V(0, 0.04, 0));
       const p1 = poll.clone().addScaledVector(hd, 0.4).addScaledVector(side, 0.09 * sgn);
-      a.limb(`${o.name}:cheekpiece`, arr(p0), arr(p1), 0.012, 0.012, o.halter, g);
+      lmb(a, `${o.name}:cheekpiece`, arr(p0), arr(p1), 0.012, 0.012, o.halter, g);
     }
   }
 
@@ -151,11 +151,11 @@ export function buildHorse(a: AtelierContext, o: HorseOptions): Horse {
   for (let i = 1; i < neckSt.length; i++) {
     const c = neckSt[i].c;
     const top = c.clone().add(V(-Math.sin(ang) * neckSt[i].ry * 0.9, Math.cos(ang) * neckSt[i].ry * 0.9, 0));
-    a.ellipsoid(`${o.name}:mane`, [top.x, top.y, top.z + 0.05], [0.12, 0.07, 0.05], o.mane, g);
+    ell(a, `${o.name}:mane`, [top.x, top.y, top.z + 0.05], [0.12, 0.07, 0.05], o.mane, g);
     const lock = top.clone().add(V(-0.04, -0.12, 0.1));
-    a.limb(`${o.name}:mane-lock`, arr(top), arr(lock), 0.04, 0.01, o.mane, g);
+    lmb(a, `${o.name}:mane-lock`, arr(top), arr(lock), 0.04, 0.01, o.mane, g);
   }
-  a.ellipsoid(`${o.name}:forelock`, arr(poll.clone().addScaledVector(hd, 0.1).add(V(0, 0.05, 0))), [0.07, 0.05, 0.05], o.mane, g);
+  ell(a, `${o.name}:forelock`, arr(poll.clone().addScaledVector(hd, 0.1).add(V(0, 0.05, 0))), [0.07, 0.05, 0.05], o.mane, g);
 
   // legs
   const stride = o.stride ?? [0.08, -0.1, -0.06, 0.1];
@@ -173,16 +173,16 @@ export function buildHorse(a: AtelierContext, o: HorseOptions): Horse {
   if (tailMode === 'none') {
     // the painted quarters carry the tail
   } else if (tailMode === 'knot') {
-    a.ellipsoid(`${o.name}:tail-knot`, [-1.1, 1.17, 0], [0.1, 0.13, 0.1], o.mane, g);
-    a.limb(`${o.name}:tail-dock`, arr(dock), [-1.1, 1.17, 0], 0.08, 0.08, o.mane, g);
-    for (let k = 0; k < 4; k++) a.limb(`${o.name}:tail-tuft`, [-1.1, 1.1, 0], [-1.16 - 0.03 * k, 0.86 + 0.04 * k, (k - 1.5) * 0.04], 0.05, 0.01, o.mane, g);
+    ell(a, `${o.name}:tail-knot`, [-1.1, 1.17, 0], [0.1, 0.13, 0.1], o.mane, g);
+    lmb(a, `${o.name}:tail-dock`, arr(dock), [-1.1, 1.17, 0], 0.08, 0.08, o.mane, g);
+    for (let k = 0; k < 4; k++) lmb(a, `${o.name}:tail-tuft`, [-1.1, 1.1, 0], [-1.16 - 0.03 * k, 0.86 + 0.04 * k, (k - 1.5) * 0.04], 0.05, 0.01, o.mane, g);
   } else {
     const sw = tailMode === 'swish' ? 0.22 : 0.04;
     let prev = dock;
     for (let k = 1; k <= 6; k++) {
       const t = k / 6;
       const p = V(-1.06 - 0.12 * Math.sin(t * 2.2), 1.3 - 0.82 * t, sw * Math.sin(t * 2.4));
-      a.limb(`${o.name}:tail`, arr(prev), arr(p), 0.085 - 0.04 * t + 0.02 * Math.sin(t * 3), 0.07 - 0.04 * t, o.mane, g);
+      lmb(a, `${o.name}:tail`, arr(prev), arr(p), 0.085 - 0.04 * t + 0.02 * Math.sin(t * 3), 0.07 - 0.04 * t, o.mane, g);
       prev = p;
     }
   }
@@ -215,14 +215,14 @@ function leg(a: AtelierContext, g: THREE.Group, o: HorseOptions, fore: boolean, 
     hoof = [hx - 0.08, 0.13, z];
   }
   // upper limb: forearm or gaskin, heavily muscled at the top
-  a.limb(`${n}:upper`, top, joint, fore ? 0.14 : 0.16, 0.075, o.coat, g);
-  a.ellipsoid(`${n}:joint`, joint, [0.075, 0.08, 0.07], o.points, g);
-  a.limb(`${n}:cannon`, joint, fet, 0.06, 0.055, o.points, g);
-  a.ellipsoid(`${n}:fetlock`, fet, [0.075, 0.07, 0.07], o.points, g);
+  lmb(a, `${n}:upper`, top, joint, fore ? 0.14 : 0.16, 0.075, o.coat, g);
+  ell(a, `${n}:joint`, joint, [0.075, 0.08, 0.07], o.points, g);
+  lmb(a, `${n}:cannon`, joint, fet, 0.06, 0.055, o.points, g);
+  ell(a, `${n}:fetlock`, fet, [0.075, 0.07, 0.07], o.points, g);
   // feathering of a draught horse: long hair over the pastern
-  if (o.feather !== false) a.limb(`${n}:feather`, [fet[0] - 0.04, fet[1] + 0.06, fet[2]], [hoof[0] - 0.03, hoof[1] + 0.01, hoof[2]], 0.06, 0.11, o.mane, g);
-  a.limb(`${n}:hoof`, [hoof[0], hoof[1] - 0.05, hoof[2]], [hoof[0] + 0.01, hoof[1] + 0.06, hoof[2]], 0.085, 0.07, '#2b2520', g);
+  if (o.feather !== false) lmb(a, `${n}:feather`, [fet[0] - 0.04, fet[1] + 0.06, fet[2]], [hoof[0] - 0.03, hoof[1] + 0.01, hoof[2]], 0.06, 0.11, o.mane, g);
+  lmb(a, `${n}:hoof`, [hoof[0], hoof[1] - 0.05, hoof[2]], [hoof[0] + 0.01, hoof[1] + 0.06, hoof[2]], 0.085, 0.07, '#2b2520', g);
   // muscle mass where the leg meets the body
-  if (fore) a.ellipsoid(`${n}:arm`, [hx + 0.04, 1.0, z * 0.85], [0.17, 0.2, 0.12], o.coat, g);
-  else a.ellipsoid(`${n}:thigh`, [hx - 0.05, 1.08, z * 0.85], [0.24, 0.25, 0.14], o.coat, g);
+  if (fore) ell(a, `${n}:arm`, [hx + 0.04, 1.0, z * 0.85], [0.17, 0.2, 0.12], o.coat, g);
+  else ell(a, `${n}:thigh`, [hx - 0.05, 1.08, z * 0.85], [0.24, 0.25, 0.14], o.coat, g);
 }

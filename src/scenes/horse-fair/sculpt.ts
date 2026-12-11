@@ -226,3 +226,77 @@ export function onGround(a: AtelierContext, u: number, v: number, depth: number)
   p.y = a.ground(p.x, p.z);
   return p;
 }
+
+/* ------------------------------------------------------------------ light primitives */
+
+/**
+ * Lean stand-ins for the kit's ellipsoid and limb: the kit sphere is 1000
+ * triangles and every horse, person and bark plate carries dozens, so the
+ * fair's small parts use shared 12x8 spheres (or 18x12 for the big masses) and
+ * 8-sided tapered limbs with the same colour materials.
+ */
+const liteCache = new WeakMap<AtelierContext, { mats: Map<string, THREE.MeshStandardMaterial>; geos: Map<string, THREE.BufferGeometry> }>();
+const Y_AXIS = new THREE.Vector3(0, 1, 0);
+
+function lite(a: AtelierContext) {
+  let c = liteCache.get(a);
+  if (!c) {
+    c = { mats: new Map(), geos: new Map() };
+    liteCache.set(a, c);
+  }
+  return c;
+}
+
+function liteMat(a: AtelierContext, color: string): THREE.MeshStandardMaterial {
+  const c = lite(a);
+  let m = c.mats.get(color);
+  if (!m) {
+    m = a.material(color);
+    c.mats.set(color, m);
+  }
+  return m;
+}
+
+function liteMesh(a: AtelierContext, name: string, geo: THREE.BufferGeometry, color: string, parent?: THREE.Object3D): THREE.Mesh {
+  const m = new THREE.Mesh(geo, liteMat(a, color));
+  m.name = name;
+  m.castShadow = true;
+  m.receiveShadow = true;
+  (parent ?? a.scene).add(m);
+  return m;
+}
+
+export function ell(a: AtelierContext, name: string, center: V3, radii: V3, color: string, parent?: THREE.Object3D, mid = false): THREE.Mesh {
+  const key = mid ? 'sphere-mid' : 'sphere-low';
+  const c = lite(a);
+  let geo = c.geos.get(key);
+  if (!geo) {
+    geo = mid ? new THREE.SphereGeometry(1, 18, 12) : new THREE.SphereGeometry(1, 12, 8);
+    c.geos.set(key, geo);
+  }
+  const m = liteMesh(a, name, geo, color, parent);
+  m.position.set(...center);
+  m.scale.set(Math.max(1e-4, radii[0]), Math.max(1e-4, radii[1]), Math.max(1e-4, radii[2]));
+  return m;
+}
+
+export function lmb(a: AtelierContext, name: string, start: V3, end: V3, rStart: number, rEnd: number, color: string, parent?: THREE.Object3D): THREE.Mesh {
+  const p0 = new THREE.Vector3(...start);
+  const dir = new THREE.Vector3(...end).sub(p0);
+  const len = Math.max(1e-4, dir.length());
+  const r0 = Math.max(1e-4, rStart);
+  const ratio = Math.round((Math.max(0, rEnd) / r0) * 10) / 10;
+  const key = `limb${ratio.toFixed(1)}`;
+  const c = lite(a);
+  let geo = c.geos.get(key);
+  if (!geo) {
+    geo = new THREE.CylinderGeometry(Math.max(0.01, ratio), 1, 1, 8, 1, false);
+    geo.translate(0, 0.5, 0);
+    c.geos.set(key, geo);
+  }
+  const m = liteMesh(a, name, geo, color, parent);
+  m.position.copy(p0);
+  m.quaternion.setFromUnitVectors(Y_AXIS, dir.divideScalar(len));
+  m.scale.set(r0, len, r0);
+  return m;
+}

@@ -1,9 +1,9 @@
 import * as THREE from 'three';
 import { makeAtelier, type AtelierContext, type AtelierSpec } from '../../atelier';
-import { BANK, bounded, hayCart, height, PADDOCK, planeTree, rail, tufts, VERGE } from './grounds';
+import { BANK, bounded, dustSkin, hayCart, height, litter, PADDOCK, planeTree, rail, tufts, VERGE } from './grounds';
 import { buildHorse, type HorseOptions } from './horse';
 import { buildPerson } from './people';
-import { exposed, fitBehind, onGround, seeded, type V3 } from './sculpt';
+import { ell, exposed, fitBehind, onGround, seeded, type V3 } from './sculpt';
 import * as T from './traces';
 import type { Ring } from './traces';
 
@@ -225,7 +225,7 @@ function build(a: AtelierContext): void {
         a.limb('avenue-bough', arr(p0.clone().lerp(p1, 0.5 + rr() * 0.5)), arr(q), 0.2, 0.07, '#4f4a3a', crown);
         for (let f = 0; f < 3; f++) {
           const c = q.clone().add(new THREE.Vector3((rr() - 0.5) * 2.4, (rr() - 0.2) * 1.6, (rr() - 0.5) * 2.4));
-          const m = a.ellipsoid('avenue-leaf-mass', arr(c), [1.4 + rr(), 1.0 + rr() * 0.6, 1.4 + rr()], rr() > 0.5 ? '#4f5537' : '#5d6240', crown);
+          const m = ell(a, 'avenue-leaf-mass', arr(c), [1.4 + rr(), 1.0 + rr() * 0.6, 1.4 + rr()], rr() > 0.5 ? '#4f5537' : '#5d6240', crown, true);
           fitBehind(a, m, c, [], 0.2);
         }
       }
@@ -237,7 +237,7 @@ function build(a: AtelierContext): void {
       const ry = 0.9 + rr() * 0.8;
       const c = a.pixel(u, 0, d);
       c.y += ry + 0.35 + rr() * 4.5;
-      const m = a.ellipsoid('avenue-leaf-mass', arr(c), [1.3 + rr() * 1.1, ry, 1.3 + rr() * 1.1], rr() > 0.5 ? '#4f5537' : rr() > 0.5 ? '#5d6240' : '#464b31', crown);
+      const m = ell(a, 'avenue-leaf-mass', arr(c), [1.3 + rr() * 1.1, ry, 1.3 + rr() * 1.1], rr() > 0.5 ? '#4f5537' : rr() > 0.5 ? '#5d6240' : '#464b31', crown, true);
       m.rotation.y = rr() * Math.PI;
       fitBehind(a, m, c, [], 0.3);
     }
@@ -259,6 +259,23 @@ function buildMarket(a: AtelierContext): void {
   const left = a.group('left:avenue-end');
   const right = a.group('right:bank');
   const back = a.group('back:lane');
+
+  // the worn ground, grass and litter lie only outside the painter's frame (the plate carries the painted dust)
+  dustSkin(a);
+  // beyond the walk the same worn skin carries on, coarser, so the shared ground's grain never shows as streaks
+  dustSkin(a, 84, 1.5, 62, 78, 24);
+  const probe = new THREE.Vector3();
+  const offFrame = (x: number, z: number): boolean => {
+    probe.set(x, a.ground(x, z), z);
+    const q = a.project(probe);
+    return !q || q.u < -0.04 || q.u > 1.04 || q.v > 1.04;
+  };
+  const S0 = BANK.steps;
+  const offSteps = (x: number, z: number): boolean => !(x > S0.x0 - 0.5 && x < S0.x1 + 0.5 && Math.abs(z - S0.z) < S0.half + 0.3);
+  // straw and fallen leaves on the trodden avenue, in the lane and under the planes
+  litter(a, 'straw', [[-22, -19, 22, -4], [-4, 4, 4, 20], [-22, 5, -3, 20]], 520, 31, offFrame);
+  litter(a, 'straw', [[-5, -14, 4, -2]], 80, 32, offFrame);
+  litter(a, 'leaf', [[8, -14, 14, 14], [-20, -16, -12, -8], [-16, 6, -8, 14], [4, 18, 10, 24]], 360, 33, offFrame);
 
   /* ----- left: the avenue opens toward the city, horses leaving ----- */
   {
@@ -286,7 +303,9 @@ function buildMarket(a: AtelierContext): void {
     }
     buildPerson(a, { name: 'left:dealer', at: [-9.8, 3.9], heading: Math.PI / 2 - 0.4, pose: 'stand', top: '#2b2824', legs: '#2b2824', coat: '#2b2824', hat: 'top', height: 1.78, beard: true });
     a.block(-9.8, 3.9, 0.3);
-    tufts(a, [[-19, 2.2, -3, 4.6]], 700, '#7d8050');
+    tufts(a, [[-19.4, 2.3, -3, 4.5]], 640, 4242, (x, z) => offFrame(x, z) && !(Math.abs(z - 4.7) < 0.1));
+    // weed tufts along the far edge of the avenue and behind the fence
+    tufts(a, [[-24, -21, 4, -15.5], [-19, 4.9, -3, 7.5]], 260, 4243, offFrame);
     // trees on the far side of the avenue, receding left beyond the canvas
     planeTree(a, 'left:plane-1', -15.5, -10.6, 14, '#565c3c');
     planeTree(a, 'left:plane-2', -19, -14, 15, '#535a3a');
@@ -301,8 +320,8 @@ function buildMarket(a: AtelierContext): void {
     for (let i = 0; i <= nSteps; i++) {
       const x = S.x0 + ((S.x1 - S.x0) * (i + 0.5)) / (nSteps + 1);
       const y = a.ground(x, S.z);
-      a.limb('right:step-riser', [x + 0.12, y - 0.1, S.z - S.half - 0.05], [x + 0.12, y - 0.1, S.z + S.half + 0.05], 0.1, 0.1, i % 2 ? '#5a4836' : '#4e3f30', right);
-      a.box('right:step-tread', [x, y - 0.03, S.z], [0.3, 0.06, S.half * 2], '#6b5a44', right);
+      a.limb('right:step-riser', [x + 0.12, y - 0.06, S.z - S.half - 0.05], [x + 0.12, y - 0.06, S.z + S.half + 0.05], 0.1, 0.1, i % 2 ? '#5a4836' : '#4e3f30', right);
+      a.box('right:step-tread', [x, y + 0.01, S.z], [0.3, 0.06, S.half * 2], '#6b5a44', right);
     }
     for (const sgn of [-1, 1]) {
       const z = S.z + sgn * (S.half + 0.08);
@@ -327,7 +346,8 @@ function buildMarket(a: AtelierContext): void {
       buildPerson(a, { name: 'right:onlooker', at: [x, z], heading: Math.PI - 0.5 + (z % 3) * 0.12, pose: 'stand', top, legs, hat, height: hgt, coat: hat === 'top' ? top : undefined });
     }
     buildPerson(a, { name: 'right:boy-on-the-slope', at: [7.3, 1.8], heading: Math.PI - 0.6, pose: 'sit', seat: 0.0, top: '#d3cbb7', legs: '#4f4333', hat: 'cap', height: 1.45 });
-    tufts(a, [[6.6, -8.6, 9.4, -3.8], [6.6, -2.2, 9.4, 8.6]], 900, '#7a7d4d');
+    tufts(a, [[6.7, -8.6, 9.4, -3.8], [6.7, -2.2, 9.4, 8.6]], 720, 4244, (x, z) => offSteps(x, z) && x < BANK.rail - 0.15);
+    tufts(a, [[1.6, 4, 4.6, 19], [-3.6, 4, -1.6, 19], [10, -17, 20, -8]], 280, 4245, (x, z) => offFrame(x, z) && x < 20);
     planeTree(a, 'right:plane-1', 11.3, -8.0, 14, '#59603f');
     planeTree(a, 'right:plane-2', 11.0, -1.0, 15, '#555c3c');
     planeTree(a, 'right:plane-3', 11.4, 6.0, 14.5, '#59603f');

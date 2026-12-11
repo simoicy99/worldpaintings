@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import type { AtelierContext } from '../../atelier';
-import { addMesh, coat, loft, vcMaterial, type V3 } from './sculpt';
+import { addMesh, coat, ell, lmb, loft, vcMaterial, type V3 } from './sculpt';
 
 /**
  * Grooms, dealers and onlookers of the 1850s market, modelled in the round:
@@ -69,9 +69,9 @@ export function buildPerson(a: AtelierContext, o: PersonOptions, parent?: THREE.
       knee = [sw * 0.6 + 0.03, 0.5, z];
       ankle = [sw, 0.08, z];
     }
-    a.limb(`${n}:thigh`, [0, hipY, z * 0.9], knee, 0.085, 0.063, o.legs, g);
-    a.limb(`${n}:shin`, knee, ankle, 0.062, 0.045, o.legs, g);
-    a.ellipsoid(`${n}:shoe`, [ankle[0] + 0.07, ankle[1] - 0.03, ankle[2]], [0.13, 0.05, 0.055], '#1f1914', g);
+    lmb(a, `${n}:thigh`, [0, hipY, z * 0.9], knee, 0.085, 0.063, o.legs, g);
+    lmb(a, `${n}:shin`, knee, ankle, 0.062, 0.045, o.legs, g);
+    ell(a, `${n}:shoe`, [ankle[0] + 0.07, ankle[1] - 0.03, ankle[2]], [0.13, 0.05, 0.055], '#1f1914', g);
   }
 
   // torso: hips to shoulders, a little forward lean
@@ -90,7 +90,7 @@ export function buildPerson(a: AtelierContext, o: PersonOptions, parent?: THREE.
   addMesh(`${n}:torso`, torsoGeo, vcMaterial(a), g);
   if (o.coat && pose !== 'ride' && pose !== 'sit') {
     // coat skirts to the knee
-    a.limb(`${n}:coat-skirt`, [lean * 0.1, hipY + 0.1, 0], [lean * 0.05 - 0.02, 0.5, 0], 0.18, 0.21, o.coat, g);
+    lmb(a, `${n}:coat-skirt`, [lean * 0.1, hipY + 0.1, 0], [lean * 0.05 - 0.02, 0.5, 0], 0.18, 0.21, o.coat, g);
   }
   // shoulders, arms
   const shoulderY = torsoTop - 0.05;
@@ -118,35 +118,35 @@ export function buildPerson(a: AtelierContext, o: PersonOptions, parent?: THREE.
       hand = [lean + sw + 0.05, shoulderY - 0.56, 0.21 * side];
     }
     const sleeve = o.coat ?? o.top;
-    a.limb(`${n}:upper-arm`, sh, elbow, 0.058, 0.048, sleeve, g);
-    a.limb(`${n}:forearm`, elbow, hand, 0.046, 0.036, o.rolled ? skin : sleeve, g);
-    a.ellipsoid(`${n}:hand`, hand, [0.045, 0.05, 0.035], skin, g);
-    a.ellipsoid(`${n}:shoulder`, sh, [0.07, 0.065, 0.07], sleeve, g);
+    lmb(a, `${n}:upper-arm`, sh, elbow, 0.058, 0.048, sleeve, g);
+    lmb(a, `${n}:forearm`, elbow, hand, 0.046, 0.036, o.rolled ? skin : sleeve, g);
+    ell(a, `${n}:hand`, hand, [0.045, 0.05, 0.035], skin, g);
+    ell(a, `${n}:shoulder`, sh, [0.07, 0.065, 0.07], sleeve, g);
   }
   // neck and head
   const neckBase: V3 = [lean, torsoTop, 0];
   const headC: V3 = [lean + 0.02, torsoTop + 0.2, 0];
-  a.limb(`${n}:neck`, neckBase, [headC[0], headC[1] - 0.08, 0], 0.05, 0.045, skin, g);
-  a.ellipsoid(`${n}:head`, headC, [0.1, 0.12, 0.088], skin, g);
-  a.ellipsoid(`${n}:hair`, [headC[0] - 0.025, headC[1] + 0.04, 0], [0.098, 0.1, 0.092], hair, g);
-  a.ellipsoid(`${n}:nose`, [headC[0] + 0.095, headC[1] - 0.01, 0], [0.025, 0.03, 0.018], skin, g);
-  for (const sgn of [-1, 1]) a.ellipsoid(`${n}:ear`, [headC[0] - 0.01, headC[1] - 0.005, 0.088 * sgn], [0.022, 0.035, 0.014], skin, g);
-  if (o.beard) a.ellipsoid(`${n}:beard`, [headC[0] + 0.06, headC[1] - 0.075, 0], [0.05, 0.05, 0.065], hair, g);
-  else if (o.name.length % 2) a.ellipsoid(`${n}:moustache`, [headC[0] + 0.094, headC[1] - 0.045, 0], [0.012, 0.012, 0.04], hair, g);
+  lmb(a, `${n}:neck`, neckBase, [headC[0], headC[1] - 0.08, 0], 0.05, 0.045, skin, g);
+  ell(a, `${n}:head`, headC, [0.1, 0.12, 0.088], skin, g, true);
+  ell(a, `${n}:hair`, [headC[0] - 0.025, headC[1] + 0.04, 0], [0.098, 0.1, 0.092], hair, g);
+  ell(a, `${n}:nose`, [headC[0] + 0.095, headC[1] - 0.01, 0], [0.025, 0.03, 0.018], skin, g);
+  for (const sgn of [-1, 1]) ell(a, `${n}:ear`, [headC[0] - 0.01, headC[1] - 0.005, 0.088 * sgn], [0.022, 0.035, 0.014], skin, g);
+  if (o.beard) ell(a, `${n}:beard`, [headC[0] + 0.06, headC[1] - 0.075, 0], [0.05, 0.05, 0.065], hair, g);
+  else if (o.name.length % 2) ell(a, `${n}:moustache`, [headC[0] + 0.094, headC[1] - 0.045, 0], [0.012, 0.012, 0.04], hair, g);
   const hc = o.hatColor ?? '#1e1b18';
   const hatY = headC[1] + 0.09;
   switch (o.hat ?? 'none') {
     case 'cap':
-      a.ellipsoid(`${n}:cap`, [headC[0], hatY, 0], [0.105, 0.055, 0.1], hc, g);
+      ell(a, `${n}:cap`, [headC[0], hatY, 0], [0.105, 0.055, 0.1], hc, g);
       a.box(`${n}:peak`, [headC[0] + 0.1, hatY - 0.02, 0], [0.08, 0.012, 0.13], hc, g);
       break;
     case 'top':
-      a.limb(`${n}:brim`, [headC[0], hatY - 0.01, 0], [headC[0], hatY + 0.005, 0], 0.16, 0.16, hc, g);
-      a.limb(`${n}:crown`, [headC[0], hatY, 0], [headC[0], hatY + 0.19, 0], 0.095, 0.105, hc, g);
+      lmb(a, `${n}:brim`, [headC[0], hatY - 0.01, 0], [headC[0], hatY + 0.005, 0], 0.16, 0.16, hc, g);
+      lmb(a, `${n}:crown`, [headC[0], hatY, 0], [headC[0], hatY + 0.19, 0], 0.095, 0.105, hc, g);
       break;
     case 'wide':
-      a.limb(`${n}:brim`, [headC[0], hatY - 0.01, 0], [headC[0], hatY + 0.005, 0], 0.22, 0.22, hc, g);
-      a.ellipsoid(`${n}:crown`, [headC[0], hatY + 0.04, 0], [0.11, 0.08, 0.11], hc, g);
+      lmb(a, `${n}:brim`, [headC[0], hatY - 0.01, 0], [headC[0], hatY + 0.005, 0], 0.22, 0.22, hc, g);
+      ell(a, `${n}:crown`, [headC[0], hatY + 0.04, 0], [0.11, 0.08, 0.11], hc, g);
       break;
     default:
       break;
