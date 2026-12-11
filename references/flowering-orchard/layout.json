@@ -1,0 +1,35 @@
+{
+  "title": "The Flowering Orchard (Vincent van Gogh, 1888)",
+  "bounds": [-27, -29, 27, 26],
+  "painter": [0, 0],
+  "key": "Painter at the origin facing -Z. Filled circles: trees modelled from the canvas (flowering tree, left trees, middle tree, far row). Open circles: orchard grid trees. Bar under the flowering tree: hay rake. Rectangle at +Z: earth bank with cane screen, bench and bee skeps. Outer line: paling fence, poplar windbreak outside it. Dashed lines: routes.",
+  "features": [
+    { "id": "flowering-tree", "label": "Flowering tree: trunk, seven traced boughs, bloom stipple on twigs", "at": [1.84, -8.33], "radius": 3.2 },
+    { "id": "hay-rake", "label": "Hay rake head on the grass, handle against the crotch", "at": [1.03, -5.22], "radius": 0.7 },
+    { "id": "prop-pole", "label": "Forked prop pole under the right bough", "at": [3.37, -10.78], "radius": 0.4 },
+    { "id": "left-tree", "label": "Small blue-green trees on the left (L1, L2, L3)", "at": [-2.3, -11.16], "radius": 1.6 },
+    { "id": "middle-tree", "label": "Dark middle tree behind the trunk", "at": [1.83, -14.42], "radius": 1.8 },
+    { "id": "far-row", "label": "Pale far row before the warm paling fence", "at": [0.2, -22.0], "radius": 5.0 },
+    { "id": "rear-lane", "label": "Cart lane with two wheel tracks between arching trees", "at": [-0.2, 7.0], "radius": 2.0 },
+    { "id": "earth-bank", "label": "Earth bank (1.8 m) with cane screen, bench and three bee skeps", "at": [0.0, 16.8], "radius": 7.5 },
+    { "id": "windbreak", "label": "Poplar windbreak outside the fence", "at": [0.0, 23.3], "radius": 21.0 }
+  ],
+  "routes": [
+    {
+      "id": "to-the-rake-and-trunk",
+      "purpose": "Close detail: walk 5.6 m ahead past the hay rake head and under the long diagonal bough, then turn right onto the trunk, crotch, rake handle and prop pole of the flowering tree.",
+      "waypoints": [[0, 0], [0.1, -2.5], [-0.1, -4.4], [-0.2, -5.6]],
+      "lookAt": [1.75, 2.0, -8.2],
+      "target": "flowering-tree"
+    },
+    {
+      "id": "rear-lane-to-the-bank",
+      "purpose": "Behind the painter: turn round and walk the cart lane between the arching lane trees and up the earth-bank ramp. From the bank top (eye 3.3 m) look back over the grove toward the flowering tree.",
+      "waypoints": [[0, 0], [-0.2, 3.0], [-0.25, 7.5], [-0.2, 12.4], [-0.2, 15.3]],
+      "lookAt": [1.8, 2.4, -8.3],
+      "target": "flowering-tree"
+    }
+  ],
+  "sky_mode": "outdoor",
+  "map_note": "Level orchard (ground y 0) inside a paling fence at x ±21.5, z -27.5 … +19.5 (warm-red front run, blue sides and back), with poplars outside. Trees stand on a 4.2 × 6.2 m grid with warm soil strips. The painter stands at the near end of the grass lane at x 0. The only relief is the rear earth bank: 15 m wide (x ±7.5), ramp z 11.8–15.2, top 1.8 m high to z 18.4. The walk is bounded by the fence."
+}

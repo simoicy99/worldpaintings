@@ -1,0 +1,183 @@
+{
+  "_generated_by": "tools/atelier_plan.py",
+  "_about": "Generated from references/flowering-orchard/layout.json. Routes use walk_to and face_toward: closed-loop real keyboard and pointer input, never a teleport. Run with --size native for the painting's own pixel size. Mobile pad vectors are aimed at the artist-marked first waypoint and are unverified until the capture run reads the camera. ",
+  "world": "flowering-orchard",
+  "original": "public/art/flowering-orchard/original.jpg",
+  "anchors": "references/flowering-orchard/anchors.json",
+  "sky_mode": "outdoor",
+  "comparison_title": "The Flowering Orchard",
+  "settle_ms": 700,
+  "limits": {
+    "max_route_seconds": 40,
+    "max_walk_video_seconds": 80,
+    "max_mobile_video_seconds": 40,
+    "obstruction_ratio": 0.35
+  },
+  "directions": [
+    {
+      "view": "front",
+      "yaw_offset": 0,
+      "pitch": "start"
+    },
+    {
+      "view": "left",
+      "yaw_offset": 90,
+      "pitch": "start"
+    },
+    {
+      "view": "right",
+      "yaw_offset": -90,
+      "pitch": "start"
+    },
+    {
+      "view": "back",
+      "yaw_offset": 180,
+      "pitch": "start"
+    },
+    {
+      "view": "up",
+      "yaw_offset": 0,
+      "pitch": 62
+    },
+    {
+      "view": "zenith",
+      "yaw_offset": 0,
+      "pitch": 84
+    }
+  ],
+  "routes": [
+    {
+      "id": "route-1-to-the-rake-and-trunk",
+      "purpose": "Close detail: walk 5.6 m ahead past the hay rake head and under the long diagonal bough, then turn right onto the trunk, crotch, rake handle and prop pole of the flowering tree.",
+      "target": "flowering-tree",
+      "start_xz": [
+        0,
+        0
+      ],
+      "end_region": {
+        "centre": [
+          -0.2,
+          -5.6
+        ],
+        "radius": 0.6
+      },
+      "steps": [
+        {
+          "walk_to": [
+            0.1,
+            -2.5
+          ]
+        },
+        {
+          "walk_to": [
+            -0.1,
+            -4.4
+          ]
+        },
+        {
+          "walk_to": [
+            -0.2,
+            -5.6
+          ]
+        },
+        {
+          "face_toward": [
+            1.75,
+            2.0,
+            -8.2
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "to-the-rake-and-trunk-view"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "route-2-rear-lane-to-the-bank",
+      "purpose": "Behind the painter: turn round and walk the cart lane between the arching lane trees and up the earth-bank ramp. From the bank top (eye 3.3 m) look back over the grove toward the flowering tree.",
+      "target": "flowering-tree",
+      "start_xz": [
+        0,
+        0
+      ],
+      "end_region": {
+        "centre": [
+          -0.2,
+          15.3
+        ],
+        "radius": 0.6
+      },
+      "steps": [
+        {
+          "walk_to": [
+            -0.2,
+            3.0
+          ]
+        },
+        {
+          "walk_to": [
+            -0.25,
+            7.5
+          ]
+        },
+        {
+          "walk_to": [
+            -0.2,
+            12.4
+          ]
+        },
+        {
+          "walk_to": [
+            -0.2,
+            15.3
+          ]
+        },
+        {
+          "face_toward": [
+            1.8,
+            2.4,
+            -8.3
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "rear-lane-to-the-bank-view"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    }
+  ],
+  "mobile": {
+    "viewport": [
+      390,
+      844
+    ],
+    "device_scale_factor": 3,
+    "screenshot_scale": "device",
+    "joystick_vector": [
+      0.034,
+      -0.849
+    ],
+    "joystick_ms": 539,
+    "drag_px": [
+      -140,
+      0
+    ],
+    "drag_ms": 700,
+    "together_vector": [
+      -0.331,
+      -0.783
+    ],
+    "together_ms": 500
+  }
+}
