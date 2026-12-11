@@ -1,0 +1,43 @@
+{
+  "title": "The Gulf Stream: as-built plan",
+  "bounds": [-4, -14, 6, 2.5],
+  "painter": [0, 0],
+  "key": "Metres. +X right, -Z ahead. Painter standing on a raft of the sloop's wreckage riding a swell crest at the origin, eye 1.6 m above the raft (2.76 m above mean sea), 36 degree vertical field, pitch -10.1 degrees, painted horizon at v 0.226. The open sea is never walkable: footing is the raft, a spar bridge, an aft-quarter pad, a starboard outrigger, a cleated boarding ladder, a boarding plank over the far rail and the sloop's foredeck. Walk limit 14 m.",
+  "features": [
+    { "id": "sloop", "label": "Dismasted sloop ANNA, 6 m by 2.3 m, broadside, heeled 15 degrees toward the painter, bow away to the left, green transom turned right", "at": [-0.5, -9.73], "radius": 3.1 },
+    { "id": "man", "label": "Reclining man on the after deck, propped on his right elbow, facing right", "at": [0.6, -8.2], "radius": 0.8 },
+    { "id": "transom", "label": "Raked green transom with the name board (ANNA - KEY WEST)", "at": [1.1, -7.23], "radius": 0.8 },
+    { "id": "companionway", "label": "Tilted companionway coaming with its displaced hatch cover", "at": [-1.24, -10.31], "radius": 0.55 },
+    { "id": "hold", "label": "Open hold with the cargo of sugar cane spilling over the near deck", "at": [-0.22, -9.22], "radius": 0.5 },
+    { "id": "mast-stump", "label": "Broken mast stump with lashings and a halyard coil", "at": [-1.91, -11.52], "radius": 0.15 },
+    { "id": "shark-a", "label": "Shark alongside the near bow, crescent tail raised", "at": [-2.09, -9.15], "radius": 1.9 },
+    { "id": "shark-b", "label": "Shark with open jaws and raised dorsal fin", "at": [0.46, -5.92], "radius": 1.1 },
+    { "id": "shark-c", "label": "Shark fin, left", "at": [-1.6, -6.12], "radius": 0.6 },
+    { "id": "shark-d", "label": "Rolling shark, pale belly and raised tail, right", "at": [2.03, -5.02], "radius": 0.6 },
+    { "id": "shark-e", "label": "Shark fin, right", "at": [1.86, -5.17], "radius": 0.5 },
+    { "id": "raft", "label": "Painter's raft: five spars under hatch boards, cask, halyard coil, canvas windbreak on two oars", "at": [0.02, 0.02], "radius": 1.3 },
+    { "id": "spar-bridge", "label": "Spar bridge: topmast and boom lashed under boards, 1.2 m wide, hand line on oar stanchions, out of the frame to the right", "at": [3.6, -4.5], "radius": 0.6 },
+    { "id": "aft-pad", "label": "Aft-quarter pad of lashed boards against the starboard quarter, fendered, 0.5 m above mean sea", "at": [2.85, -8.35], "radius": 0.85 },
+    { "id": "outrigger", "label": "Starboard outrigger float, 1.1 m wide, along the hidden side of the hull", "at": [1.9, -9.8], "radius": 0.55 },
+    { "id": "boarding-ladder", "label": "Cleated boarding ladder up to the far (starboard) rail, 1 m wide", "at": [0.33, -11.3], "radius": 0.5 },
+    { "id": "foredeck", "label": "Foredeck landing between the companionway and the mast stump, about 1.5 m across, reached by a 1 m boarding plank over the rail", "at": [-1.6, -11.15], "radius": 0.6 }
+  ],
+  "routes": [
+    {
+      "id": "route-1",
+      "purpose": "Cross the spar bridge, pass the aft-quarter pad, follow the outrigger along the hidden starboard side, climb the boarding ladder and the plank over the wet far rail onto the foredeck, then look aft past the companionway into the hold of cane toward the reclining man.",
+      "waypoints": [[3.3, -3.1], [4.2, -6.2], [2.85, -8.35], [1.22, -10.87], [-0.57, -11.74], [-1.4, -11.1]],
+      "lookAt": [0.2, 1.0, -8.9],
+      "target": "hold"
+    },
+    {
+      "id": "route-2",
+      "purpose": "Cross the spar bridge out of the frame to the right, past the rolling shark's raised tail, onto the pad lashed against the starboard quarter, and look over the green transom at the reclining man's face.",
+      "waypoints": [[3.3, -3.1], [4.2, -6.2], [2.85, -8.35]],
+      "lookAt": [0.99, 1.85, -8.04],
+      "target": "man"
+    }
+  ],
+  "sky_mode": "outdoor",
+  "map_note": "Route 1 is 16.3 m on plan (bridge 7.8 m, outrigger 3.0 m, ladder 2.0 m, plank and landing 1.0 m), rising from the raft at 1.16 m to the pad at 0.5 m and up the ladder to the rail at 1.08 m, then down the plank to the deck at about 0.6 m. Route 2 is 10.3 m and shares the bridge. All corridors were sampled every 10 cm against the walk function (no gaps, no step over 0.12 m except the cleated plank from rail to deck) and with horizontal body rays at 0.15, 0.9 and 1.5 m against the hull, the man and the sharks: the bridge and outrigger have more than 0.5 m clearance; the ladder passes 0.45 m from the far rail cap. The single waterspout stands at 600 m on the painted bearing (about 21 degrees right of ahead, beyond these bounds); the right and back studies' duplicate spouts are filled with their own sky at run time."
+}

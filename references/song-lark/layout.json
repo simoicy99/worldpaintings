@@ -1,0 +1,44 @@
+{
+  "title": "The Song of the Lark: as-built plan",
+  "bounds": [-9, -26, 19, 18],
+  "painter": [0, 0],
+  "key": "Metres. +X right, -Z ahead over the plough. The painter sits in the field at the origin: eye 1.20 m, 34 degree vertical lens, pitched 5.4 degrees down. The eye-level horizon is at v 0.345 and the ground meets the far field at v 0.352. Walking is limited to 28 m from the painter. It is closed by the two hedges on their bank (x = 7.6 for z > 7.6, z = 7.6 for x > 7.6; nothing past x, z > 6.85 together). The reaper, her sickle and feet, the boundary stone, the weed heap, the cairn, the cross, the basket and jug, the elm and the willows are solid. The plough, the track, the verges and the mound are walkable. The ground is level apart from 7 cm plough ridges, the 0.6 m mound and the 0.38 m hedge bank.",
+  "features": [
+    {"id": "reaper", "label": "The reaper, standing on the plane 3.62 m ahead, 1.64 m to the crown of her kerchief, face turned up to the lark", "at": [0.13, -3.62], "radius": 0.3},
+    {"id": "sickle", "label": "Her sickle, held low in the right fist 0.81 m up, blade point toward the painter's left", "at": [-0.36, -3.43], "radius": 0.12},
+    {"id": "leading-foot", "label": "Leading bare foot flat on the trodden track (heel 3.47 m, toes 3.37 m)", "at": [0.05, -3.42], "radius": 0.1},
+    {"id": "field-track", "label": "Trodden field track. Painted from the bottom edge under her feet to the right edge (4.9 m). Off the canvas it runs right to (27, -18.6) and back behind the painter to the fork", "at": [0.61, -4.32], "radius": 0.25},
+    {"id": "plough", "label": "Ploughed field: ridges 0.72 m apart running left-right, clods on the crests, weeds and thistles", "at": [-4.0, -9.0], "radius": 4.0},
+    {"id": "green-crop", "label": "Green crop in rows from 23 m to 37 m ahead", "at": [0.0, -24.5], "radius": 1.5},
+    {"id": "weed-heap", "label": "Heap of pulled weeds wilting on a furrow, off the canvas to the left", "at": [-3.7, -1.7], "radius": 0.45},
+    {"id": "boundary-stone", "label": "Limestone boundary stone with an incised cross, 0.65 m", "at": [-6.4, -5.2], "radius": 0.18},
+    {"id": "stone-cairn", "label": "Cairn of stones picked off the plough, 0.45 m high, off the canvas to the right", "at": [5.4, -3.2], "radius": 0.6},
+    {"id": "track-fork", "label": "Fork of the track below the mound: one arm along each hedge", "at": [3.9, 4.2], "radius": 0.3},
+    {"id": "mound", "label": "Grassy mound in the hedge corner, 0.6 m high, flat top 0.95 m in radius (walkable lookout)", "at": [5.6, 5.6], "radius": 2.35},
+    {"id": "wayside-cross", "label": "Wayside cross on two stone steps, 3.3 m, with zinc corpus, hood and wreath, turned toward the field", "at": [5.35, 6.25], "radius": 0.5},
+    {"id": "provisions", "label": "The reaper's wicker basket with bread under a cloth, her stoneware jug, and a hay rake against the cross", "at": [5.0, 5.8], "radius": 0.32},
+    {"id": "elm", "label": "Elm in the hedge corner, about 12 m, low bough over the mound and track, ivy on the trunk", "at": [6.75, 6.85], "radius": 0.5},
+    {"id": "hedge-back", "label": "Hawthorn hedge on its bank along x = 7.6, with the back fork and a grass verge beside it", "at": [7.75, 14.0], "radius": 0.7},
+    {"id": "hedge-right", "label": "Hawthorn hedge on its bank along z = 7.6, with the right fork and a grass verge beside it", "at": [14.0, 7.75], "radius": 0.7},
+    {"id": "willow-back", "label": "Pollard willow behind the back hedge", "at": [8.5, 16.5], "radius": 0.4},
+    {"id": "willow-right", "label": "Pollard willow behind the right hedge", "at": [17.5, 8.5], "radius": 0.4}
+  ],
+  "routes": [
+    {
+      "id": "route-1",
+      "purpose": "Walk forward and left across the plough to stand at the reaper's right side, a metre from her sickle hand. From there: the fist closed round the handle, the ferrule and the curved blade, with her apron, sleeve and upturned face above.",
+      "waypoints": [[-0.45, -1.25], [-1.05, -2.75]],
+      "lookAt": [-0.25, 0.8, -3.45],
+      "target": "sickle"
+    },
+    {
+      "id": "route-2",
+      "purpose": "Turn round and follow the track behind the painter to the fork. Climb the mound in the hedge corner to stand beside the wayside cross and her basket under the elm's low bough. Look back over the plough from 0.6 m up. The reaper is seen from in front and to her left, white blouse and blue apron against the green crop and the glowing sky. The ricks are on the skyline to the right of her and the sickle hangs at her side.",
+      "waypoints": [[-0.45, 0.6], [0.5, 1.8], [1.8, 2.85], [3.3, 3.75], [4.3, 4.55], [4.85, 5.05]],
+      "lookAt": [0.13, 1.4, -3.62],
+      "target": "reaper"
+    }
+  ],
+  "sky_mode": "outdoor",
+  "map_note": "Route 1 is 3.0 m over open plough. It stops 1.0 m from the sickle's collision circle centre and 1.6 m from the reaper's. Route 2 is 7.7 m along the track and up the mound's south-west slope. It ends on the edge of the mound's top, 0.6 m up (eye 1.8 m), 0.78 m from the basket and 1.3 m from the cross. The reaper is then 9.8 m away. Beyond this plan: the two corn ricks at (-29.3, -162) and (-37.2, -176) (anchor hay on the front one), the sun disc at 290 m straight ahead a little left (anchor sun), the lark 32 m ahead and 6.8 m up, and the tree line on the far wall at 320 m."
+}

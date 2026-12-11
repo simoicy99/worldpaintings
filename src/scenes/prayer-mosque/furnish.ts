@@ -1,0 +1,489 @@
+import * as THREE from 'three';
+import type { AtelierContext } from '../../atelier';
+import { ACROSS, ALONG, BEAM_Y, CEIL, DS, XS, g2w, levelAt, px, rand, w2g } from './calib';
+import { Builder, type Painter3, vary } from './paint';
+
+const UP = new THREE.Vector3(0, 1, 0);
+
+/* ------------------------------------------------------------------ parts */
+
+let cupGeo: THREE.LatheGeometry | null = null;
+/** blown-glass mosque lamp, seen from below: foot, swelling body, wide flared rim */
+function cup(): THREE.LatheGeometry {
+  cupGeo ??= new THREE.LatheGeometry(
+    [
+      [0.0, 0.0], [0.035, 0.0], [0.04, 0.02], [0.03, 0.045], [0.05, 0.07], [0.085, 0.11], [0.1, 0.15], [0.098, 0.18],
+      [0.11, 0.215], [0.135, 0.245], [0.128, 0.25], [0.1, 0.225], [0.085, 0.19],
+    ].map(([r, y]) => new THREE.Vector2(r, y)),
+    16,
+  );
+  return cupGeo;
+}
+
+function chain(b: Builder, p: THREE.Vector3, q: THREE.Vector3, r = 0.008, color = '#2a1d10'): void {
+  const d = q.clone().sub(p);
+  const len = d.length();
+  if (len < 1e-3) return;
+  const g = new THREE.CylinderGeometry(r, r, len, 5, 1, true);
+  g.translate(0, len / 2, 0);
+  g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(UP, d.normalize()));
+  g.translate(p.x, p.y, p.z);
+  b.add(g, new THREE.Color(color));
+  g.dispose();
+}
+
+function ellipsoid(b: Builder, c: THREE.Vector3, r: [number, number, number], q: THREE.Quaternion, color: THREE.Color, seg = 10): void {
+  const g = new THREE.SphereGeometry(1, seg, Math.max(6, Math.round(seg * 0.7)));
+  g.scale(r[0], r[1], r[2]);
+  g.applyQuaternion(q);
+  g.translate(c.x, c.y, c.z);
+  b.add(g, color);
+  g.dispose();
+}
+
+/* ------------------------------------------------------------------ chandeliers and lamps */
+
+/** where each glass of the great chandelier hangs in the painting (u, v of the cup's middle) */
+const CUPS: Array<[number, number, number]> = [
+  // u, v, depth offset (m) around the chandelier's plane
+  [0.535, 0.15, -0.25], [0.65, 0.155, 0.1], [0.455, 0.185, 0.25], [0.6, 0.15, -0.35], [0.47, 0.22, 0.05],
+  [0.515, 0.22, 0.3], [0.585, 0.22, 0.25], [0.63, 0.214, 0.0], [0.675, 0.205, -0.15], [0.6, 0.238, 0.45],
+  [0.545, 0.262, 0.35], [0.5, 0.17, -0.45], [0.565, 0.3, 0.5],
+];
+/** the chandelier's plane depth (over the aisle between the first two ranks, above the man) */
+export const CHANDELIER_DEPTH = 7.5;
+/** painted outline of the chandelier, for erasing it from the distant paint */
+export const CHANDELIER_OUT: Array<[number, number]> = [
+  [0.47, 0.085], [0.5, 0.075], [0.53, 0.07], [0.56, 0.075], [0.62, 0.085], [0.66, 0.1], [0.66, 0.14], [0.7, 0.18],
+  [0.7, 0.215], [0.66, 0.245], [0.62, 0.25], [0.6, 0.27], [0.585, 0.33], [0.55, 0.335], [0.535, 0.29], [0.52, 0.27],
+  [0.49, 0.245], [0.45, 0.235], [0.43, 0.2], [0.44, 0.165], [0.47, 0.13], [0.46, 0.1],
+];
+
+export interface Lamps {
+  chandelier: THREE.Group;
+  pendant: THREE.Mesh;
+  pendantPoint: THREE.Vector3;
+  erase: Array<Array<[number, number]>>;
+}
+
+export function buildLamps(a: AtelierContext, pt: Painter3): Lamps {
+  const g = a.group('mosque:great chandelier');
+  const D = CHANDELIER_DEPTH;
+  const r = rand(901);
+  const glass = new Builder();
+  const metal = new Builder();
+  const crown = px(0.535, 0.075, D);
+  const discC = px(0.556, 0.112, D);
+  const discR = 0.62;
+  // chains: three up to the ceiling joists, the crown, four short ones down to the disc
+  for (const [dx, dz] of [[0, 0], [-0.7, 0.4], [0.8, -0.3]] as const) chain(metal, crown, new THREE.Vector3(crown.x + dx, CEIL - 0.1, crown.z + dz), 0.012);
+  const crownGeo = new THREE.SphereGeometry(0.09, 10, 8);
+  crownGeo.translate(crown.x, crown.y, crown.z);
+  metal.add(crownGeo, new THREE.Color('#3a2a14'));
+  crownGeo.dispose();
+  for (let k = 0; k < 4; k++) {
+    const ang = (k / 4) * Math.PI * 2 + 0.4;
+    chain(metal, crown, discC.clone().add(new THREE.Vector3(Math.cos(ang) * discR * 0.95, 0, Math.sin(ang) * discR * 0.95)));
+  }
+  // the polycandelon: a pierced bronze disc with a rolled rim
+  const ring = new THREE.TorusGeometry(discR, 0.035, 6, 40);
+  ring.rotateX(Math.PI / 2);
+  ring.translate(discC.x, discC.y, discC.z);
+  metal.add(ring, new THREE.Color('#3b2c16'));
+  ring.dispose();
+  const inner = new THREE.TorusGeometry(discR * 0.55, 0.025, 6, 28);
+  inner.rotateX(Math.PI / 2);
+  inner.translate(discC.x, discC.y + 0.02, discC.z);
+  metal.add(inner, new THREE.Color('#33250f'));
+  inner.dispose();
+  for (let k = 0; k < 12; k++) {
+    const ang = (k / 12) * Math.PI * 2;
+    const p = discC.clone().add(new THREE.Vector3(Math.cos(ang) * discR * 0.55, 0.02, Math.sin(ang) * discR * 0.55));
+    const q = discC.clone().add(new THREE.Vector3(Math.cos(ang) * discR, 0, Math.sin(ang) * discR));
+    chain(metal, p, q, 0.014, '#3a2a14');
+  }
+  const boss = new THREE.CylinderGeometry(0.12, 0.18, 0.14, 12);
+  boss.translate(discC.x, discC.y - 0.04, discC.z);
+  metal.add(boss, new THREE.Color('#2e2210'));
+  boss.dispose();
+  // the glass lamps, each on three fine chains from the disc
+  let pendant: THREE.Vector3 | null = null;
+  for (const [u, v, dd] of CUPS) {
+    const c = px(u, v, D + dd);
+    const top = c.clone().setY(c.y + 0.12);
+    const cg = cup().clone();
+    cg.translate(0, -0.13, 0);
+    cg.rotateY(r() * Math.PI);
+    cg.translate(c.x, c.y, c.z);
+    glass.add(cg, vary('#4e4d33', r(), 0.15));
+    cg.dispose();
+    for (let k = 0; k < 3; k++) {
+      const ang = (k / 3) * Math.PI * 2 + r();
+      const rim = top.clone().add(new THREE.Vector3(Math.cos(ang) * 0.12, 0, Math.sin(ang) * 0.12));
+      const above = new THREE.Vector3(discC.x + (c.x - discC.x) * 0.85, discC.y - 0.02, discC.z + (c.z - discC.z) * 0.85);
+      chain(metal, rim, above, 0.005);
+    }
+  }
+  // the low central pendant (the anchor): a tall cylindrical glass with a bronze finial
+  const pc = px(0.5507, 0.1727, D);
+  pendant = pc;
+  const tall = new THREE.CylinderGeometry(0.075, 0.06, 0.36, 14);
+  tall.translate(pc.x, pc.y, pc.z);
+  glass.add(tall, new THREE.Color('#5c5a3c'));
+  tall.dispose();
+  const fin = new THREE.SphereGeometry(0.05, 8, 6);
+  fin.translate(pc.x, pc.y - 0.22, pc.z);
+  metal.add(fin, new THREE.Color('#3b2c16'));
+  fin.dispose();
+  chain(metal, pc.clone().setY(pc.y + 0.18), discC, 0.008);
+  // the long ornament chain hanging on below the lowest glass
+  const low = px(0.575, 0.33, D + 0.5);
+  chain(metal, px(0.565, 0.3, D + 0.5), low, 0.01);
+  pt.mesh('chandelier:bronze', metal.build(), pt.mat('#3a2a14', 'object', { vc: true, face: 0 }), g);
+  const glassMesh = pt.mesh('chandelier:glass', glass.build(), pt.mat('#4e4d33', 'object', { vc: true, face: 0, rough: 0.35 }), g);
+
+  // the other painted lamps: a low ring chandelier left of the aisle, a bronze bell, a dark globe
+  const erase: Array<Array<[number, number]>> = [CHANDELIER_OUT];
+  const others = new Builder();
+  const lowD = 10.0;
+  const lowC = px(0.36, 0.432, lowD);
+  const lr = new THREE.TorusGeometry(0.5, 0.03, 6, 30);
+  lr.rotateX(Math.PI / 2);
+  lr.translate(lowC.x, lowC.y, lowC.z);
+  others.add(lr, new THREE.Color('#33260f'));
+  lr.dispose();
+  for (let k = 0; k < 9; k++) {
+    const ang = (k / 9) * Math.PI * 2;
+    const p = lowC.clone().add(new THREE.Vector3(Math.cos(ang) * 0.46, -0.16, Math.sin(ang) * 0.46));
+    const cg = cup().clone();
+    cg.scale(0.7, 0.7, 0.7);
+    cg.translate(p.x, p.y - 0.06, p.z);
+    others.add(cg, vary('#4b4930', k / 9, 0.15));
+    cg.dispose();
+  }
+  for (let k = 0; k < 3; k++) {
+    const ang = (k / 3) * Math.PI * 2;
+    chain(others, lowC.clone().add(new THREE.Vector3(Math.cos(ang) * 0.5, 0, Math.sin(ang) * 0.5)), new THREE.Vector3(lowC.x, lowC.y + 0.7, lowC.z));
+  }
+  chain(others, new THREE.Vector3(lowC.x, lowC.y + 0.7, lowC.z), new THREE.Vector3(lowC.x, CEIL - 0.1, lowC.z), 0.01);
+  erase.push([[0.29, 0.415], [0.43, 0.415], [0.43, 0.445], [0.41, 0.5], [0.3, 0.5], [0.29, 0.445]]);
+  // bronze bell lamp far down the aisle, hung from the tie beam
+  const bell = px(0.623, 0.528, 16.4);
+  const bg = new THREE.LatheGeometry(
+    [[0.0, 0.0], [0.17, 0.0], [0.16, 0.05], [0.12, 0.16], [0.09, 0.27], [0.05, 0.33], [0.0, 0.34]].map(([rr, y]) => new THREE.Vector2(rr, y)),
+    16,
+  );
+  bg.translate(bell.x, bell.y - 0.17, bell.z);
+  others.add(bg, new THREE.Color('#7c6430'));
+  bg.dispose();
+  chain(others, bell.clone().setY(bell.y + 0.16), bell.clone().setY(BEAM_Y), 0.01);
+  erase.push([[0.608, 0.505], [0.638, 0.505], [0.642, 0.55], [0.604, 0.55]]);
+  // a dark globe lamp under the chandelier's line
+  const globe = px(0.607, 0.458, 13.0);
+  const gg = new THREE.SphereGeometry(0.13, 14, 10);
+  gg.scale(1, 1.15, 1);
+  gg.translate(globe.x, globe.y, globe.z);
+  others.add(gg, new THREE.Color('#3a3122'));
+  gg.dispose();
+  chain(others, globe.clone().setY(globe.y + 0.15), globe.clone().setY(CEIL - 0.1), 0.008);
+  erase.push([[0.596, 0.44], [0.618, 0.44], [0.62, 0.478], [0.594, 0.478]]);
+  pt.mesh('lamps:painted', others.build(), pt.mat('#3a2a14', 'object', { vc: true, face: 0 }), g);
+
+  // lamps hung over the bays the painter never saw (behind him and in the side aisles)
+  const extra = new Builder();
+  const spots: Array<[number, number]> = [];
+  for (const gx of [-12.6, -6.9, -1.1, 4.6, 10.4]) for (const gd of [-5.1, 1.1]) spots.push([gx, gd]);
+  for (const gd of [7.3, 13.5, 19.7, 25.9]) spots.push([-12.6, gd], [-18, gd], [10.4, gd], [15.5, gd]);
+  for (const [gx, gd] of spots) {
+    const [x, z] = g2w(gx, gd);
+    const y = 4.0 + r() * 1.6;
+    const cg = cup().clone();
+    cg.scale(1.1, 1.1, 1.1);
+    cg.translate(x, y - 0.14, z);
+    extra.add(cg, vary('#575337', r(), 0.15));
+    cg.dispose();
+    const ringG = new THREE.TorusGeometry(0.15, 0.012, 5, 16);
+    ringG.rotateX(Math.PI / 2);
+    ringG.translate(x, y + 0.14, z);
+    extra.add(ringG, new THREE.Color('#3a2a14'));
+    ringG.dispose();
+    chain(extra, new THREE.Vector3(x, y + 0.14, z), new THREE.Vector3(x, CEIL - 0.1, z), 0.008);
+  }
+  pt.mesh('lamps:hall', extra.build(), pt.mat('#575337', 'none', { vc: true, rough: 0.4 }), a.scene);
+
+  const pendantMesh = glassMesh;
+  return { chandelier: g, pendant: pendantMesh, pendantPoint: pendant, erase };
+}
+
+/* ------------------------------------------------------------------ the prayer rug and the carpets */
+
+/** painted corners of the prayer rug: far left, near left, near right, far right */
+export const RUG_UV: Array<[number, number]> = [[0.3825, 0.868], [0.322, 0.92], [0.806, 0.927], [0.74, 0.8706]];
+
+function rugTexture(): THREE.CanvasTexture {
+  const c = document.createElement('canvas');
+  c.width = 512;
+  c.height = 288;
+  const g = c.getContext('2d')!;
+  g.fillStyle = '#c99a2c';
+  g.fillRect(0, 0, 512, 288);
+  // yellow border with a running cartouche
+  g.fillStyle = '#9a6d18';
+  for (let x = 10; x < 512; x += 26) g.fillRect(x, 8, 12, 18), g.fillRect(x, 262, 12, 18);
+  for (let y = 10; y < 288; y += 26) g.fillRect(8, y, 18, 12), g.fillRect(486, y, 18, 12);
+  g.fillStyle = '#1f3b3a';
+  g.fillRect(34, 34, 444, 220);
+  g.fillStyle = '#a23a1c';
+  g.fillRect(48, 48, 416, 192);
+  // the niche pointing toward the qibla (left), and a lamp motif hanging in it
+  g.fillStyle = '#7a2412';
+  g.beginPath();
+  g.moveTo(70, 144);
+  g.lineTo(140, 70);
+  g.lineTo(440, 70);
+  g.lineTo(440, 218);
+  g.lineTo(140, 218);
+  g.closePath();
+  g.fill();
+  g.strokeStyle = '#e0b552';
+  g.lineWidth = 4;
+  g.stroke();
+  g.fillStyle = '#e8c467';
+  g.beginPath();
+  g.ellipse(210, 144, 22, 14, 0, 0, Math.PI * 2);
+  g.fill();
+  g.fillStyle = '#2e5a57';
+  for (let k = 0; k < 7; k++) g.fillRect(260 + k * 24, 100 + (k % 2) * 60, 12, 28);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 4;
+  return t;
+}
+
+function saffTexture(): THREE.CanvasTexture {
+  const c = document.createElement('canvas');
+  c.width = 256;
+  c.height = 256;
+  const g = c.getContext('2d')!;
+  g.fillStyle = '#7e2a1a';
+  g.fillRect(0, 0, 256, 256);
+  // one row of the saff: prayer niches side by side, pointing to the qibla (-u)
+  for (let y = 0; y < 256; y += 64) {
+    g.fillStyle = '#5c1d12';
+    g.fillRect(0, y, 256, 6);
+    g.fillStyle = '#b4782c';
+    g.beginPath();
+    g.moveTo(20, y + 32);
+    g.lineTo(60, y + 10);
+    g.lineTo(230, y + 10);
+    g.lineTo(230, y + 54);
+    g.lineTo(60, y + 54);
+    g.closePath();
+    g.fill();
+    g.fillStyle = '#93301d';
+    g.beginPath();
+    g.moveTo(32, y + 32);
+    g.lineTo(64, y + 16);
+    g.lineTo(222, y + 16);
+    g.lineTo(222, y + 48);
+    g.lineTo(64, y + 48);
+    g.closePath();
+    g.fill();
+    g.fillStyle = '#2c4b4f';
+    for (let k = 0; k < 6; k++) g.fillRect(90 + k * 22, y + 28, 10, 8);
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.anisotropy = 8;
+  return t;
+}
+
+export interface Floorings {
+  rug: THREE.Mesh;
+  textures: THREE.Texture[];
+}
+
+export function buildFloorings(a: AtelierContext, pt: Painter3): Floorings {
+  const textures: THREE.Texture[] = [];
+  const g = a.group('mosque:rugs');
+  // the prayer rug: the painted quadrilateral, laid on the paving, with knotted fringes
+  const corners = RUG_UV.map(([u, v]) => levelAt(u, v, 0));
+  const tex = rugTexture();
+  textures.push(tex);
+  const geo = new THREE.BufferGeometry();
+  const N = 12;
+  const pos: number[] = [];
+  const uv: number[] = [];
+  const idx: number[] = [];
+  const bil = (s: number, t: number) => {
+    // s across (left to right), t from far edge to near edge
+    const far = corners[0].clone().lerp(corners[3], s);
+    const near = corners[1].clone().lerp(corners[2], s);
+    return far.lerp(near, t);
+  };
+  for (let j = 0; j <= N; j++) {
+    for (let i = 0; i <= N; i++) {
+      const p = bil(i / N, j / N);
+      pos.push(p.x, 0.014, p.z);
+      uv.push(i / N, 1 - j / N);
+    }
+  }
+  for (let j = 0; j < N; j++) {
+    for (let i = 0; i < N; i++) {
+      const k = j * (N + 1) + i;
+      idx.push(k, k + N + 1, k + 1, k + 1, k + N + 1, k + N + 2);
+    }
+  }
+  // thickness: a skirt round the edge
+  const ring = [corners[0], corners[1], corners[2], corners[3]];
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  geo.setIndex(idx);
+  geo.computeVertexNormals();
+  if (geo.getAttribute('normal').getY(0) < 0) {
+    for (let k = 0; k < idx.length; k += 3) [idx[k + 1], idx[k + 2]] = [idx[k + 2], idx[k + 1]];
+    geo.setIndex(idx);
+    geo.computeVertexNormals();
+  }
+  geo.computeBoundingSphere();
+  const rug = pt.mesh('prayer rug', geo, pt.mat('#ffffff', 'object', { face: 0, map: tex }), g);
+  rug.castShadow = false;
+  const skirt = new Builder();
+  for (let k = 0; k < 4; k++) {
+    const p = ring[k];
+    const q = ring[(k + 1) % 4];
+    skirt.color('#8a6420').quad(p.clone().setY(0), q.clone().setY(0), q.clone().setY(0.014), p.clone().setY(0.014));
+  }
+  // fringes on the two short (left and right) ends
+  const fr = rand(31);
+  for (const [p, q, out] of [
+    [corners[0], corners[1], -1],
+    [corners[3], corners[2], 1],
+  ] as const) {
+    const side = q.clone().sub(p);
+    const nrm = new THREE.Vector3(-side.z, 0, side.x).normalize().multiplyScalar(out);
+    for (let k = 0; k <= 24; k++) {
+      const b0 = p.clone().lerp(q, k / 24).setY(0.008);
+      const b1 = b0.clone().addScaledVector(nrm, 0.07 + fr() * 0.03).setY(0.004);
+      chain(skirt, b0, b1, 0.006, '#d6c08a');
+    }
+  }
+  pt.mesh('prayer rug:edge', skirt.build(), pt.mat('#8a6420', 'object', { vc: true, face: 0 }), g, false);
+
+  // saff carpets over the prayer floor in the bays left of the aisle, where the painter does not look
+  const saff = saffTexture();
+  textures.push(saff);
+  const carpetMat = a.material('#ffffff');
+  carpetMat.map = saff;
+  const strips: Array<[number, number, number, number]> = [];
+  // rows of carpet run along the qibla wall; each strip one bay deep, columns stand through them
+  for (let i = 0; i < 3; i++) strips.push([XS[i] + 0.7, DS[0] + 1.3, XS[i + 1] - 0.3, DS[2] + 2.1]);
+  for (const [gx0, gd0, gx1, gd1] of strips) {
+    const w = gx1 - gx0;
+    const d = gd1 - gd0;
+    const pg = new THREE.PlaneGeometry(w, d, 1, 1);
+    pg.rotateX(-Math.PI / 2);
+    const uvA = pg.getAttribute('uv') as THREE.BufferAttribute;
+    for (let k = 0; k < uvA.count; k++) uvA.setXY(k, uvA.getX(k) * (w / 2.2), uvA.getY(k) * (d / 2.2));
+    const m = new THREE.Mesh(pg, carpetMat);
+    const [cx, cz] = g2w((gx0 + gx1) / 2, (gd0 + gd1) / 2);
+    m.position.set(cx, 0.012, cz);
+    m.rotation.y = -Math.atan2(ACROSS.z, ACROSS.x);
+    m.receiveShadow = true;
+    m.name = 'saff carpet';
+    g.add(m);
+  }
+  void ALONG;
+  return { rug, textures };
+}
+
+/* ------------------------------------------------------------------ pigeons */
+
+/** the flock pecking on the paving (painted centres) */
+const FLOCK: Array<[number, number]> = [
+  [0.0996, 0.831], [0.129, 0.8257], [0.143, 0.8243], [0.1507, 0.827], [0.1616, 0.8137], [0.1833, 0.8296], [0.1988, 0.8243],
+  [0.2097, 0.831], [0.2112, 0.819], [0.2236, 0.819], [0.2283, 0.827], [0.2422, 0.8243], [0.2546, 0.8283], [0.267, 0.8177],
+  [0.2825, 0.8243], [0.2949, 0.8257],
+];
+/** birds in flight: u, v, depth */
+const FLYERS: Array<[number, number, number]> = [
+  [0.301, 0.799, 8.2], [0.342, 0.744, 10.5], [0.3, 0.215, 6.4], [0.365, 0.24, 7.2], [0.36, 0.265, 7.8], [0.44, 0.38, 9.0],
+  [0.556, 0.47, 11.5], [0.584, 0.69, 13.2], [0.69, 0.52, 9.5],
+];
+
+function pigeon(b: Builder, at: THREE.Vector3, heading: number, pose: 'peck' | 'walk' | 'fly', seed: number): void {
+  const r = rand(seed);
+  const q = new THREE.Quaternion().setFromAxisAngle(UP, heading);
+  const k = 0.82; // Gérôme's pigeons are small and light
+  const local = (x: number, y: number, z: number) => new THREE.Vector3(x * k, y * k, z * k).applyQuaternion(q).add(at);
+  const grey = vary('#d3d4d8', r(), 0.1);
+  const dark = vary('#9a9ca6', r(), 0.1);
+  const neck = vary('#8c9c98', r(), 0.1);
+  const tilt = pose === 'peck' ? 0.45 : pose === 'fly' ? 0.0 : 0.15;
+  const body = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, heading, tilt, 'YXZ'));
+  // body (x forward)
+  ellipsoid(b, local(0, 0, 0), [0.13 * k, 0.075 * k, 0.072 * k], body, grey);
+  // tail
+  ellipsoid(b, local(-0.15, 0.03 + (pose === 'peck' ? 0.04 : 0), 0), [0.09 * k, 0.014, (pose === 'fly' ? 0.07 : 0.04) * k], body, dark, 8);
+  // head and beak
+  const hx = pose === 'peck' ? 0.16 : 0.12;
+  const hy = pose === 'peck' ? -0.06 : 0.09;
+  ellipsoid(b, local(hx - 0.02, hy * 0.5 + 0.02, 0), [0.05 * k, 0.05 * k, 0.045 * k], body, neck, 8);
+  ellipsoid(b, local(hx + 0.03, hy, 0), [0.038 * k, 0.034 * k, 0.032 * k], body, grey, 8);
+  ellipsoid(b, local(hx + 0.07, hy - 0.006, 0), [0.018, 0.007, 0.007], body, new THREE.Color('#3a3330'), 6);
+  ellipsoid(b, local(-0.09, 0.035, 0), [0.04 * k, 0.03 * k, 0.05 * k], body, vary('#d9dadc', r(), 0.05), 8);
+  if (pose !== 'fly') for (const s of [-1, 1]) for (const bar of [0, 1]) ellipsoid(b, local(-0.05 - bar * 0.035, 0.03, s * 0.068), [0.012, 0.03 * k, 0.012], body, new THREE.Color('#2f3238'), 6);
+  if (pose === 'fly') {
+    for (const s of [-1, 1]) {
+      const w = new THREE.Quaternion().setFromEuler(new THREE.Euler(s * (0.5 + r() * 0.5), heading, 0, 'YXZ'));
+      ellipsoid(b, local(0.0, 0.05, s * 0.15), [0.085, 0.01, 0.15], w, vary('#c4c7cb', r(), 0.1), 8);
+    }
+  } else {
+    for (const s of [-1, 1]) ellipsoid(b, local(-0.03, 0.02, s * 0.05), [0.11 * k, 0.045 * k, 0.03 * k], body, dark, 8);
+    // legs
+    for (const s of [-1, 1]) chain(b, local(0.0, -0.05, s * 0.025), local(0.01, -0.073, s * 0.03), 0.006, '#a0524a');
+  }
+}
+
+export interface Birds {
+  flock: THREE.Mesh;
+  erase: Array<Array<[number, number]>>;
+}
+
+export function buildPigeons(a: AtelierContext, pt: Painter3): Birds {
+  const g = a.group('mosque:pigeons');
+  const painted = new Builder();
+  const r = rand(404);
+  FLOCK.forEach(([u, v], i) => {
+    const p = levelAt(u, v, 0.075);
+    pigeon(painted, p, r() * Math.PI * 2, i % 3 === 1 ? 'walk' : 'peck', 1000 + i);
+  });
+  FLYERS.forEach(([u, v, d], i) => {
+    pigeon(painted, px(u, v, d), 0.6 + r() * 2.2, 'fly', 2000 + i);
+  });
+  const flock = pt.mesh('pigeons:painted', painted.build(), pt.mat('#d3d4d8', 'none', { vc: true, glow: 0.35 }), g);
+  const erase: Array<Array<[number, number]>> = [
+    [[0.085, 0.81], [0.15, 0.805], [0.17, 0.806], [0.3, 0.807], [0.305, 0.84], [0.25, 0.845], [0.09, 0.845]],
+  ];
+  for (const [u, v] of FLYERS) erase.push([[u - 0.022, v - 0.02], [u + 0.022, v - 0.02], [u + 0.022, v + 0.02], [u - 0.022, v + 0.02]]);
+
+  // pigeons the painter never saw: along the entrance benches, in the court door, by the rug
+  const more = new Builder();
+  const spots: Array<[number, number, number]> = [
+    [-3.6, -6.4, 0.075], [-3.2, -6.1, 0.075], [-5.0, -5.8, 0.075], [2.4, -6.8, 0.075], [0.5, -9.2, 0.075], [-1.8, -10.6, 0.075],
+    [-6.5, 2.0, 0.075], [-7.1, 2.6, 0.075], [4.5, -3.0, 0.075], [6.3, 1.5, 0.075], [-12.5, 6.0, 0.075],
+    [-8.0, -7.15, 0.565], [-7.4, -7.15, 0.565], [5.8, -7.15, 0.565],
+  ];
+  spots.forEach(([gx, gd, y], i) => {
+    const [x, z] = g2w(gx, gd);
+    if (a.project(new THREE.Vector3(x, y, z))) {
+      const p = a.project(new THREE.Vector3(x, y, z))!;
+      if (p.u > -0.02 && p.u < 1.02 && p.v > -0.02 && p.v < 1.02) return; // never inside the painted view
+    }
+    pigeon(more, new THREE.Vector3(x, y, z), r() * Math.PI * 2, i % 2 ? 'walk' : 'peck', 3000 + i);
+  });
+  pt.mesh('pigeons:hall', more.build(), pt.mat('#d3d4d8', 'none', { vc: true, glow: 0.35 }), g);
+  void w2g;
+  return { flock, erase };
+}
