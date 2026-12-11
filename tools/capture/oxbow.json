@@ -1,0 +1,195 @@
+{
+  "_generated_by": "tools/atelier_plan.py",
+  "_about": "Generated from references/oxbow/layout.json. Routes use walk_to and face_toward: closed-loop real keyboard and pointer input, never a teleport. Run with --size native for the painting's own pixel size. Mobile pad vectors are aimed at the artist-marked first waypoint and are unverified until the capture run reads the camera. ",
+  "world": "oxbow",
+  "original": "public/art/oxbow/original.jpg",
+  "anchors": "references/oxbow/anchors.json",
+  "sky_mode": "outdoor",
+  "comparison_title": "The Oxbow",
+  "settle_ms": 700,
+  "limits": {
+    "max_route_seconds": 40,
+    "max_walk_video_seconds": 80,
+    "max_mobile_video_seconds": 40,
+    "obstruction_ratio": 0.35
+  },
+  "directions": [
+    {
+      "view": "front",
+      "yaw_offset": 0,
+      "pitch": "start"
+    },
+    {
+      "view": "left",
+      "yaw_offset": 90,
+      "pitch": "start"
+    },
+    {
+      "view": "right",
+      "yaw_offset": -90,
+      "pitch": "start"
+    },
+    {
+      "view": "back",
+      "yaw_offset": 180,
+      "pitch": "start"
+    },
+    {
+      "view": "up",
+      "yaw_offset": 0,
+      "pitch": 62
+    },
+    {
+      "view": "zenith",
+      "yaw_offset": 0,
+      "pitch": 84
+    }
+  ],
+  "routes": [
+    {
+      "id": "route-1",
+      "purpose": "Walk down the trodden descent from the shoulder onto the bench and stop at the root flare of the storm tree, looking up its mossy stem to the shattered top, with the bent stem and the crown overhead.",
+      "target": "storm-tree",
+      "start_xz": [
+        0,
+        0
+      ],
+      "end_region": {
+        "centre": [
+          -1.0,
+          -10.4
+        ],
+        "radius": 0.6
+      },
+      "steps": [
+        {
+          "walk_to": [
+            0.4,
+            -3.0
+          ]
+        },
+        {
+          "walk_to": [
+            0.2,
+            -6.4
+          ]
+        },
+        {
+          "walk_to": [
+            -0.5,
+            -9.3
+          ]
+        },
+        {
+          "walk_to": [
+            -1.0,
+            -10.4
+          ]
+        },
+        {
+          "face_toward": [
+            -4.1,
+            1.5,
+            -11.5
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "route-1-view"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "route-2",
+      "purpose": "Turn round, climb the thirteen granite treads under the hemlock and oaks to the lookout slab 2.6 m above the painter's stand, and look back over the shoulder, the storm tree and the artist's ledge to the whole river bend.",
+      "target": "artist-ledge",
+      "start_xz": [
+        0,
+        0
+      ],
+      "end_region": {
+        "centre": [
+          -3.1,
+          13.0
+        ],
+        "radius": 0.6
+      },
+      "steps": [
+        {
+          "walk_to": [
+            0.1,
+            1.8
+          ]
+        },
+        {
+          "walk_to": [
+            -0.2,
+            3.2
+          ]
+        },
+        {
+          "walk_to": [
+            -1.5,
+            7.2
+          ]
+        },
+        {
+          "walk_to": [
+            -2.8,
+            11.2
+          ]
+        },
+        {
+          "walk_to": [
+            -3.1,
+            13.0
+          ]
+        },
+        {
+          "face_toward": [
+            3.7,
+            -4.2,
+            -22.0
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "route-2-view"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    }
+  ],
+  "mobile": {
+    "viewport": [
+      390,
+      844
+    ],
+    "device_scale_factor": 3,
+    "screenshot_scale": "device",
+    "joystick_vector": [
+      0.112,
+      -0.843
+    ],
+    "joystick_ms": 652,
+    "drag_px": [
+      -140,
+      0
+    ],
+    "drag_ms": 700,
+    "together_vector": [
+      -0.258,
+      -0.81
+    ],
+    "together_ms": 533
+  }
+}

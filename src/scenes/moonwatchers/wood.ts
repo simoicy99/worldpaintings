@@ -209,7 +209,7 @@ export function leaves(center: THREE.Vector3, radius: number, count: number, see
     const px = center.x + r * Math.sin(ph) * Math.cos(th);
     const py = center.y + r * Math.cos(ph) * 0.55;
     const pz = center.z + r * Math.sin(ph) * Math.sin(th);
-    const size = 0.05 + rand() * 0.05;
+    const size = 0.032 + rand() * 0.034;
     a.set(rand() - 0.5, (rand() - 0.5) * 0.6, rand() - 0.5).normalize().multiplyScalar(size);
     b.set(rand() - 0.5, (rand() - 0.5) * 0.6, rand() - 0.5).normalize().multiplyScalar(size * 0.7);
     n.crossVectors(a, b).normalize();
@@ -225,7 +225,8 @@ export function leaves(center: THREE.Vector3, radius: number, count: number, see
     c.offsetHSL((rand() - 0.5) * 0.05, 0, 0);
     for (const k of [0, 1, 2, 0, 2, 3]) {
       pos.push(quad[k][0], quad[k][1], quad[k][2]);
-      nor.push(n.x * 0.5, n.y * 0.5 + 0.5, n.z * 0.5);
+      // dusk leaves are dark against the sky: they take the light of the ground, not of the sky
+      nor.push(n.x * 0.3, -0.7, n.z * 0.3);
       col.push(c.r, c.g, c.b);
     }
   }
@@ -301,6 +302,13 @@ export interface SpruceSpec {
   boughs: number;
   /** height fraction of the lowest bough */
   from: number;
+  /** height fraction of the highest bough (default 0.97) */
+  to?: number;
+  /** scales bough length (default 1) and needle length (default 1) */
+  reach?: number;
+  fringe?: number;
+  /** leave the trunk and leading shoot out (boughs only) */
+  boughsOnly?: boolean;
   /** world height where the modelled trunk begins (defaults to just below the foot) */
   trunkFrom?: number;
   /** trunk radius where it begins */
@@ -326,7 +334,7 @@ export function spruce(s: SpruceSpec): { wood: THREE.BufferGeometry[]; needles: 
   const topY = foot.y + h;
   const girth = s.girth ?? 0.022 * h + 0.05;
   const wob = () => (rand() - 0.5) * 0.012 * h;
-  wood.push(
+  if (!s.boughsOnly) wood.push(
     limb(
       [
         new THREE.Vector3(foot.x, y0, foot.z),
@@ -343,13 +351,13 @@ export function spruce(s: SpruceSpec): { wood: THREE.BufferGeometry[]; needles: 
   const start = rand() * 6;
   for (let i = 0; i < s.boughs; i++) {
     const t = i / Math.max(1, s.boughs - 1);
-    const y = foot.y + h * (s.from + (0.97 - s.from) * t) + (rand() - 0.5) * 0.15;
-    const len = (0.35 + h * 0.2 * (1 - 0.88 * t)) * (0.8 + 0.4 * rand());
+    const y = foot.y + h * (s.from + ((s.to ?? 0.97) - s.from) * t) + (rand() - 0.5) * 0.15;
+    const len = (0.35 + h * 0.2 * (1 - 0.88 * t)) * (0.8 + 0.4 * rand()) * (s.reach ?? 1);
     const az = start + i * 2.39996;
     const dx = Math.sin(az);
     const dz = Math.cos(az);
     const droop = 0.34 * (1 - 0.7 * t);
-    const hang = 0.2 + 0.017 * h * (1 - 0.5 * t);
+    const hang = (0.2 + 0.017 * h * (1 - 0.5 * t)) * (s.fringe ?? 1);
     const at = (f: number, dy: number, sideways = 0) =>
       fix(new THREE.Vector3(foot.x + dx * len * f - dz * sideways, y + dy * len, foot.z + dz * len * f + dx * sideways), hang);
     const pts = [new THREE.Vector3(foot.x, y, foot.z), at(0.4, -0.3 * droop), at(0.8, -droop), at(1, -0.78 * droop)];
@@ -369,7 +377,7 @@ export function spruce(s: SpruceSpec): { wood: THREE.BufferGeometry[]; needles: 
     }
   }
   // leading shoot
-  needles.push(
+  if (!s.boughsOnly) needles.push(
     strands(
       new THREE.LineCurve3(new THREE.Vector3(foot.x, topY + 0.1, foot.z), new THREE.Vector3(foot.x + 0.02, topY - 0.8, foot.z)),
       0,

@@ -108,9 +108,9 @@ interface Level {
  * the reverse. Work is limited to the band's mask bounding box plus a margin.
  *
  * With a `guide` (an empty-landscape plate registered on the same pixels) the
- * hole takes the guide's own paint, shifted by a smooth membrane of the
- * original-minus-guide difference so its colour meets the surrounding original
- * at every boundary. Without one, low frequencies come from a push-pull pyramid
+ * hole takes the guide's own paint, matched in colour to the original along its
+ * boundary and feathered from the unguided fill there (see guideBand). Without
+ * one, low frequencies come from a push-pull pyramid
  * and brush grain is translated in tile by tile from nearby known paint (never
  * mirrored, so nothing reflects into a symmetric copy), with strong features
  * (a moon, a highlight, a dark limb) attenuated so no landmark is duplicated.
@@ -124,8 +124,161 @@ export function inpaint(
   guide?: Uint8ClampedArray | null,
 ): void {
   const s = Math.max(0, Math.min(H, Math.round(split)));
-  fillBand(data, W, mask, 0, s, guide ?? null, guide ? null : coarseMean(data, W, mask, 0, s));
-  fillBand(data, W, mask, s, H, guide ?? null, guide ? null : coarseMean(data, W, mask, s, H));
+  const plain = guide ? data.slice() : data;
+  fillBand(plain, W, mask, 0, s, coarseMean(plain, W, mask, 0, s));
+  fillBand(plain, W, mask, s, H, coarseMean(plain, W, mask, s, H));
+  if (!guide) return;
+  const F = Math.max(6, Math.round(0.014 * Math.max(W, H)));
+  guideBand(data, plain, W, mask, 0, s, guide, F);
+  guideBand(data, plain, W, mask, s, H, guide, F);
+}
+/** Box sum of radius r along rows (or columns) of a w x h grid with `stride` channels. */
+function boxLine(src: Float32Array, stride: number, w: number, h: number, r: number, horizontal: boolean): Float32Array {
+  const out = new Float32Array(src.length);
+  const lines = horizontal ? h : w;
+  const len = horizontal ? w : h;
+  for (let l = 0; l < lines; l++) {
+    for (let c = 0; c < stride; c++) {
+      const at = (k: number) => (horizontal ? l * w + k : k * w + l) * stride + c;
+      let acc = 0;
+      for (let k = 0; k < Math.min(len, r + 1); k++) acc += src[at(k)];
+      for (let k = 0; k < len; k++) {
+        out[at(k)] = acc;
+        if (k + r + 1 < len) acc += src[at(k + r + 1)];
+        if (k - r >= 0) acc -= src[at(k - r)];
+      }
+    }
+  }
+  return out;
+}
+
+/**
+ * Guided fill of one band: the guide's own paint, shifted by the original-minus-guide difference
+ * measured just outside the hole (clamped, lightly smoothed) and interpolated inward from the four
+ * nearest boundary pixels along the row and the column (inverse distance), so a horizon crossing a
+ * hole keeps its own colour on each side instead of being averaged across it. Within `F` pixels of
+ * the boundary the result is feathered from the unguided fill (`plain`), which is continuous with
+ * the surrounding brushwork, so no hole outline reads as an edge.
+ */
+function guideBand(
+  data: Uint8ClampedArray,
+  plain: Uint8ClampedArray,
+  W: number,
+  mask: Uint8Array,
+  r0: number,
+  r1: number,
+  guide: Uint8ClampedArray,
+  F: number,
+): void {
+  let minX = W;
+  let maxX = -1;
+  let minY = r1;
+  let maxY = r0 - 1;
+  for (let y = r0; y < r1; y++) {
+    for (let x = 0; x < W; x++) {
+      if (!mask[y * W + x]) continue;
+      if (x < minX) minX = x;
+      if (x > maxX) maxX = x;
+      if (y < minY) minY = y;
+      if (y > maxY) maxY = y;
+    }
+  }
+  if (maxX < 0) return;
+  const M = 6;
+  const x0 = Math.max(0, minX - M);
+  const x1 = Math.min(W - 1, maxX + M);
+  const y0 = Math.max(r0, minY - M);
+  const y1 = Math.min(r1 - 1, maxY + M);
+  const w = x1 - x0 + 1;
+  const h = y1 - y0 + 1;
+  const n = w * h;
+  const LIM = 32;
+  const dif = new Float32Array(n * 3);
+  const wk = new Float32Array(n);
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const gi = (y + y0) * W + (x + x0);
+      if (mask[gi]) continue;
+      const li = y * w + x;
+      wk[li] = 1;
+      for (let ch = 0; ch < 3; ch++) dif[li * 3 + ch] = Math.max(-LIM, Math.min(LIM, data[gi * 4 + ch] - guide[gi * 4 + ch]));
+    }
+  }
+  // separable box smoothing (radius 4) of the known differences, normalised by the known weight
+  const R = 4;
+  const blur = (src: Float32Array, stride: number, horizontal: boolean) => boxLine(src, stride, w, h, R, horizontal);
+  const sd = blur(blur(dif, 3, true), 3, false);
+  const sw = blur(blur(wk, 1, true), 1, false);
+  const acc = new Float32Array(n * 3);
+  const accW = new Float32Array(n);
+  const minD = new Float32Array(n).fill(1e9);
+  const take = (li: number, from: number, d: number) => {
+    const wt = 1 / d;
+    const s = sw[from] > 0 ? 1 / sw[from] : 0;
+    acc[li * 3] += wt * sd[from * 3] * s;
+    acc[li * 3 + 1] += wt * sd[from * 3 + 1] * s;
+    acc[li * 3 + 2] += wt * sd[from * 3 + 2] * s;
+    accW[li] += wt;
+    if (d < minD[li]) minD[li] = d;
+  };
+  for (let y = 0; y < h; y++) {
+    let last = -1;
+    for (let x = 0; x < w; x++) {
+      const li = y * w + x;
+      if (wk[li]) last = x;
+      else if (last >= 0) take(li, y * w + last, x - last);
+    }
+    last = -1;
+    for (let x = w - 1; x >= 0; x--) {
+      const li = y * w + x;
+      if (wk[li]) last = x;
+      else if (last >= 0) take(li, y * w + last, last - x);
+    }
+  }
+  for (let x = 0; x < w; x++) {
+    let last = -1;
+    for (let y = 0; y < h; y++) {
+      const li = y * w + x;
+      if (wk[li]) last = y;
+      else if (last >= 0) take(li, last * w + x, y - last);
+    }
+    last = -1;
+    for (let y = h - 1; y >= 0; y--) {
+      const li = y * w + x;
+      if (wk[li]) last = y;
+      else if (last >= 0) take(li, last * w + x, last - y);
+    }
+  }
+  // one field (boundary differences outside, interpolated inside), softened so the four-way
+  // interpolation leaves no crosses at inner corners of a hole
+  const field = new Float32Array(n * 3);
+  const one = new Float32Array(n).fill(1);
+  for (let i = 0; i < n; i++) {
+    const s = wk[i] ? (sw[i] > 0 ? 1 / sw[i] : 0) : accW[i] > 0 ? 1 / accW[i] : 0;
+    const src = wk[i] ? sd : acc;
+    for (let ch = 0; ch < 3; ch++) field[i * 3 + ch] = src[i * 3 + ch] * s;
+  }
+  const R2 = Math.max(4, Math.round(F / 2));
+  const soft = (src: Float32Array, stride: number) => {
+    let a = src;
+    for (const horizontal of [true, false, true, false]) a = boxLine(a, stride, w, h, R2, horizontal);
+    return a;
+  };
+  const fs = soft(field, 3);
+  const fn = soft(one, 1);
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const li = y * w + x;
+      if (wk[li]) continue;
+      const gi = (y + y0) * W + (x + x0);
+      const t0 = Math.min(1, Math.max(0, minD[li] / F));
+      const t = t0 * t0 * (3 - 2 * t0);
+      for (let ch = 0; ch < 3; ch++) {
+        const g = guide[gi * 4 + ch] + fs[li * 3 + ch] / fn[li];
+        data[gi * 4 + ch] = plain[gi * 4 + ch] + (g - plain[gi * 4 + ch]) * t;
+      }
+    }
+  }
 }
 
 const CB = 8; // block size of the coarse low-pass used to isolate brush detail
@@ -271,8 +424,7 @@ function fillBand(
   mask: Uint8Array,
   r0: number,
   r1: number,
-  guide: Uint8ClampedArray | null,
-  coarse: Coarse | null,
+  coarse: Coarse,
 ): void {
   if (r1 - r0 < 1) return;
   let minX = W;
@@ -298,7 +450,7 @@ function fillBand(
   const w = x1 - x0 + 1;
   const h = y1 - y0 + 1;
 
-  // level 0: known paint (or, with a guide, the original-minus-guide difference)
+  // level 0: known paint
   const base: Level = { w, h, c: new Float32Array(w * h * 3), a: new Float32Array(w * h) };
   let known = 0;
   for (let y = 0; y < h; y++) {
@@ -308,24 +460,11 @@ function fillBand(
       if (mask[gi]) continue;
       known++;
       base.a[li] = 1;
-      for (let ch = 0; ch < 3; ch++) base.c[li * 3 + ch] = data[gi * 4 + ch] - (guide ? guide[gi * 4 + ch] : 0);
+      for (let ch = 0; ch < 3; ch++) base.c[li * 3 + ch] = data[gi * 4 + ch];
     }
   }
   if (known === 0) return; // a band fully covered by reliefs keeps its original paint
   const fill = pullPush(base);
-
-  if (guide) {
-    // the empty landscape's own paint, matched to the original along every hole boundary
-    for (let y = 0; y < h; y++) {
-      for (let x = 0; x < w; x++) {
-        const li = y * w + x;
-        if (base.a[li] > 0) continue;
-        const gi = (y + y0) * W + (x + x0);
-        for (let ch = 0; ch < 3; ch++) data[gi * 4 + ch] = guide[gi * 4 + ch] + fill[li * 3 + ch];
-      }
-    }
-    return;
-  }
 
   // brush grain, translated tile by tile from the nearest mostly-known tile of the same band
   const TS = Math.max(16, Math.round(Math.max(W, r1 - r0, 600) / 48));
@@ -368,7 +507,7 @@ function fillBand(
       }
     }
   }
-  const k = coarse as Coarse;
+  const k = coarse;
   const det = [0, 0, 0];
   for (let y = 0; y < h; y++) {
     for (let x = 0; x < w; x++) {

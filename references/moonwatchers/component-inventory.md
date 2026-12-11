@@ -38,3 +38,19 @@ The scene's own meshes hold about 213,500 triangles; with the atelier's terrain,
 - The first side studies each repeated the crescent. The build has one moon, ahead.
 - The left and rear studies show the oak close beside the viewer. The canvas fixes it 7.4 m ahead and to the right, so it stays there and is seen from those sides only when walked to.
 - The rear study puts large boulders on the path. The build keeps them beside the path so the return walk stays open.
+
+## Rework after the route capture defect (reconciled to the build)
+
+What the first capture showed behind the men was the communal far wall (the plate mirrored at the frame edge, the side studies with their own crescent and oak, and the inpainted band where the spruce trunk was erased). The scene now closes itself off from that wall and no longer depends on it.
+
+- **Sky (`sky:dome`, exterior.ts).** One closed dome, radius 58.8 m, inside the communal wall in every direction. From the painter's place it carries the museum canvas exactly. Behind every object built in depth it carries clean sky (measured from the canvas: the lighter sky pixels of each row at each distance from the moon's column). Once the visitor is 0.15–1.4 m from the painter's place the painted twigs give way to the reviewed surround plate (`public/art/moonwatchers/surround.webp`, canvas registered at [0.18, 0.2442, 0.82, 0.755], same eye and pitch), toned to the canvas's own sky. Outside the plate: the canvas's vertical gradient, dimmer and cooler away from the moon, with two low wooded ridges.
+- **Moon.** One solid crescent at 57.6 m; nothing else in the scene carries a moon.
+- **Valley (`valley:ground`, `valley:firs`).** Floor on the terrain from 10.4 m to 60 m, leaving the canvas its own ground wherever the painter could see it (those patches appear only off the painter's place); beyond about 30 m it carries the plate's hills along the painter's rays. About 1,150 firs in four uneven forms, kept under the painter's sightline inside the frame.
+- **Spruce stand.** 21 modelled spruces (was 11): ten more on the slopes left, right and below the outlook, all outside the painter's view.
+- **Oak.** Low dead limb fully modelled (two arms, three stubs) and taken off the painted sky; its loose relief sheet is gone. Limb and trunk contours refitted to the painted edge so no relief front carries sky. Bark bodies run only as far as each contour covers; thin limb ends, about 110 fine twigs and late leaves inside the frame are built and appear off the painter's place.
+- **Hero spruce.** Trunk relief 0.46 m thick, half in front; the loose bough relief is gone, replaced by 14 modelled lower boughs that appear off the painter's place.
+- **Men.** Contours refitted (no sky at the hem); positions, depths and marks unchanged.
+- **Rim.** The break of the outlook wanders up to 0.8 m outward; the walking limit is unchanged.
+- **Route 1** now ends 3 m behind the men at (-0.45, -3.3), looking along the painter's sight line: men left, oak right, crescent between.
+
+Not changed: the five marks, the men's and oak's source positions, the opening.

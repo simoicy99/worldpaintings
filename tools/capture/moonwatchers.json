@@ -48,7 +48,7 @@
   "routes": [
     {
       "id": "route-1",
-      "purpose": "Walk up the path to the outlook, climbing 0.7 m, and stop two and a half metres behind and to the right of the two men, close enough to read the cloak folds, the beret and the stick, with the outlook stones and the oak's low limb beyond them.",
+      "purpose": "Walk up the path toward the outlook, climbing half a metre, and stop three metres behind the two men, close enough to read the cloak folds, the beret and the stick. The view keeps the painter's sight line: the men on the left, the oak on the right, and the one crescent in the open dusk sky between them, over the fir valley.",
       "target": "two-men",
       "start_xz": [
         0,
@@ -56,8 +56,8 @@
       ],
       "end_region": {
         "centre": [
-          0.35,
-          -4.5
+          -0.45,
+          -3.3
         ],
         "radius": 0.6
       },
@@ -65,26 +65,26 @@
         {
           "walk_to": [
             0.1,
-            -2.0
+            -1.6
           ]
         },
         {
           "walk_to": [
-            0.3,
-            -3.6
+            -0.1,
+            -2.6
           ]
         },
         {
           "walk_to": [
-            0.35,
-            -4.5
+            -0.45,
+            -3.3
           ]
         },
         {
           "face_toward": [
-            -1.3,
-            2.1,
-            -6.6
+            -0.75,
+            2.45,
+            -7.4
           ]
         },
         {
@@ -165,8 +165,8 @@
     "device_scale_factor": 3,
     "screenshot_scale": "device",
     "joystick_vector": [
-      0.042,
-      -0.849
+      0.053,
+      -0.848
     ],
     "joystick_ms": 500,
     "drag_px": [
@@ -175,8 +175,8 @@
     ],
     "drag_ms": 700,
     "together_vector": [
-      -0.323,
-      -0.786
+      -0.313,
+      -0.79
     ],
     "together_ms": 500
   }

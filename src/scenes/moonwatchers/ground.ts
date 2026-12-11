@@ -21,6 +21,8 @@ const bump = (x: number, z: number, cx: number, cz: number, rx: number, rz: numb
 export const LEDGE: [number, number] = [-5.6, -5.4];
 /** Forward distance of the rim where the outlook breaks off. */
 export const RIM = 9.6;
+/** The broken edge itself wanders up to 0.8 m further out, so the rim is never a ruled line. */
+const edge = (x: number): number => RIM + 0.55 * (0.5 + 0.5 * Math.sin(x * 0.9 + 0.6)) + 0.25 * (0.5 + 0.5 * Math.sin(x * 2.3 + 2.0));
 
 function raw(x: number, z: number): number {
   const f = -z;
@@ -38,7 +40,8 @@ function raw(x: number, z: number): number {
   // fall to the right; the oak keeps a shoulder of the outlook under its foot
   y -= 1.3 * ss(0.7, 3.4, x) * ss(-4, 1.5, f) * (1 - 0.9 * ss(5.6, 7.2, f) * (1 - ss(1.25, 2.1, x)));
   // the drop beyond the rim
-  y -= 6.5 * ss(RIM, RIM + 2.9, f);
+  const e = edge(x);
+  y -= 6.5 * ss(e, e + 2.9, f);
   // broken ground
   y += 0.04 * Math.sin(x * 1.7 + z * 0.6) * Math.cos(z * 1.3 - x * 0.4);
   return y;

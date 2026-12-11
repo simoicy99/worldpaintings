@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { makeAtelier, type AtelierContext } from '../../atelier';
 import { bounded, height, LEDGE } from './ground';
 import * as T from './trace';
+import { appearing, FADE, skyDome, valleyForest, valleyGround } from './exterior';
 import { join, leaves, limb, noise3, sequence, spruce, stone, tuft } from './wood';
 
 /**
@@ -19,6 +20,10 @@ import { join, leaves, limb, noise3, sequence, spruce, stone, tuft } from './woo
  * granite ledge and trail on the left, the spruce stand and the forest path
  * behind. Modelled parts stay out of the painter's view of the canvas, or
  * directly behind a painted object, so the opening is the painting.
+ *
+ * The sky, the far ridges and the fir valley under the rim are this scene's
+ * own (exterior.ts): one closed dome that carries the canvas only from the
+ * painter's place, and clean dusk sky from anywhere else.
  */
 
 type P3 = [number, number, number];
@@ -34,13 +39,14 @@ const NEEDLE = C('#2f3528');
 const FAR_NEEDLE = C('#4a5148');
 const GRANITE = C('#463d33');
 const MOSS = C('#3c3c20');
-const LEAF = C('#7a5a22');
+const LEAF = C('#46331a');
 const ROOT = C('#33281a');
 
 const EYE = 1.6;
 const FOV = 44;
 const PITCH = 3;
 const FAR = 60;
+const HORIZON = 0.645;
 /** forward distances of the painted planes, metres */
 const D = { tall: 6.25, short: 6.45, oak: 7.4, boulder: 8.1, spruce: 5.0, snag: 4.6 };
 
@@ -53,10 +59,20 @@ function build(a: AtelierContext): void {
   twoSided.roughness = 1;
   twoSided.side = THREE.DoubleSide;
 
+  // twigs and needles the canvas shows painted on the sky: these appear as the visitor leaves the painter's place
+  const late = appearing(a.eye, FADE);
+  /** every contour built in depth; the sky behind each is kept clean */
+  const zones: T.Outline[] = [];
+  const soft: T.Outline[] = [];
+  const relief = (o: Parameters<AtelierContext['relief']>[0]): THREE.Group => {
+    zones.push(o.outline);
+    return a.relief(o);
+  };
+
   const add = (name: string, parts: THREE.BufferGeometry[], parent: THREE.Object3D, material = paint): THREE.Mesh => {
     const m = new THREE.Mesh(join(parts), material);
     m.name = name;
-    m.castShadow = true;
+    m.castShadow = material !== late;
     m.receiveShadow = true;
     parent.add(m);
     return m;
@@ -126,7 +142,7 @@ function build(a: AtelierContext): void {
   const SKIN = '#a67b5d';
   const CLOAK = '#3b4843';
   const COAT = '#35423e';
-  const tall = a.relief({ name: 'man-tall', outline: T.manTall, depth: D.tall, thickness: 0.46, color: '#1b2220', shape: 'cloth' });
+  const tall = relief({ name: 'man-tall', outline: T.manTall, depth: D.tall, thickness: 0.46, color: '#1b2220', shape: 'cloth' });
   {
     // All of this sits just behind the painted plane: it is the far side of the figure.
     const d = D.tall;
@@ -139,7 +155,9 @@ function build(a: AtelierContext): void {
     a.box('man-tall:cloak-opening', at(0.288, 0.515, d + 0.385), [0.05, 0.74, 0.03], '#232824', tall);
     a.ellipsoid('man-tall:hand', at(0.336, 0.497, d + 0.08), [0.036, 0.046, 0.04], SKIN, tall);
     // the stick stands free of the cloak: taken off the canvas and set in his hand
-    a.erase([[0.301, 0.622], [0.316, 0.622], [0.313, 0.673], [0.299, 0.673]]);
+    const stickZone: T.Outline = [[0.301, 0.622], [0.316, 0.622], [0.313, 0.673], [0.299, 0.673]];
+    a.erase(stickZone);
+    zones.push(stickZone);
     a.limb('man-tall:stick', at(0.3195, 0.552, d - 0.03), at(0.3055, 0.668, d - 0.03), 0.011, 0.009, '#6a4a2a', tall);
     a.limb('man-tall:stick-grip', at(0.334, 0.495, d + 0.08), at(0.3195, 0.552, d + 0.02), 0.012, 0.011, '#6a4a2a', tall);
     a.limb('man-tall:leg-left', at(0.2705, 0.6, d + 0.14), at(0.2705, 0.676, d + 0.14), 0.045, 0.04, '#2c302c', tall);
@@ -148,7 +166,7 @@ function build(a: AtelierContext): void {
     a.ellipsoid('man-tall:boot-right', at(0.2845, 0.681, d + 0.17), [0.04, 0.034, 0.12], '#231d18', tall);
     a.mark('near-cap', tall, a.pixel(T.NEAR_CAP[0], T.NEAR_CAP[1], d - 0.04));
   }
-  const short = a.relief({ name: 'man-short', outline: T.manShort, depth: D.short, thickness: 0.4, color: '#1a201e', shape: 'cloth' });
+  const short = relief({ name: 'man-short', outline: T.manShort, depth: D.short, thickness: 0.4, color: '#1a201e', shape: 'cloth' });
   {
     const d = D.short;
     a.ellipsoid('man-short:cap', at(0.2285, 0.3775, d + 0.09), [0.105, 0.042, 0.085], '#364141', short);
@@ -171,11 +189,11 @@ function build(a: AtelierContext): void {
   const oak = a.group('oak');
   // sides and backs take half their colour from the canvas, so the lit colour is kept very dark
   const OAK_SIDE = '#130f0a';
-  const trunk = a.relief({ name: 'oak:trunk', outline: T.trunk, depth: D.oak, thickness: 0.8, color: OAK_SIDE, shape: 'rounded' });
+  const trunk = relief({ name: 'oak:trunk', outline: T.trunk, depth: D.oak, thickness: 0.8, color: OAK_SIDE, shape: 'rounded' });
   oak.add(trunk);
   a.mark('oak-fork', trunk, a.pixel(T.OAK_FORK[0], T.OAK_FORK[1], D.oak - 0.22));
   const bough = (name: string, outline: T.Outline, depth: number, thickness: number) =>
-    oak.add(a.relief({ name: `oak:${name}`, outline, depth, thickness, color: OAK_SIDE, shape: 'rounded', base: false }));
+    oak.add(relief({ name: `oak:${name}`, outline, depth, thickness, color: OAK_SIDE, shape: 'rounded', base: false }));
   // each limb at its own distance, all within the girth of the trunk they leave
   bough('great-limb', T.greatLimb, 7.2, 0.34);
   bough('arched-limb', T.limbArc, 7.08, 0.2);
@@ -183,7 +201,6 @@ function build(a: AtelierContext): void {
   bough('upper-limb', T.limbU1, 7.6, 0.3);
   bough('looping-limb', T.limbU2, 7.74, 0.28);
   bough('right-limb', T.limbRight, 7.62, 0.3);
-  bough('low-limb', T.lowLimb, 7.3, 0.17);
   {
     // the low dead limb hangs at chest height across the rim
     const l = a.pixel(0.356, 0.6, 7.3);
@@ -256,15 +273,92 @@ function build(a: AtelierContext): void {
     // Bark bodies for the far sides. Each runs along the middle of its painted
     // limb, a little behind the painted plane and narrower than the contour,
     // so the painter never sees it and every other standpoint does.
-    const body = (path: Array<[number, number]>, depth: number, r0: number, r1: number, seed: number) =>
-      wood.push(limb(path.map(([u, v]) => a.pixel(u, v, depth)), r0, r1, { ...barkPaint, radial: 11, seed }));
-    body([[0.615, 0.705], [0.652, 0.6], [0.69, 0.5], [0.73, 0.41], [0.778, 0.32], [0.83, 0.22], [0.872, 0.11], [0.9, 0.0]], D.oak + 0.27, 0.31, 0.29, 80);
-    body([[0.74, 0.335], [0.66, 0.33], [0.6, 0.322], [0.54, 0.305], [0.48, 0.276], [0.42, 0.276], [0.36, 0.29]], 7.31, 0.13, 0.035, 81);
-    body([[0.81, 0.1], [0.76, 0.085], [0.705, 0.062], [0.64, 0.062], [0.56, 0.086], [0.47, 0.095]], 7.71, 0.11, 0.035, 82);
-    body([[0.81, 0.212], [0.75, 0.212], [0.716, 0.165], [0.69, 0.134], [0.64, 0.131], [0.6, 0.15]], 7.84, 0.1, 0.05, 83);
-    body([[0.845, 0.32], [0.9, 0.307], [0.96, 0.305], [1.04, 0.314]], 7.72, 0.11, 0.08, 84);
-    body([[0.49, 0.256], [0.45, 0.19], [0.39, 0.156], [0.3, 0.138], [0.2, 0.111], [0.13, 0.088]], 7.14, 0.065, 0.02, 85);
-    body([[0.6, 0.612], [0.54, 0.59], [0.48, 0.581], [0.42, 0.598], [0.365, 0.578]], 7.35, 0.05, 0.015, 86);
+    const fine: THREE.BufferGeometry[] = [];
+    const within = (o: T.Outline, u: number, v: number): boolean => {
+      let inside = false;
+      for (let i = 0, j = o.length - 1; i < o.length; j = i++) {
+        if (o[i][1] > v !== o[j][1] > v && u < ((o[j][0] - o[i][0]) * (v - o[i][1])) / (o[j][1] - o[i][1]) + o[i][0]) inside = !inside;
+      }
+      return inside;
+    };
+    /**
+     * Runs a bark body along a painted limb, from the trunk outward, as far as
+     * the traced contour covers it. The thin end the contour leaves to the
+     * painted sky becomes a built twig that appears off the painter's place.
+     */
+    const body = (outline: T.Outline, path: Array<[number, number]>, depth: number, r0: number, r1: number, seed: number) => {
+      const curve = new THREE.CatmullRomCurve3(path.map(([u, v]) => V(u, v, 0)), false, 'centripetal');
+      const N = 48;
+      const uv = Array.from({ length: N + 1 }, (_, i) => curve.getPoint(i / N));
+      const ok = uv.map((p) => within(outline, p.x, p.y));
+      let best: [number, number] = [0, -1];
+      for (let i = 0; i <= N; i++) {
+        if (!ok[i]) continue;
+        let j = i;
+        while (j < N && ok[j + 1]) j++;
+        if (j - i > best[1] - best[0]) best = [i, j];
+        i = j;
+      }
+      const [i0, i1] = best;
+      const rad = (i: number) => r0 + (r1 - r0) * (i / N);
+      const world = (i: number) => a.pixel(uv[i].x, uv[i].y, depth);
+      if (i1 - i0 >= 6) {
+        const pts: THREE.Vector3[] = [];
+        for (let i = i0; i <= i1; i += 3) pts.push(world(i));
+        wood.push(limb(pts, rad(i0), Math.min(rad(i1), i1 < N ? 0.02 : 1), { ...barkPaint, radial: 11, seed }));
+      }
+      if (N - i1 >= 4 && i1 > 0) {
+        const pts: THREE.Vector3[] = [];
+        for (let i = i1 - 1; i <= N; i += 3) pts.push(world(Math.min(N, i)));
+        fine.push(limb(pts, Math.min(0.03, rad(i1) * 0.6), 0.006, { ...barkPaint, radial: 6, seed: seed + 200 }));
+      }
+    };
+    body(T.trunk, [[0.615, 0.705], [0.652, 0.6], [0.69, 0.5], [0.73, 0.41], [0.778, 0.32], [0.83, 0.22], [0.872, 0.11], [0.9, 0.0]], D.oak + 0.27, 0.31, 0.29, 80);
+    body(T.greatLimb, [[0.74, 0.335], [0.66, 0.33], [0.6, 0.322], [0.54, 0.305], [0.48, 0.276], [0.42, 0.276], [0.36, 0.29]], 7.31, 0.13, 0.035, 81);
+    body(T.limbU1, [[0.81, 0.1], [0.76, 0.085], [0.705, 0.062], [0.64, 0.062], [0.56, 0.086], [0.47, 0.095]], 7.71, 0.11, 0.035, 82);
+    body(T.limbU2, [[0.81, 0.212], [0.75, 0.212], [0.716, 0.165], [0.69, 0.134], [0.64, 0.131], [0.6, 0.15]], 7.84, 0.1, 0.05, 83);
+    body(T.limbRight, [[0.845, 0.32], [0.9, 0.307], [0.96, 0.305], [1.04, 0.314]], 7.72, 0.11, 0.08, 84);
+    body(T.limbArc, [[0.49, 0.256], [0.45, 0.19], [0.39, 0.156], [0.3, 0.138], [0.2, 0.111], [0.13, 0.088]], 7.14, 0.065, 0.02, 85);
+    // the low dead limb is all modelled: two arms and three stubs, taken off the painted sky
+    a.erase(T.lowLimbZone, 4);
+    soft.push(T.lowLimbZone);
+    T.lowLimbPaths.forEach((path, i) => {
+      const pts = path.map(([u, v], k) => a.pixel(u, v, 7.3 + (i === 1 ? 0.12 : 0) - 0.1 * Math.sin((k / (path.length - 1)) * Math.PI) * (i % 2 ? 1 : -1)));
+      wood.push(limb(pts, path[0][2], path[path.length - 1][2], { bark: C('#4a3b27'), moss: C('#5a5230'), gnarl: 0.28, radial: 8, seed: 86 + i, step: 0.12 }));
+    });
+
+    // Fine twigs and the last leaves inside the frame are painted on the sky; their
+    // built counterparts grow from the same limbs and appear as the painted ones go.
+    {
+      const runs: Array<{ path: Array<[number, number]>; depth: number }> = [
+        { path: [[0.74, 0.335], [0.66, 0.33], [0.6, 0.322], [0.54, 0.305], [0.48, 0.276], [0.42, 0.276], [0.36, 0.29]], depth: 7.31 },
+        { path: [[0.81, 0.1], [0.76, 0.085], [0.705, 0.062], [0.64, 0.062], [0.56, 0.086], [0.47, 0.095]], depth: 7.71 },
+        { path: [[0.81, 0.212], [0.75, 0.212], [0.716, 0.165], [0.69, 0.134], [0.64, 0.131], [0.6, 0.15]], depth: 7.84 },
+        { path: [[0.845, 0.32], [0.9, 0.307], [0.96, 0.305], [1.04, 0.314]], depth: 7.72 },
+        { path: [[0.49, 0.256], [0.45, 0.19], [0.39, 0.156], [0.3, 0.138], [0.2, 0.111], [0.13, 0.088]], depth: 7.14 },
+        { path: [[0.8, 0.42], [0.86, 0.45], [0.93, 0.47], [1.0, 0.5]], depth: 7.6 },
+      ];
+      const r2 = sequence(1827);
+      runs.forEach((run, i) => {
+        const curve = new THREE.CatmullRomCurve3(run.path.map(([u, v]) => a.pixel(u, v, run.depth)), false, 'centripetal');
+        for (let k = 0; k < 9; k++) {
+          const t = 0.2 + 0.8 * (k / 8);
+          const o = curve.getPointAt(t);
+          const along = curve.getTangentAt(t);
+          for (let j = 0; j < 2; j++) {
+            const dir = V(along.x * 0.7 + (r2() - 0.5) * 1.2, (r2() - 0.45) * 1.3, (r2() - 0.5) * 2.2).normalize();
+            const len = 0.45 + r2() * 0.75;
+            const mid = o.clone().addScaledVector(dir, len * 0.5).add(V((r2() - 0.5) * 0.22, (r2() - 0.5) * 0.22, (r2() - 0.5) * 0.22));
+            const end = o.clone().addScaledVector(dir, len).add(V((r2() - 0.5) * 0.2, (r2() - 0.6) * 0.3, (r2() - 0.5) * 0.2));
+            fine.push(limb([o.clone(), mid, end], 0.02, 0.005, { bark: OAK_BARK, gnarl: 0.12, radial: 5, seed: 700 + i * 40 + k * 2 + j }));
+            const tip = end.clone().add(V((r2() - 0.5) * 0.5, (r2() - 0.5) * 0.4, (r2() - 0.5) * 0.5));
+            fine.push(limb([end.clone(), tip], 0.008, 0.003, { bark: OAK_BARK, gnarl: 0.1, radial: 4, seed: 900 + i * 40 + k * 2 + j }));
+            if (r2() < 0.3) fine.push(leaves(end, 0.2 + r2() * 0.16, 18, 1200 + i * 40 + k * 2 + j, LEAF));
+          }
+        }
+      });
+      add('oak:fine-twigs', fine, oak, late);
+    }
 
     // a limb behind the trunk, running straight away from the painter (hidden at the opening)
     wood.push(
@@ -300,7 +394,7 @@ function build(a: AtelierContext): void {
 
   /* ------------------------------------------------------------------ boulder and rim stones */
 
-  const boulder = a.relief({ name: 'boulder', outline: T.boulder, depth: D.boulder, thickness: 1.7, color: '#1c1813', shape: 'hard' });
+  const boulder = relief({ name: 'boulder', outline: T.boulder, depth: D.boulder, thickness: 1.7, color: '#1c1813', shape: 'hard' });
   add('boulder:back', [stone(a.pixel(0.79, 0.705, D.boulder + 1.15), V(0.74, 0.6, 0.72), 21, GRANITE, MOSS, 0.6, 0.4)], boulder);
   a.mark('boulder', boulder, a.pixel(T.BOULDER[0], T.BOULDER[1], D.boulder - 0.08));
 
@@ -308,7 +402,7 @@ function build(a: AtelierContext): void {
   const rimStones: THREE.BufferGeometry[] = [];
   const rimRock = (name: string, outline: T.Outline, uMid: number, vMid: number, r: number, seed: number) => {
     const d = depthAt(uMid, 0.692, 6.6, 7.2);
-    rim.add(a.relief({ name: `rim-rocks:${name}`, outline, depth: d, thickness: 0.55, color: '#1f1b15', shape: 'hard' }));
+    rim.add(relief({ name: `rim-rocks:${name}`, outline, depth: d, thickness: 0.55, color: '#1f1b15', shape: 'hard' }));
     // a real stone behind each painted face closes the rim
     rimStones.push(stone(a.pixel(uMid, vMid, d + 0.5), V(r, r * 0.8, r), seed, GRANITE, MOSS, 0.45, seed));
   };
@@ -320,8 +414,7 @@ function build(a: AtelierContext): void {
   /* ------------------------------------------------------------------ spruces */
 
   const hero = a.group('spruce');
-  hero.add(a.relief({ name: 'spruce:trunk', outline: T.spruceTrunk, depth: D.spruce, thickness: 0.36, color: '#15110c', shape: 'rounded' }));
-  hero.add(a.relief({ name: 'spruce:boughs', outline: T.spruceBoughs, depth: D.spruce - 0.1, thickness: 0.4, color: '#1a1e17', shape: 'foliage', base: false }));
+  hero.add(relief({ name: 'spruce:trunk', outline: T.spruceTrunk, depth: D.spruce, thickness: 0.46, color: '#15110c', shape: 'rounded', relief: 0.5 }));
   const wood: THREE.BufferGeometry[] = [];
   const needles: THREE.BufferGeometry[] = [];
   {
@@ -350,6 +443,10 @@ function build(a: AtelierContext): void {
         seed: 58,
       }),
     );
+    // The hanging boughs inside the frame are painted wisps over the sky. They are
+    // built as real boughs that appear as the visitor leaves the painter's place.
+    const lower = spruce({ foot, height: h, boughs: 14, reach: 0.42, fringe: 0.45, from: (2.9 - foot.y + a.ground(0, 0)) / h, to: (b.y + 0.7 - foot.y) / h, boughsOnly: true, bark: SPRUCE_BARK, needle: C('#3b4234'), seed: 6 });
+    add('spruce:lower-boughs', [...lower.wood, ...lower.needles], hero, late);
     add('spruce:upper', parts.wood, hero);
     add('spruce:needles', parts.needles, hero, twoSided);
     add('spruce:roots', [root(b.x - 0.15, b.z - 0.05, 185, 1.5, 0.07, 55), root(b.x - 0.1, b.z - 0.2, 235, 1.3, 0.06, 56)], hero);
@@ -359,6 +456,9 @@ function build(a: AtelierContext): void {
     [-7.4, -0.4, 12], [-8.0, -3.6, 13.5], [-7.6, -7.4, 11], [-9.6, -5.6, 14], [-9.4, 1.6, 12.5],
     // either side of the return path
     [-2.9, 3.4, 11.5], [2.7, 4.6, 12.5], [-3.3, 7.3, 13], [3.0, 8.8, 11], [-1.4, 12.3, 12], [1.6, 12.6, 9.5],
+    // the slopes beside and below the outlook, outside the painter's view: real spruces before the hazy wood begins
+    [-10.8, -9.6, 13], [-12.4, -6.8, 15], [-11.8, -2.6, 13.5], [-13.6, -12.2, 16], [-14.5, -9.0, 14], [-12.6, 2.4, 14],
+    [13.0, -10.4, 15], [11.4, -7.2, 14], [8.4, -3.4, 11], [9.2, 2.2, 12.5],
   ];
   stand.forEach(([x, z, h], i) => {
     const parts = spruce({ foot: onGround(x, z), height: h, boughs: 34, from: 0.24, bark: SPRUCE_BARK, needle: NEEDLE, seed: 20 + i });
@@ -389,14 +489,16 @@ function build(a: AtelierContext): void {
   /* ------------------------------------------------------------------ stump and snag */
 
   const dStump = depthAt(0.205, 0.812, 3.6, 4.9);
-  const stump = a.relief({ name: 'stump', outline: T.stump, depth: dStump, thickness: 0.2, color: '#1a130c', shape: 'hard', relief: 0.3 });
+  const stump = relief({ name: 'stump', outline: T.stump, depth: dStump, thickness: 0.2, color: '#1a130c', shape: 'hard', relief: 0.3 });
   // the pale cut face, level, where the canvas shows it
   a.ellipsoid('stump:cut', at(0.2055, 0.741, dStump + 0.04), [0.085, 0.012, 0.08], '#9a6b3c', stump);
 
-  const snag = a.relief({ name: 'snag', outline: T.snag, depth: D.snag, thickness: 0.14, color: '#15100b', shape: 'rounded', base: false });
+  const snag = relief({ name: 'snag', outline: T.snag, depth: D.snag, thickness: 0.14, color: '#15100b', shape: 'rounded', base: false });
   {
     // the painted twig fan is taken off the canvas and rebuilt in depth
-    a.erase([[0.83, 0.662], [0.9, 0.655], [1, 0.655], [1, 0.8], [0.935, 0.8], [0.905, 0.71], [0.86, 0.715]]);
+    const fan: T.Outline = [[0.83, 0.662], [0.9, 0.655], [1, 0.655], [1, 0.8], [0.935, 0.8], [0.905, 0.71], [0.86, 0.715]];
+    a.erase(fan);
+    zones.push(fan);
     const hub = a.pixel(0.912, 0.735, D.snag);
     const fork = a.pixel(0.87, 0.86, D.snag);
     const twigs: Array<[THREE.Vector3, P3, P3, P3]> = [
@@ -498,6 +600,15 @@ function build(a: AtelierContext): void {
     if (grass.instanceColor) grass.instanceColor.needsUpdate = true;
     a.scene.add(grass);
   }
+
+  /* ------------------------------------------------------------------ sky, far ridges, fir valley */
+
+  {
+    const beyond = a.group('beyond');
+    beyond.add(skyDome(a, { fov: FOV, pitch: PITCH, horizon: HORIZON, radius: FAR * 0.98, moon: T.MOON, zones, soft, fade: FADE, id: 'moonwatchers', rect: [0.18, 0.2441667, 0.82, 0.755] }));
+    beyond.add(valleyGround(a, 10.4, 60));
+    beyond.add(valleyForest(a, 12.5, 56, 1150));
+  }
 }
 
 export const createWorld = makeAtelier({
@@ -509,7 +620,7 @@ export const createWorld = makeAtelier({
   // dusk: mauve overhead, peach afterglow at the horizon, brown haze below it
   sky: ['#6b6173', '#c8a08a', '#8a7263'],
   floor: ['#5a4a36', '#2c241a'],
-  horizon: 0.645,
+  horizon: HORIZON,
   range: 14,
   depth: FAR,
   height,

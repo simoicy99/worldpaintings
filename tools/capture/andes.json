@@ -1,0 +1,195 @@
+{
+  "_generated_by": "tools/atelier_plan.py",
+  "_about": "Generated from references/andes/layout.json. Routes use walk_to and face_toward: closed-loop real keyboard and pointer input, never a teleport. Run with --size native for the painting's own pixel size. Mobile pad vectors are aimed at the artist-marked first waypoint and are unverified until the capture run reads the camera. ",
+  "world": "andes",
+  "original": "public/art/andes/original.jpg",
+  "anchors": "references/andes/anchors.json",
+  "sky_mode": "outdoor",
+  "comparison_title": "Heart of the Andes",
+  "settle_ms": 700,
+  "limits": {
+    "max_route_seconds": 40,
+    "max_walk_video_seconds": 80,
+    "max_mobile_video_seconds": 40,
+    "obstruction_ratio": 0.35
+  },
+  "directions": [
+    {
+      "view": "front",
+      "yaw_offset": 0,
+      "pitch": "start"
+    },
+    {
+      "view": "left",
+      "yaw_offset": 90,
+      "pitch": "start"
+    },
+    {
+      "view": "right",
+      "yaw_offset": -90,
+      "pitch": "start"
+    },
+    {
+      "view": "back",
+      "yaw_offset": 180,
+      "pitch": "start"
+    },
+    {
+      "view": "up",
+      "yaw_offset": 0,
+      "pitch": 62
+    },
+    {
+      "view": "zenith",
+      "yaw_offset": 0,
+      "pitch": 84
+    }
+  ],
+  "routes": [
+    {
+      "id": "route-1",
+      "purpose": "Leave the ledge and walk down the hillside track, dropping 4.2 m, to stand below the broken ivy-clad trunk with the quetzal perched at eye level two metres to the left, and look on along the path to the wayside cross.",
+      "target": "cross",
+      "start_xz": [
+        0,
+        0
+      ],
+      "end_region": {
+        "centre": [
+          -6.4,
+          -19
+        ],
+        "radius": 0.6
+      },
+      "steps": [
+        {
+          "walk_to": [
+            -1.1,
+            -4.5
+          ]
+        },
+        {
+          "walk_to": [
+            -3.2,
+            -10
+          ]
+        },
+        {
+          "walk_to": [
+            -5.2,
+            -15
+          ]
+        },
+        {
+          "walk_to": [
+            -6.4,
+            -19
+          ]
+        },
+        {
+          "face_toward": [
+            -13.7,
+            -8.2,
+            -60.2
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "route-1-view"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "route-2",
+      "purpose": "Turn right along the ledge, climb the nine stone steps up the flank of the rock lookout and stand on its level top 2.3 m above the ledge, looking out over the gorge to the cascade, the pool and the right-bank trees.",
+      "target": "falls",
+      "start_xz": [
+        0,
+        0
+      ],
+      "end_region": {
+        "centre": [
+          10.0,
+          -2.5
+        ],
+        "radius": 0.6
+      },
+      "steps": [
+        {
+          "walk_to": [
+            2.4,
+            1.4
+          ]
+        },
+        {
+          "walk_to": [
+            4.6,
+            1.15
+          ]
+        },
+        {
+          "walk_to": [
+            6.75,
+            -0.3
+          ]
+        },
+        {
+          "walk_to": [
+            8.5,
+            -1.5
+          ]
+        },
+        {
+          "walk_to": [
+            10.0,
+            -2.5
+          ]
+        },
+        {
+          "face_toward": [
+            11.4,
+            -11,
+            -86
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "route-2-view"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    }
+  ],
+  "mobile": {
+    "viewport": [
+      390,
+      844
+    ],
+    "device_scale_factor": 3,
+    "screenshot_scale": "device",
+    "joystick_vector": [
+      -0.202,
+      -0.826
+    ],
+    "joystick_ms": 998,
+    "drag_px": [
+      -140,
+      0
+    ],
+    "drag_ms": 700,
+    "together_vector": [
+      -0.534,
+      -0.661
+    ],
+    "together_ms": 817
+  }
+}

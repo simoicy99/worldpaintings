@@ -1,0 +1,253 @@
+{
+  "title": "The Oxbow: as-built plan",
+  "bounds": [
+    -17,
+    -30,
+    12,
+    18
+  ],
+  "painter": [
+    0,
+    0
+  ],
+  "key": "Metres. +X right, -Z ahead toward the valley. Painter at the origin on a level shoulder of the mountain, eye 1.65 m, 40 degree vertical field, pitch +1.25 degrees. Ground falls 2.05 m to a bench by z = -11, one in five to the crest at z = -15, then 0.36 per metre to the break at z = -27.5. Walk limit: z > -26.4, x > -15, z < 16.5, and 0.55 m short of the valley rim, which runs x = max(0.272 f, 5.4 - 0.22 f) capped at 8.5 (f = -z). Behind, the floor climbs 2.6 m between z = 3.2 and 11.2. Valley floor built 85 m down.",
+  "features": [
+    {
+      "id": "storm-tree",
+      "label": "Storm tree: root flare, mossy stem with shattered top (broken-limb anchor at -4.1, -11.5, 1.5 m up), leaning leader and crown to 5.6 m above the painter's ground",
+      "at": [
+        -3.4,
+        -11.7
+      ],
+      "radius": 1.1
+    },
+    {
+      "id": "bent-stem",
+      "label": "Bent, torn left stem of the storm tree arching out to the left",
+      "at": [
+        -5.2,
+        -11.3
+      ],
+      "radius": 0.9
+    },
+    {
+      "id": "stump",
+      "label": "Shattered stump with hanging split top",
+      "at": [
+        -2.7,
+        -14.5
+      ],
+      "radius": 0.5
+    },
+    {
+      "id": "boulder",
+      "label": "Great boulder, 3.2 m wide, 1.3 m high, granite blocks behind",
+      "at": [
+        -0.8,
+        -16.4
+      ],
+      "radius": 1.7
+    },
+    {
+      "id": "left-stone",
+      "label": "Stone among the ferns",
+      "at": [
+        -6.7,
+        -15.0
+      ],
+      "radius": 0.6
+    },
+    {
+      "id": "artist-ledge",
+      "label": "Artist's ledge: lit rim rock, blocked footprint x 1.75 to 6.5, z -24.2 to -20.9",
+      "at": [
+        4.1,
+        -22.5
+      ],
+      "radius": 2.4
+    },
+    {
+      "id": "cole",
+      "label": "Thomas Cole seated with his easel and panel",
+      "at": [
+        1.35,
+        -20.6
+      ],
+      "radius": 0.3
+    },
+    {
+      "id": "artist-kit",
+      "label": "Pack, folding stool and furled umbrella on the ledge (artist anchor)",
+      "at": [
+        5.1,
+        -22.1
+      ],
+      "radius": 0.4
+    },
+    {
+      "id": "rim-shrub",
+      "label": "Shrub hanging over the rim, rooted below it",
+      "at": [
+        5.4,
+        -14.4
+      ],
+      "radius": 1.6
+    },
+    {
+      "id": "bench-crest",
+      "label": "Crest of the bench: beyond z = -15 the slope is hidden from the painter and has its own modelled forest floor from z = -17.5",
+      "at": [
+        -4,
+        -15
+      ],
+      "radius": 0.2
+    },
+    {
+      "id": "valley-rim",
+      "label": "Valley rim with six broken shrubs and four rim rocks; canopy of the wooded flank below",
+      "at": [
+        6.2,
+        4.5
+      ],
+      "radius": 0.8
+    },
+    {
+      "id": "ridge-path",
+      "label": "Ridge footpath with four wet rock slabs and three puddles, from (-0.6, 0.2) to (-14.5, -1.6)",
+      "at": [
+        -8,
+        -0.8
+      ],
+      "radius": 0.6
+    },
+    {
+      "id": "oaks",
+      "label": "Old oaks on the uphill bank, crowns touching (trunks at -8.8, 4.2; -11.4, 2.6; -9.8, 9.2; -6.6, 16.0; 7.0, 16.2)",
+      "at": [
+        -9.8,
+        6
+      ],
+      "radius": 3.5
+    },
+    {
+      "id": "sapling",
+      "label": "Storm-thinned sapling",
+      "at": [
+        -8.6,
+        -5.6
+      ],
+      "radius": 0.3
+    },
+    {
+      "id": "granite-steps",
+      "label": "Thirteen granite treads, 1.9 m wide, from (-0.2, 3.2) to (-2.8, 11.2), rising 2.6 m, kerb stones alternating",
+      "at": [
+        -1.5,
+        7.2
+      ],
+      "radius": 1.0
+    },
+    {
+      "id": "lookout",
+      "label": "Lookout slab 4.7 m by 4.3 m at +2.6 m, four parapet stones",
+      "at": [
+        -3.2,
+        13.4
+      ],
+      "radius": 2.4
+    },
+    {
+      "id": "hemlock",
+      "label": "Tall hemlock, 15 m, beside the steps (others at 6.2, 12.6; -9.0, 13.6; 1.8, 15.4; -13.2, 7.5)",
+      "at": [
+        4.4,
+        7.6
+      ],
+      "radius": 0.5
+    }
+  ],
+  "routes": [
+    {
+      "id": "route-1",
+      "purpose": "Walk down the trodden descent from the shoulder onto the bench and stop at the root flare of the storm tree, looking up its mossy stem to the shattered top, with the bent stem and the crown overhead.",
+      "waypoints": [
+        [
+          0.4,
+          -3.0
+        ],
+        [
+          0.2,
+          -6.4
+        ],
+        [
+          -0.5,
+          -9.3
+        ],
+        [
+          -1.0,
+          -10.4
+        ]
+      ],
+      "lookAt": [
+        -4.1,
+        1.5,
+        -11.5
+      ],
+      "target": "storm-tree"
+    },
+    {
+      "id": "route-2",
+      "purpose": "Turn round, climb the thirteen granite treads under the hemlock and oaks to the lookout slab 2.6 m above the painter's stand, and look back over the shoulder, the storm tree and the artist's ledge to the whole river bend.",
+      "waypoints": [
+        [
+          0.1,
+          1.8
+        ],
+        [
+          -0.2,
+          3.2
+        ],
+        [
+          -1.5,
+          7.2
+        ],
+        [
+          -2.8,
+          11.2
+        ],
+        [
+          -3.1,
+          13.0
+        ]
+      ],
+      "lookAt": [
+        3.7,
+        -4.2,
+        -22.0
+      ],
+      "target": "artist-ledge"
+    }
+  ],
+  "sky_mode": "outdoor",
+  "map_note": "Route 1 is 10.6 m and descends 2.0 m; it stays 1.2 m clear of the trunk footprint (right end near x -1.9, z -11.3 to -12.1). Route 2 is 13.5 m on plan and climbs 2.6 m; the walking line on the steps is the smooth climb, each tread standing proud at its front edge. Nearest obstacles to route 2: rock at (2.3, 4.7), rock at (-4.6, 6.2), parapet stones at (-0.6, 13.1) and (-5.6, 12.3). Free walking also reaches Cole and the ledge: pass left of the boulder or between boulder and rim, keep x < 0.8 beside Cole, and the walk stops 1.1 m before the break. The valley map right of the canvas, the flank canopy and the far woods lie outside the walk limit. Off-map landmarks, not drawn on this plan and outside the walk limit: the outer tip of the river bend at (227, -722), 84 m below, which carries the oxbow-tip anchor and is the far subject of the lookout view; and the sunny hill beyond the valley at (149, -1498), which carries the distant-crest anchor and fixes the horizon of the opening view. Both remain built and anchored in the scene.",
+  "off_map_landmarks": [
+    {
+      "id": "oxbow-tip",
+      "label": "Outer tip of the river bend on the valley floor, 84 m below the painter; carries the oxbow-tip anchor on the traced water sheet",
+      "at": [
+        227,
+        -722
+      ],
+      "purpose": "Far subject of the painting and of the lookout view; seen, never walked to"
+    },
+    {
+      "id": "distant-crest",
+      "label": "Sunny hill beyond the valley, traced rounded relief; carries the distant-crest anchor",
+      "at": [
+        149,
+        -1498
+      ],
+      "purpose": "Horizon landmark that fixes the far distance of the opening view"
+    }
+  ]
+}
