@@ -1,0 +1,526 @@
+[
+  {
+    "id": "moonwatchers",
+    "title": "Two Men Contemplating the Moon",
+    "aliases": [],
+    "artist": "Caspar David Friedrich",
+    "date": "ca. 1825–30",
+    "museum": "The Metropolitan Museum of Art",
+    "museumIds": [
+      "Met",
+      "438417",
+      "2000.51"
+    ],
+    "keywords": [
+      "Met",
+      "Oil on canvas"
+    ],
+    "description": "An amber moon hangs between two companions and the roots of a fallen oak.",
+    "medium": "Oil on canvas",
+    "credit": "Wrightsman Fund, 2000, 2000.51",
+    "href": "https://www.metmuseum.org/art/collection/search/438417",
+    "size": [
+      1680,
+      1341
+    ],
+    "note": "The museum painting sets the opening view. The paths beyond its edges are imagined."
+  },
+  {
+    "id": "grande-jatte",
+    "title": "A Sunday on La Grande Jatte",
+    "aliases": [
+      "A Sunday on La Grande Jatte — 1884"
+    ],
+    "artist": "Georges Seurat",
+    "date": "1884–86, border added 1888–89",
+    "museum": "The Art Institute of Chicago",
+    "museumIds": [
+      "AIC",
+      "27992",
+      "1926.224"
+    ],
+    "keywords": [
+      "AIC",
+      "Oil on canvas"
+    ],
+    "description": "Figures, parasols and boats share a sunlit stretch of the Seine.",
+    "medium": "Oil on canvas",
+    "credit": "Helen Birch Bartlett Memorial Collection, 1926.224",
+    "href": "https://www.artic.edu/artworks/27992",
+    "size": [
+      1680,
+      1126
+    ],
+    "note": "The museum painting sets the opening view. The paths beyond its edges are imagined."
+  },
+  {
+    "id": "wheat-cypresses",
+    "title": "Wheat Field with Cypresses",
+    "aliases": [],
+    "artist": "Vincent van Gogh",
+    "date": "1889",
+    "museum": "The Metropolitan Museum of Art",
+    "museumIds": [
+      "Met",
+      "436535",
+      "1993.132"
+    ],
+    "keywords": [
+      "Met",
+      "Oil on canvas"
+    ],
+    "description": "Tall cypresses rise against a rolling wheat field and a restless sky.",
+    "medium": "Oil on canvas",
+    "credit": "Purchase, The Annenberg Foundation Gift, 1993, 1993.132",
+    "href": "https://www.metmuseum.org/art/collection/search/436535",
+    "size": [
+      1680,
+      1313
+    ],
+    "note": "The museum painting sets the opening view. The paths beyond its edges are imagined."
+  },
+  {
+    "id": "trouville",
+    "title": "On the Beach at Trouville",
+    "aliases": [],
+    "artist": "Eugène Boudin",
+    "date": "1863",
+    "museum": "The Metropolitan Museum of Art",
+    "museumIds": [
+      "Met",
+      "435749",
+      "07.88.4"
+    ],
+    "keywords": [
+      "Met",
+      "Oil on wood"
+    ],
+    "description": "Beachgoers pause in chairs on the sand beside the English Channel.",
+    "medium": "Oil on wood",
+    "credit": "Bequest of Amelia B. Lazarus, 1907, 07.88.4",
+    "href": "https://www.metmuseum.org/art/collection/search/435749",
+    "size": [
+      1680,
+      933
+    ],
+    "note": "The museum painting sets the opening view. The paths beyond its edges are imagined."
+  },
+  {
+    "id": "oxbow",
+    "title": "The Oxbow",
+    "aliases": [
+      "View from Mount Holyoke, Northampton, Massachusetts, after a Thunderstorm—The Oxbow"
+    ],
+    "artist": "Thomas Cole",
+    "date": "1836",
+    "museum": "The Metropolitan Museum of Art",
+    "museumIds": [
+      "Met",
+      "10497",
+      "08.228"
+    ],
+    "keywords": [
+      "Met",
+      "Oil on canvas"
+    ],
+    "description": "A storm-darkened ridge opens onto the great bend of the Connecticut River.",
+    "medium": "Oil on canvas",
+    "credit": "Gift of Mrs. Russell Sage, 1908, 08.228",
+    "href": "https://www.metmuseum.org/art/collection/search/10497",
+    "size": [
+      1680,
+      1143
+    ],
+    "note": "The museum painting sets the opening view. The paths beyond its edges are imagined."
+  },
+  {
+    "id": "landers-peak",
+    "title": "The Rocky Mountains, Lander's Peak",
+    "aliases": [],
+    "artist": "Albert Bierstadt",
+    "date": "1863",
+    "museum": "The Metropolitan Museum of Art",
+    "museumIds": [
+      "Met",
+      "10154",
+      "07.123"
+    ],
+    "keywords": [
+      "Met",
+      "Oil on canvas"
+    ],
+    "description": "A lakeside camp sits beneath the pale crest of the Rocky Mountains.",
+    "medium": "Oil on canvas",
+    "credit": "Rogers Fund, 1907, 07.123",
+    "href": "https://www.metmuseum.org/art/collection/search/10154",
+    "size": [
+      1680,
+      1006
+    ],
+    "note": "The museum painting sets the opening view. The paths beyond its edges are imagined."
+  },
+  {
+    "id": "andes",
+    "title": "Heart of the Andes",
+    "aliases": [],
+    "artist": "Frederic Edwin Church",
+    "date": "1859",
+    "museum": "The Metropolitan Museum of Art",
+    "museumIds": [
+      "Met",
+      "10481",
+      "09.95"
+    ],
+    "keywords": [
+      "Met",
+      "Oil on canvas"
+    ],
+    "description": "A path, waterfall and wooded valley recede toward snow-bright peaks.",
+    "medium": "Oil on canvas",
+    "credit": "Bequest of Margaret E. Dows, 1909, 09.95",
+    "href": "https://www.metmuseum.org/art/collection/search/10481",
+    "size": [
+      1680,
+      916
+    ],
+    "note": "The museum painting sets the opening view. The paths beyond its edges are imagined."
+  },
+  {
+    "id": "snap-the-whip",
+    "title": "Snap the Whip",
+    "aliases": [],
+    "artist": "Winslow Homer",
+    "date": "1872",
+    "museum": "The Metropolitan Museum of Art",
+    "museumIds": [
+      "Met",
+      "11140",
+      "50.41"
+    ],
+    "keywords": [
+      "Met",
+      "Oil on canvas"
+    ],
+    "description": "A chain of schoolboys pulls across the grass in front of a red schoolhouse.",
+    "medium": "Oil on canvas",
+    "credit": "Gift of Christian A. Zabriskie, 1950, 50.41",
+    "href": "https://www.metmuseum.org/art/collection/search/11140",
+    "size": [
+      1680,
+      1026
+    ],
+    "note": "The museum painting sets the opening view. The paths beyond its edges are imagined."
+  },
+  {
+    "id": "dance-class",
+    "title": "The Dance Class",
+    "aliases": [],
+    "artist": "Edgar Degas",
+    "date": "1874",
+    "museum": "The Metropolitan Museum of Art",
+    "museumIds": [
+      "Met",
+      "438817",
+      "1987.47.1"
+    ],
+    "keywords": [
+      "Met",
+      "Oil on canvas"
+    ],
+    "description": "Dancers gather around their teacher on a broad wooden floor.",
+    "medium": "Oil on canvas",
+    "credit": "Bequest of Mrs. Harry Payne Bingham, 1986, 1987.47.1",
+    "href": "https://www.metmuseum.org/art/collection/search/438817",
+    "size": [
+      1516,
+      1650
+    ],
+    "note": "The museum painting sets the opening view. The paths beyond its edges are imagined."
+  },
+  {
+    "id": "winter-boulevard",
+    "title": "The Boulevard Montmartre on a Winter Morning",
+    "aliases": [],
+    "artist": "Camille Pissarro",
+    "date": "1897",
+    "museum": "The Metropolitan Museum of Art",
+    "museumIds": [
+      "Met",
+      "437310",
+      "60.174"
+    ],
+    "keywords": [
+      "Met",
+      "Oil on canvas"
+    ],
+    "description": "Carriages and bare trees follow the boulevard through a pale winter morning.",
+    "medium": "Oil on canvas",
+    "credit": "Gift of Katrin S. Vietor, in loving memory of Ernest G. Vietor, 1960, 60.174",
+    "href": "https://www.metmuseum.org/art/collection/search/437310",
+    "size": [
+      1680,
+      1354
+    ],
+    "note": "The museum painting sets the opening view. The paths beyond its edges are imagined."
+  },
+  {
+    "id": "campo-angelo",
+    "title": "Campo Sant'Angelo, Venice",
+    "aliases": [],
+    "artist": "Canaletto (Giovanni Antonio Canal)",
+    "date": "1730s",
+    "museum": "The Metropolitan Museum of Art",
+    "museumIds": [
+      "Met",
+      "438103",
+      "2019.141.5"
+    ],
+    "keywords": [
+      "Met",
+      "Oil on canvas"
+    ],
+    "description": "A Venetian campo opens between warm façades and a leaning bell tower.",
+    "medium": "Oil on canvas",
+    "credit": "Bequest of Mrs. Charles Wrightsman, 2019, 2019.141.5",
+    "href": "https://www.metmuseum.org/art/collection/search/438103",
+    "size": [
+      1680,
+      1013
+    ],
+    "note": "The museum painting sets the opening view. The paths beyond its edges are imagined."
+  },
+  {
+    "id": "salisbury",
+    "title": "Salisbury Cathedral from the Bishop's Grounds",
+    "aliases": [],
+    "artist": "John Constable",
+    "date": "ca. 1825",
+    "museum": "The Metropolitan Museum of Art",
+    "museumIds": [
+      "Met",
+      "435922",
+      "50.145.8"
+    ],
+    "keywords": [
+      "Met",
+      "Oil on canvas"
+    ],
+    "description": "A white cathedral spire rises between trees beyond the meadow.",
+    "medium": "Oil on canvas",
+    "credit": "Bequest of Mary Stillman Harkness, 1950, 50.145.8",
+    "href": "https://www.metmuseum.org/art/collection/search/435922",
+    "size": [
+      1680,
+      1319
+    ],
+    "note": "The museum painting sets the opening view. The paths beyond its edges are imagined."
+  },
+  {
+    "id": "lion-repast",
+    "title": "The Repast of the Lion",
+    "aliases": [],
+    "artist": "Henri Rousseau (le Douanier)",
+    "date": "ca. 1907",
+    "museum": "The Metropolitan Museum of Art",
+    "museumIds": [
+      "Met",
+      "438822",
+      "51.112.5"
+    ],
+    "keywords": [
+      "Met",
+      "Oil on canvas"
+    ],
+    "description": "A lion crouches beneath broad leaves in a dense painted jungle.",
+    "medium": "Oil on canvas",
+    "credit": "Bequest of Sam A. Lewisohn, 1951, 51.112.5",
+    "href": "https://www.metmuseum.org/art/collection/search/438822",
+    "size": [
+      1680,
+      1181
+    ],
+    "note": "The museum painting sets the opening view. The paths beyond its edges are imagined."
+  },
+  {
+    "id": "sainte-victoire",
+    "title": "Mont Sainte-Victoire and the Viaduct of the Arc River Valley",
+    "aliases": [],
+    "artist": "Paul Cézanne",
+    "date": "1882–85",
+    "museum": "The Metropolitan Museum of Art",
+    "museumIds": [
+      "Met",
+      "435877",
+      "29.100.64"
+    ],
+    "keywords": [
+      "Met",
+      "Oil on canvas"
+    ],
+    "description": "A patchwork valley and its viaduct lead to the blue mountain.",
+    "medium": "Oil on canvas",
+    "credit": "H. O. Havemeyer Collection, Bequest of Mrs. H. O. Havemeyer, 1929, 29.100.64",
+    "href": "https://www.metmuseum.org/art/collection/search/435877",
+    "size": [
+      1680,
+      1346
+    ],
+    "note": "The museum painting sets the opening view. The paths beyond its edges are imagined."
+  },
+  {
+    "id": "dutch-arbor",
+    "title": "A Woman and Two Men in an Arbor",
+    "aliases": [],
+    "artist": "Pieter de Hooch",
+    "date": "ca. 1657–58",
+    "museum": "The Metropolitan Museum of Art",
+    "museumIds": [
+      "Met",
+      "436679",
+      "1976.100.25"
+    ],
+    "keywords": [
+      "Met",
+      "Oil on wood"
+    ],
+    "description": "Three people pause at a table under a vine-covered arbor.",
+    "medium": "Oil on wood",
+    "credit": "Bequest of Harry G. Sperling, 1971, 1976.100.25",
+    "href": "https://www.metmuseum.org/art/collection/search/436679",
+    "size": [
+      1415,
+      1650
+    ],
+    "note": "The museum painting sets the opening view. The paths beyond its edges are imagined."
+  },
+  {
+    "id": "calves",
+    "title": "Weaning the Calves",
+    "aliases": [],
+    "artist": "Rosa Bonheur",
+    "date": "1879",
+    "museum": "The Metropolitan Museum of Art",
+    "museumIds": [
+      "Met",
+      "435703",
+      "87.15.109"
+    ],
+    "keywords": [
+      "Met",
+      "Oil on canvas"
+    ],
+    "description": "Cattle gather beside a low fence in an open green pasture.",
+    "medium": "Oil on canvas",
+    "credit": "Catharine Lorillard Wolfe Collection, Bequest of Catharine Lorillard Wolfe, 1887, 87.15.109",
+    "href": "https://www.metmuseum.org/art/collection/search/435703",
+    "size": [
+      1680,
+      1350
+    ],
+    "note": "The museum painting sets the opening view. The paths beyond its edges are imagined."
+  },
+  {
+    "id": "seashore",
+    "title": "By the Seashore",
+    "aliases": [],
+    "artist": "Auguste Renoir",
+    "date": "1883",
+    "museum": "The Metropolitan Museum of Art",
+    "museumIds": [
+      "Met",
+      "437430",
+      "29.100.125"
+    ],
+    "keywords": [
+      "Met",
+      "Oil on canvas"
+    ],
+    "description": "A seated woman in a straw hat looks past the viewer beside the sea.",
+    "medium": "Oil on canvas",
+    "credit": "H. O. Havemeyer Collection, Bequest of Mrs. H. O. Havemeyer, 1929, 29.100.125",
+    "href": "https://www.metmuseum.org/art/collection/search/437430",
+    "size": [
+      1305,
+      1650
+    ],
+    "note": "The museum painting sets the opening view. The paths beyond its edges are imagined."
+  },
+  {
+    "id": "knitting",
+    "title": "Young Woman Knitting",
+    "aliases": [],
+    "artist": "Berthe Morisot",
+    "date": "ca. 1883",
+    "museum": "The Metropolitan Museum of Art",
+    "museumIds": [
+      "Met",
+      "437159",
+      "67.187.89"
+    ],
+    "keywords": [
+      "Met",
+      "Oil on canvas"
+    ],
+    "description": "A woman in a garden bends over her knitting in the green light.",
+    "medium": "Oil on canvas",
+    "credit": "Bequest of Miss Adelaide Milton de Groot (1876-1967), 1967, 67.187.89",
+    "href": "https://www.metmuseum.org/art/collection/search/437159",
+    "size": [
+      1680,
+      1394
+    ],
+    "note": "The museum painting sets the opening view. The paths beyond its edges are imagined."
+  },
+  {
+    "id": "childs-bath",
+    "title": "The Child's Bath",
+    "aliases": [],
+    "artist": "Mary Cassatt",
+    "date": "1893",
+    "museum": "The Art Institute of Chicago",
+    "museumIds": [
+      "AIC",
+      "111442",
+      "1910.2"
+    ],
+    "keywords": [
+      "AIC",
+      "Oil on canvas"
+    ],
+    "description": "A striped dress, an earthenware pitcher and a shallow basin fill the patterned room.",
+    "medium": "Oil on canvas",
+    "credit": "Robert A. Waller Fund, 1910.2",
+    "href": "https://www.artic.edu/artworks/111442",
+    "size": [
+      1088,
+      1650
+    ],
+    "note": "The museum painting sets the opening view. The paths beyond its edges are imagined."
+  },
+  {
+    "id": "villeneuve-bridge",
+    "title": "The Bridge at Villeneuve-la-Garenne",
+    "aliases": [],
+    "artist": "Alfred Sisley",
+    "date": "1872",
+    "museum": "The Metropolitan Museum of Art",
+    "museumIds": [
+      "Met",
+      "437680",
+      "64.287"
+    ],
+    "keywords": [
+      "Met",
+      "Oil on canvas"
+    ],
+    "description": "A stone-and-iron bridge meets the riverbank at Villeneuve-la-Garenne.",
+    "medium": "Oil on canvas",
+    "credit": "Gift of Mr. and Mrs. Henry Ittleson Jr., 1964, 64.287",
+    "href": "https://www.metmuseum.org/art/collection/search/437680",
+    "size": [
+      1680,
+      1271
+    ],
+    "note": "The museum painting sets the opening view. The paths beyond its edges are imagined."
+  }
+]

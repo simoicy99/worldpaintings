@@ -1,5 +1,6 @@
 /**
- * Input for walking: keyboard, press-and-drag look, and a touch joystick.
+ * Input for walking: keyboard, press-and-drag look, a touch joystick and a
+ * touch Jump button.
  *
  * The controls only collect intent; the viewer integrates it each frame.
  * Mouse/touch drag uses the "grab the scene" convention of panorama viewers:
@@ -16,6 +17,10 @@ export const TOUCH_LOOK_RADIANS_PER_PX = Math.PI / 500;
 export const KEY_TURN_RADIANS_PER_S = Math.PI / 2;
 /** Page Up / Page Down looking: 60° per second. */
 export const KEY_PITCH_RADIANS_PER_S = Math.PI / 3;
+/** Jump: peak height of the eye above its walking height, metres. */
+export const JUMP_APEX_METRES = 0.6;
+/** Jump gravity, m/s² (stronger than 9.81 for a brisk hop: about 0.53 s in the air). */
+export const JUMP_GRAVITY = 17;
 /** Joystick travel radius as a fraction of its base radius, and dead zone. */
 const JOYSTICK_TRAVEL = 0.62;
 const JOYSTICK_DEAD_ZONE = 0.12;
@@ -49,9 +54,20 @@ export interface ControlsOptions {
   lookSurface: HTMLElement;
   /** Touch joystick base with a `.joystick-knob` child, if present. */
   joystick: HTMLElement | null;
+  /** On-screen Jump button, if present. */
+  jumpButton?: HTMLElement | null;
   onReset(): void;
   /** Called on the first touch so the page can reveal touch affordances. */
   onTouchSeen?(): void;
+}
+
+/**
+ * Elements where Space has its own meaning (press a button, follow a link,
+ * toggle a control). Space jumps only when focus is on the scene or the page.
+ */
+function isSpaceControl(target: EventTarget | null): boolean {
+  if (!(target instanceof Element)) return false;
+  return target.closest('button, a[href], input, select, textarea, summary, [contenteditable], [role="button"], [role="link"], [role="checkbox"], [role="switch"], [role="slider"], [role="tab"], [role="menuitem"], [role="option"]') !== null;
 }
 
 function isTextEntry(target: EventTarget | null): boolean {
@@ -71,6 +87,11 @@ export class Controls {
   private lookPointer: { id: number; x: number; y: number; rate: number } | null = null;
   private joystickPointer: number | null = null;
   private joystickVector = { strafe: 0, forward: 0 };
+  /** One-shot jump press, consumed by the next frame whether or not it can be used. */
+  private jumpPressed = false;
+  /** Space is down: its auto-repeat and a held key never press again. */
+  private spaceHeld = false;
+  private jumpPointer: number | null = null;
   private readonly abort = new AbortController();
   private enabled = true;
 
@@ -97,6 +118,20 @@ export class Controls {
       for (const type of ['pointerup', 'pointercancel', 'lostpointercapture'] as const) {
         stick.addEventListener(type, (e) => this.onStickUp(e), { signal });
       }
+    }
+
+    const jump = options.jumpButton;
+    if (jump) {
+      // Pointer down, not click: a finger can press it while others hold the pad
+      // and drag the view, and it answers at once rather than on release.
+      jump.addEventListener('pointerdown', (e) => this.onJumpDown(e), { signal });
+      for (const type of ['pointerup', 'pointercancel', 'lostpointercapture'] as const) {
+        jump.addEventListener(type, (e) => this.onJumpUp(e), { signal });
+      }
+      // Keyboard and assistive activation arrive as a click with no pointer (detail 0).
+      jump.addEventListener('click', (e) => {
+        if (e.detail === 0 && this.enabled) this.jumpPressed = true;
+      }, { signal });
     }
   }
 
@@ -141,12 +176,29 @@ export class Controls {
     return look;
   }
 
+  /**
+   * True once per press of Space or Jump, then false until the next press.
+   * The viewer decides whether the press can be used (only on the ground); an
+   * unusable press is dropped, never stored for later, so it cannot bunny hop.
+   */
+  consumeJump(): boolean {
+    const pressed = this.jumpPressed;
+    this.jumpPressed = false;
+    return pressed;
+  }
+
   isActive(): boolean {
-    return this.keys.size > 0 || this.lookPointer !== null || this.joystickPointer !== null;
+    return this.keys.size > 0 || this.lookPointer !== null || this.joystickPointer !== null || this.jumpPointer !== null;
   }
 
   releaseAll(): void {
     this.keys.clear();
+    this.jumpPressed = false;
+    this.spaceHeld = false;
+    const jump = this.options.jumpButton;
+    if (this.jumpPointer !== null && jump) this.releaseCapture(jump, this.jumpPointer);
+    this.jumpPointer = null;
+    jump?.classList.remove('is-active');
     this.lookYaw = 0;
     this.lookPitch = 0;
     if (this.lookPointer) this.releaseCapture(this.options.lookSurface, this.lookPointer.id);
@@ -185,7 +237,10 @@ export class Controls {
   private onKeyDown(e: KeyboardEvent): void {
     if (e.key === 'Meta' || e.metaKey || e.ctrlKey || e.altKey) {
       // macOS drops keyup for keys held with Cmd; never let a key stick.
-      if (e.key === 'Meta') this.keys.clear();
+      if (e.key === 'Meta') {
+        this.keys.clear();
+        this.spaceHeld = false;
+      }
       return;
     }
     if (this.ignoreKeyEvent(e)) return;
@@ -193,6 +248,15 @@ export class Controls {
     if (code === 'KeyR') {
       if (!e.repeat) this.options.onReset();
       e.preventDefault();
+      return;
+    }
+    if (code === 'Space') {
+      // A focused button, link or control keeps Space for itself.
+      if (isSpaceControl(e.target)) return;
+      e.preventDefault();
+      if (e.repeat || this.spaceHeld) return;
+      this.spaceHeld = true;
+      this.jumpPressed = true;
       return;
     }
     if (code in MOVE_KEYS || code in TURN_KEYS) {
@@ -203,6 +267,28 @@ export class Controls {
 
   private onKeyUp(e: KeyboardEvent): void {
     this.keys.delete(e.code);
+    if (e.code === 'Space') this.spaceHeld = false;
+  }
+
+  private onJumpDown(e: PointerEvent): void {
+    if (e.pointerType === 'touch') this.options.onTouchSeen?.();
+    const jump = this.options.jumpButton;
+    if (!this.enabled || !jump || this.jumpPointer !== null) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    // Keep focus (and the keyboard) on the scene; no text selection or callout.
+    e.preventDefault();
+    this.jumpPointer = e.pointerId;
+    jump.setPointerCapture(e.pointerId);
+    jump.classList.add('is-active');
+    this.jumpPressed = true;
+  }
+
+  private onJumpUp(e: PointerEvent): void {
+    const jump = this.options.jumpButton;
+    if (this.jumpPointer !== e.pointerId || !jump) return;
+    this.releaseCapture(jump, e.pointerId);
+    this.jumpPointer = null;
+    jump.classList.remove('is-active');
   }
 
   private onLookDown(e: PointerEvent): void {

@@ -1,5 +1,5 @@
 import './styles.css';
-import { artPath, catalog, external, isWorldId, matches, worldEntry, worlds, type ExternalEntry, type WorldEntry, type WorldId } from './catalog';
+import { artistIndex, artPath, external, matches, parseWorldId, worldEntry, worlds, type CatalogEntry, type ExternalEntry, type WorldEntry, type WorldId } from './catalog';
 import type { Viewer, ViewerStatus } from './viewer';
 import { hasScene, loadWorldFactory, MissingSceneError } from './world';
 
@@ -69,13 +69,17 @@ function historyState(): HistoryState {
 }
 
 /**
- * Gallery at the root. ?world=<id> opens a world. The legacy #paris link and
+ * Gallery at the root. ?world=<id> opens a world (or, for a work whose world
+ * is not built, its original full window). The legacy #paris link and
  * ?review=1 without a world both open Paris.
  */
 function readRoute(): Route {
   const search = new URLSearchParams(location.search);
   const world = search.get('world');
-  if (world !== null) return isWorldId(world) ? { kind: 'world', id: world } : { kind: 'gallery' };
+  if (world !== null) {
+    const id = parseWorldId(world);
+    return id ? { kind: 'world', id } : { kind: 'gallery' };
+  }
   if (location.hash === '#paris') return { kind: 'world', id: 'paris' };
   if (search.get('review') === '1') return { kind: 'world', id: 'paris' };
   return { kind: 'gallery' };
@@ -126,24 +130,37 @@ window.addEventListener('popstate', () => render(readRoute()));
 const works = $<HTMLUListElement>('works');
 const elsewhereList = $<HTMLUListElement>('elsewhere-list');
 const search = $<HTMLInputElement>('search');
+const artistSelect = $<HTMLSelectElement>('artist');
 const searchCount = $('search-count');
 const searchEmpty = $('search-empty');
-const cards = new Map<string, HTMLLIElement>();
+/**
+ * What the gallery lists: only works whose scene module is in this build,
+ * plus the credited external reference. Catalogue rows still waiting for their
+ * scene are not shown, counted, searched or offered in the artist list; a
+ * direct ?world=<id> link to one still opens its original with a clear status.
+ */
+const listedWorlds: readonly WorldEntry[] = worlds.filter((w) => hasScene(w.id));
+const listed: readonly CatalogEntry[] = [...listedWorlds, ...external];
+/** Gallery nodes by catalogue entry (world ids and external ids may coincide). */
+const cards = new Map<CatalogEntry, HTMLLIElement>();
+const worldCards = new Map<WorldId, HTMLLIElement>();
+/** Cards drawn above the fold on a typical first screen load eagerly. */
+const EAGER_CARDS = 3;
 
 /**
- * Compact thumbnail first; swapped for the original when the card is drawn
- * larger than the thumbnail can serve sharply, and as a fallback on error.
+ * Compact thumbnail first; swapped for the original only when the card is
+ * drawn so large that the thumbnail would look soft (below 1.25 image pixels
+ * per CSS pixel), and as a fallback when the thumbnail is missing. With up to
+ * dozens of works this keeps the index to thumbnails on phones and most
+ * screens.
  */
 function loadCardImage(img: HTMLImageElement, entry: WorldEntry, frame: HTMLElement): void {
   const original = artPath(entry.id, 'original.jpg');
   let upgraded = false;
   img.addEventListener('load', () => {
-    if (img.naturalWidth && img.naturalHeight) {
-      frame.style.setProperty('--ar', String(img.naturalWidth / img.naturalHeight));
-    }
     if (upgraded) return;
-    const needed = img.clientWidth * Math.min(window.devicePixelRatio || 1, 2);
-    if (img.naturalWidth < needed * 0.85) {
+    const needed = img.clientWidth * Math.min(window.devicePixelRatio || 1, 1.25);
+    if (img.naturalWidth > 0 && img.naturalWidth < needed) {
       upgraded = true;
       const sharp = new Image();
       sharp.src = original;
@@ -164,20 +181,21 @@ function loadCardImage(img: HTMLImageElement, entry: WorldEntry, frame: HTMLElem
 function renderCard(entry: WorldEntry, index: number): HTMLLIElement {
   const item = el('li', `work work-${entry.id}`);
   item.dataset.id = entry.id;
+  // Shared by the row layout (width in proportion) and the image box.
+  item.style.setProperty('--ar', String(entry.size[0] / entry.size[1]));
   const link = el('a', 'work-link');
   link.href = urlFor({ kind: 'world', id: entry.id });
   link.setAttribute('aria-labelledby', `work-title-${entry.id} work-by-${entry.id}`);
-  link.setAttribute('aria-describedby', `work-desc-${entry.id}`);
+  const described = [`work-desc-${entry.id}`];
 
   const frame = el('span', 'work-frame');
-  frame.style.setProperty('--ar', String(entry.size[0] / entry.size[1]));
   const img = el('img');
   img.alt = '';
   img.width = entry.size[0];
   img.height = entry.size[1];
   img.decoding = 'async';
-  img.loading = index < 2 ? 'eager' : 'lazy';
-  if (index === 0) img.fetchPriority = 'high';
+  img.loading = index < EAGER_CARDS ? 'eager' : 'lazy';
+  if (index < 2) img.fetchPriority = 'high';
   frame.append(img);
   const missing = el('span', 'work-frame-missing', entry.title);
   missing.setAttribute('aria-hidden', 'true');
@@ -191,11 +209,8 @@ function renderCard(entry: WorldEntry, index: number): HTMLLIElement {
   by.id = `work-by-${entry.id}`;
   const desc = el('span', 'work-desc', entry.description);
   desc.id = `work-desc-${entry.id}`;
-  const museum = el('span', 'work-museum', entry.museum);
-  caption.append(title, by, desc, museum);
-  if (!hasScene(entry.id)) {
-    caption.append(el('span', 'work-note', 'The world is not in this build yet; the original opens full screen.'));
-  }
+  caption.append(title, by, desc);
+  link.setAttribute('aria-describedby', described.join(' '));
   link.append(frame, caption);
 
   link.addEventListener('click', (e) => {
@@ -226,48 +241,73 @@ function renderExternal(entry: ExternalEntry): HTMLLIElement {
   return item;
 }
 
-worlds.forEach((entry, i) => {
+listedWorlds.forEach((entry, i) => {
   const card = renderCard(entry, i);
-  cards.set(entry.id, card);
+  cards.set(entry, card);
+  worldCards.set(entry.id, card);
   works.append(card);
 });
 for (const entry of external) {
   const item = renderExternal(entry);
-  cards.set(entry.id, item);
+  cards.set(entry, item);
   elsewhereList.append(item);
 }
+$('elsewhere').hidden = external.length === 0;
 
-function applySearch(): void {
+// Derived, never hand-counted: the collection line and the artist list.
+{
+  const total = listedWorlds.length;
+  $('collection-count').textContent = `${total} ${total === 1 ? 'world' : 'worlds'} to walk into`;
+
+  const artists = artistIndex(listed);
+  for (const { artist, count } of artists) {
+    const option = el('option', undefined, count > 1 ? `${artist} (${count})` : artist);
+    option.value = artist;
+    artistSelect.append(option);
+  }
+  $('artist-field').hidden = artists.length < 2;
+}
+
+function applyFilters(): void {
   const query = search.value.trim();
+  const artist = artistSelect.value;
   let shown = 0;
   let shownElsewhere = 0;
-  for (const entry of catalog) {
-    const ok = matches(entry, query);
-    const node = cards.get(entry.id);
+  for (const entry of listed) {
+    const ok = (artist === '' || entry.artist === artist) && matches(entry, query);
+    const node = cards.get(entry);
     if (node) node.hidden = !ok;
     if (ok) {
       shown += 1;
       if (entry.kind === 'external') shownElsewhere += 1;
     }
   }
+  const filtered = query !== '' || artist !== '';
   works.hidden = shown - shownElsewhere === 0;
   $('elsewhere').hidden = shownElsewhere === 0;
   searchEmpty.hidden = shown > 0;
-  $('search-query').textContent = query;
-  searchCount.textContent = query === '' ? '' : shown === 0 ? 'No matches' : `${shown} of ${catalog.length}`;
+  const parts = [query !== '' ? `“${query}”` : '', artist !== '' ? `by ${artist}` : ''].filter(Boolean);
+  $('search-empty-text').textContent = `Nothing in the collection matches ${parts.join(' ')}.`;
+  searchCount.textContent = !filtered ? '' : shown === 0 ? 'No matches' : `${shown} of ${listed.length}`;
+}
+
+function clearFilters(): void {
+  search.value = '';
+  artistSelect.value = '';
+  applyFilters();
 }
 
 $('finder').addEventListener('submit', (e) => e.preventDefault());
-search.addEventListener('input', applySearch);
+search.addEventListener('input', applyFilters);
+artistSelect.addEventListener('change', applyFilters);
 search.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && search.value !== '') {
     search.value = '';
-    applySearch();
+    applyFilters();
   }
 });
 $('search-clear').addEventListener('click', () => {
-  search.value = '';
-  applySearch();
+  clearFilters();
   search.focus();
 });
 
@@ -286,7 +326,7 @@ function showGallery(): void {
   poster.removeAttribute('src');
   // Restore the reading position, then return focus to the painting just left.
   const y = historyState().scrollY ?? 0;
-  const link = lastWorld ? cards.get(lastWorld)?.querySelector<HTMLAnchorElement>('a') : null;
+  const link = lastWorld ? worldCards.get(lastWorld)?.querySelector<HTMLAnchorElement>('a') : null;
   link?.focus({ preventScroll: true });
   window.scrollTo(0, y);
 }
@@ -306,6 +346,7 @@ function ensureViewer(): Promise<Viewer> {
     const created = new ViewerClass({
       view: stageView,
       joystick: reviewMode && !forceJoystick ? null : $('joystick'),
+      jumpButton: reviewMode && !forceJoystick ? null : $('jump'),
       pixelRatioCap: PIXEL_RATIO_CAP,
       onStatus: showStatus,
       onTouchSeen: () => root.classList.add('has-touch'),
@@ -336,7 +377,7 @@ function showStatus(status: ViewerStatus, error?: unknown): void {
   if (status === 'error') {
     const missing = error instanceof MissingSceneError;
     statusText.textContent = missing
-      ? 'This world is not part of this build yet. The original is here to look at.'
+      ? 'This world is not open yet. Its original is here to look at.'
       : 'The world could not be opened.';
     retryButton.hidden = missing;
   }
@@ -380,6 +421,7 @@ function fillCredits(entry: WorldEntry): void {
   const box = $('original-credits');
   const line = el('p', 'credit-work');
   line.append(el('cite', undefined, entry.title), `, ${entry.artist}, ${entry.date}. ${entry.medium}.`);
+  const about = el('p', 'credit-about', entry.description);
 
   const held = el('p', 'credit-museum');
   const museumLink = el('a', undefined, entry.museum);
@@ -389,7 +431,7 @@ function fillCredits(entry: WorldEntry): void {
   museumLink.append(newTabHint());
   held.append(museumLink, `, ${entry.credit}. Public domain.`);
 
-  const parts: HTMLElement[] = [line, held];
+  const parts: HTMLElement[] = [line, about, held];
   const more: Array<{ label: string; href: string; detail?: string; external: boolean }> = (entry.links ?? []).map((l) => ({ ...l, external: true }));
   if (entry.sheet) more.push({ label: 'The full museum sheet', href: `${import.meta.env.BASE_URL}${entry.sheet}`, detail: 'uncropped', external: false });
   if (more.length > 0) {
@@ -609,13 +651,14 @@ compareDialog.addEventListener('close', () => compareWorld.replaceChildren());
 {
   const route = readRoute();
   const canonical = urlFor(route);
-  // Normalise legacy and unknown links (#paris, ?world=unknown) in place.
-  if (location.hash === '#paris' || (route.kind === 'gallery' && params.has('world'))) {
+  // Normalise legacy and unknown links (#paris, ?world=unknown, ?world=Paris) in place.
+  const loose = route.kind === 'world' && params.has('world') && params.get('world') !== route.id;
+  if (location.hash === '#paris' || loose || (route.kind === 'gallery' && params.has('world'))) {
     history.replaceState({ ...(route.kind === 'world' ? { world: route.id } : {}) } satisfies HistoryState, '', canonical);
   } else {
     history.replaceState({ ...historyState(), ...(route.kind === 'world' ? { world: route.id } : {}) }, '');
   }
-  applySearch();
+  applyFilters();
   render(route);
 }
 

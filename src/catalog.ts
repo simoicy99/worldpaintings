@@ -1,12 +1,20 @@
 /**
- * The collection: five walkable worlds made here and one credited external
- * benchmark. This module has no WebGL or three.js dependency so the gallery
- * stays light; scenes are loaded on demand by src/world.ts.
+ * The collection: the worlds made here, the works supplied as data in
+ * src/catalog-additions.json, and one credited external benchmark. This module
+ * has no WebGL or three.js dependency so the gallery stays light; scenes are
+ * loaded on demand by src/world.ts.
  */
+import additionsJson from './catalog-additions.json';
 
-/** Gallery order: two landscapes and a portrait first, so the opening row reads at a glance. */
-export const WORLD_IDS = ['paris', 'bedroom', 'vermeer', 'hiroshige', 'giverny'] as const;
-export type WorldId = (typeof WORLD_IDS)[number];
+/** Worlds authored in this repo, in gallery order: two landscapes and a portrait first. */
+export const CORE_WORLD_IDS = ['paris', 'bedroom', 'vermeer', 'hiroshige', 'giverny'] as const;
+export type CoreWorldId = (typeof CORE_WORLD_IDS)[number];
+
+declare const addedWorldBrand: unique symbol;
+/** An id from src/catalog-additions.json, only obtainable through validation (`isWorldId`). */
+export type AddedWorldId = string & { readonly [addedWorldBrand]: true };
+/** Any work in the gallery: a core world or a validated addition. */
+export type WorldId = CoreWorldId | AddedWorldId;
 
 export interface SourceLink {
   label: string;
@@ -61,7 +69,7 @@ export type CatalogEntry = WorldEntry | ExternalEntry;
 
 const BEYOND = 'Inside the frame the world follows the painting. What lies beyond the frame is imagined.';
 
-export const worlds: WorldEntry[] = [
+const coreWorlds: Array<WorldEntry & { id: CoreWorldId }> = [
   {
     kind: 'world',
     id: 'paris',
@@ -169,16 +177,121 @@ export const external: ExternalEntry[] = [
   },
 ];
 
-export const catalog: CatalogEntry[] = [...worlds, ...external];
+// ---------------------------------------------------------------- additions
+
+/** Lower-case slug, also the folder name under public/art/. */
+const ID_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+function isString(value: unknown): value is string {
+  return typeof value === 'string' && value.trim() !== '';
+}
+
+function isStringList(value: unknown): value is string[] {
+  return Array.isArray(value) && value.every((item) => typeof item === 'string');
+}
+
+/**
+ * Validates one row of src/catalog-additions.json. The file is supplied as
+ * data ({id, title, aliases, artist, date, museum, museumIds, keywords,
+ * description, medium, credit, href, size, note}[]), so nothing about it is
+ * trusted at type level: a malformed row is reported and left out rather than
+ * breaking the gallery.
+ */
+function parseAddition(row: unknown, index: number, taken: Set<string>): WorldEntry | null {
+  const problems: string[] = [];
+  const r = (row && typeof row === 'object' ? row : {}) as Record<string, unknown>;
+  const id = r.id;
+  if (!isString(id) || !ID_PATTERN.test(id)) problems.push('id must be a lower-case slug');
+  else if (taken.has(id)) problems.push(`id "${id}" is already in the catalogue`);
+  for (const key of ['title', 'artist', 'date', 'museum', 'description', 'medium', 'credit'] as const) {
+    if (!isString(r[key])) problems.push(`${key} must be a non-empty string`);
+  }
+  for (const key of ['aliases', 'museumIds', 'keywords'] as const) {
+    if (r[key] !== undefined && !isStringList(r[key])) problems.push(`${key} must be a list of strings`);
+  }
+  if (!isString(r.href) || !/^https:\/\//.test(r.href)) problems.push('href must be an https museum link');
+  const size = r.size;
+  const sizeOk = Array.isArray(size) && size.length === 2 && size.every((n) => Number.isInteger(n) && (n as number) > 0);
+  if (!sizeOk) problems.push('size must be [width, height] in pixels');
+  if (r.note !== undefined && !isString(r.note)) problems.push('note must be a string');
+  if (problems.length > 0) {
+    console.error(`src/catalog-additions.json row ${index} (${String(r.id)}) left out: ${problems.join('; ')}.`);
+    return null;
+  }
+  const list = (value: unknown): string[] => (isStringList(value) ? value : []);
+  return {
+    kind: 'world',
+    id: id as AddedWorldId,
+    title: r.title as string,
+    aliases: list(r.aliases),
+    artist: r.artist as string,
+    date: r.date as string,
+    museum: r.museum as string,
+    museumIds: list(r.museumIds),
+    keywords: list(r.keywords),
+    description: r.description as string,
+    medium: r.medium as string,
+    credit: r.credit as string,
+    href: r.href as string,
+    size: [...(size as [number, number])],
+    note: isString(r.note) ? r.note : BEYOND,
+  };
+}
+
+function parseAdditions(data: unknown): WorldEntry[] {
+  if (!Array.isArray(data)) {
+    console.error('src/catalog-additions.json must be an array; no additions loaded.');
+    return [];
+  }
+  const taken = new Set<string>(CORE_WORLD_IDS);
+  const out: WorldEntry[] = [];
+  data.forEach((row, i) => {
+    const entry = parseAddition(row, i, taken);
+    if (entry) {
+      taken.add(entry.id);
+      out.push(entry);
+    }
+  });
+  return out;
+}
+
+// ---------------------------------------------------------------- the catalogue
+
+/** Every work in gallery order: the core worlds, then the additions in file order. */
+export const worlds: readonly WorldEntry[] = [...coreWorlds, ...parseAdditions(additionsJson as unknown)];
+export const WORLD_IDS: readonly WorldId[] = worlds.map((w) => w.id);
+const byId = new Map<string, WorldEntry>(worlds.map((w) => [w.id, w]));
+
+export const catalog: readonly CatalogEntry[] = [...worlds, ...external];
 
 export function isWorldId(value: string | null): value is WorldId {
-  return value !== null && (WORLD_IDS as readonly string[]).includes(value);
+  return value !== null && byId.has(value);
+}
+
+/**
+ * Reads a ?world= value: exact ids, plus the same id in another case or with
+ * stray whitespace (old hand-typed links). Unknown values give null.
+ */
+export function parseWorldId(value: string | null): WorldId | null {
+  if (value === null) return null;
+  if (isWorldId(value)) return value;
+  const tidy = value.trim().toLowerCase();
+  return isWorldId(tidy) ? tidy : null;
 }
 
 export function worldEntry(id: WorldId): WorldEntry {
-  const entry = worlds.find((w) => w.id === id);
+  const entry = byId.get(id);
   if (!entry) throw new Error(`No catalog entry for world "${id}".`);
   return entry;
+}
+
+/** Distinct artists across the catalogue, alphabetical, with how many works each has. */
+export function artistIndex(entries: readonly CatalogEntry[] = catalog): Array<{ artist: string; count: number }> {
+  const counts = new Map<string, number>();
+  for (const entry of entries) counts.set(entry.artist, (counts.get(entry.artist) ?? 0) + 1);
+  return [...counts]
+    .map(([artist, count]) => ({ artist, count }))
+    .sort((a, b) => fold(a.artist).localeCompare(fold(b.artist)));
 }
 
 /** Public-root-relative asset paths for a world. */
@@ -207,6 +320,6 @@ export function matches(entry: CatalogEntry, query: string): boolean {
   return words.every((word) => text.includes(word));
 }
 
-export function searchCatalog(query: string, entries: CatalogEntry[] = catalog): CatalogEntry[] {
+export function searchCatalog(query: string, entries: readonly CatalogEntry[] = catalog): CatalogEntry[] {
   return entries.filter((entry) => matches(entry, query));
 }

@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { Controls, KEY_PITCH_RADIANS_PER_S, KEY_TURN_RADIANS_PER_S, WALK_SPEED } from './controls';
+import { Controls, JUMP_APEX_METRES, JUMP_GRAVITY, KEY_PITCH_RADIANS_PER_S, KEY_TURN_RADIANS_PER_S, WALK_SPEED } from './controls';
 import { FrameTimer, disposeSceneGraph, summariseScene, type FrameSummary, type SceneSummary } from './diagnostics';
 import { assertWalkableWorld, type WalkableWorld, type WorldFactory } from './world';
 
@@ -9,6 +9,8 @@ export interface ViewerOptions {
   /** Element whose size the canvas fills; receives drag look and focus. */
   view: HTMLElement;
   joystick: HTMLElement | null;
+  /** On-screen Jump button (touch), if present. */
+  jumpButton?: HTMLElement | null;
   /** Maximum device pixel ratio. */
   pixelRatioCap: number;
   onStatus(status: ViewerStatus, error?: unknown): void;
@@ -23,6 +25,22 @@ const MAX_FRAME_SECONDS = 0.1;
 const MAX_STEP_METRES = 0.05;
 /** How quickly eye height follows kerbs and steps (per second). */
 const GROUND_FOLLOW_RATE = 14;
+/** Take-off speed that peaks at JUMP_APEX_METRES under JUMP_GRAVITY (v² = 2gh). */
+const JUMP_SPEED = Math.sqrt(2 * JUMP_GRAVITY * JUMP_APEX_METRES);
+/** Gap the eye keeps below anything overhead (beams, ceilings), well clear of the 5 cm near plane. */
+const HEAD_CLEARANCE = 0.3;
+/** Less headroom than this and a jump press does nothing. */
+const MIN_JUMP_METRES = 0.08;
+/** While airborne, overhead is checked again after this much horizontal travel. */
+const HEADROOM_RECHECK_METRES = 0.1;
+/** Meshes above this many triangles (terrain, merged blocks) are not probed for headroom. */
+const HEADROOM_TRIANGLE_CAP = 40_000;
+const UP = new THREE.Vector3(0, 1, 0);
+
+interface OverheadCandidate {
+  mesh: THREE.Mesh;
+  box: THREE.Box3;
+}
 
 export interface LandmarkReading {
   name: string;
@@ -47,6 +65,12 @@ export interface ViewerReading {
   fov: number;
   eyeHeight: number | null;
   ground: { y: number | null; canStand: boolean } | null;
+  /**
+   * The jump, read-only. `position` above includes `offset`; the walking eye
+   * height (`eyeHeight`) never changes. `headroom` is the last overhead probe
+   * (metres the eye may rise, null if nothing was probed since load).
+   */
+  jump: { grounded: boolean; offset: number; velocity: number; apex: number; jumps: number; headroom: number | null };
   start: WalkableWorld['start'] | null;
   canvas: { cssWidth: number; cssHeight: number; pixelWidth: number; pixelHeight: number; pixelRatio: number; aspect: number };
   landmarks: LandmarkReading[];
@@ -85,6 +109,19 @@ export class Viewer {
   private eyeHeight = 1.6;
   private warnedSceneError = false;
 
+  /** Height of the eye above its walking height, metres (0 on the ground). */
+  private jumpOffset = 0;
+  /** Vertical speed of the jump, m/s (positive up). */
+  private jumpVelocity = 0;
+  private airborne = false;
+  /** Highest offset allowed by what is overhead for this jump. */
+  private jumpCeiling = Infinity;
+  private jumps = 0;
+  private lastHeadroom: number | null = null;
+  private readonly probeAt = new THREE.Vector2();
+  private overhead: OverheadCandidate[] = [];
+  private readonly raycaster = new THREE.Raycaster();
+
   private frameHandle = 0;
   private lastFrame: number | null = null;
   private running = false;
@@ -120,6 +157,7 @@ export class Viewer {
     this.controls = new Controls({
       lookSurface: options.view,
       joystick: options.joystick,
+      jumpButton: options.jumpButton ?? null,
       onReset: () => this.reset(),
       ...(options.onTouchSeen ? { onTouchSeen: options.onTouchSeen } : {}),
     });
@@ -170,13 +208,18 @@ export class Viewer {
       this.world = world;
       this.eyeHeight = y - ground;
       this.warnedSceneError = false;
+      this.jumps = 0;
+      this.lastHeadroom = null;
       this.reset();
       // Compile shaders before revealing so the first movement does not stutter.
       await this.renderer.compileAsync(scene, this.camera);
       if (stale()) return; // unloadWorld() already released this scene
       this.sceneSummary = summariseScene(scene);
+      this.overhead = collectOverhead(scene);
       this.loadMs = performance.now() - this.loadStarted;
       this.timer.reset();
+      // A press made while the world was opening is not saved for later.
+      this.controls.consumeJump();
       this.setStatus('ready');
     } catch (error) {
       if (stale()) return;
@@ -204,8 +247,10 @@ export class Viewer {
     this.setStatus('idle');
   }
 
-  /** Returns to the exact start crop. */
+  /** Returns to the exact start crop, on the ground. */
   reset(): void {
+    this.land();
+    this.controls.consumeJump();
     const world = this.world;
     if (!world) return;
     const [x, y, z] = world.start.position;
@@ -235,9 +280,10 @@ export class Viewer {
   captureStartFrame(): HTMLCanvasElement | null {
     const world = this.world;
     if (!world || !this.scene || this.status !== 'ready') return null;
-    const saved = { position: this.position.clone(), yaw: this.yaw, pitch: this.pitch };
+    const saved = { position: this.position.clone(), yaw: this.yaw, pitch: this.pitch, lift: this.jumpOffset };
     const [x, y, z] = world.start.position;
     this.position.set(x, y, z);
+    this.jumpOffset = 0;
     this.yaw = world.start.yaw * DEG;
     this.pitch = world.start.pitch * DEG;
     this.applyCamera();
@@ -254,6 +300,7 @@ export class Viewer {
     this.position.copy(saved.position);
     this.yaw = saved.yaw;
     this.pitch = saved.pitch;
+    this.jumpOffset = saved.lift;
     this.applyCamera();
     this.renderNow();
     return out;
@@ -271,12 +318,20 @@ export class Viewer {
     return {
       status: this.status,
       error: this.error === null ? null : message(this.error),
-      position: [round(this.position.x), round(this.position.y), round(this.position.z)],
+      position: [round(this.position.x), round(this.position.y + this.jumpOffset), round(this.position.z)],
       yaw: round(this.yaw / DEG, 3),
       pitch: round(this.pitch / DEG, 3),
       fov: round(this.camera.fov, 3),
       eyeHeight: world ? round(this.eyeHeight) : null,
       ground,
+      jump: {
+        grounded: !this.airborne,
+        offset: round(this.jumpOffset),
+        velocity: round(this.jumpVelocity),
+        apex: JUMP_APEX_METRES,
+        jumps: this.jumps,
+        headroom: this.lastHeadroom === null ? null : round(this.lastHeadroom),
+      },
       start: world ? structuredClone(world.start) : null,
       canvas: {
         cssWidth: this.cssWidth,
@@ -319,8 +374,10 @@ export class Viewer {
     this.world = null;
     this.scene = null;
     this.sceneSummary = null;
+    this.overhead = [];
     this.loadMs = null;
     this.error = null;
+    this.land();
     this.controls.releaseAll();
     if (world || scene) {
       try {
@@ -375,6 +432,7 @@ export class Viewer {
     this.camera.fov = fov;
     this.camera.updateProjectionMatrix();
     this.camera.position.copy(this.position);
+    this.camera.position.y += this.jumpOffset;
     this.camera.rotation.set(this.pitch, this.yaw, 0, 'YXZ');
     this.camera.updateMatrixWorld(true);
   }
@@ -469,12 +527,92 @@ export class Viewer {
       }
     }
 
+    // The walking eye keeps following the ground (kerbs, stairs, the bridge
+    // deck) during a jump too; the jump is a separate lift above it, so steps
+    // and landings never pop and the eye height itself never changes.
     const ground = this.safeGround(this.position.x, this.position.z);
     if (ground !== null) {
       const target = ground + this.eyeHeight;
       this.position.y += (target - this.position.y) * (1 - Math.exp(-GROUND_FOLLOW_RATE * dt));
     }
+
+    if (this.controls.consumeJump() && !this.airborne) this.takeOff();
+    if (this.airborne) this.fly(dt);
     this.applyCamera();
+  }
+
+  /** Starts a jump from the ground, lowered if something is overhead. */
+  private takeOff(): void {
+    const headroom = this.headroom();
+    if (headroom < MIN_JUMP_METRES) return;
+    const apex = Math.min(JUMP_APEX_METRES, headroom);
+    this.airborne = true;
+    this.jumpCeiling = headroom;
+    // Same gravity, lower peak: the arc stays smooth instead of bumping the ceiling.
+    this.jumpVelocity = apex >= JUMP_APEX_METRES ? JUMP_SPEED : Math.sqrt(2 * JUMP_GRAVITY * apex);
+    this.jumpOffset = 0;
+    this.jumps += 1;
+  }
+
+  /**
+   * Exact ballistic step (constant gravity integrated in closed form), so the
+   * peak height and air time are the same at any frame rate.
+   */
+  private fly(dt: number): void {
+    let offset = this.jumpOffset + this.jumpVelocity * dt - 0.5 * JUMP_GRAVITY * dt * dt;
+    let velocity = this.jumpVelocity - JUMP_GRAVITY * dt;
+    if (Math.hypot(this.position.x - this.probeAt.x, this.position.z - this.probeAt.y) > HEADROOM_RECHECK_METRES) {
+      this.jumpCeiling = this.headroom();
+    }
+    if (offset > this.jumpCeiling) {
+      offset = Math.max(0, this.jumpCeiling);
+      velocity = Math.min(velocity, 0);
+    }
+    if (offset <= 0 && velocity <= 0) {
+      this.land();
+      return;
+    }
+    this.jumpOffset = offset;
+    this.jumpVelocity = velocity;
+  }
+
+  /** Back on the ground: no lift, no vertical speed. */
+  private land(): void {
+    this.airborne = false;
+    this.jumpOffset = 0;
+    this.jumpVelocity = 0;
+    this.jumpCeiling = Infinity;
+  }
+
+  /**
+   * How far the eye may rise here before it comes within HEAD_CLEARANCE of
+   * something overhead (at most the full apex). One upward ray from the
+   * walking eye, against only the meshes whose bounds cover this spot.
+   */
+  private headroom(): number {
+    const { x, y, z } = this.position;
+    this.probeAt.set(x, z);
+    const reach = JUMP_APEX_METRES + HEAD_CLEARANCE;
+    const meshes: THREE.Mesh[] = [];
+    for (const { mesh, box } of this.overhead) {
+      if (x < box.min.x || x > box.max.x || z < box.min.z || z > box.max.z) continue;
+      if (box.max.y <= y || box.min.y >= y + reach) continue;
+      meshes.push(mesh);
+    }
+    let headroom = JUMP_APEX_METRES;
+    if (meshes.length > 0) {
+      this.raycaster.set(this.position, UP);
+      this.raycaster.near = 0;
+      this.raycaster.far = reach;
+      try {
+        const hit = this.raycaster.intersectObjects(meshes, false)[0];
+        if (hit) headroom = Math.min(headroom, Math.max(0, hit.distance - HEAD_CLEARANCE));
+      } catch (error) {
+        this.warnSceneError(error);
+      }
+    }
+    this.lastHeadroom = headroom;
+    return headroom;
   }
 
   /** Moves if possible, otherwise slides along whichever axis stays walkable. */
@@ -528,4 +666,31 @@ export class Viewer {
     this.timer.record(interval, performance.now() - begin);
     this.frameHandle = requestAnimationFrame((t) => this.frame(t));
   }
+}
+
+function triangles(mesh: THREE.Mesh): number {
+  const geometry = mesh.geometry as THREE.BufferGeometry | undefined;
+  if (!geometry) return 0;
+  const count = geometry.index ? geometry.index.count : geometry.getAttribute('position')?.count ?? 0;
+  const instances = mesh instanceof THREE.InstancedMesh ? mesh.count : 1;
+  return (count / 3) * instances;
+}
+
+/**
+ * Meshes a jump could bump into: visible, solid (rain, mist and glows that do
+ * not write depth are ignored), and small enough to ray-test in a frame.
+ * Scenes are static once built, so world bounds are taken once at load.
+ */
+function collectOverhead(scene: THREE.Scene): OverheadCandidate[] {
+  const out: OverheadCandidate[] = [];
+  scene.updateMatrixWorld(true);
+  scene.traverseVisible((object) => {
+    if (!(object instanceof THREE.Mesh)) return;
+    const materials = Array.isArray(object.material) ? object.material : [object.material];
+    const solid = materials.some((m: THREE.Material) => m.visible && m.depthWrite && !(m.transparent && m.opacity < 0.5));
+    if (!solid || triangles(object) > HEADROOM_TRIANGLE_CAP) return;
+    const box = new THREE.Box3().setFromObject(object);
+    if (!box.isEmpty()) out.push({ mesh: object, box });
+  });
+  return out;
 }

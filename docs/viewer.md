@@ -5,11 +5,12 @@ Three.js + TypeScript + Vite. `npm run dev` · `npm run typecheck` · `npm run b
 | File | Role |
 | --- | --- |
 | `index.html`, `src/styles.css` | gallery markup, world overlay, dialogs; one design (the old single-painting page is gone) |
-| `src/main.ts` | gallery rendering and search, routing and history, world overlay, dialogs |
-| `src/catalog.ts` | metadata for the five worlds and the external benchmark; search |
+| `src/main.ts` | gallery rendering, search and artist filter, routing and history, world overlay, dialogs |
+| `src/catalog.ts` | the catalogue: core worlds, validated rows from `src/catalog-additions.json`, the external benchmark; `WorldId`; search |
+| `src/catalog-additions.json` | museum data for further works, supplied by the coordinator (data only; see Collection) |
 | `src/world.ts` | `WalkableWorld` contract; code-split scene registry |
-| `src/viewer.ts` | renderer, camera, walking, collision, loop, load/unload |
-| `src/controls.ts` | keyboard, drag look, touch joystick (all rates are defined here) |
+| `src/viewer.ts` | renderer, camera, walking, jumping, collision, loop, load/unload |
+| `src/controls.ts` | keyboard, drag look, touch joystick, Jump button (all rates, including the jump, are defined here) |
 | `src/review.ts` | `window.__paintingReview` (only with `?review=1`) |
 | `src/diagnostics.ts` | frame timer, scene summary, GPU cleanup |
 
@@ -18,7 +19,8 @@ Three.js + TypeScript + Vite. `npm run dev` · `npm run typecheck` · `npm run b
 | URL | Shows |
 | --- | --- |
 | `./` | Gallery |
-| `?world=paris` · `vermeer` · `hiroshige` · `bedroom` · `giverny` | That world, full window |
+| `?world=<id>` (any catalogue id: `paris`, `bedroom`, `vermeer`, `hiroshige`, `giverny` and every id in `src/catalog-additions.json`) | That world, full window. A work whose scene is not in the build is not listed in the gallery, but its direct link still opens its original full window with the status *This world is not open yet. Its original is here to look at.* (no Reset/Compare; **View the original** and **Gallery** work) |
+| `?world=Paris` (other case, stray spaces) | That world; the address is rewritten to the exact id |
 | `#paris` (legacy) | Paris; the address is rewritten to `?world=paris` |
 | `?review=1` | Paris in review mode (backwards compatible) |
 | `?review=1&world=<id>` | That world in review mode |
@@ -38,7 +40,7 @@ While a world loads, `#stage-poster` shows the original fitted exactly where the
 
 - Paris: static-path `import('./scenes/paris/index')`, export `createParisWorld`. Type check and build fail if it is missing.
 - Others: `import.meta.glob('./scenes/*/index.ts')`, export `createWorld(scene)`. Each module is its own chunk.
-- `hasScene(id)` is decided at build time. If a module is absent, the gallery card says that the world is not in this build yet and the world route shows the original with that message (`MissingSceneError`, no retry). A module without the expected export fails with a message naming the file and export.
+- `hasScene(id)` is decided at build time. The gallery lists only works with a scene; a direct link to one without shows the original with the status above (`MissingSceneError`, no retry). A module without the expected export fails with a message naming the file and export.
 
 ## Scene contract
 
@@ -46,7 +48,8 @@ While a world loads, `#stage-poster` shows the original fitted exactly where the
 
 - Metres. Yaw 0 looks toward −Z, positive yaw turns left, positive pitch looks up (Three.js camera, Euler `YXZ`). `start.yaw`, `start.pitch` and `start.fov` (vertical) are in degrees.
 - `start.aspect` should equal the width / height of `public/art/<id>/original.jpg`. Compare crops the render to `start.aspect` and shows it in a frame with the original image's proportions.
-- Eye height = `start.position[1] − groundY(start x, z)`, kept constant. The camera eases over changes in `groundY` (rate 14/s). R snaps exactly to the start pose.
+- Eye height = `start.position[1] − groundY(start x, z)`, kept constant. The camera eases over changes in `groundY` (rate 14/s). R snaps exactly to the start pose, on the ground.
+- A jump lifts the camera above that walking height and never changes it (see Jumping). Nothing new is required of a scene: `canStand` still decides every horizontal step, in the air too, so railings and walls hold.
 - The scene owns fog, background, lights and materials. The renderer uses `SRGBColorSpace` output, `NoToneMapping` and `PCFShadowMap` (soft in three r187; use `light.shadow.radius`).
 - `dispose()` is called on unload, then the scene graph is disposed. `canStand`/`groundY` exceptions are caught (logged once) and treated as blocked.
 
@@ -59,8 +62,9 @@ While a world loads, `#stage-poster` shows the original fitted exactly where the
 | Top left | **Gallery** (back; icon only on phones), title plate with artist and date |
 | Top right | **Compare**, **Reset**. Hidden until the world is ready |
 | Bottom right | The original (click to enlarge). **Hide** collapses it to an **Original** button, and the choice is kept for the session |
-| Bottom left | One-line key guide; on touch a short pad hint above the pad |
+| Bottom left | One-line key guide (includes **Space** jump); on touch a short pad hint above the pad |
 | Lower left (touch) | Walk pad |
+| Bottom, left of the original (touch) | **Jump**, a round button level with the pad, shown whenever the pad is |
 
 Original dialog: fit to window or **Actual size** (or click the image at a point to zoom there; mouse drag pans), with the full credit, museum link, extra sources (the Paris study, the Hiroshige full sheet) and the note on what is imagined. Compare dialog: drag across the image or use the slider.
 
@@ -75,17 +79,29 @@ Overlays are `pointer-events: none` except their buttons, so drags anywhere else
 | Touch drag | look | π rad per 500 CSS px |
 | Q / E | turn left / right | 90°/s |
 | Page Up / Page Down | look up / down | 60°/s |
+| Space | jump (only from the ground; one jump per press, held keys and auto-repeat never jump again) | peak 0.6 m, about 0.53 s in the air |
+| Jump button (touch) | jump on finger down, usable as a second or third finger while the pad is held and another finger looks | same |
 | R | reset to the exact start crop | — |
 | Esc | close the open dialog, otherwise return to the gallery | — |
 | Touch pad (lower left) | walk; works together with a second-finger drag look | 2.7 m/s at full deflection, 12% dead zone |
 
-Pitch is clamped to ±89°. Each frame's time step is capped at 0.1 s, and movement is checked in sub-steps of at most 5 cm. A blocked step tries the dominant axis, then the other, so you slide along walls. All keys, drags and the pad are released on window blur, tab hide, ⌘ press and when a dialog opens. Keys are ignored while typing or while a dialog is open. In the gallery, `Controls.setEnabled(false)` hands the keys back to the page, so arrows scroll. Pixel ratio is capped at 2, or 1.5 on coarse-pointer devices.
+Pitch is clamped to ±89°. Each frame's time step is capped at 0.1 s, and movement is checked in sub-steps of at most 5 cm. A blocked step tries the dominant axis, then the other, so you slide along walls. All keys, drags and the pad are released on window blur, tab hide, ⌘ press and when a dialog opens. Keys are ignored while typing or while a dialog is open. Space keeps its own meaning on a focused button, link or form control (it presses **Reset**, **Hide** and so on) and jumps only when focus is on the scene or the page. In the gallery, `Controls.setEnabled(false)` hands the keys back to the page, so arrows and Space scroll.
+
+### Jumping
+
+- `JUMP_APEX_METRES = 0.6` and `JUMP_GRAVITY = 17 m/s²` (`src/controls.ts`); take-off speed is `√(2gh)` ≈ 4.5 m/s. Each frame is integrated in closed form (`offset += v·dt − ½g·dt²`), so the peak and air time do not depend on frame rate (the 0.1 s step cap still applies).
+- The jump is an offset above the walking eye. The walking eye keeps easing over kerbs, stairs and the Hiroshige deck during a jump, so steps and landings never pop, and a landing is exactly `offset = 0`, `velocity = 0`. Eye height, the start crop, Compare (always rendered from the grounded start pose) and the framing are unchanged.
+- A press counts only on the ground. A press in the air is dropped, not saved for landing, and a press made while a world is still opening is discarded at ready.
+- R, leaving a world, opening another and every load return to the ground with no pending press; the jump count restarts per world.
+- Headroom: at take-off, and again after each 10 cm of travel in the air, one upward ray from the walking eye tests the meshes whose bounds cover that spot (visible, depth-writing, under 40 000 triangles; rain lines, mist and terrain-sized meshes are skipped). The eye stays 0.3 m below the first hit: a lower ceiling gives a lower, still smooth arc, and below 8 cm of headroom a press does nothing. In the built rooms the full 0.6 m fits (Arles eye 1.25 m under a ceiling of about 2.2–2.4 m with joists, Delft eye 1.2 m under beams at 2.65 m). Pixel ratio is capped at 2, or 1.5 on coarse-pointer devices.
 
 ## Stable selectors
 
 Kept: `#stage` with `data-status` (`idle | loading | ready | error`), `#stage-view`, `#joystick`, `#open-compare`, `dialog#compare` (and its `[data-close]`), `[data-reset]`, `.has-touch` on `<html>`, `window.__paintingReview`, `#retry`, `dialog#original`.
 
-New: `#gallery`, `#search`, `.work-<id> .work-link` (gallery cards), `#back`, `#source`, `#source-hide`, `#source-show`, `#stage-poster`, `#world-title`.
+New: `#gallery`, `#search`, `#artist` (artist filter), `#collection-count`, `.work-<id> .work-link` (gallery cards), `#back`, `#source`, `#source-hide`, `#source-show`, `#stage-poster`, `#world-title`, `#jump` (touch Jump button, shown with the pad, also with `?review=1&joystick=1`).
+
+Gone from the gallery: `#search-query` (the empty state is now one line, `#search-empty-text`), `.work-museum` and the visible `.work-desc` (the description is screen-reader text on the card and appears in the original's credits).
 
 Removed with the old page: `#expand`, `#collapse`, `#open-collection`, `dialog#collection`, `#collection-search`, `.rail`.
 
@@ -96,7 +112,7 @@ Removed with the old page: `#expand`, `#collapse`, `#open-collection`, `dialog#c
 | Param | Effect |
 | --- | --- |
 | `?review=1` | Hides all world chrome; stage = canvas = exact viewport; installs `window.__paintingReview` for the active world |
-| `?joystick=1` | Always show the touch pad (also in review mode, to drive touch routes while reading the state) |
+| `?joystick=1` | Always show the touch pad and the Jump button (also in review mode, to drive touch routes while reading the state) |
 | `?dpr=N` | Override the pixel ratio cap |
 
 ## `window.__paintingReview` (review mode only)
@@ -117,10 +133,12 @@ The API is installed once the viewer module has loaded, a few milliseconds after
 ```ts
 {
   status, error,                         // error message or null
-  position: [x, y, z],                   // camera (eye) position, metres
+  position: [x, y, z],                   // camera (eye) position, metres (includes any jump)
   yaw, pitch,                            // degrees, convention above
   fov,                                   // vertical fov in use (after fitting)
-  eyeHeight, ground: { y, canStand },    // at the current x, z
+  eyeHeight, ground: { y, canStand },    // at the current x, z; eyeHeight is the walking height, unchanged by jumps
+  jump: { grounded, offset, velocity,    // read-only; position[1] includes offset
+          apex, jumps, headroom },       // apex 0.6; jumps since load; last headroom probe (m) or null
   start,                                 // copy of world.start
   canvas: { cssWidth, cssHeight, pixelWidth, pixelHeight, pixelRatio, aspect },
   landmarks: [{
@@ -141,12 +159,26 @@ The API is installed once the viewer module has loaded, a few milliseconds after
 
 `uv` follows the same convention as `vendor/painting-3d-world/scripts/project-landmarks.py`. At the start pose, `frameUv` maps to painting coordinates whatever the viewport aspect.
 
-Routes must use real input (keyboard, mouse, or touch via CDP `Input.dispatchTouchEvent` on the pad and stage). `setLook` is only for fixed directional captures (front/left/right/back/up/zenith) from one position.
+Routes must use real input (keyboard, mouse, or touch via CDP `Input.dispatchTouchEvent` on the pad, stage and `#jump`). Existing routes press no Space and touch the stage away from the bottom row, so they replay unchanged. The API stays at `version: 1`; `jump` is an added field. `setLook` is only for fixed directional captures (front/left/right/back/up/zenith) from one position.
 
 ## Collection and search
 
-`src/catalog.ts` holds five worlds and one external entry. Each world has a title, aliases, artist, date, museum, object and accession numbers, a medium, a credit line, a museum link, a one-sentence description, the fitted source size, an optional uncropped sheet and further links. `art/<id>/thumb.webp` is used in the gallery, with `art/<id>/original.jpg` as a fallback and as a sharper upgrade when a card is drawn wider than the thumbnail. The original is also used for the world poster, the source card, the enlargement and Compare.
+`src/catalog.ts` holds the five core worlds, then every valid row of `src/catalog-additions.json` in file order, then one external entry. Each work has a title, aliases, artist, date, museum, object and accession numbers, a medium, a credit line, a museum link, a one-sentence description, the fitted source size and a note on what is imagined (core worlds may also have an uncropped sheet and further links).
 
-*The Starry Night* (Vincent van Gogh, 1889, MoMA) is listed under **Elsewhere**. It is credited as a world made and hosted by Rockeymen, and it opens https://painting3d.rockeymen.xyz/starry-night/?lang=en in a new tab. It has no thumbnail.
+**Additions.** `src/catalog-additions.json` is data supplied by the coordinator from official museum metadata: `{id, title, aliases, artist, date, museum, museumIds, keywords, description, medium, credit, href, size, note}[]`. Do not edit its rows here. Each row is validated at load: `id` must be a lower-case slug not already taken, and the strings, string lists, an `https` `href` and an integer `[width, height]` `size` must be present (`aliases`, `museumIds` and `keywords` may be missing and default to empty; a missing `note` gets the standard one). A bad row is left out with a console error naming the row and the problem; the rest of the gallery is unaffected. An empty `[]` is valid. Art for an addition goes in `public/art/<id>/original.jpg` (the fitted image whose pixel size is `size`) and `thumb.webp`.
 
-The search box filters the gallery and Elsewhere as you type. It ignores case and diacritics, and every word must match the title, aliases, artist, date, museum, object or accession number, or keywords. For example, `ohashi`, `hiroshige`, `JP3174`, `1889`, `nga`, `met` and `monet giverny` all work.
+**Ids.** `CoreWorldId` is the literal union of the five core ids. Additions get a branded `AddedWorldId` that only validation can produce, and `WorldId = CoreWorldId | AddedWorldId`. `isWorldId` / `parseWorldId` are the only ways to turn a string into a `WorldId`, so routes, history state and asset paths cannot carry an unknown id.
+
+**Without a scene.** A catalogue row whose `src/scenes/<id>/index.ts` is not in the build is kept as data only: it is not shown, counted, searched or offered in the artist list, and nothing stands in for it. Its direct link still works (see Routes). When its scene module lands, it appears in the gallery with no catalogue change.
+
+## Gallery
+
+The gallery lists the playable worlds (catalogue works with a scene in this build, in catalogue order) and, under **Elsewhere**, the credited external reference. Counts, the artist list, search and the empty state all work on that same list, so data for works still waiting for their scenes is never presented as available.
+
+- **First screen.** The name, one line, a derived count (`<n> worlds to walk into`) and the finder, on open paper with no rules. At 1440 × 900 the first row of images starts about 180 CSS px from the top.
+- **Grid.** Three equal columns on desktop, two below 1050 px, one below 640 px. Every card has the same 4:3 picture area; the work is shown whole at its own proportions, centred, with quiet paper (`--paper-2`) beside narrow portraits. No mat, frame, border or overlaid label; landscapes close to 4:3 nearly fill it.
+- **Cards.** Image and caption are one link (one tap target on phones). The caption is the title (serif), artist and date, and the one-line description. Museum and credit line are in the original dialog.
+- **Loading.** The first three cards load eagerly (the first two at high priority) and the rest lazily, from `thumb.webp` (680–820 px). The original replaces a thumbnail only when the card is drawn at under 1.25 image pixels per CSS pixel, and is the fallback when a thumbnail is missing.
+- **Finding a work.** **Search** filters as you type; it ignores case and diacritics, and every word must match the title, aliases, artist, date, museum, object or accession number, or keywords (`ohashi`, `hiroshige`, `JP3174`, `1889`, `nga`, `met`, `monet giverny`). **Artist** is a native select of the artists on the list (alphabetical, with a count where there is more than one; hidden if there is only one). Both apply together. The live status reads `<shown> of <total>`; with nothing left, one line says what did not match and **Show every work** clears both. Esc in the search box clears it.
+- *The Starry Night* (Vincent van Gogh, 1889, MoMA) is listed under **Elsewhere**. It is credited as a world made and hosted by Rockeymen, and it opens https://painting3d.rockeymen.xyz/starry-night/?lang=en in a new tab. It has no thumbnail. It answers the search and the artist filter like any work.
+- **Footer.** The colophon links *Sources and recorded walks* to the public review index, https://simoicy99.github.io/worldpaintings/review/ (published by the release tool).
