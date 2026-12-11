@@ -1,0 +1,78 @@
+{
+  "scene": "snap-the-whip",
+  "opening": {
+    "position": [
+      0,
+      1.05,
+      0
+    ],
+    "yaw": 0,
+    "pitch": -2.37,
+    "fov": 38,
+    "aspect": 1.6374269005847952
+  },
+  "geometry_count": 90,
+  "drawable_count": 471,
+  "instanced_objects": 2144,
+  "materials": 118,
+  "invalid": [],
+  "walkable_0_5m_samples_within_8m": 1050,
+  "sampled_ground_range": [
+    -0.0012183988843111342,
+    0.23333280833442707
+  ],
+  "start_walkable": true,
+  "anchors": [
+    {
+      "id": "gate",
+      "world": [
+        3.801950459506856,
+        1.0206104953716044,
+        -26.39065699270544
+      ],
+      "in_scene": true,
+      "parent": "schoolhouse:door"
+    },
+    {
+      "id": "school-roof",
+      "world": [
+        7.185472242480078,
+        5.085409697432612,
+        -27.5
+      ],
+      "in_scene": true,
+      "parent": "schoolhouse"
+    },
+    {
+      "id": "middle-hat",
+      "world": [
+        -0.11202825841753533,
+        1.4170693651490582,
+        -4.53
+      ],
+      "in_scene": true,
+      "parent": "boy-4-straw-hat:head"
+    },
+    {
+      "id": "leading-hat",
+      "world": [
+        2.102960468748496,
+        1.38694019360596,
+        -5.180000000000001
+      ],
+      "in_scene": true,
+      "parent": "boy-6-leader:head"
+    },
+    {
+      "id": "fallen",
+      "world": [
+        -3.303971925205702,
+        0.5595158434359186,
+        -8.33
+      ],
+      "in_scene": true,
+      "parent": "fallen-boy-kneeling:head"
+    }
+  ],
+  "checked_at": "2026-12-11T05:19:25.095612+00:00"
+}

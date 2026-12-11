@@ -1,0 +1,223 @@
+{
+  "worlds": [
+    {
+      "id": "snap-the-whip",
+      "revision": "819749f1afff46531f672d3d3dcc0086299bc71c",
+      "status": "passed",
+      "sky_mode": "outdoor",
+      "issues": [],
+      "plan": {
+        "left": "Past the fallen player, red-clover grass and a split-rail pasture fence.",
+        "right": "School yard continuation to a footpath, low bushes and a simple outbuilding.",
+        "back": "Meadow continuing away from school, rough fence, rolling hills and shade from woodland.",
+        "front": "Schoolchildren hold hands in a sunny late-summer green field; low red schoolhouse ahead and wildflowers in foreground.",
+        "up": "Close the view overhead as recorded for sky_mode 'outdoor' in the capture plan."
+      },
+      "hero_features": [
+        {
+          "feature": "Linked schoolboys",
+          "source_basis": "Eight bodies in different poses pull across the lower centre of the meadow.",
+          "implementation": "The bodies, boots, arms and joined hands occupy different depths. Approaching the near hand changes the overlaps along the chain.",
+          "passed": true
+        },
+        {
+          "feature": "Red schoolhouse",
+          "source_basis": "A red clapboard wall and sloping roof stand above the rushing figures.",
+          "implementation": "The turn from the fence shows the roof, wall and small gate grouped behind the players.",
+          "passed": true
+        },
+        {
+          "feature": "Meadow, boulders and fence",
+          "source_basis": "Small flowers, stony grass and a wooded edge surround the game.",
+          "implementation": "The near rocks and flowers lie on the walk to the chain. The second path rises to the fence and frames the school below.",
+          "passed": true
+        }
+      ],
+      "captures": [
+        {
+          "view": "front",
+          "file": "capture/dir-front.jpg",
+          "position": [
+            0,
+            1.05,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -2.37,
+          "viewport": [
+            1100,
+            672
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The line of boys, its fallen left end, red schoolhouse and pale band of sky line up with the original. The near wildflowers and the round stones break up the foreground."
+        },
+        {
+          "view": "left",
+          "file": "capture/dir-left.jpg",
+          "position": [
+            0,
+            1.05,
+            0
+          ],
+          "yaw": 90,
+          "pitch": -2.37,
+          "viewport": [
+            1100,
+            672
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "An open, grass-covered side field meets a split-rail fence, stones and shade from the oak. The schoolboys remain together in the forward field."
+        },
+        {
+          "view": "right",
+          "file": "capture/dir-right.jpg",
+          "position": [
+            0,
+            1.05,
+            0
+          ],
+          "yaw": -90,
+          "pitch": -2.37,
+          "viewport": [
+            1100,
+            672
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The opposite edge opens onto a rural track and a small timber building beyond the grass. The end of the boys’ line is clear as I turn back toward it."
+        },
+        {
+          "view": "back",
+          "file": "capture/dir-back.jpg",
+          "position": [
+            0,
+            1.05,
+            0
+          ],
+          "yaw": 180,
+          "pitch": -2.37,
+          "viewport": [
+            1100,
+            672
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The two runs of fence meet at an open barway on the higher ground. The nearest trunk, a scatter of stones and the lower fence mark the route back."
+        },
+        {
+          "view": "up",
+          "file": "capture/dir-up.jpg",
+          "position": [
+            0,
+            1.05,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 62,
+          "viewport": [
+            1100,
+            672
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Light cloud shapes soften into the blue above the school ground."
+        },
+        {
+          "view": "zenith",
+          "file": "capture/dir-zenith.jpg",
+          "position": [
+            0,
+            1.05,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 84,
+          "viewport": [
+            1100,
+            672
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The almost vertical view shows diffuse blue-grey and cream cloud cover."
+        }
+      ],
+      "routes": [
+        {
+          "purpose": "Walk forward and right through the wildflowers, past the foreground boulder, to stand 2.5 m off the middle of the chain and see the clasped hands, the open jacket and the braces in the round while the school slides behind the boys.",
+          "input": "Real input from snap-the-whip.json: R reset, then walk to (1.1, -0.8) by W holds and Q/E turns; walk to (1.9, -1.7) by W holds and Q/E turns; walk to (1.9, -2.7) by W holds and Q/E turns; face (0.56, 0.98, -4.8) by mouse drag; stop 500 ms; snapshot route-1-handclasp-view; stop 300 ms",
+          "start": [
+            0,
+            1.05,
+            0
+          ],
+          "end": [
+            1.9258,
+            1.05,
+            -2.6304
+          ],
+          "file": "capture/route-1-handclasp.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "Moving between the foreground stones brought the nearest running boys close enough to distinguish the joined hands, bent elbows, trouser braces and a jacket blowing away from its owner. The school shifted behind them."
+        },
+        {
+          "purpose": "Turn away from the game and climb the knoll behind the painter to the open bar-way under the oak, then look back over the whole field: fallen boys, chain, school, footpath and outbuilding in one view from 0.75 m higher.",
+          "input": "Real input from snap-the-whip.json: R reset, then walk to (-0.8, 3.5) by W holds and Q/E turns; walk to (-2.2, 7.5) by W holds and Q/E turns; walk to (-4, 10.2) by W holds and Q/E turns; walk to (-4.4, 11.6) by W holds and Q/E turns; face (0.4, 1.1, -5) by mouse drag; stop 500 ms; snapshot route-2-oak-bar-way-view; stop 300 ms",
+          "start": [
+            0,
+            1.05,
+            0
+          ],
+          "end": [
+            -4.4267,
+            1.8208,
+            11.7847
+          ],
+          "file": "capture/route-2-oak-bar-way.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "I climbed the field to the gap in the fence and turned. The chain lay well below me, in front of a red schoolhouse with its own gate and more trees behind."
+        }
+      ],
+      "checks": {
+        "composition": {
+          "passed": true,
+          "note": "The line of boys, its fallen left end, red schoolhouse and pale band of sky line up with the original. The near wildflowers and the round stones break up the foreground. Measured landmarks project within 0.00008 of the museum image (worst: gate)."
+        },
+        "sky": {
+          "passed": true,
+          "note": "Light cloud shapes soften into the blue above the school ground. The almost vertical view shows diffuse blue-grey and cream cloud cover."
+        },
+        "surroundings": {
+          "passed": true,
+          "note": "An open, grass-covered side field meets a split-rail fence, stones and shade from the oak. The schoolboys remain together in the forward field. The opposite edge opens onto a rural track and a small timber building beyond the grass. The end of the boys’ line is clear as I turn back toward it. The two runs of fence meet at an open barway on the higher ground. The nearest trunk, a scatter of stones and the lower fence mark the route back."
+        },
+        "hero_detail": {
+          "passed": true,
+          "note": "Linked schoolboys: Eight bodies in different poses pull across the lower centre of the meadow. The bodies, boots, arms and joined hands occupy different depths. Approaching the near hand changes the overlaps along the chain. Red schoolhouse: A red clapboard wall and sloping roof stand above the rushing figures. The turn from the fence shows the roof, wall and small gate grouped behind the players. Meadow, boulders and fence: Small flowers, stony grass and a wooded edge surround the game. The near rocks and flowers lie on the walk to the chain. The second path rises to the fence and frames the school below."
+        },
+        "runtime": {
+          "passed": true,
+          "note": "Finite geometry: 90 geometries (471 drawable, 118 materials), no invalid or non-finite transforms, 1050 standable samples within 8 m, start standable. route-1-handclasp ended 0.07 m from its target after 3.26 m (path 3.51 m), route-2-oak-bar-way ended 0.19 m from its target after 12.59 m (path 12.73 m). Frame rate on the walks: 60 fps; 60 fps; long frames [0, 0]. No browser errors and no capture failures; 477 of 511 frames in the together window held two touch contacts (pointer ids [4, 5], touch)."
+        },
+        "mobile": {
+          "passed": true,
+          "note": "The pad brought the last two boys and the red schoolhouse closer. The drag swung away toward the fence and open meadow. Using both fingers carried me on past the schoolhouse, with the Jump button, pad and original thumbnail still reachable. The comparison showed both images and Reset returned the line of boys. The recorded touches changed the view (mean grey difference from the initial shot: joystick 10.89, drag 18.95, together 15.60, reset 0.12), and 477 of 511 frames in the together window held two touch contacts (pointer ids [4, 5], touch).",
+          "file": "capture/mobile-emulated-initial.jpg",
+          "viewport": [
+            390,
+            844
+          ]
+        },
+        "lighting": {
+          "passed": true,
+          "note": "The yellow-green clearing is brighter than the ochre shadows under the boys. The warm lit front of the shirt, dark braces and shadow below the separated limbs remain visible at the handclasp.",
+          "file": "capture/dir-front.jpg",
+          "moved_file": "capture/route-1-handclasp.jpg"
+        }
+      }
+    }
+  ]
+}
