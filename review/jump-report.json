@@ -1,5 +1,5 @@
 {
-  "base": "http://127.0.0.1:4338/",
+  "base": "https://simoicy99.github.io/worldpaintings/",
   "worlds": {
     "paris": {
       "keyboard": {
@@ -96,7 +96,7 @@
           "width": 66.296875,
           "height": 66.296875
         },
-        "airborne_scene_mean_diff_0_255": 31.551,
+        "airborne_scene_mean_diff_0_255": 31.487,
         "after_landing_scene_mean_diff_0_255": 0.0
       },
       "status": "passed"
@@ -246,7 +246,7 @@
           "width": 66.296875,
           "height": 66.296875
         },
-        "airborne_scene_mean_diff_0_255": 28.783,
+        "airborne_scene_mean_diff_0_255": 28.879,
         "after_landing_scene_mean_diff_0_255": 0.0
       },
       "status": "passed"
