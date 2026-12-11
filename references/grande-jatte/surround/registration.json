@@ -1,0 +1,15 @@
+{
+  "id": "grande-jatte",
+  "source_rect_uv": [
+    0.18,
+    0.285,
+    0.82,
+    0.7141667
+  ],
+  "purpose": "An extended clean background behind physically reconstructed foreground objects. The opening still uses the museum crop.",
+  "prompt": "Paint one full-bleed SQUARE continuous environmental background plate for a historically grounded walkable painting. The first reference is a position guide: the museum painting is centered at normalized rectangle [0.18, 0.285, 0.82, 0.7141667] on a wider square. Use the original central composition only to REGISTER horizon height, sloping terrain, lighting and brushwork. The large margins are working space, not a mat. Fill the entire square, expand naturally beyond all four edges, no border or inset, no edge of canvas; maintain the internal geometry and perspective of the guide when central occluding objects are removed. The second reference is the same museum landscape at full size, supplied for the brushwork and palette. An EMPTY sunlit island park and river at Asni\u00e8res, in dense touches of Seurat\u2019s greens, warm yellow and cool lavender. Blue-grey Seine occupies the left margin and an empty receding curved embankment. A meadow rises gently toward the right, alternating cast shade and sunlight. Along the distant river pale low roofs, then an unbroken shaded wall of small-leaved trees, with only flecks of sky. Remove every adult, child, dog, monkey, sunshade, parasol, sail and foreground tree trunk or limbs. Supply quiet pointillist meadow and distant park behind these occlusions. Hold the source shoreline and river horizon at the guide height. No single distinct tree or person, no bright pink patches, no coarse fuzzy noise, frames, flat gradient, border or frame shadow. This asset should be what the painter would see in one continuous space if the objects right in front of the painter had been physically removed. Maintain relative horizon altitude in the square guide. No lettering, text labels, diagrams or composite visible.",
+  "registered_guide_sha256": "d129dfa7596cff7e39510dcf3812aa1932fe5412f673571524850668a720624a",
+  "final_webp_sha256": "694f3a0a18e36ebdaf4397db50df75478129da43bcce303012444d752fa1cede",
+  "generation": "OpenAI ImageGen, source-registered edit.",
+  "review": "The empty meadow continues across the removed figures, with speckled shade, one receding riverbank and small distant roofs. No repeated parasol or oversized patch is visible in the clean study."
+}
