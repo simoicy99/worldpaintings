@@ -25,6 +25,8 @@ export interface Panorama {
   /** sRGB bytes */
   zenith: [number, number, number];
   horizon: [number, number, number];
+  /** elevation of the bottom row (radians); the top row is PANO_TOP */
+  bottom: number;
 }
 
 export function buildPanorama(
@@ -71,6 +73,18 @@ export function buildPanorama(
     return lo + t;
   };
 
+  // The panorama reaches down as far as the far paint does (a camera looking down on a room sees its back wall
+  // below eye level), never less than PANO_BOTTOM.
+  let bottom = PANO_BOTTOM;
+  for (let y = fh - 1; y >= 0; y -= 1) {
+    let k = 0;
+    for (let x = 0; x < fw; x += 2) k += farReal[y * fw + x] as number;
+    if (k * 2 >= fw * 0.1) {
+      bottom = Math.max(-1.2, Math.min(PANO_BOTTOM, (elev[y] as number) - 0.06));
+      break;
+    }
+  }
+
   // Median colour of the real far paint on each row (a few rows pooled), and the zenith from the top rows.
   const band = new Float32Array(fh * 3);
   {
@@ -94,12 +108,32 @@ export function buildPanorama(
       }
     }
   }
+  // The same, over the sky alone, and how much of each row is sky.
+  const skyBand = new Float32Array(fh * 3);
+  const skyCov = new Float32Array(fh);
+  {
+    const lists: number[][] = [[], [], []];
+    for (let y = 0; y < fh; y += 1) {
+      for (const list of lists) list.length = 0;
+      for (let x = 0; x < fw; x += 1) {
+        const i = y * fw + x;
+        if (!sky[i]) continue;
+        for (let ch = 0; ch < 3; ch += 1) (lists[ch] as number[]).push(far[i * 4 + ch] as number);
+      }
+      skyCov[y] = (lists[0] as number[]).length / fw;
+      for (let ch = 0; ch < 3; ch += 1) {
+        const list = (lists[ch] as number[]).sort((a, b) => a - b);
+        skyBand[y * 3 + ch] = list.length >= 3 ? (list[list.length >> 1] as number) : (band[y * 3 + ch] as number);
+      }
+    }
+  }
   const zenith: [number, number, number] = [0, 0, 0];
+  const skyTop: [number, number, number] = [0, 0, 0];
   {
     const rows = Math.max(1, Math.round(fh * 0.06));
     for (let ch = 0; ch < 3; ch += 1) {
       let sum = 0;
-      for (let y = 0; y < rows; y += 1) sum += band[y * 3 + ch] as number;
+      for (let y = 0; y < rows; y += 1) sum += (skyCov[y] as number) >= 0.3 ? (skyBand[y * 3 + ch] as number) : (band[y * 3 + ch] as number);
       zenith[ch] = sum / rows;
     }
   }
@@ -177,6 +211,16 @@ export function buildPanorama(
   while (skyStart < Math.ceil(fh * 0.03) && rowReal(skyStart) < 0.5) skyStart += 1; // a border band is not sky
   let skyRows = 0;
   while (skyStart + skyRows < fh && rowReal(skyStart + skyRows) >= 0.5) skyRows += 1;
+  // a broad sky carries its own row colours and texture up; a thin strip (often meeting a tilted skyline) only its colour
+  const bigSky = skyRows >= fh * 0.15;
+  {
+    const lists: number[][] = [[], [], []];
+    for (let y = skyStart; y < skyStart + Math.max(1, skyRows) && y < fh; y += 1) for (let ch = 0; ch < 3; ch += 1) (lists[ch] as number[]).push(skyBand[y * 3 + ch] as number);
+    for (let ch = 0; ch < 3; ch += 1) {
+      const list = (lists[ch] as number[]).sort((p, q) => p - q);
+      skyTop[ch] = list.length ? (list[list.length >> 1] as number) : (zenith[ch] as number);
+    }
+  }
 
   const data = new Uint8Array(PW * PH * 4);
   const tmp = [0, 0, 0];
@@ -185,7 +229,7 @@ export function buildPanorama(
   const col = [0, 0, 0];
   const TAU = Math.PI * 2;
   for (let py = 0; py < PH; py += 1) {
-    const theta = PANO_TOP - ((py + 0.5) / PH) * (PANO_TOP - PANO_BOTTOM);
+    const theta = PANO_TOP - ((py + 0.5) / PH) * (PANO_TOP - bottom);
     const ct = Math.cos(theta);
     const st = Math.sin(theta);
     const rowF = rowFor(theta);
@@ -200,7 +244,15 @@ export function buildPanorama(
         const period = 2 * (skyRows - 1);
         const m = -rowF % period;
         rowS = skyStart + (m <= skyRows - 1 ? m : period - m);
-      } else rowS = 0;
+      } else {
+        // No sky (a wall, a canopy): the top band of the far paint carries on upward, reflected, and settles into
+        // its own median colour, rather than a bare smooth curtain.
+        const top = Math.min(fh - 1, Math.ceil(fh * 0.03));
+        const rows = Math.max(2, Math.round(fh * 0.22));
+        const period = 2 * (rows - 1);
+        const m = -rowF % period;
+        rowS = top + (m <= rows - 1 ? m : period - m);
+      }
     } else if (rowF > fh - 1) rowS = Math.max(0, 2 * (fh - 1) - rowF);
     const edge = edgeAz[Math.round(rowC)] as number;
     const pxPerRad = fw / (2 * edge);
@@ -261,6 +313,21 @@ export function buildPanorama(
           }
         }
         bandAt(rowS, med);
+        {
+          // Where a row is mostly sky, land carried round from a tilted or broken skyline is not: it takes the row's sky.
+          const ry = Math.round(clamp(rowS, 0, fh - 1));
+          const sx = Math.round(clamp(lastX, 0, fw - 1));
+          if ((skyCov[ry] as number) >= 0.5 && !sky[ry * fw + sx]) {
+            for (let ch = 0; ch < 3; ch += 1) col[ch] = (skyBand[ry * 3 + ch] as number) + clamp((col[ch] as number) - (med[ch] as number), -8, 8);
+          }
+          if (above > 0 && bigSky) for (let ch = 0; ch < 3; ch += 1) med[ch] = skyBand[ry * 3 + ch] as number;
+          else if (above > 0 && skyRows >= 2) {
+            // above a thin strip of sky one sky colour (the sky run's own median), with only a trace of its grain: per-row
+            // medians carried up by reflection would stack into horizontal bands
+            for (let ch = 0; ch < 3; ch += 1) col[ch] = (skyTop[ch] as number) + clamp((col[ch] as number) - (skyBand[ry * 3 + ch] as number), -6, 6);
+            for (let ch = 0; ch < 3; ch += 1) med[ch] = skyTop[ch] as number;
+          }
+        }
         // Round the circle the blocks are drawn toward each elevation's median, more the farther from the picture,
         // and more where the block itself was filled rather than painted.
         const real = farReal[Math.round(clamp(rowS, 0, fh - 1)) * fw + Math.round(clamp(lastX, 0, fw - 1))] ? 1 : 0;
@@ -268,10 +335,12 @@ export function buildPanorama(
         for (let ch = 0; ch < 3; ch += 1) col[ch] = (col[ch] as number) * (1 - toBand) + (med[ch] as number) * toBand;
         if (above > 0) {
           // only the sky's grain is carried up (clipped about its row median), never its shapes
-          for (let ch = 0; ch < 3; ch += 1) col[ch] = (med[ch] as number) + clamp((col[ch] as number) - (med[ch] as number), -16, 16);
+          // (a wall above the picture: likewise only its grain, so no window or fold is seen reflected)
+          const amp = skyRows >= 2 ? 16 : 12;
+          for (let ch = 0; ch < 3; ch += 1) col[ch] = (med[ch] as number) + clamp((col[ch] as number) - (med[ch] as number), -amp, amp);
           // keep a little of the sky's grain on the way up, toward the top rows' median and then the zenith
-          const t1 = skyRows >= 2 ? clamp(above / (fh * 0.35), 0, 1) * 0.75 : clamp(above / (fh * 0.06), 0, 1);
-          const t2 = clamp(above / (fh * 0.6), 0, 1);
+          const t1 = skyRows >= 2 ? clamp(above / (fh * 0.35), 0, 1) * 0.75 : clamp(above / (fh * 0.5), 0, 1) * 0.6;
+          const t2 = clamp(above / (fh * (skyRows >= 2 ? 0.6 : 1.4)), 0, 1);
           for (let ch = 0; ch < 3; ch += 1) {
             const v = (col[ch] as number) * (1 - t1) + (zenith[ch] as number) * t1;
             col[ch] = v * (1 - t2 * t2) + (zenith[ch] as number) * t2 * t2;
@@ -292,8 +361,8 @@ export function buildPanorama(
   // Horizon colour: the panorama's mean just above eye level.
   const horizon: [number, number, number] = [0, 0, 0];
   {
-    const py0 = Math.round(((PANO_TOP - 0.06) / (PANO_TOP - PANO_BOTTOM)) * PH);
-    const py1 = Math.round((PANO_TOP / (PANO_TOP - PANO_BOTTOM)) * PH);
+    const py0 = Math.round(((PANO_TOP - 0.06) / (PANO_TOP - bottom)) * PH);
+    const py1 = Math.round((PANO_TOP / (PANO_TOP - bottom)) * PH);
     let k = 0;
     for (let py = Math.max(0, py0); py < Math.min(PH, py1); py += 1) {
       for (let px = 0; px < PW; px += 4) {
@@ -306,5 +375,5 @@ export function buildPanorama(
     }
     for (let ch = 0; ch < 3; ch += 1) horizon[ch] = horizon[ch]! / Math.max(1, k);
   }
-  return { width: PW, height: PH, data, zenith, horizon };
+  return { width: PW, height: PH, data, zenith, horizon, bottom };
 }

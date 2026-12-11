@@ -172,12 +172,35 @@ export function inpaint(rgba: Uint8ClampedArray, hole: Uint8Array, w: number, h:
   }
   const original = Float32Array.from(rgb);
   pushPull(rgb, valid, w, h);
+  {
+    // The pyramid favours rows (bands continue at their height); soften row-to-row steps inside the hole so the
+    // fill carries no scanline streaks.
+    const r = Math.max(1, Math.round(h / 90));
+    const col = new Float32Array(h);
+    for (let x = 0; x < w; x += 1) {
+      for (let ch = 0; ch < 3; ch += 1) {
+        for (let y = 0; y < h; y += 1) col[y] = rgb[(y * w + x) * 3 + ch] as number;
+        for (let y = 0; y < h; y += 1) {
+          const i = y * w + x;
+          if (valid[i]) continue;
+          let sum = 0;
+          let k = 0;
+          for (let yy = Math.max(0, y - r); yy <= Math.min(h - 1, y + r); yy += 1) {
+            sum += col[yy] as number;
+            k += 1;
+          }
+          rgb[i * 3 + ch] = sum / k;
+        }
+      }
+    }
+  }
 
   const gain = clamp(options.grain ?? 0.75, 0, 1);
   if (gain > 0) {
     const source = new Uint8Array(n);
     for (let i = 0; i < n; i += 1) source[i] = valid[i] && !(options.noSource && options.noSource[i]) ? 1 : 0;
-    const radius = Math.max(2, Math.round(Math.max(w, h) / 90));
+    // fine grain and the middle scales (leaves, ripples, brushwork clumps), so a broad fill is not a smooth smear
+    const radius = Math.max(2, Math.round(Math.max(w, h) / 32));
     const low = validLowpass(original, source, w, h, radius);
     // Typical grain amplitude, so strong contours (an edge, a figure's outline) are not carried across.
     let energy = 0;
@@ -224,15 +247,31 @@ export function inpaint(rgba: Uint8ClampedArray, hole: Uint8Array, w: number, h:
       const span = spans[id] as [number, number];
       const L = span[1] - span[0] + 3;
       let from = -1;
+      let tiled = 1;
       for (const xs of [x - L, x + L, x - 2 * L, x + 2 * L]) {
         if (xs >= 0 && xs < w && source[row + xs]) {
           from = row + xs;
           break;
         }
       }
+      if (from < 0) {
+        // A hole wider than the paint beside it (or one spanning the picture, joined lower down): the nearest
+        // real paint along the row at a whole number of one fixed period, so every row is moved alike and the
+        // copies never trace the hole's outline.
+        const P = Math.max(8, Math.round(w * 0.17));
+        const tries: number[] = [];
+        for (let m = 1; m * P < w; m += 1) tries.push(x - m * P, x + m * P);
+        for (const xs of tries) {
+          if (xs >= 0 && xs < w && source[row + xs]) {
+            from = row + xs;
+            tiled = 0.6; // repeated copies are kept faint so they read as texture, not as duplicates
+            break;
+          }
+        }
+      }
       if (from < 0) continue;
       // Full grain a few pixels into the hole; none right at its border, where the real paint takes over.
-      const fade = clamp(((dist[i] as number) - 0.5) / 3, 0, 1) * gain;
+      const fade = clamp(((dist[i] as number) - 0.5) / Math.max(3, radius * 0.5), 0, 1) * gain * tiled;
       for (let ch = 0; ch < 3; ch += 1) {
         const g = clamp((original[from * 3 + ch] as number) - (low[from * 3 + ch] as number), -limit, limit);
         rgb[i * 3 + ch] = (rgb[i * 3 + ch] as number) + g * fade;

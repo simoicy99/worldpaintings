@@ -13,7 +13,7 @@
 import * as THREE from 'three';
 import { FAR, GROUND, MID, NEAR, rayOf, type Analysis } from './analyse';
 import { count, dilate, inpaint } from './inpaint';
-import { buildPanorama, PANO_BOTTOM, PANO_TOP } from './panorama';
+import { buildPanorama, PANO_TOP } from './panorama';
 import { boxBlur, clamp, context, drawScaled, hash2, kuwahara, releaseCanvas, valueNoise } from './raster';
 
 export interface Paint {
@@ -25,7 +25,7 @@ export interface Paint {
   midFill: THREE.DataTexture;
   farFill: THREE.DataTexture;
   objSoft: THREE.DataTexture;
-  /** the far layer round the whole circle (equirectangular; rows from PANO_TOP to PANO_BOTTOM elevation) */
+  /** the far layer round the whole circle (equirectangular; rows from PANO_TOP down to panoRange[1], at least PANO_BOTTOM below eye level) */
   pano: THREE.DataTexture;
   panoRange: [number, number];
   brush: THREE.DataTexture;
@@ -217,29 +217,61 @@ export function makePaint(plateCanvas: HTMLCanvasElement, analysisRgba: Uint8Cla
   masks.generateMipmaps = false;
   masks.needsUpdate = true;
 
-  // Brush grain: the picture's own fine tonal structure, plus two smooth noises for variation.
+  // Brush grain: the picture's own fine tonal structure, shuffled as small overlapping patches on a torus so it
+  // carries the touch of the paint but no shape of the picture (an outline repeated over every surface would
+  // read as a ghost of the figures), plus two smooth noises for variation.
   const B = 256;
   const brushCanvas = drawScaled(plateCanvas, plateCanvas.width, plateCanvas.height, B, B);
   const bp = context(brushCanvas, true).getImageData(0, 0, B, B).data;
   releaseCanvas(brushCanvas);
   const lum = new Float32Array(B * B);
   for (let i = 0; i < B * B; i += 1) lum[i] = 0.3 * (bp[i * 4] as number) + 0.59 * (bp[i * 4 + 1] as number) + 0.11 * (bp[i * 4 + 2] as number);
-  const low = boxBlur(lum, B, B, 5, 2);
+  const low = boxBlur(lum, B, B, 3, 2);
+  const hp = new Float32Array(B * B);
+  for (let i = 0; i < B * B; i += 1) hp[i] = (lum[i] as number) - (low[i] as number);
+  const sorted = Float32Array.from(hp, Math.abs).sort();
+  const cap = Math.max(4, (sorted[Math.floor(sorted.length * 0.9)] as number) * 1.2); // no hard contour survives
+  const Q = 16;
+  const cells = B / Q;
+  const shuffled = new Float32Array(B * B);
+  const weight = new Float32Array(B * B);
+  const foot = Q * 2;
+  for (let gy = 0; gy < cells; gy += 1) {
+    for (let gx = 0; gx < cells; gx += 1) {
+      const sx = Math.floor(hash2(gx, gy, seed + 71) * (B - foot));
+      const sy = Math.floor(hash2(gx, gy, seed + 72) * (B - foot));
+      const turn = hash2(gx, gy, seed + 73) < 0.5;
+      for (let v = 0; v < foot; v += 1) {
+        const wv = Math.sin((Math.PI * (v + 0.5)) / foot) ** 2;
+        for (let u = 0; u < foot; u += 1) {
+          const wt = wv * Math.sin((Math.PI * (u + 0.5)) / foot) ** 2;
+          const tx = (gx * Q + u - Q / 2 + B) % B;
+          const ty = (gy * Q + v - Q / 2 + B) % B;
+          const src = turn ? (sy + u) * B + sx + v : (sy + v) * B + sx + u;
+          shuffled[ty * B + tx]! += clamp(hp[src] as number, -cap, cap) * wt;
+          weight[ty * B + tx]! += wt * wt;
+        }
+      }
+    }
+  }
   let energy = 0;
-  for (let i = 0; i < B * B; i += 1) energy += ((lum[i] as number) - (low[i] as number)) ** 2;
+  for (let i = 0; i < B * B; i += 1) {
+    shuffled[i] = (shuffled[i] as number) / Math.sqrt(Math.max(1e-6, weight[i] as number));
+    energy += (shuffled[i] as number) ** 2;
+  }
   const sigma = Math.max(2.5, Math.sqrt(energy / (B * B)));
   const brushData = new Uint8Array(B * B * 4);
   for (let y = 0; y < B; y += 1) {
     for (let x = 0; x < B; x += 1) {
       const i = y * B + x;
-      brushData[i * 4] = clamp(128 + (((lum[i] as number) - (low[i] as number)) / sigma) * 42, 0, 255);
+      brushData[i * 4] = clamp(128 + ((shuffled[i] as number) / sigma) * 42, 0, 255);
       brushData[i * 4 + 1] = (0.6 * valueNoise(x / 37, y / 37, 11) + 0.4 * valueNoise(x / 13, y / 13, 12)) * 255;
       brushData[i * 4 + 2] = (0.6 * valueNoise(x / 51, y / 51, 13) + 0.4 * valueNoise(x / 9, y / 9, 14)) * 255;
       brushData[i * 4 + 3] = 255;
     }
   }
   const brush = new THREE.DataTexture(brushData, B, B, THREE.RGBAFormat);
-  brush.wrapS = brush.wrapT = THREE.MirroredRepeatWrapping;
+  brush.wrapS = brush.wrapT = THREE.RepeatWrapping;
   brush.magFilter = THREE.LinearFilter;
   brush.minFilter = THREE.LinearMipmapLinearFilter;
   brush.generateMipmaps = true;
@@ -263,7 +295,7 @@ export function makePaint(plateCanvas: HTMLCanvasElement, analysisRgba: Uint8Cla
     const med = lums.length ? (lums[lums.length >> 1] as number) : 128;
     const spread = lums.length ? Math.max(8, (lums[Math.floor(lums.length * 0.84)] as number) - (lums[Math.floor(lums.length * 0.16)] as number)) : 60;
     const good = new Uint8Array(fn);
-    for (let i = 0; i < fn; i += 1) good[i] = groundReal[i] && Math.abs((gl[i] as number) - med) < 1.25 * spread ? 1 : 0;
+    for (let i = 0; i < fn; i += 1) good[i] = groundReal[i] && Math.abs((gl[i] as number) - med) < 1.0 * spread ? 1 : 0;
     const integral = new Float64Array((fw + 1) * (fh + 1));
     for (let y = 0; y < fh; y += 1) {
       let run = 0;
@@ -283,6 +315,27 @@ export function makePaint(plateCanvas: HTMLCanvasElement, analysisRgba: Uint8Cla
         if (x + S <= fw && y + S <= fh && fraction(x, y) >= need) patches.push([x, y]);
       }
       if (patches.length >= 6) break;
+    }
+    if (patches.length > 4) {
+      // Patches much busier than the typical one (a shadow edge, a hem, a stray stroke) would print as blotches.
+      const busy = patches.map(([x0, y0]) => {
+        let s1 = 0;
+        let s2 = 0;
+        let k = 0;
+        for (let y = y0; y < y0 + S; y += 2) {
+          for (let x = x0; x < x0 + S; x += 2) {
+            const i = y * fw + x;
+            if (!good[i]) continue;
+            s1 += gl[i] as number;
+            s2 += (gl[i] as number) ** 2;
+            k += 1;
+          }
+        }
+        return k > 0 ? Math.sqrt(Math.max(0, s2 / k - (s1 / k) ** 2)) : 0;
+      });
+      const typical = [...busy].sort((a, b) => a - b)[busy.length >> 1] as number;
+      const calm = patches.filter((_, k) => (busy[k] as number) <= typical * 1.5 + 2);
+      if (calm.length >= 3) patches.splice(0, patches.length, ...calm);
     }
     if (patches.length === 0) patches.push([Math.max(0, Math.floor((fw - S) / 2)), Math.max(0, fh - S)]);
     const G = 16;
@@ -397,6 +450,7 @@ export function makePaint(plateCanvas: HTMLCanvasElement, analysisRgba: Uint8Cla
   // The far layer round the circle.
   const sky2 = at2((i) => an.sky[i] === 1 && !halo[i]);
   const pano = buildPanorama(farPixels, farReal, sky2, fw, fh, an.view, options.small ? { width: 1024, height: 256 } : { width: 2048, height: 512 }, seed, [Math.ceil(inset[0] * fw) + 1, Math.ceil(inset[2] * fw) + 1]);
+  (globalThis as any).__DEBUGPANO = { pano, farPixels, sky2, fw, fh }; // DEBUG-REMOVE
 
   // Palette: ground and solids that are not the subject or the sky.
   const paletteUse = new Uint8Array(n);
@@ -444,7 +498,7 @@ export function makePaint(plateCanvas: HTMLCanvasElement, analysisRgba: Uint8Cla
     farFill,
     objSoft,
     pano: panoTexture,
-    panoRange: [PANO_TOP, PANO_BOTTOM],
+    panoRange: [PANO_TOP, pano.bottom],
     brush,
     tile,
     zenith,
