@@ -7,6 +7,7 @@ import { buildIce } from './ice';
 import { DEPTH, EYE, FOV, HORIZON, PITCH, RANGE, heightAt, walkable } from './plan';
 import { finishSkirts } from './paint';
 import { cleanStudies } from './studies';
+import { buildHiddenWater } from './water';
 
 /**
  * Washington Crossing the Delaware (Emanuel Leutze, 1851; The Met 97.34).
@@ -54,6 +55,7 @@ const spec: AtelierSpec = {
     const ice = buildIce(a);
     buildDistance(a);
     finishSkirts(a);
+    buildHiddenWater(a);
     await cleanStudies(a);
 
     markOn(a, 'hat', 0.425595, 0.325866, crew.washington, crew.hatMesh ? [crew.hatMesh] : [crew.washington], 10.28);

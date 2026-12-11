@@ -227,9 +227,12 @@ export function buildCrew(a: AtelierContext): Crew {
   const root = a.group('crew');
   const rnd = seeded(1776);
 
-  // everything inside the gunwale no single figure claims: far-side men, packs, stocks
-  const crowd = relief(a, 'crew: far-side crowd', T.CROWD, 10.9, 0.32, '#2e2620', 'hard', 0.1);
-  const crowdMat = materialOf(crowd) ?? a.material('#2e2620');
+  // everything inside the gunwale no single figure claims: far-side men, packs, stocks. Rounded as a
+  // soft cloth mass (not a hard flat card) and wearing the hull's warm shadow on its back and base,
+  // so from off the painter's axis it reads as a huddled mass of men, not a flat black rectangle with
+  // a straight cut base standing behind the rowers.
+  const crowd = relief(a, 'crew: far-side crowd', T.CROWD, 10.9, 0.45, '#39312a', 'cloth', 0.32);
+  const crowdMat = materialOf(crowd) ?? a.material('#39312a');
 
   const groups: Record<string, THREE.Group> = {};
   let hatMesh: THREE.Mesh | null = null;

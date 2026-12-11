@@ -141,7 +141,7 @@ export function buildRoom(a: AtelierContext, eye: Eye, depth: DepthPass, sample:
 
   /* ----- wainscot round the room (the studies' painted floor band stays behind it) ----- */
   const dado = new Geo();
-  const dTop = 0.5;
+  const dTop = DADO_TOP;
   const dBase = -0.6;
   for (const side of [-1, 1] as const) {
     const x = side * (ROOM.halfWidth - 0.02);
@@ -190,11 +190,19 @@ export function buildRoom(a: AtelierContext, eye: Eye, depth: DepthPass, sample:
 /** height of the picture rail: just above the canvas's top edge where it meets the back wall (y 1.36) */
 const RAIL = 1.46;
 
+/** top of the wainscot that runs round the room (the lower brown rail). */
+const DADO_TOP = 0.5;
+
 /**
- * The studies only reach a little above eye level; over that the shell would repeat
- * their top rows. Instead a picture rail runs round the room and above it the wall
- * continues as plaster laid in the painting's own blue-green-grey, in short slanted
- * strokes, paling toward the ceiling.
+ * The shell wraps the one still life round every wall, so away from the on-axis view
+ * the side and rear walls would read as a horizontal collage of Cezanne's fruit, cloth
+ * and basket repeated between the wainscot and a picture rail (with a stray apple adrift
+ * on the wall behind the painter). Only the back wall, straight ahead, is the true study
+ * and is kept. The other three walls are given their own plaster instead: it runs from
+ * the wainscot all the way to the ceiling, laid in the painting's own blue-green-grey in
+ * short slanted strokes and paling upward, so each middle panel is quiet plaster, not
+ * reused paint. A plain studio shelf on the rear wall reads the room as an actual atelier.
+ * The back wall keeps the picture rail with the study below it and plaster above.
  */
 function upperWalls(a: AtelierContext, parent: THREE.Object3D, sample: Sampler): void {
   const hw = ROOM.halfWidth;
@@ -217,21 +225,23 @@ function upperWalls(a: AtelierContext, parent: THREE.Object3D, sample: Sampler):
     return c.lerp(pale, smooth(RAIL, top, y) * 0.55);
   };
   const geo = new Geo();
-  const wall = (x0: number, z0: number, x1: number, z1: number, seed: number) => {
+  const wall = (x0: number, z0: number, x1: number, z1: number, seed: number, bottom: number = RAIL) => {
     const len = Math.hypot(x1 - x0, z1 - z0);
     const nu = Math.ceil(len / 0.09);
-    const nv = Math.ceil((top - RAIL) / 0.09);
+    const nv = Math.ceil((top - bottom) / 0.09);
     geo.grid(nu, nv, (s, t) => {
-      const y = RAIL + (top - RAIL) * t;
+      const y = bottom + (top - bottom) * t;
       return [new THREE.Vector3(x0 + (x1 - x0) * s, y, z0 + (z1 - z0) * s), plaster(s * len, y, seed)];
     });
   };
   const e = 0.006;
-  // each wall runs so that (along, up) faces into the room
-  wall(-hw + e, front, -hw + e, back, 1); // left
-  wall(hw - e, back, hw - e, front, 2); // right
-  wall(-hw, back + e, hw, back + e, 3); // back
-  wall(hw, front - e, -hw, front - e, 4); // behind the painter
+  // each wall runs so that (along, up) faces into the room; the side and rear walls are
+  // plastered the whole way down to the wainscot so no repeated fruit shows on them, while
+  // the back wall keeps the real on-axis study below the picture rail.
+  wall(-hw + e, front, -hw + e, back, 1, DADO_TOP); // left
+  wall(hw - e, back, hw - e, front, 2, DADO_TOP); // right
+  wall(-hw, back + e, hw, back + e, 3); // back (study below the rail)
+  wall(hw, front - e, -hw, front - e, 4, DADO_TOP); // behind the painter
   // unlit like the shell's painted walls below the rail, so the two read as one wall
   const m = addMesh(parent, 'wall:plaster', geo.build(), new THREE.MeshBasicMaterial({ vertexColors: true }), false);
   m.receiveShadow = false;
@@ -242,6 +252,20 @@ function upperWalls(a: AtelierContext, parent: THREE.Object3D, sample: Sampler):
     const [ax, az] = corners[k];
     const [bx, bz] = corners[(k + 1) % 4];
     a.limb(`wall:picture-rail-${k}`, [ax, y, az], [bx, y, bz], r, r, '#4e3a28', parent);
+  }
+
+  /* a plain wooden shelf on the rear wall, so the room behind the painter reads as an
+     actual studio rather than a blank panel. It sits in the plaster band, clear of the
+     floor the visitor walks, and carries nothing (no reused paint). */
+  const shelfZ = front - 0.006;
+  const shelfY = 1.05;
+  const shelfW = 1.5;
+  const shelfX = -0.95;
+  const depthOut = 0.19;
+  a.box('wall:shelf-board', [shelfX, shelfY, shelfZ - depthOut / 2], [shelfW, 0.04, depthOut], '#6b4f33', parent);
+  a.limb('wall:shelf-ledge', [shelfX - shelfW / 2, shelfY + 0.025, shelfZ - 0.01], [shelfX + shelfW / 2, shelfY + 0.025, shelfZ - 0.01], 0.02, 0.02, '#5a4129', parent);
+  for (const bx of [shelfX - shelfW / 2 + 0.12, shelfX + shelfW / 2 - 0.12]) {
+    a.box(`wall:shelf-bracket-${bx.toFixed(2)}`, [bx, shelfY - 0.1, shelfZ - depthOut / 2 + 0.03], [0.04, 0.16, depthOut - 0.06], '#5a4129', parent);
   }
 }
 

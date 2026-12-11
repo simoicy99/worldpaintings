@@ -19,6 +19,9 @@ const ICE_SNOW = new THREE.Color('#b4ad93');
 const ICE_BLUE = new THREE.Color('#6f7b72');
 const ICE_SIDE = new THREE.Color('#7f8a80');
 const ICE_WET = new THREE.Color('#34342a');
+// warm dawn band caught on up-facing ice, and the blue-green prism banding through a floe's strata
+const ICE_WARM = new THREE.Color('#c7ba93');
+const ICE_PRISM = new THREE.Color('#71857f');
 
 interface SlabOptions {
   seed: number;
@@ -152,38 +155,93 @@ export function slabGeometry(poly: P2[], top: number, o: SlabOptions): THREE.Buf
   return geo;
 }
 
-/** A broken block of ice: a jittered box, tilted, flat-shaded. */
+/**
+ * A broken floe of ice: not a box but an irregular, beveled, stratified chunk. An uneven polygon
+ * footprint flares out at the waterline and tapers to a submerged foot; above it the sides climb
+ * through a shoulder to a beveled top that crowns off, so no face is a clean rectangle. Flat-shaded
+ * (per-triangle normals) for faceted, prismatic planes; coloured in strata — dirty wet foot,
+ * blue-green prism bands, snow and a little warm dawn light on the up-faces.
+ */
 function shardGeometry(rnd: () => number, at: THREE.Vector3, size: [number, number, number], tilt: number, yaw: number, colour?: THREE.Color): THREE.BufferGeometry {
-  const g = new THREE.BoxGeometry(size[0], size[1], size[2]).toNonIndexed();
-  const p = g.getAttribute('position') as THREE.BufferAttribute;
-  // jitter each corner consistently (corners repeat across faces)
-  const jit = new Map<string, [number, number, number]>();
-  for (let i = 0; i < p.count; i++) {
-    const key = `${Math.sign(p.getX(i))}${Math.sign(p.getY(i))}${Math.sign(p.getZ(i))}`;
-    let j = jit.get(key);
-    if (!j) {
-      j = [(rnd() - 0.5) * 0.35, (rnd() - 0.5) * 0.3, (rnd() - 0.5) * 0.35];
-      if (p.getY(i) > 0 && rnd() < 0.5) j[1] += 0.25;
-      jit.set(key, j);
+  const [sx, sy, sz] = size;
+  const sides = 6 + Math.floor(rnd() * 3); // 6..8 uneven faces
+  const baseYaw = rnd() * Math.PI * 2;
+  const rad: number[] = [];
+  for (let i = 0; i < sides; i++) rad.push(0.5 + rnd() * 0.5); // uneven radii, 0.5..1.0
+  // rings up the chunk: [height fraction, horizontal scale, up-ness for shading]
+  const levels: Array<[number, number, number]> = [
+    [-0.45, 0.52, 0.0], // submerged foot, tapered in
+    [-0.1, 1.0, 0.2], // waterline flare (widest)
+    [0.24, 0.9, 0.55], // shoulder
+    [0.4, 0.64, 0.85], // top bevel
+  ];
+  const pos: number[] = [];
+  const col: number[] = [];
+  const cc = new THREE.Color();
+  const seed = rnd() * 6.283;
+  const vcol = (yf: number, up: number): [number, number, number] => {
+    cc.copy(colour ?? ICE_TOP);
+    const band = 0.5 + 0.5 * Math.sin(yf * 8 + seed);
+    cc.lerp(ICE_PRISM, band * 0.1); // faint prism banding through the strata
+    cc.lerp(ICE_SNOW, Math.max(0, up) * 0.5); // snow on the up-faces
+    cc.lerp(ICE_WARM, Math.max(0, up) * 0.22); // warm dawn light caught on top
+    cc.lerp(ICE_WET, smooth(-0.18, -0.5, yf) * 0.5); // dirty, wet only toward the submerged foot
+    return [cc.r, cc.g, cc.b];
+  };
+  const rings = levels.map(([yf, sc], r) => {
+    const wob = (rnd() - 0.5) * 0.14;
+    return { yf, up: levels[r][2], v: Array.from({ length: sides }, (_, i) => {
+      const a = baseYaw + wob + (i / sides) * Math.PI * 2;
+      const rr = rad[i] * sc;
+      return new THREE.Vector3(Math.cos(a) * rr * sx * 0.5, yf * sy, Math.sin(a) * rr * sz * 0.5);
+    }) };
+  });
+  const crown = { p: new THREE.Vector3((rnd() - 0.5) * 0.14 * sx, 0.46 * sy, (rnd() - 0.5) * 0.14 * sz), yf: 0.46, up: 1 };
+  const foot = { p: new THREE.Vector3((rnd() - 0.5) * 0.1 * sx, -0.52 * sy, (rnd() - 0.5) * 0.1 * sz), yf: -0.52, up: -0.2 };
+  const emit = (P: THREE.Vector3, yf: number, up: number) => {
+    pos.push(P.x, P.y, P.z);
+    if (colour) col.push(...vcol(yf, up));
+  };
+  const quad = (A: { p: THREE.Vector3; yf: number; up: number }, B: typeof A, C: typeof A, D: typeof A) => {
+    emit(A.p, A.yf, A.up); emit(B.p, B.yf, B.up); emit(C.p, C.yf, C.up);
+    emit(A.p, A.yf, A.up); emit(C.p, C.yf, C.up); emit(D.p, D.yf, D.up);
+  };
+  const tri = (A: { p: THREE.Vector3; yf: number; up: number }, B: typeof A, C: typeof A) => {
+    emit(A.p, A.yf, A.up); emit(B.p, B.yf, B.up); emit(C.p, C.yf, C.up);
+  };
+  const node = (r: number, i: number) => ({ p: rings[r].v[i], yf: rings[r].yf, up: rings[r].up });
+  for (let r = 0; r < rings.length - 1; r++) {
+    for (let i = 0; i < sides; i++) {
+      const j = (i + 1) % sides;
+      quad(node(r, i), node(r, j), node(r + 1, j), node(r + 1, i));
     }
-    p.setXYZ(i, p.getX(i) * (1 + j[0]), p.getY(i) * (1 + j[1]), p.getZ(i) * (1 + j[2]));
   }
+  const topR = rings.length - 1;
+  for (let i = 0; i < sides; i++) tri(node(topR, i), node(topR, (i + 1) % sides), crown);
+  for (let i = 0; i < sides; i++) tri(node(0, (i + 1) % sides), node(0, i), foot);
+  // orient every triangle outward (normal away from the chunk's vertical axis / caps away from centre),
+  // so lit faces are the outside; the manual winding above is not relied on
+  for (let t = 0; t < pos.length; t += 9) {
+    const ax = pos[t], ay = pos[t + 1], az = pos[t + 2];
+    const ux = pos[t + 3] - ax, uy = pos[t + 4] - ay, uz = pos[t + 5] - az;
+    const vx = pos[t + 6] - ax, vy = pos[t + 7] - ay, vz = pos[t + 8] - az;
+    const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+    const gx = (ax + pos[t + 3] + pos[t + 6]) / 3, gy = (ay + pos[t + 4] + pos[t + 7]) / 3, gz = (az + pos[t + 5] + pos[t + 8]) / 3;
+    if (nx * gx + ny * gy + nz * gz < 0) {
+      for (let k = 0; k < 3; k++) {
+        const tp = pos[t + 3 + k]; pos[t + 3 + k] = pos[t + 6 + k]; pos[t + 6 + k] = tp;
+        if (colour) { const tcl = col[t + 3 + k]; col[t + 3 + k] = col[t + 6 + k]; col[t + 6 + k] = tcl; }
+      }
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  if (colour) g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
   g.rotateZ(tilt * (rnd() - 0.5) * 2);
   g.rotateX(tilt * (rnd() - 0.5) * 2);
   g.rotateY(yaw);
   g.translate(at.x, at.y, at.z);
   g.computeVertexNormals();
-  if (colour) {
-    const col = new Float32Array(p.count * 3);
-    const nor = g.getAttribute('normal') as THREE.BufferAttribute;
-    const cc = new THREE.Color();
-    for (let i = 0; i < p.count; i++) {
-      const up = nor.getY(i);
-      cc.copy(colour).lerp(ICE_SNOW, Math.max(0, up) * 0.45).lerp(ICE_WET, smooth(0.1, -0.15, p.getY(i)) * 0.6);
-      col.set([cc.r, cc.g, cc.b], i * 3);
-    }
-    g.setAttribute('color', new THREE.BufferAttribute(col, 3));
-  }
   return g;
 }
 
