@@ -1,0 +1,177 @@
+{
+  "_generated_by": "tools/atelier_plan.py",
+  "_about": "Generated from references/harvesters/layout.json. Routes use walk_to and face_toward: closed-loop real keyboard and pointer input, never a teleport. Run with --size native for the painting's own pixel size. Mobile pad vectors are aimed at the artist-marked first waypoint and are unverified until the capture run reads the camera. ",
+  "world": "harvesters",
+  "original": "public/art/harvesters/original.jpg",
+  "anchors": "references/harvesters/anchors.json",
+  "sky_mode": "outdoor",
+  "comparison_title": "The Harvesters",
+  "settle_ms": 700,
+  "limits": {
+    "max_route_seconds": 40,
+    "max_walk_video_seconds": 80,
+    "max_mobile_video_seconds": 40,
+    "obstruction_ratio": 0.35
+  },
+  "directions": [
+    {
+      "view": "front",
+      "yaw_offset": 0,
+      "pitch": "start"
+    },
+    {
+      "view": "left",
+      "yaw_offset": 90,
+      "pitch": "start"
+    },
+    {
+      "view": "right",
+      "yaw_offset": -90,
+      "pitch": "start"
+    },
+    {
+      "view": "back",
+      "yaw_offset": 180,
+      "pitch": "start"
+    },
+    {
+      "view": "up",
+      "yaw_offset": 0,
+      "pitch": 62
+    },
+    {
+      "view": "zenith",
+      "yaw_offset": 0,
+      "pitch": 84
+    }
+  ],
+  "routes": [
+    {
+      "id": "route-1",
+      "purpose": "Walk straight down the stubble slope toward the pear tree, along the painter's own line of sight, and stop 3.7 m from the meal. From there the sleeper, the bread cutter, the straw-hat woman and the boy fill the view at twice the painter's scale, the trunk rising behind them and the stook beside it, the mower and the jug-bearer at the wheat on the left.",
+      "target": "meal",
+      "start_xz": [
+        0,
+        0
+      ],
+      "end_region": {
+        "centre": [
+          0.35,
+          -3.6
+        ],
+        "radius": 0.6
+      },
+      "steps": [
+        {
+          "walk_to": [
+            0.1,
+            -1.8
+          ]
+        },
+        {
+          "walk_to": [
+            0.35,
+            -3.6
+          ]
+        },
+        {
+          "face_toward": [
+            1.0,
+            -1.7,
+            -7.4
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "route-1-view"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "route-2",
+      "purpose": "Turn round and climb the footpath behind the painter past the reapers' baskets and jug, up the log steps on the hedge bank into the gateway. Look back from 1.8 m above the painter's ground over the whole field: the stubble with its stooks, the pear tree and the meal under it, the standing wheat with its lane, and the valley beyond.",
+      "target": "pear-tree",
+      "start_xz": [
+        0,
+        0
+      ],
+      "end_region": {
+        "centre": [
+          2.4,
+          11.75
+        ],
+        "radius": 0.6
+      },
+      "steps": [
+        {
+          "walk_to": [
+            0.6,
+            2.6
+          ]
+        },
+        {
+          "walk_to": [
+            1.4,
+            6.2
+          ]
+        },
+        {
+          "walk_to": [
+            2.1,
+            9.4
+          ]
+        },
+        {
+          "walk_to": [
+            2.4,
+            11.75
+          ]
+        },
+        {
+          "face_toward": [
+            1.6,
+            -1.0,
+            -8.8
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "route-2-view"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    }
+  ],
+  "mobile": {
+    "viewport": [
+      390,
+      844
+    ],
+    "device_scale_factor": 3,
+    "screenshot_scale": "device",
+    "joystick_vector": [
+      0.047,
+      -0.849
+    ],
+    "joystick_ms": 500,
+    "drag_px": [
+      -140,
+      0
+    ],
+    "drag_ms": 700,
+    "together_vector": [
+      -0.319,
+      -0.788
+    ],
+    "together_ms": 500
+  }
+}
