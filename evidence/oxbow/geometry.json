@@ -1,0 +1,78 @@
+{
+  "scene": "oxbow",
+  "opening": {
+    "position": [
+      0,
+      1.65,
+      0
+    ],
+    "yaw": 0,
+    "pitch": 1.25,
+    "fov": 40,
+    "aspect": 1.4698162729658792
+  },
+  "geometry_count": 80,
+  "drawable_count": 93,
+  "instanced_objects": 380,
+  "materials": 46,
+  "invalid": [],
+  "walkable_0_5m_samples_within_8m": 817,
+  "sampled_ground_range": [
+    -1.5627082390898257,
+    1.73411429413387
+  ],
+  "start_walkable": true,
+  "anchors": [
+    {
+      "id": "distant-crest",
+      "world": [
+        148.83161798538973,
+        19.544963879719496,
+        -1498
+      ],
+      "in_scene": true,
+      "parent": "distant-crest"
+    },
+    {
+      "id": "oxbow-tip",
+      "world": [
+        227.47351070552196,
+        -84.2,
+        -722.1560187268518
+      ],
+      "in_scene": true,
+      "parent": "oxbow:water"
+    },
+    {
+      "id": "broken-limb",
+      "world": [
+        -4.084268515492271,
+        1.479643629454599,
+        -11.52
+      ],
+      "in_scene": true,
+      "parent": "storm-tree:trunk"
+    },
+    {
+      "id": "storm-tree",
+      "world": [
+        -5.7120113664929075,
+        4.816371684666958,
+        -12.22
+      ],
+      "in_scene": true,
+      "parent": "storm-tree:crown"
+    },
+    {
+      "id": "artist",
+      "world": [
+        5.157749088616126,
+        -4.107493949177675,
+        -21.96
+      ],
+      "in_scene": true,
+      "parent": "artist-kit:pack"
+    }
+  ],
+  "checked_at": "2026-12-11T05:41:11.682957+00:00"
+}

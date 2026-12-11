@@ -1,0 +1,78 @@
+{
+  "scene": "wheat-cypresses",
+  "opening": {
+    "position": [
+      0,
+      1.6,
+      0
+    ],
+    "yaw": 0,
+    "pitch": 10.048333121850405,
+    "fov": 50,
+    "aspect": 1.2795125666412794
+  },
+  "geometry_count": 78,
+  "drawable_count": 1190,
+  "instanced_objects": 26525,
+  "materials": 89,
+  "invalid": [],
+  "walkable_0_5m_samples_within_8m": 1051,
+  "sampled_ground_range": [
+    0,
+    0.078125
+  ],
+  "start_walkable": true,
+  "anchors": [
+    {
+      "id": "ridge",
+      "world": [
+        15.6376912002563,
+        36.31915113952388,
+        -222
+      ],
+      "in_scene": true,
+      "parent": "ridge"
+    },
+    {
+      "id": "cypress",
+      "world": [
+        10.44214969906003,
+        15.79841261595525,
+        -22
+      ],
+      "in_scene": true,
+      "parent": "cypress-tall"
+    },
+    {
+      "id": "small-cypress",
+      "world": [
+        7.689665144472826,
+        7.561868225712496,
+        -21.2
+      ],
+      "in_scene": true,
+      "parent": "cypress-short"
+    },
+    {
+      "id": "olive",
+      "world": [
+        -3.045176928574084,
+        2.9283053128910446,
+        -10.541854434563232
+      ],
+      "in_scene": true,
+      "parent": "olive"
+    },
+    {
+      "id": "track",
+      "world": [
+        0.3734986098283856,
+        0.06747038280993259,
+        -7.688647359134719
+      ],
+      "in_scene": true,
+      "parent": "boundary-track"
+    }
+  ],
+  "checked_at": "2026-12-11T05:41:13.929632+00:00"
+}

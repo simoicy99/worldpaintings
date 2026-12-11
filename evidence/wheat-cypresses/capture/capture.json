@@ -1,0 +1,3703 @@
+{
+  "tool": "tools/capture/capture.py",
+  "warning": "Raw capture record. Nothing here is a visual judgment; inspect every image and video.",
+  "started": "2026-12-11T05:43:07+00:00",
+  "world": "wheat-cypresses",
+  "sky_mode": "outdoor",
+  "plan_file": "tools/capture/wheat-cypresses.json",
+  "plan_sha256": "eb2f819d65ed4bbd95ba35799e92301839e650317f1363f5013908a28e5e2241",
+  "painting": {
+    "original": "public/art/wheat-cypresses/original.jpg",
+    "size": [
+      1680,
+      1313
+    ],
+    "aspect": 1.27951,
+    "orientation": "landscape",
+    "source_json": "references/wheat-cypresses/source.json",
+    "mismatches": [],
+    "caption": "Vincent van Gogh, Wheat Field with Cypresses (1889). The Metropolitan Museum of Art, 1993.132."
+  },
+  "viewport": {
+    "size_spec": "long:1100",
+    "css": [
+      1100,
+      860
+    ],
+    "aspect": 1.27907,
+    "aspect_error_vs_painting": -0.00035
+  },
+  "served": {
+    "dist": "dist",
+    "url": "http://127.0.0.1:53106/",
+    "mode": "local-dist",
+    "index_sha256": "269c702c558f9945997454686262ceb6f0a8d90d621e8bf9b94561e289d75429",
+    "note": "Local uncompressed static server (no gzip/brotli); GitHub Pages compresses text."
+  },
+  "urls": {
+    "public": "http://127.0.0.1:53106/?world=wheat-cypresses",
+    "diagnostic": "http://127.0.0.1:53106/?world=wheat-cypresses&review=1"
+  },
+  "git": {
+    "head": "321b194aab2d5fe62a3ed26b74587047c90a2c2e",
+    "dirty_paths": 0,
+    "describe": "321b194"
+  },
+  "environment": {
+    "browser": "chrome",
+    "browser_version": "159.0.8154.58",
+    "headless": true,
+    "playwright": "1.65.3",
+    "python": "3.12.14",
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "chrome_flags": [
+      "--disable-background-timer-throttling",
+      "--disable-backgrounding-occluded-windows",
+      "--disable-renderer-backgrounding"
+    ],
+    "gpu": {
+      "vendor": "Google Inc. (Apple)",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+  },
+  "cold_load": {
+    "context": "fresh browser context (empty cache), desktop diagnostic page at the painting aspect",
+    "ready_seconds_wall": 1.4,
+    "viewer_load_ms": 1223,
+    "resource_timing_same_origin": {
+      "count": 18,
+      "transfer_bytes": 3484370,
+      "navigation": {
+        "transferSize": 8511,
+        "encodedBodySize": 8211,
+        "domContentLoadedMs": 39,
+        "loadMs": 78
+      },
+      "resources": [
+        {
+          "name": "http://127.0.0.1:53106/fonts/baskervville-latin-400.woff2",
+          "type": "link",
+          "transferSize": 19052,
+          "encodedBodySize": 18752,
+          "decodedBodySize": 18752,
+          "durationMs": 7
+        },
+        {
+          "name": "http://127.0.0.1:53106/assets/index-rzkQm5tF.js",
+          "type": "script",
+          "transferSize": 38184,
+          "encodedBodySize": 37884,
+          "decodedBodySize": 37884,
+          "durationMs": 6
+        },
+        {
+          "name": "http://127.0.0.1:53106/assets/index-YzDfVC29.css",
+          "type": "link",
+          "transferSize": 19691,
+          "encodedBodySize": 19391,
+          "decodedBodySize": 19391,
+          "durationMs": 6
+        },
+        {
+          "name": "http://127.0.0.1:53106/assets/viewer-DOar32qW.js",
+          "type": "script",
+          "transferSize": 373199,
+          "encodedBodySize": 372899,
+          "decodedBodySize": 372899,
+          "durationMs": 5
+        },
+        {
+          "name": "http://127.0.0.1:53106/assets/three.core-FU23J_Zk.js",
+          "type": "script",
+          "transferSize": 237162,
+          "encodedBodySize": 236862,
+          "decodedBodySize": 236862,
+          "durationMs": 5
+        },
+        {
+          "name": "http://127.0.0.1:53106/art/paris/thumb.webp",
+          "type": "img",
+          "transferSize": 58860,
+          "encodedBodySize": 58560,
+          "decodedBodySize": 58560,
+          "durationMs": 3
+        },
+        {
+          "name": "http://127.0.0.1:53106/art/vermeer/thumb.webp",
+          "type": "img",
+          "transferSize": 61006,
+          "encodedBodySize": 60706,
+          "decodedBodySize": 60706,
+          "durationMs": 6
+        },
+        {
+          "name": "http://127.0.0.1:53106/art/bedroom/thumb.webp",
+          "type": "img",
+          "transferSize": 97490,
+          "encodedBodySize": 97190,
+          "decodedBodySize": 97190,
+          "durationMs": 7
+        },
+        {
+          "name": "http://127.0.0.1:53106/art/wheat-cypresses/thumb.webp",
+          "type": "img",
+          "transferSize": 127472,
+          "encodedBodySize": 127172,
+          "decodedBodySize": 127172,
+          "durationMs": 10
+        },
+        {
+          "name": "http://127.0.0.1:53106/art/wheat-cypresses/original.jpg",
+          "type": "img",
+          "transferSize": 1592466,
+          "encodedBodySize": 1592166,
+          "decodedBodySize": 1592166,
+          "durationMs": 14
+        },
+        {
+          "name": "http://127.0.0.1:53106/assets/review-CEorfTRw.js",
+          "type": "script",
+          "transferSize": 813,
+          "encodedBodySize": 513,
+          "decodedBodySize": 513,
+          "durationMs": 9
+        },
+        {
+          "name": "http://127.0.0.1:53106/assets/wheat-cypresses-CqqsNI4y.js",
+          "type": "script",
+          "transferSize": 41294,
+          "encodedBodySize": 40994,
+          "decodedBodySize": 40994,
+          "durationMs": 2
+        },
+        {
+          "name": "http://127.0.0.1:53106/assets/atelier-BWVZbyff.js",
+          "type": "script",
+          "transferSize": 85933,
+          "encodedBodySize": 85633,
+          "decodedBodySize": 85633,
+          "durationMs": 2
+        },
+        {
+          "name": "http://127.0.0.1:53106/art/wheat-cypresses/right.webp",
+          "type": "img",
+          "transferSize": 252970,
+          "encodedBodySize": 252670,
+          "decodedBodySize": 252670,
+          "durationMs": 4
+        },
+        {
+          "name": "http://127.0.0.1:53106/art/wheat-cypresses/back.webp",
+          "type": "img",
+          "transferSize": 249472,
+          "encodedBodySize": 249172,
+          "decodedBodySize": 249172,
+          "durationMs": 4
+        },
+        {
+          "name": "http://127.0.0.1:53106/art/wheat-cypresses/left.webp",
+          "type": "img",
+          "transferSize": 220146,
+          "encodedBodySize": 219846,
+          "decodedBodySize": 219846,
+          "durationMs": 4
+        },
+        {
+          "name": "http://127.0.0.1:53106/favicon.svg",
+          "type": "other",
+          "transferSize": 649,
+          "encodedBodySize": 349,
+          "decodedBodySize": 349,
+          "durationMs": 3
+        }
+      ]
+    },
+    "cross_origin_requests": [],
+    "server_bytes_total": 3478970,
+    "server_requests": [
+      {
+        "path": "/?world=wheat-cypresses&review=1",
+        "status": 200,
+        "bytes": 8211
+      },
+      {
+        "path": "/assets/index-rzkQm5tF.js",
+        "status": 200,
+        "bytes": 37884
+      },
+      {
+        "path": "/assets/index-YzDfVC29.css",
+        "status": 200,
+        "bytes": 19391
+      },
+      {
+        "path": "/fonts/baskervville-latin-400.woff2",
+        "status": 200,
+        "bytes": 18752
+      },
+      {
+        "path": "/art/paris/thumb.webp",
+        "status": 200,
+        "bytes": 58560
+      },
+      {
+        "path": "/assets/three.core-FU23J_Zk.js",
+        "status": 200,
+        "bytes": 236862
+      },
+      {
+        "path": "/assets/viewer-DOar32qW.js",
+        "status": 200,
+        "bytes": 372899
+      },
+      {
+        "path": "/art/bedroom/thumb.webp",
+        "status": 200,
+        "bytes": 97190
+      },
+      {
+        "path": "/art/vermeer/thumb.webp",
+        "status": 200,
+        "bytes": 60706
+      },
+      {
+        "path": "/assets/review-CEorfTRw.js",
+        "status": 200,
+        "bytes": 513
+      },
+      {
+        "path": "/art/wheat-cypresses/thumb.webp",
+        "status": 200,
+        "bytes": 127172
+      },
+      {
+        "path": "/art/wheat-cypresses/original.jpg",
+        "status": 200,
+        "bytes": 1592166
+      },
+      {
+        "path": "/assets/wheat-cypresses-CqqsNI4y.js",
+        "status": 200,
+        "bytes": 40994
+      },
+      {
+        "path": "/assets/atelier-BWVZbyff.js",
+        "status": 200,
+        "bytes": 85633
+      },
+      {
+        "path": "/favicon.svg",
+        "status": 200,
+        "bytes": 349
+      },
+      {
+        "path": "/art/wheat-cypresses/left.webp",
+        "status": 200,
+        "bytes": 219846
+      },
+      {
+        "path": "/art/wheat-cypresses/right.webp",
+        "status": 200,
+        "bytes": 252670
+      },
+      {
+        "path": "/art/wheat-cypresses/back.webp",
+        "status": 200,
+        "bytes": 249172
+      }
+    ]
+  },
+  "identity": {
+    "checked": true,
+    "anchor_ids": [
+      "cypress",
+      "olive",
+      "ridge",
+      "small-cypress",
+      "track"
+    ],
+    "landmark_names": [
+      "cypress",
+      "olive",
+      "ridge",
+      "small-cypress",
+      "track"
+    ],
+    "shared": [
+      "cypress",
+      "olive",
+      "ridge",
+      "small-cypress",
+      "track"
+    ],
+    "start_aspect": 1.2795125666412794,
+    "start_aspect_vs_painting": 0.0
+  },
+  "page_overlays_diagnostic": [
+    {
+      "selector": ".hud",
+      "present": true,
+      "shown": true,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        1100,
+        860
+      ]
+    },
+    {
+      "selector": "#stage-status",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#stage-poster",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": ".stage-poster",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#source",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#joystick",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#controls-help",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#open-compare",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "[data-reset]",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "dialog[open]",
+      "present": false
+    }
+  ],
+  "clean_capture": {
+    "method": "WebGL canvas read in the same task as an in-place re-render (setLook with the pose just read, which rounds yaw/pitch to 0.001 degree); no screenshot of the page",
+    "why": "page overlays (HUD, pad, caption, original thumbnail) cannot appear in these images",
+    "viewport_css": [
+      1100,
+      860
+    ],
+    "device_pixel_ratio": 1
+  },
+  "start_reading": {
+    "status": "ready",
+    "error": null,
+    "position": [
+      0,
+      1.6,
+      0
+    ],
+    "yaw": 0,
+    "pitch": 10.048,
+    "fov": 50.015,
+    "eyeHeight": 1.6,
+    "ground": {
+      "y": 0,
+      "canStand": true
+    },
+    "jump": {
+      "grounded": true,
+      "offset": 0,
+      "velocity": 0,
+      "apex": 0.6,
+      "jumps": 0,
+      "headroom": null
+    },
+    "start": {
+      "position": [
+        0,
+        1.6,
+        0
+      ],
+      "yaw": 0,
+      "pitch": 10.048333121850405,
+      "fov": 50,
+      "aspect": 1.2795125666412794
+    },
+    "canvas": {
+      "cssWidth": 1100,
+      "cssHeight": 860,
+      "pixelWidth": 1100,
+      "pixelHeight": 860,
+      "pixelRatio": 1,
+      "aspect": 1.2791
+    },
+    "landmarks": [
+      {
+        "name": "ridge",
+        "world": [
+          15.6377,
+          36.3192,
+          -222
+        ],
+        "uv": [
+          0.5583,
+          0.5217
+        ],
+        "frameUv": [
+          0.5583,
+          0.5217
+        ],
+        "inFront": true,
+        "onCanvas": true
+      },
+      {
+        "name": "cypress",
+        "world": [
+          10.4421,
+          15.7984,
+          -22
+        ],
+        "uv": [
+          0.8625,
+          0.0497
+        ],
+        "frameUv": [
+          0.8625,
+          0.0495
+        ],
+        "inFront": true,
+        "onCanvas": true
+      },
+      {
+        "name": "small-cypress",
+        "world": [
+          7.6897,
+          7.5619,
+          -21.2
+        ],
+        "uv": [
+          0.794,
+          0.3938
+        ],
+        "frameUv": [
+          0.794,
+          0.3938
+        ],
+        "inFront": true,
+        "onCanvas": true
+      },
+      {
+        "name": "olive",
+        "world": [
+          -3.0452,
+          2.9283,
+          -10.5419
+        ],
+        "uv": [
+          0.2595,
+          0.5537
+        ],
+        "frameUv": [
+          0.2595,
+          0.5537
+        ],
+        "inFront": true,
+        "onCanvas": true
+      },
+      {
+        "name": "track",
+        "world": [
+          0.3735,
+          0.0675,
+          -7.6886
+        ],
+        "uv": [
+          0.5429,
+          0.9184
+        ],
+        "frameUv": [
+          0.5429,
+          0.9185
+        ],
+        "inFront": true,
+        "onCanvas": true
+      }
+    ],
+    "renderer": {
+      "drawCalls": 1589,
+      "trianglesDrawn": 3108726,
+      "geometries": 73,
+      "textures": 11,
+      "programs": 21
+    },
+    "scene": {
+      "objects": 1246,
+      "meshes": 1190,
+      "instancedMeshes": 6,
+      "triangles": 2631706,
+      "materials": 89,
+      "textures": 6,
+      "lights": {
+        "HemisphereLight": 1,
+        "DirectionalLight": 1
+      },
+      "shadowCastingLights": 1,
+      "shadowCastingMeshes": 1162,
+      "fog": {
+        "type": "Fog",
+        "color": "#c3d8d6",
+        "near": 70,
+        "far": 660
+      },
+      "background": "#c3d8d6",
+      "bounds": {
+        "min": [
+          -300,
+          -11.766,
+          -300
+        ],
+        "max": [
+          300,
+          387.038,
+          300
+        ]
+      }
+    },
+    "frames": {
+      "frames": 58,
+      "sampleSize": 57,
+      "fps": 59,
+      "intervalMs": {
+        "mean": 16.96,
+        "p50": 16.7,
+        "p95": 16.78,
+        "max": 33.3
+      },
+      "renderCpuMs": {
+        "mean": 5.04,
+        "p50": 5.3,
+        "p95": 6.3,
+        "max": 14.5
+      },
+      "longFrames": 0
+    },
+    "loadMs": 1223
+  },
+  "directions": {
+    "front": {
+      "file": "dir-front.jpg",
+      "pixels": [
+        1100,
+        860
+      ],
+      "bytes": 352343,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": -0.00035,
+      "requested": {
+        "yaw": 0,
+        "pitch": 10.048333121850405
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 10.048,
+        "fov": 50.015,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        1100,
+        860
+      ],
+      "renderer": {
+        "drawCalls": 1589,
+        "trianglesDrawn": 3108726,
+        "geometries": 73,
+        "textures": 11,
+        "programs": 21
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 10.048,
+        "fov": 50.015,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 10.048333121850405,
+          "fov": 50,
+          "aspect": 1.2795125666412794
+        },
+        "canvas": {
+          "cssWidth": 1100,
+          "cssHeight": 860,
+          "pixelWidth": 1100,
+          "pixelHeight": 860,
+          "pixelRatio": 1,
+          "aspect": 1.2791
+        },
+        "landmarks": [
+          {
+            "name": "ridge",
+            "world": [
+              15.6377,
+              36.3192,
+              -222
+            ],
+            "uv": [
+              0.5583,
+              0.5217
+            ],
+            "frameUv": [
+              0.5583,
+              0.5217
+            ],
+            "inFront": true,
+            "onCanvas": true
+          },
+          {
+            "name": "cypress",
+            "world": [
+              10.4421,
+              15.7984,
+              -22
+            ],
+            "uv": [
+              0.8625,
+              0.0497
+            ],
+            "frameUv": [
+              0.8625,
+              0.0495
+            ],
+            "inFront": true,
+            "onCanvas": true
+          },
+          {
+            "name": "small-cypress",
+            "world": [
+              7.6897,
+              7.5619,
+              -21.2
+            ],
+            "uv": [
+              0.794,
+              0.3938
+            ],
+            "frameUv": [
+              0.794,
+              0.3937
+            ],
+            "inFront": true,
+            "onCanvas": true
+          },
+          {
+            "name": "olive",
+            "world": [
+              -3.0452,
+              2.9283,
+              -10.5419
+            ],
+            "uv": [
+              0.2595,
+              0.5537
+            ],
+            "frameUv": [
+              0.2595,
+              0.5537
+            ],
+            "inFront": true,
+            "onCanvas": true
+          },
+          {
+            "name": "track",
+            "world": [
+              0.3735,
+              0.0675,
+              -7.6886
+            ],
+            "uv": [
+              0.5429,
+              0.9184
+            ],
+            "frameUv": [
+              0.5429,
+              0.9185
+            ],
+            "inFront": true,
+            "onCanvas": true
+          }
+        ],
+        "renderer": {
+          "drawCalls": 1589,
+          "trianglesDrawn": 3108726,
+          "geometries": 73,
+          "textures": 11,
+          "programs": 21
+        },
+        "scene": {
+          "objects": 1246,
+          "meshes": 1190,
+          "instancedMeshes": 6,
+          "triangles": 2631706,
+          "materials": 89,
+          "textures": 6,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 1162,
+          "fog": {
+            "type": "Fog",
+            "color": "#c3d8d6",
+            "near": 70,
+            "far": 660
+          },
+          "background": "#c3d8d6",
+          "bounds": {
+            "min": [
+              -300,
+              -11.766,
+              -300
+            ],
+            "max": [
+              300,
+              387.038,
+              300
+            ]
+          }
+        },
+        "frames": {
+          "frames": 78,
+          "sampleSize": 77,
+          "fps": 59.2,
+          "intervalMs": {
+            "mean": 16.88,
+            "p50": 16.7,
+            "p95": 16.78,
+            "max": 33.3
+          },
+          "renderCpuMs": {
+            "mean": 5.04,
+            "p50": 5.2,
+            "p95": 6.2,
+            "max": 14.5
+          },
+          "longFrames": 0
+        },
+        "loadMs": 1223
+      }
+    },
+    "left": {
+      "file": "dir-left.jpg",
+      "pixels": [
+        1100,
+        860
+      ],
+      "bytes": 314728,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": -0.00035,
+      "requested": {
+        "yaw": 90,
+        "pitch": 10.048333121850405
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 90,
+        "pitch": 10.048,
+        "fov": 50.015,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        1100,
+        860
+      ],
+      "renderer": {
+        "drawCalls": 1460,
+        "trianglesDrawn": 3052058,
+        "geometries": 73,
+        "textures": 11,
+        "programs": 21
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 90,
+        "pitch": 10.048,
+        "fov": 50.015,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 10.048333121850405,
+          "fov": 50,
+          "aspect": 1.2795125666412794
+        },
+        "canvas": {
+          "cssWidth": 1100,
+          "cssHeight": 860,
+          "pixelWidth": 1100,
+          "pixelHeight": 860,
+          "pixelRatio": 1,
+          "aspect": 1.2791
+        },
+        "landmarks": [
+          {
+            "name": "ridge",
+            "world": [
+              15.6377,
+              36.3192,
+              -222
+            ],
+            "uv": [
+              -19.418,
+              4.7363
+            ],
+            "frameUv": [
+              -19.418,
+              4.7378
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "cypress",
+            "world": [
+              10.4421,
+              15.7984,
+              -22
+            ],
+            "uv": [
+              -1.8622,
+              2.6703
+            ],
+            "frameUv": [
+              -1.8622,
+              2.671
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "small-cypress",
+            "world": [
+              7.6897,
+              7.5619,
+              -21.2
+            ],
+            "uv": [
+              -2.22,
+              1.6836
+            ],
+            "frameUv": [
+              -2.22,
+              1.684
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "olive",
+            "world": [
+              -3.0452,
+              2.9283,
+              -10.5419
+            ],
+            "uv": [
+              3.2349,
+              0.2423
+            ],
+            "frameUv": [
+              3.2349,
+              0.2422
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "track",
+            "world": [
+              0.3735,
+              0.0675,
+              -7.6886
+            ],
+            "uv": [
+              -9.6443,
+              -1.9366
+            ],
+            "frameUv": [
+              -9.6443,
+              -1.9375
+            ],
+            "inFront": false,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 1460,
+          "trianglesDrawn": 3052058,
+          "geometries": 73,
+          "textures": 11,
+          "programs": 21
+        },
+        "scene": {
+          "objects": 1246,
+          "meshes": 1190,
+          "instancedMeshes": 6,
+          "triangles": 2631706,
+          "materials": 89,
+          "textures": 6,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 1162,
+          "fog": {
+            "type": "Fog",
+            "color": "#c3d8d6",
+            "near": 70,
+            "far": 660
+          },
+          "background": "#c3d8d6",
+          "bounds": {
+            "min": [
+              -300,
+              -11.766,
+              -300
+            ],
+            "max": [
+              300,
+              387.038,
+              300
+            ]
+          }
+        },
+        "frames": {
+          "frames": 112,
+          "sampleSize": 111,
+          "fps": 57.4,
+          "intervalMs": {
+            "mean": 17.42,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 83.4
+          },
+          "renderCpuMs": {
+            "mean": 4.38,
+            "p50": 4.6,
+            "p95": 6,
+            "max": 14.5
+          },
+          "longFrames": 1
+        },
+        "loadMs": 1223
+      }
+    },
+    "right": {
+      "file": "dir-right.jpg",
+      "pixels": [
+        1100,
+        860
+      ],
+      "bytes": 317599,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": -0.00035,
+      "requested": {
+        "yaw": -90,
+        "pitch": 10.048333121850405
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": -90,
+        "pitch": 10.048,
+        "fov": 50.015,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        1100,
+        860
+      ],
+      "renderer": {
+        "drawCalls": 1384,
+        "trianglesDrawn": 3006158,
+        "geometries": 73,
+        "textures": 11,
+        "programs": 21
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": -90,
+        "pitch": 10.048,
+        "fov": 50.015,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 10.048333121850405,
+          "fov": 50,
+          "aspect": 1.2795125666412794
+        },
+        "canvas": {
+          "cssWidth": 1100,
+          "cssHeight": 860,
+          "pixelWidth": 1100,
+          "pixelHeight": 860,
+          "pixelRatio": 1,
+          "aspect": 1.2791
+        },
+        "landmarks": [
+          {
+            "name": "ridge",
+            "world": [
+              15.6377,
+              36.3192,
+              -222
+            ],
+            "uv": [
+              -8.171,
+              -1.0716
+            ],
+            "frameUv": [
+              -8.171,
+              -1.0722
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "cypress",
+            "world": [
+              10.4421,
+              15.7984,
+              -22
+            ],
+            "uv": [
+              -0.9449,
+              -0.5214
+            ],
+            "frameUv": [
+              -0.9449,
+              -0.5218
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "small-cypress",
+            "world": [
+              7.6897,
+              7.5619,
+              -21.2
+            ],
+            "uv": [
+              -1.563,
+              -0.0637
+            ],
+            "frameUv": [
+              -1.563,
+              -0.0639
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "olive",
+            "world": [
+              -3.0452,
+              2.9283,
+              -10.5419
+            ],
+            "uv": [
+              3.693,
+              1.2126
+            ],
+            "frameUv": [
+              3.693,
+              1.2128
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "track",
+            "world": [
+              0.3735,
+              0.0675,
+              -7.6886
+            ],
+            "uv": [
+              -63.6853,
+              17.3088
+            ],
+            "frameUv": [
+              -63.6853,
+              17.3146
+            ],
+            "inFront": true,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 1384,
+          "trianglesDrawn": 3006158,
+          "geometries": 73,
+          "textures": 11,
+          "programs": 21
+        },
+        "scene": {
+          "objects": 1246,
+          "meshes": 1190,
+          "instancedMeshes": 6,
+          "triangles": 2631706,
+          "materials": 89,
+          "textures": 6,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 1162,
+          "fog": {
+            "type": "Fog",
+            "color": "#c3d8d6",
+            "near": 70,
+            "far": 660
+          },
+          "background": "#c3d8d6",
+          "bounds": {
+            "min": [
+              -300,
+              -11.766,
+              -300
+            ],
+            "max": [
+              300,
+              387.038,
+              300
+            ]
+          }
+        },
+        "frames": {
+          "frames": 142,
+          "sampleSize": 141,
+          "fps": 56.8,
+          "intervalMs": {
+            "mean": 17.61,
+            "p50": 16.7,
+            "p95": 16.78,
+            "max": 83.4
+          },
+          "renderCpuMs": {
+            "mean": 3.96,
+            "p50": 3.6,
+            "p95": 5.9,
+            "max": 14.5
+          },
+          "longFrames": 2
+        },
+        "loadMs": 1223
+      }
+    },
+    "back": {
+      "file": "dir-back.jpg",
+      "pixels": [
+        1100,
+        860
+      ],
+      "bytes": 244631,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": -0.00035,
+      "requested": {
+        "yaw": 180,
+        "pitch": 10.048333121850405
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 180,
+        "pitch": 10.048,
+        "fov": 50.015,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        1100,
+        860
+      ],
+      "renderer": {
+        "drawCalls": 1298,
+        "trianglesDrawn": 2950716,
+        "geometries": 74,
+        "textures": 11,
+        "programs": 21
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 180,
+        "pitch": 10.048,
+        "fov": 50.015,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 10.048333121850405,
+          "fov": 50,
+          "aspect": 1.2795125666412794
+        },
+        "canvas": {
+          "cssWidth": 1100,
+          "cssHeight": 860,
+          "pixelWidth": 1100,
+          "pixelHeight": 860,
+          "pixelRatio": 1,
+          "aspect": 1.2791
+        },
+        "landmarks": [
+          {
+            "name": "ridge",
+            "world": [
+              15.6377,
+              36.3192,
+              -222
+            ],
+            "uv": [
+              0.5617,
+              0.8678
+            ],
+            "frameUv": [
+              0.5617,
+              0.8679
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "cypress",
+            "world": [
+              10.4421,
+              15.7984,
+              -22
+            ],
+            "uv": [
+              0.9561,
+              1.4955
+            ],
+            "frameUv": [
+              0.9561,
+              1.4959
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "small-cypress",
+            "world": [
+              7.6897,
+              7.5619,
+              -21.2
+            ],
+            "uv": [
+              0.8249,
+              1.0171
+            ],
+            "frameUv": [
+              0.8249,
+              1.0173
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "olive",
+            "world": [
+              -3.0452,
+              2.9283,
+              -10.5419
+            ],
+            "uv": [
+              0.2485,
+              0.8324
+            ],
+            "frameUv": [
+              0.2485,
+              0.8325
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "track",
+            "world": [
+              0.3735,
+              0.0675,
+              -7.6886
+            ],
+            "uv": [
+              0.5399,
+              0.4771
+            ],
+            "frameUv": [
+              0.5399,
+              0.4771
+            ],
+            "inFront": false,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 1298,
+          "trianglesDrawn": 2950716,
+          "geometries": 74,
+          "textures": 11,
+          "programs": 21
+        },
+        "scene": {
+          "objects": 1246,
+          "meshes": 1190,
+          "instancedMeshes": 6,
+          "triangles": 2631706,
+          "materials": 89,
+          "textures": 6,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 1162,
+          "fog": {
+            "type": "Fog",
+            "color": "#c3d8d6",
+            "near": 70,
+            "far": 660
+          },
+          "background": "#c3d8d6",
+          "bounds": {
+            "min": [
+              -300,
+              -11.766,
+              -300
+            ],
+            "max": [
+              300,
+              387.038,
+              300
+            ]
+          }
+        },
+        "frames": {
+          "frames": 168,
+          "sampleSize": 167,
+          "fps": 56.6,
+          "intervalMs": {
+            "mean": 17.66,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 83.4
+          },
+          "renderCpuMs": {
+            "mean": 3.65,
+            "p50": 3.1,
+            "p95": 5.9,
+            "max": 14.5
+          },
+          "longFrames": 2
+        },
+        "loadMs": 1223
+      }
+    },
+    "up": {
+      "file": "dir-up.jpg",
+      "pixels": [
+        1100,
+        860
+      ],
+      "bytes": 41539,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": -0.00035,
+      "requested": {
+        "yaw": 0,
+        "pitch": 62
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 62,
+        "fov": 50.015,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        1100,
+        860
+      ],
+      "renderer": {
+        "drawCalls": 1206,
+        "trianglesDrawn": 2924954,
+        "geometries": 74,
+        "textures": 11,
+        "programs": 21
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 62,
+        "fov": 50.015,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 10.048333121850405,
+          "fov": 50,
+          "aspect": 1.2795125666412794
+        },
+        "canvas": {
+          "cssWidth": 1100,
+          "cssHeight": 860,
+          "pixelWidth": 1100,
+          "pixelHeight": 860,
+          "pixelRatio": 1,
+          "aspect": 1.2791
+        },
+        "landmarks": [
+          {
+            "name": "ridge",
+            "world": [
+              15.6377,
+              36.3192,
+              -222
+            ],
+            "uv": [
+              0.5972,
+              1.9282
+            ],
+            "frameUv": [
+              0.5972,
+              1.9287
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "cypress",
+            "world": [
+              10.4421,
+              15.7984,
+              -22
+            ],
+            "uv": [
+              0.8827,
+              1.0981
+            ],
+            "frameUv": [
+              0.8827,
+              1.0983
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "small-cypress",
+            "world": [
+              7.6897,
+              7.5619,
+              -21.2
+            ],
+            "uv": [
+              0.9235,
+              1.6214
+            ],
+            "frameUv": [
+              0.9235,
+              1.6218
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "olive",
+            "world": [
+              -3.0452,
+              2.9283,
+              -10.5419
+            ],
+            "uv": [
+              0.0832,
+              2.0205
+            ],
+            "frameUv": [
+              0.0832,
+              2.0211
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "track",
+            "world": [
+              0.3735,
+              0.0675,
+              -7.6886
+            ],
+            "uv": [
+              0.6387,
+              4.0666
+            ],
+            "frameUv": [
+              0.6387,
+              4.0678
+            ],
+            "inFront": true,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 1206,
+          "trianglesDrawn": 2924954,
+          "geometries": 74,
+          "textures": 11,
+          "programs": 21
+        },
+        "scene": {
+          "objects": 1246,
+          "meshes": 1190,
+          "instancedMeshes": 6,
+          "triangles": 2631706,
+          "materials": 89,
+          "textures": 6,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 1162,
+          "fog": {
+            "type": "Fog",
+            "color": "#c3d8d6",
+            "near": 70,
+            "far": 660
+          },
+          "background": "#c3d8d6",
+          "bounds": {
+            "min": [
+              -300,
+              -11.766,
+              -300
+            ],
+            "max": [
+              300,
+              387.038,
+              300
+            ]
+          }
+        },
+        "frames": {
+          "frames": 194,
+          "sampleSize": 193,
+          "fps": 56.8,
+          "intervalMs": {
+            "mean": 17.62,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 83.4
+          },
+          "renderCpuMs": {
+            "mean": 3.4,
+            "p50": 2.6,
+            "p95": 5.8,
+            "max": 14.5
+          },
+          "longFrames": 2
+        },
+        "loadMs": 1223
+      }
+    },
+    "zenith": {
+      "file": "dir-zenith.jpg",
+      "pixels": [
+        1100,
+        860
+      ],
+      "bytes": 26530,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": -0.00035,
+      "requested": {
+        "yaw": 0,
+        "pitch": 84
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 84,
+        "fov": 50.015,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        1100,
+        860
+      ],
+      "renderer": {
+        "drawCalls": 1206,
+        "trianglesDrawn": 2924954,
+        "geometries": 74,
+        "textures": 11,
+        "programs": 21
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 84,
+        "fov": 50.015,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 10.048333121850405,
+          "fov": 50,
+          "aspect": 1.2795125666412794
+        },
+        "canvas": {
+          "cssWidth": 1100,
+          "cssHeight": 860,
+          "pixelWidth": 1100,
+          "pixelHeight": 860,
+          "pixelRatio": 1,
+          "aspect": 1.2791
+        },
+        "landmarks": [
+          {
+            "name": "ridge",
+            "world": [
+              15.6377,
+              36.3192,
+              -222
+            ],
+            "uv": [
+              0.727,
+              4.5316
+            ],
+            "frameUv": [
+              0.727,
+              4.533
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "cypress",
+            "world": [
+              10.4421,
+              15.7984,
+              -22
+            ],
+            "uv": [
+              1.0329,
+              1.8314
+            ],
+            "frameUv": [
+              1.0329,
+              1.8318
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "small-cypress",
+            "world": [
+              7.6897,
+              7.5619,
+              -21.2
+            ],
+            "uv": [
+              1.2911,
+              3.1926
+            ],
+            "frameUv": [
+              1.2911,
+              3.1935
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "olive",
+            "world": [
+              -3.0452,
+              2.9283,
+              -10.5419
+            ],
+            "uv": [
+              -0.5532,
+              5.0766
+            ],
+            "frameUv": [
+              -0.5532,
+              5.0782
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "track",
+            "world": [
+              0.3735,
+              0.0675,
+              -7.6886
+            ],
+            "uv": [
+              0.0656,
+              -11.1148
+            ],
+            "frameUv": [
+              0.0656,
+              -11.1188
+            ],
+            "inFront": false,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 1206,
+          "trianglesDrawn": 2924954,
+          "geometries": 74,
+          "textures": 11,
+          "programs": 21
+        },
+        "scene": {
+          "objects": 1246,
+          "meshes": 1190,
+          "instancedMeshes": 6,
+          "triangles": 2631706,
+          "materials": 89,
+          "textures": 6,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 1162,
+          "fog": {
+            "type": "Fog",
+            "color": "#c3d8d6",
+            "near": 70,
+            "far": 660
+          },
+          "background": "#c3d8d6",
+          "bounds": {
+            "min": [
+              -300,
+              -11.766,
+              -300
+            ],
+            "max": [
+              300,
+              387.038,
+              300
+            ]
+          }
+        },
+        "frames": {
+          "frames": 218,
+          "sampleSize": 217,
+          "fps": 57.1,
+          "intervalMs": {
+            "mean": 17.51,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 83.4
+          },
+          "renderCpuMs": {
+            "mean": 3.21,
+            "p50": 2.5,
+            "p95": 5.7,
+            "max": 14.5
+          },
+          "longFrames": 2
+        },
+        "loadMs": 1223
+      }
+    }
+  },
+  "reset_after_directions": {
+    "pose": {
+      "position": [
+        0,
+        1.6,
+        0
+      ],
+      "yaw": 0,
+      "pitch": 10.048,
+      "fov": 50.015,
+      "eyeHeight": 1.6,
+      "ground": {
+        "y": 0,
+        "canStand": true
+      }
+    },
+    "position_delta_m": 0.0,
+    "yaw_delta_deg": 0,
+    "pitch_delta_deg": 0.0
+  },
+  "projection_front": {
+    "anchors_file": "references/wheat-cypresses/anchors.json",
+    "painting_size": [
+      1680,
+      1313
+    ],
+    "camera": {
+      "position": [
+        0,
+        1.6,
+        0
+      ],
+      "target": [
+        0.0,
+        1.7744731472478192,
+        -0.9846619322840915
+      ],
+      "fov": 50.015,
+      "aspect": 1.2791
+    },
+    "landmarks": [
+      {
+        "id": "ridge",
+        "world": [
+          15.6377,
+          36.3192,
+          -222
+        ],
+        "viewer_uv": [
+          0.5583,
+          0.5217
+        ],
+        "viewer_frame_uv": [
+          0.5583,
+          0.5217
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.558333,
+          0.521706
+        ],
+        "source_pixel": [
+          938,
+          685
+        ],
+        "frame_error_uv": 3e-05,
+        "frame_error_painting_px": 0.1,
+        "upstream_canvas_uv": [
+          0.55833,
+          0.52169
+        ],
+        "upstream_vs_viewer_uv": 3e-05
+      },
+      {
+        "id": "cypress",
+        "world": [
+          10.4421,
+          15.7984,
+          -22
+        ],
+        "viewer_uv": [
+          0.8625,
+          0.0497
+        ],
+        "viewer_frame_uv": [
+          0.8625,
+          0.0495
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.8625,
+          0.049505
+        ],
+        "source_pixel": [
+          1449,
+          65
+        ],
+        "frame_error_uv": 0.0,
+        "frame_error_painting_px": 0.0,
+        "upstream_canvas_uv": [
+          0.86249,
+          0.04965
+        ],
+        "upstream_vs_viewer_uv": 5e-05
+      },
+      {
+        "id": "small-cypress",
+        "world": [
+          7.6897,
+          7.5619,
+          -21.2
+        ],
+        "viewer_uv": [
+          0.794,
+          0.3938
+        ],
+        "viewer_frame_uv": [
+          0.794,
+          0.3937
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.794048,
+          0.393755
+        ],
+        "source_pixel": [
+          1334,
+          517
+        ],
+        "frame_error_uv": 7e-05,
+        "frame_error_painting_px": 0.1,
+        "upstream_canvas_uv": [
+          0.79404,
+          0.39378
+        ],
+        "upstream_vs_viewer_uv": 5e-05
+      },
+      {
+        "id": "olive",
+        "world": [
+          -3.0452,
+          2.9283,
+          -10.5419
+        ],
+        "viewer_uv": [
+          0.2595,
+          0.5537
+        ],
+        "viewer_frame_uv": [
+          0.2595,
+          0.5537
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.259524,
+          0.553694
+        ],
+        "source_pixel": [
+          436,
+          727
+        ],
+        "frame_error_uv": 2e-05,
+        "frame_error_painting_px": 0.0,
+        "upstream_canvas_uv": [
+          0.25953,
+          0.55367
+        ],
+        "upstream_vs_viewer_uv": 4e-05
+      },
+      {
+        "id": "track",
+        "world": [
+          0.3735,
+          0.0675,
+          -7.6886
+        ],
+        "viewer_uv": [
+          0.5429,
+          0.9184
+        ],
+        "viewer_frame_uv": [
+          0.5429,
+          0.9185
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.542857,
+          0.918507
+        ],
+        "source_pixel": [
+          912,
+          1206
+        ],
+        "frame_error_uv": 4e-05,
+        "frame_error_painting_px": 0.1,
+        "upstream_canvas_uv": [
+          0.54286,
+          0.91835
+        ],
+        "upstream_vs_viewer_uv": 6e-05
+      }
+    ],
+    "anchors_without_world_landmark": [],
+    "note": "frame_error compares frameUv (start.aspect frame) with the measured painting uv. Numbers only; composition is judged by looking at compare-front.jpg."
+  },
+  "frames_directions_viewer": {
+    "frames": 225,
+    "sampleSize": 224,
+    "fps": 57.2,
+    "intervalMs": {
+      "mean": 17.48,
+      "p50": 16.7,
+      "p95": 16.8,
+      "max": 83.4
+    },
+    "renderCpuMs": {
+      "mean": 3.18,
+      "p50": 2.5,
+      "p95": 5.7,
+      "max": 14.5
+    },
+    "longFrames": 2
+  },
+  "compare_front": {
+    "file": "/private/tmp/painting-worlds-six/releases/321b194aab/captures/wheat-cypresses/capture/compare-front.jpg",
+    "size": [
+      2256,
+      926
+    ],
+    "original_aspect": 1.27951,
+    "render_aspect": 1.27907,
+    "original_caption": "Vincent van Gogh, Wheat Field with Cypresses (1889). The Metropolitan Museum of Art, 1993.132."
+  },
+  "walk_video": {
+    "file": "walks.mp4",
+    "start_s": 1.96,
+    "duration_s": 22.46,
+    "bytes": 6183707,
+    "codec": "h264 (libx264 crf 27), no audio",
+    "source": "Playwright screencast recording (about 25 fps); use capture.json for frame timings",
+    "frame_check": {
+      "samples": 7,
+      "band_rows": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rejected": false,
+      "status": "ok",
+      "times_s": [
+        1.8,
+        4.95,
+        8.09,
+        11.24,
+        14.39,
+        17.53,
+        20.68
+      ]
+    }
+  },
+  "routes": [
+    {
+      "id": "route-1",
+      "purpose": "Walk the field path forward to the pale boundary track at the edge of the wheat, then step left along it to stand under the near olive, close enough to see its two twisted trunks, the boughs running into the separate leaf clusters, the slanted leaf dabs and the sky between them.",
+      "steps": [
+        {
+          "walk_to": [
+            0.0,
+            -3.1
+          ]
+        },
+        {
+          "walk_to": [
+            0.0,
+            -6.2
+          ]
+        },
+        {
+          "walk_to": [
+            -0.86,
+            -7.07
+          ]
+        },
+        {
+          "face_toward": [
+            -2.3,
+            1.3,
+            -9.1
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "route-1-view"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "input": "Real input from wheat-cypresses.json: R reset, then walk to (0, -3.1) by W holds and stage-drag turns; walk to (0, -6.2) by W holds and stage-drag turns; walk to (-0.86, -7.07) by W holds and stage-drag turns; face (-2.3, 1.3, -9.1) by mouse drag; stop 500 ms; snapshot route-1-view; stop 300 ms",
+      "start_pose": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 10.048,
+        "fov": 50.015,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "snapshots": [
+        {
+          "file": "route-1-view.jpg",
+          "pixels": [
+            1100,
+            860
+          ],
+          "bytes": 306266,
+          "source": "webgl canvas",
+          "overlays_in_image": false,
+          "aspect_error_vs_painting": -0.00035,
+          "pose": {
+            "position": [
+              -0.8028,
+              1.6462,
+              -7.0009
+            ],
+            "yaw": 35.499,
+            "pitch": -7.584,
+            "fov": 50.015,
+            "eyeHeight": 1.6,
+            "ground": {
+              "y": 0.0462,
+              "canStand": true
+            }
+          },
+          "landmarks": [
+            {
+              "name": "ridge",
+              "world": [
+                15.6377,
+                36.3192,
+                -222
+              ],
+              "uv": [
+                1.2264,
+                0.1222
+              ],
+              "frameUv": [
+                1.2264,
+                0.122
+              ],
+              "inFront": true,
+              "onCanvas": false
+            },
+            {
+              "name": "cypress",
+              "world": [
+                10.4421,
+                15.7984,
+                -22
+              ],
+              "uv": [
+                4.4776,
+                -3.7086
+              ],
+              "frameUv": [
+                4.4776,
+                -3.7101
+              ],
+              "inFront": true,
+              "onCanvas": false
+            },
+            {
+              "name": "small-cypress",
+              "world": [
+                7.6897,
+                7.5619,
+                -21.2
+              ],
+              "uv": [
+                2.6942,
+                -0.7476
+              ],
+              "frameUv": [
+                2.6942,
+                -0.748
+              ],
+              "inFront": true,
+              "onCanvas": false
+            },
+            {
+              "name": "olive",
+              "world": [
+                -3.0452,
+                2.9283,
+                -10.5419
+              ],
+              "uv": [
+                0.5486,
+                0.0089
+              ],
+              "frameUv": [
+                0.5486,
+                0.0087
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "track",
+              "world": [
+                0.3735,
+                0.0675,
+                -7.6886
+              ],
+              "uv": [
+                13.6796,
+                20.1412
+              ],
+              "frameUv": [
+                13.6796,
+                20.148
+              ],
+              "inFront": true,
+              "onCanvas": false
+            }
+          ]
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "what": "walk to (0, -3.1) by W holds and stage-drag turns",
+          "position": [
+            0,
+            1.6,
+            -3.0148
+          ],
+          "yaw": 0,
+          "pitch": 10.048,
+          "can_stand": true,
+          "moved_m": 3.015,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 3.015,
+          "w_holds": 1,
+          "overshoots": 0,
+          "turn_drags": 0,
+          "drag_px": 0.0
+        },
+        {
+          "step": 1,
+          "what": "walk to (0, -6.2) by W holds and stage-drag turns",
+          "position": [
+            0,
+            1.6195,
+            -6.0296
+          ],
+          "yaw": 0,
+          "pitch": 10.048,
+          "can_stand": true,
+          "moved_m": 3.015,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 3.015,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 0,
+          "drag_px": 0.0
+        },
+        {
+          "step": 2,
+          "what": "walk to (-0.86, -7.07) by W holds and stage-drag turns",
+          "position": [
+            -0.8028,
+            1.6433,
+            -7.0009
+          ],
+          "yaw": 39.577,
+          "pitch": 10.048,
+          "can_stand": true,
+          "moved_m": 1.26,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 1.26,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 175.9
+        },
+        {
+          "step": 3,
+          "what": "face (-2.3, 1.3, -9.1) by mouse drag",
+          "position": [
+            -0.8028,
+            1.6462,
+            -7.0009
+          ],
+          "yaw": 35.499,
+          "pitch": -7.584,
+          "can_stand": true,
+          "moved_m": 0.0,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false
+        }
+      ],
+      "obstructions": [],
+      "walk_seconds_wall": 5.31,
+      "end_pose": {
+        "position": [
+          -0.8028,
+          1.6462,
+          -7.0009
+        ],
+        "yaw": 35.499,
+        "pitch": -7.584,
+        "fov": 50.015,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0.0462,
+          "canStand": true
+        }
+      },
+      "straight_line_m": 7.047,
+      "path_length_m": 7.29,
+      "frames_raf": {
+        "frames": 317,
+        "mean_ms": 16.82,
+        "fps": 59.4,
+        "p50_ms": 16.7,
+        "p95_ms": 16.8,
+        "p99_ms": 16.8,
+        "max_ms": 66.7,
+        "over_50ms": 1,
+        "over_100ms": 0
+      },
+      "frames_viewer": {
+        "frames": 412,
+        "sampleSize": 240,
+        "fps": 59.3,
+        "intervalMs": {
+          "mean": 16.87,
+          "p50": 16.7,
+          "p95": 16.8,
+          "max": 66.7
+        },
+        "renderCpuMs": {
+          "mean": 2.68,
+          "p50": 2.4,
+          "p95": 4.1,
+          "max": 4.7
+        },
+        "longFrames": 1
+      },
+      "endpoint": {
+        "file": "route-1.jpg",
+        "pixels": [
+          1100,
+          860
+        ],
+        "bytes": 306266,
+        "source": "webgl canvas",
+        "overlays_in_image": false,
+        "aspect_error_vs_painting": -0.00035
+      },
+      "endpoint_landmarks": [
+        {
+          "name": "ridge",
+          "world": [
+            15.6377,
+            36.3192,
+            -222
+          ],
+          "uv": [
+            1.2264,
+            0.1222
+          ],
+          "frameUv": [
+            1.2264,
+            0.122
+          ],
+          "inFront": true,
+          "onCanvas": false
+        },
+        {
+          "name": "cypress",
+          "world": [
+            10.4421,
+            15.7984,
+            -22
+          ],
+          "uv": [
+            4.4776,
+            -3.7086
+          ],
+          "frameUv": [
+            4.4776,
+            -3.7101
+          ],
+          "inFront": true,
+          "onCanvas": false
+        },
+        {
+          "name": "small-cypress",
+          "world": [
+            7.6897,
+            7.5619,
+            -21.2
+          ],
+          "uv": [
+            2.6942,
+            -0.7476
+          ],
+          "frameUv": [
+            2.6942,
+            -0.748
+          ],
+          "inFront": true,
+          "onCanvas": false
+        },
+        {
+          "name": "olive",
+          "world": [
+            -3.0452,
+            2.9283,
+            -10.5419
+          ],
+          "uv": [
+            0.5486,
+            0.0089
+          ],
+          "frameUv": [
+            0.5486,
+            0.0087
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "track",
+          "world": [
+            0.3735,
+            0.0675,
+            -7.6886
+          ],
+          "uv": [
+            13.6796,
+            20.1412
+          ],
+          "frameUv": [
+            13.6796,
+            20.148
+          ],
+          "inFront": true,
+          "onCanvas": false
+        }
+      ],
+      "end_region": {
+        "centre": [
+          -0.86,
+          -7.07
+        ],
+        "radius": 0.6,
+        "measured_xz": [
+          -0.8028,
+          -7.0009
+        ],
+        "distance_m": 0.09,
+        "inside": true
+      },
+      "video_window_s": [
+        2.26,
+        8.95
+      ]
+    },
+    {
+      "id": "route-2",
+      "purpose": "Turn round and follow the path across the stubble, past the fork to the wooden gate, climb the eight stone steps through the retaining wall and stand on the terrace 1.25 m above the field, looking back over the stooks and the whole wheat field to the cypress group and the blue ridge.",
+      "steps": [
+        {
+          "walk_to": [
+            0.8,
+            2.6
+          ]
+        },
+        {
+          "walk_to": [
+            2.0,
+            6.0
+          ]
+        },
+        {
+          "walk_to": [
+            2.3,
+            8.2
+          ]
+        },
+        {
+          "walk_to": [
+            2.3,
+            11.6
+          ]
+        },
+        {
+          "walk_to": [
+            3.4,
+            12.45
+          ]
+        },
+        {
+          "face_toward": [
+            9.6,
+            7.0,
+            -22.0
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "route-2-view"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "input": "Real input from wheat-cypresses.json: R reset, then walk to (0.8, 2.6) by W holds and stage-drag turns; walk to (2, 6) by W holds and stage-drag turns; walk to (2.3, 8.2) by W holds and stage-drag turns; walk to (2.3, 11.6) by W holds and stage-drag turns; walk to (3.4, 12.45) by W holds and stage-drag turns; face (9.6, 7, -22) by mouse drag; stop 500 ms; snapshot route-2-view; stop 300 ms",
+      "start_pose": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 10.048,
+        "fov": 50.015,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "snapshots": [
+        {
+          "file": "route-2-view.jpg",
+          "pixels": [
+            1100,
+            860
+          ],
+          "bytes": 371402,
+          "source": "webgl canvas",
+          "overlays_in_image": false,
+          "aspect_error_vs_painting": -0.00035,
+          "pose": {
+            "position": [
+              3.3173,
+              2.85,
+              12.378
+            ],
+            "yaw": -10.357,
+            "pitch": 6.772,
+            "fov": 50.015,
+            "eyeHeight": 1.6,
+            "ground": {
+              "y": 1.25,
+              "canStand": true
+            }
+          },
+          "landmarks": [
+            {
+              "name": "ridge",
+              "world": [
+                15.6377,
+                36.3192,
+                -222
+              ],
+              "uv": [
+                0.393,
+                0.4736
+              ],
+              "frameUv": [
+                0.393,
+                0.4736
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "cypress",
+              "world": [
+                10.4421,
+                15.7984,
+                -22
+              ],
+              "uv": [
+                0.5191,
+                0.2431
+              ],
+              "frameUv": [
+                0.5191,
+                0.243
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "small-cypress",
+              "world": [
+                7.6897,
+                7.5619,
+                -21.2
+              ],
+              "uv": [
+                0.4574,
+                0.4783
+              ],
+              "frameUv": [
+                0.4574,
+                0.4783
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "olive",
+              "world": [
+                -3.0452,
+                2.9283,
+                -10.5419
+              ],
+              "uv": [
+                0.0909,
+                0.6233
+              ],
+              "frameUv": [
+                0.0909,
+                0.6234
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "track",
+              "world": [
+                0.3735,
+                0.0675,
+                -7.6886
+              ],
+              "uv": [
+                0.2093,
+                0.7875
+              ],
+              "frameUv": [
+                0.2093,
+                0.7876
+              ],
+              "inFront": true,
+              "onCanvas": true
+            }
+          ]
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "what": "walk to (0.8, 2.6) by W holds and stage-drag turns",
+          "position": [
+            0.794,
+            1.6,
+            2.5803
+          ],
+          "yaw": -162.897,
+          "pitch": 10.048,
+          "can_stand": true,
+          "moved_m": 2.7,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 2.7,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 724.0
+        },
+        {
+          "step": 1,
+          "what": "walk to (2, 6) by W holds and stage-drag turns",
+          "position": [
+            1.9612,
+            1.6,
+            5.8903
+          ],
+          "yaw": -160.574,
+          "pitch": 10.048,
+          "can_stand": true,
+          "moved_m": 3.51,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 3.51,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 10.3
+        },
+        {
+          "step": 2,
+          "what": "walk to (2.3, 8.2) by W holds and stage-drag turns",
+          "position": [
+            2.2878,
+            1.6,
+            8.1166
+          ],
+          "yaw": -171.655,
+          "pitch": 10.048,
+          "can_stand": true,
+          "moved_m": 2.25,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 2.25,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 49.2
+        },
+        {
+          "step": 3,
+          "what": "walk to (2.3, 11.6) by W holds and stage-drag turns",
+          "position": [
+            2.2996,
+            2.8234,
+            11.4913
+          ],
+          "yaw": -179.8,
+          "pitch": 10.048,
+          "can_stand": true,
+          "moved_m": 3.375,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 3.375,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 36.2
+        },
+        {
+          "step": 4,
+          "what": "walk to (3.4, 12.45) by W holds and stage-drag turns",
+          "position": [
+            3.3173,
+            2.85,
+            12.378
+          ],
+          "yaw": -131.063,
+          "pitch": 10.048,
+          "can_stand": true,
+          "moved_m": 1.35,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 1.35,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 216.6
+        },
+        {
+          "step": 5,
+          "what": "face (9.6, 7, -22) by mouse drag",
+          "position": [
+            3.3173,
+            2.85,
+            12.378
+          ],
+          "yaw": -10.357,
+          "pitch": 6.772,
+          "can_stand": true,
+          "moved_m": 0.0,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false
+        }
+      ],
+      "obstructions": [],
+      "walk_seconds_wall": 13.82,
+      "end_pose": {
+        "position": [
+          3.3173,
+          2.85,
+          12.378
+        ],
+        "yaw": -10.357,
+        "pitch": 6.772,
+        "fov": 50.015,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 1.25,
+          "canStand": true
+        }
+      },
+      "straight_line_m": 12.815,
+      "path_length_m": 13.185,
+      "frames_raf": {
+        "frames": 830,
+        "mean_ms": 16.73,
+        "fps": 59.8,
+        "p50_ms": 16.7,
+        "p95_ms": 16.8,
+        "p99_ms": 16.8,
+        "max_ms": 66.7,
+        "over_50ms": 1,
+        "over_100ms": 0
+      },
+      "frames_viewer": {
+        "frames": 1319,
+        "sampleSize": 240,
+        "fps": 59.3,
+        "intervalMs": {
+          "mean": 16.87,
+          "p50": 16.7,
+          "p95": 16.8,
+          "max": 66.7
+        },
+        "renderCpuMs": {
+          "mean": 3.69,
+          "p50": 3.4,
+          "p95": 6.8,
+          "max": 10.7
+        },
+        "longFrames": 1
+      },
+      "endpoint": {
+        "file": "route-2.jpg",
+        "pixels": [
+          1100,
+          860
+        ],
+        "bytes": 371402,
+        "source": "webgl canvas",
+        "overlays_in_image": false,
+        "aspect_error_vs_painting": -0.00035
+      },
+      "endpoint_landmarks": [
+        {
+          "name": "ridge",
+          "world": [
+            15.6377,
+            36.3192,
+            -222
+          ],
+          "uv": [
+            0.393,
+            0.4736
+          ],
+          "frameUv": [
+            0.393,
+            0.4736
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "cypress",
+          "world": [
+            10.4421,
+            15.7984,
+            -22
+          ],
+          "uv": [
+            0.5191,
+            0.2431
+          ],
+          "frameUv": [
+            0.5191,
+            0.243
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "small-cypress",
+          "world": [
+            7.6897,
+            7.5619,
+            -21.2
+          ],
+          "uv": [
+            0.4574,
+            0.4783
+          ],
+          "frameUv": [
+            0.4574,
+            0.4783
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "olive",
+          "world": [
+            -3.0452,
+            2.9283,
+            -10.5419
+          ],
+          "uv": [
+            0.0909,
+            0.6233
+          ],
+          "frameUv": [
+            0.0909,
+            0.6234
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "track",
+          "world": [
+            0.3735,
+            0.0675,
+            -7.6886
+          ],
+          "uv": [
+            0.2093,
+            0.7875
+          ],
+          "frameUv": [
+            0.2093,
+            0.7876
+          ],
+          "inFront": true,
+          "onCanvas": true
+        }
+      ],
+      "end_region": {
+        "centre": [
+          3.4,
+          12.45
+        ],
+        "radius": 0.6,
+        "measured_xz": [
+          3.3173,
+          12.378
+        ],
+        "distance_m": 0.11,
+        "inside": true
+      },
+      "video_window_s": [
+        8.95,
+        23.92
+      ]
+    }
+  ],
+  "reached": {
+    "min_travel_m": 0.3,
+    "min_endpoint_separation_m": 0.3,
+    "floors_note": "defaults are the upstream validator floors (0.3 m); small rooms are not asked for more",
+    "endpoint_gap_m": {
+      "route-1/route-2": 19.849
+    }
+  },
+  "public_desktop": {
+    "label": "real public page, desktop Chrome, 1440x900 CSS, mouse and keyboard",
+    "url": "http://127.0.0.1:53106/?world=wheat-cypresses",
+    "viewport": [
+      1440,
+      900
+    ],
+    "shots": {
+      "initial": {
+        "file": "public-desktop-initial.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 366684,
+        "source": "page screenshot",
+        "note": "Public page at load, before any input"
+      },
+      "walked": {
+        "file": "public-desktop-walked.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 368314,
+        "source": "page screenshot",
+        "note": "After real key holds W 900 ms and E 500 ms"
+      },
+      "compare": {
+        "file": "public-desktop-compare.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 222332,
+        "source": "page screenshot",
+        "note": "Compare dialog opened with the mouse"
+      },
+      "original": {
+        "file": "public-desktop-original.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 254879,
+        "source": "page screenshot",
+        "note": "Original inspector opened with the mouse"
+      },
+      "reset": {
+        "file": "public-desktop-reset.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 366756,
+        "source": "page screenshot",
+        "note": "After clicking Reset"
+      }
+    },
+    "review_api_absent_on_public_page": true,
+    "layout": {
+      "inner": [
+        1440,
+        900
+      ],
+      "document": [
+        1440,
+        900
+      ],
+      "hasTouchClass": false,
+      "pointerCoarse": false,
+      "title": "Wheat Field with Cypresses"
+    },
+    "difference_from_initial": {
+      "walked": 31.06,
+      "reset": 0.02
+    },
+    "has_touch_class_after_mouse_use": false
+  },
+  "mobile": {
+    "label": {
+      "emulated": true,
+      "real_device": false,
+      "method": "Desktop chrome with Playwright device emulation: 390x844 CSS viewport, DPR 3, touch, mobile user agent (Pixel 7 string). Touch via CDP Input.dispatchTouchEvent."
+    },
+    "url": "http://127.0.0.1:53106/?world=wheat-cypresses",
+    "shots": {
+      "initial": {
+        "file": "mobile-emulated-initial.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 370516,
+        "source": "page screenshot",
+        "note": "Public page at load, before any input"
+      },
+      "joystick": {
+        "file": "mobile-emulated-joystick.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 365076,
+        "source": "page screenshot",
+        "note": "After holding the touch pad at [0.0, -0.85] of travel for 668 ms"
+      },
+      "drag": {
+        "file": "mobile-emulated-drag.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 394721,
+        "source": "page screenshot",
+        "note": "After a one-finger touch drag of (-140, +0) CSS px on the stage"
+      },
+      "together": {
+        "file": "mobile-emulated-together.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 361158,
+        "source": "page screenshot",
+        "note": "Pad held with one finger while a second finger drags the opposite way"
+      },
+      "compare": {
+        "file": "mobile-emulated-compare.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 295247,
+        "source": "page screenshot",
+        "note": "Compare dialog opened by tapping Compare"
+      },
+      "original": {
+        "file": "mobile-emulated-original.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 458292,
+        "source": "page screenshot",
+        "note": "Original inspector opened by tapping the original thumbnail"
+      },
+      "reset": {
+        "file": "mobile-emulated-reset.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 370897,
+        "source": "page screenshot",
+        "note": "After tapping Reset"
+      }
+    },
+    "viewport": [
+      390,
+      844
+    ],
+    "device_scale_factor": 3,
+    "review_api_absent_on_public_page": true,
+    "layout": {
+      "inner": [
+        390,
+        844
+      ],
+      "document": [
+        390,
+        844
+      ],
+      "hasTouchClass": false,
+      "pointerCoarse": true,
+      "title": "Wheat Field with Cypresses"
+    },
+    "control_boxes_css_before_touch": {
+      "joystick": {
+        "x": 14.390625,
+        "y": 725.609375,
+        "width": 104,
+        "height": 104
+      },
+      "compare_open": {
+        "x": 211.015625,
+        "y": 70.65625,
+        "width": 90.859375,
+        "height": 44
+      },
+      "reset": {
+        "x": 309.875,
+        "y": 70.65625,
+        "width": 68.125,
+        "height": 44
+      },
+      "original_open": {
+        "x": 239.40625,
+        "y": 683.46875,
+        "width": 132.59375,
+        "height": 103.53125
+      }
+    },
+    "stage_box_css": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844
+    },
+    "joystick_visible": true,
+    "has_touch_class": false,
+    "look_start_css": [
+      253.5,
+      337.6
+    ],
+    "joystick_box_css": {
+      "x": 14.390625,
+      "y": 725.609375,
+      "width": 104,
+      "height": 104
+    },
+    "touch_frames": {
+      "label": "desktop Chrome touch emulation (CDP touch events), not a real device",
+      "method": "passive touch listeners + requestAnimationFrame; only intervals with a contact down at both ends",
+      "frames_total": 458,
+      "sample_count": 223,
+      "active_seconds": 3.72,
+      "mean_fps": 60.0,
+      "mean_ms": 16.67,
+      "p50_ms": 16.7,
+      "p95_ms": 16.7
+    },
+    "two_touch_proof": {
+      "method": "passive touch + pointer listeners in the page; every animation frame stamped with the number of live contacts",
+      "max_contacts_whole_run": 2,
+      "pointerdowns_whole_run": 9,
+      "window": "together",
+      "frames_in_window": 72,
+      "frames_with_two_contacts": 70,
+      "max_contacts_in_window": 2,
+      "distinct_pointer_ids": [
+        4,
+        5
+      ],
+      "pointer_types": [
+        "touch"
+      ],
+      "pointer_targets": [
+        "joystick",
+        "stage-view"
+      ],
+      "genuine_two_touch": true
+    },
+    "difference_from_initial": {
+      "joystick": 11.96,
+      "drag": 23.22,
+      "together": 15.87,
+      "reset": 0.1
+    },
+    "difference_note": "Mean absolute grey difference (0-255) against the initial screenshot; raw numbers, not a pass/fail threshold.",
+    "video": {
+      "file": "mobile.mp4",
+      "start_s": 1.33,
+      "duration_s": 7.84,
+      "bytes": 647367,
+      "codec": "h264 (libx264 crf 27), no audio",
+      "source": "Playwright screencast recording (about 25 fps); use capture.json for frame timings",
+      "frame_check": {
+        "samples": 7,
+        "band_rows": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejected": false,
+        "status": "ok",
+        "times_s": [
+          0.62,
+          1.72,
+          2.81,
+          3.9,
+          4.99,
+          6.08,
+          7.18
+        ]
+      }
+    }
+  },
+  "mobile_readings": {
+    "label": "phone emulation on the diagnostic page; camera read after each real touch gesture",
+    "url": "http://127.0.0.1:53106/?world=wheat-cypresses&review=1&joystick=1",
+    "stage_box_css": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844
+    },
+    "joystick_visible": true,
+    "has_touch_class": false,
+    "look_start_css": [
+      253.5,
+      337.6
+    ],
+    "joystick_box_css": {
+      "x": 14.390625,
+      "y": 725.609375,
+      "width": 104,
+      "height": 104
+    },
+    "two_touch_proof": {
+      "method": "passive touch + pointer listeners in the page; every animation frame stamped with the number of live contacts",
+      "max_contacts_whole_run": 2,
+      "pointerdowns_whole_run": 4,
+      "window": "together",
+      "frames_in_window": 109,
+      "frames_with_two_contacts": 105,
+      "max_contacts_in_window": 2,
+      "distinct_pointer_ids": [
+        4,
+        5
+      ],
+      "pointer_types": [
+        "touch"
+      ],
+      "pointer_targets": [
+        "joystick",
+        "stage-view"
+      ],
+      "genuine_two_touch": true
+    },
+    "poses": {
+      "start": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 10.048,
+        "fov": 104.487,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "joystick": {
+        "position": [
+          0,
+          1.6,
+          -1.9862
+        ],
+        "yaw": 0,
+        "pitch": 10.048,
+        "fov": 104.487,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "note": "After holding the touch pad at [0.0, -0.85] of travel for 668 ms"
+      },
+      "drag": {
+        "position": [
+          0,
+          1.6,
+          -1.9862
+        ],
+        "yaw": -50.4,
+        "pitch": 10.048,
+        "fov": 104.487,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "note": "After a one-finger touch drag of (-140, +0) CSS px on the stage"
+      },
+      "together": {
+        "position": [
+          -0.1684,
+          1.6103,
+          -5.37
+        ],
+        "yaw": -0.0,
+        "pitch": 10.048,
+        "fov": 104.487,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0.0104,
+          "canStand": true
+        },
+        "note": "Pad held with one finger while a second finger drags the opposite way"
+      }
+    },
+    "effects": {
+      "joystick_moved_m": 1.986,
+      "drag_turned_deg": 50.4,
+      "together_moved_m": 3.388,
+      "together_turned_deg": 50.4
+    },
+    "status": "done"
+  },
+  "finished": "2026-12-11T05:44:18+00:00",
+  "status": "complete",
+  "browser_errors": [],
+  "failures": [],
+  "files": [
+    "compare-front.jpg",
+    "dir-back.jpg",
+    "dir-front.jpg",
+    "dir-left.jpg",
+    "dir-right.jpg",
+    "dir-up.jpg",
+    "dir-zenith.jpg",
+    "manifest.skeleton.json",
+    "mobile-emulated-compare.jpg",
+    "mobile-emulated-drag.jpg",
+    "mobile-emulated-initial.jpg",
+    "mobile-emulated-joystick.jpg",
+    "mobile-emulated-original.jpg",
+    "mobile-emulated-reset.jpg",
+    "mobile-emulated-together.jpg",
+    "mobile.mp4",
+    "public-desktop-compare.jpg",
+    "public-desktop-initial.jpg",
+    "public-desktop-original.jpg",
+    "public-desktop-reset.jpg",
+    "public-desktop-walked.jpg",
+    "route-1-view.jpg",
+    "route-1.jpg",
+    "route-2-view.jpg",
+    "route-2.jpg",
+    "walks.mp4"
+  ],
+  "total_output_bytes": 14375683
+}

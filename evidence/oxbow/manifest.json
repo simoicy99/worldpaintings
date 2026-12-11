@@ -1,0 +1,223 @@
+{
+  "worlds": [
+    {
+      "id": "oxbow",
+      "revision": "321b194aab2d5fe62a3ed26b74587047c90a2c2e",
+      "status": "passed",
+      "sky_mode": "outdoor",
+      "issues": [],
+      "plan": {
+        "left": "Near weathered tree, woodland ridge, wet rocks and a protected footpath in storm shade.",
+        "right": "Bright valley edge, fields and a bend of the river in the remote distance, broken shrubs at the rim.",
+        "back": "Wooded slope and trail withdrawing from the cliff, broken granite steps, storm cloud above.",
+        "front": "From a storm-darkened high ridge, a great cultivated oxbow valley opens ahead/right, foreground broken tree at left.",
+        "up": "Close the view overhead as recorded for sky_mode 'outdoor' in the capture plan."
+      },
+      "hero_features": [
+        {
+          "feature": "Storm tree",
+          "source_basis": "A lightning-damaged tree marks the rocky foreground against the cloud.",
+          "implementation": "The near walk ends beneath its thorn-like projecting limbs and broken crown.",
+          "passed": true
+        },
+        {
+          "feature": "Connecticut River bend",
+          "source_basis": "The bright river doubles back around planted fields under the sun.",
+          "implementation": "Separate river and field shapes occupy the distant basin below the ridge.",
+          "passed": true
+        },
+        {
+          "feature": "Rocky overlook",
+          "source_basis": "The painter looks out from a high, stony wooded slope.",
+          "implementation": "Boulders, a fern-lined trail and solid steps connect the two levels of the lookout.",
+          "passed": true
+        }
+      ],
+      "captures": [
+        {
+          "view": "front",
+          "file": "capture/dir-front.jpg",
+          "position": [
+            0,
+            1.65,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 1.25,
+          "viewport": [
+            1100,
+            748
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The storm bank darkens the left half of the valley. A broken tree stands on the rocky slope above the river’s bright bend."
+        },
+        {
+          "view": "left",
+          "file": "capture/dir-left.jpg",
+          "position": [
+            0,
+            1.65,
+            0
+          ],
+          "yaw": 90,
+          "pitch": 1.25,
+          "viewport": [
+            1100,
+            748
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The trail passes tree trunks, rocks and young ferns under the darker section of the sky."
+        },
+        {
+          "view": "right",
+          "file": "capture/dir-right.jpg",
+          "position": [
+            0,
+            1.65,
+            0
+          ],
+          "yaw": -90,
+          "pitch": 1.25,
+          "viewport": [
+            1100,
+            748
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The other side of the lookout opens onto the patchwork of fields below. Sparse shrubs and rocky ground mark the edge."
+        },
+        {
+          "view": "back",
+          "file": "capture/dir-back.jpg",
+          "position": [
+            0,
+            1.65,
+            0
+          ],
+          "yaw": 180,
+          "pitch": 1.25,
+          "viewport": [
+            1100,
+            748
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Stone stairs lead through an opening between shaded trunks on the hill."
+        },
+        {
+          "view": "up",
+          "file": "capture/dir-up.jpg",
+          "position": [
+            0,
+            1.65,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 62,
+          "viewport": [
+            1100,
+            748
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Soft grey, cream and a little blue break apart in the departing cloud."
+        },
+        {
+          "view": "zenith",
+          "file": "capture/dir-zenith.jpg",
+          "position": [
+            0,
+            1.65,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 84,
+          "viewport": [
+            1100,
+            748
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Dark grey cloud dominates directly overhead with a diffuse light patch at the edge."
+        }
+      ],
+      "routes": [
+        {
+          "purpose": "Walk down the trodden descent from the shoulder onto the bench and stop at the root flare of the storm tree, looking up its mossy stem to the shattered top, with the bent stem and the crown overhead.",
+          "input": "Real input from oxbow.json: R reset, then walk to (0.4, -3) by W holds and stage-drag turns; walk to (0.2, -6.4) by W holds and stage-drag turns; walk to (-0.5, -9.3) by W holds and stage-drag turns; walk to (-1, -10.4) by W holds and stage-drag turns; face (-4.1, 1.5, -11.5) by mouse drag; stop 500 ms; snapshot route-1-view; stop 300 ms",
+          "start": [
+            0,
+            1.65,
+            0
+          ],
+          "end": [
+            -0.9455,
+            -0.4079,
+            -10.2752
+          ],
+          "file": "capture/route-1.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "Near the blasted trunk, looking up shows the hooked crown, splintered branch ends and broken limbs against the storm cloud."
+        },
+        {
+          "purpose": "Turn round, climb the thirteen granite treads under the hemlock and oaks to the lookout slab 2.6 m above the painter's stand, and look back over the shoulder, the storm tree and the artist's ledge to the whole river bend.",
+          "input": "Real input from oxbow.json: R reset, then walk to (0.1, 1.8) by W holds and stage-drag turns; walk to (-0.2, 3.2) by W holds and stage-drag turns; walk to (-1.5, 7.2) by W holds and stage-drag turns; walk to (-2.8, 11.2) by W holds and stage-drag turns; walk to (-3.1, 13) by W holds and stage-drag turns; face (3.7, -4.2, -22) by mouse drag; stop 500 ms; snapshot route-2-view; stop 300 ms",
+          "start": [
+            0,
+            1.65,
+            0
+          ],
+          "end": [
+            -3.0743,
+            4.25,
+            12.8577
+          ],
+          "file": "capture/route-2.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "I followed the stone steps to the higher clearing. The nearest treads, ferns and branches frame the full river bend when looking back."
+        }
+      ],
+      "checks": {
+        "composition": {
+          "passed": true,
+          "note": "The storm bank darkens the left half of the valley. A broken tree stands on the rocky slope above the river’s bright bend. Measured landmarks project within 0.00006 of the museum image (worst: distant-crest)."
+        },
+        "sky": {
+          "passed": true,
+          "note": "Soft grey, cream and a little blue break apart in the departing cloud. Dark grey cloud dominates directly overhead with a diffuse light patch at the edge."
+        },
+        "surroundings": {
+          "passed": true,
+          "note": "The trail passes tree trunks, rocks and young ferns under the darker section of the sky. The other side of the lookout opens onto the patchwork of fields below. Sparse shrubs and rocky ground mark the edge. Stone stairs lead through an opening between shaded trunks on the hill."
+        },
+        "hero_detail": {
+          "passed": true,
+          "note": "Storm tree: A lightning-damaged tree marks the rocky foreground against the cloud. The near walk ends beneath its thorn-like projecting limbs and broken crown. Connecticut River bend: The bright river doubles back around planted fields under the sun. Separate river and field shapes occupy the distant basin below the ridge. Rocky overlook: The painter looks out from a high, stony wooded slope. Boulders, a fern-lined trail and solid steps connect the two levels of the lookout."
+        },
+        "runtime": {
+          "passed": true,
+          "note": "Finite geometry: 80 geometries (93 drawable, 46 materials), no invalid or non-finite transforms, 817 standable samples within 8 m, start standable. route-1 ended 0.14 m from its target after 10.32 m (path 10.48 m), route-2 ended 0.14 m from its target after 13.22 m (path 13.32 m). Frame rate on the walks: 60 fps; 60 fps; long frames [0, 0]. No browser errors and no capture failures; 68 of 70 frames in the together window held two touch contacts (pointer ids [4, 5], touch)."
+        },
+        "mobile": {
+          "passed": true,
+          "note": "The storm and river remain legible in the tall crop. Walking moves the blasted tree across the view and dragging exposes the fields and cliff edge. Compare and Original both open, and Reset restores the valley. The recorded touches changed the view (mean grey difference from the initial shot: joystick 6.01, drag 28.28, together 6.85, reset 0.09), and 68 of 70 frames in the together window held two touch contacts (pointer ids [4, 5], touch).",
+          "file": "capture/mobile-emulated-initial.jpg",
+          "viewport": [
+            390,
+            844
+          ]
+        },
+        "lighting": {
+          "passed": true,
+          "note": "The storm side is markedly darker than the sun over the fields. At the first endpoint narrow lit projections along the broken branches stand against the cool grey cloud.",
+          "file": "capture/dir-front.jpg",
+          "moved_file": "capture/route-1.jpg"
+        }
+      }
+    }
+  ]
+}

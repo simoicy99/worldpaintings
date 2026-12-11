@@ -1,0 +1,223 @@
+{
+  "worlds": [
+    {
+      "id": "trouville",
+      "revision": "812159301ab5f52c965e4ed98326826fdc3e68c6",
+      "status": "passed",
+      "sky_mode": "outdoor",
+      "issues": [],
+      "plan": {
+        "left": "Look along wet beach toward seated visitors, a few awnings, warm sand and distant coast.",
+        "right": "Turn along tide line, calm Channel to one side, open sand with a single small cart in distance.",
+        "back": "Face inland from water to dunes and grasses, beach chairs, a low timber stair, bright marine sky behind.",
+        "front": "Low Channel beach at Trouville. Bathing cart and horse stand toward sea, high soft cloud, people in coats.",
+        "up": "Close the view overhead as recorded for sky_mode 'outdoor' in the capture plan."
+      },
+      "hero_features": [
+        {
+          "feature": "Horse and bathing machine",
+          "source_basis": "A dark horse and a green cabin punctuate the wet sand.",
+          "implementation": "The horse, rider, harness shafts, four legs and wheeled cabin separate along the first path.",
+          "passed": true
+        },
+        {
+          "feature": "Beach party and marker",
+          "source_basis": "A thin vertical post divides a seated group and the horse on the far shore.",
+          "implementation": "The marker and scattered beachgoers stand separately against the sea when approached from the steps.",
+          "passed": true
+        },
+        {
+          "feature": "Dune and timber stair",
+          "source_basis": "The artist looks from dry sand toward wet strand.",
+          "implementation": "Wooden treads rise beyond the easel, with railings and an unobstructed view back down to the water.",
+          "passed": true
+        }
+      ],
+      "captures": [
+        {
+          "view": "front",
+          "file": "capture/dir-front.jpg",
+          "position": [
+            0,
+            1.08,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 6.55,
+          "viewport": [
+            1100,
+            611
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The shore party and parasol gather to the left of the marker; the rider and bathing machine stand against the pale water to its right."
+        },
+        {
+          "view": "left",
+          "file": "capture/dir-left.jpg",
+          "position": [
+            0,
+            1.08,
+            0
+          ],
+          "yaw": 90,
+          "pitch": 6.55,
+          "viewport": [
+            1100,
+            611
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Looking along the beach opens a wide bank of sand with a timber sun shelter at its edge."
+        },
+        {
+          "view": "right",
+          "file": "capture/dir-right.jpg",
+          "position": [
+            0,
+            1.08,
+            0
+          ],
+          "yaw": -90,
+          "pitch": 6.55,
+          "viewport": [
+            1100,
+            611
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The reverse side of a bathing cabin stands on its wheels by the water. Dune grass follows the edge of the sand."
+        },
+        {
+          "view": "back",
+          "file": "capture/dir-back.jpg",
+          "position": [
+            0,
+            1.08,
+            0
+          ],
+          "yaw": 180,
+          "pitch": 6.55,
+          "viewport": [
+            1100,
+            611
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "A flight of wooden steps climbs the dune. Simple railings and beach chairs occupy the ridge."
+        },
+        {
+          "view": "up",
+          "file": "capture/dir-up.jpg",
+          "position": [
+            0,
+            1.08,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 62,
+          "viewport": [
+            1100,
+            611
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Grey and pale blue brushwork breaks up the light cloud cover above the beach."
+        },
+        {
+          "view": "zenith",
+          "file": "capture/dir-zenith.jpg",
+          "position": [
+            0,
+            1.08,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 84,
+          "viewport": [
+            1100,
+            611
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The overhead cloud becomes a broad, warm grey with little directional detail."
+        }
+      ],
+      "routes": [
+        {
+          "purpose": "Walk down the dry sand past the red cloth to stand beside the black dog and the couple, then look across the wet strand at the harnessed horse and the bathing machine a few metres on.",
+          "input": "Real input from trouville.json: R reset, then walk to (1, -3.4) by W holds and Q/E turns; walk to (1.6, -6.6) by W holds and Q/E turns; walk to (1.9, -9.6) by W holds and Q/E turns; walk to (0.5, -12.3) by W holds and Q/E turns; face (1.8, 1.4, -18.5) by mouse drag; stop 500 ms; snapshot route-1-view; stop 300 ms",
+          "start": [
+            0,
+            1.08,
+            0
+          ],
+          "end": [
+            0.5605,
+            1.08,
+            -12.3165
+          ],
+          "file": "capture/route-1.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "The horse, its rider and the cabin separate as I walk up. At the endpoint the horse’s head and legs stand clear of the two cabin wheels."
+        },
+        {
+          "purpose": "Turn inland along the duckboards, climb the timber stair up the dune bank and stand on the landing 1.9 m above the beach, looking back over the whole strand to the bathing machine, the crowd and the sea.",
+          "input": "Real input from trouville.json: R reset, then walk to (0.9, 2.6) by W holds and Q/E turns; walk to (2.6, 7.2) by W holds and Q/E turns; walk to (3, 8.4) by W holds and Q/E turns; walk to (3, 12.9) by W holds and Q/E turns; walk to (3, 13.9) by W holds and Q/E turns; face (1.5, 1.2, -17) by mouse drag; stop 500 ms; snapshot route-2-view; stop 300 ms",
+          "start": [
+            0,
+            1.08,
+            0
+          ],
+          "end": [
+            2.9511,
+            2.98,
+            14.0296
+          ],
+          "file": "capture/route-2.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "I climbed the timber steps and turned back from behind the rail. The wet strand, horse and other beachgoers now lie below me, with sand and footsteps in the foreground."
+        }
+      ],
+      "checks": {
+        "composition": {
+          "passed": true,
+          "note": "The shore party and parasol gather to the left of the marker; the rider and bathing machine stand against the pale water to its right. Measured landmarks project within 0.00275 of the museum image (worst: hut)."
+        },
+        "sky": {
+          "passed": true,
+          "note": "Grey and pale blue brushwork breaks up the light cloud cover above the beach. The overhead cloud becomes a broad, warm grey with little directional detail."
+        },
+        "surroundings": {
+          "passed": true,
+          "note": "Looking along the beach opens a wide bank of sand with a timber sun shelter at its edge. The reverse side of a bathing cabin stands on its wheels by the water. Dune grass follows the edge of the sand. A flight of wooden steps climbs the dune. Simple railings and beach chairs occupy the ridge."
+        },
+        "hero_detail": {
+          "passed": true,
+          "note": "Horse and bathing machine: A dark horse and a green cabin punctuate the wet sand. The horse, rider, harness shafts, four legs and wheeled cabin separate along the first path. Beach party and marker: A thin vertical post divides a seated group and the horse on the far shore. The marker and scattered beachgoers stand separately against the sea when approached from the steps. Dune and timber stair: The artist looks from dry sand toward wet strand. Wooden treads rise beyond the easel, with railings and an unobstructed view back down to the water."
+        },
+        "runtime": {
+          "passed": true,
+          "note": "Finite geometry: 173 geometries (225 drawable, 117 materials), no invalid or non-finite transforms, 1047 standable samples within 8 m, start standable. route-1 ended 0.06 m from its target after 12.33 m (path 12.92 m), route-2 ended 0.14 m from its target after 14.34 m (path 14.54 m). Frame rate on the walks: 60 fps; 60 fps; long frames [0, 0]. No browser errors and no capture failures; 97 of 106 frames in the together window held two touch contacts (pointer ids [4, 5], touch)."
+        },
+        "mobile": {
+          "passed": true,
+          "note": "Both the rider and the beach party fit in the portrait opening. A touch drag reaches the groynes and a simultaneous walk and turn passes the party. Compare and Original open, and Reset returns to the rider. The recorded touches changed the view (mean grey difference from the initial shot: joystick 10.64, drag 13.61, together 11.01, reset 0.09), and 97 of 106 frames in the together window held two touch contacts (pointer ids [4, 5], touch).",
+          "file": "capture/mobile-emulated-initial.jpg",
+          "viewport": [
+            390,
+            844
+          ]
+        },
+        "lighting": {
+          "passed": true,
+          "note": "The lightly overcast sky keeps the figures a dark value against the water. Up close the cabin’s green-grey panels turn into shade beneath its roof and behind the horse.",
+          "file": "capture/dir-front.jpg",
+          "moved_file": "capture/route-1.jpg"
+        }
+      }
+    }
+  ]
+}

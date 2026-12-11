@@ -1,0 +1,223 @@
+{
+  "worlds": [
+    {
+      "id": "wheat-cypresses",
+      "revision": "321b194aab2d5fe62a3ed26b74587047c90a2c2e",
+      "status": "passed",
+      "sky_mode": "outdoor",
+      "issues": [],
+      "plan": {
+        "left": "Olive orchard at the left edge of the field, narrow dirt boundary and distant hill.",
+        "right": "Continuation of golden wheat and cypress-side earthen track, wind bending rows, blue hills.",
+        "back": "Field path across stubble toward a low farm wall, no duplicate pair of cypresses or mountains in every direction.",
+        "front": "Bright Provençal wheat field, blue Alpilles ridge ahead, two cypresses to the right, olive to the left, thick restless paint.",
+        "up": "Close the view overhead as recorded for sky_mode 'outdoor' in the capture plan."
+      },
+      "hero_features": [
+        {
+          "feature": "Cypress group",
+          "source_basis": "Two dark vertical forms rise above the wheat at the right.",
+          "implementation": "From the terrace the cypress stands beyond the near field, with the separate ridge and clouds behind it.",
+          "passed": true
+        },
+        {
+          "feature": "Silver-green olive",
+          "source_basis": "The broad, swirling olive crown leans over the left field.",
+          "implementation": "The lower walk reaches the trunks and separates parts of the crown against the sky.",
+          "passed": true
+        },
+        {
+          "feature": "Fields and terrace",
+          "source_basis": "Bands of yellow grain, green path and blue foothill cross the composition.",
+          "implementation": "The wheat, sheaves, low limestone wall and steps give the two walks separate elevations.",
+          "passed": true
+        }
+      ],
+      "captures": [
+        {
+          "view": "front",
+          "file": "capture/dir-front.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 10.048,
+          "viewport": [
+            1100,
+            860
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The olive tree sits left of the dark twin cypresses. Blue ridge, pale sweeping clouds, the warm grain and a narrow green track keep their painted positions."
+        },
+        {
+          "view": "left",
+          "file": "capture/dir-left.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 90,
+          "pitch": 10.048,
+          "viewport": [
+            1100,
+            860
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Gnarled olive trees and a sheaf occupy the fields beyond the left edge, with gaps of bright sky between their crowns."
+        },
+        {
+          "view": "right",
+          "file": "capture/dir-right.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": -90,
+          "pitch": 10.048,
+          "viewport": [
+            1100,
+            860
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The limestone wall separates the wheat from the next row of olives. A green margin follows its base."
+        },
+        {
+          "view": "back",
+          "file": "capture/dir-back.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 180,
+          "pitch": 10.048,
+          "viewport": [
+            1100,
+            860
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "A short flight of pale stone steps climbs behind the stubble beside a sheaf and wooden gate."
+        },
+        {
+          "view": "up",
+          "file": "capture/dir-up.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 62,
+          "viewport": [
+            1100,
+            860
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Looking up passes the curled, cream-painted clouds into a softer blue sky."
+        },
+        {
+          "view": "zenith",
+          "file": "capture/dir-zenith.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 84,
+          "viewport": [
+            1100,
+            860
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "High overhead the clouds are more diffuse, with open blue visible between them."
+        }
+      ],
+      "routes": [
+        {
+          "purpose": "Walk the field path forward to the pale boundary track at the edge of the wheat, then step left along it to stand under the near olive, close enough to see its two twisted trunks, the boughs running into the separate leaf clusters, the slanted leaf dabs and the sky between them.",
+          "input": "Real input from wheat-cypresses.json: R reset, then walk to (0, -3.1) by W holds and stage-drag turns; walk to (0, -6.2) by W holds and stage-drag turns; walk to (-0.86, -7.07) by W holds and stage-drag turns; face (-2.3, 1.3, -9.1) by mouse drag; stop 500 ms; snapshot route-1-view; stop 300 ms",
+          "start": [
+            0,
+            1.6,
+            0
+          ],
+          "end": [
+            -0.8028,
+            1.6462,
+            -7.0009
+          ],
+          "file": "capture/route-1.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "From beside the olive I could look into gaps between the silver-green leaf masses. The two dark trunks now interrupt the gold field independently."
+        },
+        {
+          "purpose": "Turn round and follow the path across the stubble, past the fork to the wooden gate, climb the eight stone steps through the retaining wall and stand on the terrace 1.25 m above the field, looking back over the stooks and the whole wheat field to the cypress group and the blue ridge.",
+          "input": "Real input from wheat-cypresses.json: R reset, then walk to (0.8, 2.6) by W holds and stage-drag turns; walk to (2, 6) by W holds and stage-drag turns; walk to (2.3, 8.2) by W holds and stage-drag turns; walk to (2.3, 11.6) by W holds and stage-drag turns; walk to (3.4, 12.45) by W holds and stage-drag turns; face (9.6, 7, -22) by mouse drag; stop 500 ms; snapshot route-2-view; stop 300 ms",
+          "start": [
+            0,
+            1.6,
+            0
+          ],
+          "end": [
+            3.3173,
+            2.85,
+            12.378
+          ],
+          "file": "capture/route-2.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "The rear steps led above the wall to a view across two fields. The dark cypresses stood apart from the blue ridge, with an upright wheat sheaf at the near edge."
+        }
+      ],
+      "checks": {
+        "composition": {
+          "passed": true,
+          "note": "The olive tree sits left of the dark twin cypresses. Blue ridge, pale sweeping clouds, the warm grain and a narrow green track keep their painted positions. Measured landmarks project within 0.00007 of the museum image (worst: small-cypress)."
+        },
+        "sky": {
+          "passed": true,
+          "note": "Looking up passes the curled, cream-painted clouds into a softer blue sky. High overhead the clouds are more diffuse, with open blue visible between them."
+        },
+        "surroundings": {
+          "passed": true,
+          "note": "Gnarled olive trees and a sheaf occupy the fields beyond the left edge, with gaps of bright sky between their crowns. The limestone wall separates the wheat from the next row of olives. A green margin follows its base. A short flight of pale stone steps climbs behind the stubble beside a sheaf and wooden gate."
+        },
+        "hero_detail": {
+          "passed": true,
+          "note": "Cypress group: Two dark vertical forms rise above the wheat at the right. From the terrace the cypress stands beyond the near field, with the separate ridge and clouds behind it. Silver-green olive: The broad, swirling olive crown leans over the left field. The lower walk reaches the trunks and separates parts of the crown against the sky. Fields and terrace: Bands of yellow grain, green path and blue foothill cross the composition. The wheat, sheaves, low limestone wall and steps give the two walks separate elevations."
+        },
+        "runtime": {
+          "passed": true,
+          "note": "Finite geometry: 78 geometries (1190 drawable, 89 materials), no invalid or non-finite transforms, 1051 standable samples within 8 m, start standable. route-1 ended 0.09 m from its target after 7.05 m (path 7.29 m), route-2 ended 0.11 m from its target after 12.81 m (path 13.19 m). Frame rate on the walks: 59 fps; 60 fps; long frames [1, 1]. No browser errors and no capture failures; 70 of 72 frames in the together window held two touch contacts (pointer ids [4, 5], touch)."
+        },
+        "mobile": {
+          "passed": true,
+          "note": "On the portrait screen the winding sky, wheat and cypress remain together. Walking brings the olive to the left side, and dragging reveals the field path and stone wall. Simultaneous touch works and both comparison modes return to the opening on reset. The recorded touches changed the view (mean grey difference from the initial shot: joystick 11.96, drag 23.22, together 15.87, reset 0.10), and 70 of 72 frames in the together window held two touch contacts (pointer ids [4, 5], touch).",
+          "file": "capture/mobile-emulated-initial.jpg",
+          "viewport": [
+            390,
+            844
+          ]
+        },
+        "lighting": {
+          "passed": true,
+          "note": "The golden and yellow strokes of the field are strongest in the open. At the olive the shaded trunks and blue-green underside of the crown contrast with the lit grain.",
+          "file": "capture/dir-front.jpg",
+          "moved_file": "capture/route-1.jpg"
+        }
+      }
+    }
+  ]
+}
