@@ -1,0 +1,15 @@
+{
+  "id": "dutch-arbor",
+  "source_rect_uv": [
+    0.225,
+    0.18,
+    0.7741667,
+    0.82
+  ],
+  "purpose": "An extended clean background behind physically reconstructed foreground objects. The opening still uses the museum crop.",
+  "prompt": "Paint one full-bleed SQUARE continuous environmental background plate for a historically grounded walkable painting. The first reference is a position guide: the museum painting is centered at normalized rectangle [0.225, 0.18, 0.7741667, 0.82] on a wider square. Use the original central composition only to REGISTER horizon height, sloping terrain, lighting and brushwork. The large margins are working space, not a mat. Fill the entire square, expand naturally beyond all four edges, no border or inset, no edge of canvas; maintain the internal geometry and perspective of the guide when central occluding objects are removed. The second reference is the same museum landscape at full size, supplied for the brushwork and palette. Empty dim seventeenth-century Dutch garden arbor interior seen through its open front. Preserve the source’s deep olive leafy canopy, a dark plank fence and vines receding above the warm russet earth, a subtle sidelight from the opening. Remove the standing woman, red jacket, cap, both seated men, all figures hands and clothing, table, crockery, chairs and any curtain. Where they cover the opening, render the empty shaded arbor and quiet brown earth behind. Restrained natural warm highlights in the wood and vines. No human-looking faces, white bonnet, repeated silhouettes or new furniture. This asset should be what the painter would see in one continuous space if the objects right in front of the painter had been physically removed. Maintain relative horizon altitude in the square guide. No lettering, text labels, diagrams or composite visible.",
+  "registered_guide_sha256": "1eaf5a5e166a45e81b3e512d7a49cc84b74f14ef4ba87bdd3e7bc391a6de52d6",
+  "final_webp_sha256": "aa8fd7a06e328b1699cb20f9e4f1a4706eebf8dbc62722d84baf2f4ae1698e06",
+  "generation": "OpenAI ImageGen, source-registered edit.",
+  "review": "Vines frame an empty recessed arbor with dim, continuous earth below and a glimmer of sky at left. The two men, standing woman, chairs and table are absent."
+}

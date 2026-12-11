@@ -1,0 +1,15 @@
+{
+  "id": "seashore",
+  "source_rect_uv": [
+    0.2466667,
+    0.18,
+    0.7525,
+    0.82
+  ],
+  "purpose": "An extended clean background behind physically reconstructed foreground objects. The opening still uses the museum crop.",
+  "prompt": "Paint one full-bleed SQUARE continuous environmental background plate for a historically grounded walkable painting. The first reference is a position guide: the museum painting is centered at normalized rectangle [0.2466667, 0.18, 0.7525, 0.82] on a wider square. Use the original central composition only to REGISTER horizon height, sloping terrain, lighting and brushwork. The large margins are working space, not a mat. Fill the entire square, expand naturally beyond all four edges, no border or inset, no edge of canvas; maintain the internal geometry and perspective of the guide when central occluding objects are removed. The second reference is the same museum landscape at full size, supplied for the brushwork and palette. Renoir’s empty sheltered seaside terrace, blue-green quiet sea to the right with a softly blended headland on the distant horizon, broken warm spots of light under landward mottled foliage at left, an unobtrusive patch of warm sandy ledge below. Remove the seated woman completely including her hat, white collar, hands, dark blue dress, and her entire wicker chair. Behind her head continue the soft foliage and open water, and behind her skirt the quiet greenish-brown ground. No people, faces, boats in foreground, hats, clothing, chair, upright tree trunk centered, or repeated blue fabric. Preserve his feathery brushwork and hues in this square continuation. This asset should be what the painter would see in one continuous space if the objects right in front of the painter had been physically removed. Maintain relative horizon altitude in the square guide. No lettering, text labels, diagrams or composite visible.",
+  "registered_guide_sha256": "fd7b9ad8ab6603741d422615f9f64f5cc135cbe67c10600f2a880ad8cc432943",
+  "final_webp_sha256": "97f52ca640995b0bf5b0d52624d7aed3c9377f4d55f3a30082e79cdfcf7de518",
+  "generation": "OpenAI ImageGen, source-registered edit.",
+  "review": "The landward greenery opens onto the blue-green water and distant shore. Soft mottled light crosses the empty terrace after removing the sitter and wicker chair."
+}

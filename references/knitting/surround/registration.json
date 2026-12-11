@@ -1,0 +1,15 @@
+{
+  "id": "knitting",
+  "source_rect_uv": [
+    0.18,
+    0.2341667,
+    0.82,
+    0.765
+  ],
+  "purpose": "An extended clean background behind physically reconstructed foreground objects. The opening still uses the museum crop.",
+  "prompt": "Paint one full-bleed SQUARE continuous environmental background plate for a historically grounded walkable painting. The first reference is a position guide: the museum painting is centered at normalized rectangle [0.18, 0.2341667, 0.82, 0.765] on a wider square. Use the original central composition only to REGISTER horizon height, sloping terrain, lighting and brushwork. The large margins are working space, not a mat. Fill the entire square, expand naturally beyond all four edges, no border or inset, no edge of canvas; maintain the internal geometry and perspective of the guide when central occluding objects are removed. The second reference is the same museum landscape at full size, supplied for the brushwork and palette. An empty late nineteenth-century summer garden terrace painted in Morisot’s open lively light green, pink and ochre brush marks. Remove the entire sitting woman including straw hat, dress, all yarn and knitting; remove both wicker/gilded chairs, rails and near props. Fill these positions with the loose rose hedge, its varied green foliage and soft shadows on light-toned gravel. Preserve the upward-right direction of the pale walkway and the placement of the garden in the existing guide. No human, hat, chair, table or strands of yarn. This asset should be what the painter would see in one continuous space if the objects right in front of the painter had been physically removed. Maintain relative horizon altitude in the square guide. No lettering, text labels, diagrams or composite visible.",
+  "registered_guide_sha256": "eef4a781d2205ef8d9cebf9369d1ec426fba7396849ce4977e4c966af58db0a3",
+  "final_webp_sha256": "deda29739c660e2fb6aa735dbc232dc096034318d9dffc9d05b2608e774fbe6a",
+  "generation": "OpenAI ImageGen, source-registered edit.",
+  "review": "Sunlight crosses the pale gravel alongside a low rose border. No seated figure, dress or chair repeats behind the garden objects."
+}
