@@ -40,6 +40,8 @@ export function buildPanorama(
   seed: number,
   /** border band to keep out of the continuation, left and right, in far-layer pixels */
   insets: [number, number] = [1, 1],
+  /** an enclosed room: unseen walls and ceiling take low-frequency paint and grain, never copied blocks of the picture */
+  enclosed = false,
 ): Panorama {
   const PW = size.width;
   const PH = size.height;
@@ -175,6 +177,28 @@ export function buildPanorama(
     return found;
   };
 
+  // Smooth value noise (cells across the panorama, wrapping round the circle) for an enclosed room's unseen walls.
+  const vnoise = (x: number, y: number, cx: number, cy: number, sd: number): number => {
+    const gx = (x / PW) * cx;
+    const gy = (y / PH) * cy;
+    const ix = Math.floor(gx);
+    const iy = Math.floor(gy);
+    const fx = gx - ix;
+    const fy = gy - iy;
+    const sx = fx * fx * (3 - 2 * fx);
+    const sy = fy * fy * (3 - 2 * fy);
+    const h = (a: number, b: number): number => hash2(((a % cx) + cx) % cx, b, sd);
+    return (h(ix, iy) * (1 - sx) + h(ix + 1, iy) * sx) * (1 - sy) + (h(ix, iy + 1) * (1 - sx) + h(ix + 1, iy + 1) * sx) * sy - 0.5;
+  };
+  const smoothBand = (y: number, out: number[]): void => {
+    const r = Math.max(1, fh * 0.04);
+    for (let ch = 0; ch < 3; ch += 1) out[ch] = 0;
+    for (let k = -2; k <= 2; k += 1) {
+      const yy = Math.round(clamp(y + k * r, 0, fh - 1));
+      for (let ch = 0; ch < 3; ch += 1) out[ch] = (out[ch] as number) + (band[yy * 3 + ch] as number) / 5;
+    }
+  };
+
   let lastX = 0;
   const sample = (x: number, y: number, out: number[]): void => {
     lastX = x;
@@ -278,7 +302,31 @@ export function buildPanorama(
       }
       if (!inside) {
         let away = 0; // 0 at the frame's side edges, 1 straight behind
-        if (Math.abs(phi) <= edge) {
+        if (enclosed && (above > 0 || Math.abs(phi) > edge)) {
+          // Unseen wall or ceiling: the room's own median paint by height, a gentle drift of colour round the circle and a
+          // nonperiodic horizontal brush grain. No window or picture is carried off its source bearing.
+          smoothBand(rowS, tmp);
+          const lo = vnoise(px, py, 7, 5, seed + 11) * 14;
+          const g1 = vnoise(px, py, 90, 180, seed + 23) * 12 + vnoise(px, py, 37, 70, seed + 29) * 10;
+          const chroma = vnoise(px, py, 11, 6, seed + 31) * 6;
+          col[0] = (tmp[0] as number) + lo + g1 + chroma;
+          col[1] = (tmp[1] as number) + lo + g1;
+          col[2] = (tmp[2] as number) + lo + g1 - chroma;
+          if (Math.abs(phi) > edge) {
+            const e = ((phi - edge + TAU) % TAU) * pxPerRad;
+            away = 1 - Math.abs(2 * (e / arcPx) - 1);
+            const H = O * 1.5;
+            const fromRight = e;
+            const fromLeft = arcPx - e;
+            const d = Math.min(fromRight, fromLeft);
+            if (d < H) {
+              sample(fromRight < fromLeft ? fw - 1 - insets[1] - d : insets[0] + d, rowS, tmp2);
+              const t = d / H;
+              const sm = t * t * (3 - 2 * t);
+              for (let ch = 0; ch < 3; ch += 1) col[ch] = (tmp2[ch] as number) * (1 - sm) + (col[ch] as number) * sm;
+            }
+          }
+        } else if (Math.abs(phi) <= edge) {
           // Above or below the frame, within its width.
           sample((0.5 + phi / (2 * edge)) * fw - 0.5, rowS, col);
         } else {

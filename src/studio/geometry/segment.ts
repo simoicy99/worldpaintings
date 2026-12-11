@@ -253,7 +253,7 @@ export function findSubjects(w: number, h: number, d: Float32Array, salience: Fl
   const fringe = new Uint8Array(n);
   const near = dilate(smooth, w, h, Math.max(3, Math.round(0.04 * Math.max(w, h))));
   for (let i = 0; i < n; i += 1) fringe[i] = smooth[i] || (near[i] && (s[i] as number) > 0.12) ? 1 : 0;
-  const haloR = Math.max(2, Math.round(0.014 * Math.max(w, h)));
+  const haloR = Math.max(2, Math.round(0.02 * Math.max(w, h)));
   const halo = dilate(fringe, w, h, haloR);
   return {
     mask: smooth,

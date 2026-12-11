@@ -162,6 +162,90 @@ export function makePaint(plateCanvas: HTMLCanvasElement, analysisRgba: Uint8Cla
   // ---- far layer: sky, distant land, back wall
   const farReal = at2((i) => label[i] === FAR && !halo[i] && !border(i));
   const farPixels = layer(farReal, 0.7);
+  const sky2 = at2((i) => an.sky[i] === 1 && !halo[i]);
+  {
+    // (also on a row that is mostly far paint, such as a skyline a figure crosses)
+    const farRow = new Float32Array(fh);
+    for (let y = 0; y < fh; y += 1) {
+      let k = 0;
+      let all = 0;
+      for (let x = 0; x < fw; x += 1) {
+        if (halo2[y * fw + x]) continue;
+        all += 1;
+        k += farReal[y * fw + x] as number;
+      }
+      farRow[y] = all > 0 ? k / all : 0;
+    }
+    // Behind a figure that stands against the sky, the sky closes over it: where the nearest real far paint on
+    // both sides along the row is sky, the gap takes their colours (a fill mixed from land below would leave a
+    // pale or dark slab in the sky once the figure is walked past).
+    for (let y = 0; y < fh; y += 1) {
+      const row = y * fw;
+      let x = 0;
+      while (x < fw) {
+        if (farReal[row + x]) {
+          x += 1;
+          continue;
+        }
+        let x1 = x;
+        while (x1 < fw && !farReal[row + x1]) x1 += 1;
+        const l = x - 1;
+        const r = x1;
+        if (l >= 0 && r < fw && ((sky2[row + l] && sky2[row + r]) || ((farRow[y] as number) >= 0.25 && x1 - x < fw * 0.3))) {
+          // each side's colour from a few real pixels, so no single stroke streaks the row
+          const side = (from: number, step: number, out: number[]): void => {
+            let k = 0;
+            out[0] = out[1] = out[2] = 0;
+            for (let q = from; q >= 0 && q < fw && k < 4; q += step) {
+              if (!farReal[row + q]) break;
+              for (let ch = 0; ch < 3; ch += 1) out[ch]! += farPixels[(row + q) * 4 + ch] as number;
+              k += 1;
+            }
+            for (let ch = 0; ch < 3; ch += 1) out[ch] = out[ch]! / Math.max(1, k);
+          };
+          const cl = [0, 0, 0];
+          const cr = [0, 0, 0];
+          side(l, -1, cl);
+          side(r, 1, cr);
+          // texture: the real paint just beside the gap, translated across it (left side first)
+          const span = x1 - x;
+          const fromLeft = x - span - 1 >= 0 && farReal[row + x - span - 1] && farReal[row + l];
+          const texAt = (k: number, ch: number): number => {
+            let q = fromLeft ? k - span - 1 : k + span + 1;
+            q = Math.max(0, Math.min(fw - 1, q));
+            if (!farReal[row + q]) return 0;
+            let m = 0;
+            let c = 0;
+            for (let e = -4; e <= 4; e += 1) {
+              const qq = q + e;
+              if (qq < 0 || qq >= fw || !farReal[row + qq]) continue;
+              m += farPixels[(row + qq) * 4 + ch] as number;
+              c += 1;
+            }
+            return (farPixels[(row + q) * 4 + ch] as number) - m / Math.max(1, c);
+          };
+          for (let k = x; k < x1; k += 1) {
+            const t = (k - l) / (r - l);
+            const o = (row + k) * 4;
+            let diff = 0;
+            const want = [0, 0, 0];
+            for (let ch = 0; ch < 3; ch += 1) {
+              want[ch] = (cl[ch] as number) * (1 - t) + (cr[ch] as number) * t;
+              diff += Math.abs((farPixels[o + ch] as number) - (want[ch] as number));
+            }
+            // only where the fill has plainly strayed from the sky around it (land mixed in from below)
+            const m = clamp((diff - 25) / 35, 0, 1);
+            if (m <= 0) continue;
+            for (let ch = 0; ch < 3; ch += 1) {
+              const keepGrain = texAt(k, ch) * 0.9;
+              farPixels[o + ch] = clamp((farPixels[o + ch] as number) * (1 - m) + ((want[ch] as number) + keepGrain) * m, 0, 255);
+            }
+          }
+        }
+        x = x1;
+      }
+    }
+  }
 
   // ---- ground: real ground, else what lies below the horizon and is not sky or subject
   // Measured ground, and out of doors the far land below the horizon (ground the plane does not reach).
@@ -202,6 +286,12 @@ export function makePaint(plateCanvas: HTMLCanvasElement, analysisRgba: Uint8Cla
   const solidOrFringe = new Uint8Array(n);
   for (let i = 0; i < n; i += 1) solidOrFringe[i] = solid[i] ? 1 : 0;
   const ring = dilate(solidOrFringe, w, h, 1.5);
+  {
+    // round the subject a wider rim, inside its soft fringe: its anti-aliased outline (a pale dress edge against
+    // sky) must not stay printed on the backdrop once the subject is walked round
+    const wide = dilate(solidOrFringe, w, h, 3.5);
+    for (let i = 0; i < n; i += 1) if (wide[i] && halo[i]) ring[i] = 1;
+  }
   // R: on the floor, a pixel of backdrop (sky, wall, a distant painted view) projected from the painter's eye:
   // exact from there, but not ground, so it gives way to the ground as the visitor walks off that eye point.
   const maskData = new Uint8Array(n * 4);
@@ -448,9 +538,7 @@ export function makePaint(plateCanvas: HTMLCanvasElement, analysisRgba: Uint8Cla
   }
 
   // The far layer round the circle.
-  const sky2 = at2((i) => an.sky[i] === 1 && !halo[i]);
-  const pano = buildPanorama(farPixels, farReal, sky2, fw, fh, an.view, options.small ? { width: 1024, height: 256 } : { width: 2048, height: 512 }, seed, [Math.ceil(inset[0] * fw) + 1, Math.ceil(inset[2] * fw) + 1]);
-  (globalThis as any).__DEBUGPANO = { pano, farPixels, sky2, fw, fh }; // DEBUG-REMOVE
+  const pano = buildPanorama(farPixels, farReal, sky2, fw, fh, an.view, options.small ? { width: 1024, height: 256 } : { width: 2048, height: 512 }, seed, [Math.ceil(inset[0] * fw) + 1, Math.ceil(inset[2] * fw) + 1], an.kind === 'enclosed');
 
   // Palette: ground and solids that are not the subject or the sky.
   const paletteUse = new Uint8Array(n);
@@ -566,7 +654,11 @@ export function detectBorder(rgba: Uint8ClampedArray, w: number, h: number): [nu
     while (k < maxK) {
       const st = stats(side, k);
       const diff = away(st);
-      if (diff > limit || (st[3] < 0.45 * (ref[3] as number) && diff > limit * 0.5)) k += 1;
+      // a border runs the whole side unbroken (near uniform along its length); a sky strip that a figure or a
+      // skyline crosses is picture, however much it differs from the lines inside it (only the outermost lines,
+      // where a scan edge sits, are taken on difference alone)
+      const even = (st[3] as number) < Math.max(10, 0.7 * (ref[3] as number)) || k < size * 0.015;
+      if (even && (diff > limit || (st[3] < 0.45 * (ref[3] as number) && diff > limit * 0.5))) k += 1;
       else break;
     }
     out[side] = k / size;
