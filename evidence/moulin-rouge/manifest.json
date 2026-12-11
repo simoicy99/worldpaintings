@@ -1,0 +1,205 @@
+{
+  "worlds": [
+    {
+      "id": "moulin-rouge",
+      "revision": "5bf7575d1b2e3685a41ea70229f8be4d64be5f36",
+      "status": "passed",
+      "sky_mode": "interior",
+      "issues": [],
+      "plan": {
+        "left": "Turn along the bar rail into the near drinking aisle, a stick-backed chair and glassware against a dim mirror.",
+        "right": "Peer beyond the cropped green-lit singer toward a dance-floor side aisle, bentwood seats and gleams in the mirror.",
+        "back": "Behind the table the long rail meets a high mirror and tiny shaded lamps, guests and chair backs taking the dim amber light.",
+        "front": "Crowded Moulin Rouge with dark polished rail strongly diagonal at lower left, a central red-haired sitter and an acid-green face at far right. Reflected gas and electric light, amber timber and bottle green.",
+        "up": "Close the view overhead as recorded for sky_mode 'interior' in the capture plan."
+      },
+      "hero_features": [
+        {
+          "feature": "Diagonal balustrade",
+          "source_basis": "The warm sloping rail cuts across the lower part of the room.",
+          "implementation": "The visitor walks beside it and rounds its end to reach the far side of the group.",
+          "passed": true
+        },
+        {
+          "feature": "Green face and red hair",
+          "source_basis": "The pale mask-like face and red chignon give the group two bright opposing accents.",
+          "implementation": "Their position relative to the hats and table changes as the player leaves the entrance.",
+          "passed": true
+        },
+        {
+          "feature": "Cabaret table and bar",
+          "source_basis": "The pale table surface contrasts with the dark backs, mirror and reflected lamps.",
+          "implementation": "The first walk reaches the glasses and the second shows the counter behind the group.",
+          "passed": true
+        }
+      ],
+      "captures": [
+        {
+          "view": "front",
+          "file": "capture/dir-front.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -20,
+          "viewport": [
+            1100,
+            961
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The warm diagonal rail crosses a red-haired woman, dark hats and the mirror. At the far right, May Milton’s greenish face looks towards the visitor."
+        },
+        {
+          "view": "left",
+          "file": "capture/dir-left.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 90,
+          "pitch": -20,
+          "viewport": [
+            1100,
+            961
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Small round tables and chairs sit in front of the bar. Bottles and uprights divide the shadowed counter against the lit reflection behind it."
+        },
+        {
+          "view": "right",
+          "file": "capture/dir-right.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": -90,
+          "pitch": -20,
+          "viewport": [
+            1100,
+            961
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "A square newel and dark chair backs interrupt the warm boards. The light reflected above the dark panelling is much brighter than the floor."
+        },
+        {
+          "view": "back",
+          "file": "capture/dir-back.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 180,
+          "pitch": -20,
+          "viewport": [
+            1100,
+            961
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The dance floor opens towards the mirror and a lamp on a small table. Its light makes a warm point beside the dark pilasters."
+        },
+        {
+          "view": "up",
+          "file": "capture/dir-up.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 62,
+          "viewport": [
+            1100,
+            961
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Beams cross a green ceiling, with a hanging light suspended between them."
+        }
+      ],
+      "routes": [
+        {
+          "purpose": "Walk forward and left along the aisle side of the rail to stand at the balustrade in front of the table. Look down over the rail at the white cloth with the carafe and the glass with its straws, which sit 0.22 m beyond the rail. The red-haired woman's chignon and fur boa are just beyond, and Dujardin's gloved hand is on the left.",
+          "input": "Real input from moulin-rouge.json: R reset, then walk to (-0.6, -0.5) by W holds and stage-drag turns; walk to (-1.15, -1.2) by W holds and stage-drag turns; face (-0.5, 0.8, -1.75) by mouse drag; stop 500 ms; snapshot route-1-view; stop 300 ms",
+          "start": [
+            0,
+            1.6,
+            0
+          ],
+          "end": [
+            -1.0322,
+            1.6,
+            -1.0591
+          ],
+          "file": "capture/route-1.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "Peering over the wooden rail brings the streaked white tablecloth and glass into view between the seated guests’ elbows. The rail crosses the lower frame and keeps its distance from the table."
+        },
+        {
+          "purpose": "Turn right and back through the gap in the balustrade onto the dance floor. Walk past May Milton's back and down the right side of the table group to stand between the woman in black and La Goulue. Look back at the table from behind and beside it: Guibert's and Sescau's hats, the red-haired woman's back, La Macarona's straw hat, the white cloth and the balustrade, with the aisle, counter and bottle shelves beyond.",
+          "input": "Real input from moulin-rouge.json: R reset, then walk to (0.83, 0.85) by W holds and stage-drag turns; walk to (1.66, 0.05) by W holds and stage-drag turns; walk to (2.2, -1.6) by W holds and stage-drag turns; walk to (2.3, -3.4) by W holds and stage-drag turns; walk to (2.3, -4.4) by W holds and stage-drag turns; face (-0.1, 1, -2) by mouse drag; stop 500 ms; snapshot route-2-view; stop 300 ms",
+          "start": [
+            0,
+            1.6,
+            0
+          ],
+          "end": [
+            2.2977,
+            1.6,
+            -4.4242
+          ],
+          "file": "capture/route-2.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "Past the end of the balustrade, looking back shows the backs of the seated guests and their different hats. The bar and bottle shelves have come into view beyond them."
+        }
+      ],
+      "checks": {
+        "composition": {
+          "passed": true,
+          "note": "The warm diagonal rail crosses a red-haired woman, dark hats and the mirror. At the far right, May Milton’s greenish face looks towards the visitor. Measured landmarks project within 0.00005 of the museum image (worst: red-hair)."
+        },
+        "sky": {
+          "passed": true,
+          "note": "Beams cross a green ceiling, with a hanging light suspended between them."
+        },
+        "surroundings": {
+          "passed": true,
+          "note": "Small round tables and chairs sit in front of the bar. Bottles and uprights divide the shadowed counter against the lit reflection behind it. A square newel and dark chair backs interrupt the warm boards. The light reflected above the dark panelling is much brighter than the floor. The dance floor opens towards the mirror and a lamp on a small table. Its light makes a warm point beside the dark pilasters."
+        },
+        "hero_detail": {
+          "passed": true,
+          "note": "Diagonal balustrade: The warm sloping rail cuts across the lower part of the room. The visitor walks beside it and rounds its end to reach the far side of the group. Green face and red hair: The pale mask-like face and red chignon give the group two bright opposing accents. Their position relative to the hats and table changes as the player leaves the entrance. Cabaret table and bar: The pale table surface contrasts with the dark backs, mirror and reflected lamps. The first walk reaches the glasses and the second shows the counter behind the group."
+        },
+        "runtime": {
+          "passed": true,
+          "note": "Finite geometry: 411 geometries (1045 drawable, 345 materials), no invalid or non-finite transforms, 604 standable samples within 8 m, start standable. route-1 ended 0.18 m from its target after 1.48 m (path 1.49 m), route-2 ended 0.02 m from its target after 4.99 m (path 6.97 m). Frame rate on the walks: 60 fps; 60 fps; long frames [1, 1]. No browser errors and no capture failures; 225 of 230 frames in the together window held two touch contacts (pointer ids [4, 5], touch)."
+        },
+        "mobile": {
+          "passed": true,
+          "note": "The rail, green face and group all fit the portrait view. Moving and turning opens a view across the floor, and original, comparison and reset work. The recorded touches changed the view (mean grey difference from the initial shot: joystick 25.59, drag 18.63, together 25.63, reset 0.18), and 225 of 230 frames in the together window held two touch contacts (pointer ids [4, 5], touch).",
+          "file": "capture/mobile-emulated-initial.jpg",
+          "viewport": [
+            390,
+            844
+          ]
+        },
+        "lighting": {
+          "passed": true,
+          "note": "A green overhead glow separates the pale face from the surrounding dark hats at the start. From the rail, the cloth and highlights on glass stand out against the darker coats.",
+          "file": "capture/dir-front.jpg",
+          "moved_file": "capture/route-1.jpg"
+        }
+      }
+    }
+  ]
+}

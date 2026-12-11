@@ -1,0 +1,3466 @@
+{
+  "tool": "tools/capture/capture.py",
+  "warning": "Raw capture record. Nothing here is a visual judgment; inspect every image and video.",
+  "started": "2026-12-11T08:35:10+00:00",
+  "world": "moulin-rouge",
+  "sky_mode": "interior",
+  "plan_file": "tools/capture/moulin-rouge.json",
+  "plan_sha256": "26c341f1677e8b42e156f9fead5211edaa6350f4de7a3378b821ccab6aac8406",
+  "painting": {
+    "original": "public/art/moulin-rouge/original.jpg",
+    "size": [
+      1680,
+      1468
+    ],
+    "aspect": 1.14441,
+    "orientation": "landscape",
+    "source_json": "references/moulin-rouge/source.json",
+    "mismatches": [],
+    "caption": "Henri de Toulouse-Lautrec, At the Moulin Rouge (1892–95). The Art Institute of Chicago, 1928.610."
+  },
+  "viewport": {
+    "size_spec": "long:1100",
+    "css": [
+      1100,
+      961
+    ],
+    "aspect": 1.14464,
+    "aspect_error_vs_painting": 0.0002
+  },
+  "served": {
+    "dist": "dist",
+    "url": "http://127.0.0.1:63300/",
+    "mode": "local-dist",
+    "index_sha256": "3b1c136dd4b3bb07a5691f3ca9aa3857ddd132374e5c296c15dc59a3c266124f",
+    "note": "Local uncompressed static server (no gzip/brotli); GitHub Pages compresses text."
+  },
+  "urls": {
+    "public": "http://127.0.0.1:63300/?world=moulin-rouge",
+    "diagnostic": "http://127.0.0.1:63300/?world=moulin-rouge&review=1"
+  },
+  "git": {
+    "head": "5bf7575d1b2e3685a41ea70229f8be4d64be5f36",
+    "dirty_paths": 0,
+    "describe": "5bf7575"
+  },
+  "environment": {
+    "browser": "chrome",
+    "browser_version": "159.0.8154.58",
+    "headless": true,
+    "playwright": "1.65.3",
+    "python": "3.12.14",
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "chrome_flags": [
+      "--disable-background-timer-throttling",
+      "--disable-backgrounding-occluded-windows",
+      "--disable-renderer-backgrounding"
+    ],
+    "gpu": {
+      "vendor": "Google Inc. (Apple)",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+  },
+  "cold_load": {
+    "context": "fresh browser context (empty cache), desktop diagnostic page at the painting aspect",
+    "ready_seconds_wall": 2.54,
+    "viewer_load_ms": 1913,
+    "resource_timing_same_origin": {
+      "count": 22,
+      "transfer_bytes": 2116216,
+      "navigation": {
+        "transferSize": 15800,
+        "encodedBodySize": 15500,
+        "domContentLoadedMs": 140,
+        "loadMs": 152
+      },
+      "resources": [
+        {
+          "name": "http://127.0.0.1:63300/fonts/baskervville-latin-400.woff2",
+          "type": "link",
+          "transferSize": 19052,
+          "encodedBodySize": 18752,
+          "decodedBodySize": 18752,
+          "durationMs": 12
+        },
+        {
+          "name": "http://127.0.0.1:63300/assets/index-nnI-Rb1k.js",
+          "type": "script",
+          "transferSize": 68448,
+          "encodedBodySize": 68148,
+          "decodedBodySize": 68148,
+          "durationMs": 12
+        },
+        {
+          "name": "http://127.0.0.1:63300/assets/index-CF-MxAAx.css",
+          "type": "link",
+          "transferSize": 30143,
+          "encodedBodySize": 29843,
+          "decodedBodySize": 29843,
+          "durationMs": 11
+        },
+        {
+          "name": "http://127.0.0.1:63300/fonts/instrument-sans-latin-400.woff2",
+          "type": "css",
+          "transferSize": 17552,
+          "encodedBodySize": 17252,
+          "decodedBodySize": 17252,
+          "durationMs": 15
+        },
+        {
+          "name": "http://127.0.0.1:63300/fonts/baskervville-italic-latin-400.woff2",
+          "type": "css",
+          "transferSize": 20188,
+          "encodedBodySize": 19888,
+          "decodedBodySize": 19888,
+          "durationMs": 16
+        },
+        {
+          "name": "http://127.0.0.1:63300/fonts/instrument-sans-latin-500.woff2",
+          "type": "css",
+          "transferSize": 17972,
+          "encodedBodySize": 17672,
+          "decodedBodySize": 17672,
+          "durationMs": 16
+        },
+        {
+          "name": "http://127.0.0.1:63300/fonts/instrument-sans-latin-600.woff2",
+          "type": "css",
+          "transferSize": 18088,
+          "encodedBodySize": 17788,
+          "decodedBodySize": 17788,
+          "durationMs": 19
+        },
+        {
+          "name": "http://127.0.0.1:63300/assets/viewer-jX8d4-FS.js",
+          "type": "script",
+          "transferSize": 373155,
+          "encodedBodySize": 372855,
+          "decodedBodySize": 372855,
+          "durationMs": 12
+        },
+        {
+          "name": "http://127.0.0.1:63300/assets/three.core-XGGSrQM6.js",
+          "type": "script",
+          "transferSize": 248712,
+          "encodedBodySize": 248412,
+          "decodedBodySize": 248412,
+          "durationMs": 11
+        },
+        {
+          "name": "http://127.0.0.1:63300/art/paris/thumb.webp",
+          "type": "img",
+          "transferSize": 58860,
+          "encodedBodySize": 58560,
+          "decodedBodySize": 58560,
+          "durationMs": 7
+        },
+        {
+          "name": "http://127.0.0.1:63300/art/bedroom/thumb.webp",
+          "type": "img",
+          "transferSize": 97490,
+          "encodedBodySize": 97190,
+          "decodedBodySize": 97190,
+          "durationMs": 10
+        },
+        {
+          "name": "http://127.0.0.1:63300/art/vermeer/thumb.webp",
+          "type": "img",
+          "transferSize": 61006,
+          "encodedBodySize": 60706,
+          "decodedBodySize": 60706,
+          "durationMs": 12
+        },
+        {
+          "name": "http://127.0.0.1:63300/art/moulin-rouge/thumb.webp",
+          "type": "img",
+          "transferSize": 42632,
+          "encodedBodySize": 42332,
+          "decodedBodySize": 42332,
+          "durationMs": 13
+        },
+        {
+          "name": "http://127.0.0.1:63300/art/moulin-rouge/original.jpg",
+          "type": "img",
+          "transferSize": 663520,
+          "encodedBodySize": 663220,
+          "decodedBodySize": 663220,
+          "durationMs": 13
+        },
+        {
+          "name": "http://127.0.0.1:63300/assets/review-CEorfTRw.js",
+          "type": "script",
+          "transferSize": 813,
+          "encodedBodySize": 513,
+          "decodedBodySize": 513,
+          "durationMs": 12
+        },
+        {
+          "name": "http://127.0.0.1:63300/assets/moulin-rouge-DDPZBG09.js",
+          "type": "script",
+          "transferSize": 44326,
+          "encodedBodySize": 44026,
+          "decodedBodySize": 44026,
+          "durationMs": 5
+        },
+        {
+          "name": "http://127.0.0.1:63300/assets/atelier-BHXr27Ex.js",
+          "type": "script",
+          "transferSize": 93154,
+          "encodedBodySize": 92854,
+          "decodedBodySize": 92854,
+          "durationMs": 6
+        },
+        {
+          "name": "http://127.0.0.1:63300/favicon.svg",
+          "type": "other",
+          "transferSize": 649,
+          "encodedBodySize": 349,
+          "decodedBodySize": 349,
+          "durationMs": 2
+        },
+        {
+          "name": "http://127.0.0.1:63300/art/moulin-rouge/left.webp",
+          "type": "img",
+          "transferSize": 70678,
+          "encodedBodySize": 70378,
+          "decodedBodySize": 70378,
+          "durationMs": 8
+        },
+        {
+          "name": "http://127.0.0.1:63300/art/moulin-rouge/right.webp",
+          "type": "img",
+          "transferSize": 85828,
+          "encodedBodySize": 85528,
+          "decodedBodySize": 85528,
+          "durationMs": 9
+        },
+        {
+          "name": "http://127.0.0.1:63300/art/moulin-rouge/back.webp",
+          "type": "img",
+          "transferSize": 68150,
+          "encodedBodySize": 67850,
+          "decodedBodySize": 67850,
+          "durationMs": 8
+        }
+      ]
+    },
+    "cross_origin_requests": [],
+    "server_bytes_total": 2109616,
+    "server_requests": [
+      {
+        "path": "/?world=moulin-rouge&review=1",
+        "status": 200,
+        "bytes": 15500
+      },
+      {
+        "path": "/assets/index-CF-MxAAx.css",
+        "status": 200,
+        "bytes": 29843
+      },
+      {
+        "path": "/fonts/baskervville-latin-400.woff2",
+        "status": 200,
+        "bytes": 18752
+      },
+      {
+        "path": "/assets/index-nnI-Rb1k.js",
+        "status": 200,
+        "bytes": 68148
+      },
+      {
+        "path": "/fonts/instrument-sans-latin-400.woff2",
+        "status": 200,
+        "bytes": 17252
+      },
+      {
+        "path": "/fonts/baskervville-italic-latin-400.woff2",
+        "status": 200,
+        "bytes": 19888
+      },
+      {
+        "path": "/fonts/instrument-sans-latin-500.woff2",
+        "status": 200,
+        "bytes": 17672
+      },
+      {
+        "path": "/fonts/instrument-sans-latin-600.woff2",
+        "status": 200,
+        "bytes": 17788
+      },
+      {
+        "path": "/art/paris/thumb.webp",
+        "status": 200,
+        "bytes": 58560
+      },
+      {
+        "path": "/art/bedroom/thumb.webp",
+        "status": 200,
+        "bytes": 97190
+      },
+      {
+        "path": "/assets/three.core-XGGSrQM6.js",
+        "status": 200,
+        "bytes": 248412
+      },
+      {
+        "path": "/assets/viewer-jX8d4-FS.js",
+        "status": 200,
+        "bytes": 372855
+      },
+      {
+        "path": "/art/vermeer/thumb.webp",
+        "status": 200,
+        "bytes": 60706
+      },
+      {
+        "path": "/assets/review-CEorfTRw.js",
+        "status": 200,
+        "bytes": 513
+      },
+      {
+        "path": "/art/moulin-rouge/thumb.webp",
+        "status": 200,
+        "bytes": 42332
+      },
+      {
+        "path": "/art/moulin-rouge/original.jpg",
+        "status": 200,
+        "bytes": 663220
+      },
+      {
+        "path": "/assets/moulin-rouge-DDPZBG09.js",
+        "status": 200,
+        "bytes": 44026
+      },
+      {
+        "path": "/assets/atelier-BHXr27Ex.js",
+        "status": 200,
+        "bytes": 92854
+      },
+      {
+        "path": "/favicon.svg",
+        "status": 200,
+        "bytes": 349
+      },
+      {
+        "path": "/art/moulin-rouge/left.webp",
+        "status": 200,
+        "bytes": 70378
+      },
+      {
+        "path": "/art/moulin-rouge/back.webp",
+        "status": 200,
+        "bytes": 67850
+      },
+      {
+        "path": "/art/moulin-rouge/right.webp",
+        "status": 200,
+        "bytes": 85528
+      }
+    ]
+  },
+  "identity": {
+    "checked": true,
+    "anchor_ids": [
+      "dancer",
+      "green-face",
+      "hat",
+      "red-hair",
+      "table"
+    ],
+    "landmark_names": [
+      "dancer",
+      "green-face",
+      "hat",
+      "red-hair",
+      "table"
+    ],
+    "shared": [
+      "dancer",
+      "green-face",
+      "hat",
+      "red-hair",
+      "table"
+    ],
+    "start_aspect": 1.1444141689373297,
+    "start_aspect_vs_painting": 0.0
+  },
+  "page_overlays_diagnostic": [
+    {
+      "selector": ".hud",
+      "present": true,
+      "shown": true,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        1100,
+        961
+      ]
+    },
+    {
+      "selector": "#stage-status",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#stage-poster",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": ".stage-poster",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#source",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#joystick",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#controls-help",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#open-compare",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "[data-reset]",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "dialog[open]",
+      "present": false
+    }
+  ],
+  "clean_capture": {
+    "method": "WebGL canvas read in the same task as an in-place re-render (setLook with the pose just read, which rounds yaw/pitch to 0.001 degree); no screenshot of the page",
+    "why": "page overlays (HUD, pad, caption, original thumbnail) cannot appear in these images",
+    "viewport_css": [
+      1100,
+      961
+    ],
+    "device_pixel_ratio": 1
+  },
+  "start_reading": {
+    "status": "ready",
+    "error": null,
+    "position": [
+      0,
+      1.6,
+      0
+    ],
+    "yaw": 0,
+    "pitch": -20,
+    "fov": 50,
+    "eyeHeight": 1.6,
+    "ground": {
+      "y": 0,
+      "canStand": true
+    },
+    "jump": {
+      "grounded": true,
+      "offset": 0,
+      "velocity": 0,
+      "apex": 0.6,
+      "jumps": 0,
+      "headroom": null
+    },
+    "start": {
+      "position": [
+        0,
+        1.6,
+        0
+      ],
+      "yaw": 0,
+      "pitch": -20,
+      "fov": 50,
+      "aspect": 1.1444141689373297
+    },
+    "canvas": {
+      "cssWidth": 1100,
+      "cssHeight": 961,
+      "pixelWidth": 1100,
+      "pixelHeight": 961,
+      "pixelRatio": 1,
+      "aspect": 1.1446
+    },
+    "landmarks": [
+      {
+        "name": "green-face",
+        "world": [
+          0.5692,
+          1.2696,
+          -1.1278
+        ],
+        "uv": [
+          0.9547,
+          0.4312
+        ],
+        "frameUv": [
+          0.9548,
+          0.4312
+        ],
+        "inFront": true,
+        "onCanvas": true
+      },
+      {
+        "name": "red-hair",
+        "world": [
+          -0.1075,
+          1.1518,
+          -1.86
+        ],
+        "uv": [
+          0.447,
+          0.3787
+        ],
+        "frameUv": [
+          0.447,
+          0.3787
+        ],
+        "inFront": true,
+        "onCanvas": true
+      },
+      {
+        "name": "hat",
+        "world": [
+          0.3051,
+          1.2329,
+          -2.3
+        ],
+        "uv": [
+          0.625,
+          0.2929
+        ],
+        "frameUv": [
+          0.625,
+          0.2929
+        ],
+        "inFront": true,
+        "onCanvas": true
+      },
+      {
+        "name": "dancer",
+        "world": [
+          0.8411,
+          1.4904,
+          -5.4
+        ],
+        "uv": [
+          0.6541,
+          0.1342
+        ],
+        "frameUv": [
+          0.6542,
+          0.1342
+        ],
+        "inFront": true,
+        "onCanvas": true
+      },
+      {
+        "name": "table",
+        "world": [
+          -0.4976,
+          0.8288,
+          -1.6807
+        ],
+        "uv": [
+          0.2471,
+          0.5872
+        ],
+        "frameUv": [
+          0.247,
+          0.5872
+        ],
+        "inFront": true,
+        "onCanvas": true
+      }
+    ],
+    "renderer": {
+      "drawCalls": 1071,
+      "trianglesDrawn": 487674,
+      "geometries": 211,
+      "textures": 12,
+      "programs": 12
+    },
+    "scene": {
+      "objects": 1137,
+      "meshes": 1045,
+      "instancedMeshes": 0,
+      "triangles": 395246,
+      "materials": 345,
+      "textures": 8,
+      "lights": {
+        "PointLight": 4,
+        "HemisphereLight": 1,
+        "DirectionalLight": 1
+      },
+      "shadowCastingLights": 1,
+      "shadowCastingMeshes": 804,
+      "fog": null,
+      "background": "#3d4a32",
+      "bounds": {
+        "min": [
+          -7.075,
+          -0.6,
+          -11.5
+        ],
+        "max": [
+          7.075,
+          6.2,
+          6.975
+        ]
+      }
+    },
+    "frames": {
+      "frames": 65,
+      "sampleSize": 64,
+      "fps": 60,
+      "intervalMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.8,
+        "max": 33.3
+      },
+      "renderCpuMs": {
+        "mean": 4.61,
+        "p50": 4.4,
+        "p95": 6,
+        "max": 9.7
+      },
+      "longFrames": 0
+    },
+    "loadMs": 1913
+  },
+  "directions": {
+    "front": {
+      "file": "dir-front.jpg",
+      "pixels": [
+        1100,
+        961
+      ],
+      "bytes": 174767,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": 0.0002,
+      "requested": {
+        "yaw": 0,
+        "pitch": -20
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": -20,
+        "fov": 50,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        1100,
+        961
+      ],
+      "renderer": {
+        "drawCalls": 1071,
+        "trianglesDrawn": 487674,
+        "geometries": 211,
+        "textures": 12,
+        "programs": 12
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": -20,
+        "fov": 50,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -20,
+          "fov": 50,
+          "aspect": 1.1444141689373297
+        },
+        "canvas": {
+          "cssWidth": 1100,
+          "cssHeight": 961,
+          "pixelWidth": 1100,
+          "pixelHeight": 961,
+          "pixelRatio": 1,
+          "aspect": 1.1446
+        },
+        "landmarks": [
+          {
+            "name": "green-face",
+            "world": [
+              0.5692,
+              1.2696,
+              -1.1278
+            ],
+            "uv": [
+              0.9547,
+              0.4312
+            ],
+            "frameUv": [
+              0.9548,
+              0.4312
+            ],
+            "inFront": true,
+            "onCanvas": true
+          },
+          {
+            "name": "red-hair",
+            "world": [
+              -0.1075,
+              1.1518,
+              -1.86
+            ],
+            "uv": [
+              0.447,
+              0.3787
+            ],
+            "frameUv": [
+              0.447,
+              0.3787
+            ],
+            "inFront": true,
+            "onCanvas": true
+          },
+          {
+            "name": "hat",
+            "world": [
+              0.3051,
+              1.2329,
+              -2.3
+            ],
+            "uv": [
+              0.625,
+              0.2929
+            ],
+            "frameUv": [
+              0.625,
+              0.2929
+            ],
+            "inFront": true,
+            "onCanvas": true
+          },
+          {
+            "name": "dancer",
+            "world": [
+              0.8411,
+              1.4904,
+              -5.4
+            ],
+            "uv": [
+              0.6541,
+              0.1342
+            ],
+            "frameUv": [
+              0.6542,
+              0.1342
+            ],
+            "inFront": true,
+            "onCanvas": true
+          },
+          {
+            "name": "table",
+            "world": [
+              -0.4976,
+              0.8288,
+              -1.6807
+            ],
+            "uv": [
+              0.2471,
+              0.5872
+            ],
+            "frameUv": [
+              0.247,
+              0.5872
+            ],
+            "inFront": true,
+            "onCanvas": true
+          }
+        ],
+        "renderer": {
+          "drawCalls": 1071,
+          "trianglesDrawn": 487674,
+          "geometries": 211,
+          "textures": 12,
+          "programs": 12
+        },
+        "scene": {
+          "objects": 1137,
+          "meshes": 1045,
+          "instancedMeshes": 0,
+          "triangles": 395246,
+          "materials": 345,
+          "textures": 8,
+          "lights": {
+            "PointLight": 4,
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 804,
+          "fog": null,
+          "background": "#3d4a32",
+          "bounds": {
+            "min": [
+              -7.075,
+              -0.6,
+              -11.5
+            ],
+            "max": [
+              7.075,
+              6.2,
+              6.975
+            ]
+          }
+        },
+        "frames": {
+          "frames": 90,
+          "sampleSize": 89,
+          "fps": 60,
+          "intervalMs": {
+            "mean": 16.67,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 33.3
+          },
+          "renderCpuMs": {
+            "mean": 4.56,
+            "p50": 4.4,
+            "p95": 5.5,
+            "max": 9.7
+          },
+          "longFrames": 0
+        },
+        "loadMs": 1913
+      }
+    },
+    "left": {
+      "file": "dir-left.jpg",
+      "pixels": [
+        1100,
+        961
+      ],
+      "bytes": 152328,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": 0.0002,
+      "requested": {
+        "yaw": 90,
+        "pitch": -20
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 90,
+        "pitch": -20,
+        "fov": 50,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        1100,
+        961
+      ],
+      "renderer": {
+        "drawCalls": 963,
+        "trianglesDrawn": 405146,
+        "geometries": 236,
+        "textures": 12,
+        "programs": 12
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 90,
+        "pitch": -20,
+        "fov": 50,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -20,
+          "fov": 50,
+          "aspect": 1.1444141689373297
+        },
+        "canvas": {
+          "cssWidth": 1100,
+          "cssHeight": 961,
+          "pixelWidth": 1100,
+          "pixelHeight": 961,
+          "pixelRatio": 1,
+          "aspect": 1.1446
+        },
+        "landmarks": [
+          {
+            "name": "green-face",
+            "world": [
+              0.5692,
+              1.2696,
+              -1.1278
+            ],
+            "uv": [
+              -2.0041,
+              -0.7839
+            ],
+            "frameUv": [
+              -2.0046,
+              -0.7839
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "red-hair",
+            "world": [
+              -0.1075,
+              1.1518,
+              -1.86
+            ],
+            "uv": [
+              7.3515,
+              2.1208
+            ],
+            "frameUv": [
+              7.3529,
+              2.1208
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "hat",
+            "world": [
+              0.3051,
+              1.2329,
+              -2.3
+            ],
+            "uv": [
+              -12.8714,
+              -2.4901
+            ],
+            "frameUv": [
+              -12.8741,
+              -2.4901
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "dancer",
+            "world": [
+              0.8411,
+              1.4904,
+              -5.4
+            ],
+            "uv": [
+              -6.2187,
+              -0.0564
+            ],
+            "frameUv": [
+              -6.22,
+              -0.0564
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "table",
+            "world": [
+              -0.4976,
+              0.8288,
+              -1.6807
+            ],
+            "uv": [
+              2.6526,
+              1.3129
+            ],
+            "frameUv": [
+              2.653,
+              1.3129
+            ],
+            "inFront": true,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 963,
+          "trianglesDrawn": 405146,
+          "geometries": 236,
+          "textures": 12,
+          "programs": 12
+        },
+        "scene": {
+          "objects": 1137,
+          "meshes": 1045,
+          "instancedMeshes": 0,
+          "triangles": 395246,
+          "materials": 345,
+          "textures": 8,
+          "lights": {
+            "PointLight": 4,
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 804,
+          "fog": null,
+          "background": "#3d4a32",
+          "bounds": {
+            "min": [
+              -7.075,
+              -0.6,
+              -11.5
+            ],
+            "max": [
+              7.075,
+              6.2,
+              6.975
+            ]
+          }
+        },
+        "frames": {
+          "frames": 144,
+          "sampleSize": 143,
+          "fps": 58.4,
+          "intervalMs": {
+            "mean": 17.13,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 83.3
+          },
+          "renderCpuMs": {
+            "mean": 4.45,
+            "p50": 4.3,
+            "p95": 5.2,
+            "max": 9.7
+          },
+          "longFrames": 1
+        },
+        "loadMs": 1913
+      }
+    },
+    "right": {
+      "file": "dir-right.jpg",
+      "pixels": [
+        1100,
+        961
+      ],
+      "bytes": 152558,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": 0.0002,
+      "requested": {
+        "yaw": -90,
+        "pitch": -20
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": -90,
+        "pitch": -20,
+        "fov": 50,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        1100,
+        961
+      ],
+      "renderer": {
+        "drawCalls": 986,
+        "trianglesDrawn": 418392,
+        "geometries": 253,
+        "textures": 12,
+        "programs": 12
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": -90,
+        "pitch": -20,
+        "fov": 50,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -20,
+          "fov": 50,
+          "aspect": 1.1444141689373297
+        },
+        "canvas": {
+          "cssWidth": 1100,
+          "cssHeight": 961,
+          "pixelWidth": 1100,
+          "pixelHeight": 961,
+          "pixelRatio": 1,
+          "aspect": 1.1446
+        },
+        "landmarks": [
+          {
+            "name": "green-face",
+            "world": [
+              0.5692,
+              1.2696,
+              -1.1278
+            ],
+            "uv": [
+              -1.1306,
+              0.6916
+            ],
+            "frameUv": [
+              -1.1309,
+              0.6916
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "red-hair",
+            "world": [
+              -0.1075,
+              1.1518,
+              -1.86
+            ],
+            "uv": [
+              -32.8242,
+              9.8912
+            ],
+            "frameUv": [
+              -32.8308,
+              9.8912
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "hat",
+            "world": [
+              0.3051,
+              1.2329,
+              -2.3
+            ],
+            "uv": [
+              -4.7262,
+              1.1259
+            ],
+            "frameUv": [
+              -4.7272,
+              1.1259
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "dancer",
+            "world": [
+              0.8411,
+              1.4904,
+              -5.4
+            ],
+            "uv": [
+              -5.6103,
+              0.2608
+            ],
+            "frameUv": [
+              -5.6115,
+              0.2608
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "table",
+            "world": [
+              -0.4976,
+              0.8288,
+              -1.6807
+            ],
+            "uv": [
+              8.2231,
+              -4.2071
+            ],
+            "frameUv": [
+              8.2246,
+              -4.2071
+            ],
+            "inFront": false,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 986,
+          "trianglesDrawn": 418392,
+          "geometries": 253,
+          "textures": 12,
+          "programs": 12
+        },
+        "scene": {
+          "objects": 1137,
+          "meshes": 1045,
+          "instancedMeshes": 0,
+          "triangles": 395246,
+          "materials": 345,
+          "textures": 8,
+          "lights": {
+            "PointLight": 4,
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 804,
+          "fog": null,
+          "background": "#3d4a32",
+          "bounds": {
+            "min": [
+              -7.075,
+              -0.6,
+              -11.5
+            ],
+            "max": [
+              7.075,
+              6.2,
+              6.975
+            ]
+          }
+        },
+        "frames": {
+          "frames": 186,
+          "sampleSize": 185,
+          "fps": 57.5,
+          "intervalMs": {
+            "mean": 17.39,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 83.4
+          },
+          "renderCpuMs": {
+            "mean": 4.33,
+            "p50": 4.3,
+            "p95": 5.1,
+            "max": 9.7
+          },
+          "longFrames": 2
+        },
+        "loadMs": 1913
+      }
+    },
+    "back": {
+      "file": "dir-back.jpg",
+      "pixels": [
+        1100,
+        961
+      ],
+      "bytes": 143101,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": 0.0002,
+      "requested": {
+        "yaw": 180,
+        "pitch": -20
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 180,
+        "pitch": -20,
+        "fov": 50,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        1100,
+        961
+      ],
+      "renderer": {
+        "drawCalls": 902,
+        "trianglesDrawn": 389734,
+        "geometries": 264,
+        "textures": 12,
+        "programs": 12
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 180,
+        "pitch": -20,
+        "fov": 50,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -20,
+          "fov": 50,
+          "aspect": 1.1444141689373297
+        },
+        "canvas": {
+          "cssWidth": 1100,
+          "cssHeight": 961,
+          "pixelWidth": 1100,
+          "pixelHeight": 961,
+          "pixelRatio": 1,
+          "aspect": 1.1446
+        },
+        "landmarks": [
+          {
+            "name": "green-face",
+            "world": [
+              0.5692,
+              1.2696,
+              -1.1278
+            ],
+            "uv": [
+              1.0632,
+              -0.2885
+            ],
+            "frameUv": [
+              1.0633,
+              -0.2885
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "red-hair",
+            "world": [
+              -0.1075,
+              1.1518,
+              -1.86
+            ],
+            "uv": [
+              0.4369,
+              -0.211
+            ],
+            "frameUv": [
+              0.4368,
+              -0.211
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "hat",
+            "world": [
+              0.3051,
+              1.2329,
+              -2.3
+            ],
+            "uv": [
+              0.6404,
+              -0.0961
+            ],
+            "frameUv": [
+              0.6404,
+              -0.0961
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "dancer",
+            "world": [
+              0.8411,
+              1.4904,
+              -5.4
+            ],
+            "uv": [
+              0.6564,
+              0.0849
+            ],
+            "frameUv": [
+              0.6565,
+              0.0849
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "table",
+            "world": [
+              -0.4976,
+              0.8288,
+              -1.6807
+            ],
+            "uv": [
+              0.1457,
+              -0.5592
+            ],
+            "frameUv": [
+              0.1456,
+              -0.5592
+            ],
+            "inFront": false,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 902,
+          "trianglesDrawn": 389734,
+          "geometries": 264,
+          "textures": 12,
+          "programs": 12
+        },
+        "scene": {
+          "objects": 1137,
+          "meshes": 1045,
+          "instancedMeshes": 0,
+          "triangles": 395246,
+          "materials": 345,
+          "textures": 8,
+          "lights": {
+            "PointLight": 4,
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 804,
+          "fog": null,
+          "background": "#3d4a32",
+          "bounds": {
+            "min": [
+              -7.075,
+              -0.6,
+              -11.5
+            ],
+            "max": [
+              7.075,
+              6.2,
+              6.975
+            ]
+          }
+        },
+        "frames": {
+          "frames": 221,
+          "sampleSize": 220,
+          "fps": 56.9,
+          "intervalMs": {
+            "mean": 17.58,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 83.4
+          },
+          "renderCpuMs": {
+            "mean": 4.21,
+            "p50": 4.2,
+            "p95": 5.1,
+            "max": 9.7
+          },
+          "longFrames": 3
+        },
+        "loadMs": 1913
+      }
+    },
+    "up": {
+      "file": "dir-up.jpg",
+      "pixels": [
+        1100,
+        961
+      ],
+      "bytes": 31380,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": 0.0002,
+      "requested": {
+        "yaw": 0,
+        "pitch": 62
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 62,
+        "fov": 50,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        1100,
+        961
+      ],
+      "renderer": {
+        "drawCalls": 853,
+        "trianglesDrawn": 371415,
+        "geometries": 267,
+        "textures": 12,
+        "programs": 12
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 62,
+        "fov": 50,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -20,
+          "fov": 50,
+          "aspect": 1.1444141689373297
+        },
+        "canvas": {
+          "cssWidth": 1100,
+          "cssHeight": 961,
+          "pixelWidth": 1100,
+          "pixelHeight": 961,
+          "pixelRatio": 1,
+          "aspect": 1.1446
+        },
+        "landmarks": [
+          {
+            "name": "green-face",
+            "world": [
+              0.5692,
+              1.2696,
+              -1.1278
+            ],
+            "uv": [
+              2.7429,
+              5.6908
+            ],
+            "frameUv": [
+              2.7434,
+              5.6908
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "red-hair",
+            "world": [
+              -0.1075,
+              1.1518,
+              -1.86
+            ],
+            "uv": [
+              0.2891,
+              4.6606
+            ],
+            "frameUv": [
+              0.2891,
+              4.6606
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "hat",
+            "world": [
+              0.3051,
+              1.2329,
+              -2.3
+            ],
+            "uv": [
+              0.8782,
+              3.6263
+            ],
+            "frameUv": [
+              0.8783,
+              3.6263
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "dancer",
+            "world": [
+              0.8411,
+              1.4904,
+              -5.4
+            ],
+            "uv": [
+              0.8231,
+              2.6193
+            ],
+            "frameUv": [
+              0.8232,
+              2.6193
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "table",
+            "world": [
+              -0.4976,
+              0.8288,
+              -1.6807
+            ],
+            "uv": [
+              -3.8127,
+              18.8122
+            ],
+            "frameUv": [
+              -3.8135,
+              18.8122
+            ],
+            "inFront": true,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 853,
+          "trianglesDrawn": 371415,
+          "geometries": 267,
+          "textures": 12,
+          "programs": 12
+        },
+        "scene": {
+          "objects": 1137,
+          "meshes": 1045,
+          "instancedMeshes": 0,
+          "triangles": 395246,
+          "materials": 345,
+          "textures": 8,
+          "lights": {
+            "PointLight": 4,
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 804,
+          "fog": null,
+          "background": "#3d4a32",
+          "bounds": {
+            "min": [
+              -7.075,
+              -0.6,
+              -11.5
+            ],
+            "max": [
+              7.075,
+              6.2,
+              6.975
+            ]
+          }
+        },
+        "frames": {
+          "frames": 260,
+          "sampleSize": 240,
+          "fps": 56.5,
+          "intervalMs": {
+            "mean": 17.71,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 83.4
+          },
+          "renderCpuMs": {
+            "mean": 3.97,
+            "p50": 4,
+            "p95": 4.9,
+            "max": 5.7
+          },
+          "longFrames": 4
+        },
+        "loadMs": 1913
+      }
+    }
+  },
+  "reset_after_directions": {
+    "pose": {
+      "position": [
+        0,
+        1.6,
+        0
+      ],
+      "yaw": 0,
+      "pitch": -20,
+      "fov": 50,
+      "eyeHeight": 1.6,
+      "ground": {
+        "y": 0,
+        "canStand": true
+      }
+    },
+    "position_delta_m": 0.0,
+    "yaw_delta_deg": 0,
+    "pitch_delta_deg": 0
+  },
+  "projection_front": {
+    "anchors_file": "references/moulin-rouge/anchors.json",
+    "painting_size": [
+      1680,
+      1468
+    ],
+    "camera": {
+      "position": [
+        0,
+        1.6,
+        0
+      ],
+      "target": [
+        0.0,
+        1.2579798566743314,
+        -0.9396926207859084
+      ],
+      "fov": 50,
+      "aspect": 1.1446
+    },
+    "landmarks": [
+      {
+        "id": "green-face",
+        "world": [
+          0.5692,
+          1.2696,
+          -1.1278
+        ],
+        "viewer_uv": [
+          0.9547,
+          0.4312
+        ],
+        "viewer_frame_uv": [
+          0.9548,
+          0.4312
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.954762,
+          0.431199
+        ],
+        "source_pixel": [
+          1604,
+          633
+        ],
+        "frame_error_uv": 4e-05,
+        "frame_error_painting_px": 0.1,
+        "upstream_canvas_uv": [
+          0.95466,
+          0.4312
+        ],
+        "upstream_vs_viewer_uv": 4e-05
+      },
+      {
+        "id": "red-hair",
+        "world": [
+          -0.1075,
+          1.1518,
+          -1.86
+        ],
+        "viewer_uv": [
+          0.447,
+          0.3787
+        ],
+        "viewer_frame_uv": [
+          0.447,
+          0.3787
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.447024,
+          0.378747
+        ],
+        "source_pixel": [
+          751,
+          556
+        ],
+        "frame_error_uv": 5e-05,
+        "frame_error_painting_px": 0.1,
+        "upstream_canvas_uv": [
+          0.44703,
+          0.37874
+        ],
+        "upstream_vs_viewer_uv": 5e-05
+      },
+      {
+        "id": "hat",
+        "world": [
+          0.3051,
+          1.2329,
+          -2.3
+        ],
+        "viewer_uv": [
+          0.625,
+          0.2929
+        ],
+        "viewer_frame_uv": [
+          0.625,
+          0.2929
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.625,
+          0.292916
+        ],
+        "source_pixel": [
+          1050,
+          430
+        ],
+        "frame_error_uv": 2e-05,
+        "frame_error_painting_px": 0.0,
+        "upstream_canvas_uv": [
+          0.62498,
+          0.2929
+        ],
+        "upstream_vs_viewer_uv": 2e-05
+      },
+      {
+        "id": "dancer",
+        "world": [
+          0.8411,
+          1.4904,
+          -5.4
+        ],
+        "viewer_uv": [
+          0.6541,
+          0.1342
+        ],
+        "viewer_frame_uv": [
+          0.6542,
+          0.1342
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.654167,
+          0.134196
+        ],
+        "source_pixel": [
+          1099,
+          197
+        ],
+        "frame_error_uv": 3e-05,
+        "frame_error_painting_px": 0.1,
+        "upstream_canvas_uv": [
+          0.65414,
+          0.1342
+        ],
+        "upstream_vs_viewer_uv": 4e-05
+      },
+      {
+        "id": "table",
+        "world": [
+          -0.4976,
+          0.8288,
+          -1.6807
+        ],
+        "viewer_uv": [
+          0.2471,
+          0.5872
+        ],
+        "viewer_frame_uv": [
+          0.247,
+          0.5872
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.247024,
+          0.587193
+        ],
+        "source_pixel": [
+          415,
+          862
+        ],
+        "frame_error_uv": 3e-05,
+        "frame_error_painting_px": 0.0,
+        "upstream_canvas_uv": [
+          0.24709,
+          0.58718
+        ],
+        "upstream_vs_viewer_uv": 2e-05
+      }
+    ],
+    "anchors_without_world_landmark": [],
+    "note": "frame_error compares frameUv (start.aspect frame) with the measured painting uv. Numbers only; composition is judged by looking at compare-front.jpg."
+  },
+  "frames_directions_viewer": {
+    "frames": 281,
+    "sampleSize": 240,
+    "fps": 56.2,
+    "intervalMs": {
+      "mean": 17.78,
+      "p50": 16.7,
+      "p95": 16.8,
+      "max": 83.4
+    },
+    "renderCpuMs": {
+      "mean": 3.91,
+      "p50": 4,
+      "p95": 4.9,
+      "max": 5.7
+    },
+    "longFrames": 4
+  },
+  "compare_front": {
+    "file": "/private/tmp/painting-worlds-45/releases/5bf7575d1b/captures/moulin-rouge/capture/compare-front.jpg",
+    "size": [
+      2256,
+      1027
+    ],
+    "original_aspect": 1.14441,
+    "render_aspect": 1.14464,
+    "original_caption": "Henri de Toulouse-Lautrec, At the Moulin Rouge (1892–95). The Art Institute of Chicago, 1928.610."
+  },
+  "walk_video": {
+    "file": "walks.mp4",
+    "start_s": 4.91,
+    "duration_s": 55.54,
+    "bytes": 3172884,
+    "codec": "h264 (libx264 crf 27), no audio",
+    "source": "Playwright screencast recording (about 25 fps); use capture.json for frame timings",
+    "frame_check": {
+      "samples": 7,
+      "band_rows": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rejected": false,
+      "status": "ok",
+      "times_s": [
+        4.44,
+        12.22,
+        20.0,
+        27.78,
+        35.56,
+        43.34,
+        51.12
+      ]
+    }
+  },
+  "routes": [
+    {
+      "id": "route-1",
+      "purpose": "Walk forward and left along the aisle side of the rail to stand at the balustrade in front of the table. Look down over the rail at the white cloth with the carafe and the glass with its straws, which sit 0.22 m beyond the rail. The red-haired woman's chignon and fur boa are just beyond, and Dujardin's gloved hand is on the left.",
+      "steps": [
+        {
+          "walk_to": [
+            -0.6,
+            -0.5
+          ]
+        },
+        {
+          "walk_to": [
+            -1.15,
+            -1.2
+          ]
+        },
+        {
+          "face_toward": [
+            -0.5,
+            0.8,
+            -1.75
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "route-1-view"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "input": "Real input from moulin-rouge.json: R reset, then walk to (-0.6, -0.5) by W holds and stage-drag turns; walk to (-1.15, -1.2) by W holds and stage-drag turns; face (-0.5, 0.8, -1.75) by mouse drag; stop 500 ms; snapshot route-1-view; stop 300 ms",
+      "start_pose": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": -20,
+        "fov": 50,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "snapshots": [
+        {
+          "file": "route-1-view.jpg",
+          "pixels": [
+            1100,
+            961
+          ],
+          "bytes": 142973,
+          "source": "webgl canvas",
+          "overlays_in_image": false,
+          "aspect_error_vs_painting": 0.0002,
+          "pose": {
+            "position": [
+              -1.0322,
+              1.6,
+              -1.0591
+            ],
+            "yaw": -37.607,
+            "pitch": -42.531,
+            "fov": 50,
+            "eyeHeight": 1.6,
+            "ground": {
+              "y": 0,
+              "canStand": true
+            }
+          },
+          "landmarks": [
+            {
+              "name": "green-face",
+              "world": [
+                0.5692,
+                1.2696,
+                -1.1278
+              ],
+              "uv": [
+                1.6683,
+                0.0052
+              ],
+              "frameUv": [
+                1.6685,
+                0.0052
+              ],
+              "inFront": true,
+              "onCanvas": false
+            },
+            {
+              "name": "red-hair",
+              "world": [
+                -0.1075,
+                1.1518,
+                -1.86
+              ],
+              "uv": [
+                0.6925,
+                0.0661
+              ],
+              "frameUv": [
+                0.6926,
+                0.0661
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "hat",
+              "world": [
+                0.3051,
+                1.2329,
+                -2.3
+              ],
+              "uv": [
+                0.6798,
+                -0.1442
+              ],
+              "frameUv": [
+                0.6799,
+                -0.1442
+              ],
+              "inFront": true,
+              "onCanvas": false
+            },
+            {
+              "name": "dancer",
+              "world": [
+                0.8411,
+                1.4904,
+                -5.4
+              ],
+              "uv": [
+                0.1838,
+                -0.4374
+              ],
+              "frameUv": [
+                0.1837,
+                -0.4374
+              ],
+              "inFront": true,
+              "onCanvas": false
+            },
+            {
+              "name": "table",
+              "world": [
+                -0.4976,
+                0.8288,
+                -1.6807
+              ],
+              "uv": [
+                0.5368,
+                0.5142
+              ],
+              "frameUv": [
+                0.5368,
+                0.5142
+              ],
+              "inFront": true,
+              "onCanvas": true
+            }
+          ]
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "what": "walk to (-0.6, -0.5) by W holds and stage-drag turns",
+          "position": [
+            -0.4837,
+            1.6,
+            -0.4031
+          ],
+          "yaw": 50.194,
+          "pitch": -20,
+          "can_stand": true,
+          "moved_m": 0.63,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 0.63,
+          "w_holds": 1,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 223.1
+        },
+        {
+          "step": 1,
+          "what": "walk to (-1.15, -1.2) by W holds and stage-drag turns",
+          "position": [
+            -1.0322,
+            1.6,
+            -1.0591
+          ],
+          "yaw": 39.9,
+          "pitch": -20,
+          "can_stand": true,
+          "moved_m": 0.855,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 0.855,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 45.8
+        },
+        {
+          "step": 2,
+          "what": "face (-0.5, 0.8, -1.75) by mouse drag",
+          "position": [
+            -1.0322,
+            1.6,
+            -1.0591
+          ],
+          "yaw": -37.607,
+          "pitch": -42.531,
+          "can_stand": true,
+          "moved_m": 0.0,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false
+        }
+      ],
+      "obstructions": [],
+      "walk_seconds_wall": 18.97,
+      "end_pose": {
+        "position": [
+          -1.0322,
+          1.6,
+          -1.0591
+        ],
+        "yaw": -37.607,
+        "pitch": -42.531,
+        "fov": 50,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "straight_line_m": 1.479,
+      "path_length_m": 1.485,
+      "frames_raf": {
+        "frames": 1137,
+        "mean_ms": 16.71,
+        "fps": 59.8,
+        "p50_ms": 16.7,
+        "p95_ms": 16.7,
+        "p99_ms": 16.8,
+        "max_ms": 66.6,
+        "over_50ms": 1,
+        "over_100ms": 0
+      },
+      "frames_viewer": {
+        "frames": 1372,
+        "sampleSize": 240,
+        "fps": 59.3,
+        "intervalMs": {
+          "mean": 16.87,
+          "p50": 16.7,
+          "p95": 16.8,
+          "max": 66.6
+        },
+        "renderCpuMs": {
+          "mean": 3.91,
+          "p50": 3.8,
+          "p95": 4.6,
+          "max": 6.6
+        },
+        "longFrames": 1
+      },
+      "endpoint": {
+        "file": "route-1.jpg",
+        "pixels": [
+          1100,
+          961
+        ],
+        "bytes": 142973,
+        "source": "webgl canvas",
+        "overlays_in_image": false,
+        "aspect_error_vs_painting": 0.0002
+      },
+      "endpoint_landmarks": [
+        {
+          "name": "green-face",
+          "world": [
+            0.5692,
+            1.2696,
+            -1.1278
+          ],
+          "uv": [
+            1.6683,
+            0.0052
+          ],
+          "frameUv": [
+            1.6685,
+            0.0052
+          ],
+          "inFront": true,
+          "onCanvas": false
+        },
+        {
+          "name": "red-hair",
+          "world": [
+            -0.1075,
+            1.1518,
+            -1.86
+          ],
+          "uv": [
+            0.6925,
+            0.0661
+          ],
+          "frameUv": [
+            0.6926,
+            0.0661
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "hat",
+          "world": [
+            0.3051,
+            1.2329,
+            -2.3
+          ],
+          "uv": [
+            0.6798,
+            -0.1442
+          ],
+          "frameUv": [
+            0.6799,
+            -0.1442
+          ],
+          "inFront": true,
+          "onCanvas": false
+        },
+        {
+          "name": "dancer",
+          "world": [
+            0.8411,
+            1.4904,
+            -5.4
+          ],
+          "uv": [
+            0.1838,
+            -0.4374
+          ],
+          "frameUv": [
+            0.1837,
+            -0.4374
+          ],
+          "inFront": true,
+          "onCanvas": false
+        },
+        {
+          "name": "table",
+          "world": [
+            -0.4976,
+            0.8288,
+            -1.6807
+          ],
+          "uv": [
+            0.5368,
+            0.5142
+          ],
+          "frameUv": [
+            0.5368,
+            0.5142
+          ],
+          "inFront": true,
+          "onCanvas": true
+        }
+      ],
+      "end_region": {
+        "centre": [
+          -1.15,
+          -1.2
+        ],
+        "radius": 0.6,
+        "measured_xz": [
+          -1.0322,
+          -1.0591
+        ],
+        "distance_m": 0.184,
+        "inside": true
+      },
+      "video_window_s": [
+        5.21,
+        26.78
+      ]
+    },
+    {
+      "id": "route-2",
+      "purpose": "Turn right and back through the gap in the balustrade onto the dance floor. Walk past May Milton's back and down the right side of the table group to stand between the woman in black and La Goulue. Look back at the table from behind and beside it: Guibert's and Sescau's hats, the red-haired woman's back, La Macarona's straw hat, the white cloth and the balustrade, with the aisle, counter and bottle shelves beyond.",
+      "steps": [
+        {
+          "walk_to": [
+            0.83,
+            0.85
+          ]
+        },
+        {
+          "walk_to": [
+            1.66,
+            0.05
+          ]
+        },
+        {
+          "walk_to": [
+            2.2,
+            -1.6
+          ]
+        },
+        {
+          "walk_to": [
+            2.3,
+            -3.4
+          ]
+        },
+        {
+          "walk_to": [
+            2.3,
+            -4.4
+          ]
+        },
+        {
+          "face_toward": [
+            -0.1,
+            1.0,
+            -2.0
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "route-2-view"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "input": "Real input from moulin-rouge.json: R reset, then walk to (0.83, 0.85) by W holds and stage-drag turns; walk to (1.66, 0.05) by W holds and stage-drag turns; walk to (2.2, -1.6) by W holds and stage-drag turns; walk to (2.3, -3.4) by W holds and stage-drag turns; walk to (2.3, -4.4) by W holds and stage-drag turns; face (-0.1, 1, -2) by mouse drag; stop 500 ms; snapshot route-2-view; stop 300 ms",
+      "start_pose": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": -20,
+        "fov": 50,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "snapshots": [
+        {
+          "file": "route-2-view.jpg",
+          "pixels": [
+            1100,
+            961
+          ],
+          "bytes": 146207,
+          "source": "webgl canvas",
+          "overlays_in_image": false,
+          "aspect_error_vs_painting": 0.0002,
+          "pose": {
+            "position": [
+              2.2977,
+              1.6,
+              -4.4242
+            ],
+            "yaw": 135.315,
+            "pitch": -9.98,
+            "fov": 50,
+            "eyeHeight": 1.6,
+            "ground": {
+              "y": 0,
+              "canStand": true
+            }
+          },
+          "landmarks": [
+            {
+              "name": "green-face",
+              "world": [
+                0.5692,
+                1.2696,
+                -1.1278
+              ],
+              "uv": [
+                0.2136,
+                0.4123
+              ],
+              "frameUv": [
+                0.2136,
+                0.4123
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "red-hair",
+              "world": [
+                -0.1075,
+                1.1518,
+                -1.86
+              ],
+              "uv": [
+                0.4754,
+                0.4492
+              ],
+              "frameUv": [
+                0.4753,
+                0.4492
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "hat",
+              "world": [
+                0.3051,
+                1.2329,
+                -2.3
+              ],
+              "uv": [
+                0.4754,
+                0.4477
+              ],
+              "frameUv": [
+                0.4754,
+                0.4477
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "dancer",
+              "world": [
+                0.8411,
+                1.4904,
+                -5.4
+              ],
+              "uv": [
+                5.1815,
+                0.6576
+              ],
+              "frameUv": [
+                5.1824,
+                0.6576
+              ],
+              "inFront": true,
+              "onCanvas": false
+            },
+            {
+              "name": "table",
+              "world": [
+                -0.4976,
+                0.8288,
+                -1.6807
+              ],
+              "uv": [
+                0.5136,
+                0.5217
+              ],
+              "frameUv": [
+                0.5137,
+                0.5217
+              ],
+              "inFront": true,
+              "onCanvas": true
+            }
+          ]
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "what": "walk to (0.83, 0.85) by W holds and stage-drag turns",
+          "position": [
+            0.8802,
+            1.6,
+            0.9014
+          ],
+          "yaw": -135.682,
+          "pitch": -20,
+          "can_stand": true,
+          "moved_m": 1.26,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 1.26,
+          "w_holds": 3,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 603.0
+        },
+        {
+          "step": 1,
+          "what": "walk to (1.66, 0.05) by W holds and stage-drag turns",
+          "position": [
+            1.6401,
+            1.6,
+            0.0717
+          ],
+          "yaw": -42.487,
+          "pitch": -20,
+          "can_stand": true,
+          "moved_m": 1.125,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 1.125,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 414.2
+        },
+        {
+          "step": 2,
+          "what": "walk to (2.2, -1.6) by W holds and stage-drag turns",
+          "position": [
+            2.1688,
+            1.6,
+            -1.5069
+          ],
+          "yaw": -18.517,
+          "pitch": -20,
+          "can_stand": true,
+          "moved_m": 1.665,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 1.665,
+          "w_holds": 1,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 106.5
+        },
+        {
+          "step": 3,
+          "what": "walk to (2.3, -3.4) by W holds and stage-drag turns",
+          "position": [
+            2.2932,
+            1.6,
+            -3.3025
+          ],
+          "yaw": -3.964,
+          "pitch": -20,
+          "can_stand": true,
+          "moved_m": 1.8,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 1.8,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 64.7
+        },
+        {
+          "step": 4,
+          "what": "walk to (2.3, -4.4) by W holds and stage-drag turns",
+          "position": [
+            2.2977,
+            1.6,
+            -4.4242
+          ],
+          "yaw": 5.373,
+          "pitch": -20,
+          "can_stand": true,
+          "moved_m": 1.122,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 1.125,
+          "w_holds": 3,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 41.5
+        },
+        {
+          "step": 5,
+          "what": "face (-0.1, 1, -2) by mouse drag",
+          "position": [
+            2.2977,
+            1.6,
+            -4.4242
+          ],
+          "yaw": 135.315,
+          "pitch": -9.98,
+          "can_stand": true,
+          "moved_m": 0.0,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false
+        }
+      ],
+      "obstructions": [],
+      "walk_seconds_wall": 31.43,
+      "end_pose": {
+        "position": [
+          2.2977,
+          1.6,
+          -4.4242
+        ],
+        "yaw": 135.315,
+        "pitch": -9.98,
+        "fov": 50,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "straight_line_m": 4.985,
+      "path_length_m": 6.975,
+      "frames_raf": {
+        "frames": 1888,
+        "mean_ms": 16.7,
+        "fps": 59.9,
+        "p50_ms": 16.7,
+        "p95_ms": 16.7,
+        "p99_ms": 16.8,
+        "max_ms": 83.3,
+        "over_50ms": 1,
+        "over_100ms": 0
+      },
+      "frames_viewer": {
+        "frames": 3427,
+        "sampleSize": 240,
+        "fps": 59,
+        "intervalMs": {
+          "mean": 16.94,
+          "p50": 16.7,
+          "p95": 16.7,
+          "max": 83.3
+        },
+        "renderCpuMs": {
+          "mean": 6.25,
+          "p50": 6.7,
+          "p95": 7.7,
+          "max": 8.1
+        },
+        "longFrames": 1
+      },
+      "endpoint": {
+        "file": "route-2.jpg",
+        "pixels": [
+          1100,
+          961
+        ],
+        "bytes": 146207,
+        "source": "webgl canvas",
+        "overlays_in_image": false,
+        "aspect_error_vs_painting": 0.0002
+      },
+      "endpoint_landmarks": [
+        {
+          "name": "green-face",
+          "world": [
+            0.5692,
+            1.2696,
+            -1.1278
+          ],
+          "uv": [
+            0.2136,
+            0.4123
+          ],
+          "frameUv": [
+            0.2136,
+            0.4123
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "red-hair",
+          "world": [
+            -0.1075,
+            1.1518,
+            -1.86
+          ],
+          "uv": [
+            0.4754,
+            0.4492
+          ],
+          "frameUv": [
+            0.4753,
+            0.4492
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "hat",
+          "world": [
+            0.3051,
+            1.2329,
+            -2.3
+          ],
+          "uv": [
+            0.4754,
+            0.4477
+          ],
+          "frameUv": [
+            0.4754,
+            0.4477
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "dancer",
+          "world": [
+            0.8411,
+            1.4904,
+            -5.4
+          ],
+          "uv": [
+            5.1815,
+            0.6576
+          ],
+          "frameUv": [
+            5.1824,
+            0.6576
+          ],
+          "inFront": true,
+          "onCanvas": false
+        },
+        {
+          "name": "table",
+          "world": [
+            -0.4976,
+            0.8288,
+            -1.6807
+          ],
+          "uv": [
+            0.5136,
+            0.5217
+          ],
+          "frameUv": [
+            0.5137,
+            0.5217
+          ],
+          "inFront": true,
+          "onCanvas": true
+        }
+      ],
+      "end_region": {
+        "centre": [
+          2.3,
+          -4.4
+        ],
+        "radius": 0.6,
+        "measured_xz": [
+          2.2977,
+          -4.4242
+        ],
+        "distance_m": 0.024,
+        "inside": true
+      },
+      "video_window_s": [
+        26.78,
+        59.95
+      ]
+    }
+  ],
+  "reached": {
+    "min_travel_m": 0.3,
+    "min_endpoint_separation_m": 0.3,
+    "floors_note": "defaults are the upstream validator floors (0.3 m); small rooms are not asked for more",
+    "endpoint_gap_m": {
+      "route-1/route-2": 4.734
+    }
+  },
+  "public_desktop": {
+    "label": "real public page, desktop Chrome, 1440x900 CSS, mouse and keyboard",
+    "url": "http://127.0.0.1:63300/?world=moulin-rouge",
+    "viewport": [
+      1440,
+      900
+    ],
+    "shots": {
+      "initial": {
+        "file": "public-desktop-initial.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 178551,
+        "source": "page screenshot",
+        "note": "Public page at load, before any input"
+      },
+      "walked": {
+        "file": "public-desktop-walked.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 172608,
+        "source": "page screenshot",
+        "note": "After real key holds W 900 ms and E 500 ms"
+      },
+      "compare": {
+        "file": "public-desktop-compare.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 115903,
+        "source": "page screenshot",
+        "note": "Compare dialog opened with the mouse"
+      },
+      "original": {
+        "file": "public-desktop-original.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 126571,
+        "source": "page screenshot",
+        "note": "Original inspector opened with the mouse"
+      },
+      "reset": {
+        "file": "public-desktop-reset.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 178675,
+        "source": "page screenshot",
+        "note": "After clicking Reset"
+      }
+    },
+    "review_api_absent_on_public_page": true,
+    "layout": {
+      "inner": [
+        1440,
+        900
+      ],
+      "document": [
+        1440,
+        900
+      ],
+      "hasTouchClass": false,
+      "pointerCoarse": false,
+      "title": "At the Moulin Rouge"
+    },
+    "difference_from_initial": {
+      "walked": 24.78,
+      "reset": 0.03
+    },
+    "has_touch_class_after_mouse_use": false
+  },
+  "mobile": {
+    "label": {
+      "emulated": true,
+      "real_device": false,
+      "method": "Desktop chrome with Playwright device emulation: 390x844 CSS viewport, DPR 3, touch, mobile user agent (Pixel 7 string). Touch via CDP Input.dispatchTouchEvent."
+    },
+    "url": "http://127.0.0.1:63300/?world=moulin-rouge",
+    "shots": {
+      "initial": {
+        "file": "mobile-emulated-initial.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 243426,
+        "source": "page screenshot",
+        "note": "Public page at load, before any input"
+      },
+      "joystick": {
+        "file": "mobile-emulated-joystick.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 228226,
+        "source": "page screenshot",
+        "note": "After holding the touch pad at [-0.653, -0.544] of travel for 500 ms"
+      },
+      "drag": {
+        "file": "mobile-emulated-drag.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 223725,
+        "source": "page screenshot",
+        "note": "After a one-finger touch drag of (-140, +0) CSS px on the stage"
+      },
+      "together": {
+        "file": "mobile-emulated-together.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 227539,
+        "source": "page screenshot",
+        "note": "Pad held with one finger while a second finger drags the opposite way"
+      },
+      "compare": {
+        "file": "mobile-emulated-compare.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 179762,
+        "source": "page screenshot",
+        "note": "Compare dialog opened by tapping Compare"
+      },
+      "original": {
+        "file": "mobile-emulated-original.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 252515,
+        "source": "page screenshot",
+        "note": "Original inspector opened by tapping the original thumbnail"
+      },
+      "reset": {
+        "file": "mobile-emulated-reset.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 243507,
+        "source": "page screenshot",
+        "note": "After tapping Reset"
+      }
+    },
+    "viewport": [
+      390,
+      844
+    ],
+    "device_scale_factor": 3,
+    "review_api_absent_on_public_page": true,
+    "layout": {
+      "inner": [
+        390,
+        844
+      ],
+      "document": [
+        390,
+        844
+      ],
+      "hasTouchClass": false,
+      "pointerCoarse": true,
+      "title": "At the Moulin Rouge"
+    },
+    "control_boxes_css_before_touch": {
+      "joystick": {
+        "x": 14.390625,
+        "y": 725.609375,
+        "width": 104,
+        "height": 104
+      },
+      "compare_open": {
+        "x": 211.015625,
+        "y": 70.65625,
+        "width": 90.859375,
+        "height": 44
+      },
+      "reset": {
+        "x": 309.875,
+        "y": 70.65625,
+        "width": 68.125,
+        "height": 44
+      },
+      "original_open": {
+        "x": 239.40625,
+        "y": 671.1875,
+        "width": 132.59375,
+        "height": 115.8125
+      }
+    },
+    "stage_box_css": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844
+    },
+    "joystick_visible": true,
+    "has_touch_class": false,
+    "look_start_css": [
+      253.5,
+      337.6
+    ],
+    "joystick_box_css": {
+      "x": 14.390625,
+      "y": 725.609375,
+      "width": 104,
+      "height": 104
+    },
+    "touch_frames": {
+      "label": "desktop Chrome touch emulation (CDP touch events), not a real device",
+      "method": "passive touch listeners + requestAnimationFrame; only intervals with a contact down at both ends",
+      "frames_total": 1188,
+      "sample_count": 692,
+      "active_seconds": 11.68,
+      "mean_fps": 59.2,
+      "mean_ms": 16.88,
+      "p50_ms": 16.7,
+      "p95_ms": 16.8
+    },
+    "two_touch_proof": {
+      "method": "passive touch + pointer listeners in the page; every animation frame stamped with the number of live contacts",
+      "max_contacts_whole_run": 2,
+      "pointerdowns_whole_run": 9,
+      "window": "together",
+      "frames_in_window": 230,
+      "frames_with_two_contacts": 225,
+      "max_contacts_in_window": 2,
+      "distinct_pointer_ids": [
+        4,
+        5
+      ],
+      "pointer_types": [
+        "touch"
+      ],
+      "pointer_targets": [
+        "joystick",
+        "stage-view"
+      ],
+      "genuine_two_touch": true
+    },
+    "difference_from_initial": {
+      "joystick": 25.59,
+      "drag": 18.63,
+      "together": 25.63,
+      "reset": 0.18
+    },
+    "difference_note": "Mean absolute grey difference (0-255) against the initial screenshot; raw numbers, not a pass/fail threshold.",
+    "video": {
+      "file": "mobile.mp4",
+      "start_s": 2.75,
+      "duration_s": 21.73,
+      "bytes": 646903,
+      "codec": "h264 (libx264 crf 27), no audio",
+      "source": "Playwright screencast recording (about 25 fps); use capture.json for frame timings",
+      "frame_check": {
+        "samples": 7,
+        "band_rows": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejected": false,
+        "status": "ok",
+        "times_s": [
+          1.74,
+          4.79,
+          7.83,
+          10.88,
+          13.93,
+          16.97,
+          20.02
+        ]
+      }
+    }
+  },
+  "mobile_readings": {
+    "label": "phone emulation on the diagnostic page; camera read after each real touch gesture",
+    "url": "http://127.0.0.1:63300/?world=moulin-rouge&review=1&joystick=1",
+    "stage_box_css": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844
+    },
+    "joystick_visible": true,
+    "has_touch_class": false,
+    "look_start_css": [
+      253.5,
+      337.6
+    ],
+    "joystick_box_css": {
+      "x": 14.390625,
+      "y": 725.609375,
+      "width": 104,
+      "height": 104
+    },
+    "two_touch_proof": {
+      "method": "passive touch + pointer listeners in the page; every animation frame stamped with the number of live contacts",
+      "max_contacts_whole_run": 2,
+      "pointerdowns_whole_run": 4,
+      "window": "together",
+      "frames_in_window": 155,
+      "frames_with_two_contacts": 147,
+      "max_contacts_in_window": 2,
+      "distinct_pointer_ids": [
+        4,
+        5
+      ],
+      "pointer_types": [
+        "touch"
+      ],
+      "pointer_targets": [
+        "joystick",
+        "stage-view"
+      ],
+      "genuine_two_touch": true
+    },
+    "poses": {
+      "start": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": -20,
+        "fov": 98.222,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "joystick": {
+        "position": [
+          -1.5262,
+          1.6,
+          -1.2715
+        ],
+        "yaw": 0,
+        "pitch": -20,
+        "fov": 98.222,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "note": "After holding the touch pad at [-0.653, -0.544] of travel for 500 ms"
+      },
+      "drag": {
+        "position": [
+          -1.5262,
+          1.6,
+          -1.2715
+        ],
+        "yaw": -50.4,
+        "pitch": -20,
+        "fov": 98.222,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "note": "After a one-finger touch drag of (-140, +0) CSS px on the stage"
+      },
+      "together": {
+        "position": [
+          -2.6513,
+          1.6,
+          -2.6251
+        ],
+        "yaw": -0.0,
+        "pitch": -20,
+        "fov": 98.222,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "note": "Pad held with one finger while a second finger drags the opposite way"
+      }
+    },
+    "effects": {
+      "joystick_moved_m": 1.986,
+      "drag_turned_deg": 50.4,
+      "together_moved_m": 1.76,
+      "together_turned_deg": 50.4
+    },
+    "status": "done"
+  },
+  "finished": "2026-12-11T08:42:49+00:00",
+  "status": "complete",
+  "browser_errors": [],
+  "failures": [],
+  "files": [
+    "compare-front.jpg",
+    "dir-back.jpg",
+    "dir-front.jpg",
+    "dir-left.jpg",
+    "dir-right.jpg",
+    "dir-up.jpg",
+    "manifest.skeleton.json",
+    "mobile-emulated-compare.jpg",
+    "mobile-emulated-drag.jpg",
+    "mobile-emulated-initial.jpg",
+    "mobile-emulated-joystick.jpg",
+    "mobile-emulated-original.jpg",
+    "mobile-emulated-reset.jpg",
+    "mobile-emulated-together.jpg",
+    "mobile.mp4",
+    "public-desktop-compare.jpg",
+    "public-desktop-initial.jpg",
+    "public-desktop-original.jpg",
+    "public-desktop-reset.jpg",
+    "public-desktop-walked.jpg",
+    "route-1-view.jpg",
+    "route-1.jpg",
+    "route-2-view.jpg",
+    "route-2.jpg",
+    "walks.mp4"
+  ],
+  "total_output_bytes": 7778635
+}

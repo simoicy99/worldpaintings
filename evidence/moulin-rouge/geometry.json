@@ -1,0 +1,78 @@
+{
+  "scene": "moulin-rouge",
+  "opening": {
+    "position": [
+      0,
+      1.6,
+      0
+    ],
+    "yaw": 0,
+    "pitch": -20,
+    "fov": 50,
+    "aspect": 1.1444141689373297
+  },
+  "geometry_count": 411,
+  "drawable_count": 1045,
+  "instanced_objects": 0,
+  "materials": 345,
+  "invalid": [],
+  "walkable_0_5m_samples_within_8m": 604,
+  "sampled_ground_range": [
+    0,
+    0
+  ],
+  "start_walkable": true,
+  "anchors": [
+    {
+      "id": "green-face",
+      "world": [
+        0.569233271922519,
+        1.2695957993163585,
+        -1.1278000000000001
+      ],
+      "in_scene": true,
+      "parent": "may-milton:head"
+    },
+    {
+      "id": "red-hair",
+      "world": [
+        -0.10749175605989787,
+        1.1517960958642859,
+        -1.8599999999999999
+      ],
+      "in_scene": true,
+      "parent": "red-hair:head"
+    },
+    {
+      "id": "hat",
+      "world": [
+        0.30509488613004193,
+        1.2328733959659521,
+        -2.3
+      ],
+      "in_scene": true,
+      "parent": "bearded-diner:hat:crown"
+    },
+    {
+      "id": "dancer",
+      "world": [
+        0.8411106328836837,
+        1.4904032056814638,
+        -5.4
+      ],
+      "in_scene": true,
+      "parent": "la-goulue"
+    },
+    {
+      "id": "table",
+      "world": [
+        -0.49762771322115645,
+        0.8288017367157298,
+        -1.6806502445212201
+      ],
+      "in_scene": true,
+      "parent": "table:carafe"
+    }
+  ],
+  "checked_at": "2026-12-11T08:35:02.611291+00:00"
+}
