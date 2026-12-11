@@ -1,0 +1,7 @@
+world: horse-fair
+manifest revision: 740d7fba8d80d0e573c0d974d620ceef5477945c
+capture git head: 740d7fba8d80d0e573c0d974d620ceef5477945c
+capture dirty paths: 0
+capture finished: 2026-12-11T07:07:21+00:00
+plan sha256: aeec4571b1137ba11870a83fb07017d42e09668282ce24343f6290d76d3868b3
+validation: validation.json passed
