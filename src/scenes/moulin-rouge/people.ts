@@ -180,7 +180,7 @@ export function buildPeople(a: AtelierContext): void {
   const asp = a.size.aspect;
 
   /* ----- May Milton: the cyan face painted onto a real head, ruff, black dress ----- */
-  const may = a.relief({ name: 'may-milton', outline: T.GREEN_BODY, depth: 1.34, thickness: 0.34, color: '#2b2317', shape: 'cloth', relief: 0.55 });
+  const may = a.relief({ name: 'may-milton', outline: T.GREEN_BODY, depth: 1.34, thickness: 0.34, color: '#2b2317', shape: 'cloth', relief: 0.48 });
   const mayHead = a.group('may-milton:head');
   {
     const c = P(0.952, 0.43, 1.225);
@@ -203,6 +203,21 @@ export function buildPeople(a: AtelierContext): void {
     a.ellipsoid('may-milton:sleeve', [sr.x, sr.y, sr.z], [0.13, 0.15, 0.13], '#261e14', may);
     a.limb('may-milton:forearm', [sl.x, sl.y - 0.12, sl.z], [sl.x + 0.12, 0.85, sl.z - 0.05], 0.05, 0.04, '#221b12', may);
     a.limb('may-milton:forearm', [sr.x, sr.y - 0.12, sr.z], [sr.x - 0.08, 0.85, sr.z - 0.02], 0.05, 0.04, '#221b12', may);
+    // waist, hips and a run of soft folds so the long dress reads as draped fabric, not a plain cone, from behind
+    const away = new THREE.Vector3(torso.x + 0.05 - a.eye.x, 0, torso.z - a.eye.z).normalize();
+    const sx = -away.z;
+    const sz = away.x;
+    const waistC = new THREE.Vector3(torso.x + 0.05, 0.66, torso.z);
+    a.ellipsoid('may-milton:waist', [waistC.x, waistC.y, waistC.z], [0.17, 0.12, 0.15], '#221c12', may);
+    const hipC = new THREE.Vector3(torso.x + 0.05, 0.52, torso.z);
+    a.ellipsoid('may-milton:hips', [hipC.x, hipC.y, hipC.z], [0.25, 0.17, 0.2], '#201a11', may);
+    for (let k = -2; k <= 2; k++) {
+      const spread = 0.115 * k;
+      const fx = hipC.x + sx * spread + away.x * 0.17;
+      const fz = hipC.z + sz * spread + away.z * 0.17;
+      const sag = 0.03 * (2 - Math.abs(k));
+      a.limb('may-milton:fold', [fx, 0.56 - sag, fz], [fx + away.x * 0.05 + sx * spread * 0.4, 0.035, fz + away.z * 0.05 + sz * spread * 0.4], 0.05, 0.085, k % 2 ? '#171209' : '#221b12', may);
+    }
     skirt(a, 'may-milton', new THREE.Vector3(torso.x + 0.05, 0.5, torso.z), 0.2, 0.4, '#1d1710', may);
     a.mark('green-face', mayHead, P(0.954762, 0.431199, 1.225 - R.z * 0.9));
   }
@@ -227,37 +242,82 @@ export function buildPeople(a: AtelierContext): void {
   }
 
   /* ----- the red-haired woman, back to us at the table ----- */
-  const redHead = a.relief({ name: 'red-hair:head', outline: T.RED_HEAD, depth: 1.98, thickness: 0.2, color: '#8a4a16', shape: 'rounded', relief: 0.72, base: false });
-  const red = a.relief({ name: 'red-hair', outline: T.RED_BODY, depth: 2.02, thickness: 0.34, color: '#4a342c', shape: 'cloth', relief: 0.6 });
+  const redHead = a.relief({ name: 'red-hair:head', outline: T.RED_HEAD, depth: 1.98, thickness: 0.2, color: '#8a4a16', shape: 'rounded', relief: 0.44, base: false });
+  const red = a.relief({ name: 'red-hair', outline: T.RED_BODY, depth: 2.02, thickness: 0.34, color: '#4a342c', shape: 'cloth', relief: 0.4 });
   {
-    const c = behind(a, P(0.465, 0.38, 1.98), 0.07);
-    a.ellipsoid('red-hair:chignon', [c.x, c.y + 0.02, c.z], [0.075, 0.07, 0.075], '#a2561a', redHead);
     const sk = behind(a, P(0.44, 0.4, 1.98), 0.1);
+    const face: [number, number] = [sk.x - a.eye.x, sk.z - a.eye.z];
+    const fl = Math.hypot(face[0], face[1]) || 1;
+    face[0] /= fl;
+    face[1] /= fl;
     a.ellipsoid('red-hair:skull', [sk.x, sk.y, sk.z], [0.08, 0.095, 0.085], '#93501a', redHead);
+    // the gathered red updo: a swept-up knot of two lobes, orange catching the light
+    const c = behind(a, P(0.465, 0.38, 1.98), 0.07);
+    a.ellipsoid('red-hair:chignon', [c.x, c.y + 0.03, c.z], [0.08, 0.075, 0.075], '#b5611f', redHead);
+    a.ellipsoid('red-hair:chignon', [c.x - face[0] * 0.03, c.y - 0.03, c.z - face[1] * 0.03], [0.065, 0.055, 0.06], '#9a4e18', redHead);
     const pl = behind(a, P(0.375, 0.31, 1.98), 0.05);
     a.ellipsoid('red-hair:plume', [pl.x, pl.y, pl.z], [0.07, 0.05, 0.06], '#141110', redHead);
-    const sh = behind(a, P(0.46, 0.52, 2.02), 0.12);
-    a.ellipsoid('red-hair:shoulders', [sh.x, sh.y, sh.z], [0.17, 0.11, 0.13], '#40261c', red);
+    // a seated back, grey-violet dress, with a fur collar in place of the painted boa
+    sitterBack(a, 'red-hair', red, {
+      head: sk,
+      headR: 0.085,
+      face,
+      coat: '#423049',
+      skin: '#c09060',
+      collar: '#5a3524',
+      shoulderW: 0.165,
+      shoulderDrop: 0.14,
+      shoulderThick: 0.085,
+      waistDrop: 0.26,
+      waistW: 0.12,
+      tilt: 0.12,
+    });
+    // irregular fur collar/boa: a soft tube around the shoulders with a few clumps of fur
     const boa = behind(a, P(0.45, 0.47, 2.02), 0.08);
-    tube('red-hair:boa', [new THREE.Vector3(boa.x - 0.15, boa.y - 0.08, boa.z - 0.02), new THREE.Vector3(boa.x - 0.05, boa.y, boa.z + 0.07), new THREE.Vector3(boa.x + 0.1, boa.y - 0.01, boa.z + 0.06), new THREE.Vector3(boa.x + 0.16, boa.y - 0.12, boa.z - 0.01)], 0.04, a.material('#5a2a18'), red);
+    const furMat = a.material('#5c3322');
+    tube('red-hair:boa', [new THREE.Vector3(boa.x - 0.15, boa.y - 0.08, boa.z - 0.02), new THREE.Vector3(boa.x - 0.05, boa.y, boa.z + 0.07), new THREE.Vector3(boa.x + 0.1, boa.y - 0.01, boa.z + 0.06), new THREE.Vector3(boa.x + 0.16, boa.y - 0.12, boa.z - 0.01)], 0.045, furMat, red);
+    for (let k = 0; k < 6; k++) {
+      const t = k / 5;
+      const bx = boa.x - 0.15 + 0.31 * t;
+      const bz = boa.z - 0.02 + 0.09 * Math.sin(t * Math.PI);
+      const by = boa.y - 0.04 + 0.05 * Math.sin(t * 5.1) - 0.05 * (t - 0.5) * (t - 0.5);
+      const rr = 0.032 + 0.018 * hash(k, 3);
+      a.ellipsoid('red-hair:fur', [bx, by, bz], [rr, rr * 0.85, rr], k % 2 ? '#6a3c28' : '#50301f', red);
+    }
     const waist = P(0.44, 0.72, 2.02);
-    skirt(a, 'red-hair', new THREE.Vector3(waist.x - 0.04, 0.55, waist.z), 0.16, 0.27, '#3e2c26', red);
+    skirt(a, 'red-hair', new THREE.Vector3(waist.x - 0.04, 0.55, waist.z), 0.16, 0.27, '#3b2c40', red);
     const st = behind(a, waist, 0.1);
     stool(a, 'red-hair:stool', st.x, st.z, red);
     a.mark('red-hair', redHead, P(0.447024, 0.378747, 1.98 - 0.12));
   }
 
   /* ----- Maurice Guibert, bearded, top hat ----- */
-  const beardHead = a.relief({ name: 'bearded-diner:head', outline: T.BEARD_HEAD, depth: 2.3, thickness: 0.2, color: '#3a2a1e', shape: 'rounded', relief: 0.72, base: false });
-  const beard = a.relief({ name: 'bearded-diner', outline: T.BEARD_BODY, depth: 2.38, thickness: 0.34, color: '#33221a', shape: 'cloth', relief: 0.6 });
+  const beardHead = a.relief({ name: 'bearded-diner:head', outline: T.BEARD_HEAD, depth: 2.3, thickness: 0.2, color: '#3a2a1e', shape: 'rounded', relief: 0.44, base: false });
+  const beard = a.relief({ name: 'bearded-diner', outline: T.BEARD_BODY, depth: 2.38, thickness: 0.34, color: '#33221a', shape: 'cloth', relief: 0.4 });
   const guibertHat = topHat(a, 'bearded-diner:hat', T.BEARD_HAT, 2.3, beardHead);
   {
     const c = behind(a, P(0.632, 0.345, 2.3), 0.08);
+    // Guibert sits in profile: his front, like his thighs, turns toward the table
+    const face: [number, number] = [-0.92, -0.39];
     a.ellipsoid('bearded-diner:skull', [c.x, c.y, c.z], [0.08, 0.1, 0.09], '#2a1d14', beardHead);
     const sh = behind(a, P(0.665, 0.46, 2.38), 0.14);
-    a.ellipsoid('bearded-diner:shoulders', [sh.x, sh.y, sh.z], [0.2, 0.15, 0.15], '#2e1e16', beard);
-    a.ellipsoid('bearded-diner:back', [sh.x, sh.y - 0.22, sh.z + 0.02], [0.18, 0.22, 0.14], '#2e1e16', beard);
-    a.limb('bearded-diner:arm', [sh.x + 0.16, sh.y, sh.z], [sh.x + 0.02, 0.62, sh.z - 0.1], 0.055, 0.045, '#2e1e16', beard);
+    // his dark coat back, nape into a collar, shoulders, and a bent arm resting on the table
+    sitterBack(a, 'bearded-diner', beard, {
+      head: c,
+      headR: 0.088,
+      face,
+      coat: '#2e1e16',
+      skin: '#8a5a38',
+      hair: '#221710',
+      collar: '#3c2c1e',
+      shoulderW: 0.195,
+      shoulderDrop: 0.16,
+      shoulderThick: 0.11,
+      waistDrop: 0.24,
+      waistW: 0.16,
+      tilt: -0.1,
+      arm: { elbow: new THREE.Vector3(sh.x + 0.12, 0.64, sh.z - 0.06), hand: new THREE.Vector3(sh.x + 0.0, 0.52, sh.z - 0.16), r: 0.055, side: 1 },
+    });
     const hip = new THREE.Vector3(sh.x, 0.5, sh.z + 0.02);
     seatedLegs(a, 'bearded-diner', hip, [-0.92, -0.39], beard);
     const sb = behind(a, hip, 0.08);
@@ -266,27 +326,60 @@ export function buildPeople(a: AtelierContext): void {
   a.mark('hat', guibertHat, P(0.625, 0.292916, 2.3));
 
   /* ----- Paul Sescau ----- */
-  const sescau = a.relief({ name: 'sescau', outline: T.SESCAU, depth: 2.8, thickness: 0.3, color: '#261c14', shape: 'rounded', relief: 0.65 });
+  const sescau = a.relief({ name: 'sescau', outline: T.SESCAU, depth: 2.8, thickness: 0.3, color: '#261c14', shape: 'rounded', relief: 0.4 });
   topHat(a, 'sescau:hat', T.SESCAU_HAT, 2.8, sescau);
   {
     const c = behind(a, P(0.54, 0.3, 2.8), 0.08);
+    // Sescau faces across the table, like his thighs
+    const face: [number, number] = [-0.6, 0.8];
     a.ellipsoid('sescau:skull', [c.x, c.y, c.z], [0.08, 0.1, 0.09], '#1e1610', sescau);
     const sh = behind(a, P(0.535, 0.41, 2.8), 0.14);
-    a.ellipsoid('sescau:shoulders', [sh.x, sh.y - 0.04, sh.z], [0.19, 0.15, 0.14], '#1f1711', sescau);
+    sitterBack(a, 'sescau', sescau, {
+      head: c,
+      headR: 0.086,
+      face,
+      coat: '#20170f',
+      skin: '#7e5230',
+      hair: '#150e07',
+      collar: '#2b2015',
+      shoulderW: 0.18,
+      shoulderDrop: 0.17,
+      shoulderThick: 0.1,
+      waistDrop: 0.22,
+      waistW: 0.14,
+      tilt: 0.08,
+    });
     seatedLegs(a, 'sescau', new THREE.Vector3(sh.x, 0.5, sh.z), [-0.6, 0.8], sescau);
     stool(a, 'sescau:stool', sh.x, sh.z + 0.05, sescau);
   }
 
   /* ----- La Macarona across the table ----- */
-  const maca = a.relief({ name: 'la-macarona', outline: T.MACARONA, depth: 3.0, thickness: 0.3, color: '#6a5a44', shape: 'rounded', relief: 0.65 });
+  const maca = a.relief({ name: 'la-macarona', outline: T.MACARONA, depth: 3.0, thickness: 0.3, color: '#6a5a44', shape: 'rounded', relief: 0.4 });
   {
     const h = behind(a, P(0.34, 0.214, 3.0), 0.06);
     a.ellipsoid('la-macarona:straw-hat', [h.x, h.y, h.z], [0.12, 0.016, 0.12], '#cfc4a2', maca);
     a.ellipsoid('la-macarona:bow', [h.x, h.y + 0.04, h.z + 0.03], [0.05, 0.04, 0.03], '#a24a26', maca);
     const c = behind(a, P(0.336, 0.26, 3.0), 0.08);
+    // she sits across the table facing the group, so her front turns back toward the painter
+    const face: [number, number] = [a.eye.x - c.x, a.eye.z - c.z];
+    const fl = Math.hypot(face[0], face[1]) || 1;
+    face[0] /= fl;
+    face[1] /= fl;
     a.ellipsoid('la-macarona:hair', [c.x, c.y, c.z], [0.075, 0.09, 0.085], '#2c2016', maca);
-    const sh = behind(a, P(0.335, 0.34, 3.0), 0.12);
-    a.ellipsoid('la-macarona:shoulders', [sh.x, sh.y, sh.z], [0.15, 0.1, 0.12], '#6a5844', maca);
+    sitterBack(a, 'la-macarona', maca, {
+      head: c,
+      headR: 0.082,
+      face,
+      coat: '#6a5844',
+      skin: '#c0905c',
+      collar: '#7c6646',
+      shoulderW: 0.145,
+      shoulderDrop: 0.12,
+      shoulderThick: 0.078,
+      waistDrop: 0.2,
+      waistW: 0.1,
+      tilt: 0.1,
+    });
     const waist = P(0.335, 0.43, 3.0);
     skirt(a, 'la-macarona', new THREE.Vector3(waist.x, 0.55, waist.z), 0.17, 0.33, '#5e4c3a', maca);
     const st = behind(a, waist, 0.12);
@@ -294,18 +387,33 @@ export function buildPeople(a: AtelierContext): void {
   }
 
   /* ----- Édouard Dujardin, bowler and wine-red coat ----- */
-  const duj = a.relief({ name: 'dujardin', outline: T.DUJARDIN, depth: 2.62, thickness: 0.36, color: '#45180f', shape: 'cloth', relief: 0.6 });
+  const duj = a.relief({ name: 'dujardin', outline: T.DUJARDIN, depth: 2.62, thickness: 0.36, color: '#45180f', shape: 'cloth', relief: 0.4 });
   {
     const crown = behind(a, P(0.27, 0.2, 2.62), 0.09);
     a.ellipsoid('dujardin:bowler', [crown.x, crown.y - 0.005, crown.z], [0.09, 0.065, 0.095], '#16110e', duj);
     a.ellipsoid('dujardin:brim', [crown.x, crown.y - 0.035, crown.z], [0.13, 0.011, 0.13], '#16110e', duj);
     const c = behind(a, P(0.27, 0.26, 2.62), 0.09);
+    // his front turns across the table, like his thighs
+    const face: [number, number] = [0.55, -0.83];
     a.ellipsoid('dujardin:head', [c.x, c.y, c.z], [0.08, 0.095, 0.09], '#7a4a28', duj);
     const sh = behind(a, P(0.21, 0.37, 2.62), 0.2);
-    a.ellipsoid('dujardin:shoulders', [sh.x, sh.y, sh.z], [0.21, 0.14, 0.15], '#40150d', duj);
-    a.ellipsoid('dujardin:back', [sh.x, sh.y - 0.25, sh.z + 0.02], [0.22, 0.24, 0.15], '#40150d', duj);
     const hand = behind(a, P(0.325, 0.42, 2.62), 0.03);
-    a.limb('dujardin:arm', [sh.x + 0.14, sh.y + 0.02, sh.z], [hand.x, hand.y, hand.z], 0.06, 0.045, '#40150d', duj);
+    // wine-red coat back, nape into a collar, shoulders, a bent sleeve to the gloved hand on the cloth
+    sitterBack(a, 'dujardin', duj, {
+      head: c,
+      headR: 0.088,
+      face,
+      coat: '#471810',
+      skin: '#9a6038',
+      collar: '#3a140c',
+      shoulderW: 0.21,
+      shoulderDrop: 0.2,
+      shoulderThick: 0.11,
+      waistDrop: 0.26,
+      waistW: 0.17,
+      tilt: -0.08,
+      arm: { elbow: new THREE.Vector3(sh.x + 0.18, 0.66, sh.z + 0.02), hand, r: 0.06, side: 1 },
+    });
     a.ellipsoid('dujardin:glove', [hand.x, hand.y, hand.z], [0.04, 0.032, 0.045], '#8a2a18', duj);
     seatedLegs(a, 'dujardin', new THREE.Vector3(sh.x, 0.5, sh.z), [0.55, -0.83], duj);
     stool(a, 'dujardin:stool', sh.x, sh.z + 0.05, duj);
