@@ -43,7 +43,7 @@
   "routes": [
     {
       "id": "route-1",
-      "purpose": "Walk forward along the open edge of the prayer floor, left of the prayer rug and past the first left column, to stand over the pigeon flock at the foot of the anchor column, the left bay's worshippers and the bather just beyond.",
+      "purpose": "Walk forward along the open edge of the prayer floor, left of the prayer rug and past the first left column, and stop two metres short of the pigeon flock, with the anchor column, the left bay's worshippers and the bather just beyond.",
       "target": "pigeons",
       "start_xz": [
         0,
@@ -51,8 +51,8 @@
       ],
       "end_region": {
         "centre": [
-          -1.7,
-          -7.2
+          -1.9,
+          -6.6
         ],
         "radius": 0.6
       },
@@ -71,15 +71,15 @@
         },
         {
           "walk_to": [
-            -1.7,
-            -7.2
+            -1.9,
+            -6.6
           ]
         },
         {
           "face_toward": [
-            -2.6,
-            0.6,
-            -9.2
+            -2.4,
+            0.4,
+            -8.8
           ]
         },
         {

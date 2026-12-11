@@ -58,4 +58,26 @@ every figure; the chandelier's suspension chain.
 
 ## Reconciliation with the build
 
-*(filled in after the model was built, below)*
+| Component | Planned | Built | Note |
+|---|---|---|---|
+| Columns (lathe shaft, base, two-tier acanthus capital, volutes, impost) | ~34 seen / 6 principal | 42 on a 6 × 7 grid, 6 principal | principal columns carry Gérôme's paint from his eye; the rest are modelled ochre marble |
+| Banded wall piers and pilasters | inferred | one per grid line on all four walls | 8 red/white courses each |
+| Two-centred banded arches, both directions | rows of 5–6 visible | every grid line, both ways (about 77) | voussoirs, soffit, extrados and spandrel walls, all with modelled undersides |
+| Tie beams at impost level | ~12 seen | one per arch span | |
+| Boarded ceilings with rafters | 5 bays seen | every bay (63) | rafters run with the aisle, runners across |
+| Great chandelier (lamp anchor) | 1, ~13 glass cups | 1: crown, 3 chains, polycandelon disc, 13 cups, tall pendant | erased from the plate and modelled on its painted outline |
+| Other painted lamps | 3 | low ring chandelier, bronze bell lamp, dark globe | |
+| Hall lamps the painter did not show | inferred | 26, over the bays behind him and in the side aisles | |
+| Red-robed man, boy, man in red trousers | 3 | 3 traced reliefs on and by the rug | |
+| Worshipper groups and the bather | 4–5 groups | 7 traced reliefs (front, middle and far centre rows, left group, bather, two figures behind the left group) | none repeated in the backdrop |
+| Prayer rug | 1, 2.6 × 1.5 m | 1, about 2.4 × 1.4 m, with skirt and fringes | traced corners, then painted in from his eye |
+| Saff carpets and mats | inferred left | 3 saff carpets in the bays left of the aisle, outside the painted view | |
+| Pigeons on the paving | 16 | 16 at the painted centres | |
+| Pigeons in flight or landing | ~10 | 14, each placed on a traced painted bird (10 high, 4 landing by the flock) | from his eye they are Gérôme's birds; within two steps they hand over to modelled slate plumage |
+| Pigeons the painter did not see | inferred | up to 14, by the benches, the door and the rug, only outside the painted view | |
+| Qibla wall and mihrab | inferred left | banded alfiz, inscription band, colonnettes, banded pointed arch, fluted conch niche | about 23 m ahead and to the left |
+| Window walls | grilles seen right | a grilled window with frame and stepped hood in every bay of the three walls (about 25) | |
+| Entrance wall, door and benches | inferred back | jambs, lintel, grilled lunette, stepped hood, folded leaves; stone benches along the wall | |
+| Sunlit court | inferred back | paving, facing arcade, shade gallery, parapet, fountain | seen through the door at the end of route 2 |
+
+**Not built, or built more simply than planned.** The figures are traced reliefs between 0.3 and 3.2 m thick, not posed bodies, so from well to the side they read as thick cut-outs. The flagstone paving is modelled only outside the painted view; inside it the floor is the kit's projection of the painting, which smears at your feet near the flock.

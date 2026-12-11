@@ -1,0 +1,178 @@
+{
+  "_generated_by": "tools/atelier_plan.py",
+  "_about": "Generated from references/moulin-rouge/layout.json. Routes use walk_to and face_toward: closed-loop real keyboard and pointer input, never a teleport. Run with --size native for the painting's own pixel size. Mobile pad vectors are aimed at the artist-marked first waypoint and are unverified until the capture run reads the camera. ",
+  "world": "moulin-rouge",
+  "original": "public/art/moulin-rouge/original.jpg",
+  "anchors": "references/moulin-rouge/anchors.json",
+  "sky_mode": "interior",
+  "comparison_title": "At the Moulin Rouge",
+  "settle_ms": 700,
+  "limits": {
+    "max_route_seconds": 40,
+    "max_walk_video_seconds": 80,
+    "max_mobile_video_seconds": 40,
+    "obstruction_ratio": 0.35
+  },
+  "directions": [
+    {
+      "view": "front",
+      "yaw_offset": 0,
+      "pitch": "start"
+    },
+    {
+      "view": "left",
+      "yaw_offset": 90,
+      "pitch": "start"
+    },
+    {
+      "view": "right",
+      "yaw_offset": -90,
+      "pitch": "start"
+    },
+    {
+      "view": "back",
+      "yaw_offset": 180,
+      "pitch": "start"
+    },
+    {
+      "view": "up",
+      "yaw_offset": 0,
+      "pitch": 62
+    }
+  ],
+  "routes": [
+    {
+      "id": "route-1",
+      "purpose": "Walk forward and left along the aisle side of the rail to stand at the balustrade in front of the table. Look down over the rail at the white cloth with the carafe and the glass with its straws, which sit 0.22 m beyond the rail. The red-haired woman's chignon and fur boa are just beyond, and Dujardin's gloved hand is on the left.",
+      "target": "table",
+      "start_xz": [
+        0,
+        0
+      ],
+      "end_region": {
+        "centre": [
+          -1.15,
+          -1.2
+        ],
+        "radius": 0.6
+      },
+      "steps": [
+        {
+          "walk_to": [
+            -0.6,
+            -0.5
+          ]
+        },
+        {
+          "walk_to": [
+            -1.15,
+            -1.2
+          ]
+        },
+        {
+          "face_toward": [
+            -0.5,
+            0.8,
+            -1.75
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "route-1-view"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "route-2",
+      "purpose": "Turn right and back through the gap in the balustrade onto the dance floor. Walk past May Milton's back and down the right side of the table group to stand between the woman in black and La Goulue. Look back at the table from behind and beside it: Guibert's and Sescau's hats, the red-haired woman's back, La Macarona's straw hat, the white cloth and the balustrade, with the aisle, counter and bottle shelves beyond.",
+      "target": "table",
+      "start_xz": [
+        0,
+        0
+      ],
+      "end_region": {
+        "centre": [
+          2.3,
+          -4.4
+        ],
+        "radius": 0.6
+      },
+      "steps": [
+        {
+          "walk_to": [
+            0.83,
+            0.85
+          ]
+        },
+        {
+          "walk_to": [
+            1.66,
+            0.05
+          ]
+        },
+        {
+          "walk_to": [
+            2.2,
+            -1.6
+          ]
+        },
+        {
+          "walk_to": [
+            2.3,
+            -3.4
+          ]
+        },
+        {
+          "walk_to": [
+            2.3,
+            -4.4
+          ]
+        },
+        {
+          "face_toward": [
+            -0.1,
+            1.0,
+            -2.0
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "route-2-view"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    }
+  ],
+  "mobile": {
+    "viewport": [
+      390,
+      844
+    ],
+    "device_scale_factor": 3,
+    "screenshot_scale": "device",
+    "joystick_vector": [
+      -0.653,
+      -0.544
+    ],
+    "joystick_ms": 500,
+    "drag_px": [
+      -140,
+      0
+    ],
+    "drag_ms": 700,
+    "together_vector": [
+      -0.822,
+      -0.214
+    ],
+    "together_ms": 500
+  }
+}

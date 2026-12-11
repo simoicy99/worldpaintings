@@ -1,41 +1,203 @@
 {
   "title": "Prayer in the Mosque: as-built plan",
-  "bounds": [-20, -25, 12, 14],
-  "painter": [0, 0],
+  "bounds": [
+    -20,
+    -25,
+    12,
+    14
+  ],
+  "painter": [
+    0,
+    0
+  ],
   "key": "Metres. +X right, -Z ahead. Painter at the origin, eye 1.55 m, 57 degree vertical field, pitch +9.25 degrees (horizon at v 0.650). The hall's column grid is turned 6.1 degrees right of the painter's axis: rows 5.75 m apart, ranks 6.2 m apart, 42 columns with banded piers, two-centred banded arches both ways, tie beams at 4.5 m and boarded ceilings at 12 m. Walls: qibla wall with the mihrab to the left (x about -18), grilled window wall to the right (x about 18), entrance wall with benches and the door 8 m behind. Walk limit 15 m; columns, figures, the prayer rug, benches, the mihrab and the court walls are closed.",
   "features": [
-    { "id": "red-robed-man", "label": "Red-robed man at prayer on the rug (anchor cap)", "at": [1.04, -6.21], "radius": 0.4 },
-    { "id": "prayer-rug", "label": "Prayer rug, yellow border and red field, 2.4 x 1.4 m, fringed (anchor rug)", "at": [0.3, -6.27], "radius": 1.3 },
-    { "id": "chandelier", "label": "Great chandelier: bronze disc and thirteen glass lamps hung at 5.6-6.5 m from the ceiling (anchor lamp)", "at": [0.36, -7.5], "radius": 0.7 },
-    { "id": "pigeons", "label": "Flock of sixteen pigeons pecking on the paving", "at": [-2.4, -8.5], "radius": 0.7 },
-    { "id": "anchor-column", "label": "Ochre column of the left row with carved capital and banded pier (anchor column)", "at": [-2.87, -10.77], "radius": 0.35 },
-    { "id": "inner-arch", "label": "Pale banded transverse arch of the fourth rank (anchor arch)", "at": [-1.0, -22.67], "radius": 0.5 },
-    { "id": "edge-column", "label": "Near column at the right edge of the painting", "at": [2.19, -3.99], "radius": 0.35 },
-    { "id": "right-pair", "label": "Boy in the fustanella and the man in red trousers, hands raised", "at": [1.9, -6.3], "radius": 0.5 },
-    { "id": "left-worshippers", "label": "Worshippers in the left bay and the bather", "at": [-3.4, -11.7], "radius": 1.0 },
-    { "id": "centre-row", "label": "Centre row on the yellow mat", "at": [0.6, -14.0], "radius": 1.0 },
-    { "id": "saff-carpets", "label": "Saff carpets over the prayer floor left of the aisle", "at": [-11.4, -1.2], "radius": 3.0 },
-    { "id": "mihrab", "label": "Mihrab: banded frame, colonnettes, fluted niche in the qibla wall", "at": [-17.7, -15.5], "radius": 1.3 },
-    { "id": "entrance", "label": "Entrance door with grilled lunette and folded leaves", "at": [-1.99, 8.03], "radius": 1.3 },
-    { "id": "benches", "label": "Stone benches along the entrance wall", "at": [-6.75, 7.4], "radius": 0.5 },
-    { "id": "court-fountain", "label": "Fountain in the sunlit court beyond the door", "at": [-2.3, 10.92], "radius": 1.1 }
+    {
+      "id": "red-robed-man",
+      "label": "Red-robed man at prayer on the rug (anchor cap)",
+      "at": [
+        1.04,
+        -6.21
+      ],
+      "radius": 0.4
+    },
+    {
+      "id": "prayer-rug",
+      "label": "Prayer rug, yellow border and red field, 2.4 x 1.4 m, fringed (anchor rug)",
+      "at": [
+        0.3,
+        -6.27
+      ],
+      "radius": 1.3
+    },
+    {
+      "id": "chandelier",
+      "label": "Great chandelier: bronze disc and thirteen glass lamps hung at 5.6-6.5 m from the ceiling (anchor lamp)",
+      "at": [
+        0.36,
+        -7.5
+      ],
+      "radius": 0.7
+    },
+    {
+      "id": "pigeons",
+      "label": "Flock of sixteen pigeons pecking on the paving",
+      "at": [
+        -2.4,
+        -8.5
+      ],
+      "radius": 0.7
+    },
+    {
+      "id": "anchor-column",
+      "label": "Ochre column of the left row with carved capital and banded pier (anchor column)",
+      "at": [
+        -2.87,
+        -10.77
+      ],
+      "radius": 0.35
+    },
+    {
+      "id": "inner-arch",
+      "label": "Pale banded transverse arch of the fourth rank (anchor arch)",
+      "at": [
+        -1.0,
+        -22.67
+      ],
+      "radius": 0.5
+    },
+    {
+      "id": "edge-column",
+      "label": "Near column at the right edge of the painting",
+      "at": [
+        2.19,
+        -3.99
+      ],
+      "radius": 0.35
+    },
+    {
+      "id": "right-pair",
+      "label": "Boy in the fustanella and the man in red trousers, hands raised",
+      "at": [
+        1.9,
+        -6.3
+      ],
+      "radius": 0.5
+    },
+    {
+      "id": "left-worshippers",
+      "label": "Worshippers in the left bay and the bather",
+      "at": [
+        -3.4,
+        -11.7
+      ],
+      "radius": 1.0
+    },
+    {
+      "id": "centre-row",
+      "label": "Centre row on the yellow mat",
+      "at": [
+        0.6,
+        -14.0
+      ],
+      "radius": 1.0
+    },
+    {
+      "id": "saff-carpets",
+      "label": "Saff carpets over the prayer floor left of the aisle",
+      "at": [
+        -11.4,
+        -1.2
+      ],
+      "radius": 3.0
+    },
+    {
+      "id": "mihrab",
+      "label": "Mihrab: banded frame, colonnettes, fluted niche in the qibla wall",
+      "at": [
+        -17.7,
+        -15.5
+      ],
+      "radius": 1.3
+    },
+    {
+      "id": "entrance",
+      "label": "Entrance door with grilled lunette and folded leaves",
+      "at": [
+        -1.99,
+        8.03
+      ],
+      "radius": 1.3
+    },
+    {
+      "id": "benches",
+      "label": "Stone benches along the entrance wall",
+      "at": [
+        -6.75,
+        7.4
+      ],
+      "radius": 0.5
+    },
+    {
+      "id": "court-fountain",
+      "label": "Fountain in the sunlit court beyond the door",
+      "at": [
+        -2.3,
+        10.92
+      ],
+      "radius": 1.1
+    }
   ],
   "routes": [
     {
       "id": "route-1",
-      "purpose": "Walk forward along the open edge of the prayer floor, left of the prayer rug and past the first left column, to stand over the pigeon flock at the foot of the anchor column, the left bay's worshippers and the bather just beyond.",
-      "waypoints": [[-1.4, -2.6], [-1.9, -5.4], [-1.7, -7.2]],
-      "lookAt": [-2.6, 0.6, -9.2],
+      "purpose": "Walk forward along the open edge of the prayer floor, left of the prayer rug and past the first left column, and stop two metres short of the pigeon flock, with the anchor column, the left bay's worshippers and the bather just beyond.",
+      "waypoints": [
+        [
+          -1.4,
+          -2.6
+        ],
+        [
+          -1.9,
+          -5.4
+        ],
+        [
+          -1.9,
+          -6.6
+        ]
+      ],
+      "lookAt": [
+        -2.4,
+        0.4,
+        -8.8
+      ],
       "target": "pigeons"
     },
     {
       "id": "route-2",
       "purpose": "Turn back down the aisle between the two columns behind the painter to the entrance door, past the benches and the grilled windows, and stand on the threshold of the sunlit court to look back at the chandelier, the man on his rug and the depth of the colonnade.",
-      "waypoints": [[-0.9, 3.0], [-1.7, 6.2], [-2.06, 8.75]],
-      "lookAt": [0.4, 3.0, -7.4],
+      "waypoints": [
+        [
+          -0.9,
+          3.0
+        ],
+        [
+          -1.7,
+          6.2
+        ],
+        [
+          -2.06,
+          8.75
+        ]
+      ],
+      "lookAt": [
+        0.4,
+        3.0,
+        -7.4
+      ],
       "target": "chandelier"
     }
   ],
   "sky_mode": "interior",
-  "map_note": "Route 1 is 8.0 m on level paving; it keeps 1.0 m from the rug, 1.8 m from the first left column and ends 1.5 m short of the flock. Route 2 is 9.0 m; it passes 2.5 m clear of the column behind the painter on the right, goes through the 2.7 m door between the folded leaves and ends 0.5 m outside the wall face on the court paving. The arch anchor is 22 m ahead, the mihrab 23 m ahead-left; both lie beyond the walk limit."
+  "map_note": "Route 1 is 7.0 m on level paving; it keeps 1.0 m from the rug, 1.75 m from the first left column and ends 2.0 m short of the flock. Route 2 is 9.0 m; it passes 2.1 m clear of the column behind the painter on the right, goes through the 2.7 m door between the folded leaves and ends 0.5 m outside the wall face on the court paving. The arch anchor is 22 m ahead, the mihrab 23 m ahead-left; both lie beyond the walk limit."
 }

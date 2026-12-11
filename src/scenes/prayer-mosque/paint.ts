@@ -29,6 +29,7 @@ uniform float uPmVisOn;
 uniform float uPmPlateOn;
 uniform float uPmMode;
 uniform float uPmFace;
+uniform float uPmFade;
 float pmUnpack(vec4 c) { return c.r + c.g / 255.0; }
 `;
 
@@ -45,6 +46,8 @@ const APPLY = /* glsl */ `
     float pedge = min(min(puv.x, 1.0 - puv.x), min(puv.y, 1.0 - puv.y));
     pin = smoothstep(0.0, 0.003, pedge);
     ppaint = texture2D(uPmOrig, pt).rgb;
+    // how far the viewer has stepped from the painter's eye
+    float pdisp = length(cameraPosition - uPmEye);
     vec3 pfn = normalize(cross(dFdx(vAtW), dFdy(vAtW)));
     pfn *= dot(pfn, vAtN) < 0.0 ? -1.0 : 1.0;
     vec3 pn = normalize(normalize(vAtN) + pfn);
@@ -55,10 +58,19 @@ const APPLY = /* glsl */ `
       float pmine = 0.25 / pcz;
       pin *= smoothstep(0.935, 0.975, pmine / max(pnear, 1e-6));
     }
-    if (uPmMode > 1.5 && uPmPlateOn > 0.5) {
-      float pobj = length(sqrt(textureLod(uPmOrig, pt, 1.0).rgb) - sqrt(textureLod(uPmPlate, pt, 1.0).rgb));
-      pin *= smoothstep(0.03, 0.075, pobj);
+    if (uPmPlateOn > 0.5) {
+      if (uPmMode < 1.5) {
+        // an erased object's paint belongs on its own model: on fabric behind it, once the viewer
+        // leaves the painter's eye, show the modelled stone and timber (a wide, soft mask, so no
+        // ghost or speckle of the lamp survives on the arch behind it)
+        float pwide = smoothstep(0.015, 0.05, length(sqrt(textureLod(uPmOrig, pt, 2.5).rgb) - sqrt(textureLod(uPmPlate, pt, 2.5).rgb)));
+        pin *= 1.0 - pwide * smoothstep(0.04, 0.5, pdisp);
+      } else {
+        pin *= smoothstep(0.03, 0.075, length(sqrt(textureLod(uPmOrig, pt, 1.0).rgb) - sqrt(textureLod(uPmPlate, pt, 1.0).rgb)));
+      }
     }
+    // small modelled things hand over from Gerome's paint to their own colours as you approach
+    if (uPmFade > 0.0) pin *= 1.0 - smoothstep(0.15, uPmFade, pdisp);
   }
   outgoingLight = mix(outgoingLight, ppaint, pin);
   if (uPmMode > 2.5) {
@@ -152,8 +164,8 @@ export class Painter3 {
    * Material of colour `color` carrying projected paint in `mode`. `face` is the minimum
    * cosine between a face and the painter's ray before paint is laid (grazing paint smears).
    */
-  mat(color: string, mode: PaintMode = 'paint', opts: { vc?: boolean; face?: number; side?: THREE.Side; rough?: number; map?: THREE.Texture; glow?: number } = {}): THREE.MeshStandardMaterial {
-    const key = `${color}|${mode}|${opts.vc ? 1 : 0}|${opts.face ?? 0.05}|${opts.side ?? 0}|${opts.rough ?? 0.92}|${opts.map?.uuid ?? ''}|${opts.glow ?? 0}`;
+  mat(color: string, mode: PaintMode = 'paint', opts: { vc?: boolean; face?: number; side?: THREE.Side; rough?: number; map?: THREE.Texture; glow?: number; fade?: number } = {}): THREE.MeshStandardMaterial {
+    const key = `${color}|${mode}|${opts.vc ? 1 : 0}|${opts.face ?? 0.05}|${opts.side ?? 0}|${opts.rough ?? 0.92}|${opts.map?.uuid ?? ''}|${opts.glow ?? 0}|${opts.fade ?? 0}`;
     const hit = this.cache.get(key);
     if (hit) return hit;
     const m = this.a.material(color);
@@ -175,6 +187,7 @@ export class Painter3 {
       Object.assign(shader.uniforms, this.shared);
       shader.uniforms.uPmMode = { value: modeVal };
       shader.uniforms.uPmFace = { value: face };
+      shader.uniforms.uPmFade = { value: opts.fade ?? 0 };
       shader.fragmentShader = shader.fragmentShader
         .replace('#include <common>', '#include <common>\n' + INJECT)
         .replace('#include <opaque_fragment>', APPLY + '\n#include <opaque_fragment>');

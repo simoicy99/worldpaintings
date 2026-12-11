@@ -5,7 +5,7 @@ Painter (0, 0), opening heading yaw 0 = along -Z.
 No obstacle polygons were supplied: only artist-marked points and paths are shown or asserted.
 
 KEY: Metres. +X right, -Z ahead. Painter at the origin, eye 1.55 m, 57 degree vertical field, pitch +9.25 degrees (horizon at v 0.650). The hall's column grid is turned 6.1 degrees right of the painter's axis: rows 5.75 m apart, ranks 6.2 m apart, 42 columns with banded piers, two-centred banded arches both ways, tie beams at 4.5 m and boarded ceilings at 12 m. Walls: qibla wall with the mihrab to the left (x about -18), grilled window wall to the right (x about 18), entrance wall with benches and the door 8 m behind. Walk limit 15 m; columns, figures, the prayer rug, benches, the mihrab and the court walls are closed.
-NOTE: Route 1 is 8.0 m on level paving; it keeps 1.0 m from the rug, 1.8 m from the first left column and ends 1.5 m short of the flock. Route 2 is 9.0 m; it passes 2.5 m clear of the column behind the painter on the right, goes through the 2.7 m door between the folded leaves and ends 0.5 m outside the wall face on the court paving. The arch anchor is 22 m ahead, the mihrab 23 m ahead-left; both lie beyond the walk limit.
+NOTE: Route 1 is 7.0 m on level paving; it keeps 1.0 m from the rug, 1.75 m from the first left column and ends 2.0 m short of the flock. Route 2 is 9.0 m; it passes 2.1 m clear of the column behind the painter on the right, goes through the 2.7 m door between the folded leaves and ends 0.5 m outside the wall face on the court paving. The arch anchor is 22 m ahead, the mihrab 23 m ahead-left; both lie beyond the walk limit.
 
 FEATURES
   (numbers are the pins on overhead.png when it uses them)
@@ -26,10 +26,10 @@ FEATURES
   15. court-fountain         (-2.3, 10.92), radius 1.1 m  Fountain in the sunlit court beyond the door
 
 ROUTES (waypoints are walked in order; then the view turns to lookAt)
-  Route 1 (route-1): 7.6 m, 3 waypoints, ends facing pigeons
-     Walk forward along the open edge of the prayer floor, left of the prayer rug and past the first left column, to stand over the pigeon flock at the foot of the anchor column, the left bay's worshippers and the bather just beyond.
-     start (0, 0)  ->  (-1.4, -2.6) [3.0 m]  ->  (-1.9, -5.4) [2.8 m]  ->  (-1.7, -7.2) [1.8 m]
-     lookAt (-2.6, 0.6, -9.2)
+  Route 1 (route-1): 7.0 m, 3 waypoints, ends facing pigeons
+     Walk forward along the open edge of the prayer floor, left of the prayer rug and past the first left column, and stop two metres short of the pigeon flock, with the anchor column, the left bay's worshippers and the bather just beyond.
+     start (0, 0)  ->  (-1.4, -2.6) [3.0 m]  ->  (-1.9, -5.4) [2.8 m]  ->  (-1.9, -6.6) [1.2 m]
+     lookAt (-2.4, 0.4, -8.8)
   Route 2 (route-2): 9.0 m, 3 waypoints, ends facing chandelier
      Turn back down the aisle between the two columns behind the painter to the entrance door, past the benches and the grilled windows, and stand on the threshold of the sunlit court to look back at the chandelier, the man on his rug and the depth of the colonnade.
      start (0, 0)  ->  (-0.9, 3) [3.1 m]  ->  (-1.7, 6.2) [3.3 m]  ->  (-2.06, 8.75) [2.6 m]
@@ -55,8 +55,8 @@ COARSE MAP (top = -Z; digit = route end, + = waypoint, - = marked path, letters 
   ........................................................................
   ........................................................................
   .......................................D................................
-  .........................................1...C..........................
-  ........................................--...B.A.H......................
+  .............................................C..........................
+  ........................................1....B.A.H......................
   ........................................+...............................
   ........................................--..............................
   .........................................-.......G......................
