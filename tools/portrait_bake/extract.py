@@ -140,7 +140,8 @@ def main():
     body = tg == 0
     a3 = 0.5 * np.linalg.norm(np.cross(P[tris[body, 1]] - P[tris[body, 0]], P[tris[body, 2]] - P[tris[body, 0]]), axis=1).sum()
     uvt = VT[tuv[body]]
-    au = 0.5 * np.abs(np.cross(uvt[:, 1] - uvt[:, 0], uvt[:, 2] - uvt[:, 0])).sum()
+    e1, e2 = uvt[:, 1] - uvt[:, 0], uvt[:, 2] - uvt[:, 0]  # 2D cross (the determinant), as np.cross computed it
+    au = 0.5 * np.abs(e1[..., 0] * e2[..., 1] - e1[..., 1] * e2[..., 0]).sum()
     dens = np.sqrt(au / a3)
     R = P[rings]  # (K+1, M, 3)
     seg = np.linalg.norm(np.roll(R, -1, 1) - R, axis=2).mean(0)

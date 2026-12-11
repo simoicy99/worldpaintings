@@ -28,7 +28,8 @@ def build_atlas(P0, tris, tuv, tg, VT, size=(1024, 768), pad=6):
         cuv[sel] = (pts[..., :2] - c[:2]) / 0.3 + 0.5  # front planar projection
     # island scale: MakeHuman texel density for the skin, eyes at matching density
     area3 = lambda t: 0.5 * np.linalg.norm(np.cross(P0[tris[t, 1]] - P0[tris[t, 0]], P0[tris[t, 2]] - P0[tris[t, 0]]))
-    areauv = lambda t: 0.5 * abs(np.cross(cuv[t, 1] - cuv[t, 0], cuv[t, 2] - cuv[t, 0]))
+    det2 = lambda a, b: a[..., 0] * b[..., 1] - a[..., 1] * b[..., 0]  # 2D cross, as np.cross computed it
+    areauv = lambda t: 0.5 * abs(det2(cuv[t, 1] - cuv[t, 0], cuv[t, 2] - cuv[t, 0]))
     L = lab.max() + 1; info = []
     body_density = None
     for i in range(L):

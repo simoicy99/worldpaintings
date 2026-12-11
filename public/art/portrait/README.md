@@ -26,6 +26,13 @@ topology and UV, per-role positions and vertex paint) and one 1024×768 WebP pai
   the sheet) are recorded in `heads.json` → `provenance`; their values are those of the tracked files.
   The posable body asset for the same scene is baked from the same MakeHuman files by
   `python3 tools/socrates_figure_asset.py [SRC_DIR [OUT_DIR]]`.
+- **Environment:** the published packs replay byte for byte with Python 3.9.6, NumPy 2.0.2 and Pillow
+  11.3.0 built with libwebp 1.5.0. The tools need only NumPy ≥ 2.0 and a Pillow with WebP support, and
+  they avoid APIs that newer NumPy removed (2-component `np.cross` is gone by 2.5). Under other versions
+  the bake runs and gives the same heads, but the bytes may differ: NumPy's floating-point reductions
+  can move the last bit of some values (with NumPy 2.5.5, a few neck-strip UVs shift by about 1e-17), and
+  other libwebp encoders write different WebP bytes. To check a rebuild byte for byte, use that
+  environment.
 
 ## Neck and joining
 
