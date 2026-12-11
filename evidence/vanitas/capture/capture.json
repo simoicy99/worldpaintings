@@ -1,0 +1,3427 @@
+{
+  "tool": "tools/capture/capture.py",
+  "warning": "Raw capture record. Nothing here is a visual judgment; inspect every image and video.",
+  "started": "2026-12-11T09:02:57+00:00",
+  "world": "vanitas",
+  "sky_mode": "interior",
+  "plan_file": "tools/capture/vanitas.json",
+  "plan_sha256": "b29e939f88c3799eccc2415c5ae525530556178409b37dce5d2701aee8795a74",
+  "painting": {
+    "original": "public/art/vanitas/original.jpg",
+    "size": [
+      1680,
+      1122
+    ],
+    "aspect": 1.49733,
+    "orientation": "landscape",
+    "source_json": "references/vanitas/source.json",
+    "mismatches": [],
+    "caption": "Pieter Claesz, Still Life with a Skull and a Writing Quill (1628). The Metropolitan Museum of Art, 49.107."
+  },
+  "viewport": {
+    "size_spec": "long:1100",
+    "css": [
+      1100,
+      735
+    ],
+    "aspect": 1.4966,
+    "aspect_error_vs_painting": -0.00049
+  },
+  "served": {
+    "dist": "dist",
+    "url": "http://127.0.0.1:51932/",
+    "mode": "local-dist",
+    "index_sha256": "40688c929037d3891c148bc8c511dfafd18f935cc63b09b0fc94f43d5a7558dc",
+    "note": "Local uncompressed static server (no gzip/brotli); GitHub Pages compresses text."
+  },
+  "urls": {
+    "public": "http://127.0.0.1:51932/?world=vanitas",
+    "diagnostic": "http://127.0.0.1:51932/?world=vanitas&review=1"
+  },
+  "git": {
+    "head": "8182a0a6c03ca76913e63926d30bfd261ff8caf2",
+    "dirty_paths": 0,
+    "describe": "8182a0a"
+  },
+  "environment": {
+    "browser": "chrome",
+    "browser_version": "159.0.8154.58",
+    "headless": true,
+    "playwright": "1.65.3",
+    "python": "3.12.14",
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "chrome_flags": [
+      "--disable-background-timer-throttling",
+      "--disable-backgrounding-occluded-windows",
+      "--disable-renderer-backgrounding"
+    ],
+    "gpu": {
+      "vendor": "Google Inc. (Apple)",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+  },
+  "cold_load": {
+    "context": "fresh browser context (empty cache), desktop diagnostic page at the painting aspect",
+    "ready_seconds_wall": 5.74,
+    "viewer_load_ms": 5238,
+    "resource_timing_same_origin": {
+      "count": 23,
+      "transfer_bytes": 1941693,
+      "navigation": {
+        "transferSize": 15800,
+        "encodedBodySize": 15500,
+        "domContentLoadedMs": 125,
+        "loadMs": 236
+      },
+      "resources": [
+        {
+          "name": "http://127.0.0.1:51932/fonts/baskervville-latin-400.woff2",
+          "type": "link",
+          "transferSize": 19052,
+          "encodedBodySize": 18752,
+          "decodedBodySize": 18752,
+          "durationMs": 24
+        },
+        {
+          "name": "http://127.0.0.1:51932/assets/index-DuhdMpqV.js",
+          "type": "script",
+          "transferSize": 68448,
+          "encodedBodySize": 68148,
+          "decodedBodySize": 68148,
+          "durationMs": 24
+        },
+        {
+          "name": "http://127.0.0.1:51932/assets/index-CF-MxAAx.css",
+          "type": "link",
+          "transferSize": 30143,
+          "encodedBodySize": 29843,
+          "decodedBodySize": 29843,
+          "durationMs": 12
+        },
+        {
+          "name": "http://127.0.0.1:51932/fonts/instrument-sans-latin-400.woff2",
+          "type": "css",
+          "transferSize": 17552,
+          "encodedBodySize": 17252,
+          "decodedBodySize": 17252,
+          "durationMs": 32
+        },
+        {
+          "name": "http://127.0.0.1:51932/fonts/baskervville-italic-latin-400.woff2",
+          "type": "css",
+          "transferSize": 20188,
+          "encodedBodySize": 19888,
+          "decodedBodySize": 19888,
+          "durationMs": 45
+        },
+        {
+          "name": "http://127.0.0.1:51932/fonts/instrument-sans-latin-500.woff2",
+          "type": "css",
+          "transferSize": 17972,
+          "encodedBodySize": 17672,
+          "decodedBodySize": 17672,
+          "durationMs": 59
+        },
+        {
+          "name": "http://127.0.0.1:51932/fonts/instrument-sans-latin-600.woff2",
+          "type": "css",
+          "transferSize": 18088,
+          "encodedBodySize": 17788,
+          "decodedBodySize": 17788,
+          "durationMs": 73
+        },
+        {
+          "name": "http://127.0.0.1:51932/assets/viewer-DBGGAxZw.js",
+          "type": "script",
+          "transferSize": 373155,
+          "encodedBodySize": 372855,
+          "decodedBodySize": 372855,
+          "durationMs": 42
+        },
+        {
+          "name": "http://127.0.0.1:51932/assets/three.core-XGGSrQM6.js",
+          "type": "script",
+          "transferSize": 248712,
+          "encodedBodySize": 248412,
+          "decodedBodySize": 248412,
+          "durationMs": 71
+        },
+        {
+          "name": "http://127.0.0.1:51932/art/paris/thumb.webp",
+          "type": "img",
+          "transferSize": 58860,
+          "encodedBodySize": 58560,
+          "decodedBodySize": 58560,
+          "durationMs": 50
+        },
+        {
+          "name": "http://127.0.0.1:51932/art/bedroom/thumb.webp",
+          "type": "img",
+          "transferSize": 97490,
+          "encodedBodySize": 97190,
+          "decodedBodySize": 97190,
+          "durationMs": 70
+        },
+        {
+          "name": "http://127.0.0.1:51932/art/vermeer/thumb.webp",
+          "type": "img",
+          "transferSize": 61006,
+          "encodedBodySize": 60706,
+          "decodedBodySize": 60706,
+          "durationMs": 74
+        },
+        {
+          "name": "http://127.0.0.1:51932/art/vanitas/original.jpg",
+          "type": "img",
+          "transferSize": 516829,
+          "encodedBodySize": 516529,
+          "decodedBodySize": 516529,
+          "durationMs": 96
+        },
+        {
+          "name": "http://127.0.0.1:51932/art/vanitas/thumb.webp",
+          "type": "img",
+          "transferSize": 29418,
+          "encodedBodySize": 29118,
+          "decodedBodySize": 29118,
+          "durationMs": 89
+        },
+        {
+          "name": "http://127.0.0.1:51932/assets/review-CEorfTRw.js",
+          "type": "script",
+          "transferSize": 813,
+          "encodedBodySize": 513,
+          "decodedBodySize": 513,
+          "durationMs": 70
+        },
+        {
+          "name": "http://127.0.0.1:51932/assets/vanitas-sSBcPtyD.js",
+          "type": "script",
+          "transferSize": 43446,
+          "encodedBodySize": 43146,
+          "decodedBodySize": 43146,
+          "durationMs": 16
+        },
+        {
+          "name": "http://127.0.0.1:51932/assets/atelier-BHXr27Ex.js",
+          "type": "script",
+          "transferSize": 93154,
+          "encodedBodySize": 92854,
+          "decodedBodySize": 92854,
+          "durationMs": 19
+        },
+        {
+          "name": "http://127.0.0.1:51932/art/vanitas/left.webp",
+          "type": "img",
+          "transferSize": 30370,
+          "encodedBodySize": 30070,
+          "decodedBodySize": 30070,
+          "durationMs": 6
+        },
+        {
+          "name": "http://127.0.0.1:51932/art/vanitas/surround.webp",
+          "type": "img",
+          "transferSize": 114416,
+          "encodedBodySize": 114116,
+          "decodedBodySize": 114116,
+          "durationMs": 9
+        },
+        {
+          "name": "http://127.0.0.1:51932/art/vanitas/right.webp",
+          "type": "img",
+          "transferSize": 35984,
+          "encodedBodySize": 35684,
+          "decodedBodySize": 35684,
+          "durationMs": 7
+        },
+        {
+          "name": "http://127.0.0.1:51932/art/vanitas/back.webp",
+          "type": "img",
+          "transferSize": 30148,
+          "encodedBodySize": 29848,
+          "decodedBodySize": 29848,
+          "durationMs": 8
+        },
+        {
+          "name": "http://127.0.0.1:51932/favicon.svg",
+          "type": "other",
+          "transferSize": 649,
+          "encodedBodySize": 349,
+          "decodedBodySize": 349,
+          "durationMs": 27
+        }
+      ]
+    },
+    "cross_origin_requests": [],
+    "server_bytes_total": 1934793,
+    "server_requests": [
+      {
+        "path": "/?world=vanitas&review=1",
+        "status": 200,
+        "bytes": 15500
+      },
+      {
+        "path": "/assets/index-CF-MxAAx.css",
+        "status": 200,
+        "bytes": 29843
+      },
+      {
+        "path": "/assets/index-DuhdMpqV.js",
+        "status": 200,
+        "bytes": 68148
+      },
+      {
+        "path": "/fonts/baskervville-latin-400.woff2",
+        "status": 200,
+        "bytes": 18752
+      },
+      {
+        "path": "/fonts/instrument-sans-latin-400.woff2",
+        "status": 200,
+        "bytes": 17252
+      },
+      {
+        "path": "/fonts/baskervville-italic-latin-400.woff2",
+        "status": 200,
+        "bytes": 19888
+      },
+      {
+        "path": "/fonts/instrument-sans-latin-500.woff2",
+        "status": 200,
+        "bytes": 17672
+      },
+      {
+        "path": "/fonts/instrument-sans-latin-600.woff2",
+        "status": 200,
+        "bytes": 17788
+      },
+      {
+        "path": "/assets/viewer-DBGGAxZw.js",
+        "status": 200,
+        "bytes": 372855
+      },
+      {
+        "path": "/art/paris/thumb.webp",
+        "status": 200,
+        "bytes": 58560
+      },
+      {
+        "path": "/art/bedroom/thumb.webp",
+        "status": 200,
+        "bytes": 97190
+      },
+      {
+        "path": "/assets/three.core-XGGSrQM6.js",
+        "status": 200,
+        "bytes": 248412
+      },
+      {
+        "path": "/assets/review-CEorfTRw.js",
+        "status": 200,
+        "bytes": 513
+      },
+      {
+        "path": "/art/vermeer/thumb.webp",
+        "status": 200,
+        "bytes": 60706
+      },
+      {
+        "path": "/art/vanitas/thumb.webp",
+        "status": 200,
+        "bytes": 29118
+      },
+      {
+        "path": "/art/vanitas/original.jpg",
+        "status": 200,
+        "bytes": 516529
+      },
+      {
+        "path": "/assets/vanitas-sSBcPtyD.js",
+        "status": 200,
+        "bytes": 43146
+      },
+      {
+        "path": "/assets/atelier-BHXr27Ex.js",
+        "status": 200,
+        "bytes": 92854
+      },
+      {
+        "path": "/art/vanitas/left.webp",
+        "status": 200,
+        "bytes": 30070
+      },
+      {
+        "path": "/art/vanitas/right.webp",
+        "status": 200,
+        "bytes": 35684
+      },
+      {
+        "path": "/art/vanitas/back.webp",
+        "status": 200,
+        "bytes": 29848
+      },
+      {
+        "path": "/art/vanitas/surround.webp",
+        "status": 200,
+        "bytes": 114116
+      },
+      {
+        "path": "/favicon.svg",
+        "status": 200,
+        "bytes": 349
+      }
+    ]
+  },
+  "identity": {
+    "checked": true,
+    "anchor_ids": [
+      "book",
+      "glass",
+      "lamp",
+      "quill",
+      "socket"
+    ],
+    "landmark_names": [
+      "book",
+      "glass",
+      "lamp",
+      "quill",
+      "socket"
+    ],
+    "shared": [
+      "book",
+      "glass",
+      "lamp",
+      "quill",
+      "socket"
+    ],
+    "start_aspect": 1.4973262032085561,
+    "start_aspect_vs_painting": -0.0
+  },
+  "page_overlays_diagnostic": [
+    {
+      "selector": ".hud",
+      "present": true,
+      "shown": true,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        1100,
+        735
+      ]
+    },
+    {
+      "selector": "#stage-status",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#stage-poster",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": ".stage-poster",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#source",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#joystick",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#controls-help",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#open-compare",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "[data-reset]",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "dialog[open]",
+      "present": false
+    }
+  ],
+  "clean_capture": {
+    "method": "WebGL canvas read in the same task as an in-place re-render (setLook with the pose just read, which rounds yaw/pitch to 0.001 degree); no screenshot of the page",
+    "why": "page overlays (HUD, pad, caption, original thumbnail) cannot appear in these images",
+    "viewport_css": [
+      1100,
+      735
+    ],
+    "device_pixel_ratio": 1
+  },
+  "start_reading": {
+    "status": "ready",
+    "error": null,
+    "position": [
+      0,
+      1.6,
+      0
+    ],
+    "yaw": 0,
+    "pitch": -12,
+    "fov": 28.013,
+    "eyeHeight": 1.6,
+    "ground": {
+      "y": 0,
+      "canStand": true
+    },
+    "jump": {
+      "grounded": true,
+      "offset": 0,
+      "velocity": 0,
+      "apex": 0.6,
+      "jumps": 0,
+      "headroom": null
+    },
+    "start": {
+      "position": [
+        0,
+        1.6,
+        0
+      ],
+      "yaw": 0,
+      "pitch": -12,
+      "fov": 28,
+      "aspect": 1.4973262032085561
+    },
+    "canvas": {
+      "cssWidth": 1100,
+      "cssHeight": 735,
+      "pixelWidth": 1100,
+      "pixelHeight": 735,
+      "pixelRatio": 1,
+      "aspect": 1.4966
+    },
+    "landmarks": [
+      {
+        "name": "socket",
+        "world": [
+          0.1732,
+          0.6628,
+          -4.4877
+        ],
+        "uv": [
+          0.5506,
+          0.4929
+        ],
+        "frameUv": [
+          0.5506,
+          0.4929
+        ],
+        "inFront": true,
+        "onCanvas": true
+      },
+      {
+        "name": "glass",
+        "world": [
+          1.1169,
+          0.1637,
+          -3.7728
+        ],
+        "uv": [
+          0.875,
+          0.8118
+        ],
+        "frameUv": [
+          0.875,
+          0.8119
+        ],
+        "inFront": true,
+        "onCanvas": true
+      },
+      {
+        "name": "quill",
+        "world": [
+          0.5287,
+          0.2727,
+          -4.3958
+        ],
+        "uv": [
+          0.6548,
+          0.6684
+        ],
+        "frameUv": [
+          0.6548,
+          0.6684
+        ],
+        "inFront": true,
+        "onCanvas": true
+      },
+      {
+        "name": "lamp",
+        "world": [
+          -0.8923,
+          0.9494,
+          -6.1167
+        ],
+        "uv": [
+          0.3047,
+          0.2919
+        ],
+        "frameUv": [
+          0.3047,
+          0.2918
+        ],
+        "inFront": true,
+        "onCanvas": true
+      },
+      {
+        "name": "book",
+        "world": [
+          0.3307,
+          0.0595,
+          -3.7191
+        ],
+        "uv": [
+          0.6119,
+          0.8715
+        ],
+        "frameUv": [
+          0.6119,
+          0.8717
+        ],
+        "inFront": true,
+        "onCanvas": true
+      }
+    ],
+    "renderer": {
+      "drawCalls": 175,
+      "trianglesDrawn": 290286,
+      "geometries": 102,
+      "textures": 16,
+      "programs": 15
+    },
+    "scene": {
+      "objects": 181,
+      "meshes": 153,
+      "instancedMeshes": 0,
+      "triangles": 157356,
+      "materials": 46,
+      "textures": 8,
+      "lights": {
+        "SpotLight": 1,
+        "HemisphereLight": 1,
+        "DirectionalLight": 1
+      },
+      "shadowCastingLights": 1,
+      "shadowCastingMeshes": 48,
+      "fog": null,
+      "background": "#2e251a",
+      "bounds": {
+        "min": [
+          -4.55,
+          -0.6,
+          -7.05
+        ],
+        "max": [
+          4.55,
+          5.65,
+          4.122
+        ]
+      }
+    },
+    "frames": {
+      "frames": 55,
+      "sampleSize": 54,
+      "fps": 50.6,
+      "intervalMs": {
+        "mean": 19.75,
+        "p50": 16.7,
+        "p95": 33.4,
+        "max": 66.7
+      },
+      "renderCpuMs": {
+        "mean": 2.69,
+        "p50": 2.6,
+        "p95": 3.6,
+        "max": 4.5
+      },
+      "longFrames": 1
+    },
+    "loadMs": 5238
+  },
+  "directions": {
+    "front": {
+      "file": "dir-front.jpg",
+      "pixels": [
+        1100,
+        735
+      ],
+      "bytes": 134080,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": -0.00049,
+      "requested": {
+        "yaw": 0,
+        "pitch": -12
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": -12,
+        "fov": 28.013,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        1100,
+        735
+      ],
+      "renderer": {
+        "drawCalls": 175,
+        "trianglesDrawn": 290286,
+        "geometries": 102,
+        "textures": 16,
+        "programs": 15
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": -12,
+        "fov": 28.013,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -12,
+          "fov": 28,
+          "aspect": 1.4973262032085561
+        },
+        "canvas": {
+          "cssWidth": 1100,
+          "cssHeight": 735,
+          "pixelWidth": 1100,
+          "pixelHeight": 735,
+          "pixelRatio": 1,
+          "aspect": 1.4966
+        },
+        "landmarks": [
+          {
+            "name": "socket",
+            "world": [
+              0.1732,
+              0.6628,
+              -4.4877
+            ],
+            "uv": [
+              0.5506,
+              0.4929
+            ],
+            "frameUv": [
+              0.5506,
+              0.4929
+            ],
+            "inFront": true,
+            "onCanvas": true
+          },
+          {
+            "name": "glass",
+            "world": [
+              1.1169,
+              0.1637,
+              -3.7728
+            ],
+            "uv": [
+              0.875,
+              0.8118
+            ],
+            "frameUv": [
+              0.875,
+              0.8119
+            ],
+            "inFront": true,
+            "onCanvas": true
+          },
+          {
+            "name": "quill",
+            "world": [
+              0.5287,
+              0.2727,
+              -4.3958
+            ],
+            "uv": [
+              0.6548,
+              0.6684
+            ],
+            "frameUv": [
+              0.6548,
+              0.6684
+            ],
+            "inFront": true,
+            "onCanvas": true
+          },
+          {
+            "name": "lamp",
+            "world": [
+              -0.8923,
+              0.9494,
+              -6.1167
+            ],
+            "uv": [
+              0.3047,
+              0.2919
+            ],
+            "frameUv": [
+              0.3047,
+              0.2918
+            ],
+            "inFront": true,
+            "onCanvas": true
+          },
+          {
+            "name": "book",
+            "world": [
+              0.3307,
+              0.0595,
+              -3.7191
+            ],
+            "uv": [
+              0.6119,
+              0.8715
+            ],
+            "frameUv": [
+              0.6119,
+              0.8717
+            ],
+            "inFront": true,
+            "onCanvas": true
+          }
+        ],
+        "renderer": {
+          "drawCalls": 175,
+          "trianglesDrawn": 290286,
+          "geometries": 102,
+          "textures": 16,
+          "programs": 15
+        },
+        "scene": {
+          "objects": 181,
+          "meshes": 153,
+          "instancedMeshes": 0,
+          "triangles": 157356,
+          "materials": 46,
+          "textures": 8,
+          "lights": {
+            "SpotLight": 1,
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 48,
+          "fog": null,
+          "background": "#2e251a",
+          "bounds": {
+            "min": [
+              -4.55,
+              -0.6,
+              -7.05
+            ],
+            "max": [
+              4.55,
+              5.65,
+              4.122
+            ]
+          }
+        },
+        "frames": {
+          "frames": 70,
+          "sampleSize": 69,
+          "fps": 48.7,
+          "intervalMs": {
+            "mean": 20.53,
+            "p50": 16.7,
+            "p95": 50,
+            "max": 66.7
+          },
+          "renderCpuMs": {
+            "mean": 2.64,
+            "p50": 2.6,
+            "p95": 3.4,
+            "max": 4.5
+          },
+          "longFrames": 1
+        },
+        "loadMs": 5238
+      }
+    },
+    "left": {
+      "file": "dir-left.jpg",
+      "pixels": [
+        1100,
+        735
+      ],
+      "bytes": 69601,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": -0.00049,
+      "requested": {
+        "yaw": 90,
+        "pitch": -12
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 90,
+        "pitch": -12,
+        "fov": 28.013,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        1100,
+        735
+      ],
+      "renderer": {
+        "drawCalls": 91,
+        "trianglesDrawn": 147114,
+        "geometries": 116,
+        "textures": 17,
+        "programs": 15
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 90,
+        "pitch": -12,
+        "fov": 28.013,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -12,
+          "fov": 28,
+          "aspect": 1.4973262032085561
+        },
+        "canvas": {
+          "cssWidth": 1100,
+          "cssHeight": 735,
+          "pixelWidth": 1100,
+          "pixelHeight": 735,
+          "pixelRatio": 1,
+          "aspect": 1.4966
+        },
+        "landmarks": [
+          {
+            "name": "socket",
+            "world": [
+              0.1732,
+              0.6628,
+              -4.4877
+            ],
+            "uv": [
+              236.6061,
+              75.5186
+            ],
+            "frameUv": [
+              236.6061,
+              75.5551
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "glass",
+            "world": [
+              1.1169,
+              0.1637,
+              -3.7728
+            ],
+            "uv": [
+              -5.865,
+              -3.6335
+            ],
+            "frameUv": [
+              -5.865,
+              -3.6356
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "quill",
+            "world": [
+              0.5287,
+              0.2727,
+              -4.3958
+            ],
+            "uv": [
+              -23.9063,
+              -11.2015
+            ],
+            "frameUv": [
+              -23.9063,
+              -11.2072
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "lamp",
+            "world": [
+              -0.8923,
+              0.9494,
+              -6.1167
+            ],
+            "uv": [
+              8.6266,
+              1.3965
+            ],
+            "frameUv": [
+              8.6266,
+              1.397
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "book",
+            "world": [
+              0.3307,
+              0.0595,
+              -3.7191
+            ],
+            "uv": [
+              -1552.1247,
+              -983.8924
+            ],
+            "frameUv": [
+              -1552.1247,
+              -984.371
+            ],
+            "inFront": false,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 91,
+          "trianglesDrawn": 147114,
+          "geometries": 116,
+          "textures": 17,
+          "programs": 15
+        },
+        "scene": {
+          "objects": 181,
+          "meshes": 153,
+          "instancedMeshes": 0,
+          "triangles": 157356,
+          "materials": 46,
+          "textures": 8,
+          "lights": {
+            "SpotLight": 1,
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 48,
+          "fog": null,
+          "background": "#2e251a",
+          "bounds": {
+            "min": [
+              -4.55,
+              -0.6,
+              -7.05
+            ],
+            "max": [
+              4.55,
+              5.65,
+              4.122
+            ]
+          }
+        },
+        "frames": {
+          "frames": 101,
+          "sampleSize": 100,
+          "fps": 47.2,
+          "intervalMs": {
+            "mean": 21.17,
+            "p50": 16.7,
+            "p95": 50,
+            "max": 166.6
+          },
+          "renderCpuMs": {
+            "mean": 2.25,
+            "p50": 2.4,
+            "p95": 3.2,
+            "max": 4.5
+          },
+          "longFrames": 2
+        },
+        "loadMs": 5238
+      }
+    },
+    "right": {
+      "file": "dir-right.jpg",
+      "pixels": [
+        1100,
+        735
+      ],
+      "bytes": 38397,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": -0.00049,
+      "requested": {
+        "yaw": -90,
+        "pitch": -12
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": -90,
+        "pitch": -12,
+        "fov": 28.013,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        1100,
+        735
+      ],
+      "renderer": {
+        "drawCalls": 77,
+        "trianglesDrawn": 147192,
+        "geometries": 123,
+        "textures": 17,
+        "programs": 15
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": -90,
+        "pitch": -12,
+        "fov": 28.013,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -12,
+          "fov": 28,
+          "aspect": 1.4973262032085561
+        },
+        "canvas": {
+          "cssWidth": 1100,
+          "cssHeight": 735,
+          "pixelWidth": 1100,
+          "pixelHeight": 735,
+          "pixelRatio": 1,
+          "aspect": 1.4966
+        },
+        "landmarks": [
+          {
+            "name": "socket",
+            "world": [
+              0.1732,
+              0.6628,
+              -4.4877
+            ],
+            "uv": [
+              -16.0002,
+              5.3464
+            ],
+            "frameUv": [
+              -16.0002,
+              5.3487
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "glass",
+            "world": [
+              1.1169,
+              0.1637,
+              -3.7728
+            ],
+            "uv": [
+              -3.1323,
+              2.1897
+            ],
+            "frameUv": [
+              -3.1323,
+              2.1905
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "quill",
+            "world": [
+              0.5287,
+              0.2727,
+              -4.3958
+            ],
+            "uv": [
+              -6.9228,
+              3.5032
+            ],
+            "frameUv": [
+              -6.9228,
+              3.5047
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "lamp",
+            "world": [
+              -0.8923,
+              0.9494,
+              -6.1167
+            ],
+            "uv": [
+              11.6076,
+              -1.7338
+            ],
+            "frameUv": [
+              11.6076,
+              -1.7349
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "book",
+            "world": [
+              0.3307,
+              0.0595,
+              -3.7191
+            ],
+            "uv": [
+              -7.2373,
+              4.9774
+            ],
+            "frameUv": [
+              -7.2373,
+              4.9796
+            ],
+            "inFront": true,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 77,
+          "trianglesDrawn": 147192,
+          "geometries": 123,
+          "textures": 17,
+          "programs": 15
+        },
+        "scene": {
+          "objects": 181,
+          "meshes": 153,
+          "instancedMeshes": 0,
+          "triangles": 157356,
+          "materials": 46,
+          "textures": 8,
+          "lights": {
+            "SpotLight": 1,
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 48,
+          "fog": null,
+          "background": "#2e251a",
+          "bounds": {
+            "min": [
+              -4.55,
+              -0.6,
+              -7.05
+            ],
+            "max": [
+              4.55,
+              5.65,
+              4.122
+            ]
+          }
+        },
+        "frames": {
+          "frames": 125,
+          "sampleSize": 124,
+          "fps": 49.3,
+          "intervalMs": {
+            "mean": 20.29,
+            "p50": 16.7,
+            "p95": 33.4,
+            "max": 166.6
+          },
+          "renderCpuMs": {
+            "mean": 1.98,
+            "p50": 2.3,
+            "p95": 3.1,
+            "max": 4.5
+          },
+          "longFrames": 2
+        },
+        "loadMs": 5238
+      }
+    },
+    "back": {
+      "file": "dir-back.jpg",
+      "pixels": [
+        1100,
+        735
+      ],
+      "bytes": 34760,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": -0.00049,
+      "requested": {
+        "yaw": 180,
+        "pitch": -12
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 180,
+        "pitch": -12,
+        "fov": 28.013,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        1100,
+        735
+      ],
+      "renderer": {
+        "drawCalls": 77,
+        "trianglesDrawn": 145016,
+        "geometries": 126,
+        "textures": 17,
+        "programs": 15
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 180,
+        "pitch": -12,
+        "fov": 28.013,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -12,
+          "fov": 28,
+          "aspect": 1.4973262032085561
+        },
+        "canvas": {
+          "cssWidth": 1100,
+          "cssHeight": 735,
+          "pixelWidth": 1100,
+          "pixelHeight": 735,
+          "pixelRatio": 1,
+          "aspect": 1.4966
+        },
+        "landmarks": [
+          {
+            "name": "socket",
+            "world": [
+              0.1732,
+              0.6628,
+              -4.4877
+            ],
+            "uv": [
+              0.5553,
+              -0.3839
+            ],
+            "frameUv": [
+              0.5553,
+              -0.3843
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "glass",
+            "world": [
+              1.1169,
+              0.1637,
+              -3.7728
+            ],
+            "uv": [
+              0.941,
+              -0.7938
+            ],
+            "frameUv": [
+              0.941,
+              -0.7944
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "quill",
+            "world": [
+              0.5287,
+              0.2727,
+              -4.3958
+            ],
+            "uv": [
+              0.676,
+              -0.602
+            ],
+            "frameUv": [
+              0.676,
+              -0.6025
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "lamp",
+            "world": [
+              -0.8923,
+              0.9494,
+              -6.1167
+            ],
+            "uv": [
+              0.2956,
+              -0.154
+            ],
+            "frameUv": [
+              0.2956,
+              -0.1544
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "book",
+            "world": [
+              0.3307,
+              0.0595,
+              -3.7191
+            ],
+            "uv": [
+              0.6335,
+              -0.8776
+            ],
+            "frameUv": [
+              0.6335,
+              -0.8782
+            ],
+            "inFront": false,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 77,
+          "trianglesDrawn": 145016,
+          "geometries": 126,
+          "textures": 17,
+          "programs": 15
+        },
+        "scene": {
+          "objects": 181,
+          "meshes": 153,
+          "instancedMeshes": 0,
+          "triangles": 157356,
+          "materials": 46,
+          "textures": 8,
+          "lights": {
+            "SpotLight": 1,
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 48,
+          "fog": null,
+          "background": "#2e251a",
+          "bounds": {
+            "min": [
+              -4.55,
+              -0.6,
+              -7.05
+            ],
+            "max": [
+              4.55,
+              5.65,
+              4.122
+            ]
+          }
+        },
+        "frames": {
+          "frames": 147,
+          "sampleSize": 146,
+          "fps": 50.4,
+          "intervalMs": {
+            "mean": 19.86,
+            "p50": 16.7,
+            "p95": 33.4,
+            "max": 166.6
+          },
+          "renderCpuMs": {
+            "mean": 1.8,
+            "p50": 2.2,
+            "p95": 3,
+            "max": 4.5
+          },
+          "longFrames": 2
+        },
+        "loadMs": 5238
+      }
+    },
+    "up": {
+      "file": "dir-up.jpg",
+      "pixels": [
+        1100,
+        735
+      ],
+      "bytes": 5975,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": -0.00049,
+      "requested": {
+        "yaw": 0,
+        "pitch": 62
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 62,
+        "fov": 28.013,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        1100,
+        735
+      ],
+      "renderer": {
+        "drawCalls": 69,
+        "trianglesDrawn": 145640,
+        "geometries": 126,
+        "textures": 17,
+        "programs": 15
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 62,
+        "fov": 28.013,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -12,
+          "fov": 28,
+          "aspect": 1.4973262032085561
+        },
+        "canvas": {
+          "cssWidth": 1100,
+          "cssHeight": 735,
+          "pixelWidth": 1100,
+          "pixelHeight": 735,
+          "pixelRatio": 1,
+          "aspect": 1.4966
+        },
+        "landmarks": [
+          {
+            "name": "socket",
+            "world": [
+              0.1732,
+              0.6628,
+              -4.4877
+            ],
+            "uv": [
+              0.6813,
+              7.3976
+            ],
+            "frameUv": [
+              0.6813,
+              7.4009
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "glass",
+            "world": [
+              1.1169,
+              0.1637,
+              -3.7728
+            ],
+            "uv": [
+              3.4736,
+              16.4598
+            ],
+            "frameUv": [
+              3.4736,
+              16.4676
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "quill",
+            "world": [
+              0.5287,
+              0.2727,
+              -4.3958
+            ],
+            "uv": [
+              1.2941,
+              10.6244
+            ],
+            "frameUv": [
+              1.2941,
+              10.6293
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "lamp",
+            "world": [
+              -0.8923,
+              0.9494,
+              -6.1167
+            ],
+            "uv": [
+              -0.0202,
+              5.479
+            ],
+            "frameUv": [
+              -0.0202,
+              5.4814
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "book",
+            "world": [
+              0.3307,
+              0.0595,
+              -3.7191
+            ],
+            "uv": [
+              1.6479,
+              21.3146
+            ],
+            "frameUv": [
+              1.6479,
+              21.3247
+            ],
+            "inFront": true,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 69,
+          "trianglesDrawn": 145640,
+          "geometries": 126,
+          "textures": 17,
+          "programs": 15
+        },
+        "scene": {
+          "objects": 181,
+          "meshes": 153,
+          "instancedMeshes": 0,
+          "triangles": 157356,
+          "materials": 46,
+          "textures": 8,
+          "lights": {
+            "SpotLight": 1,
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 48,
+          "fog": null,
+          "background": "#2e251a",
+          "bounds": {
+            "min": [
+              -4.55,
+              -0.6,
+              -7.05
+            ],
+            "max": [
+              4.55,
+              5.65,
+              4.122
+            ]
+          }
+        },
+        "frames": {
+          "frames": 170,
+          "sampleSize": 169,
+          "fps": 51.5,
+          "intervalMs": {
+            "mean": 19.43,
+            "p50": 16.7,
+            "p95": 33.4,
+            "max": 166.6
+          },
+          "renderCpuMs": {
+            "mean": 1.65,
+            "p50": 1,
+            "p95": 2.9,
+            "max": 4.5
+          },
+          "longFrames": 2
+        },
+        "loadMs": 5238
+      }
+    }
+  },
+  "reset_after_directions": {
+    "pose": {
+      "position": [
+        0,
+        1.6,
+        0
+      ],
+      "yaw": 0,
+      "pitch": -12,
+      "fov": 28.013,
+      "eyeHeight": 1.6,
+      "ground": {
+        "y": 0,
+        "canStand": true
+      }
+    },
+    "position_delta_m": 0.0,
+    "yaw_delta_deg": 0,
+    "pitch_delta_deg": 0
+  },
+  "projection_front": {
+    "anchors_file": "references/vanitas/anchors.json",
+    "painting_size": [
+      1680,
+      1122
+    ],
+    "camera": {
+      "position": [
+        0,
+        1.6,
+        0
+      ],
+      "target": [
+        0.0,
+        1.3920883091822407,
+        -0.9781476007338057
+      ],
+      "fov": 28.013,
+      "aspect": 1.4966
+    },
+    "landmarks": [
+      {
+        "id": "socket",
+        "world": [
+          0.1732,
+          0.6628,
+          -4.4877
+        ],
+        "viewer_uv": [
+          0.5506,
+          0.4929
+        ],
+        "viewer_frame_uv": [
+          0.5506,
+          0.4929
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.550595,
+          0.49287
+        ],
+        "source_pixel": [
+          925,
+          553
+        ],
+        "frame_error_uv": 3e-05,
+        "frame_error_painting_px": 0.0,
+        "upstream_canvas_uv": [
+          0.5506,
+          0.49286
+        ],
+        "upstream_vs_viewer_uv": 4e-05
+      },
+      {
+        "id": "glass",
+        "world": [
+          1.1169,
+          0.1637,
+          -3.7728
+        ],
+        "viewer_uv": [
+          0.875,
+          0.8118
+        ],
+        "viewer_frame_uv": [
+          0.875,
+          0.8119
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.875,
+          0.811943
+        ],
+        "source_pixel": [
+          1470,
+          911
+        ],
+        "frame_error_uv": 4e-05,
+        "frame_error_painting_px": 0.0,
+        "upstream_canvas_uv": [
+          0.875,
+          0.8118
+        ],
+        "upstream_vs_viewer_uv": 0.0
+      },
+      {
+        "id": "quill",
+        "world": [
+          0.5287,
+          0.2727,
+          -4.3958
+        ],
+        "viewer_uv": [
+          0.6548,
+          0.6684
+        ],
+        "viewer_frame_uv": [
+          0.6548,
+          0.6684
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.654762,
+          0.668449
+        ],
+        "source_pixel": [
+          1100,
+          750
+        ],
+        "frame_error_uv": 6e-05,
+        "frame_error_painting_px": 0.1,
+        "upstream_canvas_uv": [
+          0.65475,
+          0.66837
+        ],
+        "upstream_vs_viewer_uv": 6e-05
+      },
+      {
+        "id": "lamp",
+        "world": [
+          -0.8923,
+          0.9494,
+          -6.1167
+        ],
+        "viewer_uv": [
+          0.3047,
+          0.2919
+        ],
+        "viewer_frame_uv": [
+          0.3047,
+          0.2918
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.305952,
+          0.286988
+        ],
+        "source_pixel": [
+          514,
+          322
+        ],
+        "frame_error_uv": 0.00497,
+        "frame_error_painting_px": 5.8,
+        "upstream_canvas_uv": [
+          0.30467,
+          0.29185
+        ],
+        "upstream_vs_viewer_uv": 6e-05
+      },
+      {
+        "id": "book",
+        "world": [
+          0.3307,
+          0.0595,
+          -3.7191
+        ],
+        "viewer_uv": [
+          0.6119,
+          0.8715
+        ],
+        "viewer_frame_uv": [
+          0.6119,
+          0.8717
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.611905,
+          0.871658
+        ],
+        "source_pixel": [
+          1028,
+          978
+        ],
+        "frame_error_uv": 4e-05,
+        "frame_error_painting_px": 0.0,
+        "upstream_canvas_uv": [
+          0.6119,
+          0.8715
+        ],
+        "upstream_vs_viewer_uv": 0.0
+      }
+    ],
+    "anchors_without_world_landmark": [],
+    "note": "frame_error compares frameUv (start.aspect frame) with the measured painting uv. Numbers only; composition is judged by looking at compare-front.jpg."
+  },
+  "frames_directions_viewer": {
+    "frames": 177,
+    "sampleSize": 176,
+    "fps": 51.8,
+    "intervalMs": {
+      "mean": 19.32,
+      "p50": 16.7,
+      "p95": 33.4,
+      "max": 166.6
+    },
+    "renderCpuMs": {
+      "mean": 1.64,
+      "p50": 1,
+      "p95": 2.9,
+      "max": 4.5
+    },
+    "longFrames": 2
+  },
+  "compare_front": {
+    "file": "/private/tmp/painting-worlds-45/releases/8182a0a6c0/captures/vanitas/capture/compare-front.jpg",
+    "size": [
+      2257,
+      801
+    ],
+    "original_aspect": 1.49733,
+    "render_aspect": 1.4966,
+    "original_caption": "Pieter Claesz, Still Life with a Skull and a Writing Quill (1628). The Metropolitan Museum of Art, 49.107."
+  },
+  "walk_video": {
+    "file": "walks.mp4",
+    "start_s": 5.83,
+    "duration_s": 14.86,
+    "encoded_s": 14.88,
+    "bytes": 620746,
+    "codec": "h264 (libx264 crf 27), no audio",
+    "source": "Playwright screencast recording (about 25 fps); use capture.json for frame timings",
+    "frame_check": {
+      "samples": 7,
+      "band_rows": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rejected": false,
+      "status": "ok",
+      "times_s": [
+        1.19,
+        3.27,
+        5.36,
+        7.44,
+        9.52,
+        11.61,
+        13.69
+      ]
+    }
+  },
+  "routes": [
+    {
+      "id": "route-1-into-the-roemer",
+      "purpose": "Walk forward and right off the painter's line to stand 1.5 m off the glass's open mouth and look steeply down into the tipped roemer: the 14 mm wall and lip, the bowl's inside, and the book's gilt edge and leather board seen through the glass (about 2.9 m).",
+      "steps": [
+        {
+          "walk_to": [
+            0.9,
+            -1.3
+          ]
+        },
+        {
+          "walk_to": [
+            1.9,
+            -2.2
+          ]
+        },
+        {
+          "face_toward": [
+            0.97,
+            0.35,
+            -3.37
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "route-1-into-the-roemer-view"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "input": "Real input from vanitas.json: R reset, then walk to (0.9, -1.3) by W holds and stage-drag turns; walk to (1.9, -2.2) by W holds and stage-drag turns; face (0.97, 0.35, -3.37) by mouse drag; stop 500 ms; snapshot route-1-into-the-roemer-view; stop 300 ms",
+      "start_pose": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": -12,
+        "fov": 28.013,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "snapshots": [
+        {
+          "file": "route-1-into-the-roemer-view.jpg",
+          "pixels": [
+            1100,
+            735
+          ],
+          "bytes": 87210,
+          "source": "webgl canvas",
+          "overlays_in_image": false,
+          "aspect_error_vs_painting": -0.00049,
+          "pose": {
+            "position": [
+              1.8351,
+              1.6,
+              -2.1397
+            ],
+            "yaw": 35.113,
+            "pitch": -39.73,
+            "fov": 28.013,
+            "eyeHeight": 1.6,
+            "ground": {
+              "y": 0,
+              "canStand": true
+            }
+          },
+          "landmarks": [
+            {
+              "name": "socket",
+              "world": [
+                0.1732,
+                0.6628,
+                -4.4877
+              ],
+              "uv": [
+                0.4957,
+                -0.297
+              ],
+              "frameUv": [
+                0.4957,
+                -0.2974
+              ],
+              "inFront": true,
+              "onCanvas": false
+            },
+            {
+              "name": "glass",
+              "world": [
+                1.1169,
+                0.1637,
+                -3.7728
+              ],
+              "uv": [
+                0.7082,
+                0.4882
+              ],
+              "frameUv": [
+                0.7082,
+                0.4882
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "quill",
+              "world": [
+                0.5287,
+                0.2727,
+                -4.3958
+              ],
+              "uv": [
+                0.6078,
+                0.0498
+              ],
+              "frameUv": [
+                0.6078,
+                0.0496
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "lamp",
+              "world": [
+                -0.8923,
+                0.9494,
+                -6.1167
+              ],
+              "uv": [
+                0.5183,
+                -0.7547
+              ],
+              "frameUv": [
+                0.5183,
+                -0.7553
+              ],
+              "inFront": true,
+              "onCanvas": false
+            },
+            {
+              "name": "book",
+              "world": [
+                0.3307,
+                0.0595,
+                -3.7191
+              ],
+              "uv": [
+                0.3368,
+                0.3528
+              ],
+              "frameUv": [
+                0.3368,
+                0.3527
+              ],
+              "inFront": true,
+              "onCanvas": true
+            }
+          ]
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "what": "walk to (0.9, -1.3) by W holds and stage-drag turns",
+          "position": [
+            0.8454,
+            1.6,
+            -1.2212
+          ],
+          "yaw": -34.695,
+          "pitch": -12,
+          "can_stand": true,
+          "moved_m": 1.485,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 1.485,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 154.2
+        },
+        {
+          "step": 1,
+          "what": "walk to (1.9, -2.2) by W holds and stage-drag turns",
+          "position": [
+            1.8351,
+            1.6,
+            -2.1397
+          ],
+          "yaw": -47.135,
+          "pitch": -12,
+          "can_stand": true,
+          "moved_m": 1.35,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 1.35,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 55.3
+        },
+        {
+          "step": 2,
+          "what": "face (0.97, 0.35, -3.37) by mouse drag",
+          "position": [
+            1.8351,
+            1.6,
+            -2.1397
+          ],
+          "yaw": 35.113,
+          "pitch": -39.73,
+          "can_stand": true,
+          "moved_m": 0.0,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false
+        }
+      ],
+      "obstructions": [],
+      "walk_seconds_wall": 4.35,
+      "end_pose": {
+        "position": [
+          1.8351,
+          1.6,
+          -2.1397
+        ],
+        "yaw": 35.113,
+        "pitch": -39.73,
+        "fov": 28.013,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "straight_line_m": 2.819,
+      "path_length_m": 2.835,
+      "frames_raf": {
+        "frames": 247,
+        "mean_ms": 17.82,
+        "fps": 56.1,
+        "p50_ms": 16.7,
+        "p95_ms": 33.3,
+        "p99_ms": 33.4,
+        "max_ms": 83.3,
+        "over_50ms": 1,
+        "over_100ms": 0
+      },
+      "frames_viewer": {
+        "frames": 319,
+        "sampleSize": 240,
+        "fps": 57.1,
+        "intervalMs": {
+          "mean": 17.5,
+          "p50": 16.7,
+          "p95": 16.8,
+          "max": 83.3
+        },
+        "renderCpuMs": {
+          "mean": 1.31,
+          "p50": 1.1,
+          "p95": 2.4,
+          "max": 3
+        },
+        "longFrames": 1
+      },
+      "endpoint": {
+        "file": "route-1-into-the-roemer.jpg",
+        "pixels": [
+          1100,
+          735
+        ],
+        "bytes": 87210,
+        "source": "webgl canvas",
+        "overlays_in_image": false,
+        "aspect_error_vs_painting": -0.00049
+      },
+      "endpoint_landmarks": [
+        {
+          "name": "socket",
+          "world": [
+            0.1732,
+            0.6628,
+            -4.4877
+          ],
+          "uv": [
+            0.4957,
+            -0.297
+          ],
+          "frameUv": [
+            0.4957,
+            -0.2974
+          ],
+          "inFront": true,
+          "onCanvas": false
+        },
+        {
+          "name": "glass",
+          "world": [
+            1.1169,
+            0.1637,
+            -3.7728
+          ],
+          "uv": [
+            0.7082,
+            0.4882
+          ],
+          "frameUv": [
+            0.7082,
+            0.4882
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "quill",
+          "world": [
+            0.5287,
+            0.2727,
+            -4.3958
+          ],
+          "uv": [
+            0.6078,
+            0.0498
+          ],
+          "frameUv": [
+            0.6078,
+            0.0496
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "lamp",
+          "world": [
+            -0.8923,
+            0.9494,
+            -6.1167
+          ],
+          "uv": [
+            0.5183,
+            -0.7547
+          ],
+          "frameUv": [
+            0.5183,
+            -0.7553
+          ],
+          "inFront": true,
+          "onCanvas": false
+        },
+        {
+          "name": "book",
+          "world": [
+            0.3307,
+            0.0595,
+            -3.7191
+          ],
+          "uv": [
+            0.3368,
+            0.3528
+          ],
+          "frameUv": [
+            0.3368,
+            0.3527
+          ],
+          "inFront": true,
+          "onCanvas": true
+        }
+      ],
+      "end_region": {
+        "centre": [
+          1.9,
+          -2.2
+        ],
+        "radius": 0.6,
+        "measured_xz": [
+          1.8351,
+          -2.1397
+        ],
+        "distance_m": 0.089,
+        "inside": true
+      },
+      "video_window_s": [
+        6.13,
+        11.75
+      ]
+    },
+    {
+      "id": "route-2-behind-the-skull",
+      "purpose": "Go out along the right side of the table past the glass and the skull's turned cheek, into the back right corner by the painted wall, and look back over the back of the skull: the vault with its sagittal and lambdoid sutures, parietal boss and mastoid, the roemer's prunted stem and foot beyond, the lamp's saucer, stem and handle at the right, and the window and dish across the room (about 8.2 m).",
+      "steps": [
+        {
+          "walk_to": [
+            2.6,
+            -1.5
+          ]
+        },
+        {
+          "walk_to": [
+            3.5,
+            -3.6
+          ]
+        },
+        {
+          "walk_to": [
+            3.85,
+            -6.45
+          ]
+        },
+        {
+          "face_toward": [
+            0.5,
+            0.75,
+            -5.1
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "route-2-behind-the-skull-view"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "input": "Real input from vanitas.json: R reset, then walk to (2.6, -1.5) by W holds and stage-drag turns; walk to (3.5, -3.6) by W holds and stage-drag turns; walk to (3.85, -6.45) by W holds and stage-drag turns; face (0.5, 0.75, -5.1) by mouse drag; stop 500 ms; snapshot route-2-behind-the-skull-view; stop 300 ms",
+      "start_pose": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": -12,
+        "fov": 28.013,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "snapshots": [
+        {
+          "file": "route-2-behind-the-skull-view.jpg",
+          "pixels": [
+            1100,
+            735
+          ],
+          "bytes": 105895,
+          "source": "webgl canvas",
+          "overlays_in_image": false,
+          "aspect_error_vs_painting": -0.00049,
+          "pose": {
+            "position": [
+              3.8573,
+              1.6,
+              -6.5071
+            ],
+            "yaw": 112.74,
+            "pitch": -13.143,
+            "fov": 28.013,
+            "eyeHeight": 1.6,
+            "ground": {
+              "y": 0,
+              "canStand": true
+            }
+          },
+          "landmarks": [
+            {
+              "name": "socket",
+              "world": [
+                0.1732,
+                0.6628,
+                -4.4877
+              ],
+              "uv": [
+                0.3629,
+                0.4825
+              ],
+              "frameUv": [
+                0.3629,
+                0.4825
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "glass",
+              "world": [
+                1.1169,
+                0.1637,
+                -3.7728
+              ],
+              "uv": [
+                -0.0132,
+                0.8065
+              ],
+              "frameUv": [
+                -0.0132,
+                0.8066
+              ],
+              "inFront": true,
+              "onCanvas": false
+            },
+            {
+              "name": "quill",
+              "world": [
+                0.5287,
+                0.2727,
+                -4.3958
+              ],
+              "uv": [
+                0.2835,
+                0.7006
+              ],
+              "frameUv": [
+                0.2835,
+                0.7007
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "lamp",
+              "world": [
+                -0.8923,
+                0.9494,
+                -6.1167
+              ],
+              "uv": [
+                0.9334,
+                0.3256
+              ],
+              "frameUv": [
+                0.9334,
+                0.3255
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "book",
+              "world": [
+                0.3307,
+                0.0595,
+                -3.7191
+              ],
+              "uv": [
+                0.1457,
+                0.7263
+              ],
+              "frameUv": [
+                0.1457,
+                0.7264
+              ],
+              "inFront": true,
+              "onCanvas": true
+            }
+          ]
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "what": "walk to (2.6, -1.5) by W holds and stage-drag turns",
+          "position": [
+            2.4947,
+            1.6,
+            -1.4392
+          ],
+          "yaw": -60.018,
+          "pitch": -12,
+          "can_stand": true,
+          "moved_m": 2.88,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 2.88,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 266.7
+        },
+        {
+          "step": 1,
+          "what": "walk to (3.5, -3.6) by W holds and stage-drag turns",
+          "position": [
+            3.4817,
+            1.6,
+            -3.5607
+          ],
+          "yaw": -24.95,
+          "pitch": -12,
+          "can_stand": true,
+          "moved_m": 2.34,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 2.34,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 155.9
+        },
+        {
+          "step": 2,
+          "what": "walk to (3.85, -6.45) by W holds and stage-drag turns",
+          "position": [
+            3.8573,
+            1.6,
+            -6.5071
+          ],
+          "yaw": -7.265,
+          "pitch": -12,
+          "can_stand": true,
+          "moved_m": 2.97,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 2.97,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 78.6
+        },
+        {
+          "step": 3,
+          "what": "face (0.5, 0.75, -5.1) by mouse drag",
+          "position": [
+            3.8573,
+            1.6,
+            -6.5071
+          ],
+          "yaw": 112.74,
+          "pitch": -13.143,
+          "can_stand": true,
+          "moved_m": 0.0,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false
+        }
+      ],
+      "obstructions": [],
+      "walk_seconds_wall": 7.15,
+      "end_pose": {
+        "position": [
+          3.8573,
+          1.6,
+          -6.5071
+        ],
+        "yaw": 112.74,
+        "pitch": -13.143,
+        "fov": 28.013,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "straight_line_m": 7.564,
+      "path_length_m": 8.19,
+      "frames_raf": {
+        "frames": 394,
+        "mean_ms": 18.15,
+        "fps": 55.1,
+        "p50_ms": 16.7,
+        "p95_ms": 33.3,
+        "p99_ms": 33.4,
+        "max_ms": 133.4,
+        "over_50ms": 1,
+        "over_100ms": 1
+      },
+      "frames_viewer": {
+        "frames": 771,
+        "sampleSize": 240,
+        "fps": 53.9,
+        "intervalMs": {
+          "mean": 18.54,
+          "p50": 16.7,
+          "p95": 33.3,
+          "max": 133.4
+        },
+        "renderCpuMs": {
+          "mean": 1.21,
+          "p50": 0.7,
+          "p95": 2.8,
+          "max": 4.5
+        },
+        "longFrames": 1
+      },
+      "endpoint": {
+        "file": "route-2-behind-the-skull.jpg",
+        "pixels": [
+          1100,
+          735
+        ],
+        "bytes": 105895,
+        "source": "webgl canvas",
+        "overlays_in_image": false,
+        "aspect_error_vs_painting": -0.00049
+      },
+      "endpoint_landmarks": [
+        {
+          "name": "socket",
+          "world": [
+            0.1732,
+            0.6628,
+            -4.4877
+          ],
+          "uv": [
+            0.3629,
+            0.4825
+          ],
+          "frameUv": [
+            0.3629,
+            0.4825
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "glass",
+          "world": [
+            1.1169,
+            0.1637,
+            -3.7728
+          ],
+          "uv": [
+            -0.0132,
+            0.8065
+          ],
+          "frameUv": [
+            -0.0132,
+            0.8066
+          ],
+          "inFront": true,
+          "onCanvas": false
+        },
+        {
+          "name": "quill",
+          "world": [
+            0.5287,
+            0.2727,
+            -4.3958
+          ],
+          "uv": [
+            0.2835,
+            0.7006
+          ],
+          "frameUv": [
+            0.2835,
+            0.7007
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "lamp",
+          "world": [
+            -0.8923,
+            0.9494,
+            -6.1167
+          ],
+          "uv": [
+            0.9334,
+            0.3256
+          ],
+          "frameUv": [
+            0.9334,
+            0.3255
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "book",
+          "world": [
+            0.3307,
+            0.0595,
+            -3.7191
+          ],
+          "uv": [
+            0.1457,
+            0.7263
+          ],
+          "frameUv": [
+            0.1457,
+            0.7264
+          ],
+          "inFront": true,
+          "onCanvas": true
+        }
+      ],
+      "end_region": {
+        "centre": [
+          3.85,
+          -6.45
+        ],
+        "radius": 0.6,
+        "measured_xz": [
+          3.8573,
+          -6.5071
+        ],
+        "distance_m": 0.058,
+        "inside": true
+      },
+      "video_window_s": [
+        11.75,
+        20.19
+      ]
+    }
+  ],
+  "reached": {
+    "min_travel_m": 0.3,
+    "min_endpoint_separation_m": 0.3,
+    "floors_note": "defaults are the upstream validator floors (0.3 m); small rooms are not asked for more",
+    "endpoint_gap_m": {
+      "route-1-into-the-roemer/route-2-behind-the-skull": 4.813
+    }
+  },
+  "public_desktop": {
+    "label": "real public page, desktop Chrome, 1440x900 CSS, mouse and keyboard",
+    "url": "http://127.0.0.1:51932/?world=vanitas",
+    "viewport": [
+      1440,
+      900
+    ],
+    "shots": {
+      "initial": {
+        "file": "public-desktop-initial.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 163496,
+        "source": "page screenshot",
+        "note": "Public page at load, before any input"
+      },
+      "walked": {
+        "file": "public-desktop-walked.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 86284,
+        "source": "page screenshot",
+        "note": "After real key holds W 900 ms and E 500 ms"
+      },
+      "compare": {
+        "file": "public-desktop-compare.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 126519,
+        "source": "page screenshot",
+        "note": "Compare dialog opened with the mouse"
+      },
+      "original": {
+        "file": "public-desktop-original.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 139658,
+        "source": "page screenshot",
+        "note": "Original inspector opened with the mouse"
+      },
+      "reset": {
+        "file": "public-desktop-reset.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 163640,
+        "source": "page screenshot",
+        "note": "After clicking Reset"
+      }
+    },
+    "review_api_absent_on_public_page": true,
+    "layout": {
+      "inner": [
+        1440,
+        900
+      ],
+      "document": [
+        1440,
+        900
+      ],
+      "hasTouchClass": false,
+      "pointerCoarse": false,
+      "title": "Still Life with a Skull and a Writing Quill"
+    },
+    "difference_from_initial": {
+      "walked": 22.42,
+      "reset": 0.04
+    },
+    "has_touch_class_after_mouse_use": false
+  },
+  "mobile": {
+    "label": {
+      "emulated": true,
+      "real_device": false,
+      "method": "Desktop chrome with Playwright device emulation: 390x844 CSS viewport, DPR 3, touch, mobile user agent (Pixel 7 string). Touch via CDP Input.dispatchTouchEvent."
+    },
+    "url": "http://127.0.0.1:51932/?world=vanitas",
+    "shots": {
+      "initial": {
+        "file": "mobile-emulated-initial.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 180771,
+        "source": "page screenshot",
+        "note": "Public page at load, before any input"
+      },
+      "joystick": {
+        "file": "mobile-emulated-joystick.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 180668,
+        "source": "page screenshot",
+        "note": "After holding the touch pad at [0.484, -0.699] of travel for 500 ms"
+      },
+      "drag": {
+        "file": "mobile-emulated-drag.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 143832,
+        "source": "page screenshot",
+        "note": "After a one-finger touch drag of (-140, +0) CSS px on the stage"
+      },
+      "together": {
+        "file": "mobile-emulated-together.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 125608,
+        "source": "page screenshot",
+        "note": "Pad held with one finger while a second finger drags the opposite way"
+      },
+      "compare": {
+        "file": "mobile-emulated-compare.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 148478,
+        "source": "page screenshot",
+        "note": "Compare dialog opened by tapping Compare"
+      },
+      "original": {
+        "file": "mobile-emulated-original.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 220601,
+        "source": "page screenshot",
+        "note": "Original inspector opened by tapping the original thumbnail"
+      },
+      "reset": {
+        "file": "mobile-emulated-reset.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 181074,
+        "source": "page screenshot",
+        "note": "After tapping Reset"
+      }
+    },
+    "viewport": [
+      390,
+      844
+    ],
+    "device_scale_factor": 3,
+    "review_api_absent_on_public_page": true,
+    "layout": {
+      "inner": [
+        390,
+        844
+      ],
+      "document": [
+        390,
+        844
+      ],
+      "hasTouchClass": false,
+      "pointerCoarse": true,
+      "title": "Still Life with a Skull and a Writing Quill"
+    },
+    "control_boxes_css_before_touch": {
+      "joystick": {
+        "x": 14.390625,
+        "y": 725.609375,
+        "width": 104,
+        "height": 104
+      },
+      "compare_open": {
+        "x": 211.015625,
+        "y": 70.65625,
+        "width": 90.859375,
+        "height": 44
+      },
+      "reset": {
+        "x": 309.875,
+        "y": 70.65625,
+        "width": 68.125,
+        "height": 44
+      },
+      "original_open": {
+        "x": 239.40625,
+        "y": 698.484375,
+        "width": 132.59375,
+        "height": 88.515625
+      }
+    },
+    "stage_box_css": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844
+    },
+    "joystick_visible": true,
+    "has_touch_class": false,
+    "look_start_css": [
+      253.5,
+      337.6
+    ],
+    "joystick_box_css": {
+      "x": 14.390625,
+      "y": 725.609375,
+      "width": 104,
+      "height": 104
+    },
+    "touch_frames": {
+      "label": "desktop Chrome touch emulation (CDP touch events), not a real device",
+      "method": "passive touch listeners + requestAnimationFrame; only intervals with a contact down at both ends",
+      "frames_total": 577,
+      "sample_count": 297,
+      "active_seconds": 5.77,
+      "mean_fps": 51.5,
+      "mean_ms": 19.42,
+      "p50_ms": 16.7,
+      "p95_ms": 33.4
+    },
+    "two_touch_proof": {
+      "method": "passive touch + pointer listeners in the page; every animation frame stamped with the number of live contacts",
+      "max_contacts_whole_run": 2,
+      "pointerdowns_whole_run": 9,
+      "window": "together",
+      "frames_in_window": 108,
+      "frames_with_two_contacts": 105,
+      "max_contacts_in_window": 2,
+      "distinct_pointer_ids": [
+        4,
+        5
+      ],
+      "pointer_types": [
+        "touch"
+      ],
+      "pointer_targets": [
+        "joystick",
+        "stage-view"
+      ],
+      "genuine_two_touch": true
+    },
+    "difference_from_initial": {
+      "joystick": 14.14,
+      "drag": 11.61,
+      "together": 16.04,
+      "reset": 0.18
+    },
+    "difference_note": "Mean absolute grey difference (0-255) against the initial screenshot; raw numbers, not a pass/fail threshold.",
+    "video": {
+      "file": "mobile.mp4",
+      "start_s": 5.67,
+      "duration_s": 11.44,
+      "encoded_s": 11.44,
+      "bytes": 242185,
+      "codec": "h264 (libx264 crf 27), no audio",
+      "source": "Playwright screencast recording (about 25 fps); use capture.json for frame timings",
+      "frame_check": {
+        "samples": 7,
+        "band_rows": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejected": false,
+        "status": "ok",
+        "times_s": [
+          0.92,
+          2.52,
+          4.12,
+          5.72,
+          7.32,
+          8.92,
+          10.52
+        ]
+      }
+    }
+  },
+  "mobile_readings": {
+    "label": "phone emulation on the diagnostic page; camera read after each real touch gesture",
+    "url": "http://127.0.0.1:51932/?world=vanitas&review=1&joystick=1",
+    "stage_box_css": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844
+    },
+    "joystick_visible": true,
+    "has_touch_class": false,
+    "look_start_css": [
+      253.5,
+      337.6
+    ],
+    "joystick_box_css": {
+      "x": 14.390625,
+      "y": 725.609375,
+      "width": 104,
+      "height": 104
+    },
+    "two_touch_proof": {
+      "method": "passive touch + pointer listeners in the page; every animation frame stamped with the number of live contacts",
+      "max_contacts_whole_run": 2,
+      "pointerdowns_whole_run": 4,
+      "window": "together",
+      "frames_in_window": 66,
+      "frames_with_two_contacts": 64,
+      "max_contacts_in_window": 2,
+      "distinct_pointer_ids": [
+        4,
+        5
+      ],
+      "pointer_types": [
+        "touch"
+      ],
+      "pointer_targets": [
+        "joystick",
+        "stage-view"
+      ],
+      "genuine_two_touch": true
+    },
+    "poses": {
+      "start": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": -12,
+        "fov": 77.87,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "joystick": {
+        "position": [
+          0.8346,
+          1.6,
+          -1.2053
+        ],
+        "yaw": 0,
+        "pitch": -12,
+        "fov": 77.87,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "note": "After holding the touch pad at [0.484, -0.699] of travel for 500 ms"
+      },
+      "drag": {
+        "position": [
+          0.8346,
+          1.6,
+          -1.2053
+        ],
+        "yaw": -50.4,
+        "pitch": -12,
+        "fov": 77.87,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "note": "After a one-finger touch drag of (-140, +0) CSS px on the stage"
+      },
+      "together": {
+        "position": [
+          1.9045,
+          1.6,
+          -2.9466
+        ],
+        "yaw": -0.0,
+        "pitch": -12,
+        "fov": 77.87,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "note": "Pad held with one finger while a second finger drags the opposite way"
+      }
+    },
+    "effects": {
+      "joystick_moved_m": 1.466,
+      "drag_turned_deg": 50.4,
+      "together_moved_m": 2.044,
+      "together_turned_deg": 50.4
+    },
+    "status": "done"
+  },
+  "finished": "2026-12-11T09:04:29+00:00",
+  "status": "complete",
+  "browser_errors": [],
+  "failures": [],
+  "files": [
+    "compare-front.jpg",
+    "dir-back.jpg",
+    "dir-front.jpg",
+    "dir-left.jpg",
+    "dir-right.jpg",
+    "dir-up.jpg",
+    "manifest.skeleton.json",
+    "mobile-emulated-compare.jpg",
+    "mobile-emulated-drag.jpg",
+    "mobile-emulated-initial.jpg",
+    "mobile-emulated-joystick.jpg",
+    "mobile-emulated-original.jpg",
+    "mobile-emulated-reset.jpg",
+    "mobile-emulated-together.jpg",
+    "mobile.mp4",
+    "public-desktop-compare.jpg",
+    "public-desktop-initial.jpg",
+    "public-desktop-original.jpg",
+    "public-desktop-reset.jpg",
+    "public-desktop-walked.jpg",
+    "route-1-into-the-roemer-view.jpg",
+    "route-1-into-the-roemer.jpg",
+    "route-2-behind-the-skull-view.jpg",
+    "route-2-behind-the-skull.jpg",
+    "walks.mp4"
+  ],
+  "total_output_bytes": 3668881
+}

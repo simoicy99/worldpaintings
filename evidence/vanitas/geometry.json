@@ -1,0 +1,78 @@
+{
+  "scene": "vanitas",
+  "opening": {
+    "position": [
+      0,
+      1.6,
+      0
+    ],
+    "yaw": 0,
+    "pitch": -12,
+    "fov": 28,
+    "aspect": 1.4973262032085561
+  },
+  "geometry_count": 132,
+  "drawable_count": 153,
+  "instanced_objects": 0,
+  "materials": 46,
+  "invalid": [],
+  "walkable_0_5m_samples_within_8m": 231,
+  "sampled_ground_range": [
+    0,
+    0
+  ],
+  "start_walkable": true,
+  "anchors": [
+    {
+      "id": "socket",
+      "world": [
+        0.1731863662408148,
+        0.6627844060536301,
+        -4.487650858941056
+      ],
+      "in_scene": true,
+      "parent": "vanitas:skull"
+    },
+    {
+      "id": "glass",
+      "world": [
+        1.1168857623028172,
+        0.16371510828185024,
+        -3.772787030641994
+      ],
+      "in_scene": true,
+      "parent": "vanitas:roemer:body"
+    },
+    {
+      "id": "quill",
+      "world": [
+        0.5287351806191284,
+        0.27270956410171254,
+        -4.3957900942607075
+      ],
+      "in_scene": true,
+      "parent": "vanitas:quill:vane"
+    },
+    {
+      "id": "lamp",
+      "world": [
+        -0.8923007956636718,
+        0.9493775239701133,
+        -6.116693677760039
+      ],
+      "in_scene": true,
+      "parent": "vanitas:lamp:loop"
+    },
+    {
+      "id": "book",
+      "world": [
+        0.3307157721481404,
+        0.05953498373980677,
+        -3.719109916235103
+      ],
+      "in_scene": true,
+      "parent": "vanitas:book:pages"
+    }
+  ],
+  "checked_at": "2026-12-11T09:02:56.907732+00:00"
+}
