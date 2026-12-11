@@ -1,0 +1,78 @@
+{
+  "scene": "salisbury",
+  "opening": {
+    "position": [
+      0,
+      1.75,
+      0
+    ],
+    "yaw": 0,
+    "pitch": 12.3,
+    "fov": 45,
+    "aspect": 1.2736921910538286
+  },
+  "geometry_count": 274,
+  "drawable_count": 666,
+  "instanced_objects": 0,
+  "materials": 84,
+  "invalid": [],
+  "walkable_0_5m_samples_within_8m": 1064,
+  "sampled_ground_range": [
+    0,
+    0
+  ],
+  "start_walkable": true,
+  "anchors": [
+    {
+      "id": "spire",
+      "world": [
+        31.403896560594045,
+        132.13507954982686,
+        -264
+      ],
+      "in_scene": true,
+      "parent": "spire"
+    },
+    {
+      "id": "portal",
+      "world": [
+        20.059169152460996,
+        11.718779207357983,
+        -243.6
+      ],
+      "in_scene": true,
+      "parent": "portal:door"
+    },
+    {
+      "id": "cow",
+      "world": [
+        1.5003194037274061,
+        0.4482256968579965,
+        -21.919999999999998
+      ],
+      "in_scene": true,
+      "parent": "cow-brown"
+    },
+    {
+      "id": "main-tree",
+      "world": [
+        -2.4174088296028846,
+        3.6190737014885053,
+        -21.6
+      ],
+      "in_scene": true,
+      "parent": "leaning-elm:trunk"
+    },
+    {
+      "id": "left-man",
+      "world": [
+        -7.199751419825409,
+        1.69925061025311,
+        -19.46804077751865
+      ],
+      "in_scene": true,
+      "parent": "wife:bonnet"
+    }
+  ],
+  "checked_at": "2026-12-11T05:50:55.053685+00:00"
+}

@@ -1,0 +1,223 @@
+{
+  "worlds": [
+    {
+      "id": "salisbury",
+      "revision": "6b52debcb7e0d79d04d01f1a941688d647ead065",
+      "status": "passed",
+      "sky_mode": "outdoor",
+      "issues": [],
+      "plan": {
+        "left": "Gate and woodland path, short fence and damp shaded pasture, cathedral moves off to right.",
+        "right": "Willows and a bend of the shallow water, grassy bank continuing from the front.",
+        "back": "Look along the bishop's garden path under oak canopy to open field, glimpses of cloud.",
+        "front": "Cathedral set across a meadow between an arch of trees, cattle and a shallow stream in the foreground.",
+        "up": "Close the view overhead as recorded for sky_mode 'outdoor' in the capture plan."
+      },
+      "hero_features": [
+        {
+          "feature": "Cathedral and spire",
+          "source_basis": "Pale pointed masonry rises above the meadow and trees.",
+          "implementation": "A modelled church, pierced windows and an octagonal spire stand against a separately painted sky.",
+          "passed": true
+        },
+        {
+          "feature": "Elms and willow",
+          "source_basis": "Dark framing elms with irregular branches draw the eye into the bishop’s grounds.",
+          "implementation": "Physical trunks and crowns enclose the route, with small dangling leaves along the bridge.",
+          "passed": true
+        },
+        {
+          "feature": "Cattle and stream",
+          "source_basis": "Cattle stand under the trees at the water’s edge.",
+          "implementation": "A ground-level path and timber bridge reach separate viewpoints on the grazing cattle and their reflections.",
+          "passed": true
+        }
+      ],
+      "captures": [
+        {
+          "view": "front",
+          "file": "capture/dir-front.jpg",
+          "position": [
+            0,
+            1.75,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 12.3,
+          "viewport": [
+            1100,
+            864
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The pale Gothic spire, leaning elm, small figures and cattle stay in the same positions as the museum canvas, with the water opening along the lower edge."
+        },
+        {
+          "view": "left",
+          "file": "capture/dir-left.jpg",
+          "position": [
+            0,
+            1.75,
+            0
+          ],
+          "yaw": 90,
+          "pitch": 12.3,
+          "viewport": [
+            1100,
+            864
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "A cow grazes in the meadow beyond the near trunks and the fence. Gaps between the trees show pasture."
+        },
+        {
+          "view": "right",
+          "file": "capture/dir-right.jpg",
+          "position": [
+            0,
+            1.75,
+            0
+          ],
+          "yaw": -90,
+          "pitch": 12.3,
+          "viewport": [
+            1100,
+            864
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The footbridge crosses the stream at the edge of a willow. Light reaches the open bank beyond."
+        },
+        {
+          "view": "back",
+          "file": "capture/dir-back.jpg",
+          "position": [
+            0,
+            1.75,
+            0
+          ],
+          "yaw": 180,
+          "pitch": 12.3,
+          "viewport": [
+            1100,
+            864
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "A fenced path leads away under trees, with cattle in the adjoining field."
+        },
+        {
+          "view": "up",
+          "file": "capture/dir-up.jpg",
+          "position": [
+            0,
+            1.75,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 62,
+          "viewport": [
+            1100,
+            864
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Broken grey and blue cloud fills the opening above the trees. A faint diagonal change in cloud texture is visible high above."
+        },
+        {
+          "view": "zenith",
+          "file": "capture/dir-zenith.jpg",
+          "position": [
+            0,
+            1.75,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 84,
+          "viewport": [
+            1100,
+            864
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Directly overhead the sky is blue with a soft-edged grey bank along one side."
+        }
+      ],
+      "routes": [
+        {
+          "purpose": "Walk down the grass between the two elms to the near bank of the stream and stand on the bank top six and a half metres from the brown cow drinking, with the leaning elm on the left and the cathedral rising over the meadow beyond.",
+          "input": "Real input from salisbury.json: R reset, then walk to (0.6, -4) by W holds and stage-drag turns; walk to (1.2, -9) by W holds and stage-drag turns; walk to (1.4, -13) by W holds and stage-drag turns; walk to (1.2, -15.6) by W holds and stage-drag turns; face (1.4, 0.7, -22.2) by mouse drag; stop 500 ms; snapshot route-1-view; stop 300 ms",
+          "start": [
+            0,
+            1.75,
+            0
+          ],
+          "end": [
+            1.2087,
+            1.75,
+            -15.4779
+          ],
+          "file": "capture/route-1.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "The waterside approach brings a red-brown cow close. The stream reflection, the opposite bank and the cathedral behind it sit at separate depths."
+        },
+        {
+          "purpose": "Turn right across the lawn to the timber footbridge, climb its plank ramp and stop at mid-span 0.5 m above the banks, looking up the reach of the stream past the cattle to the whole south side of the cathedral, clear of both framing elms.",
+          "input": "Real input from salisbury.json: R reset, then walk to (2.5, -0.5) by W holds and stage-drag turns; walk to (6, -2.5) by W holds and stage-drag turns; walk to (9.5, -4.6) by W holds and stage-drag turns; walk to (11.4, -5) by W holds and stage-drag turns; walk to (14.6, -5) by W holds and stage-drag turns; face (26, 22, -246) by mouse drag; stop 500 ms; snapshot route-2-view; stop 300 ms",
+          "start": [
+            0,
+            1.75,
+            0
+          ],
+          "end": [
+            14.4301,
+            2.25,
+            -4.9985
+          ],
+          "file": "capture/route-2.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "I crossed the timber bridge and turned back. Willow leaves hang in front of the connected, pale stone nave and spire, with the cattle and water occupying the lower meadow."
+        }
+      ],
+      "checks": {
+        "composition": {
+          "passed": true,
+          "note": "The pale Gothic spire, leaning elm, small figures and cattle stay in the same positions as the museum canvas, with the water opening along the lower edge. Measured landmarks project within 0.00005 of the museum image (worst: main-tree)."
+        },
+        "sky": {
+          "passed": true,
+          "note": "Broken grey and blue cloud fills the opening above the trees. A faint diagonal change in cloud texture is visible high above. Directly overhead the sky is blue with a soft-edged grey bank along one side."
+        },
+        "surroundings": {
+          "passed": true,
+          "note": "A cow grazes in the meadow beyond the near trunks and the fence. Gaps between the trees show pasture. The footbridge crosses the stream at the edge of a willow. Light reaches the open bank beyond. A fenced path leads away under trees, with cattle in the adjoining field."
+        },
+        "hero_detail": {
+          "passed": true,
+          "note": "Cathedral and spire: Pale pointed masonry rises above the meadow and trees. A modelled church, pierced windows and an octagonal spire stand against a separately painted sky. Elms and willow: Dark framing elms with irregular branches draw the eye into the bishop’s grounds. Physical trunks and crowns enclose the route, with small dangling leaves along the bridge. Cattle and stream: Cattle stand under the trees at the water’s edge. A ground-level path and timber bridge reach separate viewpoints on the grazing cattle and their reflections."
+        },
+        "runtime": {
+          "passed": true,
+          "note": "Finite geometry: 274 geometries (666 drawable, 84 materials), no invalid or non-finite transforms, 1064 standable samples within 8 m, start standable. route-1 ended 0.12 m from its target after 15.53 m (path 15.57 m), route-2 ended 0.17 m from its target after 15.27 m (path 15.62 m). Frame rate on the walks: 60 fps; 60 fps; long frames [0, 0]. No browser errors and no capture failures; 91 of 93 frames in the together window held two touch contacts (pointer ids [4, 5], touch)."
+        },
+        "mobile": {
+          "passed": true,
+          "note": "The tall viewport keeps the church, flanking elms and cattle visible. A finger drag reveals the open bank, and walking while turning brings the spire back between the trunks. Compare, Original and Reset all work. The recorded touches changed the view (mean grey difference from the initial shot: joystick 19.11, drag 32.29, together 31.25, reset 0.12), and 91 of 93 frames in the together window held two touch contacts (pointer ids [4, 5], touch).",
+          "file": "capture/mobile-emulated-initial.jpg",
+          "viewport": [
+            390,
+            844
+          ]
+        },
+        "lighting": {
+          "passed": true,
+          "note": "The stone, grass around the cathedral and cream clouds catch daylight within the darker frame of the elms. The cow at the water is in shade against the brighter field.",
+          "file": "capture/dir-front.jpg",
+          "moved_file": "capture/route-1.jpg"
+        }
+      }
+    }
+  ]
+}
