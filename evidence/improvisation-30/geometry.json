@@ -11,10 +11,10 @@
     "fov": 52,
     "aspect": 0.9957575757575757
   },
-  "geometry_count": 314,
-  "drawable_count": 314,
+  "geometry_count": 331,
+  "drawable_count": 331,
   "instanced_objects": 0,
-  "materials": 68,
+  "materials": 73,
   "invalid": [],
   "walkable_0_5m_samples_within_8m": 915,
   "sampled_ground_range": [
@@ -74,5 +74,5 @@
       "parent": "white:burst"
     }
   ],
-  "checked_at": "2026-12-11T07:46:18.716395+00:00"
+  "checked_at": "2026-12-11T08:49:01.898419+00:00"
 }

@@ -2,7 +2,7 @@
   "worlds": [
     {
       "id": "improvisation-30",
-      "revision": "5afb5bbafdde9672c170a09e79dc9d2d0c3e743a",
+      "revision": "748455b3c007f45d00a83cb8188c5e068586bfa2",
       "status": "passed",
       "sky_mode": "outdoor",
       "issues": [],
@@ -86,7 +86,7 @@
           ],
           "inspected": true,
           "passed": true,
-          "observation": "A red sail-like plane stands on a dark upright above yellow steps. Long blue, yellow and red strokes cross the distance."
+          "observation": "The red sail rises above low yellow steps. Beyond it, broad red, blue and yellow painted swathes meet the pale sky. They remain visible when the player crosses to the other side of the wheel."
         },
         {
           "view": "back",
@@ -104,7 +104,7 @@
           ],
           "inspected": true,
           "passed": true,
-          "observation": "Pale rounded folds rise from the lavender floor. Two black strokes sweep above them at different heights."
+          "observation": "Pale folds cast their shadows across the lavender floor. Dark brushlines arc above them against an independent red and yellow sky."
         },
         {
           "view": "up",
@@ -153,9 +153,9 @@
             0
           ],
           "end": [
-            2.556,
-            1.6093,
-            -10.0655
+            2.5481,
+            1.6107,
+            -10.0891
           ],
           "file": "capture/route-1.jpg",
           "inspected": true,
@@ -171,9 +171,9 @@
             0
           ],
           "end": [
-            -4.9994,
+            -4.8461,
             4.2,
-            -13.6002
+            -13.6043
           ],
           "file": "capture/route-2.jpg",
           "inspected": true,
@@ -192,7 +192,7 @@
         },
         "surroundings": {
           "passed": true,
-          "note": "Broad black arcs rise nearly vertically from the pale ground. Thinner red loops pass through the spaces between them. A red sail-like plane stands on a dark upright above yellow steps. Long blue, yellow and red strokes cross the distance. Pale rounded folds rise from the lavender floor. Two black strokes sweep above them at different heights."
+          "note": "Broad black arcs rise nearly vertically from the pale ground. Thinner red loops pass through the spaces between them. The red sail rises above low yellow steps. Beyond it, broad red, blue and yellow painted swathes meet the pale sky. They remain visible when the player crosses to the other side of the wheel. Pale folds cast their shadows across the lavender floor. Dark brushlines arc above them against an independent red and yellow sky."
         },
         "hero_detail": {
           "passed": true,
@@ -200,11 +200,11 @@
         },
         "runtime": {
           "passed": true,
-          "note": "Finite geometry: 314 geometries (314 drawable, 68 materials), no invalid or non-finite transforms, 915 standable samples within 8 m, start standable. route-1 ended 0.15 m from its target after 10.38 m (path 11.38 m), route-2 ended 0.00 m from its target after 14.49 m (path 17.32 m). Frame rate on the walks: 60 fps; 60 fps; long frames [0, 1]. No browser errors and no capture failures; 83 of 86 frames in the together window held two touch contacts (pointer ids [4, 5], touch)."
+          "note": "Finite geometry: 331 geometries (331 drawable, 73 materials), no invalid or non-finite transforms, 915 standable samples within 8 m, start standable. route-1 ended 0.12 m from its target after 10.41 m (path 11.43 m), route-2 ended 0.15 m from its target after 14.44 m (path 18.77 m). Frame rate on the walks: 60 fps; 60 fps; long frames [1, 1]. No browser errors and no capture failures; 165 of 169 frames in the together window held two touch contacts (pointer ids [4, 5], touch)."
         },
         "mobile": {
           "passed": true,
-          "note": "The phone starts with the blue centre and wheel in view. Moving and dragging reveals the edge of a yellow platform. The full original and the split comparison keep the painted square intact. The recorded touches changed the view (mean grey difference from the initial shot: joystick 17.47, drag 28.41, together 23.93, reset 0.09), and 83 of 86 frames in the together window held two touch contacts (pointer ids [4, 5], touch).",
+          "note": "The phone starts with the blue centre and wheel in view. Moving and dragging reveals the edge of a yellow platform. The full original and the split comparison keep the painted square intact. The recorded touches changed the view (mean grey difference from the initial shot: joystick 18.07, drag 28.64, together 23.28, reset 0.09), and 165 of 169 frames in the together window held two touch contacts (pointer ids [4, 5], touch).",
           "file": "capture/mobile-emulated-initial.jpg",
           "viewport": [
             390,

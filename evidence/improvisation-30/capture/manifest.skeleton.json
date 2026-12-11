@@ -3,7 +3,7 @@
   "worlds": [
     {
       "id": "improvisation-30",
-      "revision": "5afb5bb",
+      "revision": "748455b",
       "status": "needs-work",
       "sky_mode": "outdoor",
       "issues": [
@@ -140,9 +140,9 @@
             0
           ],
           "end": [
-            2.556,
-            1.6093,
-            -10.0655
+            2.5481,
+            1.6107,
+            -10.0891
           ],
           "file": "capture/route-1.jpg",
           "inspected": false,
@@ -158,9 +158,9 @@
             0
           ],
           "end": [
-            -4.9994,
+            -4.8461,
             4.2,
-            -13.6002
+            -13.6043
           ],
           "file": "capture/route-2.jpg",
           "inspected": false,
