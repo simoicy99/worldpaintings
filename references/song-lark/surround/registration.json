@@ -1,0 +1,22 @@
+{
+  "id": "song-lark",
+  "guidance_rect_uv": [
+    0.2525,
+    0.18,
+    0.7466667,
+    0.82
+  ],
+  "source_rect_uv": [
+    0.255,
+    0.366,
+    0.745,
+    0.999
+  ],
+  "purpose": "Supplementary empty background under and beyond physically reconstructed subjects.",
+  "prompt": "Wide fields at dawn in nineteenth-century northern France, painted in earth-coloured oils. Make a single full-bleed square landscape study. Across the lower third, tawny stubble field with a few tangled low grasses and loose clods, covering the entire lower foreground. A very thin, level, distant band of green pasture with small tree clumps. The broad quiet sky is grey-yellow high up and orangey peach near the central distant horizon. Earth and softly lit air, no prominent object anywhere in the field and no disc of the sun. Use the provided unoccupied directional landscape study for the atmosphere, light and broken, naturalist brush texture. The horizon sits close to 60% of the way from top to bottom. Outer left and right carry a single continuous field.",
+  "palette_reference": "references/song-lark/concepts/left-90.png",
+  "palette_reference_sha256": "28d80c5ca9ea1a2bcf8bcf4da4b82290de4e9df2e7dfcd96a11a501c0ae77e7c",
+  "final_webp_sha256": "93fe354d5c4e036c7a22e112e86d59cfae1d349c898568a0f0cf2993484ac81d",
+  "generation": "OpenAI ImageGen, empty dawn field generated from the unoccupied left-90 concept as the exact palette/atmosphere reference. The first job's boxed registered guide was not used for this result.",
+  "review": "Reviewed side by side with the original and the left-90 concept (read.jpg). Effective source_rect_uv [0.255, 0.366, 0.745, 0.999] puts the clean brown field and dusky tree horizon behind Breton's figure. This is inferred landscape, not recorded in the painting, and omits a second sun."
+}
