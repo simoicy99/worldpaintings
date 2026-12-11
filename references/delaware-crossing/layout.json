@@ -1,0 +1,50 @@
+{
+  "title": "Washington Crossing the Delaware: as-built plan",
+  "bounds": [-8, -33, 13, 13],
+  "painter": [0, 0],
+  "key": "Metres. +X right, -Z ahead toward the boat; water at y 0. The painter stands on a drifting ice pan 0.12 m above the water with a 1.5 m eye (1.62 m over the water), 25.5 degree vertical field, pitch -1.04 degrees. The Durham boat lies broadside 9.8-12.2 m out: hull 5.97 m from the stern transom (x -2.55) to the stem (x 3.42), 2.4 m beam, centre line z -10.95 (bow drawn 0.4 m nearer). Walking surfaces: ice pans 0.05-0.22 m (slabs with waterlines and edge rubble), the stern deck at 0.25 m (x -2.55 to -1.73), the foredeck at 0.26 m (x 2.23 to 3.27), the far running board at 0.20 m along the far side amidships, and two planks (stern plank over the transom from the stern shelf, 0.15-0.37-0.27 m; bow plank from the slush to the prow, 0.05-0.44-0.28 m). The floorboards, thwarts and figures inside the hull are closed by the plan and by nav blocks at each man's feet; open water is closed everywhere. Walk range 17 m. Documented playable limits are x -7 to 8.5 and z -17 to 12.5; the overhead extent is wider (x -8 to 13, z -33 to 13) only so the distant horse boat at (8.5, -28), 23-33 m out, is drawn at its real position. It is background, not walkable.",
+  "features": [
+    { "id": "painter-pan", "label": "Painter's ice pan, 0.12 m, with a pressure ridge and a lost oar frozen in behind", "at": [0, 0], "radius": 2.5 },
+    { "id": "near-pan", "label": "Broken near pan running out toward the boat (0.10 m)", "at": [-2.6, -5.6], "radius": 2.0 },
+    { "id": "ice-pile", "label": "Ice pile heaped against the hull under Washington (0.18 m, reached by a slab bridge)", "at": [-0.6, -8.9], "radius": 0.9 },
+    { "id": "boat", "label": "Durham boat: lofted hull, strakes, thwarts, floorboards, decks, the crew and the colours", "at": [0.43, -10.95], "radius": 3.1 },
+    { "id": "washington", "label": "George Washington standing in the stern sheets (1.95 m figure, tricorne)", "at": [-0.82, -10.32], "radius": 0.35 },
+    { "id": "colours", "label": "Officer and buckskin man holding the colours", "at": [0.25, -10.7], "radius": 0.5 },
+    { "id": "prow", "label": "Upturned prow and foredeck (0.26 m) with the bowman fending ice", "at": [2.75, -10.75], "radius": 0.6 },
+    { "id": "running-board", "label": "Far running board amidships, the polemen's walk (0.20 m)", "at": [0.45, -11.85], "radius": 0.5 },
+    { "id": "stern-plank", "label": "Plank from the stern shelf over the transom onto the stern deck", "at": [-2.8, -11.25], "radius": 0.4 },
+    { "id": "stern-shelf", "label": "Stern shelf behind the traced pressure ridge", "at": [-4.6, -10.6], "radius": 1.0 },
+    { "id": "bow-plank", "label": "Bow plank from the slush up to the prow", "at": [2.9, -11.8], "radius": 0.4 },
+    { "id": "bow-floe", "label": "Bow floe with its crest of upended blocks, beyond the bow", "at": [5.8, -14.8], "radius": 1.6 },
+    { "id": "right-floe", "label": "Long right floe from the starboard ice heap past the bow", "at": [5.1, -9.8], "radius": 1.2 },
+    { "id": "mooring-stake", "label": "Mooring stake with a frozen line, behind the painter", "at": [1.6, 10.4], "radius": 0.3 },
+    { "id": "horse-boat", "label": "Horse boat coming up on the right (three reliefs, 23-33 m)", "at": [8.5, -28], "radius": 4 }
+  ],
+  "routes": [
+    {
+      "id": "route-1",
+      "purpose": "Close detail: cross the broken near pan and the slab bridge to the ice pile against the hull, and look up at Washington from two metres below his elbow (his hat, cloak, glove and sword hilt as painted).",
+      "waypoints": [[-1.0, -4.4], [-1.25, -6.9], [-1.2, -8.35]],
+      "lookAt": [-0.8, 1.75, -10.3],
+      "target": "washington"
+    },
+    {
+      "id": "route-2",
+      "purpose": "Round the side and onto the boat: along the right pan and the long right floe past the bow, across the bow floe and the slush, up the bow plank onto the prow, and look back along the foredeck, gunwale and oars amidships.",
+      "waypoints": [[4.4, -6.6], [5.3, -10.5], [6.0, -13.9], [3.8, -14.6], [3.15, -12.45], [2.62, -11.12]],
+      "lookAt": [0.0, 0.9, -12.0],
+      "target": "prow"
+    }
+  ],
+  "optional_walks": [
+    {
+      "id": "route-3",
+      "purpose": "Into the boat by the stern: the left pan and the shelf behind the pressure ridge, the stern plank over the transom, the stern deck, then down the far running board to amidships, looking forward along the gunwale to the foredeck and bow plank.",
+      "waypoints": [[-3.4, -6.2], [-5.25, -9.6], [-4.7, -11.25], [-2.05, -11.3], [-1.85, -11.55], [0.6, -11.88]],
+      "lookAt": [2.4, 0.2, -11.7],
+      "target": "running-board"
+    }
+  ],
+  "sky_mode": "outdoor",
+  "map_note": "Route 1 is 8.5 m on plan; ground 0.10 at the near pan, 0.08 on the bridge, 0.10 at the end on the pile's near edge (the pile crest rises to 0.18 behind it); the hull skin closes the pile's far edge. Route 2 is 21.4 m (the only way round to the bow without crossing water); heights 0.10, 0.12, 0.22 on the bow floe, 0.05 on the slush, 0.28 on the prow after the plank's 0.44 crown. Optional walk route-3 (stern to amidships, in optional_walks) is 18.1 m; heights 0.12, 0.14 on the shelf, 0.25 on the stern deck at the plank's head, 0.20 on the running board. Every pan, the decks, running board and planks form one connected walk (about 137 m2), checked on a 5 cm grid against the scene's own walk rule with 0.25 m body clearance round the nav blocks, and each route was walked in the browser and jumped at its end. Open water and the hold under the floorboards are never walkable. The pans behind the painter (wake pan, stake pan, ridge pan) carry the mooring stake at (1.6, 10.4) and the lost oar at (-4.5, 3.3)."
+}
