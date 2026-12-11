@@ -1,0 +1,7 @@
+world: vanitas
+manifest revision: 8182a0a6c03ca76913e63926d30bfd261ff8caf2
+capture git head: 8182a0a6c03ca76913e63926d30bfd261ff8caf2
+capture dirty paths: 0
+capture finished: 2026-12-11T09:04:29+00:00
+plan sha256: b29e939f88c3799eccc2415c5ae525530556178409b37dce5d2701aee8795a74
+validation: validation.json passed

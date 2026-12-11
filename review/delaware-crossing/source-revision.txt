@@ -1,0 +1,7 @@
+world: delaware-crossing
+manifest revision: 8f43b5d28da8b20ca0234a9da98dbe0ccb7c95e3
+capture git head: 8f43b5d28da8b20ca0234a9da98dbe0ccb7c95e3
+capture dirty paths: 0
+capture finished: 2026-12-11T09:13:56+00:00
+plan sha256: 7fea21d162e923cb878a65bd1f99ba286409a223acb5b7c9950ea2805e5652d6
+validation: validation.json passed

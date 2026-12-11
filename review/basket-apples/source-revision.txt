@@ -1,0 +1,7 @@
+world: basket-apples
+manifest revision: c1bf3d0cf05815d303b70522e137d110cb6df184
+capture git head: c1bf3d0cf05815d303b70522e137d110cb6df184
+capture dirty paths: 0
+capture finished: 2026-12-11T09:06:28+00:00
+plan sha256: 87380ec741292de06a18b7cc2655c94bac77e67b4630609a541ea1598355fd30
+validation: validation.json passed
