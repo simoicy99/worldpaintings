@@ -1,0 +1,195 @@
+{
+  "_generated_by": "tools/atelier_plan.py",
+  "_about": "Generated from references/winter-boulevard/layout.json. Routes use walk_to and face_toward: closed-loop real keyboard and pointer input, never a teleport. Run with --size native for the painting's own pixel size. Mobile pad vectors are aimed at the artist-marked first waypoint and are unverified until the capture run reads the camera. ",
+  "world": "winter-boulevard",
+  "original": "public/art/winter-boulevard/original.jpg",
+  "anchors": "references/winter-boulevard/anchors.json",
+  "sky_mode": "outdoor",
+  "comparison_title": "The Boulevard Montmartre on a Winter Morning",
+  "settle_ms": 700,
+  "limits": {
+    "max_route_seconds": 40,
+    "max_walk_video_seconds": 80,
+    "max_mobile_video_seconds": 40,
+    "obstruction_ratio": 0.35
+  },
+  "directions": [
+    {
+      "view": "front",
+      "yaw_offset": 0,
+      "pitch": "start"
+    },
+    {
+      "view": "left",
+      "yaw_offset": 90,
+      "pitch": "start"
+    },
+    {
+      "view": "right",
+      "yaw_offset": -90,
+      "pitch": "start"
+    },
+    {
+      "view": "back",
+      "yaw_offset": 180,
+      "pitch": "start"
+    },
+    {
+      "view": "up",
+      "yaw_offset": 0,
+      "pitch": 62
+    },
+    {
+      "view": "zenith",
+      "yaw_offset": 0,
+      "pitch": 84
+    }
+  ],
+  "routes": [
+    {
+      "id": "route-1",
+      "purpose": "Walk right along the iron balcony past the two shuttered windows and step out onto the round corner lookout, to its front rail. This is the nearest standpoint to the right pavement: the kiosk and the first plane tree stand straight ahead, the pedestrians and the nearest carriage below, and the right façade row is seen from 9 m further right than in the painting.",
+      "target": "kiosk",
+      "start_xz": [
+        0,
+        0
+      ],
+      "end_region": {
+        "centre": [
+          9.1,
+          -2.3
+        ],
+        "radius": 0.6
+      },
+      "steps": [
+        {
+          "walk_to": [
+            4.0,
+            0.0
+          ]
+        },
+        {
+          "walk_to": [
+            7.9,
+            0.0
+          ]
+        },
+        {
+          "walk_to": [
+            8.7,
+            -1.3
+          ]
+        },
+        {
+          "walk_to": [
+            9.1,
+            -2.3
+          ]
+        },
+        {
+          "face_toward": [
+            9.7,
+            -9.0,
+            -36.0
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "route-1-view"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "route-2",
+      "purpose": "Turn round, go in through the open French doors, cross the salon past the table to the gallery beside the mantel, and go down the timber stair to the landing 1.53 m below. From there look back out through the landing casement: the lamp standard, the nearest carriage and the left plane tree framed by the window, from 3.5 m left of and 1.5 m below the painter's eye.",
+      "target": "centre-lamp",
+      "start_xz": [
+        0,
+        0
+      ],
+      "end_region": {
+        "centre": [
+          -3.5,
+          2.1
+        ],
+        "radius": 0.6
+      },
+      "steps": [
+        {
+          "walk_to": [
+            0.0,
+            1.95
+          ]
+        },
+        {
+          "walk_to": [
+            -0.6,
+            4.2
+          ]
+        },
+        {
+          "walk_to": [
+            -1.55,
+            5.65
+          ]
+        },
+        {
+          "walk_to": [
+            -3.5,
+            5.7
+          ]
+        },
+        {
+          "walk_to": [
+            -3.5,
+            2.1
+          ]
+        },
+        {
+          "face_toward": [
+            -3.5,
+            -5.2,
+            -27.0
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "route-2-view"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    }
+  ],
+  "mobile": {
+    "viewport": [
+      390,
+      844
+    ],
+    "device_scale_factor": 3,
+    "screenshot_scale": "device",
+    "joystick_vector": [
+      0.85,
+      0.0
+    ],
+    "joystick_ms": 862,
+    "drag_px": [
+      -140,
+      0
+    ],
+    "drag_ms": 700,
+    "together_vector": [
+      0.769,
+      -0.362
+    ],
+    "together_ms": 705
+  }
+}

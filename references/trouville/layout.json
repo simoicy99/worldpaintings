@@ -1,0 +1,50 @@
+{
+  "title": "On the Beach at Trouville: as-built plan",
+  "bounds": [-16, -33, 19, 17],
+  "painter": [0, 0],
+  "key": "Metres. +X right, -Z ahead toward the sea. Painter seated at the origin, eye 1.08 m, 31 degree vertical field, pitch +6.55 degrees. Walk limit 27 m, closed by the water line beyond the bathing machine and by the dune bank behind (open only on the stair and landing).",
+  "features": [
+    { "id": "hut", "label": "Bathing machine: hollow cabin turned 36 degrees, four spoked wheels, open sea door with steps", "at": [3.5, -21.1], "radius": 1.5 },
+    { "id": "horse", "label": "Harnessed horse, sculpted in the round, with rider; shafts back to the cabin", "at": [0.8, -17.5], "radius": 1.2 },
+    { "id": "man", "label": "Man in dark coat with cane", "at": [-1.7, -10.2], "radius": 0.35 },
+    { "id": "umbrella", "label": "Woman in crinoline under the tilted parasol", "at": [-2.7, -11.8], "radius": 0.7 },
+    { "id": "dog", "label": "Black dog", "at": [-0.7, -11.2], "radius": 0.3 },
+    { "id": "crowd-front", "label": "Seated visitors, front row", "at": [-5.5, -13.9], "radius": 1.6 },
+    { "id": "white-dress", "label": "Woman in white with grey parasol", "at": [-4.1, -14.8], "radius": 0.6 },
+    { "id": "crowd-back", "label": "Seated visitors, back row, with seven modelled sitters behind", "at": [-6.6, -17.4], "radius": 2.4 },
+    { "id": "flag", "label": "Flag mast with notice board, 7.8 m", "at": [-7.4, -24], "radius": 0.15 },
+    { "id": "tent", "label": "Beach tent (beyond the walk limit)", "at": [-11.9, -31.4], "radius": 2.2 },
+    { "id": "fisherman", "label": "Fisherman in red at the wash", "at": [5.1, -17.3], "radius": 0.3 },
+    { "id": "girl", "label": "Girl in blue behind the cabin", "at": [5.2, -21.3], "radius": 0.3 },
+    { "id": "straw-chair", "label": "Overturned straw chair", "at": [-3.75, -10.4], "radius": 0.6 },
+    { "id": "bucket", "label": "Blue bucket", "at": [-2.2, -9.0], "radius": 0.15 },
+    { "id": "red-cloth", "label": "Red cloth on the sand (can be stepped over)", "at": [0.3, -9.7], "radius": 0.65 },
+    { "id": "awning", "label": "Striped awning with three seated visitors", "at": [-12.5, -6.5], "radius": 2.4 },
+    { "id": "second-machine", "label": "Waiting bathing machine on dry sand", "at": [17.7, -2.6], "radius": 1.5 },
+    { "id": "groyne", "label": "Timber groyne, seven posts from dry sand at (10.6, -8.5) into the water at (13.4, -20.5)", "at": [12, -14.5], "radius": 0.3 },
+    { "id": "tide-line", "label": "Tide line: z = -17.8 + 0.7 x across the frame (14 m out at the right, 21 m at the left), levelling to z = -10.5 along the strand to the right; wet band 4 m landward, breakers and sea beyond", "at": [6, -13.6], "radius": 0.4 },
+    { "id": "duckboards", "label": "Duckboard walk from the stool to the stair foot", "at": [1.7, 4.6], "radius": 0.6 },
+    { "id": "dune-stair", "label": "Timber stair, ten treads, 1.5 m wide, rising 1.9 m from z 8.2 to 12.8", "at": [3, 10.5], "radius": 0.8 },
+    { "id": "dune-landing", "label": "Railed landing with bench, 5 m by 2.7 m at 1.9 m", "at": [3, 14.1], "radius": 2.5 },
+    { "id": "beach-chairs", "label": "Two beach chairs and a planted parasol at the dune foot", "at": [-2.6, 6.3], "radius": 1.3 },
+    { "id": "beach-chair-east", "label": "Single beach chair", "at": [6.4, 6.1], "radius": 0.3 }
+  ],
+  "routes": [
+    {
+      "id": "route-1",
+      "purpose": "Walk down the dry sand past the red cloth to stand beside the black dog and the couple, then look across the wet strand at the harnessed horse and the bathing machine a few metres on.",
+      "waypoints": [[1.0, -3.4], [1.6, -6.6], [1.9, -9.6], [0.5, -12.3]],
+      "lookAt": [1.8, 1.4, -18.5],
+      "target": "horse"
+    },
+    {
+      "id": "route-2",
+      "purpose": "Turn inland along the duckboards, climb the timber stair up the dune bank and stand on the landing 1.9 m above the beach, looking back over the whole strand to the bathing machine, the crowd and the sea.",
+      "waypoints": [[0.9, 2.6], [2.6, 7.2], [3, 8.4], [3, 12.9], [3, 13.9]],
+      "lookAt": [1.5, 1.2, -17],
+      "target": "hut"
+    }
+  ],
+  "sky_mode": "outdoor",
+  "map_note": "Route 1 is 12.9 m and stays on level sand; the cloth at (0.3, -9.7) is passed on its right. Route 2 is 14.4 m on plan; the stair corridor is 1.2 m wide between handrails at x = 3 and the landing is walkable for x 0.8 to 5.2, z 12.7 to 15.2. Both routes were sampled every 5 cm against the built collision and are clear. Walking continues through the shallow wash round the bathing machine and stops along z = -(26.5 - 0.4 x). Beyond the painter's frame the tide line, wet band and sea are a modelled surface carrying the painting's own sea strip; inside the frame they are the original paint on the ground."
+}

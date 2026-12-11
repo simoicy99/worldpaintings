@@ -1,0 +1,177 @@
+{
+  "_generated_by": "tools/atelier_plan.py",
+  "_about": "Generated from references/grande-jatte/layout.json. Routes use walk_to and face_toward: closed-loop real keyboard and pointer input, never a teleport. Run with --size native for the painting's own pixel size. Mobile pad vectors are aimed at the artist-marked first waypoint and are unverified until the capture run reads the camera. ",
+  "world": "grande-jatte",
+  "original": "public/art/grande-jatte/original.jpg",
+  "anchors": "references/grande-jatte/anchors.json",
+  "sky_mode": "outdoor",
+  "comparison_title": "A Sunday on La Grande Jatte",
+  "settle_ms": 700,
+  "limits": {
+    "max_route_seconds": 40,
+    "max_walk_video_seconds": 80,
+    "max_mobile_video_seconds": 40,
+    "obstruction_ratio": 0.35
+  },
+  "directions": [
+    {
+      "view": "front",
+      "yaw_offset": 0,
+      "pitch": "start"
+    },
+    {
+      "view": "left",
+      "yaw_offset": 90,
+      "pitch": "start"
+    },
+    {
+      "view": "right",
+      "yaw_offset": -90,
+      "pitch": "start"
+    },
+    {
+      "view": "back",
+      "yaw_offset": 180,
+      "pitch": "start"
+    },
+    {
+      "view": "up",
+      "yaw_offset": 0,
+      "pitch": 62
+    },
+    {
+      "view": "zenith",
+      "yaw_offset": 0,
+      "pitch": 84
+    }
+  ],
+  "routes": [
+    {
+      "id": "route-1-central-tree",
+      "purpose": "Step right around the near couple's bustle and walk up the open lawn between the seated pair and the right-hand trio so the parasols, the promenader and the bank figures slide past one another; stop 4.3 m short of the central tree, a little to its left, and look up the lawn past it: the leaning trunk, its fork and long bough stand right of centre under their own boughs and leaves, the cadets, the lawn sitters and the couple with the baby are spread around it, and the Seine with the far quay runs down the left (about 11 m).",
+      "target": "central-tree",
+      "start_xz": [
+        0,
+        0
+      ],
+      "end_region": {
+        "centre": [
+          1.9,
+          -8.6
+        ],
+        "radius": 0.6
+      },
+      "steps": [
+        {
+          "walk_to": [
+            2.5,
+            -1.6
+          ]
+        },
+        {
+          "walk_to": [
+            2.5,
+            -6.5
+          ]
+        },
+        {
+          "walk_to": [
+            1.9,
+            -8.6
+          ]
+        },
+        {
+          "face_toward": [
+            0.2,
+            2.5,
+            -17.0
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "route-1-central-tree-view"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "route-2-jetty",
+      "purpose": "Turn away from the canvas, pass under the bank tree behind and left of the painter and walk out along the plank jetty over the Seine; from its river end look back across the water at the whole company on the bank, the angler nearest, with the allée and promenade trees behind (about 7 m, out over the water).",
+      "target": "jetty",
+      "start_xz": [
+        0,
+        0
+      ],
+      "end_region": {
+        "centre": [
+          -5.2,
+          3.1
+        ],
+        "radius": 0.6
+      },
+      "steps": [
+        {
+          "walk_to": [
+            -1.2,
+            2.0
+          ]
+        },
+        {
+          "walk_to": [
+            -2.4,
+            3.1
+          ]
+        },
+        {
+          "walk_to": [
+            -5.2,
+            3.1
+          ]
+        },
+        {
+          "face_toward": [
+            0.3,
+            1.0,
+            -5.5
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "route-2-jetty-view"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    }
+  ],
+  "mobile": {
+    "viewport": [
+      390,
+      844
+    ],
+    "device_scale_factor": 3,
+    "screenshot_scale": "device",
+    "joystick_vector": [
+      0.716,
+      -0.458
+    ],
+    "joystick_ms": 640,
+    "drag_px": [
+      -140,
+      0
+    ],
+    "drag_ms": 700,
+    "together_vector": [
+      0.453,
+      -0.719
+    ],
+    "together_ms": 523
+  }
+}
