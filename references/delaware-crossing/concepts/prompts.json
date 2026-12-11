@@ -1,0 +1,28 @@
+[
+  {
+    "direction": "left-90",
+    "references": [
+      "museum source"
+    ],
+    "prompt": "Make ONE standalone 1680:982 aspect-ratio, edge-to-edge painted directional concept in the exact material and handling of the source for the walkable world of Emanuel Leutze, Washington Crossing the Delaware. The original material is Oil on canvas. The first reference is the museum painting from the fixed front viewpoint. Cold low sunlight splits the river haze, a long crowded dark hull occupies the foreground against blue grey water, rafts, rough ice and a low shore. The requested view is a rotation in place, left 90 degrees, at the original painter's eye height. View down the floe field with creased ice, a low bank of reeds and a second distant boat. The front vessel continues just to the right edge. Carry the painting's particular brush handling, muted or saturated palette, period, weather and time of day continuously across the turn. Use the supplied previous directions if present as constraints on the same single physical place. All dominant landmarks must remain in their physical positions. Depict distinct foreground, middle and distance with natural light and material. Produce a single, full, untitled image, no frame, no text, no collage, and no modern objects. This is an imagined counter-view, not a copy of the frontal composition."
+  },
+  {
+    "direction": "right-90",
+    "references": [
+      "museum source",
+      "left-90"
+    ],
+    "prompt": "Make ONE standalone 1680:982 aspect-ratio, edge-to-edge painted directional concept in the exact material and handling of the source for the walkable world of Emanuel Leutze, Washington Crossing the Delaware. The original material is Oil on canvas. The first reference is the museum painting from the fixed front viewpoint. Cold low sunlight splits the river haze, a long crowded dark hull occupies the foreground against blue grey water, rafts, rough ice and a low shore. The requested view is a rotation in place, right 90 degrees, at the original painter's eye height. Look toward the leading ice and starboard end of the procession, slush and reflected sunrise against the bank. Carry the painting's particular brush handling, muted or saturated palette, period, weather and time of day continuously across the turn. Use the supplied previous directions if present as constraints on the same single physical place. All dominant landmarks must remain in their physical positions. Depict distinct foreground, middle and distance with natural light and material. Produce a single, full, untitled image, no frame, no text, no collage, and no modern objects. This is an imagined counter-view, not a copy of the frontal composition."
+  },
+  {
+    "direction": "back-180",
+    "references": [
+      "ice and river sky crop",
+      "museum original",
+      "left turn",
+      "right turn"
+    ],
+    "prompt": "An EMPTY winter river at dawn, painted edge-to-edge as a mid-19th-century American history landscape in the silver, sage and warm-ivory palette of Emanuel Leutze. We are at the painter’s position but have TURNED OUR BACK TO THE FAMOUS BOAT. Nothing from its passengers, flag or oars is visible. Face the opposite riverbank underneath cold pink-grey clouds, turning 180 degrees away from the event. A shallow opening between luminous ice slabs leads toward tangled bare willow and pale grasses at the muddy shore. A small empty mooring stake with a length of rope is the only human trace. Do not paint people, soldiers, boats, flags, paddles, a bright sun disc or human-like silhouettes. First reference is the palette/handling crop, additional views describe materials and the scale of the ice only. A convincing open winter landscape, complete oil painting, no text or border.",
+    "previous_prompt": "Make ONE standalone 1680:982 aspect-ratio, edge-to-edge painted directional concept in the exact material and handling of the source for the walkable world of Emanuel Leutze, Washington Crossing the Delaware. The original material is Oil on canvas. The first reference is the museum painting from the fixed front viewpoint. Cold low sunlight splits the river haze, a long crowded dark hull occupies the foreground against blue grey water, rafts, rough ice and a low shore. The requested view is a rotation in place, back 180 degrees, at the original painter's eye height. In the wake of the crossing, broad broken ice, dark open lanes of water and a winter bank recede. Local footing should be legible as hull decking or thick ice. Carry the painting's particular brush handling, muted or saturated palette, period, weather and time of day continuously across the turn. Use the supplied previous directions if present as constraints on the same single physical place. All dominant landmarks must remain in their physical positions. Depict distinct foreground, middle and distance with natural light and material. Produce a single, full, untitled image, no frame, no text, no collage, and no modern objects. This is an imagined counter-view, not a copy of the frontal composition."
+  }
+]

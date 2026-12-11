@@ -1,0 +1,26 @@
+[
+  {
+    "direction": "left-90",
+    "references": [
+      "museum source"
+    ],
+    "prompt": "Make ONE standalone 1680:1233 aspect-ratio, edge-to-edge painted directional concept in the exact material and handling of the source for the walkable world of Pieter Bruegel the Elder, The Harvesters. The original material is Oil on oak. The first reference is the museum painting from the fixed front viewpoint. High summer in a yellow field with a dark pear tree and a meal in its shade. Sloping stubble meets the deeper green Flemish countryside. The requested view is a rotation in place, left 90 degrees, at the original painter's eye height. Turn into the standing wheat and the strip just cut. Shocks cast short shadows. Distant hills descend toward water. Carry the painting's particular brush handling, muted or saturated palette, period, weather and time of day continuously across the turn. Use the supplied previous directions if present as constraints on the same single physical place. All dominant landmarks must remain in their physical positions. Depict distinct foreground, middle and distance with natural light and material. Produce a single, full, untitled image, no frame, no text, no collage, and no modern objects. This is an imagined counter-view, not a copy of the frontal composition."
+  },
+  {
+    "direction": "right-90",
+    "references": [
+      "museum source",
+      "left-90"
+    ],
+    "prompt": "Make ONE standalone 1680:1233 aspect-ratio, edge-to-edge painted directional concept in the exact material and handling of the source for the walkable world of Pieter Bruegel the Elder, The Harvesters. The original material is Oil on oak. The first reference is the museum painting from the fixed front viewpoint. High summer in a yellow field with a dark pear tree and a meal in its shade. Sloping stubble meets the deeper green Flemish countryside. The requested view is a rotation in place, right 90 degrees, at the original painter's eye height. Stand in the shade looking along the pear roots, ochre sheaves and a pale diagonal track leading past the orchard. Carry the painting's particular brush handling, muted or saturated palette, period, weather and time of day continuously across the turn. Use the supplied previous directions if present as constraints on the same single physical place. All dominant landmarks must remain in their physical positions. Depict distinct foreground, middle and distance with natural light and material. Produce a single, full, untitled image, no frame, no text, no collage, and no modern objects. This is an imagined counter-view, not a copy of the frontal composition."
+  },
+  {
+    "direction": "back-180",
+    "references": [
+      "museum source",
+      "left-90",
+      "right-90"
+    ],
+    "prompt": "Make ONE standalone 1680:1233 aspect-ratio, edge-to-edge painted directional concept in the exact material and handling of the source for the walkable world of Pieter Bruegel the Elder, The Harvesters. The original material is Oil on oak. The first reference is the museum painting from the fixed front viewpoint. High summer in a yellow field with a dark pear tree and a meal in its shade. Sloping stubble meets the deeper green Flemish countryside. The requested view is a rotation in place, back 180 degrees, at the original painter's eye height. Look uphill across cut stubble to a low hedgerow, baskets and a narrow farm lane. Keep the broad noon daylight. Carry the painting's particular brush handling, muted or saturated palette, period, weather and time of day continuously across the turn. Use the supplied previous directions if present as constraints on the same single physical place. All dominant landmarks must remain in their physical positions. Depict distinct foreground, middle and distance with natural light and material. Produce a single, full, untitled image, no frame, no text, no collage, and no modern objects. This is an imagined counter-view, not a copy of the frontal composition."
+  }
+]
