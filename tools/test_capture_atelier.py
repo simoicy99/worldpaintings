@@ -139,6 +139,41 @@ class Atelier(unittest.TestCase):
         bad(lambda l: l['routes'][0].update(waypoints=[[0, 0], [-2, -3], [-4, -6], [-2, -3], [-5.5, -10.5]]), 'repeats')
         bad(lambda l: l['routes'][0].update(waypoints=[[0, 0]] + [[-i, -i * 2 - 1] for i in range(1, 8)]), 'travelled')
 
+    def test_chart_title_has_no_dash_and_one_as_built(self):
+        self.assertEqual(atl.chart_title('The Dance Class \u2014 rehearsal hall, as built'), 'The Dance Class: rehearsal hall')
+        self.assertEqual(atl.chart_title('On the Beach: as-built plan'), 'On the Beach')
+        self.assertEqual(atl.chart_title('A \u2013 B: C \u2014 D'), 'A, B: C, D')
+        self.assertNotIn('\u2014', atl.overhead_text('demo', {**LAYOUT, 'title': 'X \u2014 Y, as-built'}).splitlines()[0])
+
+    def test_sparse_keeps_names_and_dense_uses_pins_without_overlaps(self):
+        root = make_root(LAYOUT)
+        self.assertEqual(atl.process('demo', root, False, False)['mode'], 'names')
+        dense = copy.deepcopy(LAYOUT)
+        # twenty crowded features, two of them nearly coincident, with very long descriptions
+        dense['features'] = [{'id': 'thing-%d' % i, 'label': 'A very long descriptive feature name number %d with detail' % i,
+                              'at': [-3 + (i % 5) * 0.6, -8 + (i // 5) * 0.6], 'radius': 0.25} for i in range(20)]
+        dense['features'][1]['at'] = list(dense['features'][0]['at'])
+        dense['features'][1]['at'][0] += 0.05
+        dense['features'].append({'id': 'old-oak', 'label': 'Old oak', 'at': [-6, -12], 'radius': 1.2})
+        dense['features'].append({'id': 'mill', 'label': 'Mill house', 'at': [7, -14]})
+        root = make_root(dense)
+        res = atl.process('demo', root, False, False)
+        self.assertEqual(res['mode'], 'pins')
+        self.assertEqual(res['unplaced_labels'], [])
+        text = (root / 'references' / 'demo' / 'overhead.txt').read_text()
+        self.assertIn('21. old-oak', text)
+        self.assertIn('Route 1 (west-path)', text)
+
+    def test_real_layouts_have_no_unplaced_labels(self):
+        for world in ('dance-class', 'trouville'):
+            path = atl.ROOT / 'references' / world / 'layout.json'
+            if not path.exists():
+                continue
+            root = Path(tempfile.mkdtemp(prefix='atelier-real-'))
+            out = root / 'o.png'
+            layout = json.loads(path.read_text())
+            self.assertEqual(atl.draw_overhead(world, layout, out)['unplaced_labels'], [], world)
+
     def test_source_anchor_mismatch(self):
         problems = []
         atl.check_source('demo', {'title': 't', 'museum': 'm', 'accession': 'a', 'size': [100, 50]},

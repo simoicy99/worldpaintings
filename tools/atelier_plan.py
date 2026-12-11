@@ -35,6 +35,7 @@ TOUCH_DEG_PER_PX = 180 / 500  # src/controls.ts TOUCH_LOOK_RADIANS_PER_PX
 DRAG_PX = -140
 END_RADIUS_M = 0.6  # walk_to tolerance is 0.2 m; the region also forgives one correction
 ROUTE_WARN_M, ROUTE_MAX_M = 15.0, 25.0
+PIN_THRESHOLD = 9  # more features than this are drawn as numbered pins with a key
 PALETTE = [(213, 94, 0), (0, 114, 178), (0, 158, 115), (204, 121, 167), (230, 159, 0), (86, 120, 40)]
 INK, MUTED, GRID, PAPER = (30, 30, 30), (110, 110, 110), (222, 222, 222), (252, 251, 248)
 
@@ -426,50 +427,118 @@ def clip_to_rect(a, b, rect):
     return (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)
 
 
-def draw_overhead(world, layout, out_png):
+def chart_title(title):
+    """Title for the sheet: no em or en dash, and no trailing 'as-built' (the sheet says it once itself)."""
+    t = re.sub(r'\s*[—–]\s*', ': ' if ':' not in title else ', ', title, count=1)
+    t = re.sub(r'\s*[—–]\s*', ', ', t)
+    t = re.sub(r'[,:\s-]*as[- ]built( plan)?\s*$', '', t, flags=re.I).strip(' ,:-')
+    return t or title
+
+
+def feature_name(f):
+    """Short visual name for a sparse map: the label when brief, else the id."""
+    return f['label'] if len(f['label']) <= 22 else f['id']
+
+
+def box_label(d, placer, text, font, anchor, border, name, rings=(14, 34, 60, 92, 130, 180)):
+    """Boxed tag near anchor with a leader line when it had to move away; never overlaps what is placed."""
+    w = d.textlength(text, font=font) + 12
+    h = (font.size if hasattr(font, 'size') else 14) + 10
+    x, y = anchor
+    cands = []
+    for ring in rings:
+        cands += [(x + ring, y - h / 2), (x - ring - w, y - h / 2), (x - w / 2, y - ring - h), (x - w / 2, y + ring),
+                  (x + ring, y - ring - h), (x - ring - w, y - ring - h), (x + ring, y + ring), (x - ring - w, y + ring)]
+    pick = next(((cx, cy, ring) for (cx, cy), ring in zip(cands, [r for r in rings for _ in range(8)])
+                 if placer.free((cx - 1, cy - 1, cx + w + 1, cy + h + 1))), None)
+    if pick is None:
+        placer.misses.append(name)
+        pick = (*cands[0], rings[0])
+    cx, cy, ring = pick
+    if ring > rings[0] + 20:
+        ex = min(max(x, cx), cx + w)
+        ey = min(max(y, cy), cy + h)
+        d.line([(ex, ey), (x, y)], fill=border, width=2)
+    d.rectangle([cx, cy, cx + w, cy + h], fill=(255, 255, 255), outline=border, width=2)
+    d.text((cx + 6, cy + 4), text, font=font, fill=INK)
+    placer.add((cx - 1, cy - 1, cx + w + 1, cy + h + 1))
+
+
+def pin(d, centre, number, font, fill=(60, 60, 60)):
+    t = str(number)
+    w = max(24, d.textlength(t, font=font) + 12)
+    r = (centre[0] - w / 2, centre[1] - 11, centre[0] + w / 2, centre[1] + 11)
+    d.rounded_rectangle(r, radius=6, fill=fill, outline=(255, 255, 255), width=2)
+    d.text((centre[0] - d.textlength(t, font=font) / 2, centre[1] - (font.size if hasattr(font, 'size') else 14) / 2 - 1),
+           t, font=font, fill=(255, 255, 255))
+    return r
+
+
+def draw_overhead(world, layout, out_png, pins=None):
+    """Sparse layouts keep natural name labels. Dense ones (or any whose labels would not fit) switch to numbered
+    pins with the key below the map. Returns {'size', 'mode', 'unplaced_labels'}."""
     layout = normalized(layout)
+    if pins is None:
+        pins = len(layout['features']) > PIN_THRESHOLD
+    res = _render(world, layout, out_png, pins)
+    if not pins and res['unplaced_labels']:
+        res = _render(world, layout, out_png, True)
+    return res
+
+
+def _render(world, layout, out_png, pins):
     from PIL import Image, ImageDraw
     minx, minz, maxx, maxz = layout['bounds']
     w_m, h_m = maxx - minx, maxz - minz
-    margin_l, margin_t, margin_b, plot_max_w, plot_max_h = 120, 130, 110, 1150, 1000
+    margin_l, margin_t, margin_b, plot_max_w, plot_max_h = 120, 130, 90, 1150, 1000
     scale = min(plot_max_w / w_m, plot_max_h / h_m)
     pw, ph = w_m * scale, h_m * scale
     legend_w = 560
     W = int(margin_l + pw + 50 + legend_w + 40)
     f_title, f_head, f_body, f_small = load_font(34, True), load_font(22, True), load_font(19), load_font(16)
+    f_pin, f_tag = load_font(14, True), load_font(17, True)
     probe = ImageDraw.Draw(Image.new('RGB', (4, 4)))
+    painter, routes, features = layout['painter'], layout['routes'], layout['features']
+    lx = margin_l + pw + 50
 
     def px(p):
         return (margin_l + (p[0] - minx) * scale, margin_t + (p[1] - minz) * scale)
 
-    # legend text is measured first so the sheet is tall enough
-    lx = margin_l + pw + 50
+    # ---- text blocks measured first so the sheet is tall enough
     blocks = []
-    painter = layout['painter']
-    routes = layout['routes']
     for i, r in enumerate(routes):
         length = route_length(painter, r['waypoints'])
-        blocks.append((PALETTE[i % len(PALETTE)], '%d  %s  (%.1f m, %d waypoints)' % (i + 1, r['id'], length, len(r['waypoints'])),
+        blocks.append((PALETTE[i % len(PALETTE)], 'Route %d: %s  (%.1f m, %d waypoints)' % (i + 1, r['id'], length, len(r['waypoints'])),
                        wrap(probe, r['purpose'] + '  Ends facing: ' + r['target'], f_small, legend_w - 20)))
     notes = [('Key', layout['key']), ('Note', layout['map_note']),
              ('Obstacles', 'No obstacle polygons are drawn. This map shows only the points and paths the artist '
                            'marked; nothing here claims the floor between them is clear.')]
-    short = lambda f: f['label'] if len(f['label']) <= 22 else f['id']  # noqa: E731
-    long_feats = [f for f in layout['features'] if short(f) != f['label']]
-    if long_feats:
-        notes.append(('Features (map shows the id)', '; '.join('%s = %s' % (f['id'], f['label']) for f in long_feats)))
-    legend_h = 330 + sum(30 + 22 * len(b[2]) for b in blocks) + sum(
+    names = {f['id']: i + 1 for i, f in enumerate(features)}
+    if not pins:
+        long_feats = [f for f in features if feature_name(f) != f['label']]
+        if long_feats:
+            notes.append(('Features (map shows the id)', '; '.join('%s = %s' % (f['id'], f['label']) for f in long_feats)))
+    legend_h = 380 + sum(30 + 22 * len(b[2]) for b in blocks) + sum(
         34 + 21 * len(wrap(probe, t, f_small, legend_w)) for _, t in notes)
-    H = int(max(margin_t + ph + margin_b, margin_t + legend_h + 40))
+    key_top = margin_t + ph + margin_b
+    key_cols, key_h, key_lines = 3, 0, []
+    if pins:
+        col_w = (W - margin_l - 40) / key_cols
+        for i, f in enumerate(features, 1):
+            key_lines.append((i, f, wrap(probe, '%s (%g, %g)' % (f['label'], f['at'][0], f['at'][1]), f_small, col_w - 62)))
+        per_col = math.ceil(len(key_lines) / key_cols)
+        col_heights = [sum(max(1, len(l[2])) * 20 + 10 for l in key_lines[c * per_col:(c + 1) * per_col])
+                       for c in range(key_cols)]
+        key_h = 50 + max(col_heights)
+    H = int(max(key_top + key_h + 30, margin_t + legend_h + 40))
     img = Image.new('RGB', (W, H), PAPER)
     d = ImageDraw.Draw(img)
-    title = re.sub(r'[:\s-]*as-built( plan)?\s*$', '', layout['title'], flags=re.I) or layout['title']
-    d.text((margin_l, 28), '%s: as-built overhead' % title, font=f_title, fill=INK)
-    d.text((margin_l, 76), 'World %s. Metres. +X right, -Z ahead (up). Bounds [%g, %g] to [%g, %g] = %.1f x %.1f m. '
-           'Sky: %s.' % (world, minx, minz, maxx, maxz, w_m, h_m, layout['sky_mode']), font=f_body, fill=MUTED)
+    d.text((margin_l, 28), chart_title(layout['title']), font=f_title, fill=INK)
+    d.text((margin_l, 76), 'As-built overhead plan of world %s. Metres. +X right, -Z ahead (up). Bounds [%g, %g] to '
+           '[%g, %g] = %.1f x %.1f m. Sky: %s.' % (world, minx, minz, maxx, maxz, w_m, h_m, layout['sky_mode']),
+           font=f_body, fill=MUTED)
     plot = (margin_l, margin_t, margin_l + pw, margin_t + ph)
     d.rectangle(plot, fill=(255, 255, 255))
-    # axes in metres (tick text is drawn last, after anything that overran the plot has been trimmed)
     ticks = []
     sx, sz = nice_step(w_m, pw), nice_step(h_m, ph, 48)
     x = math.ceil(minx / sx) * sx
@@ -486,38 +555,19 @@ def draw_overhead(world, layout, out_png):
         t = '%g' % round(z, 3)
         ticks.append(((plot[0] - 10 - d.textlength(t, font=f_small), Y - 9), t))
         z += sz
-    d.rectangle(plot, outline=INK, width=3)
     placer = Placer((plot[0] + 4, plot[1] + 4, plot[2] - 4, plot[3] - 4))
 
-    # markers reserve their space before any label is placed
-    P = px(painter)
-    placer.add((P[0] - 18, P[1] - 18, P[0] + 18, P[1] + 18))
+    # ---- footprints at true centre and radius
     feat_px = []
-    for f in layout['features']:
+    for f in features:
         c = px(f['at'])
-        rad = max(7, f.get('radius', 0) * scale)
+        rad = max(5, f.get('radius', 0) * scale)
         feat_px.append((f, c, rad))
-        placer.add((c[0] - rad, c[1] - rad, c[0] + rad, c[1] + rad))
-    for r in routes:
-        pts = [P] + [px(wp) for wp in r['waypoints']]
-        for a, b in zip(pts, pts[1:]):  # the drawn paths are space too, so no label sits on a line
-            steps = max(1, int(math.dist(a, b) / 6))
-            for k in range(steps + 1):
-                q = (a[0] + (b[0] - a[0]) * k / steps, a[1] + (b[1] - a[1]) * k / steps)
-                placer.add((q[0] - 9, q[1] - 9, q[0] + 9, q[1] + 9))
-        look = px([r['lookAt'][0], r['lookAt'][2]])
-        end = pts[-1]
-        for k in range(1, 9):
-            q = (end[0] + (look[0] - end[0]) * k / 8, end[1] + (look[1] - end[1]) * k / 8)
-            if plot[0] < q[0] < plot[2] and plot[1] < q[1] < plot[3] and math.dist(end, look) < 400:
-                placer.add((q[0] - 4, q[1] - 4, q[0] + 4, q[1] + 4))
+        d.ellipse([c[0] - rad, c[1] - rad, c[0] + rad, c[1] + rad], fill=(228, 226, 218), outline=(120, 118, 108), width=2)
+        d.ellipse([c[0] - 2.5, c[1] - 2.5, c[0] + 2.5, c[1] + 2.5], fill=(90, 88, 80))
 
-    for f, c, rad in feat_px:
-        d.ellipse([c[0] - rad, c[1] - rad, c[0] + rad, c[1] + rad], fill=(228, 226, 218),
-                  outline=(120, 118, 108), width=2)
-        d.ellipse([c[0] - 3, c[1] - 3, c[0] + 3, c[1] + 3], fill=(90, 88, 80))
-
-    # routes
+    # ---- routes
+    P = px(painter)
     for i, r in enumerate(routes):
         col = PALETTE[i % len(PALETTE)]
         pts = [P] + [px(wp) for wp in r['waypoints']]
@@ -534,38 +584,82 @@ def draw_overhead(world, layout, out_png):
         if math.dist(end, look) > 24:
             tip = clip_to_rect(end, look, plot)
             dashed(d, end, tip, col, 3)
-            arrow(d, (tip[0] - (tip[0] - end[0]) * 0.02, tip[1] - (tip[1] - end[1]) * 0.02), tip, col, 3, 12)
+            arrow(d, end, tip, col, 3, 12)
             d.ellipse([tip[0] - 5, tip[1] - 5, tip[0] + 5, tip[1] + 5], outline=col, width=3)
     for i, r in enumerate(routes):
         col = PALETTE[i % len(PALETTE)]
         for n, wp in enumerate(r['waypoints'], 1):
             c = px(wp)
-            last = n == len(r['waypoints'])
             d.ellipse([c[0] - 12, c[1] - 12, c[0] + 12, c[1] + 12], fill=col, outline=(255, 255, 255), width=2)
             t = '%d' % n
             d.text((c[0] - d.textlength(t, font=f_small) / 2, c[1] - 9), t, font=f_small, fill=(255, 255, 255))
-            if last:
+            if n == len(r['waypoints']):
                 d.rectangle([c[0] - 16, c[1] - 16, c[0] + 16, c[1] + 16], outline=col, width=3)
-
-    # painter and opening heading (start yaw 0 looks along -Z)
     d.polygon([(P[0], P[1] - 15), (P[0] - 13, P[1] + 11), (P[0] + 13, P[1] + 11)], fill=INK, outline=(255, 255, 255))
     arrow(d, (P[0], P[1] - 15), (P[0], P[1] - 62), INK, 5, 18)
 
-    # labels: features first, then painter and routes
-    for f, c, rad in feat_px:
-        placer.place(d, short(f), f_small if len(short(f)) > 14 else f_body, (c[0], c[1]), gap=int(rad) + 6, name=f['id'])
-    placer.place(d, 'Painter (%g, %g) facing -Z' % (painter[0], painter[1]), f_head, (P[0], P[1] - 40), gap=22, name='painter')
+    # ---- reserve space for what is already drawn
+    placer.add((P[0] - 18, P[1] - 66, P[0] + 18, P[1] + 18))
+    for r in routes:
+        pts = [P] + [px(wp) for wp in r['waypoints']]
+        for a, b in zip(pts, pts[1:]):
+            n = max(1, int(math.dist(a, b) / 6))
+            for k in range(n + 1):
+                q = (a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n)
+                placer.add((q[0] - 9, q[1] - 9, q[0] + 9, q[1] + 9))
+        look, end = px([r['lookAt'][0], r['lookAt'][2]]), pts[-1]
+        if math.dist(end, look) < 400:
+            for k in range(1, 9):
+                q = (end[0] + (look[0] - end[0]) * k / 8, end[1] + (look[1] - end[1]) * k / 8)
+                placer.add((q[0] - 4, q[1] - 4, q[0] + 4, q[1] + 4))
+    if not pins:
+        for f, c, rad in feat_px:
+            placer.add((c[0] - rad, c[1] - rad, c[0] + rad, c[1] + rad))
+
+    # ---- features: pins (true centre, or displaced with a leader) or natural names
+    if pins:
+        spots = []
+        for f, c, rad in feat_px:
+            w = max(24, probe.textlength(str(names[f['id']]), font=f_pin) + 12)
+            cands = [(c, 0)]
+            for ring in (22, 34, 48, 64, 84, 110, 140):
+                for k in range(16):
+                    a = 2 * math.pi * k / 16 + ring * 0.07
+                    cands.append(((c[0] + ring * math.cos(a), c[1] + ring * math.sin(a)), ring))
+            chosen = None
+            for (cx, cy), ring in cands:
+                rect = (cx - w / 2 - 2, cy - 13, cx + w / 2 + 2, cy + 13)
+                if placer.free(rect):
+                    chosen = ((cx, cy), ring, rect)
+                    break
+            if chosen is None:
+                placer.misses.append(f['id'])
+                chosen = (c, 0, (c[0] - w / 2, c[1] - 13, c[0] + w / 2, c[1] + 13))
+            spots.append(chosen)
+            placer.add(chosen[2])
+        for (f, c, rad), ((cx, cy), ring, rect) in zip(feat_px, spots):
+            if ring:
+                d.line([(cx, cy), c], fill=(60, 60, 60), width=2)
+                d.ellipse([c[0] - 4, c[1] - 4, c[0] + 4, c[1] + 4], fill=(60, 60, 60), outline=(255, 255, 255))
+            pin(d, (cx, cy), names[f['id']], f_pin)
+    else:
+        for f, c, rad in feat_px:
+            placer.place(d, feature_name(f), f_small if len(feature_name(f)) > 14 else f_body, c, gap=int(rad) + 6, name=f['id'])
+
+    # ---- painter and route tags
+    box_label(d, placer, 'Painter (%g, %g) facing -Z' % tuple(painter), f_tag, (P[0], P[1] - 40), INK, 'painter')
     for i, r in enumerate(routes):
+        col = PALETTE[i % len(PALETTE)]
         pts = [P] + [px(wp) for wp in r['waypoints']]
         a, b = pts[0], pts[1]
-        m = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
-        placer.place(d, 'R%d %s' % (i + 1, r['id']), f_head, m, gap=12, name='route %s' % r['id'])
-        end = pts[-1]
-        placer.place(d, 'R%d end: %s' % (i + 1, r['target']), f_small, end, gap=20, name='end %s' % r['id'])
+        box_label(d, placer, 'Route %d' % (i + 1), f_tag, ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), col, 'route %s' % r['id'])
+        tgt = names.get(r['target'])
+        end_text = 'Route %d end%s' % (i + 1, (', facing #%d' % tgt) if (pins and tgt) else '')
+        box_label(d, placer, end_text, f_tag, pts[-1], col, 'end %s' % r['id'])
 
-    # trim anything (a feature circle near the bounds) that ran past the plan bounds, then redraw the axes
+    # ---- trim anything that ran past the bounds, then axes
     for strip in ((0, 100, lx - 1, plot[1] - 2), (0, plot[1] - 2, plot[0] - 2, plot[3] + 2),
-                  (plot[2] + 2, plot[1] - 2, lx - 1, plot[3] + 2), (0, plot[3] + 2, lx - 1, H)):
+                  (plot[2] + 2, plot[1] - 2, lx - 1, plot[3] + 2), (0, plot[3] + 2, lx - 1, key_top - 4)):
         d.rectangle(strip, fill=PAPER)
     d.rectangle(plot, outline=INK, width=3)
     for pos, t in ticks:
@@ -573,7 +667,21 @@ def draw_overhead(world, layout, out_png):
     d.text((plot[0] + pw / 2 - 150, plot[3] + 36), 'X (metres, +right)', font=f_body, fill=INK)
     d.text((14, plot[1] - 34), 'Z (metres, -Z is ahead, up)', font=f_body, fill=INK)
 
-    # legend
+    # ---- numbered key below the map
+    if pins:
+        d.text((margin_l, key_top), 'Feature key (pin numbers on the map; a leader line runs to the true centre)',
+               font=f_head, fill=INK)
+        for c in range(key_cols):
+            yy = key_top + 42
+            for num, f, lines in key_lines[c * per_col:(c + 1) * per_col]:
+                xx = margin_l + c * col_w
+                pin(d, (xx + 16, yy + 10), num, f_pin)
+                for line in lines:
+                    d.text((xx + 40, yy), line, font=f_small, fill=INK)
+                    yy += 20
+                yy += 10
+
+    # ---- legend
     y = margin_t
     d.text((lx, y), 'Legend', font=f_head, fill=INK)
     y += 38
@@ -584,14 +692,18 @@ def draw_overhead(world, layout, out_png):
     d.text((lx + 40, y + 2), 'Opening heading: yaw 0, looks along -Z', font=f_body, fill=INK)
     y += 40
     d.ellipse([lx, y, lx + 24, y + 24], fill=(228, 226, 218), outline=(120, 118, 108), width=2)
-    d.text((lx + 40, y + 2), 'Named feature (circle = marked radius, else point)', font=f_body, fill=INK)
+    d.text((lx + 40, y + 2), 'Feature footprint: true centre and marked radius', font=f_body, fill=INK)
     y += 38
+    if pins:
+        pin(d, (lx + 14, y + 12), 7, f_pin)
+        d.text((lx + 40, y + 2), 'Numbered feature pin (key below the map)', font=f_body, fill=INK)
+        y += 38
     d.line([(lx, y + 12), (lx + 30, y + 12)], fill=PALETTE[0], width=5)
     d.ellipse([lx + 33, y, lx + 57, y + 24], fill=PALETTE[0])
-    d.text((lx + 70, y + 2), 'Route and waypoints, numbered in order', font=f_body, fill=INK)
+    d.text((lx + 70, y + 2), 'Route, waypoints numbered in order', font=f_body, fill=INK)
     y += 38
     dashed(d, (lx, y + 12), (lx + 52, y + 12), PALETTE[0], 3)
-    d.text((lx + 70, y + 2), 'Final view direction to lookAt (x marks target)', font=f_body, fill=INK)
+    d.text((lx + 70, y + 2), 'Final view direction (ring = lookAt)', font=f_body, fill=INK)
     y += 38
     d.rectangle([lx, y, lx + 26, y + 20], outline=INK, width=3)
     d.text((lx + 40, y), 'Plan bounds; boxed waypoint = route end', font=f_body, fill=INK)
@@ -615,28 +727,29 @@ def draw_overhead(world, layout, out_png):
             y += 21
         y += 8
     img.save(out_png, 'PNG')
-    return {'size': [W, H], 'unplaced_labels': placer.misses}
+    return {'size': [W, H], 'mode': 'pins' if pins else 'names', 'unplaced_labels': placer.misses}
 
 
 def overhead_text(world, layout):
     layout = normalized(layout)
     painter = layout['painter']
     minx, minz, maxx, maxz = layout['bounds']
-    out = ['%s  /  AS-BUILT OVERHEAD' % layout['title'].upper(),
+    out = ['%s  /  AS-BUILT OVERHEAD' % chart_title(layout['title']).upper(),
            'Generated by %s from references/%s/layout.json; overhead.png is drawn from the same numbers.' % (MARK, world),
            'Metres. +X right, -Z forward (up on the sheet). Bounds [%g, %g] to [%g, %g] (%.1f x %.1f m). Sky: %s.' % (
                minx, minz, maxx, maxz, maxx - minx, maxz - minz, layout['sky_mode']),
            'Painter (%g, %g), opening heading yaw 0 = along -Z.' % tuple(painter),
            'No obstacle polygons were supplied: only artist-marked points and paths are shown or asserted.',
            '', 'KEY: ' + layout['key'], 'NOTE: ' + layout['map_note'], '', 'FEATURES']
-    for f in layout['features']:
+    out.append('  (numbers are the pins on overhead.png when it uses them)')
+    for n, f in enumerate(layout['features'], 1):
         r = f.get('radius')
-        out.append('  %-22s %-36s (%g, %g)%s' % (f['id'], f['label'], f['at'][0], f['at'][1],
-                                                  '  radius %g m' % r if r else ''))
+        out.append('  %2d. %-22s (%g, %g)%s  %s' % (n, f['id'], f['at'][0], f['at'][1],
+                                                  ', radius %g m' % r if r else '', f['label']))
     out += ['', 'ROUTES (waypoints are walked in order; then the view turns to lookAt)']
     for i, r in enumerate(layout['routes'], 1):
         pts = [painter] + r['waypoints']
-        out.append('  %d. %s: %.1f m, %d waypoints, ends facing %s' % (
+        out.append('  Route %d (%s): %.1f m, %d waypoints, ends facing %s' % (
             i, r['id'], route_length(painter, r['waypoints']), len(r['waypoints']), r['target']))
         out.append('     %s' % r['purpose'])
         out.append('     start (%g, %g)' % tuple(painter) + ''.join(
@@ -729,7 +842,7 @@ def main(argv=None):
         if args.check:
             print('%s: layout, source and anchors are valid' % world)
         else:
-            print('%s: wrote %s, %s, %s' % (world, res['plan'], res['overhead'], res['text']))
+            print('%s: wrote %s, %s, %s (%s labels)' % (world, res['plan'], res['overhead'], res['text'], res['mode']))
             if res['unplaced_labels']:
                 print('%s: warning: labels without a free spot: %s' % (world, ', '.join(res['unplaced_labels'])),
                       file=sys.stderr)
