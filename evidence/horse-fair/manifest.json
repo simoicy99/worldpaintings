@@ -1,0 +1,223 @@
+{
+  "worlds": [
+    {
+      "id": "horse-fair",
+      "revision": "740d7fba8d80d0e573c0d974d620ceef5477945c",
+      "status": "passed",
+      "sky_mode": "outdoor",
+      "issues": [],
+      "plan": {
+        "left": "Follow the dusty avenue to its open left end where riders recede, low city silhouettes and loose spectators along the verge.",
+        "right": "Look along the tangle of harness, a handler and the tree-lined sale ground beyond the white horses.",
+        "back": "Reverse side of the horse market, rutted carriage lane, low paddock rails and spectators behind a stand of plane trees.",
+        "front": "The huge horizontal procession moves along an ochre avenue, horses crossing and rearing below a high tree line. Build distinct overlapping horse bodies at several depths.",
+        "up": "Close the view overhead as recorded for sky_mode 'outdoor' in the capture plan."
+      },
+      "hero_features": [
+        {
+          "feature": "Rearing horses",
+          "source_basis": "A white mane cuts a bright curve in front of the dark, higher head.",
+          "implementation": "The forward walk puts the nostril and mane at eye level, in front of a separate dark neck and rider.",
+          "passed": true
+        },
+        {
+          "feature": "Handlers and spectators",
+          "source_basis": "Small dark hats and light shirts punctuate the animals along the avenue.",
+          "implementation": "Figures stand beside the horse bodies and occupy a separate raised strip beyond the wooden rail.",
+          "passed": true
+        },
+        {
+          "feature": "Market road",
+          "source_basis": "The broad tan road leaves room for heavy animals to turn below an avenue of trees.",
+          "implementation": "The two paths use the open dirt beside the herd and the flight of treads climbing to the higher bank.",
+          "passed": true
+        }
+      ],
+      "captures": [
+        {
+          "view": "front",
+          "file": "capture/dir-front.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 0.461,
+          "viewport": [
+            1100,
+            528
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The rearing white horse interrupts the darker ranks just left of centre. At right the pale rump of a second horse catches the light against the trees."
+        },
+        {
+          "view": "left",
+          "file": "capture/dir-left.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 90,
+          "pitch": 0.461,
+          "viewport": [
+            1100,
+            528
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Along the verge, hats and shoulders of the spectators stand out against the pale sky and the broad avenue continues past them."
+        },
+        {
+          "view": "right",
+          "file": "capture/dir-right.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": -90,
+          "pitch": 0.461,
+          "viewport": [
+            1100,
+            528
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Timber stairs cut through the raised verge to a fence and spectators at the top. The trees and open paddock are visible between the rails."
+        },
+        {
+          "view": "back",
+          "file": "capture/dir-back.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 180,
+          "pitch": 0.461,
+          "viewport": [
+            1100,
+            528
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The long dirt lane continues beyond the horses and handlers. The farther group is smaller and the nearest hooves cast visible shadows across the road."
+        },
+        {
+          "view": "up",
+          "file": "capture/dir-up.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 62,
+          "viewport": [
+            1100,
+            528
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Soft irregular patches of grey cloud fill the upper view, with leaves entering a corner."
+        },
+        {
+          "view": "zenith",
+          "file": "capture/dir-zenith.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 84,
+          "viewport": [
+            1100,
+            528
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Overhead the sky is a muted mass of grey with a small dark leaf edge on the right."
+        }
+      ],
+      "routes": [
+        {
+          "purpose": "Walk straight into the procession through the gap between the chestnut and the white Percheron, which slide past on either side, and stop under the rearing white horse to look up at its head, flying mane and raised forelegs with the black horse rearing behind.",
+          "input": "Real input from horse-fair.json: R reset, then walk to (-0.1, -3) by W holds and stage-drag turns; walk to (-0.25, -6) by W holds and stage-drag turns; walk to (-0.25, -7.9) by W holds and stage-drag turns; face (-0.25, 2.05, -9.9) by mouse drag; stop 500 ms; snapshot route-1-view; stop 300 ms",
+          "start": [
+            0,
+            1.6,
+            0
+          ],
+          "end": [
+            -0.2496,
+            1.6,
+            -7.7744
+          ],
+          "file": "capture/route-1.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "Walking between the animals brings the white horse’s nostril and mane into a close view. The taller dark horse behind it remains visible just over the shoulder."
+        },
+        {
+          "purpose": "Cross the avenue edge to the right, climb the timber steps onto the spectators' bank and walk along its crest behind the rail to look back down over the whole procession from 1.3 m higher, the dark horse and the white pair now seen going away in depth.",
+          "input": "Real input from horse-fair.json: R reset, then walk to (2.8, -1.6) by W holds and stage-drag turns; walk to (5.6, -3) by W holds and stage-drag turns; walk to (8.5, -3) by W holds and stage-drag turns; walk to (8.6, -0.8) by W holds and stage-drag turns; walk to (8.6, 1.4) by W holds and stage-drag turns; face (0.5, 1.4, -10) by mouse drag; stop 500 ms; snapshot route-2-view; stop 300 ms",
+          "start": [
+            0,
+            1.6,
+            0
+          ],
+          "end": [
+            8.5997,
+            2.9,
+            1.3131
+          ],
+          "file": "capture/route-2.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "From the top of the wooden spectator steps I could look back over the front rail at the spread of riders and horses, with the heads below the tree line."
+        }
+      ],
+      "checks": {
+        "composition": {
+          "passed": true,
+          "note": "The rearing white horse interrupts the darker ranks just left of centre. At right the pale rump of a second horse catches the light against the trees. Measured landmarks project within 0.00008 of the museum image (worst: lead-horse)."
+        },
+        "sky": {
+          "passed": true,
+          "note": "Soft irregular patches of grey cloud fill the upper view, with leaves entering a corner. Overhead the sky is a muted mass of grey with a small dark leaf edge on the right."
+        },
+        "surroundings": {
+          "passed": true,
+          "note": "Along the verge, hats and shoulders of the spectators stand out against the pale sky and the broad avenue continues past them. Timber stairs cut through the raised verge to a fence and spectators at the top. The trees and open paddock are visible between the rails. The long dirt lane continues beyond the horses and handlers. The farther group is smaller and the nearest hooves cast visible shadows across the road."
+        },
+        "hero_detail": {
+          "passed": true,
+          "note": "Rearing horses: A white mane cuts a bright curve in front of the dark, higher head. The forward walk puts the nostril and mane at eye level, in front of a separate dark neck and rider. Handlers and spectators: Small dark hats and light shirts punctuate the animals along the avenue. Figures stand beside the horse bodies and occupy a separate raised strip beyond the wooden rail. Market road: The broad tan road leaves room for heavy animals to turn below an avenue of trees. The two paths use the open dirt beside the herd and the flight of treads climbing to the higher bank."
+        },
+        "runtime": {
+          "passed": true,
+          "note": "Finite geometry: 161 geometries (1774 drawable, 196 materials), no invalid or non-finite transforms, 788 standable samples within 8 m, start standable. route-1 ended 0.13 m from its target after 7.78 m (path 7.79 m), route-2 ended 0.09 m from its target after 8.70 m (path 13.45 m). Frame rate on the walks: 60 fps; 60 fps; long frames [0, 0]. No browser errors and no capture failures; 68 of 70 frames in the together window held two touch contacts (pointer ids [4, 5], touch)."
+        },
+        "mobile": {
+          "passed": true,
+          "note": "The portrait opening fits the horizontal procession across the road. Dragging right brings in the verge and rails, and moving while turning brings the white horses closer. The comparison, original and reset all opened in the touch run. The recorded touches changed the view (mean grey difference from the initial shot: joystick 10.26, drag 32.10, together 18.70, reset 0.11), and 68 of 70 frames in the together window held two touch contacts (pointer ids [4, 5], touch).",
+          "file": "capture/mobile-emulated-initial.jpg",
+          "viewport": [
+            390,
+            844
+          ]
+        },
+        "lighting": {
+          "passed": true,
+          "note": "The pale horses catch diffuse light against the dark trees at the opening. Up close the grey under the jaw and the warmer edge of the nostril separate the projecting head from the mane.",
+          "file": "capture/dir-front.jpg",
+          "moved_file": "capture/route-1.jpg"
+        }
+      }
+    }
+  ]
+}

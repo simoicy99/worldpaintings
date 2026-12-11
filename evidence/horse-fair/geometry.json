@@ -1,0 +1,78 @@
+{
+  "scene": "horse-fair",
+  "opening": {
+    "position": [
+      0,
+      1.6,
+      0
+    ],
+    "yaw": 0,
+    "pitch": 0.46056081564454354,
+    "fov": 30,
+    "aspect": 2.0843672456575684
+  },
+  "geometry_count": 161,
+  "drawable_count": 1774,
+  "instanced_objects": 2860,
+  "materials": 196,
+  "invalid": [],
+  "walkable_0_5m_samples_within_8m": 788,
+  "sampled_ground_range": [
+    -0.02496759087252834,
+    1.1104166666666668
+  ],
+  "start_walkable": true,
+  "anchors": [
+    {
+      "id": "rearing",
+      "world": [
+        -1.2200838869787647,
+        2.367509588722548,
+        -10.479999999999999
+      ],
+      "in_scene": true,
+      "parent": "black-rearing"
+    },
+    {
+      "id": "white-head",
+      "world": [
+        -0.24313077592259677,
+        2.00798439654019,
+        -9.879999999999999
+      ],
+      "in_scene": true,
+      "parent": "white-rearing"
+    },
+    {
+      "id": "lead-horse",
+      "world": [
+        2.493195206546658,
+        1.6641484621958054,
+        -8.7
+      ],
+      "in_scene": true,
+      "parent": "lead-grey"
+    },
+    {
+      "id": "dome",
+      "world": [
+        -55.93249549703274,
+        9.455933045125633,
+        -124.2
+      ],
+      "in_scene": true,
+      "parent": "salpetriere-dome"
+    },
+    {
+      "id": "handler",
+      "world": [
+        4.059611956521881,
+        1.449738190091479,
+        -8.4
+      ],
+      "in_scene": true,
+      "parent": "dark-rider"
+    }
+  ],
+  "checked_at": "2026-12-11T07:06:32.197616+00:00"
+}
