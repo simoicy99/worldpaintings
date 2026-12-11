@@ -1,0 +1,84 @@
+{
+  "crop": {
+    "image": "public/art/moonwatchers/original.jpg",
+    "museum": "The Metropolitan Museum of Art",
+    "object": 438417,
+    "accession": "2000.51",
+    "region": [
+      80,
+      81,
+      3912,
+      3140
+    ],
+    "rotation": 0,
+    "size": [
+      1680,
+      1341
+    ],
+    "sha256": "fa3c911be245a116d2c579d5ac94432dccda053c4f17b85bcf40cfd0fd838a75",
+    "url": "https://images.metmuseum.org/CRDImages/ep/original/DP-31997-001-NEW.jpg"
+  },
+  "coordinates": "Origin at upper left of the saved crop. The five landmarks were marked on the museum image before building.",
+  "anchors": [
+    {
+      "id": "moon",
+      "description": "Center of the small luminous moon",
+      "pixel": [
+        793,
+        705
+      ],
+      "uv": [
+        0.472024,
+        0.525727
+      ]
+    },
+    {
+      "id": "near-cap",
+      "description": "Crown of the taller man's cap",
+      "pixel": [
+        459,
+        482
+      ],
+      "uv": [
+        0.273214,
+        0.359433
+      ]
+    },
+    {
+      "id": "far-cap",
+      "description": "Short companion's left cap",
+      "pixel": [
+        381,
+        508
+      ],
+      "uv": [
+        0.226786,
+        0.378822
+      ]
+    },
+    {
+      "id": "oak-fork",
+      "description": "Inner fork of the slanting oak",
+      "pixel": [
+        1221,
+        485
+      ],
+      "uv": [
+        0.726786,
+        0.36167
+      ]
+    },
+    {
+      "id": "boulder",
+      "description": "Crest of the right-hand boulder",
+      "pixel": [
+        1368,
+        802
+      ],
+      "uv": [
+        0.814286,
+        0.598061
+      ]
+    }
+  ]
+}

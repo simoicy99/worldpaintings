@@ -1,0 +1,35 @@
+{
+  "id": "seashore",
+  "object": 437430,
+  "museum": "The Metropolitan Museum of Art",
+  "record": "https://www.metmuseum.org/art/collection/search/437430",
+  "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/437430",
+  "accession": "29.100.125",
+  "title": "By the Seashore",
+  "museum_title": "By the Seashore",
+  "artist": "Auguste Renoir",
+  "date": "1883",
+  "medium": "Oil on canvas",
+  "credit_line": "H. O. Havemeyer Collection, Bequest of Mrs. H. O. Havemeyer, 1929",
+  "rights": "Public domain. Open Access.",
+  "rights_url": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+  "original_dimensions": [
+    3162,
+    4000
+  ],
+  "source_sha256": "0a10f596c64b2af72359a6ba25a90801d1355a473746b82237ecfd095bbe0780",
+  "crop_source_pixels": [
+    85,
+    80,
+    3077,
+    3864
+  ],
+  "image_url": "https://images.metmuseum.org/CRDImages/ep/original/DP-14936-039.jpg",
+  "size": [
+    1305,
+    1650
+  ],
+  "sha256": "57158623357c8cf1a176d203dc6b1453ffbc6bbf24627cb56d0ad042453d85ae",
+  "preparation": "Box in the museum JPEG, in source pixels with exclusive right and bottom. Trim photographic surround where visible. Fit within 1680 × 1650 using Lanczos and encode at JPEG quality 93 with 4:4:4 sampling.",
+  "comparison_label": "Auguste Renoir, By the Seashore (1883). The Metropolitan Museum of Art, 29.100.125."
+}

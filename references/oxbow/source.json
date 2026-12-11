@@ -1,0 +1,35 @@
+{
+  "id": "oxbow",
+  "object": 10497,
+  "museum": "The Metropolitan Museum of Art",
+  "record": "https://www.metmuseum.org/art/collection/search/10497",
+  "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/10497",
+  "accession": "08.228",
+  "title": "The Oxbow",
+  "museum_title": "View from Mount Holyoke, Northampton, Massachusetts, after a Thunderstorm—The Oxbow",
+  "artist": "Thomas Cole",
+  "date": "1836",
+  "medium": "Oil on canvas",
+  "credit_line": "Gift of Mrs. Russell Sage, 1908",
+  "rights": "Public domain. Open Access.",
+  "rights_url": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+  "original_dimensions": [
+    4000,
+    2733
+  ],
+  "source_sha256": "40c454b6cf712c6ef70cca067fbe551c069d4b9130d06716db05452d16d515c4",
+  "crop_source_pixels": [
+    36,
+    33,
+    3948,
+    2695
+  ],
+  "image_url": "https://images.metmuseum.org/CRDImages/ad/original/DP-12550-001.jpg",
+  "size": [
+    1680,
+    1143
+  ],
+  "sha256": "99a00de5a1b4b79ba2bf4c11c9899561e9dae623ef201e458df23cb58a3dc2fa",
+  "preparation": "Box in the museum JPEG, in source pixels with exclusive right and bottom. Trim photographic surround where visible. Fit within 1680 × 1650 using Lanczos and encode at JPEG quality 93 with 4:4:4 sampling.",
+  "comparison_label": "Thomas Cole, The Oxbow (1836). The Metropolitan Museum of Art, 08.228."
+}

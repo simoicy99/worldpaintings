@@ -1,0 +1,35 @@
+{
+  "id": "wheat-cypresses",
+  "object": 436535,
+  "museum": "The Metropolitan Museum of Art",
+  "record": "https://www.metmuseum.org/art/collection/search/436535",
+  "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/436535",
+  "accession": "1993.132",
+  "title": "Wheat Field with Cypresses",
+  "museum_title": "Wheat Field with Cypresses",
+  "artist": "Vincent van Gogh",
+  "date": "1889",
+  "medium": "Oil on canvas",
+  "credit_line": "Purchase, The Annenberg Foundation Gift, 1993",
+  "rights": "Public domain. Open Access.",
+  "rights_url": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+  "original_dimensions": [
+    4000,
+    3184
+  ],
+  "source_sha256": "b46d02a42fd3bb13b022cefc5beaa997b1d7a28cd7b53e4413d940aa0dc4014d",
+  "crop_source_pixels": [
+    104,
+    118,
+    3892,
+    3079
+  ],
+  "image_url": "https://images.metmuseum.org/CRDImages/ep/original/DP-42549-001.jpg",
+  "size": [
+    1680,
+    1313
+  ],
+  "sha256": "efd6c6d17d0687c319b8c7a22cfafc439e71df33c41d0c76d8823ce293fc2fbc",
+  "preparation": "Box in the museum JPEG, in source pixels with exclusive right and bottom. Trim photographic surround where visible. Fit within 1680 × 1650 using Lanczos and encode at JPEG quality 93 with 4:4:4 sampling.",
+  "comparison_label": "Vincent van Gogh, Wheat Field with Cypresses (1889). The Metropolitan Museum of Art, 1993.132."
+}

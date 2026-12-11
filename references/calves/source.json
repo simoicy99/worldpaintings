@@ -1,0 +1,35 @@
+{
+  "id": "calves",
+  "object": 435703,
+  "museum": "The Metropolitan Museum of Art",
+  "record": "https://www.metmuseum.org/art/collection/search/435703",
+  "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/435703",
+  "accession": "87.15.109",
+  "title": "Weaning the Calves",
+  "museum_title": "Weaning the Calves",
+  "artist": "Rosa Bonheur",
+  "date": "1879",
+  "medium": "Oil on canvas",
+  "credit_line": "Catharine Lorillard Wolfe Collection, Bequest of Catharine Lorillard Wolfe, 1887",
+  "rights": "Public domain. Open Access.",
+  "rights_url": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+  "original_dimensions": [
+    3809,
+    3085
+  ],
+  "source_sha256": "f45fb06387a48b316df517924f0da26754a26565f7b172c0773cca89945e954a",
+  "crop_source_pixels": [
+    30,
+    46,
+    3756,
+    3039
+  ],
+  "image_url": "https://images.metmuseum.org/CRDImages/ep/original/DT2579.jpg",
+  "size": [
+    1680,
+    1350
+  ],
+  "sha256": "25df40e49b742bb14bce2ab08fe25041054f5055373637a1c2d097a9784b152d",
+  "preparation": "Box in the museum JPEG, in source pixels with exclusive right and bottom. Trim photographic surround where visible. Fit within 1680 × 1650 using Lanczos and encode at JPEG quality 93 with 4:4:4 sampling.",
+  "comparison_label": "Rosa Bonheur, Weaning the Calves (1879). The Metropolitan Museum of Art, 87.15.109."
+}

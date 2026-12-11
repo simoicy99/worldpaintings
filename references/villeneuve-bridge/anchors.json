@@ -1,0 +1,84 @@
+{
+  "crop": {
+    "image": "public/art/villeneuve-bridge/original.jpg",
+    "museum": "The Metropolitan Museum of Art",
+    "object": 437680,
+    "accession": "64.287",
+    "region": [
+      172,
+      81,
+      3916,
+      2913
+    ],
+    "rotation": 0,
+    "size": [
+      1680,
+      1271
+    ],
+    "sha256": "153913e5cb5366c0fab19303cf477d80913be2c37a0be27a62d8d35c814c6c7f",
+    "url": "https://images.metmuseum.org/CRDImages/ep/original/DP-14936-041.jpg"
+  },
+  "coordinates": "Origin at upper left of the saved crop. The five landmarks were marked on the museum image before building.",
+  "anchors": [
+    {
+      "id": "pylon",
+      "description": "Tip of left suspension pylon",
+      "pixel": [
+        226,
+        137
+      ],
+      "uv": [
+        0.134524,
+        0.107789
+      ]
+    },
+    {
+      "id": "span",
+      "description": "Inner joint of bridge descending toward far bank",
+      "pixel": [
+        614,
+        614
+      ],
+      "uv": [
+        0.365476,
+        0.483084
+      ]
+    },
+    {
+      "id": "chimney",
+      "description": "Dark chimney peak on main house",
+      "pixel": [
+        987,
+        405
+      ],
+      "uv": [
+        0.5875,
+        0.318647
+      ]
+    },
+    {
+      "id": "boat",
+      "description": "Bow of low riverboat",
+      "pixel": [
+        921,
+        906
+      ],
+      "uv": [
+        0.548214,
+        0.712825
+      ]
+    },
+    {
+      "id": "front-pier",
+      "description": "Stone waterline corner of near pier",
+      "pixel": [
+        258,
+        1053
+      ],
+      "uv": [
+        0.153571,
+        0.828482
+      ]
+    }
+  ]
+}

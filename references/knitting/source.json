@@ -1,0 +1,35 @@
+{
+  "id": "knitting",
+  "object": 437159,
+  "museum": "The Metropolitan Museum of Art",
+  "record": "https://www.metmuseum.org/art/collection/search/437159",
+  "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/437159",
+  "accession": "67.187.89",
+  "title": "Young Woman Knitting",
+  "museum_title": "Young Woman Knitting",
+  "artist": "Berthe Morisot",
+  "date": "ca. 1883",
+  "medium": "Oil on canvas",
+  "credit_line": "Bequest of Miss Adelaide Milton de Groot (1876-1967), 1967",
+  "rights": "Public domain. Open Access.",
+  "rights_url": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+  "original_dimensions": [
+    3803,
+    3179
+  ],
+  "source_sha256": "c92f2be6c054a459e4644183d23596ea4b9b8b7ac1bd285584dea54950e03343",
+  "crop_source_pixels": [
+    46,
+    41,
+    3746,
+    3112
+  ],
+  "image_url": "https://images.metmuseum.org/CRDImages/ep/original/DT1928.jpg",
+  "size": [
+    1680,
+    1394
+  ],
+  "sha256": "ad9de87a5c27ba9bc375faee7a3733ce379c01de607320393892c61c099adeeb",
+  "preparation": "Box in the museum JPEG, in source pixels with exclusive right and bottom. Trim photographic surround where visible. Fit within 1680 × 1650 using Lanczos and encode at JPEG quality 93 with 4:4:4 sampling.",
+  "comparison_label": "Berthe Morisot, Young Woman Knitting (ca. 1883). The Metropolitan Museum of Art, 67.187.89."
+}

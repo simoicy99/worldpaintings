@@ -1,0 +1,84 @@
+{
+  "crop": {
+    "image": "public/art/childs-bath/original.jpg",
+    "museum": "The Art Institute of Chicago",
+    "object": 111442,
+    "accession": "1910.2",
+    "region": [
+      0,
+      0,
+      1686,
+      2558
+    ],
+    "rotation": 0,
+    "size": [
+      1088,
+      1650
+    ],
+    "sha256": "982d82ee945b9c5957d6bae57433ce943e34a6edb5eb82a9c8da73bf3048be02",
+    "url": "https://www.artic.edu/iiif/2/3b885ae0-4d46-5fe4-d70a-00474827f02c/full/1686,/0/default.jpg"
+  },
+  "coordinates": "Origin at upper left of the saved crop. The five landmarks were marked on the museum image before building.",
+  "anchors": [
+    {
+      "id": "mother-head",
+      "description": "Crown of mother's dark hair",
+      "pixel": [
+        470,
+        145
+      ],
+      "uv": [
+        0.431985,
+        0.087879
+      ]
+    },
+    {
+      "id": "child-head",
+      "description": "Crown of child's dark bob",
+      "pixel": [
+        680,
+        196
+      ],
+      "uv": [
+        0.625,
+        0.118788
+      ]
+    },
+    {
+      "id": "basin",
+      "description": "Front interior of pale wash basin",
+      "pixel": [
+        363,
+        1317
+      ],
+      "uv": [
+        0.33364,
+        0.798182
+      ]
+    },
+    {
+      "id": "pitcher",
+      "description": "Top opening at the lip of the floral pitcher",
+      "pixel": [
+        951,
+        1287
+      ],
+      "uv": [
+        0.874081,
+        0.78
+      ]
+    },
+    {
+      "id": "foot",
+      "description": "Child's visible near foot at the basin",
+      "pixel": [
+        583,
+        1338
+      ],
+      "uv": [
+        0.535846,
+        0.810909
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "id": "sainte-victoire",
+  "object": 435877,
+  "museum": "The Metropolitan Museum of Art",
+  "record": "https://www.metmuseum.org/art/collection/search/435877",
+  "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/435877",
+  "accession": "29.100.64",
+  "title": "Mont Sainte-Victoire and the Viaduct of the Arc River Valley",
+  "museum_title": "Mont Sainte-Victoire and the Viaduct of the Arc River Valley",
+  "artist": "Paul Cézanne",
+  "date": "1882–85",
+  "medium": "Oil on canvas",
+  "credit_line": "H. O. Havemeyer Collection, Bequest of Mrs. H. O. Havemeyer, 1929",
+  "rights": "Public domain. Open Access.",
+  "rights_url": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+  "original_dimensions": [
+    4000,
+    3225
+  ],
+  "source_sha256": "034a91583008e7237b6d87effb5d95bd9504632eef925fe14ecd57ffa8fbcae8",
+  "crop_source_pixels": [
+    68,
+    77,
+    3924,
+    3167
+  ],
+  "image_url": "https://images.metmuseum.org/CRDImages/ep/original/DP-20099-001.jpg",
+  "size": [
+    1680,
+    1346
+  ],
+  "sha256": "534ced3c21ad72228a7daf199437a322c952739a9eb8f44226252e359ebe87fc",
+  "preparation": "Box in the museum JPEG, in source pixels with exclusive right and bottom. Trim photographic surround where visible. Fit within 1680 × 1650 using Lanczos and encode at JPEG quality 93 with 4:4:4 sampling.",
+  "comparison_label": "Paul Cézanne, Mont Sainte-Victoire and the Viaduct of the Arc River Valley (1882–85). The Metropolitan Museum of Art, 29.100.64."
+}

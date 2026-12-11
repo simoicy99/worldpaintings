@@ -1,0 +1,26 @@
+[
+  {
+    "direction": "left-90",
+    "references": [
+      "museum source"
+    ],
+    "prompt": "Make ONE standalone 1680:1126 aspect-ratio, edge-to-edge historical oil-painting directional concept for the walkable world of Georges Seurat, A Sunday on La Grande Jatte. The first reference is the museum painting from the fixed front viewpoint. Pointillist summer Sunday, river to painter's left and a promenade to the right, crowds, tree shadows, afternoon sun. The requested view is a rotation in place, left 90 degrees, at the original painter's eye height. Turn toward the Seine, a low grassy bank, sculls and a small sail; do not repeat figures standing ahead. Carry the painting's particular brush handling, muted or saturated palette, period, weather and time of day continuously across the turn. Use the supplied previous directions if present as constraints on the same single physical place. All dominant landmarks must remain in their physical positions. Depict distinct foreground, middle and distance with natural light and material. Produce a single, full, untitled image, no frame, no text, no collage, and no modern objects. This is an imagined counter-view, not a copy of the frontal composition."
+  },
+  {
+    "direction": "right-90",
+    "references": [
+      "museum source",
+      "left-90"
+    ],
+    "prompt": "Make ONE standalone 1680:1126 aspect-ratio, edge-to-edge historical oil-painting directional concept for the walkable world of Georges Seurat, A Sunday on La Grande Jatte. The first reference is the museum painting from the fixed front viewpoint. Pointillist summer Sunday, river to painter's left and a promenade to the right, crowds, tree shadows, afternoon sun. The requested view is a rotation in place, right 90 degrees, at the original painter's eye height. Look inland along a lawn promenade and spaced trunks, stippled warm light, seated singles and a cast shadow. Carry the painting's particular brush handling, muted or saturated palette, period, weather and time of day continuously across the turn. Use the supplied previous directions if present as constraints on the same single physical place. All dominant landmarks must remain in their physical positions. Depict distinct foreground, middle and distance with natural light and material. Produce a single, full, untitled image, no frame, no text, no collage, and no modern objects. This is an imagined counter-view, not a copy of the frontal composition."
+  },
+  {
+    "direction": "back-180",
+    "references": [
+      "museum source",
+      "left-90",
+      "right-90"
+    ],
+    "prompt": "Make ONE standalone 1680:1126 aspect-ratio, edge-to-edge historical oil-painting directional concept for the walkable world of Georges Seurat, A Sunday on La Grande Jatte. The first reference is the museum painting from the fixed front viewpoint. Pointillist summer Sunday, river to painter's left and a promenade to the right, crowds, tree shadows, afternoon sun. The requested view is a rotation in place, back 180 degrees, at the original painter's eye height. Rear portion of the park with a diagonal path, a bench and clusters of trees, cooler dapple near viewer. Carry the painting's particular brush handling, muted or saturated palette, period, weather and time of day continuously across the turn. Use the supplied previous directions if present as constraints on the same single physical place. All dominant landmarks must remain in their physical positions. Depict distinct foreground, middle and distance with natural light and material. Produce a single, full, untitled image, no frame, no text, no collage, and no modern objects. This is an imagined counter-view, not a copy of the frontal composition."
+  }
+]

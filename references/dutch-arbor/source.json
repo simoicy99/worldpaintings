@@ -1,0 +1,35 @@
+{
+  "id": "dutch-arbor",
+  "object": 436679,
+  "museum": "The Metropolitan Museum of Art",
+  "record": "https://www.metmuseum.org/art/collection/search/436679",
+  "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/436679",
+  "accession": "1976.100.25",
+  "title": "A Woman and Two Men in an Arbor",
+  "museum_title": "A Woman and Two Men in an Arbor",
+  "artist": "Pieter de Hooch",
+  "date": "ca. 1657–58",
+  "medium": "Oil on wood",
+  "credit_line": "Bequest of Harry G. Sperling, 1971",
+  "rights": "Public domain. Open Access.",
+  "rights_url": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+  "original_dimensions": [
+    3182,
+    3703
+  ],
+  "source_sha256": "5c987303c6fcd3bc4d6b94c978c5a05ef97f32b691b0df560e051f9eb2c68f2a",
+  "crop_source_pixels": [
+    57,
+    59,
+    3118,
+    3629
+  ],
+  "image_url": "https://images.metmuseum.org/CRDImages/ep/original/DP143213.jpg",
+  "size": [
+    1415,
+    1650
+  ],
+  "sha256": "39e1f899aa1dc8d513df6f08830ca3d235eb3424ea566e5e7660a1021b76d4c1",
+  "preparation": "Box in the museum JPEG, in source pixels with exclusive right and bottom. Trim photographic surround where visible. Fit within 1680 × 1650 using Lanczos and encode at JPEG quality 93 with 4:4:4 sampling.",
+  "comparison_label": "Pieter de Hooch, A Woman and Two Men in an Arbor (ca. 1657–58). The Metropolitan Museum of Art, 1976.100.25."
+}

@@ -1,0 +1,35 @@
+{
+  "id": "campo-angelo",
+  "object": 438103,
+  "museum": "The Metropolitan Museum of Art",
+  "record": "https://www.metmuseum.org/art/collection/search/438103",
+  "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/438103",
+  "accession": "2019.141.5",
+  "title": "Campo Sant'Angelo, Venice",
+  "museum_title": "Campo Sant'Angelo, Venice",
+  "artist": "Canaletto (Giovanni Antonio Canal)",
+  "date": "1730s",
+  "medium": "Oil on canvas",
+  "credit_line": "Bequest of Mrs. Charles Wrightsman, 2019",
+  "rights": "Public domain. Open Access.",
+  "rights_url": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+  "original_dimensions": [
+    4000,
+    2431
+  ],
+  "source_sha256": "6fe2252775f33c67f1aa176496bc993fafdc4371f315a3a9a94ed73945b149da",
+  "crop_source_pixels": [
+    72,
+    56,
+    3916,
+    2373
+  ],
+  "image_url": "https://images.metmuseum.org/CRDImages/ep/original/DP-19650-001.jpg",
+  "size": [
+    1680,
+    1013
+  ],
+  "sha256": "299716ecab270c544b9003823789a44ecb5b039a17fc9a64250bb77f54221c68",
+  "preparation": "Box in the museum JPEG, in source pixels with exclusive right and bottom. Trim photographic surround where visible. Fit within 1680 × 1650 using Lanczos and encode at JPEG quality 93 with 4:4:4 sampling.",
+  "comparison_label": "Canaletto (Giovanni Antonio Canal), Campo Sant'Angelo, Venice (1730s). The Metropolitan Museum of Art, 2019.141.5."
+}

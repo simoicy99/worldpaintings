@@ -1,0 +1,35 @@
+{
+  "id": "lion-repast",
+  "object": 438822,
+  "museum": "The Metropolitan Museum of Art",
+  "record": "https://www.metmuseum.org/art/collection/search/438822",
+  "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/438822",
+  "accession": "51.112.5",
+  "title": "The Repast of the Lion",
+  "museum_title": "The Repast of the Lion",
+  "artist": "Henri Rousseau (le Douanier)",
+  "date": "ca. 1907",
+  "medium": "Oil on canvas",
+  "credit_line": "Bequest of Sam A. Lewisohn, 1951",
+  "rights": "Public domain. Open Access.",
+  "rights_url": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+  "original_dimensions": [
+    3811,
+    2683
+  ],
+  "source_sha256": "5b6b198a2528ef81d8e44987835aebd1ce6f9dd96ccd76475a638804a9af3d53",
+  "crop_source_pixels": [
+    15,
+    13,
+    3796,
+    2670
+  ],
+  "image_url": "https://images.metmuseum.org/CRDImages/ep/original/DT50.jpg",
+  "size": [
+    1680,
+    1181
+  ],
+  "sha256": "e71ae5ba5b369a9fce58440e2c76ad32873e81fdca5076c8af79284a1f2a8328",
+  "preparation": "Box in the museum JPEG, in source pixels with exclusive right and bottom. Trim photographic surround where visible. Fit within 1680 × 1650 using Lanczos and encode at JPEG quality 93 with 4:4:4 sampling.",
+  "comparison_label": "Henri Rousseau (le Douanier), The Repast of the Lion (ca. 1907). The Metropolitan Museum of Art, 51.112.5."
+}

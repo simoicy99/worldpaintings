@@ -1,0 +1,84 @@
+{
+  "crop": {
+    "image": "public/art/dance-class/original.jpg",
+    "museum": "The Metropolitan Museum of Art",
+    "object": 438817,
+    "accession": "1987.47.1",
+    "region": [
+      78,
+      76,
+      3617,
+      3928
+    ],
+    "rotation": 0,
+    "size": [
+      1516,
+      1650
+    ],
+    "sha256": "484d68214ce40c54d34c843ab1be2ee7e2ce3ddb2561985b0d57bee64d4997bc",
+    "url": "https://images.metmuseum.org/CRDImages/ep/original/DP-20101-001.jpg"
+  },
+  "coordinates": "Origin at upper left of the saved crop. The five landmarks were marked on the museum image before building.",
+  "anchors": [
+    {
+      "id": "mirror",
+      "description": "Top left corner of the large mirror",
+      "pixel": [
+        551,
+        147
+      ],
+      "uv": [
+        0.363456,
+        0.089091
+      ]
+    },
+    {
+      "id": "master",
+      "description": "White-haired teacher's head",
+      "pixel": [
+        1367,
+        545
+      ],
+      "uv": [
+        0.901715,
+        0.330303
+      ]
+    },
+    {
+      "id": "music",
+      "description": "Upper-left music-sheet contact on stand",
+      "pixel": [
+        370,
+        852
+      ],
+      "uv": [
+        0.244063,
+        0.516364
+      ]
+    },
+    {
+      "id": "red-bow",
+      "description": "Red bow of the foreground ballerina",
+      "pixel": [
+        588,
+        598
+      ],
+      "uv": [
+        0.387863,
+        0.362424
+      ]
+    },
+    {
+      "id": "desk",
+      "description": "Music stand base by the floor",
+      "pixel": [
+        391,
+        1595
+      ],
+      "uv": [
+        0.257916,
+        0.966667
+      ]
+    }
+  ]
+}

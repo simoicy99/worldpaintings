@@ -1,0 +1,84 @@
+{
+  "crop": {
+    "image": "public/art/wheat-cypresses/original.jpg",
+    "museum": "The Metropolitan Museum of Art",
+    "object": 436535,
+    "accession": "1993.132",
+    "region": [
+      104,
+      118,
+      3892,
+      3079
+    ],
+    "rotation": 0,
+    "size": [
+      1680,
+      1313
+    ],
+    "sha256": "efd6c6d17d0687c319b8c7a22cfafc439e71df33c41d0c76d8823ce293fc2fbc",
+    "url": "https://images.metmuseum.org/CRDImages/ep/original/DP-42549-001.jpg"
+  },
+  "coordinates": "Origin at upper left of the saved crop. The five landmarks were marked on the museum image before building.",
+  "anchors": [
+    {
+      "id": "cypress",
+      "description": "Tip of the tallest dark cypress",
+      "pixel": [
+        1449,
+        65
+      ],
+      "uv": [
+        0.8625,
+        0.049505
+      ]
+    },
+    {
+      "id": "small-cypress",
+      "description": "Crown of shorter cypress",
+      "pixel": [
+        1334,
+        517
+      ],
+      "uv": [
+        0.794048,
+        0.393755
+      ]
+    },
+    {
+      "id": "olive",
+      "description": "High crown of near olive",
+      "pixel": [
+        436,
+        727
+      ],
+      "uv": [
+        0.259524,
+        0.553694
+      ]
+    },
+    {
+      "id": "ridge",
+      "description": "Crest in blue middle mountain",
+      "pixel": [
+        938,
+        685
+      ],
+      "uv": [
+        0.558333,
+        0.521706
+      ]
+    },
+    {
+      "id": "track",
+      "description": "Light curl of path among foreground wheat",
+      "pixel": [
+        912,
+        1206
+      ],
+      "uv": [
+        0.542857,
+        0.918507
+      ]
+    }
+  ]
+}

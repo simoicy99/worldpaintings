@@ -1,0 +1,35 @@
+{
+  "id": "snap-the-whip",
+  "object": 11140,
+  "museum": "The Metropolitan Museum of Art",
+  "record": "https://www.metmuseum.org/art/collection/search/11140",
+  "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/11140",
+  "accession": "50.41",
+  "title": "Snap the Whip",
+  "museum_title": "Snap the Whip",
+  "artist": "Winslow Homer",
+  "date": "1872",
+  "medium": "Oil on canvas",
+  "credit_line": "Gift of Christian A. Zabriskie, 1950",
+  "rights": "Public domain. Open Access.",
+  "rights_url": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+  "original_dimensions": [
+    4000,
+    2475
+  ],
+  "source_sha256": "c000f7b10174eba275d642466b60046872ded1d8541119e9f5ae6aac88ca5fbc",
+  "crop_source_pixels": [
+    64,
+    64,
+    3932,
+    2426
+  ],
+  "image_url": "https://images.metmuseum.org/CRDImages/ad/original/DP-20820-001.jpg",
+  "size": [
+    1680,
+    1026
+  ],
+  "sha256": "79df8a9fa02b1806f28224ae2283e989cca35d0ec699fac9d98a4f4a7f910cff",
+  "preparation": "Box in the museum JPEG, in source pixels with exclusive right and bottom. Trim photographic surround where visible. Fit within 1680 × 1650 using Lanczos and encode at JPEG quality 93 with 4:4:4 sampling.",
+  "comparison_label": "Winslow Homer, Snap the Whip (1872). The Metropolitan Museum of Art, 50.41."
+}

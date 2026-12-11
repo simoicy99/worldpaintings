@@ -1,0 +1,35 @@
+{
+  "id": "winter-boulevard",
+  "object": 437310,
+  "museum": "The Metropolitan Museum of Art",
+  "record": "https://www.metmuseum.org/art/collection/search/437310",
+  "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/437310",
+  "accession": "60.174",
+  "title": "The Boulevard Montmartre on a Winter Morning",
+  "museum_title": "The Boulevard Montmartre on a Winter Morning",
+  "artist": "Camille Pissarro",
+  "date": "1897",
+  "medium": "Oil on canvas",
+  "credit_line": "Gift of Katrin S. Vietor, in loving memory of Ernest G. Vietor, 1960",
+  "rights": "Public domain. Open Access.",
+  "rights_url": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+  "original_dimensions": [
+    4000,
+    3230
+  ],
+  "source_sha256": "a93a2157555e3e7efc4f8f92d2302ab44bf839059f40c21a84b9e017859ea647",
+  "crop_source_pixels": [
+    112,
+    68,
+    3924,
+    3140
+  ],
+  "image_url": "https://images.metmuseum.org/CRDImages/ep/original/DP-21959-001.jpg",
+  "size": [
+    1680,
+    1354
+  ],
+  "sha256": "c6fbed17a72fc53fa6ff64e6e8e252242ababf266e7a4058fb510ddf794b0476",
+  "preparation": "Box in the museum JPEG, in source pixels with exclusive right and bottom. Trim photographic surround where visible. Fit within 1680 × 1650 using Lanczos and encode at JPEG quality 93 with 4:4:4 sampling.",
+  "comparison_label": "Camille Pissarro, The Boulevard Montmartre on a Winter Morning (1897). The Metropolitan Museum of Art, 60.174."
+}

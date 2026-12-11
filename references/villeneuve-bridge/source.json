@@ -1,0 +1,35 @@
+{
+  "id": "villeneuve-bridge",
+  "object": 437680,
+  "museum": "The Metropolitan Museum of Art",
+  "record": "https://www.metmuseum.org/art/collection/search/437680",
+  "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/437680",
+  "accession": "64.287",
+  "title": "The Bridge at Villeneuve-la-Garenne",
+  "museum_title": "The Bridge at Villeneuve-la-Garenne",
+  "artist": "Alfred Sisley",
+  "date": "1872",
+  "medium": "Oil on canvas",
+  "credit_line": "Gift of Mr. and Mrs. Henry Ittleson Jr., 1964",
+  "rights": "Public domain. Open Access.",
+  "rights_url": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+  "original_dimensions": [
+    4000,
+    3000
+  ],
+  "source_sha256": "42bfc3077c29dc4bc8aae5168e862fce4848e1779939fbc14a89a0d57bf52353",
+  "crop_source_pixels": [
+    172,
+    81,
+    3916,
+    2913
+  ],
+  "image_url": "https://images.metmuseum.org/CRDImages/ep/original/DP-14936-041.jpg",
+  "size": [
+    1680,
+    1271
+  ],
+  "sha256": "153913e5cb5366c0fab19303cf477d80913be2c37a0be27a62d8d35c814c6c7f",
+  "preparation": "Box in the museum JPEG, in source pixels with exclusive right and bottom. Trim photographic surround where visible. Fit within 1680 × 1650 using Lanczos and encode at JPEG quality 93 with 4:4:4 sampling.",
+  "comparison_label": "Alfred Sisley, The Bridge at Villeneuve-la-Garenne (1872). The Metropolitan Museum of Art, 64.287."
+}

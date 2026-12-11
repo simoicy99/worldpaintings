@@ -1,0 +1,35 @@
+{
+  "id": "dance-class",
+  "object": 438817,
+  "museum": "The Metropolitan Museum of Art",
+  "record": "https://www.metmuseum.org/art/collection/search/438817",
+  "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/438817",
+  "accession": "1987.47.1",
+  "title": "The Dance Class",
+  "museum_title": "The Dance Class",
+  "artist": "Edgar Degas",
+  "date": "1874",
+  "medium": "Oil on canvas",
+  "credit_line": "Bequest of Mrs. Harry Payne Bingham, 1986",
+  "rights": "Public domain. Open Access.",
+  "rights_url": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+  "original_dimensions": [
+    3710,
+    4000
+  ],
+  "source_sha256": "10059dd5a1da4ea6bf30e778c0d1a334e1ea104018415a93e4c79525a73bdeaf",
+  "crop_source_pixels": [
+    78,
+    76,
+    3617,
+    3928
+  ],
+  "image_url": "https://images.metmuseum.org/CRDImages/ep/original/DP-20101-001.jpg",
+  "size": [
+    1516,
+    1650
+  ],
+  "sha256": "484d68214ce40c54d34c843ab1be2ee7e2ce3ddb2561985b0d57bee64d4997bc",
+  "preparation": "Box in the museum JPEG, in source pixels with exclusive right and bottom. Trim photographic surround where visible. Fit within 1680 × 1650 using Lanczos and encode at JPEG quality 93 with 4:4:4 sampling.",
+  "comparison_label": "Edgar Degas, The Dance Class (1874). The Metropolitan Museum of Art, 1987.47.1."
+}

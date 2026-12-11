@@ -1,0 +1,35 @@
+{
+  "id": "landers-peak",
+  "object": 10154,
+  "museum": "The Metropolitan Museum of Art",
+  "record": "https://www.metmuseum.org/art/collection/search/10154",
+  "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/10154",
+  "accession": "07.123",
+  "title": "The Rocky Mountains, Lander's Peak",
+  "museum_title": "The Rocky Mountains, Lander's Peak",
+  "artist": "Albert Bierstadt",
+  "date": "1863",
+  "medium": "Oil on canvas",
+  "credit_line": "Rogers Fund, 1907",
+  "rights": "Public domain. Open Access.",
+  "rights_url": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+  "original_dimensions": [
+    3811,
+    2284
+  ],
+  "source_sha256": "b0159f218c5363e2e6108eb01dde44cf96b10c3e25dc4b431d7d335daf942a2e",
+  "crop_source_pixels": [
+    11,
+    9,
+    3800,
+    2277
+  ],
+  "image_url": "https://images.metmuseum.org/CRDImages/ad/original/DT82.jpg",
+  "size": [
+    1680,
+    1006
+  ],
+  "sha256": "5274e16089cd3a1d8e4b0c4e7dd4cd0edacd53039900fc58ff49cab10bede695",
+  "preparation": "Box in the museum JPEG, in source pixels with exclusive right and bottom. Trim photographic surround where visible. Fit within 1680 × 1650 using Lanczos and encode at JPEG quality 93 with 4:4:4 sampling.",
+  "comparison_label": "Albert Bierstadt, The Rocky Mountains, Lander's Peak (1863). The Metropolitan Museum of Art, 07.123."
+}

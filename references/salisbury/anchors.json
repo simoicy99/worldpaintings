@@ -1,0 +1,84 @@
+{
+  "crop": {
+    "image": "public/art/salisbury/original.jpg",
+    "museum": "The Metropolitan Museum of Art",
+    "object": 435922,
+    "accession": "50.145.8",
+    "region": [
+      8,
+      11,
+      1949,
+      1535
+    ],
+    "rotation": 0,
+    "size": [
+      1680,
+      1319
+    ],
+    "sha256": "b72ce54e5624208cd0f0eae3d0b59be109be30f4ab44711407638c4cdea52e3f",
+    "url": "https://images.metmuseum.org/CRDImages/ep/original/DP164837.jpg"
+  },
+  "coordinates": "Origin at upper left of the saved crop. The five landmarks were marked on the museum image before building.",
+  "anchors": [
+    {
+      "id": "spire",
+      "description": "Tip of the cathedral spire",
+      "pixel": [
+        1015,
+        263
+      ],
+      "uv": [
+        0.604167,
+        0.199393
+      ]
+    },
+    {
+      "id": "main-tree",
+      "description": "Major kink in near trunk",
+      "pixel": [
+        661,
+        865
+      ],
+      "uv": [
+        0.393452,
+        0.6558
+      ]
+    },
+    {
+      "id": "portal",
+      "description": "Arch on the cathedral front",
+      "pixel": [
+        973,
+        939
+      ],
+      "uv": [
+        0.579167,
+        0.711903
+      ]
+    },
+    {
+      "id": "cow",
+      "description": "Foremost brown cow's head",
+      "pixel": [
+        953,
+        1107
+      ],
+      "uv": [
+        0.567262,
+        0.839272
+      ]
+    },
+    {
+      "id": "left-man",
+      "description": "Hat of figure at the gate",
+      "pixel": [
+        237,
+        1011
+      ],
+      "uv": [
+        0.141071,
+        0.76649
+      ]
+    }
+  ]
+}

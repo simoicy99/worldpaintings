@@ -1,0 +1,84 @@
+{
+  "crop": {
+    "image": "public/art/snap-the-whip/original.jpg",
+    "museum": "The Metropolitan Museum of Art",
+    "object": 11140,
+    "accession": "50.41",
+    "region": [
+      64,
+      64,
+      3932,
+      2426
+    ],
+    "rotation": 0,
+    "size": [
+      1680,
+      1026
+    ],
+    "sha256": "79df8a9fa02b1806f28224ae2283e989cca35d0ec699fac9d98a4f4a7f910cff",
+    "url": "https://images.metmuseum.org/CRDImages/ad/original/DP-20820-001.jpg"
+  },
+  "coordinates": "Origin at upper left of the saved crop. The five landmarks were marked on the museum image before building.",
+  "anchors": [
+    {
+      "id": "school-roof",
+      "description": "School's right gable peak",
+      "pixel": [
+        1232,
+        231
+      ],
+      "uv": [
+        0.733333,
+        0.225146
+      ]
+    },
+    {
+      "id": "leading-hat",
+      "description": "Outer foremost boy's hat crown",
+      "pixel": [
+        1447,
+        354
+      ],
+      "uv": [
+        0.86131,
+        0.345029
+      ]
+    },
+    {
+      "id": "middle-hat",
+      "description": "Hat crown on taller central boy",
+      "pixel": [
+        803,
+        330
+      ],
+      "uv": [
+        0.477976,
+        0.321637
+      ]
+    },
+    {
+      "id": "fallen",
+      "description": "Head of boy down in grass",
+      "pixel": [
+        250,
+        539
+      ],
+      "uv": [
+        0.14881,
+        0.525341
+      ]
+    },
+    {
+      "id": "gate",
+      "description": "Red school's entrance area",
+      "pixel": [
+        1055,
+        453
+      ],
+      "uv": [
+        0.627976,
+        0.44152
+      ]
+    }
+  ]
+}

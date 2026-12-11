@@ -1,0 +1,35 @@
+{
+  "id": "childs-bath",
+  "object": 111442,
+  "museum": "The Art Institute of Chicago",
+  "record": "https://www.artic.edu/artworks/111442",
+  "api": "https://api.artic.edu/api/v1/artworks/111442",
+  "accession": "1910.2",
+  "title": "The Child's Bath",
+  "museum_title": "The Child's Bath",
+  "artist": "Mary Cassatt",
+  "date": "1893",
+  "medium": "Oil on canvas",
+  "credit_line": "Robert A. Waller Fund",
+  "rights": "Public domain. Open Access.",
+  "rights_url": "https://www.artic.edu/open-access/open-access-images",
+  "original_dimensions": [
+    1686,
+    2558
+  ],
+  "source_sha256": "82b9ace5cdb81b74e0a6c83e2bdff56e6b683cb4248b4bd43ca83791203b58d6",
+  "crop_source_pixels": [
+    0,
+    0,
+    1686,
+    2558
+  ],
+  "image_url": "https://www.artic.edu/iiif/2/3b885ae0-4d46-5fe4-d70a-00474827f02c/full/1686,/0/default.jpg",
+  "size": [
+    1088,
+    1650
+  ],
+  "sha256": "982d82ee945b9c5957d6bae57433ce943e34a6edb5eb82a9c8da73bf3048be02",
+  "preparation": "Box in the museum JPEG, in source pixels with exclusive right and bottom. Trim photographic surround where visible. Fit within 1680 × 1650 using Lanczos and encode at JPEG quality 93 with 4:4:4 sampling.",
+  "comparison_label": "Mary Cassatt, The Child's Bath (1893). The Art Institute of Chicago, 1910.2."
+}

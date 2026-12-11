@@ -77,3 +77,30 @@ Each linked record includes the museum's own title, date and credit. Each local 
 The Met and Chicago identify these objects as public domain and provide their reproductions through Open Access. Washington states that its media for this work are in the public domain. [Met Open Access](https://www.metmuseum.org/hubs/open-access) · [Chicago Open Access](https://www.artic.edu/open-access/open-access-images) · [National Gallery of Art image terms](https://www.nga.gov/terms-and-notices).
 
 Each work has three generated direction studies. They imagine what a player might see when turning away from the original. The prompt records name the original and the preceding studies supplied for each generation. [Delft studies](../references/vermeer/concepts) · [Edo studies](../references/hiroshige/concepts) · [Arles studies](../references/bedroom/concepts) · [Giverny studies](../references/giverny/concepts).
+
+## Twenty further museum paintings
+
+The source file for each work records the museum URL, reproduction checksum, exact crop rectangle in the downloaded image, fitted dimensions, credit line and rights statement. The marked landmarks and directional studies are beside it. The museum names the original artists. The reconstructions and views outside the frame were made for Painting Worlds.
+
+| Museum artwork | Artist | Source and crop |
+| --- | --- | --- |
+| [Two Men Contemplating the Moon](https://www.metmuseum.org/art/collection/search/438417) | Caspar David Friedrich | [Image and credit](../references/moonwatchers/source.json) · [Five landmarks](../references/moonwatchers/anchors.jpg) |
+| [A Sunday on La Grande Jatte](https://www.artic.edu/artworks/27992) | Georges Seurat | [Image and credit](../references/grande-jatte/source.json) · [Five landmarks](../references/grande-jatte/anchors.jpg) |
+| [Wheat Field with Cypresses](https://www.metmuseum.org/art/collection/search/436535) | Vincent van Gogh | [Image and credit](../references/wheat-cypresses/source.json) · [Five landmarks](../references/wheat-cypresses/anchors.jpg) |
+| [On the Beach at Trouville](https://www.metmuseum.org/art/collection/search/435749) | Eugène Boudin | [Image and credit](../references/trouville/source.json) · [Five landmarks](../references/trouville/anchors.jpg) |
+| [The Oxbow](https://www.metmuseum.org/art/collection/search/10497) | Thomas Cole | [Image and credit](../references/oxbow/source.json) · [Five landmarks](../references/oxbow/anchors.jpg) |
+| [The Rocky Mountains, Lander's Peak](https://www.metmuseum.org/art/collection/search/10154) | Albert Bierstadt | [Image and credit](../references/landers-peak/source.json) · [Five landmarks](../references/landers-peak/anchors.jpg) |
+| [Heart of the Andes](https://www.metmuseum.org/art/collection/search/10481) | Frederic Edwin Church | [Image and credit](../references/andes/source.json) · [Five landmarks](../references/andes/anchors.jpg) |
+| [Snap the Whip](https://www.metmuseum.org/art/collection/search/11140) | Winslow Homer | [Image and credit](../references/snap-the-whip/source.json) · [Five landmarks](../references/snap-the-whip/anchors.jpg) |
+| [The Dance Class](https://www.metmuseum.org/art/collection/search/438817) | Edgar Degas | [Image and credit](../references/dance-class/source.json) · [Five landmarks](../references/dance-class/anchors.jpg) |
+| [The Boulevard Montmartre on a Winter Morning](https://www.metmuseum.org/art/collection/search/437310) | Camille Pissarro | [Image and credit](../references/winter-boulevard/source.json) · [Five landmarks](../references/winter-boulevard/anchors.jpg) |
+| [Campo Sant'Angelo, Venice](https://www.metmuseum.org/art/collection/search/438103) | Canaletto (Giovanni Antonio Canal) | [Image and credit](../references/campo-angelo/source.json) · [Five landmarks](../references/campo-angelo/anchors.jpg) |
+| [Salisbury Cathedral from the Bishop's Grounds](https://www.metmuseum.org/art/collection/search/435922) | John Constable | [Image and credit](../references/salisbury/source.json) · [Five landmarks](../references/salisbury/anchors.jpg) |
+| [The Repast of the Lion](https://www.metmuseum.org/art/collection/search/438822) | Henri Rousseau (le Douanier) | [Image and credit](../references/lion-repast/source.json) · [Five landmarks](../references/lion-repast/anchors.jpg) |
+| [Mont Sainte-Victoire and the Viaduct of the Arc River Valley](https://www.metmuseum.org/art/collection/search/435877) | Paul Cézanne | [Image and credit](../references/sainte-victoire/source.json) · [Five landmarks](../references/sainte-victoire/anchors.jpg) |
+| [A Woman and Two Men in an Arbor](https://www.metmuseum.org/art/collection/search/436679) | Pieter de Hooch | [Image and credit](../references/dutch-arbor/source.json) · [Five landmarks](../references/dutch-arbor/anchors.jpg) |
+| [Weaning the Calves](https://www.metmuseum.org/art/collection/search/435703) | Rosa Bonheur | [Image and credit](../references/calves/source.json) · [Five landmarks](../references/calves/anchors.jpg) |
+| [By the Seashore](https://www.metmuseum.org/art/collection/search/437430) | Auguste Renoir | [Image and credit](../references/seashore/source.json) · [Five landmarks](../references/seashore/anchors.jpg) |
+| [Young Woman Knitting](https://www.metmuseum.org/art/collection/search/437159) | Berthe Morisot | [Image and credit](../references/knitting/source.json) · [Five landmarks](../references/knitting/anchors.jpg) |
+| [The Child's Bath](https://www.artic.edu/artworks/111442) | Mary Cassatt | [Image and credit](../references/childs-bath/source.json) · [Five landmarks](../references/childs-bath/anchors.jpg) |
+| [The Bridge at Villeneuve-la-Garenne](https://www.metmuseum.org/art/collection/search/437680) | Alfred Sisley | [Image and credit](../references/villeneuve-bridge/source.json) · [Five landmarks](../references/villeneuve-bridge/anchors.jpg) |

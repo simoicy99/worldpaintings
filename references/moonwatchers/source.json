@@ -1,0 +1,35 @@
+{
+  "id": "moonwatchers",
+  "object": 438417,
+  "museum": "The Metropolitan Museum of Art",
+  "record": "https://www.metmuseum.org/art/collection/search/438417",
+  "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/438417",
+  "accession": "2000.51",
+  "title": "Two Men Contemplating the Moon",
+  "museum_title": "Two Men Contemplating the Moon",
+  "artist": "Caspar David Friedrich",
+  "date": "ca. 1825–30",
+  "medium": "Oil on canvas",
+  "credit_line": "Wrightsman Fund, 2000",
+  "rights": "Public domain. Open Access.",
+  "rights_url": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+  "original_dimensions": [
+    4000,
+    3237
+  ],
+  "source_sha256": "1e7b7e24910662f12be1425adff9eb92d8cfc161036b24e5a52020be06801f1f",
+  "crop_source_pixels": [
+    80,
+    81,
+    3912,
+    3140
+  ],
+  "image_url": "https://images.metmuseum.org/CRDImages/ep/original/DP-31997-001-NEW.jpg",
+  "size": [
+    1680,
+    1341
+  ],
+  "sha256": "fa3c911be245a116d2c579d5ac94432dccda053c4f17b85bcf40cfd0fd838a75",
+  "preparation": "Box in the museum JPEG, in source pixels with exclusive right and bottom. Trim photographic surround where visible. Fit within 1680 × 1650 using Lanczos and encode at JPEG quality 93 with 4:4:4 sampling.",
+  "comparison_label": "Caspar David Friedrich, Two Men Contemplating the Moon (ca. 1825–30). The Metropolitan Museum of Art, 2000.51."
+}

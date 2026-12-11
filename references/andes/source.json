@@ -1,0 +1,35 @@
+{
+  "id": "andes",
+  "object": 10481,
+  "museum": "The Metropolitan Museum of Art",
+  "record": "https://www.metmuseum.org/art/collection/search/10481",
+  "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/10481",
+  "accession": "09.95",
+  "title": "Heart of the Andes",
+  "museum_title": "Heart of the Andes",
+  "artist": "Frederic Edwin Church",
+  "date": "1859",
+  "medium": "Oil on canvas",
+  "credit_line": "Bequest of Margaret E. Dows, 1909",
+  "rights": "Public domain. Open Access.",
+  "rights_url": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+  "original_dimensions": [
+    3811,
+    2099
+  ],
+  "source_sha256": "e0be54abb9d69f4f924da4ab4e2ade23464cd134c0a0b534cd58c19187b63c81",
+  "crop_source_pixels": [
+    11,
+    19,
+    3800,
+    2086
+  ],
+  "image_url": "https://images.metmuseum.org/CRDImages/ad/original/DT78.jpg",
+  "size": [
+    1680,
+    916
+  ],
+  "sha256": "0af4a62aee971e8ed6fbf576fd3bf9304fd2d85849c16167095fbc4e620b5691",
+  "preparation": "Box in the museum JPEG, in source pixels with exclusive right and bottom. Trim photographic surround where visible. Fit within 1680 × 1650 using Lanczos and encode at JPEG quality 93 with 4:4:4 sampling.",
+  "comparison_label": "Frederic Edwin Church, Heart of the Andes (1859). The Metropolitan Museum of Art, 09.95."
+}

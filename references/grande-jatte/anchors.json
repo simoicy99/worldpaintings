@@ -1,0 +1,84 @@
+{
+  "crop": {
+    "image": "public/art/grande-jatte/original.jpg",
+    "museum": "The Art Institute of Chicago",
+    "object": 27992,
+    "accession": "1926.224",
+    "region": [
+      0,
+      0,
+      1686,
+      1130
+    ],
+    "rotation": 0,
+    "size": [
+      1680,
+      1126
+    ],
+    "sha256": "efd42d74f68facac4efac8020c87c8cdc7bebbce500bbfe792fc1efc8c38eb3c",
+    "url": "https://www.artic.edu/iiif/2/2d484387-2509-5e8e-2c43-22f9981972eb/full/1686,/0/default.jpg"
+  },
+  "coordinates": "Origin at upper left of the saved crop. The five landmarks were marked on the museum image before building.",
+  "anchors": [
+    {
+      "id": "parasol",
+      "description": "Top of the near woman's dark parasol",
+      "pixel": [
+        1448,
+        126
+      ],
+      "uv": [
+        0.861905,
+        0.111901
+      ]
+    },
+    {
+      "id": "hat",
+      "description": "Top hat of the seated foreground man",
+      "pixel": [
+        376,
+        613
+      ],
+      "uv": [
+        0.22381,
+        0.544405
+      ]
+    },
+    {
+      "id": "small-child",
+      "description": "White child's hat",
+      "pixel": [
+        773,
+        467
+      ],
+      "uv": [
+        0.460119,
+        0.414742
+      ]
+    },
+    {
+      "id": "brim",
+      "description": "Red parasol crown in the middle distance",
+      "pixel": [
+        850,
+        162
+      ],
+      "uv": [
+        0.505952,
+        0.143872
+      ]
+    },
+    {
+      "id": "trunk",
+      "description": "Base of the tall central park tree",
+      "pixel": [
+        1028,
+        423
+      ],
+      "uv": [
+        0.611905,
+        0.375666
+      ]
+    }
+  ]
+}

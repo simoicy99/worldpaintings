@@ -1,0 +1,35 @@
+{
+  "id": "grande-jatte",
+  "object": 27992,
+  "museum": "The Art Institute of Chicago",
+  "record": "https://www.artic.edu/artworks/27992",
+  "api": "https://api.artic.edu/api/v1/artworks/27992",
+  "accession": "1926.224",
+  "title": "A Sunday on La Grande Jatte",
+  "museum_title": "A Sunday on La Grande Jatte — 1884",
+  "artist": "Georges Seurat",
+  "date": "1884–86, border added 1888–89",
+  "medium": "Oil on canvas",
+  "credit_line": "Helen Birch Bartlett Memorial Collection",
+  "rights": "Public domain. Open Access.",
+  "rights_url": "https://www.artic.edu/open-access/open-access-images",
+  "original_dimensions": [
+    1686,
+    1130
+  ],
+  "source_sha256": "14a893bee0c73c9bae05508c1901e2cdf7940d4686988d17360d098dff561d7f",
+  "crop_source_pixels": [
+    0,
+    0,
+    1686,
+    1130
+  ],
+  "image_url": "https://www.artic.edu/iiif/2/2d484387-2509-5e8e-2c43-22f9981972eb/full/1686,/0/default.jpg",
+  "size": [
+    1680,
+    1126
+  ],
+  "sha256": "efd42d74f68facac4efac8020c87c8cdc7bebbce500bbfe792fc1efc8c38eb3c",
+  "preparation": "Box in the museum JPEG, in source pixels with exclusive right and bottom. Trim photographic surround where visible. Fit within 1680 × 1650 using Lanczos and encode at JPEG quality 93 with 4:4:4 sampling.",
+  "comparison_label": "Georges Seurat, A Sunday on La Grande Jatte (1884–86, border added 1888–89). The Art Institute of Chicago, 1926.224."
+}

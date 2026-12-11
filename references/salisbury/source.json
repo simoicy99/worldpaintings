@@ -1,0 +1,35 @@
+{
+  "id": "salisbury",
+  "object": 435922,
+  "museum": "The Metropolitan Museum of Art",
+  "record": "https://www.metmuseum.org/art/collection/search/435922",
+  "api": "https://collectionapi.metmuseum.org/public/collection/v1/objects/435922",
+  "accession": "50.145.8",
+  "title": "Salisbury Cathedral from the Bishop's Grounds",
+  "museum_title": "Salisbury Cathedral from the Bishop's Grounds",
+  "artist": "John Constable",
+  "date": "ca. 1825",
+  "medium": "Oil on canvas",
+  "credit_line": "Bequest of Mary Stillman Harkness, 1950",
+  "rights": "Public domain. Open Access.",
+  "rights_url": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+  "original_dimensions": [
+    1955,
+    1541
+  ],
+  "source_sha256": "65fbcccfbfe20db5b77903ad1da872175b0d55dfb36f58690f847cf45e393d6e",
+  "crop_source_pixels": [
+    8,
+    11,
+    1949,
+    1535
+  ],
+  "image_url": "https://images.metmuseum.org/CRDImages/ep/original/DP164837.jpg",
+  "size": [
+    1680,
+    1319
+  ],
+  "sha256": "b72ce54e5624208cd0f0eae3d0b59be109be30f4ab44711407638c4cdea52e3f",
+  "preparation": "Box in the museum JPEG, in source pixels with exclusive right and bottom. Trim photographic surround where visible. Fit within 1680 × 1650 using Lanczos and encode at JPEG quality 93 with 4:4:4 sampling.",
+  "comparison_label": "John Constable, Salisbury Cathedral from the Bishop's Grounds (ca. 1825). The Metropolitan Museum of Art, 50.145.8."
+}

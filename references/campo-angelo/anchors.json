@@ -1,0 +1,84 @@
+{
+  "crop": {
+    "image": "public/art/campo-angelo/original.jpg",
+    "museum": "The Metropolitan Museum of Art",
+    "object": 438103,
+    "accession": "2019.141.5",
+    "region": [
+      72,
+      56,
+      3916,
+      2373
+    ],
+    "rotation": 0,
+    "size": [
+      1680,
+      1013
+    ],
+    "sha256": "299716ecab270c544b9003823789a44ecb5b039a17fc9a64250bb77f54221c68",
+    "url": "https://images.metmuseum.org/CRDImages/ep/original/DP-19650-001.jpg"
+  },
+  "coordinates": "Origin at upper left of the saved crop. The five landmarks were marked on the museum image before building.",
+  "anchors": [
+    {
+      "id": "spire",
+      "description": "Tip of the tall campanile",
+      "pixel": [
+        705,
+        31
+      ],
+      "uv": [
+        0.419643,
+        0.030602
+      ]
+    },
+    {
+      "id": "church-door",
+      "description": "Arch over the pale church door",
+      "pixel": [
+        946,
+        685
+      ],
+      "uv": [
+        0.563095,
+        0.676209
+      ]
+    },
+    {
+      "id": "well-left",
+      "description": "Lip on the left well",
+      "pixel": [
+        524,
+        836
+      ],
+      "uv": [
+        0.311905,
+        0.825271
+      ]
+    },
+    {
+      "id": "well-right",
+      "description": "Lip on the right well",
+      "pixel": [
+        1390,
+        835
+      ],
+      "uv": [
+        0.827381,
+        0.824284
+      ]
+    },
+    {
+      "id": "right-roof",
+      "description": "Roof pinnacle on the far right",
+      "pixel": [
+        1603,
+        185
+      ],
+      "uv": [
+        0.954167,
+        0.182626
+      ]
+    }
+  ]
+}
