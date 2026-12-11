@@ -261,13 +261,13 @@ class Check:
         self.click(page.locator('#compare [data-close]'))
         need(not page.locator('#compare[open]').count(), 'Compare did not close')
 
-    def pulse(self, kind):
+    def pulse(self, kind, hold=PULSE_MS):
         """One short real input: a key tap on desktop, a joystick push on the phone profile."""
         page = self.page
         if not self.args.phone:
             key = {'forward': 'KeyW', 'right': 'KeyD'}[kind]
             page.keyboard.down(key)
-            page.wait_for_timeout(PULSE_MS)
+            page.wait_for_timeout(hold)
             page.keyboard.up(key)
             return
         b = page.locator('#joystick').bounding_box()
@@ -280,21 +280,22 @@ class Check:
                 self.touch.send('Input.dispatchTouchEvent', {'type': kind_, 'touchPoints': [
                     {'x': x, 'y': y, 'id': 0, 'radiusX': 6, 'radiusY': 6, 'force': 1} for x, y in points]})
             send('touchStart', c), send('touchMove', ((c[0] + t[0]) / 2, (c[1] + t[1]) / 2)), send('touchMove', t)
-            page.wait_for_timeout(PULSE_MS)
+            page.wait_for_timeout(hold)
             send('touchEnd')
         else:  # the WebKit driver has no touch-move; a mouse drag on the pad is the closest real input
             page.mouse.move(*c)
             page.mouse.down()
             page.mouse.move(*t, steps=2)
-            page.wait_for_timeout(PULSE_MS)
+            page.wait_for_timeout(hold)
             page.mouse.up()
 
     def run(self, kind, box):
         """PULSES steps of (input | idle) with a settled frame after each: total (dx, dy) and mean frame change."""
         self.frames(3)
         prev, dx, dy, changes = self.snap(box), 0.0, 0.0, []
-        for _ in range(PULSES):
-            self.page.wait_for_timeout(PULSE_MS) if kind == 'idle' else self.pulse(kind)
+        n, hold = (3, 300) if self.args.phone else (PULSES, PULSE_MS)  # a phone's 30 ms press moves under one pixel: fewer, longer real holds
+        for _ in range(n):
+            self.page.wait_for_timeout(hold) if kind == 'idle' else self.pulse(kind, hold)
             self.frames(3)
             cur = self.snap(box)
             sx, sy, conf = shift(prev, cur)
