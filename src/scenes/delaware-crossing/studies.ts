@@ -44,26 +44,56 @@ export async function cleanStudies(a: AtelierContext): Promise<void> {
   if (r) swap.uSideR = texture(r);
   if (!Object.keys(swap).length) return;
 
-  // an empty, never-culled mesh whose first render hands the cleaned studies to this world's
-  // environment materials (built after the scene's own objects), then retires
-  const hook = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial());
-  hook.name = 'studies: cleaned side views';
-  hook.frustumCulled = false;
-  hook.onBeforeRender = () => {
+  // The environment shell is added by the atelier after build(), so the swap rides the first
+  // render of a real mesh this scene already built: by then the shell's materials exist, and
+  // their uniforms are read when the shell draws. The host keeps its own callback, is only
+  // exempted from culling until the hand-over has happened, and the cleaned textures are
+  // released with the host's material when the world disposes.
+  const drawable = (o: THREE.Object3D): boolean => {
+    for (let p: THREE.Object3D | null = o; p; p = p.parent) if (!p.visible) return false;
+    return true;
+  };
+  let host: THREE.Mesh | undefined;
+  let radius = 0;
+  a.scene.traverse((o) => {
+    const m = o as THREE.Mesh;
+    if (!m.isMesh || !m.material || !m.geometry || !drawable(m)) return;
+    const g = m.geometry;
+    if (!g.attributes.position?.count) return;
+    if (!g.boundingSphere) g.computeBoundingSphere();
+    const r = g.boundingSphere?.radius ?? 0;
+    if (r > radius) {
+      radius = r;
+      host = m;
+    }
+  });
+  if (!host) {
+    for (const t of Object.values(swap)) t.dispose();
+    return;
+  }
+
+  const mesh = host;
+  const own = mesh.onBeforeRender;
+  const culled = mesh.frustumCulled;
+  mesh.frustumCulled = false;
+  mesh.onBeforeRender = function (this: THREE.Mesh, ...args: Parameters<THREE.Object3D['onBeforeRender']>) {
+    own.apply(this, args);
+    let swapped = false;
     a.scene.traverse((o) => {
       const m = (o as THREE.Mesh).material as THREE.ShaderMaterial | THREE.ShaderMaterial[] | undefined;
       for (const mat of Array.isArray(m) ? m : m ? [m] : []) {
         const u = mat.uniforms;
         if (!u || !u.uSideL || !u.uHasSide) continue;
         for (const [k, t] of Object.entries(swap)) if (u[k]) u[k].value = t;
+        swapped = true;
       }
     });
-    hook.visible = false;
-    hook.onBeforeRender = () => {};
+    if (!swapped) return; // shell not in the scene yet: try again next draw
+    mesh.onBeforeRender = own;
+    mesh.frustumCulled = culled;
   };
-  // the textures go when the world releases the hook's material
-  (hook.material as THREE.MeshBasicMaterial).addEventListener('dispose', () => {
+  const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+  mats[0].addEventListener('dispose', () => {
     for (const t of Object.values(swap)) t.dispose();
   });
-  a.scene.add(hook);
 }
