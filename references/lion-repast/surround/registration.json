@@ -1,0 +1,15 @@
+{
+  "id": "lion-repast",
+  "source_rect_uv": [
+    0.18,
+    0.275,
+    0.82,
+    0.725
+  ],
+  "purpose": "An extended clean background behind physically reconstructed foreground objects. The opening still uses the museum crop.",
+  "prompt": "Paint one full-bleed SQUARE continuous environmental background plate for a historically grounded walkable painting. The first reference is a position guide: the museum painting is centered at normalized rectangle [0.18, 0.275, 0.82, 0.725] on a wider square. Use the original central composition only to REGISTER horizon height, sloping terrain, lighting and brushwork. The large margins are working space, not a mat. Fill the entire square, expand naturally beyond all four edges, no border or inset, no edge of canvas; maintain the internal geometry and perspective of the guide when central occluding objects are removed. The second reference is the same museum landscape at full size, supplied for the brushwork and palette. The empty lower understory of a Rousseau jungle at dusk, with cool blue-green soil, jade ground leaves arching at different depths, narrow overlapping plant silhouettes and quiet forest stems blending into the dark middle distance. Continue the painter’s broad decorative rhythm and grey-blue mist behind the tree line. Remove the lion, its food, the white tuft, orange flowers, yellow fruit and the distinctive blue blossom, any repeated focal landmark, any sun or moon disk. Do not duplicate those foreground cutouts. Replace them with coherent low dark roots and broken layers of leaves, broadly painted in teal, under the original radial fronds; no uniform flat plate, no hard outline around where subjects used to be. All sky or canopy outside the guide should carry the same dim light. This asset should be what the painter would see in one continuous space if the objects right in front of the painter had been physically removed. Maintain relative horizon altitude in the square guide. No lettering, text labels, diagrams or composite visible.",
+  "registered_guide_sha256": "f3f71858fb68d1b7ca2a97e3bdccef4a9f09da6b51bf1ad4eabc8f2d43e90f92",
+  "final_webp_sha256": "49d03f9562a4d5304c882b9e748c2e4e5c55f9674de3f0acbb83f37ed9ff0589",
+  "generation": "OpenAI ImageGen, source-registered edit.",
+  "review": "Blue-green brush and arching grasses recede into the jungle under an open patch of sky. No lion, focal flowers or white disk appear in the regenerated understory."
+}

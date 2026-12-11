@@ -1,0 +1,55 @@
+{
+  "title": "The Rocky Mountains, Lander's Peak: as-built plan",
+  "bounds": [-60, -82, 60, 60],
+  "painter": [0, 0],
+  "key": "Metres. +X right, -Z ahead toward Lander's Peak. The painter stands on a rocky knoll at the origin, eye 1.6 m, 52 degree vertical field, pitch +11.8 degrees. Heights are relative to the painter's feet: the camp meadow is at -3.6 m (so the eye is 5.2 m above the camp ground, as the figures' size and the eye-level row of the canvas require), the stony bank forward-left is at -3.1 to -1.7 m, the crag behind the left shoulder tops out at +2.5 m, the lake arm on the left lies at -4.15 m. Walking is free within 58 m of the painter except through solid things and into the water (left of x = -43.5 behind z = -40). The lake proper begins 90 m ahead; the falls stand 470 m and the summit 500 m ahead, outside this plan.",
+  "features": [
+    { "id": "tripod", "label": "Hide tripod: three real poles 2.3 m tall, painted bundle with a modelled far side and quiver", "at": [-7.7, -24.4], "radius": 0.6 },
+    { "id": "stony-bank", "label": "Stony bank at the knoll's foot: four painted slabs with modelled bodies, two scree stones, brush", "at": [-13.5, -22.0], "radius": 3.6 },
+    { "id": "marmot", "label": "Marmot upright at its burrow (modelled, 0.45 m)", "at": [-10.8, -18.1], "radius": 0.3 },
+    { "id": "knoll", "label": "Painter's knoll, crest about 12 m across, falling 3.6 m to the meadow over 18 m ahead", "at": [-2.0, 3.0], "radius": 6.5 },
+    { "id": "lookout", "label": "Crag behind the painter's left shoulder, +2.5 m, reached by a 9 m ramp from the trail; granite on its far sides", "at": [-7.0, 7.5], "radius": 1.6 },
+    { "id": "cooking-ground", "label": "Cooking ground: ring of nine stones, crossed logs, kettle on a three-pole tripod, log seat with a folded blanket, stump, split firewood", "at": [2.6, 3.6], "radius": 1.3 },
+    { "id": "log-seat", "label": "Log seat, 2.2 m long", "at": [5.0, 4.55], "radius": 1.1 },
+    { "id": "camp-council", "label": "Council in the camp: three traced knots of people with the mounted man above them, 2 to 4.5 m across", "at": [12.5, -27.6], "radius": 2.4 },
+    { "id": "pack-horse", "label": "Dark pack horse carrying an elk (near-horse anchor), pale horse and saddled chestnut beside it, the couple at its head", "at": [9.0, -31.0], "radius": 2.2 },
+    { "id": "game-pile", "label": "Heap of game: seven low mounds on the ground, the butcher kneeling at its near end", "at": [9.0, -25.3], "radius": 2.6 },
+    { "id": "seated-women", "label": "Two seated women at a blanket, the running boy 4 m beyond", "at": [5.1, -24.7], "radius": 0.7 },
+    { "id": "campfire", "label": "Camp fire: six crossed logs and flames, dark dog beside it", "at": [16.1, -24.8], "radius": 0.9 },
+    { "id": "awning", "label": "Hide awning on poles, 5.9 m wide and 2.8 m deep, reclining family and white dog in front", "at": [20.2, -32.2], "radius": 3.0 },
+    { "id": "great-hide-lodge", "label": "Great hide lodge on the canvas's right edge: cone 5.1 m across, 6 m to the pole crossing, 13 poles, smoke flaps", "at": [23.8, -31.2], "radius": 2.6 },
+    { "id": "tall-dark-lodge", "label": "Tall dark lodge, 4.4 m across, 13 poles; grey horse in front of it", "at": [21.4, -48.2], "radius": 2.2 },
+    { "id": "lodge-behind-awning", "label": "Lodge behind the awning, 4.2 m across", "at": [33.9, -51.9], "radius": 2.1 },
+    { "id": "anchor-lodge", "label": "Lodge whose pole crossing is the tall-tipi anchor, 5.1 m across; low dark shelter 9 m in front of it; small lodge 8 m to its left", "at": [25.0, -64.4], "radius": 2.6 },
+    { "id": "herd", "label": "Herd crossing the meadow: five traced groups, two riders, a foal", "at": [1.5, -37.0], "radius": 5.5 },
+    { "id": "riders", "label": "Two riders on a white and a roan horse, a standing man, three dark horses", "at": [-4.5, -38.2], "radius": 2.6 },
+    { "id": "great-tree", "label": "Great cottonwood: traced trunk 1.3 m thick, crown in three masses at 43, 47 and 50 m, modelled limbs and leaf masses behind; top at +15 m", "at": [-25.2, -45.8], "radius": 5.0 },
+    { "id": "twin-tree", "label": "Twin-trunk cottonwood (left-pine anchor in its right crown mass): two leaning traced trunks, crown in two masses", "at": [-21.0, -55.0], "radius": 4.6 },
+    { "id": "edge-tree", "label": "Sunlit cottonwood on the canvas's left edge; its left half is modelled beyond the frame", "at": [-39.5, -52.6], "radius": 4.5 },
+    { "id": "grove-lodges", "label": "Three lodges beyond the grove at (-27.6, -64.3), (-19.3, -74.3) and (-12.3, -77.2), 4.9 to 6.1 m across, beyond the walk limit", "at": [-19.3, -74.3], "radius": 3.0 },
+    { "id": "meadow-lodge", "label": "Further lodge outside the canvas on the right, 5 m across, with a meat rack of seven strips", "at": [35.0, -12.0], "radius": 2.5 },
+    { "id": "shore-cottonwoods", "label": "Five modelled cottonwoods along the lake arm, 13 to 17 m, at (-29, -3), (-33, 9), (-25, 19), (-35.5, -17), (-21, 31)", "at": [-29.0, 6.0], "radius": 6.0 },
+    { "id": "lake-arm", "label": "Western arm of the lake with a reed fringe; water from about x = -42", "at": [-48.0, 10.0], "radius": 6.0 },
+    { "id": "rear-cottonwoods", "label": "Three modelled cottonwoods behind the painter at (10.5, 14.5), (-7, 23), (19, 30), 14 to 17 m", "at": [10.5, 14.5], "radius": 5.0 },
+    { "id": "rear-trail", "label": "Packed trail leaving the knoll to the rear, 1.3 m wide, three grazing horses beside it", "at": [0.8, 22.0], "radius": 0.7 },
+    { "id": "grazing-horses", "label": "Six modelled horses outside the canvas: (-20, 4.5), (7.5, 24.5), (13.5, 29.5), (-11, 33), (29, 1.5), (33.5, -4.5)", "at": [7.5, 24.5], "radius": 1.2 }
+  ],
+  "routes": [
+    {
+      "id": "route-1",
+      "purpose": "Leave the knoll by the trail on its forward-left flank, dropping 3.1 m, and stop on the foot of the stony bank among the painted slabs, with the marmot at its burrow three metres to the left. The hide tripod stands 4 m ahead, close enough to read its three poles and the folds of the bundle, with the herd, the camp and the falls beyond it.",
+      "waypoints": [[-0.9, -5.0], [-3.2, -10.5], [-6.2, -15.5], [-8.9, -20.4]],
+      "lookAt": [-7.7, -2.1, -24.4],
+      "target": "tripod"
+    },
+    {
+      "id": "route-2",
+      "purpose": "Turn back along the trail past the cooking ground and its kettle, then climb the 9 m ramp to the top of the crag, 2.5 m above the painter's stand. Turn round there and look over the knoll, the trail and the cooking fire to the whole camp, 8 m below the eye, with the lake and the falls behind it.",
+      "waypoints": [[0.9, 4.4], [-2.8, 7.0], [-7.0, 7.5]],
+      "lookAt": [12.5, -2.6, -27.6],
+      "target": "camp-council"
+    }
+  ],
+  "sky_mode": "outdoor",
+  "map_note": "Route 1 is 22.5 m (over the 15 m guideline because the nearest painted object, the tripod, stands 25.6 m from the painter); ground heights at its points are -0.07, -1.12, -2.64 and -3.09 m. Route 2 is 13.2 m and rises to +1.26 m at its second point and +2.51 m at its end. Both were sampled every 5 cm against the built collision and are clear. The camp can be walked into beyond route 1: the council is 30 m from the painter, the great hide lodge 39 m, the tall dark lodge 53 m, the great cottonwood 52 m. Lodges, trunks, the awning, figures, stones, the fires and the modelled trees block walking. The drawn trails are the knoll trail (first 15 m of route 1), the lookout path (route 2) and the rear trail; the meadow itself is open ground."
+}

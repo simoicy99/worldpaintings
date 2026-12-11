@@ -1,0 +1,183 @@
+{
+  "_generated_by": "tools/atelier_plan.py",
+  "_about": "Generated from references/landers-peak/layout.json. Routes use walk_to and face_toward: closed-loop real keyboard and pointer input, never a teleport. Run with --size native for the painting's own pixel size. Mobile pad vectors are aimed at the artist-marked first waypoint and are unverified until the capture run reads the camera. ",
+  "world": "landers-peak",
+  "original": "public/art/landers-peak/original.jpg",
+  "anchors": "references/landers-peak/anchors.json",
+  "sky_mode": "outdoor",
+  "comparison_title": "The Rocky Mountains, Lander's Peak",
+  "settle_ms": 700,
+  "limits": {
+    "max_route_seconds": 40,
+    "max_walk_video_seconds": 80,
+    "max_mobile_video_seconds": 40,
+    "obstruction_ratio": 0.35
+  },
+  "directions": [
+    {
+      "view": "front",
+      "yaw_offset": 0,
+      "pitch": "start"
+    },
+    {
+      "view": "left",
+      "yaw_offset": 90,
+      "pitch": "start"
+    },
+    {
+      "view": "right",
+      "yaw_offset": -90,
+      "pitch": "start"
+    },
+    {
+      "view": "back",
+      "yaw_offset": 180,
+      "pitch": "start"
+    },
+    {
+      "view": "up",
+      "yaw_offset": 0,
+      "pitch": 62
+    },
+    {
+      "view": "zenith",
+      "yaw_offset": 0,
+      "pitch": 84
+    }
+  ],
+  "routes": [
+    {
+      "id": "route-1",
+      "purpose": "Leave the knoll by the trail on its forward-left flank, dropping 3.1 m, and stop on the foot of the stony bank among the painted slabs, with the marmot at its burrow three metres to the left. The hide tripod stands 4 m ahead, close enough to read its three poles and the folds of the bundle, with the herd, the camp and the falls beyond it.",
+      "target": "tripod",
+      "start_xz": [
+        0,
+        0
+      ],
+      "end_region": {
+        "centre": [
+          -8.9,
+          -20.4
+        ],
+        "radius": 0.6
+      },
+      "steps": [
+        {
+          "walk_to": [
+            -0.9,
+            -5.0
+          ]
+        },
+        {
+          "walk_to": [
+            -3.2,
+            -10.5
+          ]
+        },
+        {
+          "walk_to": [
+            -6.2,
+            -15.5
+          ]
+        },
+        {
+          "walk_to": [
+            -8.9,
+            -20.4
+          ]
+        },
+        {
+          "face_toward": [
+            -7.7,
+            -2.1,
+            -24.4
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "route-1-view"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "route-2",
+      "purpose": "Turn back along the trail past the cooking ground and its kettle, then climb the 9 m ramp to the top of the crag, 2.5 m above the painter's stand. Turn round there and look over the knoll, the trail and the cooking fire to the whole camp, 8 m below the eye, with the lake and the falls behind it.",
+      "target": "camp-council",
+      "start_xz": [
+        0,
+        0
+      ],
+      "end_region": {
+        "centre": [
+          -7.0,
+          7.5
+        ],
+        "radius": 0.6
+      },
+      "steps": [
+        {
+          "walk_to": [
+            0.9,
+            4.4
+          ]
+        },
+        {
+          "walk_to": [
+            -2.8,
+            7.0
+          ]
+        },
+        {
+          "walk_to": [
+            -7.0,
+            7.5
+          ]
+        },
+        {
+          "face_toward": [
+            12.5,
+            -2.6,
+            -27.6
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "route-2-view"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    }
+  ],
+  "mobile": {
+    "viewport": [
+      390,
+      844
+    ],
+    "device_scale_factor": 3,
+    "screenshot_scale": "device",
+    "joystick_vector": [
+      -0.151,
+      -0.837
+    ],
+    "joystick_ms": 1095,
+    "drag_px": [
+      -140,
+      0
+    ],
+    "drag_ms": 700,
+    "together_vector": [
+      -0.493,
+      -0.693
+    ],
+    "together_ms": 895
+  }
+}

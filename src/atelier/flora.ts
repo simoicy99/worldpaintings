@@ -12,6 +12,8 @@ interface Ctx {
   leaves: THREE.BufferGeometry[];
   fronds: THREE.BufferGeometry[];
   leaf: THREE.Color;
+  /** detail factor for distance from the painter (1 within the walkable foreground) */
+  far: number;
 }
 
 const tmpC = new THREE.Color();
@@ -36,7 +38,10 @@ export function buildTree(
   g.name = name;
   g.position.set(x, ground, z);
   const leaf = new THREE.Color(color);
-  const ctx: Ctx = { kit, ground, rand: rng(name + style), wood: [], leaves: [], fronds: [], leaf };
+  // the walk stays near the painter (origin): distant trees are only ever seen small
+  const dist = Math.hypot(x, z);
+  const far = dist < 28 ? 1 : Math.max(0.16, Math.pow(28 / dist, 1.4));
+  const ctx: Ctx = { kit, ground, rand: rng(name + style), wood: [], leaves: [], fronds: [], leaf, far };
   const h = Math.max(0.5, height);
   let trunkR = 0.03 * h + 0.04;
   switch (style) {
@@ -60,7 +65,7 @@ export function buildTree(
   const bark = style === 'bare' ? new THREE.Color(color) : barkFor(leaf);
   const barkHex = '#' + bark.getHexString();
   if (ctx.wood.length) addMerged(g, name + ':wood', ctx.wood, kit.shared_(barkHex), false);
-  if (ctx.leaves.length) addMerged(g, name + ':foliage', ctx.leaves, kit.shared_('', style === 'pine' ? 'needle' : 'vc'), true);
+  if (ctx.leaves.length) addMerged(g, name + ':foliage', ctx.leaves, kit.shared_('', style === 'pine' ? 'needle' : style === 'broadleaf' || style === 'cypress' ? 'vc2' : 'vc'), true);
   if (ctx.fronds.length) addMerged(g, name + ':fronds', ctx.fronds, kit.shared_('', 'vc2'), true);
   g.userData.trunkRadius = trunkR;
   return g;
@@ -125,40 +130,229 @@ function blob(ctx: Ctx, c: THREE.Vector3, r: THREE.Vector3, crown: THREE.Vector3
   ctx.leaves.push(geo);
 }
 
+/* ------------------------------------------------------------------ broadleaf foliage */
+
+/** Foliage budget: taller trees get more clumps; phones (coarse pointer) about a third fewer. */
+function leafDetail(h: number, far = 1): number {
+  const coarse = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
+  return Math.max(0.12, Math.min(1, Math.max(0.5, h / 10)) * (coarse ? 0.65 : 1) * far);
+}
+
+interface Paint {
+  rand: () => number;
+  leaf: THREE.Color;
+}
+
+/**
+ * One leaf clump: a small crumpled star of uneven points, cupped outward and drooping at the
+ * tips, facing n. Its vertex normals dome around n so a cluster of clumps shades softly as one
+ * broken mass rather than as faceted cards. Front faces point along n.
+ */
+function clump(
+  P: Paint,
+  b: Builder,
+  p: THREE.Vector3,
+  n: THREE.Vector3,
+  size: number,
+  tone: number,
+  stretch: number,
+  droop: number,
+): void {
+  const R = P.rand;
+  const m = R() < 0.5 ? 6 : 7;
+  const u = new THREE.Vector3().crossVectors(n, Math.abs(n.y) > 0.92 ? tv2.set(1, 0, 0) : UP).normalize();
+  const w = new THREE.Vector3().crossVectors(n, u);
+  const base = b.count;
+  const rot = R() * Math.PI * 2;
+  // painterly hue: bright clumps warm toward yellow, shaded ones cool toward blue-green
+  const hueShift = -0.03 * (tone - 0.6) + (R() - 0.5) * 0.03;
+  const satShift = (tone - 0.6) * 0.12 + (R() - 0.5) * 0.06;
+  const put = (q: THREE.Vector3, k: number, bend: number): void => {
+    b.pos.push(q.x, q.y, q.z);
+    tv3.copy(q).sub(p).multiplyScalar(bend / size).add(n).normalize();
+    b.nor.push(tv3.x, tv3.y, tv3.z);
+    tmpC.copy(P.leaf).multiplyScalar(k);
+    tmpC.offsetHSL(hueShift, satShift, 0);
+    b.col.push(tmpC.r, tmpC.g, tmpC.b);
+  };
+  put(p.clone().addScaledVector(n, size * 0.14), tone * 0.86, 0);
+  for (let k = 0; k < 2 * m; k++) {
+    const a = rot + ((k + (R() - 0.5) * 0.5) / (2 * m)) * Math.PI * 2;
+    const tip = k % 2 === 0;
+    const rad = size * (tip ? 0.85 + R() * 0.3 : 0.55 + R() * 0.2);
+    const x = Math.cos(a) * rad;
+    const y = Math.sin(a) * rad * stretch;
+    const q = p
+      .clone()
+      .addScaledVector(u, x)
+      .addScaledVector(w, y)
+      .addScaledVector(n, -0.2 * rad - (R() - 0.5) * 0.12 * size)
+      .add(tv1.set(0, -droop * rad * (0.6 + 0.6 * R()), 0));
+    // tips catch the light or fall into shade; notches are a little darker
+    put(q, tone * (tip ? 0.92 + 0.3 * R() : 0.8 + 0.1 * R()), 0.55);
+  }
+  for (let k = 0; k < 2 * m; k++) b.idx.push(base, base + 1 + k, base + 1 + ((k + 1) % (2 * m)));
+}
+
+interface LeafCluster {
+  c: THREE.Vector3;
+  r: THREE.Vector3;
+}
+
+/**
+ * A broken crown: each cluster is a lumpy shell of leaf clumps with noise-shaped bays and holes,
+ * a ragged sparse underside (so the limbs show), and a few big dark clumps inside for depth seen
+ * through the gaps. Clumps buried inside a neighbouring cluster are skipped. Shade is painted
+ * into the vertex colours: sunlit top and outside, cool dark inside and below.
+ */
+function foliage(
+  P: Paint,
+  b: Builder,
+  clusters: LeafCluster[],
+  crown: THREE.Vector3,
+  crownR: THREE.Vector3,
+  detail: number,
+  card = 1,
+): void {
+  const R = P.rand;
+  const dir = new THREE.Vector3();
+  const p = new THREE.Vector3();
+  const nrm = new THREE.Vector3();
+  const rel = new THREE.Vector3();
+  const buried = (q: THREE.Vector3, self: number): boolean => {
+    for (let j = 0; j < clusters.length; j++) {
+      if (j === self) continue;
+      const o = clusters[j];
+      rel.copy(q).sub(o.c);
+      if ((rel.x / o.r.x) ** 2 + (rel.y / o.r.y) ** 2 + (rel.z / o.r.z) ** 2 < 0.55) return true;
+    }
+    return false;
+  };
+  clusters.forEach((cl, ci) => {
+    const s = (cl.r.x + cl.r.y + cl.r.z) / 3;
+    const size = s * 0.25 * card / Math.sqrt(Math.max(0.12, detail));
+    const n = Math.round(6.5 * (s / size) ** 2);
+    const seedA = R() * 60;
+    const seedB = R() * 60;
+    for (let k = 0; k < n; k++) {
+      // even-ish spread over the sphere (spiral) with jitter, so coverage has no accidental bald spots
+      const zf = 1 - (2 * (k + 0.5)) / n;
+      const ph = k * 2.39996 + seedA + (R() - 0.5) * 0.9;
+      const rr = Math.sqrt(1 - zf * zf);
+      dir.set(Math.cos(ph) * rr, zf, Math.sin(ph) * rr);
+      if (dir.y < -0.2 && R() < 0.4 + 0.4 * -dir.y) continue; // ragged, open underside
+      const hole = noise3(dir.x * 1.9 + seedB, dir.y * 1.9, dir.z * 1.9 + ci);
+      if (hole < 0.4) continue; // coherent bays and sky holes through the mass
+      const bump = noise3(dir.x * 2.6 + seedA, dir.y * 2.6 + ci, dir.z * 2.6);
+      const rho = 0.68 + 0.55 * (bump - 0.5) + 0.25 * (hole - 0.5) + (R() - 0.5) * 0.14;
+      p.set(cl.c.x + dir.x * cl.r.x * rho, cl.c.y + dir.y * cl.r.y * rho, cl.c.z + dir.z * cl.r.z * rho);
+      if (buried(p, ci)) continue;
+      // light: upward and outward faces bright, inner and lower dark (distributed, not a gradient band)
+      rel.copy(p).sub(crown);
+      const outward = Math.min(1.2, Math.sqrt((rel.x / crownR.x) ** 2 + (rel.z / crownR.z) ** 2 + (rel.y / crownR.y) ** 2));
+      const upF = Math.max(-1, Math.min(1, rel.y / crownR.y));
+      nrm.copy(dir).multiplyScalar(0.6).addScaledVector(rel.normalize(), 0.4);
+      nrm.x += (R() - 0.5) * 0.5;
+      nrm.y += 0.25 + (R() - 0.5) * 0.4;
+      nrm.z += (R() - 0.5) * 0.5;
+      nrm.normalize();
+      let tone = 0.55 + 0.25 * (upF * 0.5 + 0.5) + 0.22 * Math.min(1, outward) + 0.18 * (dir.y * 0.5 + 0.5) + (R() - 0.5) * 0.24;
+      if (R() < 0.08 && dir.y > -0.1) tone *= 1.25; // a sunlit fleck
+      const sz = size * (0.75 + R() * 0.5) * (dir.y < -0.3 ? 0.8 : 1);
+      clump(P, b, p, nrm, sz, Math.max(0.25, tone), 0.85 + R() * 0.3, 0.12 + R() * 0.15);
+    }
+    // dark interior: the shaded depth seen between the outer clumps
+    const inner = Math.max(2, Math.round(7 * detail));
+    for (let k = 0; k < inner; k++) {
+      dir.set(R() - 0.5, R() - 0.35, R() - 0.5).normalize();
+      const rho = 0.25 + R() * 0.3;
+      p.set(cl.c.x + dir.x * cl.r.x * rho, cl.c.y + dir.y * cl.r.y * rho, cl.c.z + dir.z * cl.r.z * rho);
+      nrm.copy(dir).add(tv1.set(0, 0.3, 0)).normalize();
+      clump(P, b, p, nrm, size * (1.3 + R() * 0.4), 0.32 + R() * 0.12, 1, 0.1);
+    }
+  });
+}
+
+/**
+ * Generic deciduous tree: a trunk that forks into a few curving limbs, sub-limbs to separate leaf
+ * clusters and twigs into each, under a broken crown of leaf clumps with real gaps between the
+ * masses. Two merged draw calls per tree (bark, foliage); about 3k to 6k triangles.
+ */
 function broadleaf(ctx: Ctx, h: number): void {
   const R = ctx.rand;
-  const trunkTop = new THREE.Vector3((R() - 0.5) * 0.08 * h, h * (0.42 + R() * 0.08), (R() - 0.5) * 0.08 * h);
+  const detail = leafDetail(h, ctx.far);
+  const wood = new Builder();
+  const leaves = new Builder();
+  const trunkTop = new THREE.Vector3((R() - 0.5) * 0.08 * h, h * (0.3 + R() * 0.07), (R() - 0.5) * 0.08 * h);
   const r0 = 0.03 * h + 0.04;
-  pushLimb(ctx.wood, new THREE.Vector3(0, -0.2, 0), trunkTop, r0 * 1.15, r0 * 0.72, 9);
-  const crown = new THREE.Vector3(trunkTop.x, h * 0.68, trunkTop.z);
-  const crownR = h * 0.32;
-  const nMain = 4 + Math.floor(R() * 3);
-  const tips: THREE.Vector3[] = [];
+  const mid = trunkTop.clone().multiplyScalar(0.5).add(new THREE.Vector3((R() - 0.5) * 0.03 * h, 0, (R() - 0.5) * 0.03 * h));
+  pushLimb(ctx.wood, new THREE.Vector3(0, -0.2, 0), mid, r0 * 1.15, r0 * 0.9, 9);
+  pushLimb(ctx.wood, mid, trunkTop, r0 * 0.9, r0 * 0.72, 9);
+  const crown = new THREE.Vector3(trunkTop.x, h * (0.6 + R() * 0.04), trunkTop.z);
+  const env = new THREE.Vector3(h * (0.34 + R() * 0.06), h * (0.3 + R() * 0.05), h * (0.34 + R() * 0.06));
+  const along = (u: number, v: number, f: number) =>
+    new THREE.Vector3(Math.cos(u) * Math.sin(v) * env.x, Math.cos(v) * env.y, Math.sin(u) * Math.sin(v) * env.z).multiplyScalar(f).add(crown);
+  // main limbs fork from the trunk top toward the crown sides
+  const nMain = 3 + Math.floor(R() * 3);
+  const forks: Array<{ az: number; p: THREE.Vector3 }> = [];
   for (let i = 0; i < nMain; i++) {
-    const az = (i / nMain) * Math.PI * 2 + R() * 0.8;
-    const tilt = 0.45 + R() * 0.5;
-    const len = h * (0.24 + R() * 0.12);
-    const d = new THREE.Vector3(Math.cos(az) * Math.sin(tilt), Math.cos(tilt), Math.sin(az) * Math.sin(tilt));
-    const end = trunkTop.clone().addScaledVector(d, len);
-    pushLimb(ctx.wood, trunkTop.clone().addScaledVector(d, -r0 * 0.5), end, r0 * 0.6, r0 * 0.3, 7);
-    for (let j = 0; j < 2; j++) {
-      const az2 = az + (j ? 0.6 : -0.6) + (R() - 0.5) * 0.4;
-      const d2 = new THREE.Vector3(Math.cos(az2) * 0.7, 0.7 + R() * 0.3, Math.sin(az2) * 0.7).normalize();
-      const e2 = end.clone().addScaledVector(d2, h * (0.1 + R() * 0.08));
-      pushLimb(ctx.wood, end, e2, r0 * 0.3, r0 * 0.12, 5);
-      tips.push(e2);
+    const az = (i / nMain) * Math.PI * 2 + (R() - 0.5) * 0.9;
+    const fork = along(az, 0.8 + R() * 0.4, 0.42 + R() * 0.14);
+    const bend = trunkTop.clone().lerp(fork, 0.5).add(new THREE.Vector3(0, -0.03 * h, 0));
+    pushLimb(ctx.wood, trunkTop.clone().add(new THREE.Vector3(0, -r0, 0)), bend, r0 * 0.62, r0 * 0.48, 7);
+    pushLimb(ctx.wood, bend, fork, r0 * 0.48, r0 * 0.34, 6);
+    forks.push({ az, p: fork });
+  }
+  // overlapping leaf masses spread over the whole envelope, crown top to the skirt below the
+  // limbs; each is fed by a sub-limb from the nearest fork and twigs into it
+  const clusters: LeafCluster[] = [];
+  const nC = Math.round(9 + 4 * detail + R() * 2);
+  const ph0 = R() * 6.28;
+  for (let k = 0; k < nC; k++) {
+    const f = (k + 0.5) / nC;
+    const pol = Math.acos(1 - 1.62 * f) + (R() - 0.5) * 0.25; // top down to ~1.95 rad (below the equator)
+    const az = ph0 + k * 2.39996 + (R() - 0.5) * 0.5;
+    const c = along(az, pol, 0.52 + R() * 0.2);
+    const s = h * (0.15 + R() * 0.06) * (pol > 1.6 ? 0.85 : 1);
+    clusters.push({ c, r: new THREE.Vector3(s * (1 + R() * 0.2), s * (0.78 + R() * 0.18), s * (1 + R() * 0.2)) });
+    let best = forks[0];
+    let bd = Infinity;
+    for (const fk of forks) {
+      const d = fk.p.distanceToSquared(c);
+      if (d < bd) {
+        bd = d;
+        best = fk;
+      }
+    }
+    const end = best.p.clone().lerp(c, 0.8);
+    prism(wood, best.p, end, r0 * 0.28, r0 * 0.12, 5);
+    const nt = 2 + Math.round(R() * 2 * detail);
+    for (let t = 0; t < nt; t++) {
+      const d = new THREE.Vector3(R() - 0.5, R() * 0.7 - 0.2, R() - 0.5).normalize();
+      prism(wood, end, end.clone().addScaledVector(d, s * (0.55 + R() * 0.35)), r0 * 0.11, 0.006, 3);
     }
   }
-  for (const t of tips) {
-    const s = crownR * (0.38 + R() * 0.16);
-    blob(ctx, t.clone().add(new THREE.Vector3(0, s * 0.25, 0)), new THREE.Vector3(s, s * 0.82, s), crown, crownR);
-  }
-  // interior masses to close the crown
-  for (let i = 0; i < 3; i++) {
-    const c = crown.clone().add(new THREE.Vector3((R() - 0.5) * crownR * 0.6, (R() - 0.2) * crownR * 0.5, (R() - 0.5) * crownR * 0.6));
-    const s = crownR * (0.45 + R() * 0.15);
-    blob(ctx, c, new THREE.Vector3(s, s * 0.85, s), crown, crownR);
-  }
+  foliage(ctx, leaves, clusters, crown, env, detail);
+  ctx.wood.push(wood.geometry(false));
+  ctx.leaves.push(leaves.geometry(true));
+}
+
+/** A free-standing broken leaf crown for hand-built trees (same clumps as the kit broadleaf). */
+export function leafCrown(
+  masses: Array<{ center: [number, number, number]; radius: [number, number, number] }>,
+  color: string,
+  seed: string,
+  card = 1,
+): THREE.BufferGeometry {
+  const P: Paint = { rand: rng(seed), leaf: new THREE.Color(color) };
+  const clusters = masses.map((m) => ({ c: new THREE.Vector3(...m.center), r: new THREE.Vector3(...m.radius) }));
+  const box = new THREE.Box3();
+  for (const c of clusters) box.expandByPoint(c.c.clone().add(c.r)).expandByPoint(c.c.clone().sub(c.r));
+  const crown = box.getCenter(new THREE.Vector3());
+  const half = box.getSize(new THREE.Vector3()).multiplyScalar(0.5);
+  const b = new Builder();
+  foliage(P, b, clusters, crown, half, leafDetail(half.y * 3), card);
+  return b.geometry(true);
 }
 
 /* ------------------------------------------------------------------ spruce / pine */
@@ -168,6 +362,8 @@ class Builder {
   readonly pos: number[] = [];
   readonly col: number[] = [];
   readonly idx: number[] = [];
+  /** optional authored normals (one per vertex); computed from faces when left empty */
+  readonly nor: number[] = [];
   get count(): number {
     return this.pos.length / 3;
   }
@@ -177,7 +373,8 @@ class Builder {
     if (colored) g.setAttribute('color', new THREE.Float32BufferAttribute(this.col, 3));
     g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(this.count * 2), 2));
     g.setIndex(this.idx);
-    g.computeVertexNormals();
+    if (this.nor.length === this.pos.length) g.setAttribute('normal', new THREE.Float32BufferAttribute(this.nor, 3));
+    else g.computeVertexNormals();
     return g;
   }
 }
@@ -465,56 +662,73 @@ function pine(ctx: Ctx, h: number): void {
   ctx.leaves.push(leaves.geometry(true));
 }
 
+/**
+ * Cypress or Lombardy poplar: a short trunk, a torn dark inner column, and over it upright,
+ * flame-like leaf clumps that sweep upward in twisting tongues with dark grooves between them,
+ * so the outline flickers instead of reading as one smooth spindle. Two draw calls.
+ */
 function cypress(ctx: Ctx, h: number): void {
   const R = ctx.rand;
+  const detail = leafDetail(h, ctx.far);
   const r0 = 0.022 * h + 0.04;
-  pushLimb(ctx.wood, new THREE.Vector3(0, -0.2, 0), new THREE.Vector3(0, h * 0.25, 0), r0, r0 * 0.7, 8);
-  // flame-shaped column built from rings: radius swells low and tapers to a point, twisted lobes
-  const rings = 26;
-  const seg = 18;
-  const base = h * 0.08;
+  pushLimb(ctx.wood, new THREE.Vector3(0, -0.2, 0), new THREE.Vector3(0, h * 0.3, 0), r0, r0 * 0.6, 8);
+  const leaves = new Builder();
+  const base = h * 0.06;
   const H = h - base;
   const Rmax = h * (0.12 + R() * 0.03);
-  const pos: number[] = [];
-  const col: number[] = [];
-  const idx: number[] = [];
   const seed = R() * 50;
-  for (let i = 0; i <= rings; i++) {
-    const t = i / rings;
-    const prof = Math.pow(Math.sin(Math.PI * Math.min(1, t * 0.92 + 0.08)), 0.75) * (1 - 0.45 * t) * (t > 0.97 ? 0.2 : 1);
-    for (let j = 0; j < seg; j++) {
-      const a = (j / seg) * Math.PI * 2;
-      const lobes = 0.78 + 0.32 * noise3(Math.cos(a + t * 5) * 1.6 + seed, t * 9, Math.sin(a + t * 5) * 1.6);
-      const r = Rmax * prof * lobes;
-      const x = Math.cos(a) * r + Math.sin(t * 3 + seed) * h * 0.012;
-      const z = Math.sin(a) * r;
-      pos.push(x, base + t * H, z);
-      const shade = 0.5 + 0.35 * lobes + 0.15 * t + 0.12 * Math.cos(a - 0.6);
-      tmpC.copy(ctx.leaf).multiplyScalar(shade);
-      col.push(tmpC.r, tmpC.g, tmpC.b);
+  const lean = (R() - 0.5) * h * 0.025;
+  const prof = (t: number) => Math.pow(Math.sin(Math.PI * Math.min(1, t * 0.9 + 0.1)), 0.7) * (1 - 0.5 * t) + 0.02;
+  const axis = (t: number) => new THREE.Vector3(Math.sin(t * 3 + seed) * h * 0.012 + lean * t * t, base + t * H, 0);
+  // torn dark core
+  {
+    const rings = 14;
+    const seg = 9;
+    const b0 = leaves.count;
+    for (let i = 0; i <= rings; i++) {
+      const t = i / rings;
+      const c = axis(t * 0.97);
+      for (let j = 0; j < seg; j++) {
+        const a = (j / seg) * Math.PI * 2 + t * 2;
+        const jag = j % 2 ? 1 : 0.7 + 0.2 * R();
+        const r = Rmax * 0.62 * prof(t) * jag * (0.8 + 0.4 * noise3(Math.cos(a) + seed, t * 5, Math.sin(a)));
+        leaves.pos.push(c.x + Math.cos(a) * r, c.y, c.z + Math.sin(a) * r);
+        leaves.nor.push(Math.cos(a) * 0.8, 0.6, Math.sin(a) * 0.8);
+        tmpC.copy(ctx.leaf).multiplyScalar(0.26 + 0.1 * t + 0.06 * R());
+        tmpC.offsetHSL(0.02, -0.05, 0);
+        leaves.col.push(tmpC.r, tmpC.g, tmpC.b);
+      }
+    }
+    for (let i = 0; i < rings; i++) {
+      for (let j = 0; j < seg; j++) {
+        const a0 = b0 + i * seg + j;
+        const a1 = b0 + i * seg + ((j + 1) % seg);
+        leaves.idx.push(a0, a0 + seg, a1, a1, a0 + seg, a1 + seg);
+      }
     }
   }
-  for (let i = 0; i < rings; i++) {
-    for (let j = 0; j < seg; j++) {
-      const a = i * seg + j;
-      const b = i * seg + ((j + 1) % seg);
-      const c = a + seg;
-      const d = b + seg;
-      idx.push(a, c, b, b, c, d);
-    }
+  // flame clumps on twisting tongues
+  const P: Paint = ctx;
+  const size = Rmax * 0.34 / Math.sqrt(Math.max(0.12, detail));
+  const n = Math.round((h * Rmax * 3.2) / (size * size) * 1.15);
+  const p = new THREE.Vector3();
+  const nrm = new THREE.Vector3();
+  for (let k = 0; k < n; k++) {
+    const t = Math.pow((k + R()) / n, 0.92);
+    if (t > 0.985) continue;
+    const a = k * 2.39996 + (R() - 0.5) * 0.6;
+    const tongue = noise3(Math.cos(a - t * 4) * 1.3 + seed, Math.sin(a - t * 4) * 1.3, t * 2.2);
+    if (tongue < 0.38) continue; // dark groove between tongues
+    const c = axis(t);
+    const r = Rmax * prof(t) * (0.72 + 0.5 * (tongue - 0.5) + (R() - 0.5) * 0.15);
+    p.set(c.x + Math.cos(a) * r, c.y, c.z + Math.sin(a) * r);
+    nrm.set(Math.cos(a), 0.35 + R() * 0.2, Math.sin(a)).normalize();
+    const lit = 0.5 + 0.5 * Math.cos(a - 0.7);
+    const tone = 0.5 + 0.22 * lit + 0.18 * t + 0.35 * (tongue - 0.4) + (R() - 0.5) * 0.2;
+    const sz = size * (0.7 + R() * 0.45) * (0.55 + 0.45 * prof(t) / prof(0.35));
+    clump(P, leaves, p, nrm, sz, Math.max(0.3, tone), 1.3 + R() * 0.4, -0.06);
   }
-  // close the bottom
-  const bottom = pos.length / 3;
-  pos.push(0, base, 0);
-  tmpC.copy(ctx.leaf).multiplyScalar(0.4);
-  col.push(tmpC.r, tmpC.g, tmpC.b);
-  for (let j = 0; j < seg; j++) idx.push(bottom, j, (j + 1) % seg);
-  const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-  g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
-  g.setIndex(idx);
-  g.computeVertexNormals();
-  ctx.leaves.push(g);
+  ctx.leaves.push(leaves.geometry(true));
 }
 
 function bare(ctx: Ctx, h: number): void {

@@ -1,0 +1,44 @@
+# The Rocky Mountains, Lander's Peak: component inventory
+
+Front records Bierstadt's canvas. Left, right and rear record the three reviewed studies in `concepts/`. Positions are metres in the plan of [layout.json](layout.json): +X right, -Z ahead of the painter, who stands at (0, 0) with the eye at 1.6 m, a 52° vertical lens and 11.8° of upward pitch.
+
+Measured before modelling: a standing figure in the camp is 0.065 of the picture height and the eye-level row is v 0.714, so the camp lies 25 to 35 m ahead and the eye is 5.2 m above the meadow. The painter therefore stands on a knoll 3.6 m above the camp ground. Every painted object stands where the painter's ray through its foot meets that ground.
+
+The counts by direction were written before modelling. The last column was reconciled to the build afterwards.
+
+| Component | Unique | Front | Left | Right | Rear | As built |
+| --- | ---: | --- | --- | --- | --- | --- |
+| Lander's Peak massif `peak` | 1 | 1, summit at u 0.558, v 0.100 | 0 (lower blue ridges only) | a range in the study (far band only) | far snow ridge in the study | 1 traced volume 500 m ahead, 9 m thick, summit 327 m above the painter. The other ranges stay in the far painting 560 m out. |
+| Waterfall and its cliff `falls` | 1 | 1, lip at u 0.605, v 0.666 | 0 | 1 small at the study's left edge (the same falls; not rebuilt) | 0 | 1 traced volume 470 m ahead: both buttresses and the fall. Its reflection stays on the painted lake. |
+| Lake | 1 | band v 0.72 to 0.78 | reed-fringed shore | water at the left edge | 0 | Painted on the ground from 90 m ahead. Outside the canvas a modelled western arm (water sheet at -4.15 m, wavering shore near x -42) with a reed fringe. No water was built to the right. |
+| Cottonwood grove `grove` | 4 trees | sunlit tree on the left edge, great dark tree (trunk u 0.15), twin-trunk tree holding the `left-pine` anchor (u 0.284, v 0.595), low dark tree | its near side | 0 | 0 | 4 traced trunks (the twin tree has two) and 7 traced crown masses, each mass at its own distance (great tree: 43, 47 and 50 m). Behind every mass: up to 9 modelled leaf masses with leaf sprays, 1 bough from the fork and up to 4 branches. The edge tree's left half is modelled beyond the frame on its own bough (5 masses). Great tree at (-25.2, -45.8), top +15 m; twin tree at (-21, -55); edge tree at (-39.5, -52.6). |
+| Lodges beyond the grove | 3 | u 0.23, 0.33, 0.39 | 0 | 0 | 0 | 3 modelled cones, 4.9 to 6.1 m across, at (-27.6, -64.3), (-19.3, -74.3), (-12.3, -77.2); 11 poles each above the crossing, 2 smoke flaps with their outer poles. Beyond the walk limit. |
+| Camp lodges | 5 + shelter + awning | tall dark lodge (u 0.78), lodge carrying the `tall-tipi` anchor (u 0.749, v 0.720), lodge behind the awning, great hide lodge on the right edge, small far lodge, low dark shelter, hide awning on poles | "same camp at far right edge" | lodges in the meadow | 0 | 5 modelled cones with a ground-following hem, a doorway, 9 to 13 poles, smoke flaps and flap poles; their painter-facing side carries the canvas, the rest is lit hide darkening to the smoke hole. Great hide lodge (23.8, -31.2), 5.1 m across, 6 m to the crossing; tall dark (21.4, -48.2); behind the awning (33.9, -51.9); anchor lodge (25, -64.4); small far (16.8, -64.5). Shelter: 1 traced volume 2.6 m deep with a pole. Awning: 1 traced cloth volume 5.9 by 2.8 m with 3 front and 3 back poles. |
+| Further lodge (right study) | 1 | 0 | 0 | 1 | 0 | 1 fully modelled lodge at (35, -12), 13 poles, smoke flaps, lacing pins, and a meat rack with 7 drying strips. |
+| Horses | about 20 painted | pack horse with antlers (`near-horse`, u 0.688, v 0.853), pale, saddled chestnut, grey, herd of about 9 with 2 riders, 2 riders and 4 horses left of centre, rider and 2 horses beyond, 2 beyond the awning, 1 in the grove | 1 grazing | 5 to 6 grazing | 3 grazing | 15 traced volumes 0.6 to 0.75 m thick (several hold two or three animals): pack (9.4, -30.4), pale, chestnut, grey, beyond the awning, grove, riders' pair, riders' three dark horses, herd in 5 groups at 35 to 42 m, far rider, far horses. 4 modelled antler beams behind the pack. Outside the canvas 6 modelled horses (barrel, chest, croup, neck, head, ears, mane, 4 two-part legs, hooves, tail), 4 grazing and 2 standing: 1 left, 3 rear, 2 right. |
+| People | about 45 painted | couple by the pack horse, council in three knots, 2 seated women, running boy, butcher, reclining family, standing man with the riders, knots at the far lodges | 0 | 2 seated by a lodge | 0 | 16 traced cloth volumes: couple, boy, seated women, council left, middle (with the mounted man) and right, reclining family, butcher, far figure, pair by the shelter, standing man, 5 knots by the grove lodges. Nobody was added outside the canvas. |
+| Dogs and small game | 5 dogs, 1 marmot | 4 dogs in camp, 1 with the riders, marmot on the bank | 0 | 0 | 0 | 3 traced dogs (dark, white, tan). The 2 smallest stay in the ground paint. Marmot modelled upright at its burrow, 0.45 m, at (-10.8, -18.1). |
+| Game pile and camp fire | 1 + 1 | carcasses u 0.69 to 0.80, fire u 0.92 | 0 | 0 | cooking fire with kettle tripod | Game: 7 low mounds on the ground carrying the canvas (not a standing cut-out). Camp fire: 6 crossed logs, 4 flames, a warm point light. Rear: see cooking ground. |
+| Hide tripod `tripod` | 1 | u 0.294, v 0.85 to 0.965 | 0 | 0 | 0 | Bundle traced as a cloth volume at 24.4 m with a modelled hide and quiver behind; the 3 painted poles are taken off the canvas and stand as 3 real poles, 2.3 m, feet apart in depth. At (-7.7, -24.4). |
+| Knoll and stones `knoll` | 1 knoll, 4 slabs, scree | lower left corner | boulders and a fallen log | outcrop at the right edge | boulders by the trail | One height field: knoll crest at 0, meadow -3.6 m, stony bank forward-left, crag +2.5 m at (-7, 7.5), slope rising on the far right, lake arm on the left. 4 traced slabs and 2 scree stones, each with a modelled body behind its painted face, on the bank at 21 to 35 m; traced brush above them. 29 modelled split-granite blocks with lichen or turf on top, 19 of them with a broken piece beside: 10 round the crag, 4 by the painter and cooking ground, 15 on the flanks, the rear trail, the shore and the right slope. No fallen log was built. |
+| Cooking ground (rear study) | 1 | 0 | 0 | 0 | 1 | At (2.6, 3.6): ring of 9 stones, 5 crossed logs, embers, kettle with rim and bail on a chain from a 3-pole tripod, 2.2 m log seat with a folded blanket, stump, 7 split billets. |
+| Cottonwoods off the canvas | 6 to 8 | 0 | 4 to 5 along the shore | scattered | 2 large, pines beyond | 10 modelled cottonwoods, 12 to 17 m: leaning trunk, 5 roots, 6 boughs and 6 drooping branches, 39 leaf masses and about 3,500 leaf sprays each. 5 on the shore, 3 behind, 2 on the right slope. 9 kit pines at the rear tree line and on the right slope. |
+| Reeds and grass | 1 batch | 0 (painted) | reed fringe | tufts | tufts | One instanced batch of 11-blade tufts: reeds along the lake arm, grass on the knoll, behind and to the sides, kept off the trails and out of the painter's view of the canvas. |
+| Trails | 2 | 0 (meadow) | 0 | 0 | packed trail | 3 draped trails: knoll trail (first 15 m of route 1, below the painter's view), lookout path, rear trail. |
+
+The scene holds about 551,000 triangles in 451 meshes; the viewer drew about 673,000 at the painter's position at 60 frames a second on the authoring machine. From there the frame differs from the museum image by 3.4 of 255 on average, and the five anchors project within 0.1 pixel of their measured places.
+
+## What changed between the first inventory and the build
+
+- The stones in the lower left corner were first taken for a spur of the painter's knoll. Their size puts them 21 to 35 m away, so they stand on a separate low bank at the knoll's foot.
+- Lodges are modelled cones rather than traced volumes, so they stay round from every side.
+- The game pile is low mounds on the ground. A standing volume would have risen 1.7 m.
+- The peak and falls volumes glow a little so the key light, which falls on their far sides, does not darken the painted snow and rock.
+- The fallen log of the left study and the water of the right study were not built.
+
+## Study conflicts settled in the plan
+
+- The right study repeats the falls and a snow range. Neither is rebuilt; the single falls and peak are ahead.
+- The rear study sets a great tree at the viewer's elbow. The cottonwoods behind stand 18 m and more away so the crag keeps a clear view over the knoll.
+- The left study brings the lake to within a few metres. The lake arm is kept 40 m to the left so the painted grove still stands on dry meadow.
+- No emblems or patterns are added to any lodge or object. Decoration appears only where Bierstadt's own paint is carried on a painted face.

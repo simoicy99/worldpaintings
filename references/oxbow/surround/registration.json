@@ -1,0 +1,15 @@
+{
+  "id": "oxbow",
+  "source_rect_uv": [
+    0.18,
+    0.2816667,
+    0.82,
+    0.7175
+  ],
+  "purpose": "An extended clean background behind physically reconstructed foreground objects. The opening still uses the museum crop.",
+  "prompt": "Paint one full-bleed SQUARE continuous environmental background plate for a historically grounded walkable painting. The first reference is a position guide: the museum painting is centered at normalized rectangle [0.18, 0.2816667, 0.82, 0.7175] on a wider square. Use the original central composition only to REGISTER horizon height, sloping terrain, lighting and brushwork. The large margins are working space, not a mat. Fill the entire square, expand naturally beyond all four edges, no border or inset, no edge of canvas; maintain the internal geometry and perspective of the guide when central occluding objects are removed. The second reference is the same museum landscape at full size, supplied for the brushwork and palette. The Connecticut valley seen after a thunderstorm, painted with thoughtful Hudson River School foliage and layered moist air. Remove the close broken tree and branches, scrubs/bushes or boulders directly against the painter, the painter, easel and portable equipment. Reveal the dry/ochre rocky ledge, scattered ferns, and farther quiet wooded hillside where those foreground objects covered the terrain. Preserve the unique distant oxbow in its source location and the dramatic division from storm-grey left sky to luminous soft yellow on right, hazy far ridges and agricultural ground. Extend in all directions naturally, without a second loop or reflected tree and without a new foreground silhouette. Match the guide position and light. This asset should be what the painter would see in one continuous space if the objects right in front of the painter had been physically removed. Maintain relative horizon altitude in the square guide. No lettering, text labels, diagrams or composite visible.",
+  "registered_guide_sha256": "f501822c419719c554a4cc3649da9011324febe34c57571bff957b4563043e89",
+  "final_webp_sha256": "a0aabede283f2cdae25830a5706ef66ef3721ec7b5675e07fe44d9019df6ab57",
+  "generation": "OpenAI ImageGen, source-registered edit.",
+  "review": "The empty ridge falls toward one large bend in the river. Storm cloud and rain clear into warm light on the right with no duplicate near tree, easel or figure."
+}
