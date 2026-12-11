@@ -1,0 +1,41 @@
+{
+  "currency": "USD",
+  "scope": "This picture-creator revision",
+  "claudeCodeUsageEstimate": 21.3,
+  "sessions": [
+    {
+      "work": "Geometry continuity, regressions and documentation",
+      "usd": 14.286393,
+      "models": [
+        "claude-opus-4-8",
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "work": "Foreground bodies, adjoining fragments and surface paint",
+      "usd": 6.619493,
+      "models": [
+        "claude-opus-4-8",
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "work": "Phone model input and regression",
+      "usd": 0.231305,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "work": "Public review page",
+      "usd": 0.159915,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    }
+  ],
+  "method": "The last cumulative total_cost_usd from each distinct Claude Code session. A resumed session is counted once.",
+  "invoiceAvailable": false,
+  "codexAndHostingCharges": "unavailable",
+  "paidRemoteInferenceCallsPerVisitorGeneration": 0
+}

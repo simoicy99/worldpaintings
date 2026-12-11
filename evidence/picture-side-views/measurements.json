@@ -1,0 +1,486 @@
+{
+  "publicGalleryCount": 45,
+  "baselinePagesCommit": "e7013f0b45961f04a570104523b35954ab26e00d",
+  "method": "Real browser title selection or local file input. Keyboard walking and mouse turns follow fixed positions. Chrome touch traces use the on-screen joystick, drag to look and a tap on Jump.",
+  "worlds": {
+    "parasol": {
+      "title": "Woman with a Parasol - Madame Monet and Her Son",
+      "input": "typed title",
+      "jumpAtSide": {
+        "rise": 0.6,
+        "landed": true
+      },
+      "frames": {
+        "opening": {
+          "previous": {
+            "position": [
+              0,
+              1.6,
+              0
+            ],
+            "yaw": 0,
+            "pitch": 1.216
+          },
+          "revised": {
+            "position": [
+              0,
+              1.6,
+              0
+            ],
+            "yaw": 0,
+            "pitch": 1.216
+          },
+          "positionDifferenceMetres": 0.0
+        },
+        "walked": {
+          "previous": {
+            "position": [
+              2.6546,
+              1.6,
+              -3.3745
+            ],
+            "yaw": 0,
+            "pitch": 1.216
+          },
+          "revised": {
+            "position": [
+              2.6546,
+              1.6,
+              -3.375
+            ],
+            "yaw": 0,
+            "pitch": 1.216
+          },
+          "positionDifferenceMetres": 0.0005
+        },
+        "approach": {
+          "previous": {
+            "position": [
+              2.6546,
+              1.6,
+              -3.3745
+            ],
+            "yaw": 31.563,
+            "pitch": 10.856
+          },
+          "revised": {
+            "position": [
+              2.6546,
+              1.6,
+              -3.375
+            ],
+            "yaw": 31.566,
+            "pitch": 10.857
+          },
+          "positionDifferenceMetres": 0.0005
+        },
+        "side": {
+          "previous": {
+            "position": [
+              3.5095,
+              1.6,
+              -6.1195
+            ],
+            "yaw": 70.865,
+            "pitch": 14.28
+          },
+          "revised": {
+            "position": [
+              3.5097,
+              1.6,
+              -6.1198
+            ],
+            "yaw": 70.871,
+            "pitch": 14.279
+          },
+          "positionDifferenceMetres": 0.0004
+        },
+        "around": {
+          "previous": {
+            "position": [
+              3.5095,
+              1.6,
+              -9.0445
+            ],
+            "yaw": 119.195,
+            "pitch": 13.233
+          },
+          "revised": {
+            "position": [
+              3.5097,
+              1.6,
+              -9.0447
+            ],
+            "yaw": 119.196,
+            "pitch": 13.233
+          },
+          "positionDifferenceMetres": 0.0003
+        }
+      },
+      "triangles": {
+        "previous": 56908,
+        "revised": 55022
+      }
+    },
+    "photo": {
+      "title": "apollo",
+      "input": "uploaded NASA photograph",
+      "jumpAtSide": {
+        "rise": 0.6,
+        "landed": true
+      },
+      "frames": {
+        "opening": {
+          "previous": {
+            "position": [
+              0,
+              1.6,
+              0
+            ],
+            "yaw": 0,
+            "pitch": -15.954
+          },
+          "revised": {
+            "position": [
+              0,
+              1.6,
+              0
+            ],
+            "yaw": 0,
+            "pitch": -15.954
+          },
+          "positionDifferenceMetres": 0.0
+        },
+        "walked": {
+          "previous": {
+            "position": [
+              1.7998,
+              1.6,
+              -1.485
+            ],
+            "yaw": 0,
+            "pitch": -15.954
+          },
+          "revised": {
+            "position": [
+              1.7998,
+              1.6,
+              -1.4847
+            ],
+            "yaw": 0,
+            "pitch": -15.954
+          },
+          "positionDifferenceMetres": 0.0003
+        },
+        "approach": {
+          "previous": {
+            "position": [
+              1.7998,
+              1.6,
+              -1.485
+            ],
+            "yaw": 29.701,
+            "pitch": -3.297
+          },
+          "revised": {
+            "position": [
+              1.7998,
+              1.6,
+              -1.4847
+            ],
+            "yaw": 29.699,
+            "pitch": -3.297
+          },
+          "positionDifferenceMetres": 0.0003
+        },
+        "side": {
+          "previous": {
+            "position": [
+              2.8345,
+              1.6,
+              -3.5548
+            ],
+            "yaw": 71.061,
+            "pitch": -3.928
+          },
+          "revised": {
+            "position": [
+              2.8347,
+              1.6,
+              -3.5545
+            ],
+            "yaw": 71.056,
+            "pitch": -3.929
+          },
+          "positionDifferenceMetres": 0.0004
+        },
+        "around": {
+          "previous": {
+            "position": [
+              2.8345,
+              1.6,
+              -6.2097
+            ],
+            "yaw": 121.827,
+            "pitch": -3.53
+          },
+          "revised": {
+            "position": [
+              2.8348,
+              1.6,
+              -6.2092
+            ],
+            "yaw": 121.817,
+            "pitch": -3.53
+          },
+          "positionDifferenceMetres": 0.0006
+        }
+      },
+      "triangles": {
+        "previous": 45720,
+        "revised": 45070
+      }
+    },
+    "portrait": {
+      "title": "Mona Lisa",
+      "input": "typed title",
+      "jumpAtSide": {
+        "rise": 0.6,
+        "landed": true
+      },
+      "frames": {
+        "opening": {
+          "previous": {
+            "position": [
+              0,
+              1.6,
+              0
+            ],
+            "yaw": 0,
+            "pitch": 8.011
+          },
+          "revised": {
+            "position": [
+              0,
+              1.6,
+              0
+            ],
+            "yaw": 0,
+            "pitch": 8.011
+          },
+          "positionDifferenceMetres": 0.0
+        },
+        "walked": {
+          "previous": {
+            "position": [
+              1.7998,
+              1.6,
+              -1.4847
+            ],
+            "yaw": 0,
+            "pitch": 8.011
+          },
+          "revised": {
+            "position": [
+              1.8001,
+              1.6,
+              -1.485
+            ],
+            "yaw": 0,
+            "pitch": 8.011
+          },
+          "positionDifferenceMetres": 0.0004
+        },
+        "approach": {
+          "previous": {
+            "position": [
+              1.7998,
+              1.6,
+              -1.4847
+            ],
+            "yaw": 29.823,
+            "pitch": 4.183
+          },
+          "revised": {
+            "position": [
+              1.8001,
+              1.6,
+              -1.485
+            ],
+            "yaw": 29.83,
+            "pitch": 4.183
+          },
+          "positionDifferenceMetres": 0.0004
+        },
+        "side": {
+          "previous": {
+            "position": [
+              2.8347,
+              1.6,
+              -3.5545
+            ],
+            "yaw": 71.868,
+            "pitch": 4.965
+          },
+          "revised": {
+            "position": [
+              2.8353,
+              1.6,
+              -3.5551
+            ],
+            "yaw": 71.883,
+            "pitch": 4.965
+          },
+          "positionDifferenceMetres": 0.0008
+        },
+        "around": {
+          "previous": {
+            "position": [
+              2.8347,
+              1.6,
+              -6.2095
+            ],
+            "yaw": 122.757,
+            "pitch": 4.397
+          },
+          "revised": {
+            "position": [
+              2.8353,
+              1.6,
+              -6.2097
+            ],
+            "yaw": 122.755,
+            "pitch": 4.395
+          },
+          "positionDifferenceMetres": 0.0006
+        }
+      },
+      "triangles": {
+        "previous": 116192,
+        "revised": 114514
+      }
+    }
+  },
+  "monetOpening": {
+    "previous": {
+      "width": 658,
+      "height": 815,
+      "meanAbsoluteRgbDifferenceOutOf255": 6.0164
+    },
+    "revised": {
+      "width": 658,
+      "height": 815,
+      "meanAbsoluteRgbDifferenceOutOf255": 6.0438
+    }
+  },
+  "phone": {
+    "profile": "iPhone 13 emulated in Chromium, touchscreen gestures via CDP",
+    "apexMetres": 0.6,
+    "landed": true,
+    "positions": {
+      "opening": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 3.063,
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "side": {
+        "position": [
+          4.9499,
+          1.6,
+          -10.4396
+        ],
+        "yaw": 71.907,
+        "pitch": 15.227,
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      }
+    },
+    "writeRequests": [],
+    "pageErrors": []
+  },
+  "desktopWriteRequests": [],
+  "desktopErrors": [],
+  "phoneWide": {
+    "positions": {
+      "opening": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 3.063,
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "side": {
+        "position": [
+          8.6397,
+          1.6,
+          -9.0898
+        ],
+        "yaw": 70.996,
+        "pitch": 10.503,
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      }
+    },
+    "lookTarget": [
+      0.48,
+      3.2,
+      -11.9
+    ],
+    "walkTarget": [
+      8.6,
+      -9.04
+    ],
+    "apexMetres": 0.6,
+    "landed": true
+  }
+}

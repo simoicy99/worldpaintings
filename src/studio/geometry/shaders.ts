@@ -72,6 +72,9 @@ float innerEdge(vec2 uv) {
 
 const MASS_FRAGMENT = /* glsl */ `
 ${COMMON}
+#ifdef SUBJECT
+uniform vec3 uEye;
+#endif
 void main() {
   vec2 uv = clamp(plateUvw(vWorld).xy, 0.0, 1.0);
   vec3 m = texture2D(uMasks, uv).rgb;
@@ -87,6 +90,27 @@ void main() {
   vec3 front = m.b >= 0.5 ? fill * (0.9 * g) : plate;
 #endif
   vec3 col = vSide < 0.5 ? front : soft * vShade * g * lit(vNormal);
+#ifdef SUBJECT
+  // The confirmed subject is a closed, two-sided body so the joining rim is never culled and the sky cannot show
+  // through it. Handle the painted front (vSide < 0.5):
+  if (vSide < 0.5) {
+    if (!gl_FrontFacing) {
+      // Seen from its reverse (walked behind) it must not draw the picture mirrored: give it the same modest
+      // object-colour shading the moulded back carries, lit by the flipped normal.
+      col = soft * g * lit(-vNormal);
+    } else {
+      // The hard seam where the painted front meets the inferred soft back reads as a vertical material line from
+      // oblique positions. Soften it only on edges that graze the painter's eye (the silhouette rim) and only as
+      // the visitor leaves the original viewpoint, so paint at the exact original view is untouched and the whole
+      // figure is not washed out; the back stays inferred.
+      vec3 viewPlate = normalize(vWorld - uEye);
+      float rim = 1.0 - abs(dot(normalize(vNormal), viewPlate));
+      float away = smoothstep(0.3, 2.2, distance(cameraPosition, uEye));
+      float blend = smoothstep(0.5, 1.0, rim) * away * 0.6;
+      col = mix(col, soft * g * lit(vNormal), blend);
+    }
+  }
+#endif
   gl_FragColor = vec4(col, 1.0);
   #include <colorspace_fragment>
 }
@@ -203,6 +227,8 @@ void main() {
 
 export interface Materials {
   near: THREE.ShaderMaterial;
+  /** confirmed subject: NEAR shading, rendered double-sided so its closed rounded body shows no gap or cull */
+  subject: THREE.ShaderMaterial;
   mid: THREE.ShaderMaterial;
   ground: THREE.ShaderMaterial;
   shell: THREE.ShaderMaterial;
@@ -254,6 +280,7 @@ export function makeMaterials(paint: Paint, o: MaterialOptions): Materials {
     new THREE.ShaderMaterial({ vertexShader: VERTEX, fragmentShader, uniforms: { ...shared, ...uniforms }, fog: false, ...extra });
 
   const near = make(MASS_FRAGMENT, { uFill: { value: paint.midFill }, uSoft: { value: paint.objSoft } }, { defines: { TIER_NEAR: 1 } });
+  const subject = make(MASS_FRAGMENT, { uFill: { value: paint.midFill }, uSoft: { value: paint.objSoft }, uEye: { value: o.eye } }, { defines: { TIER_NEAR: 1, SUBJECT: 1 }, side: THREE.DoubleSide });
   const mid = make(MASS_FRAGMENT, { uFill: { value: paint.midFill }, uSoft: { value: paint.objSoft } });
   const haze = {
     uHaze: { value: paint.haze },
@@ -287,9 +314,10 @@ export function makeMaterials(paint: Paint, o: MaterialOptions): Materials {
     uniforms: { uBrush: shared.uBrush, uLight: shared.uLight, uAmbient: shared.uAmbient, ...haze },
     fog: false,
   });
-  const all = [near, mid, ground, shell, motif];
+  const all = [near, subject, mid, ground, shell, motif];
   return {
     near,
+    subject,
     mid,
     ground,
     shell,

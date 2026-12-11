@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Picture side views, Painting Worlds review</title>
+<meta name="description" content="Before and after views of generated picture worlds seen from the side, with walking films and measurements.">
+<style>
+@font-face{font-family:'Baskervville';font-style:normal;font-weight:400;font-display:swap;src:url('../../fonts/baskervville-latin-400.woff2') format('woff2')}
+@font-face{font-family:'Baskervville';font-style:italic;font-weight:400;font-display:swap;src:url('../../fonts/baskervville-italic-latin-400.woff2') format('woff2')}
+@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400;font-display:swap;src:url('../../fonts/instrument-sans-latin-400.woff2') format('woff2')}
+@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:500;font-display:swap;src:url('../../fonts/instrument-sans-latin-500.woff2') format('woff2')}
+:root{--paper:#f3ede1;--ink:#23221f;--soft:#46433c;--mute:#6b665b;--rule:#cdc3ae;--ox:#6c1d26;--ground:#d9d2c3;
+--serif:'Baskervville','Baskerville','Georgia','Times New Roman',serif;
+--sans:'Instrument Sans',system-ui,-apple-system,'Segoe UI','Helvetica Neue',Arial,sans-serif}
+*{box-sizing:border-box}
+html{background:var(--paper);color:var(--ink)}
+body{margin:0;font:1.125rem/1.6 var(--serif);padding:0 clamp(1rem,3.2vw,3rem) 4rem}
+main,header,footer{max-width:68rem;margin:0 auto}
+header{padding:clamp(2rem,6vw,4rem) 0 1.5rem;border-bottom:1px solid var(--rule)}
+h1{font-weight:400;font-size:clamp(2rem,5vw,3.25rem);line-height:1.1;margin:0 0 .75rem}
+h2{font-weight:400;font-size:1.5rem;line-height:1.25;margin:0 0 .5rem}
+p{margin:0 0 .75rem;max-width:42rem;color:var(--soft)}
+a{color:var(--ox);text-underline-offset:.2em}
+a:hover{color:#4f141b}
+a:focus-visible,summary:focus-visible,video:focus-visible{outline:2px solid var(--ox);outline-offset:3px}
+.sans,.cta,figcaption,footer,nav{font-family:var(--sans)}
+.cta{display:inline-block;margin:.5rem 0 .5rem;padding:.8rem 1.4rem;min-height:44px;background:var(--ox);color:var(--paper);font-weight:500;font-size:1rem;text-decoration:none;border:1px solid var(--ox)}
+.cta:hover{background:#4f141b;color:var(--paper)}
+.cue{font:.9375rem/1.5 var(--sans);color:var(--mute)}
+nav ul{list-style:none;margin:1rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;font-size:.9375rem}
+nav a{display:inline-block;padding:.5rem 0}
+section{padding:2rem 0;border-bottom:1px solid var(--rule)}
+figure{margin:1rem 0 0}
+figure a{display:block}
+img,video{display:block;max-width:100%;height:auto;background:var(--ground)}
+figcaption{font-size:.875rem;line-height:1.5;color:var(--mute);margin-top:.5rem;max-width:42rem}
+.films{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1.5rem 2rem}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1.5rem 2rem;align-items:start}
+.thumb img{max-width:min(100%,24rem)}
+ul.plain{margin:0;padding-left:1.1rem;color:var(--soft);max-width:42rem}
+ul.plain li{margin-bottom:.4rem}
+footer{padding-top:1.5rem;font-size:.9375rem;color:var(--mute)}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{padding:.25rem 0}
+</style>
+</head>
+<body>
+<header>
+<p class="sans" style="font-size:.8125rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:.5rem">Painting Worlds review</p>
+<h1>Picture side views</h1>
+<p>Generated worlds now hold up when you walk around to the side of the picture. This page shows what that looks like for Monet's <em>Woman with a Parasol</em> and for an uploaded Apollo photograph.</p>
+<a class="cta" href="../../?create=1&amp;q=Woman%20with%20a%20Parasol">Build the Monet world</a>
+<p class="cue">Choose the National Gallery of Art result, then select Build a world.</p>
+<p class="sans" style="font-size:.9375rem"><a href="../../">Open the 45-world gallery</a></p>
+<nav aria-label="On this page">
+<ul>
+<li><a href="#viewer">In the viewer</a></li>
+<li><a href="#side">Side views</a></li>
+<li><a href="#films">Films</a></li>
+<li><a href="#phone">Phone</a></li>
+<li><a href="#more">More pictures</a></li>
+<li><a href="#limits">Limits</a></li>
+</ul>
+</nav>
+</header>
+<main>
+<section id="viewer">
+<h2>The picture and its world</h2>
+<p>The original painting beside the world built from it, captured in the actual viewer.</p>
+<figure>
+<a href="original-and-world.jpg"><img src="original-and-world.jpg" alt="Monet's Woman with a Parasol on the left and the walkable world built from it on the right" loading="lazy"></a>
+<figcaption>Original painting and generated world, full frame.</figcaption>
+</figure>
+</section>
+
+<section id="side">
+<h2>Before and after at 32, 71 and 119 degrees</h2>
+<p>Each pair shows the same side angle before the change and after it.</p>
+<figure>
+<a href="parasol-side-views.jpg"><img src="parasol-side-views.jpg" alt="Before and after views of the Monet world turned 32, 71 and 119 degrees from the front" loading="lazy"></a>
+<figcaption>Monet world, before and after, at 32, 71 and 119 degrees.</figcaption>
+</figure>
+</section>
+
+<section id="films">
+<h2>Walking films</h2>
+<p>Two short films walk around each world. Both play inline with native controls.</p>
+<div class="films">
+<figure>
+<video controls playsinline preload="metadata" poster="parasol-poster.jpg"><source src="parasol-walk.mp4" type="video/mp4">Your browser cannot play this film. <a href="parasol-walk.mp4">Download parasol-walk.mp4</a>.</video>
+<figcaption>Walking the Monet world.</figcaption>
+</figure>
+<figure>
+<video controls playsinline preload="metadata" poster="photo-poster.jpg"><source src="photo-walk.mp4" type="video/mp4">Your browser cannot play this film. <a href="photo-walk.mp4">Download photo-walk.mp4</a>.</video>
+<figcaption>Walking the world made from the uploaded Apollo photograph.</figcaption>
+</figure>
+</div>
+</section>
+
+<section id="phone">
+<h2>On a phone</h2>
+<p>Captured with iPhone 13 touch emulation on macOS. Walking works, and jumps measure 0.60 m in the generated worlds.</p>
+<figure class="thumb">
+<a href="phone-check.jpg"><img src="phone-check.jpg" alt="The Monet world in an iPhone 13 touch emulation" loading="lazy"></a>
+<figcaption>iPhone 13 touch emulation on macOS. Select the picture for the full size.</figcaption>
+</figure>
+</section>
+
+<section id="more">
+<h2>More side views</h2>
+<p>The same check on the Apollo photograph and on the Mona Lisa.</p>
+<figure>
+<a href="more-side-views.jpg"><img src="more-side-views.jpg" alt="Side views of the Apollo photograph world and the Mona Lisa world" loading="lazy"></a>
+<figcaption>Apollo and Mona Lisa from the side.</figcaption>
+</figure>
+</section>
+
+<section id="limits">
+<h2>What remains</h2>
+<ul class="plain">
+<li>The largest remaining mismatch is the face under Monet's hat, which loses detail in profile.</li>
+<li>The back of each figure is inferred from one image.</li>
+</ul>
+</section>
+</main>
+<footer>
+<ul>
+<li><a href="measurements.json">measurements.json</a></li>
+<li><a href="cost.json">cost.json</a></li>
+<li><a href="https://www.nga.gov/artworks/61379-woman-parasol-madame-monet-and-her-son">Woman with a Parasol, Madame Monet and Her Son, National Gallery of Art</a></li>
+<li><a href="https://images.nasa.gov/details/as11-40-5903">Apollo 11 photograph AS11-40-5903, NASA</a></li>
+</ul>
+</footer>
+</body>
+</html>

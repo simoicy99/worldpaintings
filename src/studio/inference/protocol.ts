@@ -41,12 +41,34 @@ export const SALIENCY_MODEL = {
   sha256: '309c8469258dda742793dce0ebea8e6dd393174f89934733ecc8b14c76f4ddd8',
   /** Authoritative pin from rembg/sessions/u2netp.py (informational; SHA-256 is enforced). */
   md5: '8e83ca70e441ab06c318d82300c84806',
-  /** Reference input is a 320 x 320 squash; fully convolutional, so 256 also works. */
+  /**
+   * Model tensor input: the shipped ONNX accepts only [1, 3, 320, 320] (a fixed-shape export; any other size fails
+   * in OrtRun). Never vary it by device.
+   */
   inputSize: 320,
-  inputSizeConstrained: 256,
+  /** Long edge of the returned mask on constrained devices. Output resolution only, not the tensor input. */
+  outputLongSideConstrained: 256,
   mean: [0.485, 0.456, 0.406] as const,
   std: [0.229, 0.224, 0.225] as const,
 } as const;
+
+/**
+ * Request shape for the saliency model. `size` is the fixed square tensor input (identical on every device);
+ * `outWidth`/`outHeight` is the resolution the mask is resampled to (long edge 320, or 256 when constrained).
+ */
+export function saliencyShape(
+  width: number,
+  height: number,
+  constrained: boolean,
+): { size: number; outWidth: number; outHeight: number } {
+  const longEdge = constrained ? SALIENCY_MODEL.outputLongSideConstrained : SALIENCY_MODEL.inputSize;
+  const scale = longEdge / Math.max(width, height);
+  return {
+    size: SALIENCY_MODEL.inputSize,
+    outWidth: Math.max(1, Math.round(width * scale)),
+    outHeight: Math.max(1, Math.round(height * scale)),
+  };
+}
 
 /**
  * onnxruntime-web, pinned exactly in package.json. The CPU-only, SIMD WASM

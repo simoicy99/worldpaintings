@@ -88,9 +88,66 @@ class QuadBuffer {
 }
 
 const EDGE_RATIO = 1.18;
+// The steepest continuous slope a non-subject surface keeps, as depth span between adjacent cells over one cell's
+// width along the painter's ray (MAX_SLANT : 1). A plain depth ratio tolerates metre-deep steps far from the eye
+// and leaves the long near-tangent triangles that smear into side ribbons when walked past; bounding the slant on
+// the shared depth field (see limitSlant) trims them at every distance. Relaxing the field once, rather than
+// moving quad corners one cell at a time, keeps neighbouring cells agreeing on each painter ray so no cracks open.
+const MAX_SLANT = 6;
 const FRAME_EPS = 0.0015;
 
-function buildMass(an: Analysis, mass: Mass, pixels: number[], material: THREE.Material, occupy: Occupy): THREE.Mesh | null {
+/**
+ * Lowers the far side of over-steep continuous slopes in a mass's local depth field until no run of the surface
+ * slants steeper than MAX_SLANT : 1 along the painter's ray. In place, on the shared grid, so every quad and the
+ * collision sampler read the same depths (no cracks between neighbours). Continuity is judged from the original
+ * field: a genuine depth step (ratio > EDGE_RATIO) is never relaxed across, so separate surfaces stay separate.
+ * Only the nearer side of a slope is kept (the far cell is pulled in), matching how the per-cell step collapse
+ * resolves an edge to its nearer surface.
+ */
+function limitSlant(zl: Float32Array, ww: number, wh: number, T2: number): void {
+  const orig = Float32Array.from(zl);
+  let changed = false;
+  const relax = (i: number, j: number): void => {
+    const oa = orig[i] as number;
+    const ob = orig[j] as number;
+    if (Number.isNaN(oa) || Number.isNaN(ob)) return;
+    // Across a genuine step in the original field the two cells are different surfaces: leave them be.
+    if (Math.max(oa, ob) > Math.min(oa, ob) * EDGE_RATIO) return;
+    const a = zl[i] as number;
+    const b = zl[j] as number;
+    const lo = Math.min(a, b);
+    const limit = lo + MAX_SLANT * lo * T2;
+    if (a > limit) {
+      zl[i] = limit;
+      changed = true;
+    } else if (b > limit) {
+      zl[j] = limit;
+      changed = true;
+    }
+  };
+  // Forward and backward sweeps carry each low value up its slope; repeat until the field settles (a long ramp
+  // needs a sweep per diagonal, so bound the passes rather than fix them).
+  for (let pass = 0; pass < 32; pass += 1) {
+    changed = false;
+    for (let ly = 0; ly < wh; ly += 1) {
+      for (let lx = 0; lx < ww; lx += 1) {
+        const l = ly * ww + lx;
+        if (lx < ww - 1) relax(l, l + 1);
+        if (ly < wh - 1) relax(l, l + ww);
+      }
+    }
+    for (let ly = wh - 1; ly >= 0; ly -= 1) {
+      for (let lx = ww - 1; lx >= 0; lx -= 1) {
+        const l = ly * ww + lx;
+        if (lx < ww - 1) relax(l, l + 1);
+        if (ly < wh - 1) relax(l, l + ww);
+      }
+    }
+    if (!changed) break;
+  }
+}
+
+function buildMass(an: Analysis, mass: Mass, pixels: number[], material: THREE.Material, occupy: Occupy, attach = false): THREE.Mesh | null {
   const { w, h, view, comp, ext, z, zExt, label } = an;
   const id = mass.id;
   let x0 = w;
@@ -202,8 +259,18 @@ function buildMass(an: Analysis, mass: Mass, pixels: number[], material: THREE.M
     for (const [l, v] of add) zl[l] = v;
   }
 
-  // The subject is a rounded body about as deep as it is wide; other solids are shallower reliefs.
-  const cap = mass.subject ? clamp(0.5 * mass.width, 0.3, 2.8) : clamp(0.32 * mass.width, 0.22, 2.4);
+  // Keep continuous slopes no steeper than MAX_SLANT : 1 on the shared depth field before any quad or the
+  // collision sampler reads it, so no front triangle smears into a side ribbon off-axis and neighbouring cells
+  // still agree on every painter ray. The subject body is shaped symmetrically below, so this touches only the
+  // other solids (reliefs, mid extensions); genuine depth steps are preserved.
+  if (!mass.subject) limitSlant(zl, ww, wh, (2 * view.tan) / h);
+
+  // The subject is a rounded body carved symmetrically about a stable centre depth (see below); other solids are
+  // shallow reliefs on their front. cap is the deepest half-thickness (subject) or relief depth (others), metres.
+  // A small foreground fragment that adjoins the subject (a patch of skirt or grass against the woman) keeps only
+  // a shallow, bounded relief with no outward rim flap, so it cannot shear into a tall sail beside her at the
+  // approach; its painted front stays faithful. Independent, larger, or detached masses are untouched.
+  const cap = mass.subject ? clamp(0.4 * mass.width, 0.3, 1.8) : attach ? clamp(0.18 * mass.width, 0.1, 0.45) : clamp(0.32 * mass.width, 0.22, 2.4);
   const T2 = (2 * view.tan) / h;
   const zAt = (px: number, py: number): number => {
     const l = (py - oy) * ww + (px - ox);
@@ -212,15 +279,29 @@ function buildMass(an: Analysis, mass: Mass, pixels: number[], material: THREE.M
     if (!member[l] && mass.tier === MID && label[py * w + px] === NEAR) v = Math.max(v, (z[py * w + px] as number) * 1.07);
     return v;
   };
+  // For the subject, thicknessAt is the HALF-thickness of a rounded body about the centre depth: the front sits
+  // this far in front of the centre and the back the same distance behind, so the two surfaces converge to one
+  // closed profile at the silhouette (the mask's 0.5 contour, sdf = 0). For other masses it is the one-sided
+  // relief added behind the front, which may dip slightly negative at a soft rim.
   const thicknessAt = (px: number, py: number, depth: number): number => {
     const l = (py - oy) * ww + (px - ox);
+    if (mass.subject) {
+      // Close the body on the mask's sampled 0.5 contour, not half a pixel inside it. The front and back must
+      // meet (zero half-thickness) on the innermost one-pixel band — every inside pixel 4- or diagonally adjacent
+      // to the outside (chamfer distOut ≤ √2) and every internal depth-step edge — so there is no open rim for
+      // the sky to show through where the shader's discard contour falls. Inside that band an elliptical section
+      // rises with the inward silhouette distance to a bounded body radius.
+      if (outside[l]) return 0;
+      const inset = Math.min((distOut[l] as number) - 1.5, distStep ? (distStep[l] as number) - 0.5 : Infinity);
+      if (inset <= 0) return 0;
+      const metres = inset * depth * T2 * 1.25;
+      const u = Math.min(1, metres / cap);
+      return cap * Math.sqrt(Math.max(0, 2 * u - u * u));
+    }
     const sdf = outside[l] ? -((distIn[l] as number) - 0.5) : Math.min((distOut[l] as number) - 0.5, distStep ? (distStep[l] as number) + 0.5 : Infinity);
     const metres = sdf * depth * T2 * 1.25;
-    if (sdf <= 0) return Math.max(metres, -0.2 * depth);
-    if (!mass.subject) return cap * (1 - Math.exp(-metres / cap));
-    // Elliptical section: steep, rounded sides that read as a body when walked round.
-    const u = Math.min(1, metres / cap);
-    return cap * Math.sqrt(Math.max(0, 2 * u - u * u));
+    if (sdf <= 0) return attach ? 0 : Math.max(metres, -0.2 * depth);
+    return cap * (1 - Math.exp(-metres / cap));
   };
 
   const quads = new QuadBuffer();
@@ -253,7 +334,9 @@ function buildMass(an: Analysis, mass: Mass, pixels: number[], material: THREE.M
         corner.v[k] = gy === 0 ? -FRAME_EPS : gy === h + 1 ? 1 + FRAME_EPS : (gy - 0.5) / h;
       }
       if (!any || !ok) continue;
-      // A cell across a depth step belongs wholly to the nearer surface.
+      // A cell across a genuine depth step belongs wholly to the nearer surface. (Over-steep continuous slopes
+      // were already flattened once on the shared field by limitSlant, so this fires only at real occlusions and
+      // never relocates corners within a continuous surface, where per-quad moves would crack the shared rays.)
       const zMin = Math.min(corner.z[0]!, corner.z[1]!, corner.z[2]!, corner.z[3]!);
       const zMax = Math.max(corner.z[0]!, corner.z[1]!, corner.z[2]!, corner.z[3]!);
       if (zMax > zMin * EDGE_RATIO) {
@@ -277,9 +360,20 @@ function buildMass(an: Analysis, mass: Mass, pixels: number[], material: THREE.M
       let solidBack = false;
       for (let k = 0; k < 4; k += 1) {
         rayOf(view, corner.u[k]!, corner.v[k]!, ray);
-        const zf = corner.z[k]!;
-        const zb = zf + corner.t[k]!;
-        if (corner.t[k]! > 0) solidBack = true;
+        let zf: number;
+        let zb: number;
+        if (mass.subject) {
+          // Carve the body symmetrically about the centre depth: front toward the viewer, back away, both on
+          // the same painter ray so the silhouette stays registered to the picture.
+          const half = Math.max(0, corner.t[k]!);
+          zf = corner.z[k]! - half;
+          zb = corner.z[k]! + half;
+          if (half > 1e-3) solidBack = true;
+        } else {
+          zf = corner.z[k]!;
+          zb = zf + corner.t[k]!;
+          if (corner.t[k]! > 0) solidBack = true;
+        }
         front[k] = [zf * ray[0], eye + zf * ray[1], zf * ray[2]];
         back[k] = [zb * ray[0], eye + zb * ray[1], zb * ray[2]];
       }
@@ -303,12 +397,26 @@ function buildMass(an: Analysis, mass: Mass, pixels: number[], material: THREE.M
     const x = p % w;
     const y = (p - x) / w;
     rayOf(view, (x + 0.5) / w, (y + 0.5) / h, ray);
-    const depth = z[p] as number;
+    // Collision reads the same field the front surface was built from: the slant-limited depth for other solids,
+    // the picture depth for the subject (shaped elsewhere), so the walls block exactly what is drawn.
+    const local = zl[(y - oy) * ww + (x - ox)] as number;
+    const depth = !mass.subject && !Number.isNaN(local) ? local : (z[p] as number);
     const height = eye + depth * ray[1];
     const plinth = y === h - 1 && height > 0.03;
     if (!plinth && (height < 0.22 || height > 2.1)) continue;
     const size = Math.max(0.08, depth * T2 * 0.75);
     const t = Math.max(0, thicknessAt(x, y, depth));
+    if (mass.subject) {
+      // Block the way over the body's real extent: from its front (centre - half) to its back (centre + half).
+      const frontZ = depth - t;
+      occupy(frontZ * ray[0], frontZ * ray[2], size);
+      if (t > 0.15) {
+        const backZ = depth + t;
+        occupy(backZ * ray[0], backZ * ray[2], size);
+        for (let s = frontZ + 0.4; s < backZ; s += 0.4) occupy(s * ray[0], s * ray[2], size);
+      }
+      continue;
+    }
     occupy(depth * ray[0], depth * ray[2], size);
     if (t > 0.3) {
       occupy((depth + t) * ray[0], (depth + t) * ray[2], size);
@@ -333,7 +441,8 @@ export function buildMasses(an: Analysis, materials: Materials, occupy: Occupy):
   }
   const out = new Map<number, THREE.Mesh>();
   for (const mass of an.masses) {
-    const mesh = buildMass(an, mass, lists[mass.id]!, mass.tier === NEAR ? materials.near : materials.mid, occupy);
+    const material = mass.subject ? materials.subject : mass.tier === NEAR ? materials.near : materials.mid;
+    const mesh = buildMass(an, mass, lists[mass.id]!, material, occupy, mass.attachedToSubject !== null);
     if (mesh) out.set(mass.id, mesh);
   }
   return out;

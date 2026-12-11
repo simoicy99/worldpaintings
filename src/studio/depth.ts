@@ -16,7 +16,7 @@
 // browsers, load failure or degenerate output; the renderer then uses its own
 // image-aware geometric fallback.
 
-import { DEPTH_MODEL, SALIENCY_MODEL, type DepthTimings, type FromWorker, type ToWorker } from './inference/protocol';
+import { DEPTH_MODEL, SALIENCY_MODEL, saliencyShape, type DepthTimings, type FromWorker, type ToWorker } from './inference/protocol';
 import { chooseInputSize } from './inference/tensor';
 
 export interface DepthMap {
@@ -30,9 +30,12 @@ export interface DepthMap {
   /**
    * Optional salient-foreground mask from U2-Net-P: 1 = likely foreground,
    * 0 = likely background, row-major, row 0 = top, column 0 = left, in the
-   * same orientation as the input image. Own size: the image's aspect ratio
-   * with the long edge at the model's input size (320 px, 252 px on constrained
-   * devices), not necessarily the depth map's size. Absent when the secondary
+   * same orientation as the input image. The model itself always sees a fixed
+   * 320 x 320 tensor (the ONNX accepts no other shape, on every device). The
+   * returned mask is a separate, aspect-preserving resampling of that
+   * prediction, with its longest side 256 px on constrained devices and 320 px
+   * otherwise. It is independent of the depth map's size (whose long edge is
+   * 322, or 252 constrained). Absent when the secondary
    * model is unavailable, opted out, or its prediction carried no information.
    */
   saliency?: { width: number; height: number; values: Float32Array };
@@ -178,17 +181,13 @@ async function decoded(image: HTMLImageElement): Promise<boolean> {
 
 function saliencyInput(image: HTMLImageElement): ToWorker['saliency'] | undefined {
   try {
-    const size = longSide() === LONG_SIDE ? SALIENCY_MODEL.inputSize : SALIENCY_MODEL.inputSizeConstrained;
-    const rgba = readPixels(image, size, size);
+    // Tensor input is always the model's fixed 320 x 320; only the returned mask shrinks when constrained.
+    const shape = saliencyShape(image.naturalWidth, image.naturalHeight, longSide() !== LONG_SIDE);
+    const rgba = readPixels(image, shape.size, shape.size);
     if (!rgba) return undefined;
-    const w = image.naturalWidth;
-    const h = image.naturalHeight;
-    const scale = size / Math.max(w, h);
     return {
       modelUrls: [new URL(import.meta.env.BASE_URL + SALIENCY_MODEL.localPath, document.baseURI).href],
-      size,
-      outWidth: Math.max(1, Math.round(w * scale)),
-      outHeight: Math.max(1, Math.round(h * scale)),
+      ...shape,
       rgba,
     };
   } catch {

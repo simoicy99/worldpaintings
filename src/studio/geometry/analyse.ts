@@ -45,6 +45,8 @@ export interface Mass {
   box: [number, number, number, number];
   /** the picture's confirmed dominant subject (salient and nearer than its surround) */
   subject: boolean;
+  /** a small fragment anchored to this subject mass's depth at their shared border (see analyse), else null */
+  attachedToSubject: number | null;
 }
 
 export interface Analysis {
@@ -842,7 +844,14 @@ export function analyse(rgba: Uint8ClampedArray, w: number, h: number, depth: Fl
     for (let k = 0; k < pixels.length; k += 2) zs.push(z[pixels[k] as number] as number);
     const zm = median(zs);
     if (!Number.isFinite(zm)) return;
-    for (const i of pixels) z[i] = clamp(z[i] as number, zm * 0.8, zm * 1.25);
+    // The subject is one upright body standing at a single distance, not a depth field. The monocular estimate
+    // leans and ramps over metres across a figure that is really a half-metre deep, which skews and tears the
+    // built dress; the earlier ±20%/+25% clamp let all of that through. Centre the body robustly on the median
+    // and keep only a sharply compressed, human-scale remnant of the relief — enough for a face and a few
+    // folds, with no low-frequency lean. The rounded volume itself is carved from the silhouette in build.ts.
+    const band = clamp(0.03 * zm, 0.08, 0.3); // residual half-band, metres
+    const COMPRESS = 0.18;
+    for (const i of pixels) z[i] = zm + clamp(((z[i] as number) - zm) * COMPRESS, -band, band);
     // and is smooth: brush texture in the estimate must not ripple the body's surface.
     const m = new Float32Array(n);
     const zm2 = new Float32Array(n);
@@ -854,6 +863,88 @@ export function analyse(rgba: Uint8ClampedArray, w: number, h: number, depth: Fl
     const sumZ = boxBlur(zm2, w, h, r, 2);
     const sumM = boxBlur(m, w, h, r, 2);
     for (const i of pixels) if ((sumM[i] as number) > 1e-3) z[i] = (sumZ[i] as number) / (sumM[i] as number);
+  });
+  // A small fragment pressed against a subject (a hem of skirt, a little grass at her feet) is part of that
+  // body's footing, not a free-standing slab. Left on its own leaning monocular depth its FRONT projects into a
+  // pale spike from off-axis bearings. When enough of its outline borders ONE subject and it sits at a compatible
+  // depth, pull its front onto that subject's centre depth at the shared seam and keep only a small bounded
+  // residual of its own shape away from contact. The decision is recorded in attachedTo (subject mass id, or
+  // null) and is the only one: build.ts reads it. A fragment touching several subjects attaches to the
+  // best-supported one, or to none when two subjects support it almost equally.
+  const attachedTo: (number | null)[] = kept.map(() => null);
+  const neighbours = (i: number, look: (j: number) => void): void => {
+    const x = i % w;
+    if (x > 0) look(i - 1);
+    if (x < w - 1) look(i + 1);
+    if (i >= w) look(i - w);
+    if (i < n - w) look(i + w);
+  };
+  kept.forEach((pixels, id) => {
+    if (keptSubject[id] || !keptSubject.some((s) => s)) return;
+    // Outline pixels of the fragment, and for each touching subject its seam depths and contact pixels.
+    const seams = new Map<number, { z: number[]; touch: number }>();
+    let borderLen = 0;
+    for (const i of pixels) {
+      let isBorder = false;
+      const touched = new Set<number>();
+      neighbours(i, (j) => {
+        const b = comp[j] as number;
+        if (b === id) return;
+        isBorder = true;
+        if (b < 0 || !keptSubject[b]) return;
+        let seam = seams.get(b);
+        if (!seam) seams.set(b, (seam = { z: [], touch: 0 }));
+        seam.z.push(z[j] as number);
+        touched.add(b);
+      });
+      if (isBorder) borderLen += 1;
+      for (const b of touched) seams.get(b)!.touch += 1;
+    }
+    const ranked = [...seams.entries()].sort((p, q) => q[1].touch - p[1].touch);
+    const best = ranked[0];
+    if (!best || borderLen === 0) return;
+    if (ranked[1] && ranked[1][1].touch > 0.5 * best[1].touch) return; // ambiguous: two figures
+    const [subjectId, seam] = best;
+    if (pixels.length >= 0.5 * (kept[subjectId] as number[]).length || pixels.length >= 0.08 * n) return;
+    if (seam.touch < 0.12 * borderLen || seam.z.length < 4) return;
+    const zBorder = median(seam.z);
+    const zs: number[] = [];
+    for (let k = 0; k < pixels.length; k += 2) zs.push(z[pixels[k] as number] as number);
+    const zFrag = median(zs);
+    if (!Number.isFinite(zBorder) || !Number.isFinite(zFrag)) return;
+    if (zFrag > zBorder * 1.5 || zBorder > zFrag * 1.5) return; // clearly a different distance: leave it alone
+    attachedTo[id] = subjectId;
+    // Distance in pixels from the seam with that subject, through the fragment, so the pull releases smoothly inward.
+    const dist = new Map<number, number>();
+    const queue: number[] = [];
+    for (const i of pixels) {
+      let touches = false;
+      neighbours(i, (j) => {
+        if ((comp[j] as number) === subjectId) touches = true;
+      });
+      if (touches) {
+        dist.set(i, 0);
+        queue.push(i);
+      }
+    }
+    for (let qi = 0; qi < queue.length; qi += 1) {
+      const i = queue[qi] as number;
+      const d = dist.get(i) as number;
+      neighbours(i, (j) => {
+        if ((comp[j] as number) !== id || dist.has(j)) return;
+        dist.set(j, d + 1);
+        queue.push(j);
+      });
+    }
+    const band = clamp(0.04 * zBorder, 0.1, 0.4); // residual half-band, metres
+    const COMPRESS = 0.25;
+    const tau = 6; // pixels: how quickly the seam attachment releases inward
+    for (const i of pixels) {
+      const residual = clamp(((z[i] as number) - zFrag) * COMPRESS, -band, band);
+      const d = dist.get(i);
+      const pull = d === undefined ? 0 : Math.exp(-d / tau); // 1 at the seam, decaying inward
+      z[i] = zBorder + residual * (1 - pull);
+    }
   });
   for (const pixels of kept) {
     for (const i of pixels) {
@@ -981,6 +1072,7 @@ export function analyse(rgba: Uint8ClampedArray, w: number, h: number, depth: Fl
       touchesBottom: y1 >= h - 1,
       box: [x0, y0, x1, y1],
       subject: keptSubject[id] === true,
+      attachedToSubject: attachedTo[id] ?? null,
     };
   });
   if (subjectArea > 0) notes.push(`subject: ${masses.filter((m) => m.subject).length} solid${masses.some((m) => m.subject) ? `, nearest at ${Math.min(...masses.filter((m) => m.subject).map((m) => m.depth)).toFixed(1)} m` : ''}`);
