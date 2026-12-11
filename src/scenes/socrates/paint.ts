@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import type { AtelierContext } from '../../atelier';
-import { COURSE, EYE, PITCH, WINDOW } from './camera';
+import { COURSE, EYE, LAMP_FLAME, PITCH, WINDOW } from './camera';
 
 /**
  * Painted stone: one material family for the prison's own masonry, floor,
@@ -50,6 +50,8 @@ uniform float sWin;
 uniform vec3 sWinDir;   // direction the daylight travels
 uniform vec4 sWinRect;  // x0, y0, x1, y1 of the barred window
 uniform float sWinZ;    // plane of the window
+uniform vec3 sLamp;     // the lamp's flame
+uniform float sGlow;    // how much of the lamp's and the floor's warm bounce this surface takes
 varying vec3 vSW;
 // daylight through the barred window: where the ray back toward the sun passes the open window
 float sDay(vec3 w) {
@@ -162,7 +164,7 @@ export class Paint {
    * src 'orig': modelled objects whose outline is erased (paint hidden where one of the
    * `nearer` nearest reliefs covers them).
    */
-  material(base: string, pattern: Pattern, src: 'plate' | 'orig' = 'plate', nearer = 0, paint = 0.9): THREE.MeshStandardMaterial {
+  material(base: string, pattern: Pattern, src: 'plate' | 'orig' = 'plate', nearer = 0, paint = 0.9, glow = 0.35): THREE.MeshStandardMaterial {
     const m = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.94, metalness: 0 });
     const own = {
       sSrc: { value: src === 'orig' ? 1 : 0 },
@@ -175,6 +177,8 @@ export class Paint {
       sWinDir: { value: WINDOW.dir.clone() },
       sWinRect: { value: new THREE.Vector4(WINDOW.x0, WINDOW.y0, WINDOW.x1, WINDOW.y1) },
       sWinZ: { value: WINDOW.z },
+      sLamp: { value: LAMP_FLAME.clone() },
+      sGlow: { value: glow },
     };
     m.onBeforeCompile = (shader) => {
       Object.assign(shader.uniforms, this.shared, own);
@@ -215,8 +219,17 @@ export class Paint {
               }
               sHid = smoothstep(0.1, 0.9, sHid / 9.0);
               float sFace = smoothstep(0.02, 0.1, dot(sN, normalize(sEye - vSW)));
-              sW = smoothstep(0.0, 0.015, sE) * sFace * (1.0 - sHid);
-              sPaintC = sSrc > 0.5 ? texture2D(sOrig, sT).rgb : texture2D(sPlate, sT).rgb;
+              if (sSrc > 0.5) {
+                sW = smoothstep(0.0, 0.015, sE) * sFace * (1.0 - sHid);
+                sPaintC = texture2D(sOrig, sT).rgb;
+              } else {
+                // behind a figure the wall and floor keep the painter's light: the cleaned plate's
+                // own (inpainted) stone, softened and given the modelled joints, so walking round a
+                // figure uncovers stone of the same value instead of a darker figure-shaped patch
+                vec3 sFill = textureLod(sPlate, sT, 2.5).rgb * mix(1.0, sPat / 0.9, 0.55);
+                sW = smoothstep(0.0, 0.015, sE) * sFace;
+                sPaintC = mix(texture2D(sPlate, sT).rgb, sFill, sHid);
+              }
             }
           }
           diffuseColor.rgb = mix(sCol * sPat, sPaintC, sW);`,
@@ -225,6 +238,12 @@ export class Paint {
           '#include <opaque_fragment>',
           `float sDl = sWin * sDay(vSW) * max(0.0, dot(sN, -sWinDir));
           outgoingLight += diffuseColor.rgb * vec3(1.0, 0.86, 0.62) * 2.2 * sDl * (1.0 - sW);
+          // low warm light that keeps the vault, ceiling and beams legible: the lamp's glow falling
+          // off with distance, and the bounce of the lit floor, strongest on faces turned down
+          vec3 sLd = sLamp - vSW;
+          float sLamp1 = 1.0 / (1.0 + dot(sLd, sLd) * 0.16) * (0.55 + 0.45 * max(0.0, dot(sN, normalize(sLd))));
+          float sBounce = 0.22 + 0.2 * max(0.0, -sN.y);
+          outgoingLight += diffuseColor.rgb * vec3(1.0, 0.8, 0.56) * sGlow * (sLamp1 + sBounce) * (1.0 - sW * sPaint);
           outgoingLight = mix(outgoingLight, sPaintC, sW * sPaint);
           #include <opaque_fragment>`,
         );

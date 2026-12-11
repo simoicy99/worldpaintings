@@ -82,7 +82,7 @@ export function buildRoom(a: AtelierContext, paint: Paint): Room {
   const wallMat = paint.material('#62584a', 'ashlar');
   wallMat.side = THREE.DoubleSide;
   const floorMat = paint.material('#5a4e3a', 'slabs');
-  const darkMat = paint.material('#4a4238', 'ashlar');
+  const darkMat = paint.material('#4a4238', 'ashlar', 'plate', 0, 0.9, 0.6);
   darkMat.side = THREE.DoubleSide;
   const plainMat = paint.material('#4a4338', 'plain');
   plainMat.side = THREE.DoubleSide;
@@ -182,8 +182,8 @@ export function buildRoom(a: AtelierContext, paint: Paint): Room {
   const ceilGeo = new THREE.PlaneGeometry(ROOM.x1 - ROOM.x0, ROOM.front - ROOM.back);
   ceilGeo.rotateX(Math.PI / 2);
   ceilGeo.translate(0, ROOM.ceiling, (ROOM.front + ROOM.back) / 2);
-  mesh('prison:ceiling', ceilGeo, paint.material('#2e2923', 'slabs'), group);
-  const beamMat = paint.material('#3d362d', 'plain');
+  mesh('prison:ceiling', ceilGeo, paint.material('#3a332b', 'slabs', 'plate', 0, 0.9, 1.4), group);
+  const beamMat = paint.material('#4a4136', 'plain', 'plate', 0, 0.9, 1.25);
   for (const [i, z] of [[0, -4.7], [1, -0.9], [2, 2.9]] as const) {
     boxMesh(`prison:beam-${i}`, [0, ROOM.ceiling - 0.17, z], [ROOM.x1 - ROOM.x0, 0.34, 0.5], beamMat, group);
     for (const s of [-1, 1]) boxMesh(`prison:beam-${i}:corbel`, [s * (ROOM.x1 - 0.17), ROOM.ceiling - 0.52, z], [0.34, 0.36, 0.56], beamMat, group);

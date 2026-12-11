@@ -89,16 +89,16 @@
     },
     {
       "id": "route-2-through-the-prison-door",
-      "purpose": "Behind and beside the group: go along the left of the cell past Plato's feet, slip behind his back and into the prison door, then turn and look back out over Plato and the boy to Socrates, past the man leaning at the door.",
-      "target": "socrates",
+      "purpose": "Behind and beside the group: go along the left of the cell past Plato's feet, slip behind his back through the prison door and 3.5 m up the skewed passage, then turn and look back out through the vault's rib arch: Plato in quarter profile on his bench, the man leaning at the door and the boy beyond, and the cell with its barred window behind them.",
+      "target": "plato",
       "start_xz": [
         0,
         0
       ],
       "end_region": {
         "centre": [
-          -2.35,
-          -8.0
+          -3.05,
+          -11.0
         ],
         "radius": 0.6
       },
@@ -123,15 +123,21 @@
         },
         {
           "walk_to": [
-            -2.35,
-            -8.0
+            -2.45,
+            -8.4
+          ]
+        },
+        {
+          "walk_to": [
+            -3.05,
+            -11.0
           ]
         },
         {
           "face_toward": [
-            0.97,
-            1.6,
-            -6.0
+            -0.95,
+            1.7,
+            -6.1
           ]
         },
         {

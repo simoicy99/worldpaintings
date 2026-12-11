@@ -178,9 +178,20 @@ export function rock(
   c: THREE.Vector3,
   r: THREE.Vector3,
   seed: number,
-  o: { base: THREE.Color; light: THREE.Color; moss?: THREE.Color; mossy?: number; seat?: number; turn?: number; detail?: number; yaw?: number; block?: number },
+  o: { base: THREE.Color; light: THREE.Color; moss?: THREE.Color; mossy?: number; seat?: number; turn?: number; detail?: number; yaw?: number; block?: number; weather?: number },
 ): THREE.BufferGeometry {
   const g = new THREE.IcosahedronGeometry(1, o.detail ?? 4);
+  // weathered limestone: a few joint planes shear the mass into facets, then bedding grooves
+  const wth = o.weather ?? 0;
+  const cuts: Array<[THREE.Vector3, number]> = [];
+  if (wth > 0) {
+    const rnd = sequence(seed * 31 + 7);
+    for (let i = 0; i < 6; i++) {
+      const n = new THREE.Vector3(rnd() * 2 - 1, (rnd() * 2 - 1) * (i < 2 ? 0.25 : 1), rnd() * 2 - 1).normalize();
+      if (i === 0) n.set(0, 1, 0);
+      cuts.push([n, (i === 0 ? 0.55 : 0.62) + rnd() * 0.3]);
+    }
+  }
   const pos = g.getAttribute('position');
   const p = new THREE.Vector3();
   const s = seed * 0.73;
@@ -196,6 +207,14 @@ export function rock(
     const crack = noise3(p.x * 3 + s * 2, p.y * 7, p.z * 3);
     if (crack > 0.78) k -= (crack - 0.78) * 0.35;
     p.multiplyScalar(k);
+    if (wth > 0) {
+      for (const [n, d] of cuts) {
+        const t = p.dot(n) - d;
+        if (t > 0) p.addScaledVector(n, -t * wth);
+      }
+      const bed = noise3(p.x * 1.5 + s, p.y * 6.5, p.z * 1.5);
+      p.multiplyScalar(1 - 0.06 * wth * Math.max(0, Math.sin(p.y * 13 + bed * 4)));
+    }
     if (p.y < -seat) p.y = -seat - (p.y + seat) * 0.15;
     pos.setXYZ(i, p.x, p.y, p.z);
   }

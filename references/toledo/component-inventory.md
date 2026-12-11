@@ -29,19 +29,19 @@ The table below was written before modelling. The "As built" column reconciles i
 
 Planned: track descending toward the bridge with a stepped parapet, 1 olive, 3 boulders; far bridge, castle and river from the study.
 
-As built: the main track continues 27 m left, curving forward and down, with a dry-stone rubble parapet (two courses and coping) on the gorge side; 1 muleteer leading a donkey toward the painter at (−13.5, 1.0); 2 olives on the uphill bank ((−12.5, 4.2), (−17.5, 6.2)); 1 cypress at (−21.5, 8.5); bank scrub masses; instanced olive groves (up to 320 trees, 36–266 m out) on the far slopes; a modelled ring of far hills (300–420 m) so the repeated bridge and city of the left study are not duplicated; the river ribbon below. The study's city edge remains at the adjacent frame edge only.
+As built: the main track continues 27 m left, curving forward and down, with a dry-stone rubble parapet (two courses and coping) on the gorge side; 1 muleteer leading a donkey toward the painter at (−13.5, 1.0); 2 olives on the uphill bank ((−12.5, 4.2), (−17.5, 6.2)); 1 cypress at (−21.5, 8.5); bank scrub masses; instanced olive groves (up to 320 trees, 36–266 m out, greyed with distance) on the far slopes; scrub, broom and weathered limestone outcrops scattered 30–270 m out; the river ribbon below. The far-hills ring was removed once the left study stopped repeating the bridge and city. The study's city edge remains at the adjacent frame edge only.
 
 ## Right (+X)
 
 Planned: track climbing along the bank, parapet on the river side, wet crag uphill, 3 cypresses, rock slabs.
 
-As built: the main track rises 27 m right (slope 0.1) with a rubble parapet on the gorge side; a rock crag of squared, cracked, moss-streaked boulders along its uphill side and on the plateau above; 3 cypresses ((9.5, 6.8), (13.5, 8.2), (18.5, 7.0)) with tufted spray masses; 1 olive at the track end (23, 8.5); far-hills ring continues to +35°.
+As built: the main track rises 27 m right (slope 0.1) with a rubble parapet on the gorge side; a rock crag of squared, cracked, moss-streaked boulders along its uphill side and on the plateau above; 3 cypresses ((9.5, 6.8), (13.5, 8.2), (18.5, 7.0)) with tufted spray masses; 1 olive at the track end (23, 8.5); off-frame land laid low (see below).
 
 ## Behind (+Z)
 
 Planned: steps up the crag to a walled lookout, 2 olives, boulders, the track continuing above the next river bend.
 
-As built: a rear track 2.1 m wide runs 19.5 m back along the shoulder (descending 0.13/m), with a river-side parapet; the shoulder falls to an open river bend with no skyline (review constraint), the hills ring low on the horizon. At z 5.2 a three-flight stair of stone treads with rock kerbs climbs the crag to a round paved lookout bastion at (6.4, 12.0), r 2.6, floor 4.6 m above the track: 28-segment crenellated rubble parapet, lower on the city side, opening at the stair head; a stone bench; a wayside cross outside at (6.5, 16.1). 2 olives ((−7.5, 14.5), (10.5, 14.2)); 1 cypress at (3.5, 15.5); plateau boulders.
+As built: a rear track 2.1 m wide runs 19.5 m back along the shoulder (descending 0.13/m), with a river-side parapet; the shoulder falls to an open river bend with no skyline (review constraint), the hills ring low on the horizon. At z 5.2 a three-flight stair of stone treads with rock kerbs climbs the crag to a round paved lookout bastion at (6.4, 12.0), r 2.6, floor 4.6 m above the track: 28-segment crenellated rubble parapet, lower on the city side, opening at the stair head; a stone bench; a wayside cross outside at (6.5, 16.1). 2 olives ((−7.5, 14.5), (10.5, 14.2)); 1 cypress at (3.5, 15.5); plateau boulders. The crag plateau rounds to a brow about 14 m in and falls away behind the lookout. The stair treads are worn, jointed blocks with rounded nosings, set high enough to hide the slope between them. The crag and kerb boulders are faceted, bedded limestone.
 
 ## Anchors
 
@@ -52,3 +52,5 @@ As built: a rear track 2.1 m wide runs 19.5 m back along the shoulder (descendin
 | bridge | 0.290, 0.579 | Gate tower at the bridge end | 0.2902, 0.5788 at 315 m |
 | river | 0.474, 0.817 | Pool at the mills | 0.4743, 0.8170 at 109 m |
 | hill | 0.115, 0.476 | Castle walls on the far left ridge | 0.1150, 0.4764 at 405 m |
+
+**Off-frame land (as built, revision).** More than about 25° off the painter's line and past 38–70 m, the terrain sits under a sight line. That line dips just below eye level over the near slopes, then rises in a gentle roll to 1.4° under the painted horizon (8.0° up) by about 420 m. Higher ground is flattened to 18% of its height above the line. Beyond 170–360 m, low ground is lifted onto the line. The engine therefore paints the studies' own far country on the ground right up to their skies. That removes the flat grass square and the hard edge against the sky. Inside the frame, nothing changed (the opening is pixel-identical).

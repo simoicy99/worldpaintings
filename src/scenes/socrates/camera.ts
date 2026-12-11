@@ -75,6 +75,9 @@ export const WINDOW = {
   z: ROOM.front + 0.75,
   dir: new THREE.Vector3(0.52, -0.76, -0.4).normalize(),
 };
+/** the lit lamp on its stand behind the bed (furniture.ts): its glow keeps the dark vault legible */
+export const LAMP_FLAME = new THREE.Vector3(-0.14, 2.28, -7.2);
+
 export const CAST: [number, number, number] = [-WINDOW.dir.x, -WINDOW.dir.y, -WINDOW.dir.z];
 
 /** grows a traced outline by `px` source pixels (1680 x 1118), so a nearer figure covers the id map's steps */

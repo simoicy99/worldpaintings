@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import type { AtelierContext } from '../../atelier';
 import { BRASS, IRON, type Studio } from './booth';
-import { tube, type V3 } from './paint';
+import { frameMap, gasShade, tube, type V3 } from './paint';
 import { D, STAGE } from './plan';
 import { BAND, BOY, CANE, CLOWN, CROWD, RINGMASTER, SLIDE, TROMBONIST, type FigureTrace, type UV } from './traces';
 
@@ -30,6 +30,8 @@ export interface PersonOpts {
   arms?: 'down' | 'back' | 'cane';
   /** scale of head and hat about the neck (to fit a painted silhouette) */
   headScale?: number;
+  /** forward bend of the upper body at the hips, radians */
+  bow?: number;
 }
 
 /** Coat or dress as a lathe of measured radii (fractions of height), flattened front to back. */
@@ -58,8 +60,34 @@ function garment(points: [number, number][], h: number, cut: number | undefined,
   return m;
 }
 
+/** gaslight value: the modelled colours lifted a little toward the warm violet of the lit night air */
+const GAS_AIR = new THREE.Color('#7a6680');
+function gas(c: string, k = 0.2): string {
+  return '#' + new THREE.Color(c).lerp(GAS_AIR, k).getHexString();
+}
+
+/* a person's many small parts (joints, features, boots) share one low-poly sphere */
+const PART = new THREE.SphereGeometry(1, 10, 7);
+function part(s: Studio, name: string, c: V3, r: V3, color: string, parent: THREE.Object3D): THREE.Mesh {
+  const m = new THREE.Mesh(PART, s.mat(color));
+  m.name = name;
+  m.position.set(...c);
+  m.scale.set(...r);
+  m.castShadow = true;
+  m.receiveShadow = true;
+  parent.add(m);
+  return m;
+}
+
+function hashName(n: string): number {
+  let h = 7;
+  for (let i = 0; i < n.length; i++) h = (h * 31 + n.charCodeAt(i)) >>> 0;
+  return (h % 1000) / 1000;
+}
+
 export function person(s: Studio, name: string, x: number, z: number, groundY: number, o: PersonOpts): THREE.Group {
   const a = s.a;
+  const E = (n: string, c: V3, r: V3, color: string, parent: THREE.Object3D) => part(s, n, c, r, color, parent);
   const g = new THREE.Group();
   g.name = name;
   g.position.set(x, groundY, z);
@@ -68,73 +96,124 @@ export function person(s: Studio, name: string, x: number, z: number, groundY: n
   const h = o.h ?? 1.72;
   const w = (o.width ?? 0.21) / 0.21;
   const cut = o.below !== undefined ? o.below - groundY : undefined;
-  const trousers = o.trousers ?? '#23223a';
-  const skin = o.skin ?? '#a07868';
-  // legs and shoes (hidden under a skirt)
+  const coatC = gas(o.coat);
+  const trousers = gas(o.trousers ?? '#23223a');
+  const skin = o.skin ?? '#a87c68';
+  const boot = '#3a2c34';
+  const hash = hashName(name);
+  // legs: thigh, knee, shin and laced boots with heel and toe cap (hidden under a skirt)
   if (!o.skirt) {
-    for (const sx of [-0.075, 0.075]) {
-      const top = Math.min(0.5 * h, cut ?? 1e9);
-      a.limb(`${name}:leg`, [sx * w, 0.05, 0.01], [sx * w * 0.9, top, 0], 0.055, 0.07, trousers, g);
-      a.ellipsoid(`${name}:shoe`, [sx * w, 0.035, -0.06], [0.05, 0.035, 0.12], '#17131d', g);
+    for (const sx of [-1, 1]) {
+      const hipY = Math.min(0.5 * h, cut ?? 1e9);
+      const kneeY = Math.min(0.27 * h, hipY);
+      const hip: V3 = [sx * 0.078 * w, hipY, 0];
+      const knee: V3 = [sx * 0.082 * w, kneeY, -0.025];
+      const ankle: V3 = [sx * 0.078 * w, 0.1, 0.0];
+      if (hipY > kneeY + 0.01) {
+        a.limb(`${name}:thigh`, hip, knee, 0.072, 0.058, trousers, g);
+        E(`${name}:knee`, knee, [0.058, 0.058, 0.058], trousers, g);
+      }
+      a.limb(`${name}:shin`, knee, ankle, 0.056, 0.046, trousers, g);
+      a.limb(`${name}:boot-shaft`, [ankle[0], 0.03, 0.005], [ankle[0], 0.14, 0.0], 0.05, 0.048, boot, g);
+      E(`${name}:boot`, [ankle[0], 0.04, -0.055], [0.052, 0.04, 0.12], boot, g);
+      E(`${name}:toe`, [ankle[0], 0.035, -0.15], [0.046, 0.032, 0.045], '#4a3a40', g);
+      a.box(`${name}:heel`, [ankle[0], 0.02, 0.035], [0.075, 0.04, 0.07], '#241c24', g);
     }
   }
   const coat = o.skirt
     ? [[0.0, 0.0], [0.2, 0.0], [0.17, 0.2], [0.11, 0.55], [0.095, 0.62], [0.115, 0.74], [0.11, 0.8], [0.06, 0.83], [0.0, 0.83]]
     : [[0.0, 0.4], [0.135, 0.4], [0.125, 0.55], [0.112, 0.62], [0.125, 0.74], [0.118, 0.8], [0.06, 0.835], [0.0, 0.835]];
+  // the upper body bends at the hips (a bow); its parts live in a group pivoted there
+  const pivot = 0.5 * h;
+  const up = new THREE.Group();
+  up.name = `${name}:upper`;
+  up.position.y = pivot;
+  up.rotation.x = -(o.bow ?? 0);
+  g.add(up);
+  const u = new THREE.Group();
+  u.position.y = -pivot;
+  up.add(u);
   const body = garment(
     coat.map(([r, y]) => [r * w, y] as [number, number]),
     h,
     cut,
-    s.mat(o.coat),
+    s.mat(coatC),
   );
   if (body) {
     body.name = `${name}:coat`;
-    g.add(body);
+    (o.skirt ? g : u).add(body);
   }
   if (cut === undefined) {
-    a.ellipsoid(`${name}:shoulders`, [0, 0.8 * h, 0], [0.2 * w, 0.07, 0.12], o.coat, g);
-    const arm = (side: number, hand: V3) => {
-      a.limb(`${name}:arm`, [side * 0.19 * w, 0.8 * h, 0], hand, 0.048, 0.04, o.coat, g);
-      a.ellipsoid(`${name}:hand`, hand, [0.035, 0.045, 0.035], skin, g);
+    E(`${name}:shoulders`, [0, 0.8 * h, 0], [0.2 * w, 0.07, 0.12], coatC, u);
+    // arms: upper arm, elbow, forearm, cuff and hand
+    const arm = (side: number, elbow: V3, hand: V3) => {
+      const sh: V3 = [side * 0.19 * w, 0.8 * h, 0];
+      a.limb(`${name}:upper-arm`, sh, elbow, 0.05, 0.044, coatC, u);
+      E(`${name}:elbow`, elbow, [0.044, 0.044, 0.044], coatC, u);
+      a.limb(`${name}:forearm`, elbow, hand, 0.044, 0.038, coatC, u);
+      E(`${name}:cuff`, hand, [0.04, 0.02, 0.04], gas('#c8bcb0', 0.1), u);
+      const hd: V3 = [hand[0], hand[1] - 0.05, hand[2]];
+      E(`${name}:hand`, hd, [0.032, 0.048, 0.03], skin, u);
     };
     const pose = o.arms ?? 'down';
-    arm(-1, pose === 'back' ? [-0.12 * w, 0.5 * h, 0.12] : [-0.2 * w, 0.47 * h, -0.03]);
-    arm(1, pose === 'back' ? [0.12 * w, 0.5 * h, 0.12] : pose === 'cane' ? [0.26 * w, 0.52 * h, -0.12] : [0.2 * w, 0.47 * h, -0.03]);
-    if (pose === 'cane') a.limb(`${name}:cane`, [0.27 * w, 0.52 * h, -0.13], [0.33 * w, 0.0, -0.22], 0.01, 0.008, '#3b2b24', g);
-    a.limb(`${name}:neck`, [0, 0.83 * h, 0], [0, 0.88 * h, 0], 0.05, 0.045, skin, g);
+    if (pose === 'back') {
+      arm(-1, [-0.21 * w, 0.62 * h, 0.07], [-0.12 * w, 0.52 * h, 0.13]);
+      arm(1, [0.21 * w, 0.62 * h, 0.07], [0.12 * w, 0.52 * h, 0.13]);
+    } else {
+      arm(-1, [-0.215 * w, 0.63 * h, 0.03], [-0.2 * w, 0.49 * h, -0.03]);
+      if (pose === 'cane') {
+        arm(1, [0.23 * w, 0.64 * h, -0.02], [0.26 * w, 0.55 * h, -0.12]);
+        a.limb(`${name}:cane`, [0.27 * w, 0.52 * h, -0.13], [0.33 * w, 0.0, -0.22], 0.01, 0.008, '#5a4434', g);
+      } else {
+        arm(1, [0.215 * w, 0.63 * h, 0.03], [0.2 * w, 0.49 * h, -0.03]);
+      }
+    }
+    a.limb(`${name}:neck`, [0, 0.83 * h, 0], [0, 0.88 * h, 0], 0.05, 0.045, skin, u);
+    E(`${name}:collar`, [0, 0.835 * h, 0], [0.075, 0.025, 0.07], gas('#c8bcb0', 0.1), u);
     // head and hat in their own group, scaled about the neck
     const k = o.headScale ?? 1;
     const hg = new THREE.Group();
     hg.name = `${name}:head-group`;
     hg.scale.setScalar(k);
     hg.position.set(0, 0.88 * h * (1 - k), 0);
-    g.add(hg);
+    u.add(hg);
     const hy = 0.93 * h;
-    a.ellipsoid(`${name}:head`, [0, hy, 0], [0.085, 0.105, 0.095], skin, hg);
-    a.ellipsoid(`${name}:hair`, [0, hy + 0.02, 0.025], [0.088, 0.09, 0.085], o.hair ?? '#2a1e1c', hg);
-    const hc = o.hatColor ?? '#1d1a28';
+    E(`${name}:head`, [0, hy, 0], [0.08, 0.1, 0.09], skin, hg);
+    // the face (toward -Z): jaw, brow, nose, eyes, ears, and a moustache on some of the men
+    E(`${name}:jaw`, [0, hy - 0.045, -0.028], [0.06, 0.05, 0.06], skin, hg);
+    E(`${name}:brow`, [0, hy + 0.028, -0.07], [0.058, 0.016, 0.022], skin, hg);
+    a.limb(`${name}:nose`, [0, hy + 0.018, -0.084], [0, hy - 0.016, -0.104], 0.011, 0.015, skin, hg);
+    for (const sx of [-1, 1]) {
+      E(`${name}:eye`, [sx * 0.03, hy + 0.01, -0.079], [0.013, 0.009, 0.008], '#3a2a2c', hg);
+      E(`${name}:ear`, [sx * 0.08, hy - 0.003, 0.0], [0.012, 0.028, 0.02], skin, hg);
+    }
+    if (!o.skirt && hash > 0.45) E(`${name}:moustache`, [0, hy - 0.03, -0.088], [0.035, 0.011, 0.014], o.hair ?? '#2e221e', hg);
+    E(`${name}:hair`, [0, hy + 0.02, 0.025], [0.084, 0.09, 0.085], o.hair ?? '#2e221e', hg);
+    if (o.skirt) E(`${name}:chignon`, [0, hy + 0.01, 0.09], [0.055, 0.05, 0.045], o.hair ?? '#3a2420', hg);
+    const hc = gas(o.hatColor ?? '#1d1a28', 0.18);
     const ht = hy + 0.075;
     switch (o.hat ?? 'none') {
       case 'bowler':
-        a.ellipsoid(`${name}:bowler`, [0, ht + 0.03, 0], [0.095, 0.085, 0.1], hc, hg);
+        E(`${name}:bowler`, [0, ht + 0.03, 0], [0.095, 0.085, 0.1], hc, hg);
         a.limb(`${name}:brim`, [0, ht - 0.005, 0], [0, ht + 0.01, 0], 0.15, 0.15, hc, hg);
         break;
       case 'top':
         a.limb(`${name}:top-hat`, [0, ht - 0.01, 0], [0, ht + 0.17, 0], 0.088, 0.095, hc, hg);
         a.limb(`${name}:brim`, [0, ht - 0.01, 0], [0, ht + 0.005, 0], 0.15, 0.15, hc, hg);
+        a.limb(`${name}:band`, [0, ht + 0.005, 0], [0, ht + 0.03, 0], 0.09, 0.09, gas('#3a2a3a', 0.1), hg);
         break;
       case 'flat':
         a.limb(`${name}:flat-hat`, [0, ht - 0.01, 0], [0, ht + 0.06, 0], 0.1, 0.095, hc, hg);
         a.limb(`${name}:brim`, [0, ht - 0.01, 0], [0, ht + 0.005, 0], 0.19, 0.19, hc, hg);
-        a.ellipsoid(`${name}:flower`, [0.08, ht + 0.04, 0.03], [0.04, 0.03, 0.04], '#b0503e', hg);
+        E(`${name}:flower`, [0.08, ht + 0.04, 0.03], [0.04, 0.03, 0.04], '#b0503e', hg);
         break;
       case 'cap':
-        a.ellipsoid(`${name}:cap`, [0, ht + 0.0, -0.01], [0.1, 0.05, 0.11], hc, hg);
-        a.ellipsoid(`${name}:peak`, [0, ht - 0.02, -0.1], [0.07, 0.012, 0.05], hc, hg);
+        E(`${name}:cap`, [0, ht + 0.0, -0.01], [0.1, 0.05, 0.11], hc, hg);
+        E(`${name}:peak`, [0, ht - 0.02, -0.1], [0.07, 0.012, 0.05], hc, hg);
         break;
       case 'bonnet':
-        a.ellipsoid(`${name}:bonnet`, [0, ht - 0.01, 0.02], [0.11, 0.085, 0.11], hc, hg);
-        a.ellipsoid(`${name}:ribbon`, [0, ht - 0.07, 0.07], [0.1, 0.02, 0.04], '#b0503e', hg);
+        E(`${name}:bonnet`, [0, ht - 0.01, 0.02], [0.11, 0.085, 0.11], hc, hg);
+        E(`${name}:ribbon`, [0, ht - 0.07, 0.07], [0.1, 0.02, 0.04], '#b0503e', hg);
         break;
       case 'cone':
         a.limb(`${name}:cone-hat`, [0, ht - 0.02, 0], [0, ht + 0.42, 0], 0.085, 0.005, hc, hg);
@@ -221,31 +300,55 @@ export function buildFigures(s: Studio): void {
   const ring = relief(a, { name: 'ringmaster', outline: RINGMASTER, depth: D.ringmaster, thickness: 0.4, color: '#8a5a50' });
   {
     const f = footing(a, RINGMASTER, D.ringmaster);
+    // legs and boots below the painted figure, painted with the canvas they stand in front of
+    // (from the painter they are the painting; walking past they carry its dark, warm stage paint)
+    const canvas = frameMap([0.86, 0.92], [0.86, 0.92], [0.8, 0.98]);
     for (const dx of [-0.07, 0.07]) {
-      a.limb('ringmaster:leg', [f.x + dx, f.y + 0.06, f.z - 0.05], [f.x + dx * 1.1, STAGE.top + 0.06, f.z - 0.05], 0.065, 0.06, '#6e4a46', ring);
-      a.ellipsoid('ringmaster:boot', [f.x + dx * 1.1, STAGE.top + 0.04, f.z + 0.02], [0.05, 0.04, 0.13], '#17131d', ring);
+      s.obj.geometry(tube([[f.x + dx, f.y + 0.06, f.z - 0.05], [f.x + dx * 1.05, (f.y + STAGE.top) / 2, f.z - 0.07], [f.x + dx * 1.1, STAGE.top + 0.08, f.z - 0.05]], [0.065, 0.058, 0.05], 10, 4), canvas, gasShade);
+      const bootGeo = new THREE.SphereGeometry(1, 12, 8);
+      bootGeo.scale(0.05, 0.045, 0.13);
+      bootGeo.translate(f.x + dx * 1.1, STAGE.top + 0.045, f.z + 0.02);
+      s.obj.geometry(bootGeo, canvas, gasShade);
     }
     const c0 = a.pixel(CANE[0][0], CANE[0][1], D.ringmaster - 0.12);
     const c1 = a.pixel(CANE[1][0], CANE[1][1], D.ringmaster + 0.1);
     c1.addScaledVector(c1.clone().sub(c0), 0.35);
     a.limb('ringmaster:cane', c0.toArray() as V3, c1.toArray() as V3, 0.008, 0.007, '#c9b27a', ring);
   }
-  const clown = relief(a, { name: 'clown', outline: CLOWN, depth: D.clown, thickness: 0.36, color: '#b8704a' });
+  const clown = relief(a, { name: 'clown', outline: CLOWN, depth: D.clown, thickness: 0.36, color: '#a8643a' });
   {
-    // the rest of the clown, past the right edge of the canvas
-    const at = (u: number, v: number, dd = 0) => a.pixel(u, v, D.clown + dd).toArray() as V3;
-    a.ellipsoid('clown:torso', at(1.06, 0.57, 0.06), [0.21, 0.34, 0.16], '#c8783e', clown);
-    a.ellipsoid('clown:ruff', at(1.055, 0.43, 0.04), [0.17, 0.05, 0.15], '#e2c8a0', clown);
-    a.ellipsoid('clown:head', at(1.055, 0.37, 0.04), [0.1, 0.12, 0.1], '#d9a07a', clown);
-    const capBase = at(1.055, 0.335, 0.04);
-    a.limb('clown:cap', capBase, [capBase[0] + 0.05, capBase[1] + 0.34, capBase[2]], 0.09, 0.006, '#a8483e', clown);
-    a.ellipsoid('clown:pompom', [capBase[0] + 0.05, capBase[1] + 0.35, capBase[2]], [0.03, 0.03, 0.03], '#e2c8a0', clown);
-    const hip = at(1.06, 0.76, 0.06);
-    for (const dx of [-0.08, 0.08]) {
-      a.limb('clown:leg', [hip[0] + dx, hip[1], hip[2]], [hip[0] + dx * 1.3, STAGE.top + 0.05, hip[2]], 0.08, 0.06, dx < 0 ? '#c8783e' : '#a8483e', clown);
-      a.ellipsoid('clown:shoe', [hip[0] + dx * 1.3, STAGE.top + 0.04, hip[2] + 0.06], [0.06, 0.04, 0.16], '#2b1e24', clown);
+    // the whole clown, bowing toward the ringmaster: his painted side is the relief at the canvas edge,
+    // the rest of him (past the frame) a jointed body in the same costume, standing on the stage
+    // bowed at the hips toward the ringmaster; solved so the modelled head sits behind the painted
+    // red-orange head (u 0.982, v 0.468) and the legs stand past the frame on the stage
+    const bow = 0.45;
+    const facing = Math.PI / 2 + 0.3;
+    const headAt = a.pixel(0.982, 0.47, D.clown + 0.16);
+    const h = Math.max(1.5, Math.min(1.85, (headAt.y - STAGE.top) / (0.5 + 0.43 * Math.cos(bow))));
+    const fwd = new THREE.Vector3(-Math.sin(facing), 0, -Math.cos(facing));
+    const c = headAt.clone().addScaledVector(fwd, -0.43 * h * Math.sin(bow));
+    const body = person(s, 'clown:body', c.x, c.z, STAGE.top, {
+      coat: '#b4683c',
+      trousers: '#9a4434',
+      skin: '#d0ae96',
+      hair: '#8a3a2a',
+      hat: 'none',
+      facing,
+      bow,
+      h,
+      width: 0.22,
+      arms: 'down',
+    });
+    clown.add(body);
+    const upper = body.getObjectByName('clown:body:upper')?.children[0];
+    if (upper) {
+      // the pleated ruff and the costume's pompoms
+      a.ellipsoid('clown:ruff', [0, 0.835 * h, 0], [0.15, 0.035, 0.13], '#cbb898', upper);
+      for (const y of [0.74, 0.64, 0.54]) a.ellipsoid('clown:pompom', [0, y * h, -0.135], [0.028, 0.028, 0.02], '#d8c8a8', upper);
+      // the clown's red skull cap
+      a.ellipsoid('clown:cap', [0, 0.93 * h + 0.045, 0.01], [0.088, 0.06, 0.092], '#a4463a', upper);
     }
-    a.limb('clown:arm', at(1.04, 0.47, 0.05), at(1.12, 0.6, 0.0), 0.05, 0.04, '#c8783e', clown);
+    a.block(c.x, c.z, 0.28);
   }
 
   /* ----- the band: painted upper bodies over modelled legs, instruments ----- */
@@ -266,8 +369,9 @@ export function buildFigures(s: Studio): void {
     const band = a.group('band:instruments');
     const c0 = a.pixel(0.118, 0.455, D.band - 0.17);
     const c1 = a.pixel(0.115, 0.535, D.band - 0.22);
-    a.limb('clarinet', c0.toArray() as V3, c1.toArray() as V3, 0.0055, 0.008, '#3a3550', band);
-    a.ellipsoid('clarinet:bell', c1.toArray() as V3, [0.014, 0.008, 0.014], '#3a3550', band);
+    // painted with the canvas (a dark stroke on the player's coat), not an ink-black rod
+    s.obj.geometry(tube([c0.toArray() as V3, c1.toArray() as V3], [0.0055, 0.008], 8, 2), frameMap([0, 1], [0, 1]), 1);
+    void band;
     for (const [n, u, v] of [['cornet', 0.2435, 0.526], ['horn', 0.392, 0.515]] as const) {
       const c = a.pixel(u, v, D.band - 0.2);
       const bell = new THREE.Mesh(
@@ -311,6 +415,7 @@ export function buildFigures(s: Studio): void {
   };
   CROWD.forEach((t, i) => {
     const g = relief(a, t);
+    fadeOffAxis(g);
     if (t.name === 'spectator-bowler') a.mark('hat', g, a.pixel(0.322024, 0.844284, t.depth - 0.02));
     const [hat, hatColor] = hats[t.name] ?? ['none', '#1d1a28'];
     const woman = t.name.includes('woman') || t.name.includes('flat-hat');
@@ -325,6 +430,33 @@ export function buildFigures(s: Studio): void {
     });
     g.add(p);
     a.block(p.position.x, p.position.z, 0.2);
+  });
+}
+
+/**
+ * A painted shell that gives way to the modelled person standing just behind it once the viewer
+ * leaves the painter's line of sight: exact from the painter's eye, a stippled hand-over a few
+ * degrees off it, and only the jointed, hatted body from well off it (no stretched paint, no flat
+ * black cut-out heads near the walker).
+ */
+function fadeOffAxis(g: THREE.Object3D): void {
+  g.traverse((o) => {
+    const m = o as THREE.Mesh;
+    if (!m.isMesh || !o.name.endsWith(':volume')) return;
+    const mat = m.material as THREE.MeshStandardMaterial;
+    const prev = mat.onBeforeCompile;
+    mat.onBeforeCompile = (shader, renderer) => {
+      prev.call(mat, shader, renderer);
+      shader.fragmentShader = shader.fragmentShader.replace(
+        '#include <opaque_fragment>',
+        `float csGone = smoothstep(0.0015, 0.012, 1.0 - dot(normalize(cameraPosition - vAtW), normalize(uEye - vAtW)));
+        float csDither = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
+        if (csGone > csDither + 0.001) discard;
+        #include <opaque_fragment>`,
+      );
+    };
+    mat.customProgramCacheKey = () => 'circus-fading-shell';
+    mat.needsUpdate = true;
   });
 }
 

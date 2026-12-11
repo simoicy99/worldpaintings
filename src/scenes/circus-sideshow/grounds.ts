@@ -74,6 +74,29 @@ function crownLimbs(
   }
 }
 
+/** maps an image point to the nearest point on a painted stroke (a polyline in image coordinates) */
+function strokeMap(stroke: ReadonlyArray<readonly [number, number]>): (u: number, v: number) => [number, number] {
+  return (u, v) => {
+    let best: [number, number] = [stroke[0][0], stroke[0][1]];
+    let bd = Infinity;
+    for (let i = 0; i + 1 < stroke.length; i++) {
+      const [u0, v0] = stroke[i];
+      const [u1, v1] = stroke[i + 1];
+      const du = u1 - u0;
+      const dv = v1 - v0;
+      const t = Math.max(0, Math.min(1, ((u - u0) * du + (v - v0) * dv) / Math.max(1e-12, du * du + dv * dv)));
+      const pu = u0 + du * t;
+      const pv = v0 + dv * t;
+      const d = (u - pu) ** 2 + (v - pv) ** 2;
+      if (d < bd) {
+        bd = d;
+        best = [pu, pv];
+      }
+    }
+    return best;
+  };
+}
+
 export function buildTrees(s: Studio): void {
   const a = s.a;
 
@@ -91,16 +114,14 @@ export function buildTrees(s: Studio): void {
   s.obj.geometry(tube([trunkPts[trunkPts.length - 1], ...lead], [radii[radii.length - 1], halfW * 0.7, halfW * 0.5, halfW * 0.3], 10, 4), (u, v) => [fold(u, 0.0605, 0.0695), fold(v, 0.0, 0.3)], 0.85);
   a.block(base.x, -d, halfW + 0.3);
   treeGuard(s, tree, base.x, -d);
-  const strokes = new THREE.MeshBasicMaterial({ color: '#28336a', toneMapped: false });
   for (const b of BOUGHS) {
     const n = b.pts.length;
     const pts = b.pts.map(([u, v], i) => a.pixel(u, v, b.d[0] + ((b.d[1] - b.d[0]) * i) / (n - 1)).toArray() as V3);
     const rr = b.pts.map((_, i) => b.r[0] + ((b.r[1] - b.r[0]) * i) / (n - 1));
-    // unlit in the painted stroke colour: from the painter they lie exactly on Seurat's strokes
-    const m = new THREE.Mesh(tube(pts, rr, 7, 4), strokes);
-    m.name = `street-tree:${b.name}`;
-    m.castShadow = true;
-    tree.add(m);
+    // painted with Seurat's own stroke: every point of the bough takes the canvas colour of the
+    // nearest point on the painted stroke, so it is the soft stippled blue-violet of the painting
+    // from every side (not an ink-blue rod), and exactly the painting from the painter's eye
+    s.obj.geometry(tube(pts, rr.map((r) => r * 0.8), 7, 4), strokeMap(b.pts), 1);
   }
   // crown above the canvas: every twig stays above the painter's top row
   const probe = new THREE.Vector3();

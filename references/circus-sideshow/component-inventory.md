@@ -29,10 +29,10 @@ Depths below are forward metres from the painter. This inventory was planned bef
 | 5 | Pedestal under him | 0.385–0.64, 0.866–1.0 | 7.1–7.62 | 1 | Painted box, 1.55 m high, solid |
 | 6 | Band behind the parapet | 0.0–0.44, 0.35–0.60 | 8.15 | 3 + 1 at the edge | Clarinet, cornet and horn are thin painted shells, each over a whole modelled player in a bowler. The neck, head and shoulders are fitted inside the traced silhouette. The clarinet, cornet and horn bells are modelled. The tuba player is cut by the frame: a relief with modelled legs. |
 | 7 | Band parapet and dark rail | 0.0–0.45, 0.597–0.96 | 7.62–7.72 | 1 rail, panels | Painted parapet box with its rail as its own bar. Posts, finials and foot continue past the frame. Anchor *rail* is on the bar. |
-| 8 | Bare street tree | 0.03–0.47, 0.0–0.86 | 6.6 | 1 trunk, 8 boughs | Painted tapered trunk in an iron guard. Unlit tube boughs follow the retraced strokes, and recursive limbs make a crown above the frame. |
+| 8 | Bare street tree | 0.03–0.47, 0.0–0.86 | 6.6 | 1 trunk, 8 boughs | Painted tapered trunk in an iron guard. The tube boughs follow the retraced strokes and take their colour from the nearest painted stroke, not a flat ink. Recursive limbs make a crown above the frame. |
 | 9 | Boy with white ruff | 0.63–0.745, 0.52–0.975 | 7.8 | 1 | Traced relief on the stage |
 | 10 | Ringmaster with the cane | 0.836–0.92, 0.355–0.87 | 8.1 | 1 | Traced relief with modelled legs, boots and cane |
-| 11 | Clown at the right edge | 0.935–1.0, 0.43–0.76 | 8.35 | 1 | Traced relief. Torso, ruff, head, cap, legs and arm are completed past the frame. |
+| 11 | Clown at the right edge | 0.935–1.0, 0.43–0.76 | 8.35 | 1 | Traced relief in muted gaslit ochre. A jointed body is solved so that its bowed head sits on the painted one. It has a ruff, pompoms, a red skull cap, thighs, knees, boots and arms. |
 | 12 | Spectators' heads and hats | 0.0–1.0, 0.75–1.0 | 4.7–6.2 | 10 | Thin painted shells (0.1 m), each over a whole modelled person. Every figure stands just behind its shell and is sized from the trace, so it stays hidden from the eye. Seen from the stage they show faces, hair and the right hat: bonnet, cap, 2 bare heads, 2 bowlers, a blue hat, a flat hat with a flower, a peaked hat and a top hat. Anchor *hat* is on the bowler. |
 | 13 | Stage deck and front wall | 0.0–1.0, 0.94–1.0 | 7.1–8.9 | 1 | Painted deck 1.30 m high with plinth and posts; walkable right of the pedestal |
 
@@ -78,3 +78,5 @@ Depths below are forward metres from the painter. This inventory was planned bef
 | lamp | 0.714, 0.035 | Seventh frieze flame |
 | rail | 0.246, 0.605 | Parapet rail bar |
 | hat | 0.322, 0.844 | Bowler spectator shell |
+
+**Revision.** Every modelled person is jointed: thigh, knee, shin, boot with toe and heel, a bowing upper body, upper arm, elbow, forearm, cuff and hand. Each has a modelled face (jaw, brow, nose, eyes, ears, optional moustache) and hair, and the women have chignons. Colours are lifted toward the gaslit air. The ringmaster's legs and boots and the clarinet take the painted colours. The crowd's thin shells dissolve once the viewer leaves the painter's axis, which shows the modelled bodies behind them.

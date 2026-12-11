@@ -4,6 +4,7 @@ import type { Furniture } from './furniture';
 import type { Room } from './room';
 import { grow } from './camera';
 import { sculpt } from './sculpt';
+import { buildDoorManBody, buildPlatoBody } from './seated';
 import * as T from './traces';
 
 /**
@@ -35,16 +36,25 @@ export function buildFigures(a: AtelierContext, room: Room, furniture: Furniture
   const boy = a.relief({ name: 'boy', outline: grow(T.BOY), depth: DEPTH.boy, thickness: 0.42, color: '#8c3420', shape: 'rounded', relief: 0.45 });
   const cup = a.relief({ name: 'cup', outline: T.CUP, depth: DEPTH.cup, thickness: 0.1, color: '#9a4a28', shape: 'rounded', relief: 0.5, base: false });
   const socrates = a.relief({ name: 'socrates', outline: grow(T.SOCRATES), depth: DEPTH.socrates, thickness: 0.6, color: '#c9bea4', shape: 'cloth', relief: 0.3, base: false });
+  // the raised arm on its own, as thin as an arm (grown only a little: nothing farther ranks between it and the body)
+  const arm = a.relief({ name: 'socrates-arm', outline: grow(T.SOCRATES_ARM, 2), depth: DEPTH.socrates - 0.01, thickness: 0.12, color: '#a37b56', shape: 'rounded', relief: 0.5, base: false });
+  socrates.add(arm);
   const near = a.relief({ name: 'mourners-near', outline: grow(T.MOURNERS_NEAR), depth: DEPTH.mournersNear, thickness: 0.7, color: '#6a5a2c', shape: 'cloth', relief: 0.4 });
-  const plato = a.relief({ name: 'plato', outline: grow(T.PLATO), depth: DEPTH.plato, thickness: 0.62, color: '#6e6a5c', shape: 'cloth', relief: 0.45 });
+  // Plato and the man at the door are modelled whole (seated.ts): their reliefs are only the painted skin
+  const plato = a.relief({ name: 'plato', outline: grow(T.PLATO), depth: DEPTH.plato, thickness: 0.3, color: '#5c5e60', shape: 'cloth', relief: 0.62 });
   a.relief({ name: 'bedding', outline: grow(T.BEDDING), depth: DEPTH.bedding, thickness: 0.88, color: '#b39a68', shape: 'cloth', relief: 0.35, base: false });
   const far = a.relief({ name: 'mourners-far', outline: grow(T.MOURNERS_FAR), depth: DEPTH.mournersFar, thickness: 0.62, color: '#5c2c1c', shape: 'cloth', relief: 0.4 });
-  const doorMan = a.relief({ name: 'door-man', outline: grow(T.DOOR_MAN), depth: DEPTH.doorMan, thickness: 0.46, color: '#3c4656', shape: 'cloth', relief: 0.45 });
+  const doorMan = a.relief({ name: 'door-man', outline: grow(T.DOOR_MAN), depth: DEPTH.doorMan, thickness: 0.26, color: '#4a3a2c', shape: 'cloth', relief: 0.62 });
   const bodies: Array<[string, THREE.Object3D]> = [
     ['socrates', socrates], ['boy', boy], ['plato', plato], ['crito', crito],
     ['door-man', doorMan], ['mourners-near', near], ['mourners-far', far],
   ];
   for (const [n, g] of bodies) sculpt(a, n, g);
+  buildPlatoBody(a, plato, DEPTH.plato);
+  buildDoorManBody(a, doorMan, DEPTH.doorMan);
+  // their footprints as before the reliefs were thinned: the modelled bodies fill them
+  a.rectBlock(-2.22, -6.66, -1.0, -6.04);
+  a.rectBlock(-1.42, -7.6, -0.87, -7.14);
 
   // the bed carries Socrates' weight: his reclining leg and lap are over it, so the bed blocks there
   furniture.bed.add(socrates);

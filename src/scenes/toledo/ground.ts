@@ -151,7 +151,9 @@ function hill(x: number, z: number): number {
       const p = Math.min(dMain, dRear);
       const w = dRear / Math.max(1e-6, dMain + dRear);
       const base = w * yt + (1 - w) * ry;
-      const face = p < 2.4 ? 1.7 * p : 4.08 + 0.08 * (p - 2.4);
+      // the plateau swells to a rounded brow about 14 m in, then falls away behind the lookout, so
+      // from the bastion the crest meets the turned study's low horizon instead of climbing into it
+      const face = p < 2.4 ? 1.7 * p : 4.08 + 1.2 * sm(2.4, 14, p) - 0.24 * Math.max(0, p - 16);
       y = base + face + (noise2(x * 0.6, z * 0.6) - 0.5) * 0.6 * sm(0.3, 2, p);
     } else if (off >= -REAR_HALF && z <= REAR_END + 1) {
       y = z < 2.2 ? mix(yt, ry, sm(1.2, 2.2, z)) : ry;
@@ -171,6 +173,31 @@ function hill(x: number, z: number): number {
 /* ------------------------------------------------------------------ the whole terrain */
 
 const FLATS = -20.5;
+const EYE_Y = 1.65;
+
+/** elevation of the painted horizon from the painter's eye: 4 deg pitch plus the 0.425 row of a 50 deg view */
+const HORIZON_E = (4 * Math.PI) / 180 + Math.atan(0.15 * Math.tan((25 * Math.PI) / 180));
+
+/**
+ * Outside the painter's frame (beyond about 25 degrees either side of his line) and past the walk,
+ * the land is laid under a sight line that dips a little below eye level over the near slopes and
+ * rises, rolling, to just under the turned studies' painted horizon a few hundred metres out. Above
+ * that line modelled grass would stand cut hard against the painted sky; far below it the studies'
+ * distant country, which the engine lays on the far ground, would run out of painted rows. Inside
+ * the frame (the gorge, bridge, city and castle hills) nothing changes.
+ */
+function offFrame(x: number, z: number, land: number): number {
+  const r = Math.hypot(x, z);
+  const w = sm(0.44, 0.66, Math.abs(Math.atan2(x, -z))) * sm(38, 70, r);
+  if (w <= 0) return land;
+  const roll = 0.025 * (noise2(x * 0.007 + 1.7, z * 0.007) - 0.5) + 0.01 * (noise2(x * 0.03, z * 0.03 + 4.1) - 0.5);
+  const e = mix(-0.035, HORIZON_E - 0.025, sm(60, 420, r)) + roll * sm(80, 200, r);
+  const line = EYE_Y + r * Math.tan(e);
+  // keep a little of the land's own roll above the line so the near slopes are not planed flat
+  const under = land <= line ? land : line + (land - line) * 0.18;
+  // and far out, lift low ground (the painter's bank, the flats) onto the line as well
+  return mix(land, mix(under, line, sm(170, 360, r)), w);
+}
 
 export function height(x: number, z: number): number {
   const f = -z;
@@ -197,8 +224,9 @@ export function height(x: number, z: number): number {
     // outside the painter's frame on the left and behind: rolling hills over the river (the turned studies)
     const az = Math.atan2(x, -z);
     const wide = sm(0.5, 0.85, -az);
-    if (wide > 0) land += wide * sm(25, 150, d) * (16 + 30 * noise2(x * 0.011 + 3.1, z * 0.011)) * (0.6 + 0.4 * noise2(x * 0.03, z * 0.03));
+    if (wide > 0) land += wide * sm(25, 150, d) * (7 + 14 * noise2(x * 0.011 + 3.1, z * 0.011)) * (0.6 + 0.4 * noise2(x * 0.03, z * 0.03));
   }
+  land = offFrame(x, z, land);
   if (d <= 0) return RIVER - Math.min(1.6, 0.3 - d * 0.35);
   // the bank: level at the water's edge, steepening to the land above
   const rise = Math.max(0, land - RIVER);

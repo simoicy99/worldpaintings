@@ -35,12 +35,12 @@
     },
     {
       "id": "through-the-prison-door",
-      "purpose": "Behind and beside the group: go along the left of the cell past Plato's feet, slip behind his back and into the prison door, then turn and look back out over Plato and the boy to Socrates, past the man leaning at the door.",
-      "waypoints": [[0, 0], [-3.15, -4.2], [-2.95, -7.0], [-2.45, -7.3], [-2.35, -8.0]],
-      "lookAt": [0.97, 1.6, -6.0],
-      "target": "socrates"
+      "purpose": "Behind and beside the group: go along the left of the cell past Plato's feet, slip behind his back through the prison door and 3.5 m up the skewed passage, then turn and look back out through the vault's rib arch: Plato in quarter profile on his bench, the man leaning at the door and the boy beyond, and the cell with its barred window behind them.",
+      "waypoints": [[0, 0], [-3.15, -4.2], [-2.95, -7.0], [-2.45, -7.3], [-2.45, -8.4], [-3.05, -11.0]],
+      "lookAt": [-0.95, 1.7, -6.1],
+      "target": "plato"
     }
   ],
   "sky_mode": "interior",
-  "map_note": "Route 1 is 4.8 m on the flat. Route 2 is 9.4 m: it keeps 0.35 m or more from Plato's feet (x -2.3 at z -6.5), passes behind his back in the 0.6 m strip before the wall and enters the door 0.3 m inside its left jamb; the door is walkable up to 0.3 m from either jamb and the passage beyond to z -13.8. The bed, Socrates' step and both stone blocks are solid furniture; the window seat (0.48 m) and the stool stand behind the painter. Ceiling 4.45 m in the cell, vault crown 3.25 m in the passage."
+  "map_note": "Route 1 is 4.8 m on the flat. Route 2 is 12.4 m: it keeps 0.35 m or more from Plato's feet (x -2.3 at z -6.5), passes behind his back in the 0.6 m strip before the wall, enters the door 0.45 m inside its left jamb and follows the passage to z -11.0, 0.3 m inside its left wall (passage walkable up to 0.3 m from either wall, to z -13.8). The bed, Socrates' step and both stone blocks are solid furniture; the window seat (0.48 m) and the stool stand behind the painter. Ceiling 4.45 m in the cell, vault crown 3.25 m in the passage."
 }
