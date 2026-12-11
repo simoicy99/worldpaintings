@@ -762,6 +762,7 @@ def transcode(source: Path, out: Path, start: float, duration: float, cap: float
     if result.returncode != 0:
         raise CaptureError('ffmpeg failed: ' + result.stderr[-800:])
     return {'file': out.name, 'start_s': round(start, 2), 'duration_s': round(duration, 2),
+            'encoded_s': film_duration(out, exe),
             'bytes': out.stat().st_size, 'codec': 'h264 (libx264 crf 27), no audio',
             'source': 'Playwright screencast recording (about 25 fps); use capture.json for frame timings',
             'frame_check': check_film_padding(out)}
@@ -941,6 +942,54 @@ def projections(reading: dict, anchors_path: Path) -> dict:
             'camera': camera, 'landmarks': rows, 'anchors_without_world_landmark': missing,
             'note': 'frame_error compares frameUv (start.aspect frame) with the measured painting uv. '
                     'Numbers only; composition is judged by looking at compare-front.jpg.'}
+
+
+DRAG_SAMPLE_MS = 25      # one mouse sample per this much wall time
+DRAG_MIN_SAMPLES = 3     # planned samples of any drag, the exact end point being the last
+
+
+def play_drag(move, wait_ms, clock, a, b, ms, step_ms=DRAG_SAMPLE_MS):
+    """Play one eased mouse gesture from a to b against the monotonic wall clock (ms long, <= ~900 px/s).
+
+    Each sample is placed by elapsed real time, not by a count of calls, so a slow protocol call or screenshot
+    frame skips the samples it made obsolete instead of stretching the drag. Event count is bounded by
+    max(DRAG_MIN_SAMPLES, ceil(ms / step_ms)); the last move is always exactly b. Returns the number of moves."""
+    planned = max(DRAG_MIN_SAMPLES, math.ceil(ms / step_ms))
+    t0 = clock()
+    moves = 0
+    for i in range(1, planned):
+        due = ms * i / planned
+        elapsed = (clock() - t0) * 1000
+        if elapsed < due:
+            wait_ms(due - elapsed)
+            elapsed = (clock() - t0) * 1000
+        if elapsed >= ms:
+            break  # running late: the remaining intermediate samples are obsolete
+        u = elapsed / ms
+        u = u * u * (3 - 2 * u)  # ease in and out
+        move(a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u)
+        moves += 1
+    move(b[0], b[1])
+    return moves + 1
+
+
+# The film must hold every route window. Encoded duration is read back from the file; this much shortfall is
+# rounding (trim to 10 ms, container/frame granularity at ~25 fps), anything more is a missing segment.
+FILM_ROUNDING_S = 0.25
+
+
+def film_coverage_problems(marks, ids, start_s, encoded_s, tolerance=FILM_ROUNDING_S):
+    """Route windows (video_window_s, seconds on the recording clock) that run past the encoded film."""
+    problems = []
+    for (w0, w1), name in zip(marks, ids):
+        end = w1 - start_s
+        if end > encoded_s + tolerance:
+            kept = max(0.0, encoded_s - (w0 - start_s))
+            problems.append('%s is %s in walks.mp4: its window ends %.2f s into the film but the film is %.2f s '
+                            '(%.2f of its %.2f s kept)' % (
+                                name, 'entirely missing' if kept <= tolerance else 'cut short', end, encoded_s,
+                                min(kept, w1 - w0), w1 - w0))
+    return problems
 
 
 def lerp(a, b, t):
@@ -1339,15 +1388,10 @@ class Runner:
                 raise CaptureError('%s: the mouse drag point (%d, %d) is covered by %s, not the look surface' % (
                     where, px, py, hit.get('element')))
         ms = max(200, math.hypot(dx, dy) / 0.9)  # at most ~900 px/s, never a jerk
-        n = max(6, int(ms / 16))
         page.mouse.move(*a)
         page.mouse.down()
         try:
-            for i in range(1, n + 1):
-                t = i / n
-                t = t * t * (3 - 2 * t)  # ease in and out
-                page.mouse.move(a[0] + dx * t, a[1] + dy * t)
-                page.wait_for_timeout(ms / n)
+            play_drag(lambda px, py: page.mouse.move(px, py), page.wait_for_timeout, time.monotonic, a, b, ms)
         finally:
             page.mouse.up()
         self.frames(page, 2)  # the viewer consumes accumulated look on its next frame
@@ -1690,6 +1734,10 @@ class Runner:
                                                   limits['max_walk_video_seconds'])
             self.files.append(self.result['walk_video']['file'])
             self.film_gate(self.result['walk_video'])
+            encoded = self.result['walk_video'].get('encoded_s')
+            if encoded:  # the usable film is kept either way; only the capture is marked failed
+                for problem in film_coverage_problems(marks, [r['id'] for r in routes], start_s, encoded):
+                    self.fail(problem)
         self.result['routes'] = routes
         self.result['reached'] = {
             'min_travel_m': limits['min_travel_m'], 'min_endpoint_separation_m': limits['min_endpoint_separation_m'],

@@ -527,5 +527,55 @@ class FilmPaddingTests(unittest.TestCase):
             self.assertEqual(cap.check_film_padding(base / name)['status'], 'ok', name)
 
 
+class DragGestureAndFilmCoverage(unittest.TestCase):
+    class Clock:
+        def __init__(self, cost_ms=0.0):
+            self.t, self.cost, self.moves = 0.0, cost_ms / 1000, []
+
+        def now(self):
+            return self.t
+
+        def wait(self, ms):
+            self.t += ms / 1000
+
+        def move(self, x, y):
+            self.moves.append((self.t * 1000, x, y))
+            self.t += self.cost  # a slow protocol call
+
+    def play(self, cost_ms, ms=400.0):
+        c = self.Clock(cost_ms)
+        cap.play_drag(c.move, c.wait, c.now, (100.0, 50.0), (460.0, 50.0), ms)
+        return c
+
+    def test_prompt_host_keeps_designed_duration_and_exact_end(self):
+        c = self.play(0)
+        self.assertEqual(c.moves[-1][1:], (460.0, 50.0))
+        self.assertGreaterEqual(len(c.moves), cap.DRAG_MIN_SAMPLES)
+        self.assertLessEqual(len(c.moves), 16)
+        self.assertAlmostEqual(c.moves[-1][0], 400.0, delta=30)
+
+    def test_slow_host_skips_samples_not_time(self):
+        c = self.play(120)  # each call costs far more than the 25 ms sample step
+        self.assertLess(len(c.moves), 8)
+        self.assertEqual(c.moves[-1][1:], (460.0, 50.0))
+        self.assertLess(c.moves[-1][0], 400 + 130)  # wall time bounded by design plus one slow call
+        xs = [m[1] for m in c.moves]
+        self.assertEqual(xs, sorted(xs))
+
+    def test_covers_short_drags_with_min_gestures(self):
+        c = self.Clock()
+        n = cap.play_drag(c.move, c.wait, c.now, (0, 0), (10, 0), 5)
+        self.assertGreaterEqual(n, cap.DRAG_MIN_SAMPLES)
+
+    def test_film_coverage_flags_missing_and_partial_routes(self):
+        marks, ids = [[1.0, 41.0], [42.0, 100.0], [101.0, 120.0]], ['a', 'b', 'c']
+        self.assertEqual(cap.film_coverage_problems(marks, ids, 0.7, 119.5), [])
+        self.assertEqual(cap.film_coverage_problems(marks, ids, 0.7, 119.3 + 0.2), [])  # inside rounding
+        bad = cap.film_coverage_problems(marks, ids, 0.7, 80.0)
+        self.assertEqual(len(bad), 2)
+        self.assertIn('b is cut short', bad[0])
+        self.assertIn('c is entirely missing', bad[1])
+
+
 if __name__ == '__main__':
     unittest.main()
