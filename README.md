@@ -70,7 +70,7 @@ Its [evidence folder](evidence) has:
 
 Folders appear for a world once its evidence is accepted. Only worlds that pass validation are published to the [review index](https://simoicy99.github.io/worldpaintings/review/).
 
-For the collection as a whole, see the [collection evidence summary](evidence/collection-25/REVIEW.md) and the [contact sheet of all 25 worlds](evidence/collection-25/new-worlds.jpg).
+For the collection as a whole, see the [collection evidence summary](evidence/collection-25/REVIEW.md) and the [contact sheet of the 20 new paintings](evidence/collection-25/new-worlds.jpg).
 
 Phone checks are emulation, not recordings from a physical phone. The recorded touch check is Chrome touch emulation on a computer: a 390 × 844 screen with touch events sent through the browser. Public WebKit iPhone emulation is a separate kind of check and is also not a physical device. Performance on physical phones has not been measured.
 

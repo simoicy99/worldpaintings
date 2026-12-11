@@ -1,0 +1,605 @@
+{
+  "works": {
+    "moonwatchers": {
+      "object": 438417,
+      "museum": "The Metropolitan Museum of Art",
+      "crop_source_pixels": [
+        80,
+        81,
+        3912,
+        3140
+      ],
+      "crop_size": [
+        1680,
+        1341
+      ],
+      "crop_sha256": "fa3c911be245a116d2c579d5ac94432dccda053c4f17b85bcf40cfd0fd838a75",
+      "study_sha256": [
+        "16e5e8a17d51d48105e2eac13dc11984bc6e91a5962883f07e754c80c554d6d3",
+        "d3c11a94988d30e9125b35cf38b92af7a2f94af5f243c05e48a561cebd8615a3",
+        "195e0db2dc223ef1b14ec67cee5dfd399e8d4b2af68f08bd966ab992c0224afb"
+      ],
+      "measured_anchors": 5,
+      "route_ids": [
+        "route-1",
+        "route-2"
+      ],
+      "overhead": [
+        1770,
+        1580
+      ],
+      "space": "outdoor"
+    },
+    "grande-jatte": {
+      "object": 27992,
+      "museum": "The Art Institute of Chicago",
+      "crop_source_pixels": [
+        0,
+        0,
+        1686,
+        1130
+      ],
+      "crop_size": [
+        1680,
+        1126
+      ],
+      "crop_sha256": "efd42d74f68facac4efac8020c87c8cdc7bebbce500bbfe792fc1efc8c38eb3c",
+      "study_sha256": [
+        "1374fd554b7dd21a9ee08db35d5befa53f455e2ff4ef437d62ac1d2e6c187c7b",
+        "22de17bed978a8934dbb89907d411ee35d263dc563d9c653d838ad9cfed41192",
+        "3c27e0e55bcacec01969425bfb339b127cac2eada1295aa0e9a20de259640d17"
+      ],
+      "measured_anchors": 5,
+      "route_ids": [
+        "route-1-central-tree",
+        "route-2-jetty"
+      ],
+      "overhead": [
+        1652,
+        1620
+      ],
+      "space": "outdoor"
+    },
+    "wheat-cypresses": {
+      "object": 436535,
+      "museum": "The Metropolitan Museum of Art",
+      "crop_source_pixels": [
+        104,
+        118,
+        3892,
+        3079
+      ],
+      "crop_size": [
+        1680,
+        1313
+      ],
+      "crop_sha256": "efd6c6d17d0687c319b8c7a22cfafc439e71df33c41d0c76d8823ce293fc2fbc",
+      "study_sha256": [
+        "e970a345c316a2a702c5f545a208a99680dad3d10f057164582d5c92895b62d6",
+        "a9d9eb65e4bb4266a055f003ca29821a50217d285e9fb3f5e6f51be07bb6d052",
+        "151695d791c9d84925defbfa8a6c54c3506be3f5080fadfc6e8443d704ad4e9b"
+      ],
+      "measured_anchors": 5,
+      "route_ids": [
+        "route-1",
+        "route-2"
+      ],
+      "overhead": [
+        1790,
+        1710
+      ],
+      "space": "outdoor"
+    },
+    "trouville": {
+      "object": 435749,
+      "museum": "The Metropolitan Museum of Art",
+      "crop_source_pixels": [
+        0,
+        0,
+        3811,
+        2116
+      ],
+      "crop_size": [
+        1680,
+        933
+      ],
+      "crop_sha256": "ae1f3baec6ca0ca5ef9cb242a1ca462406a5ab67e9d141b74171ee73bd955ddc",
+      "study_sha256": [
+        "b15d129f21be7d29772317e0cb55dae153d9ec62e200dcb81592da713754263e",
+        "426daf7fabef2c5f7efb97b98203521c9b70551aee0b4bc6062529b817798877",
+        "526bdadfac85bca53fb23deaf1d7ca8e80d89ea187da87b4c99db38d0e0f4b89"
+      ],
+      "measured_anchors": 5,
+      "route_ids": [
+        "route-1",
+        "route-2"
+      ],
+      "overhead": [
+        1470,
+        1700
+      ],
+      "space": "outdoor"
+    },
+    "oxbow": {
+      "object": 10497,
+      "museum": "The Metropolitan Museum of Art",
+      "crop_source_pixels": [
+        36,
+        33,
+        3948,
+        2695
+      ],
+      "crop_size": [
+        1680,
+        1143
+      ],
+      "crop_sha256": "99a00de5a1b4b79ba2bf4c11c9899561e9dae623ef201e458df23cb58a3dc2fa",
+      "study_sha256": [
+        "3c787cb85588d885c9ac3b8be5ef0dbb0ddefa0b472f843b460004d23d9ecc10",
+        "233012397e8b999b6cba272bea0eea2945d0c68a3157eacbc94de44cce9271b1",
+        "6e850f5e1c8bc989b4d371b16cf9cec07df4e576536ff9c5afb09ffdbfc41c19"
+      ],
+      "measured_anchors": 5,
+      "route_ids": [
+        "route-1",
+        "route-2"
+      ],
+      "overhead": [
+        1374,
+        1660
+      ],
+      "space": "outdoor"
+    },
+    "landers-peak": {
+      "object": 10154,
+      "museum": "The Metropolitan Museum of Art",
+      "crop_source_pixels": [
+        11,
+        9,
+        3800,
+        2277
+      ],
+      "crop_size": [
+        1680,
+        1006
+      ],
+      "crop_sha256": "5274e16089cd3a1d8e4b0c4e7dd4cd0edacd53039900fc58ff49cab10bede695",
+      "study_sha256": [
+        "84b2ffdd05e18886d1ec4a6826596ebff2c114289291229d55000b8c34d3e1dc",
+        "ffb0d3542ea66eb6a6e87521c0c62a649de29d5d04d26c41fd134012691452b4",
+        "9f69482700be4b27489f930f5400a4d76cd287112a339bb8cfc480bc3a2cca4e"
+      ],
+      "measured_anchors": 5,
+      "route_ids": [
+        "route-1",
+        "route-2"
+      ],
+      "overhead": [
+        1615,
+        1840
+      ],
+      "space": "outdoor"
+    },
+    "andes": {
+      "object": 10481,
+      "museum": "The Metropolitan Museum of Art",
+      "crop_source_pixels": [
+        11,
+        19,
+        3800,
+        2086
+      ],
+      "crop_size": [
+        1680,
+        916
+      ],
+      "crop_sha256": "0af4a62aee971e8ed6fbf576fd3bf9304fd2d85849c16167095fbc4e620b5691",
+      "study_sha256": [
+        "0db37ece4348b7def7fbbded9dcf1402dbfb8f5163d54848650f5bc22bdd9891",
+        "67fabfbb8679264e6e84f6923955de96f2cc1ca5dcbdc3a62a8f654ae7478a9b",
+        "abf2b5ce26cdd43b364227036563dc92695d3400f099cf0040e2bf045d8951c5"
+      ],
+      "measured_anchors": 5,
+      "route_ids": [
+        "route-1",
+        "route-2"
+      ],
+      "overhead": [
+        1373,
+        1700
+      ],
+      "space": "outdoor"
+    },
+    "snap-the-whip": {
+      "object": 11140,
+      "museum": "The Metropolitan Museum of Art",
+      "crop_source_pixels": [
+        64,
+        64,
+        3932,
+        2426
+      ],
+      "crop_size": [
+        1680,
+        1026
+      ],
+      "crop_sha256": "79df8a9fa02b1806f28224ae2283e989cca35d0ec699fac9d98a4f4a7f910cff",
+      "study_sha256": [
+        "9fdc6e3c70c9096ceda5e9d0f219bb39835b06fab89a6c39d6969b431958e3f9",
+        "2feb11dc5aa492d05f525a2b1faee39a2938505cbaceb60dfda28951effb2bc4",
+        "41800d3b20188477c1e6babe042b73c5633a3039cfc2c9c3646ee72e93c42cf1"
+      ],
+      "measured_anchors": 5,
+      "route_ids": [
+        "route-1-handclasp",
+        "route-2-oak-bar-way"
+      ],
+      "overhead": [
+        1461,
+        1610
+      ],
+      "space": "outdoor"
+    },
+    "dance-class": {
+      "object": 438817,
+      "museum": "The Metropolitan Museum of Art",
+      "crop_source_pixels": [
+        78,
+        76,
+        3617,
+        3928
+      ],
+      "crop_size": [
+        1516,
+        1650
+      ],
+      "crop_sha256": "484d68214ce40c54d34c843ab1be2ee7e2ce3ddb2561985b0d57bee64d4997bc",
+      "study_sha256": [
+        "2272a2fa6b2bf7ffbb1a8978eb57ea17df691b8e04cba9d3e4d0a66dfb2bc130",
+        "416808cec8ed99f11a1c485bbc1af5db3a7203b06c2a53159fd631cea8d9ad84",
+        "ac2380586a79ff610fc79f49aca2e1503b933269bc300f26edae0eafb310ddb0"
+      ],
+      "measured_anchors": 5,
+      "route_ids": [
+        "route-1-to-the-mirror",
+        "route-2-up-the-tribune"
+      ],
+      "overhead": [
+        1605,
+        1630
+      ],
+      "space": "interior"
+    },
+    "winter-boulevard": {
+      "object": 437310,
+      "museum": "The Metropolitan Museum of Art",
+      "crop_source_pixels": [
+        112,
+        68,
+        3924,
+        3140
+      ],
+      "crop_size": [
+        1680,
+        1354
+      ],
+      "crop_sha256": "c6fbed17a72fc53fa6ff64e6e8e252242ababf266e7a4058fb510ddf794b0476",
+      "study_sha256": [
+        "ff423e74ab130c968b618912d071b22a9c5caaaaaf7283360bc9ed291c5a5f23",
+        "98b0667dd0aaf10ba3f78a3bbf9db0c982246b113f3cd87846e70dd3c5e549e9",
+        "827e87cb43597cde7cb26a4be841d9fca76207463e8af654d221f07c02971ccb"
+      ],
+      "measured_anchors": 5,
+      "route_ids": [
+        "route-1",
+        "route-2"
+      ],
+      "overhead": [
+        1645,
+        1720
+      ],
+      "space": "outdoor"
+    },
+    "campo-angelo": {
+      "object": 438103,
+      "museum": "The Metropolitan Museum of Art",
+      "crop_source_pixels": [
+        72,
+        56,
+        3916,
+        2373
+      ],
+      "crop_size": [
+        1680,
+        1013
+      ],
+      "crop_sha256": "299716ecab270c544b9003823789a44ecb5b039a17fc9a64250bb77f54221c68",
+      "study_sha256": [
+        "3ee3ff87db025f99fde65dee7e417f24910b102a2b6ba5f300b92751731fed51",
+        "0b0adb918406442ccc14473a47befa24dcef1e19f56f2d5d35363d922271be22",
+        "ebe32c3ef7050511e596e09bbb6d2536695003636267de5d0883cc44086c63e1"
+      ],
+      "measured_anchors": 5,
+      "route_ids": [
+        "route-1",
+        "route-2"
+      ],
+      "overhead": [
+        1420,
+        1890
+      ],
+      "space": "outdoor"
+    },
+    "salisbury": {
+      "object": 435922,
+      "museum": "The Metropolitan Museum of Art",
+      "crop_source_pixels": [
+        8,
+        11,
+        1949,
+        1535
+      ],
+      "crop_size": [
+        1680,
+        1319
+      ],
+      "crop_sha256": "b72ce54e5624208cd0f0eae3d0b59be109be30f4ab44711407638c4cdea52e3f",
+      "study_sha256": [
+        "27e937413e99f78b0cd484e5cb83bd0e23e2e5ec1f1f026148ee5179a8bac983",
+        "f389b2192424f82de3e9494bfe709d3a03964e171a38f4db68b6d209106586ff",
+        "f5d3d5551218242eceac77ed68dbdb6eddadcc896c2e4274359a1aa03288148a"
+      ],
+      "measured_anchors": 5,
+      "route_ids": [
+        "route-1",
+        "route-2"
+      ],
+      "overhead": [
+        1505,
+        1630
+      ],
+      "space": "outdoor"
+    },
+    "lion-repast": {
+      "object": 438822,
+      "museum": "The Metropolitan Museum of Art",
+      "crop_source_pixels": [
+        15,
+        13,
+        3796,
+        2670
+      ],
+      "crop_size": [
+        1680,
+        1181
+      ],
+      "crop_sha256": "e71ae5ba5b369a9fce58440e2c76ad32873e81fdca5076c8af79284a1f2a8328",
+      "study_sha256": [
+        "e5f28c426d12d25bc6fb37adf118285b8b19c329ede3905963146dc022fa9864",
+        "70cd008c12668c615adaba7531ecd4e993effb68d84a555d77c60f9e790b89e2",
+        "9924fddaddb5ca78f88a0310a5748b065170140a023a9fa536a83f1b5a1f001a"
+      ],
+      "measured_anchors": 5,
+      "route_ids": [
+        "route-1",
+        "route-2"
+      ],
+      "overhead": [
+        1770,
+        1590
+      ],
+      "space": "canopy"
+    },
+    "sainte-victoire": {
+      "object": 435877,
+      "museum": "The Metropolitan Museum of Art",
+      "crop_source_pixels": [
+        68,
+        77,
+        3924,
+        3167
+      ],
+      "crop_size": [
+        1680,
+        1346
+      ],
+      "crop_sha256": "534ced3c21ad72228a7daf199437a322c952739a9eb8f44226252e359ebe87fc",
+      "study_sha256": [
+        "0b57270838b8150963d8f4ed740db61b15b4e01d1727efc385cae3af0173bfc1",
+        "162c2c92c887b9baaec24f3699b303eb33ae1ff4f7f0002bfa0c8c5c2660239c",
+        "07555c81f7608ca6f59f74af795cb96afe2ae64e3cda4f4ff55e46a3c110ca00"
+      ],
+      "measured_anchors": 5,
+      "route_ids": [
+        "route-1-down-to-the-pine",
+        "route-2-up-to-the-belvedere"
+      ],
+      "overhead": [
+        1462,
+        1750
+      ],
+      "space": "outdoor"
+    },
+    "dutch-arbor": {
+      "object": 436679,
+      "museum": "The Metropolitan Museum of Art",
+      "crop_source_pixels": [
+        57,
+        59,
+        3118,
+        3629
+      ],
+      "crop_size": [
+        1415,
+        1650
+      ],
+      "crop_sha256": "39e1f899aa1dc8d513df6f08830ca3d235eb3424ea566e5e7660a1021b76d4c1",
+      "study_sha256": [
+        "fbd50220675fcc0abc0a404d3154af3e383ec904c7cd7578a0bdbe6a70038af0",
+        "dc92c089229a8769faa5cc07e2c37a2eb99ae54cdc974dcb4c2ba4f195c22bd4",
+        "2e662241f583678d482860664ac2f49feb72160dbe781440b683a579bfd1c15b"
+      ],
+      "measured_anchors": 5,
+      "route_ids": [
+        "route-1-threshold",
+        "route-2-green-walk"
+      ],
+      "overhead": [
+        1501,
+        1700
+      ],
+      "space": "outdoor"
+    },
+    "calves": {
+      "object": 435703,
+      "museum": "The Metropolitan Museum of Art",
+      "crop_source_pixels": [
+        30,
+        46,
+        3756,
+        3039
+      ],
+      "crop_size": [
+        1680,
+        1350
+      ],
+      "crop_sha256": "25df40e49b742bb14bce2ab08fe25041054f5055373637a1c2d097a9784b152d",
+      "study_sha256": [
+        "40e8e9616767717b6cfc283fc92182d88e09b5356ff7dc2ca6887bdc6ebeb184",
+        "a9838197098a4ccd362c69e64abbb5d6b8db8cd7d387e7131a85e48d7341d235",
+        "3a1c5c5a5b2add466ecd08f2cae29ae84a3526c0184198081971139ce7a3d3a2"
+      ],
+      "measured_anchors": 5,
+      "route_ids": [
+        "route-1-among-the-calves",
+        "route-2-behind-the-mother"
+      ],
+      "overhead": [
+        1270,
+        1770
+      ],
+      "space": "outdoor"
+    },
+    "seashore": {
+      "object": 437430,
+      "museum": "The Metropolitan Museum of Art",
+      "crop_source_pixels": [
+        85,
+        80,
+        3077,
+        3864
+      ],
+      "crop_size": [
+        1305,
+        1650
+      ],
+      "crop_sha256": "57158623357c8cf1a176d203dc6b1453ffbc6bbf24627cb56d0ad042453d85ae",
+      "study_sha256": [
+        "edabd3edb05f7213d61757acd098665e6d0be32741ee6a2263555bcd5f15ddca",
+        "7e8e9f43eb5dc1bb8a0c82de176ffc002ab045a078d1800c0059279deb30d7ed",
+        "551e97f58c758bf4a2a5bc974b2e7457703229d0a33df86b1f6452525e08d94a"
+      ],
+      "measured_anchors": 5,
+      "route_ids": [
+        "route-1-portrait-at-the-knee",
+        "route-2-round-the-chair-to-the-terrace-edge"
+      ],
+      "overhead": [
+        1143,
+        1760
+      ],
+      "space": "outdoor"
+    },
+    "knitting": {
+      "object": 437159,
+      "museum": "The Metropolitan Museum of Art",
+      "crop_source_pixels": [
+        46,
+        41,
+        3746,
+        3112
+      ],
+      "crop_size": [
+        1680,
+        1394
+      ],
+      "crop_sha256": "ad9de87a5c27ba9bc375faee7a3733ce379c01de607320393892c61c099adeeb",
+      "study_sha256": [
+        "5c2f3df1fe2df76fbd3d7c8623163a1987b7f0eecf01469a447662071b8d4b1a",
+        "0c9f4ec05545ca0607d2c81d6ab55232e8702de29919ecd95df4f7ad0f088d55",
+        "eb6e636b34ffb108a592a83dae94309f736cdfc76e0d68f4bace4790be9a04ba"
+      ],
+      "measured_anchors": 5,
+      "route_ids": [
+        "route-1",
+        "route-2"
+      ],
+      "overhead": [
+        1846,
+        1620
+      ],
+      "space": "outdoor"
+    },
+    "childs-bath": {
+      "object": 111442,
+      "museum": "The Art Institute of Chicago",
+      "crop_source_pixels": [
+        0,
+        0,
+        1686,
+        2558
+      ],
+      "crop_size": [
+        1088,
+        1650
+      ],
+      "crop_sha256": "982d82ee945b9c5957d6bae57433ce943e34a6edb5eb82a9c8da73bf3048be02",
+      "study_sha256": [
+        "59613889577d042836589a3826e7ee1e25f6836f36a16cadb7eea979dff43e70",
+        "86756131b1f6ed2471c3a0247dc26921273725ce3b547afc2b356d2bbb4fdb87",
+        "9b9192231a58a67e7758dcaf61a279dcdef6fb3e4b722b6916774aaabf41f090"
+      ],
+      "measured_anchors": 5,
+      "route_ids": [
+        "route-1-pitcher-side",
+        "route-2-hall-doorway"
+      ],
+      "overhead": [
+        1468,
+        1570
+      ],
+      "space": "interior"
+    },
+    "villeneuve-bridge": {
+      "object": 437680,
+      "museum": "The Metropolitan Museum of Art",
+      "crop_source_pixels": [
+        172,
+        81,
+        3916,
+        2913
+      ],
+      "crop_size": [
+        1680,
+        1271
+      ],
+      "crop_sha256": "153913e5cb5366c0fab19303cf477d80913be2c37a0be27a62d8d35c814c6c7f",
+      "study_sha256": [
+        "50ee742a9cf3fe0e7f15b7c63d25e2714a74ffc5c002c4657f3b406810787de9",
+        "fc532ce29301d75b83cf747f907f558c202fef643e3b54245bb95ee4547186df",
+        "bd1c8cf571f7cc01b68ecddde19edd0f582032b22e327d4432ee73446152ca48"
+      ],
+      "measured_anchors": 5,
+      "route_ids": [
+        "route-1-strand",
+        "route-2-bridge-head"
+      ],
+      "overhead": [
+        1449,
+        1840
+      ],
+      "space": "outdoor"
+    }
+  },
+  "errors": []
+}

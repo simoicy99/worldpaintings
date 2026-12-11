@@ -1,0 +1,223 @@
+{
+  "worlds": [
+    {
+      "id": "landers-peak",
+      "revision": "8be717b368ddbb9c486bffd28eb072264eeadd88",
+      "status": "passed",
+      "sky_mode": "outdoor",
+      "issues": [],
+      "plan": {
+        "left": "Forest fringe with cottonwoods and a grazing horse, same camp at far right edge.",
+        "right": "Meadow continuing past the lodges, water and a low stony beach at left edge, rising slope right.",
+        "back": "Quiet rear meadow at tree line, cooking ground and packed trail, no modern structures.",
+        "front": "Western mountain encampment on grassy lakeshore, shining waterfall and peaks ahead. No fabricated tribal emblems.",
+        "up": "Close the view overhead as recorded for sky_mode 'outdoor' in the capture plan."
+      },
+      "hero_features": [
+        {
+          "feature": "Camp and hide rack",
+          "source_basis": "Poles, hides and small figures occupy the meadow below the mountains.",
+          "implementation": "A separate hide on individual support poles, lodges and horses give the near route a human scale.",
+          "passed": true
+        },
+        {
+          "feature": "Waterfall and mountain range",
+          "source_basis": "A narrow bright falls sits centrally below snowy peaks.",
+          "implementation": "The cascade, hills and registered sky form the distant view from both elevations.",
+          "passed": true
+        },
+        {
+          "feature": "Meadow and high trail",
+          "source_basis": "Grassy clearings open between the stands of trees.",
+          "implementation": "A ground-level camp path and a walkable rise look onto the same landscape from different heights.",
+          "passed": true
+        }
+      ],
+      "captures": [
+        {
+          "view": "front",
+          "file": "capture/dir-front.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 11.8,
+          "viewport": [
+            1100,
+            659
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The snow peaks, central waterfall, woodland and groups of people and animals occupy the same areas as in the painting."
+        },
+        {
+          "view": "left",
+          "file": "capture/dir-left.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 90,
+          "pitch": 11.8,
+          "viewport": [
+            1100,
+            659
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Turning left reveals the lake between trees. Separate trunks and rocks frame the shore."
+        },
+        {
+          "view": "right",
+          "file": "capture/dir-right.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": -90,
+          "pitch": 11.8,
+          "viewport": [
+            1100,
+            659
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The right side opens onto lodges, grazing horses and a conifer in the sunny meadow."
+        },
+        {
+          "view": "back",
+          "file": "capture/dir-back.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 180,
+          "pitch": 11.8,
+          "viewport": [
+            1100,
+            659
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Behind the easel the track passes boulders and trees and rises across a grassy mound."
+        },
+        {
+          "view": "up",
+          "file": "capture/dir-up.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 62,
+          "viewport": [
+            1100,
+            659
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Clouds break up the high blue sky over the sunlit valley."
+        },
+        {
+          "view": "zenith",
+          "file": "capture/dir-zenith.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 84,
+          "viewport": [
+            1100,
+            659
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The view directly overhead is pale blue with broken patches of cloud."
+        }
+      ],
+      "routes": [
+        {
+          "purpose": "Leave the knoll by the trail on its forward-left flank, dropping 3.1 m, and stop on the foot of the stony bank among the painted slabs, with the marmot at its burrow three metres to the left. The hide tripod stands 4 m ahead, close enough to read its three poles and the folds of the bundle, with the herd, the camp and the falls beyond it.",
+          "input": "Real input from landers-peak.json: R reset, then walk to (-0.9, -5) by W holds and stage-drag turns; walk to (-3.2, -10.5) by W holds and stage-drag turns; walk to (-6.2, -15.5) by W holds and stage-drag turns; walk to (-8.9, -20.4) by W holds and stage-drag turns; face (-7.7, -2.1, -24.4) by mouse drag; stop 500 ms; snapshot route-1-view; stop 300 ms",
+          "start": [
+            0,
+            1.6,
+            0
+          ],
+          "end": [
+            -8.8311,
+            -1.485,
+            -20.2751
+          ],
+          "file": "capture/route-1.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "The first walk ends near a hide hanging on three slender poles. The rack moves in front of the distant people and waterfall as you approach it."
+        },
+        {
+          "purpose": "Turn back along the trail past the cooking ground and its kettle, then climb the 9 m ramp to the top of the crag, 2.5 m above the painter's stand. Turn round there and look over the knoll, the trail and the cooking fire to the whole camp, 8 m below the eye, with the lake and the falls behind it.",
+          "input": "Real input from landers-peak.json: R reset, then walk to (0.9, 4.4) by W holds and stage-drag turns; walk to (-2.8, 7) by W holds and stage-drag turns; walk to (-7, 7.5) by W holds and stage-drag turns; face (12.5, -2.6, -27.6) by mouse drag; stop 500 ms; snapshot route-2-view; stop 300 ms",
+          "start": [
+            0,
+            1.6,
+            0
+          ],
+          "end": [
+            -6.8363,
+            4.1126,
+            7.4778
+          ],
+          "file": "capture/route-2.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "I followed the higher trail and looked down across the camp toward the falls. The meadow and its path, boulders and lodge spread below the eye line."
+        }
+      ],
+      "checks": {
+        "composition": {
+          "passed": true,
+          "note": "The snow peaks, central waterfall, woodland and groups of people and animals occupy the same areas as in the painting. Measured landmarks project within 0.00004 of the museum image (worst: falls)."
+        },
+        "sky": {
+          "passed": true,
+          "note": "Clouds break up the high blue sky over the sunlit valley. The view directly overhead is pale blue with broken patches of cloud."
+        },
+        "surroundings": {
+          "passed": true,
+          "note": "Turning left reveals the lake between trees. Separate trunks and rocks frame the shore. The right side opens onto lodges, grazing horses and a conifer in the sunny meadow. Behind the easel the track passes boulders and trees and rises across a grassy mound."
+        },
+        "hero_detail": {
+          "passed": true,
+          "note": "Camp and hide rack: Poles, hides and small figures occupy the meadow below the mountains. A separate hide on individual support poles, lodges and horses give the near route a human scale. Waterfall and mountain range: A narrow bright falls sits centrally below snowy peaks. The cascade, hills and registered sky form the distant view from both elevations. Meadow and high trail: Grassy clearings open between the stands of trees. A ground-level camp path and a walkable rise look onto the same landscape from different heights."
+        },
+        "runtime": {
+          "passed": true,
+          "note": "Finite geometry: 186 geometries (451 drawable, 146 materials), no invalid or non-finite transforms, 1004 standable samples within 8 m, start standable. route-1 ended 0.14 m from its target after 22.11 m (path 22.32 m), route-2 ended 0.17 m from its target after 10.13 m (path 12.96 m). Frame rate on the walks: 60 fps; 60 fps; long frames [0, 0]. No browser errors and no capture failures; 113 of 115 frames in the together window held two touch contacts (pointer ids [4, 5], touch)."
+        },
+        "mobile": {
+          "passed": true,
+          "note": "The waterfall and central valley remain legible in the portrait opening. A drag turns toward the lodges and open meadow. Walking and turning together passes the edge of the woods, and Compare, Original and Reset work. The recorded touches changed the view (mean grey difference from the initial shot: joystick 5.35, drag 22.41, together 8.11, reset 0.10), and 113 of 115 frames in the together window held two touch contacts (pointer ids [4, 5], touch).",
+          "file": "capture/mobile-emulated-initial.jpg",
+          "viewport": [
+            390,
+            844
+          ]
+        },
+        "lighting": {
+          "passed": true,
+          "note": "The water and the bare rock around the falls catch the strongest light. At the end of the first walk the hide and its narrow supports sit partly in shadow against the bright valley beyond.",
+          "file": "capture/dir-front.jpg",
+          "moved_file": "capture/route-1.jpg"
+        }
+      }
+    }
+  ]
+}
