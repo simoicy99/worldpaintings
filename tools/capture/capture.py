@@ -95,6 +95,9 @@ STEP_KINDS = ('hold', 'drag', 'wait', 'snapshot', 'walk_to', 'face_toward')
 AIM_STEP_DEFAULTS = {'tol_m': 0.2, 'tol_deg': 1.5}
 # walk_to: inside this distance only bounded W sub-holds (no polled hold that a late host could run long).
 WALK_NEAR_M = 1.2
+# Real time spent completing turns (drags are ~900 px/s plus frame waits, slower while several browsers record) is
+# credited back to a walk's budget, so a late turn cannot eat the walking time; capped so a stuck turn still fails.
+TURN_CREDIT_MAX_S = 20.0
 WALK_SUBHOLD_MAX_MS = 200  # at most 0.54 m of W per sub-hold, before any host lag
 # Markup contract with index.html. Visible-only matches because the page keeps some controls twice.
 SEL = {
@@ -1385,7 +1388,8 @@ class Runner:
             if progress is not None:
                 progress['turn_drags'] += 1
                 progress['drag_px'] = round(progress['drag_px'] + abs(dx), 1)
-            if abs(turned - wanted) > max(1.0, 0.1 * abs(wanted)):
+            # yaw is wrapped, so a 180 degree drag may read back as -180: compare as circular angles
+            if abs(wrap_deg(turned - wanted)) > max(1.0, 0.1 * abs(wanted)):
                 raise CaptureError('%s: a %+.0f px stage drag turned %+.1f degrees, not the %+.1f of the ordinary '
                                    'mouse sensitivity (pi/800 rad per px)' % (where, dx, turned, wanted))
         reading = self.read(page)
@@ -1410,6 +1414,7 @@ class Runner:
         budget_ms = step.get('timeout_ms') or max(4000, 2400 * math.hypot(tx - start[0], tz - start[2]) / WALK_SPEED + 3000)
         deadline = time.monotonic() + budget_ms / 1000
         where = '%s step %d (walk_to [%g, %g])' % (route['id'], index, tx, tz)
+        turn_pool = TURN_CREDIT_MAX_S  # seconds of turning still creditable to the deadline
         stalls, lag_ms = 0, 0.0  # lag: how much longer W really stays down than a sub-hold requests (late host)
         window = [0.0, 0.0]  # moved, expected metres since the last obstruction judgement
         last, leg = start, None  # leg: (from, unit, metres) of the previous hold, to see it pass the waypoint
@@ -1430,8 +1435,14 @@ class Runner:
                     where, budget_ms, dist, pos[0], pos[2]))
             err = abs(wrap_deg(bearing_yaw(pos, tx, tz) - reading['yaw']))
             if err > 6 or (err > 1 and dist * math.sin(math.radians(min(err, 90))) > tol_m * 0.5):
-                reading = self.turn_to(page, lambda r: bearing_yaw(r['position'], tx, tz), 1.0, deadline,
-                                       where, progress)
+                turn_t0 = time.monotonic()
+                try:
+                    reading = self.turn_to(page, lambda r: bearing_yaw(r['position'], tx, tz), 1.0,
+                                           deadline + turn_pool, where, progress)
+                finally:
+                    credit = min(turn_pool, time.monotonic() - turn_t0)
+                    deadline += credit
+                    turn_pool -= credit
                 pos = reading['position']
                 dist = math.hypot(tx - pos[0], tz - pos[2])
             before = pos

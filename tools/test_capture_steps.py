@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import importlib.util
 import sys
+import time
 import unittest
 from pathlib import Path
 
@@ -225,6 +226,46 @@ class AimedSteps(unittest.TestCase):
         page = SimPage(yaw=-120.0, gain=cap.DRAG_DEG_PER_PX * 0.5)
         with self.assertRaisesRegex(cap.CaptureError, 'ordinary mouse sensitivity'):
             self.go(page, {'walk_to': [0.0, -3.0]})
+
+    def test_half_turn_drag_wraps_to_the_same_angle(self):
+        # +800 px is a genuine 180 degree turn that reads back as -180 in wrapped yaw
+        page = SimPage(yaw=0.0)
+        r = self.runner(page)
+        reading = r.turn_to(page, lambda rd: 180.0, 1.0, time.monotonic() + 60)
+        self.assertLessEqual(abs(cap.wrap_deg(reading['yaw'] - 180.0)), 1.0)
+        # a half-gain drag at the same angle is still rejected
+        page = SimPage(yaw=0.0, gain=cap.DRAG_DEG_PER_PX * 0.5)
+        with self.assertRaisesRegex(cap.CaptureError, 'ordinary mouse sensitivity'):
+            self.runner(page).turn_to(page, lambda rd: 180.0, 1.0, time.monotonic() + 60)
+
+    def test_turn_time_is_credited_but_bounded(self):
+        clock = [1000.0]
+        real = cap.time.monotonic
+        cap.time.monotonic = lambda: clock[0]
+        try:
+            # Overshoot a 4 m approach by 0.5 m; every turn costs 3 s of slow-laptop real time.
+            page = SimPage(pos=(0.0, 1.6, -4.5), yaw=0.0)
+            r = self.runner(page)
+            orig = r.drag_look
+
+            def slow_drag(*a, **k):
+                clock[0] += 3.0
+                return orig(*a, **k)
+            r.drag_look = slow_drag
+            record = {'trace': [], 'obstructions': [], 'snapshots': []}
+            r.run_step(page, {'walk_to': [0.6, -4.0], 'timeout_ms': 4000}, {'id': 't'}, 0, record,
+                       {'obstruction_ratio': 0.35})
+            self.assertLessEqual(((page.pos[0] - 0.6) ** 2 + (page.pos[2] + 4.0) ** 2) ** 0.5, 0.25)
+            # a walk that never gets there still times out once the credit is spent
+            page = SimPage(yaw=0.0)
+            r = self.runner(page)
+            r.read = lambda p: (clock.__setitem__(0, clock[0] + 5.0), {'position': [0.0, 1.6, 0.0], 'yaw': 0.0,
+                                'pitch': 0.0, 'ground': {'canStand': True}})[1]
+            with self.assertRaisesRegex(cap.CaptureError, 'timed out'):
+                r.walk_to(page, {'walk_to': [0.0, -4.0], 'timeout_ms': 4000}, {'id': 't'}, 0,
+                          {'trace': [], 'obstructions': []}, {'obstruction_ratio': 0.35})
+        finally:
+            cap.time.monotonic = real
 
     def test_drag_sensitivity_matches_controls(self):
         import math
