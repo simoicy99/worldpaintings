@@ -1,5 +1,5 @@
 import { makeAtelier } from '../../atelier';
-import { buildAisle, buildArchitecture, buildFloor, buildRail } from './hall';
+import { buildAisle, buildArchitecture, buildFloor, buildRail, buildSurround } from './hall';
 import { buildPeople } from './people';
 import { EYE, FOV, HALL, PITCH, bounded } from './plan';
 
@@ -38,6 +38,7 @@ export const createWorld = makeAtelier({
     buildRail(a);
     buildArchitecture(a);
     buildAisle(a);
+    buildSurround(a);
     buildPeople(a);
   },
 });

@@ -11,7 +11,7 @@ One room, 14.0 m × 18.4 m × 6.2 m: entrance wall z = 6.9, mirror wall z = −1
 | Element | Planned | Built |
 |---|---|---|
 | Parquet floor | painted boards; boards elsewhere continue the painted direction | the plate where the painter saw floor (three traced patches); a waxed parquet texture elsewhere, laid along the painted board direction |
-| Balustrade | 1 diagonal rail, 1.0 m, the aisle separated from the dance floor | 2 runs, 7.75 m and 3.75 m, profile swept from the canvas. Painted where seen, plain amber varnish elsewhere. A gap behind the painter's right, 4 newels with finials, panel mouldings and ornaments on the unseen faces, a brass foot rail |
+| Balustrade | 1 diagonal rail, 1.0 m, the aisle separated from the dance floor | 2 runs, 7.75 m and 3.75 m, profile swept from the canvas. Painted where seen, plain amber varnish elsewhere. A gap behind the painter's right, 4 newels with finials, panel mouldings and ornaments on the unseen faces, a brass foot rail. Its collision hugs the true 0.215 m slab with 0.08 m clear of each face (not a wide skirt), so the painter steps straight up to the balustrade — a held forward key from the origin opens a ~0.37 m channel to it — and the gap's usable opening is ~0.74 m |
 | Column | 1 (left edge of the canvas) | 1 iron column at (−2.07, −4.0) with base and capital, painted on the seen face |
 | Mirror wall | mirrors, mullions, green-gold paint | the plate plus 7 mullions, cornice and frieze above the canvas |
 | Side and entrance walls | panelling, sconces | dado, dado rail, cornice, pilasters every 2.4 m with brass sconce globes |
@@ -59,6 +59,14 @@ The study shows the empty dance floor, chairs along the wall and a lit doorway.
 | Chairs along the right wall | 8–10 | 9 bentwood chairs at x = 6.55, spaced 1.5 m, broken by the doorway |
 | Lit doorway | 1 | 1 at z = −7.2: jambs, lintel, warm light panel, a half-open leaf and a point light |
 | Small tables by the wall | 2 | 2 with a glass and a chair each |
+| Red plush banquette | 1 | against the right wall (x ≈ 6.3, z = −2.6, 2.3 m): plush seat, bolster and back on a dark wood apron with turned feet |
+| Zinc-tubbed palm | 1 | a dim green fan of fronds at (4.6, 0.9) |
+| Canted pier mirrors | 2 | right wall at z = −1.8 and −5.1: brass-framed dark green glass smeared with obscure green and red gas reflections |
+| Champagne gueridon | 1 | a point of interest a stride right of the origin (2.62, −0.42): silver bucket, foil-necked bottle in ice, two coupes |
+
+## Beyond the frame (the surround)
+
+The three direction studies left the side and rear views as mostly bare parquet and mirror smear. To answer that, the hall is dressed outside the painted frame (every piece projects clear of the opening, confirmed by a diff): the banquette, palm and champagne gueridon above, plus a canted pier mirror on the entrance wall (x = 2.9, z ≈ 6.8), a cast-iron coat-and-hat stand with a hung top hat and a coral-lined cloak at (1.75, 2.9), and a second lit gueridon with a rolled playbill and a coupe just behind the painter's left (−1.0, 1.0). Palette stays dark with coral accents; the opening's pull toward the group and May Milton's mask-like face is untouched.
 
 ## Reconciliation notes
 

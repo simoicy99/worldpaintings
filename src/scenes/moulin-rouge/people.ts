@@ -68,6 +68,73 @@ function seatedLegs(a: AtelierContext, name: string, hip: THREE.Vector3, face: [
   }
 }
 
+/**
+ * The modelled back of a seated guest, all behind the painted plane and inside the silhouette, so the
+ * painter's view is untouched while from the other side the figure reads as a person: hair over the
+ * back of the skull, a short nape tucked into a collar, a jaw caught on the turned side, small ears,
+ * a yoke of sloping shoulders laid across the body, and a back that tapers to the waist. `face` is the
+ * xz unit the sitter faces (toward the table); every colour is matte, keyed to that sitter's coat.
+ */
+interface BackSpec {
+  head: THREE.Vector3;
+  headR?: number;
+  face: [number, number];
+  coat: string;
+  skin: string;
+  hair?: string;
+  collar?: string;
+  shoulderW: number;
+  shoulderDrop?: number;
+  shoulderThick?: number;
+  waistDrop?: number;
+  waistW?: number;
+  tilt?: number;
+  /** a bent sleeve from the shoulder: [elbow, hand] in world, with the upper-arm radius */
+  arm?: { elbow: THREE.Vector3; hand: THREE.Vector3; r: number; side: 1 | -1 };
+}
+function sitterBack(a: AtelierContext, name: string, parent: THREE.Object3D, s: BackSpec): void {
+  const face = s.face;
+  const side: [number, number] = [-face[1], face[0]];
+  const r = s.headR ?? 0.09;
+  const h = s.head;
+  const tilt = s.tilt ?? 0;
+  // hair over the back and crown of the head, nudged by the tilt
+  if (s.hair) {
+    const b: V3 = [h.x - face[0] * r * 0.42 + side[0] * tilt * r, h.y + r * 0.08, h.z - face[1] * r * 0.42 + side[1] * tilt * r];
+    a.ellipsoid(`${name}:hair`, b, [r * 1.03, r * 1.02, r * 1.03], s.hair, parent);
+  }
+  // a jaw/cheek on the turned side and two small ears break the bare skull
+  a.ellipsoid(`${name}:jaw`, [h.x + face[0] * r * 0.46 + side[0] * r * 0.5, h.y - r * 0.42, h.z + face[1] * r * 0.46 + side[1] * r * 0.5], [r * 0.3, r * 0.32, r * 0.3], s.skin, parent);
+  for (const k of [-1, 1]) {
+    a.ellipsoid(`${name}:ear`, [h.x + side[0] * r * 0.9 * k, h.y - r * 0.02, h.z + side[1] * r * 0.9 * k], [r * 0.18, r * 0.3, r * 0.22], s.skin, parent);
+  }
+  // nape: a short neck from the skull base down into the collar, set a touch back from the face
+  const drop = s.shoulderDrop ?? 0.17;
+  const shY = h.y - drop;
+  const cx = h.x - face[0] * 0.03;
+  const cz = h.z - face[1] * 0.03;
+  a.limb(`${name}:nape`, [h.x - face[0] * r * 0.2, h.y - r * 0.66, h.z - face[1] * r * 0.2], [cx, shY + 0.05, cz], r * 0.5, r * 0.62, s.skin, parent);
+  // collar / lapels tucked around the neck
+  const collar = s.collar ?? s.coat;
+  a.limb(`${name}:collar`, [cx + side[0] * r * 0.82, shY + 0.05, cz + side[1] * r * 0.82], [cx - side[0] * r * 0.82, shY + 0.05, cz - side[1] * r * 0.82], r * 0.5, r * 0.46, collar, parent);
+  // shoulders: a yoke swept across the body
+  const thick = s.shoulderThick ?? 0.095;
+  a.limb(`${name}:shoulder`, [cx + side[0] * s.shoulderW, shY - 0.02, cz + side[1] * s.shoulderW], [cx - side[0] * s.shoulderW, shY - 0.02, cz - side[1] * s.shoulderW], thick, thick, s.coat, parent);
+  // back tapering from the shoulders to the waist
+  const wDrop = s.waistDrop ?? 0.27;
+  const wW = s.waistW ?? s.shoulderW * 0.7;
+  a.limb(`${name}:back`, [cx, shY, cz], [cx + face[0] * 0.015, shY - wDrop, cz + face[1] * 0.015], s.shoulderW * 0.86, wW, s.coat, parent);
+  // a bent sleeve: upper arm from the shoulder point out to a dropped elbow, forearm toward the table
+  if (s.arm) {
+    const k = s.arm.side;
+    const sp = new THREE.Vector3(cx + side[0] * s.shoulderW * 0.86 * k, shY, cz + side[1] * s.shoulderW * 0.86 * k);
+    const r = s.arm.r;
+    a.limb(`${name}:upper-arm`, arr(sp), arr(s.arm.elbow), r, r * 0.84, s.coat, parent);
+    a.limb(`${name}:forearm`, arr(s.arm.elbow), arr(s.arm.hand), r * 0.84, r * 0.66, s.coat, parent);
+    a.ellipsoid(`${name}:elbow`, arr(s.arm.elbow), [r * 0.88, r * 0.88, r * 0.88], s.coat, parent);
+  }
+}
+
 /** Point behind the painted plane: the painted point pushed `d` metres further along the painter's line. */
 function behind(a: AtelierContext, p: THREE.Vector3, d: number): THREE.Vector3 {
   const away = new THREE.Vector3(p.x - a.eye.x, 0, p.z - a.eye.z).normalize();

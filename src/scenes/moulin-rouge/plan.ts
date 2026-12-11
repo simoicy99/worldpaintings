@@ -58,19 +58,32 @@ export const COLUMN_R = 0.13;
 /** zinc counter with bottles at the back of the painter's aisle (x0, z0, x1, z1) */
 export const COUNTER = { x0: -6.55, z0: 1.4, x1: -5.85, z1: 5.6, top: 1.08 };
 
-const EDGE = 0.25;
+/** clearance kept from the hall walls */
+const WALL_EDGE = 0.25;
+/**
+ * Clearance kept from each face of the rail slab. The painter leans on this
+ * rail, so the aisle side is hugged tight: the walking eye can come within
+ * RAIL_CLEAR of the varnished cap and look down over it, and from the origin a
+ * held forward key opens a clear channel straight ahead to the balustrade
+ * (~0.37 m) instead of stalling on a fat collision skirt. Still far wider than
+ * one frame's step, so the slab can never be walked through.
+ */
+const RAIL_CLEAR = 0.08;
+/** how far the rail keeps blocking past each run's end newel (newel half-width + a little) */
+const RUN_PAD = 0.18;
 
 /**
- * Walkable area apart from the authored obstacles: the rail is solid except at
- * its gap (s 1.75..2.85), and the kit keeps the walls and the walk radius.
+ * Walkable area apart from the authored obstacles: the rail is solid along its
+ * true slab (o in [0, cap]) except at its gap (s 1.75..2.85), and the kit keeps
+ * the walls and the walk radius. The footprint is contoured to the real slab
+ * rather than a wide symmetric band, so the aisle in front of the painter is
+ * open up to the balustrade and the gap reads as a full doorway.
  */
 export function bounded(x: number, z: number): boolean {
-  if (Math.abs(x) > HALL.halfWidth - EDGE || z < -HALL.back + EDGE || z > HALL.front - EDGE) return false;
+  if (Math.abs(x) > HALL.halfWidth - WALL_EDGE || z < -HALL.back + WALL_EDGE || z > HALL.front - WALL_EDGE) return false;
   const [s, o] = railLocal(x, z);
-  const half = (RAIL.cap + 0.04) / 2 + EDGE;
-  const mid = RAIL.cap / 2;
-  if (Math.abs(o - mid) < half) {
-    for (const [s0, s1] of RAIL.runs) if (s > s0 - 0.35 && s < s1 + 0.35) return false;
+  if (o > -RAIL_CLEAR && o < RAIL.cap + RAIL_CLEAR) {
+    for (const [s0, s1] of RAIL.runs) if (s > s0 - RUN_PAD && s < s1 + RUN_PAD) return false;
   }
   return true;
 }

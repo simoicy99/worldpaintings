@@ -412,3 +412,199 @@ export function buildAisle(a: AtelierContext): void {
     a.block(x - 0.5, z + 0.1, 0.22);
   }
 }
+
+/* ------------------------------------------------------------------ the cabaret beyond the frame */
+
+/** Emissive helper: a glowing bar/pane of dim gas colour (no shadow casting). */
+function glow(a: AtelierContext, name: string, center: [number, number, number], size: [number, number, number], color: string, intensity: number, parent: THREE.Object3D): THREE.Mesh {
+  const m = a.box(name, center, size, color, parent);
+  const mat = m.material as THREE.MeshStandardMaterial;
+  mat.emissive = new THREE.Color(color);
+  mat.emissiveIntensity = intensity;
+  mat.roughness = 0.5;
+  m.castShadow = false;
+  return m;
+}
+
+/**
+ * A tall mirror in a brass frame, canted a little off the wall, its dark glass
+ * smeared with the obscure green and red of the gas globes — the looking-glasses
+ * that ring the real promenade and double its lights. `yaw` turns the face into
+ * the room; the glass plane is the group's local x–y, thin along local z.
+ */
+function pierMirror(a: AtelierContext, name: string, x: number, z: number, yaw: number, w: number, h: number, yc: number): void {
+  const g = a.group(name);
+  g.position.set(x, yc, z);
+  g.rotation.y = yaw;
+  // dark green quicksilver glass, low roughness so the hall's warm globes streak in it
+  const glass = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.03), a.material('#1d3327'));
+  const gm = glass.material as THREE.MeshStandardMaterial;
+  gm.roughness = 0.1;
+  gm.metalness = 0.55;
+  gm.emissive = new THREE.Color('#223a2b');
+  gm.emissiveIntensity = 0.25;
+  g.add(glass);
+  // brass frame
+  const brass = a.material(BRASS);
+  brass.metalness = 0.6;
+  brass.roughness = 0.3;
+  for (const [cy, sy] of [[h / 2, 0.05], [-h / 2, 0.05]] as Array<[number, number]>) {
+    const bar = new THREE.Mesh(new THREE.BoxGeometry(w + 0.08, sy, 0.05), brass);
+    bar.position.set(0, cy, 0.01);
+    g.add(bar);
+  }
+  for (const sx of [-1, 1]) {
+    const bar = new THREE.Mesh(new THREE.BoxGeometry(0.05, h + 0.08, 0.05), brass);
+    bar.position.set(sx * (w / 2), 0, 0.01);
+    g.add(bar);
+  }
+  // obscure smears of green and red gas light reflected in the glass: soft, off-centre
+  // columns, dimmer at the edges so they read as reflections rather than painted bars
+  const smears: Array<[number, number, number, number, string, number]> = [
+    [-w * 0.24, -0.12, w * 0.09, h * 0.52, '#2c5e37', 0.4],
+    [w * 0.02, 0.16, w * 0.055, h * 0.44, '#6e2a24', 0.34],
+    [w * 0.27, -0.06, w * 0.07, h * 0.58, '#2f5c3f', 0.3],
+  ];
+  for (const [sx, sy, sw, sh, col, inten] of smears) {
+    for (let i = 0; i < 3; i++) {
+      // stacked, narrowing panes fake a soft vertical gradient of reflected light
+      glow(a, `${name}:smear`, [sx, sy, 0.018 + i * 0.002], [sw * (1 - i * 0.28), sh, 0.004], col, inten * (1 - i * 0.22), g);
+    }
+  }
+}
+
+/** Zinc-tubbed palm, a cabaret-hall staple, as a dim green fan of fronds. */
+function palm(a: AtelierContext, name: string, x: number, z: number): void {
+  const g = a.group(name);
+  const y0 = a.ground(x, z);
+  g.position.set(x, y0, z);
+  a.limb(`${name}:tub`, [0, 0, 0], [0, 0.34, 0], 0.22, 0.26, '#8f918a', g);
+  a.limb(`${name}:tub-foot`, [0, 0, 0], [0, 0.05, 0], 0.27, 0.27, '#5a5c55', g);
+  a.box(`${name}:soil`, [0, 0.34, 0], [0.4, 0.04, 0.4], '#241c12', g);
+  const frond = a.material('#294a2d');
+  frond.roughness = 0.6;
+  for (let k = 0; k < 9; k++) {
+    const t = (k / 9) * Math.PI * 2;
+    const lean = 0.45 + 0.35 * ((k % 3) / 2);
+    const tipx = Math.cos(t) * lean;
+    const tipz = Math.sin(t) * lean;
+    const blade = a.limb(`${name}:frond`, [0, 0.4, 0], [tipx, 0.4 + 1.25 - lean * 0.6, tipz], 0.03, 0.004, '#294a2d', g);
+    blade.material = frond;
+  }
+  a.block(x, z, 0.3);
+}
+
+/** Cast-iron coat-and-hat stand with a hung silk top hat and a dark coat. */
+function coatStand(a: AtelierContext, name: string, x: number, z: number): void {
+  const g = a.group(name);
+  g.position.set(x, a.ground(x, z), z);
+  a.limb(`${name}:pole`, [0, 0, 0], [0, 1.78, 0], 0.03, 0.022, IRON, g);
+  for (let k = 0; k < 3; k++) {
+    const t = (k / 3) * Math.PI * 2 + 0.3;
+    a.limb(`${name}:foot`, [0, 0.07, 0], [Math.cos(t) * 0.26, 0.012, Math.sin(t) * 0.26], 0.02, 0.012, IRON, g);
+  }
+  for (let k = 0; k < 4; k++) {
+    const t = (k / 4) * Math.PI * 2;
+    a.limb(`${name}:hook`, [0, 1.62, 0], [Math.cos(t) * 0.14, 1.72, Math.sin(t) * 0.14], 0.012, 0.009, BRASS, g);
+  }
+  // a silk top hat hung on one hook
+  a.limb(`${name}:hat-crown`, [0.16, 1.49, 0.04], [0.16, 1.65, 0.04], 0.08, 0.08, '#1a1712', g);
+  a.ellipsoid(`${name}:hat-brim`, [0.16, 1.49, 0.04], [0.115, 0.012, 0.115], '#15120e', g);
+  // a dark cloak draped from the far hook: narrow shoulders over a tapering, folded body
+  const cloth = a.material('#2a2330');
+  cloth.roughness = 0.75;
+  const shoulder = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.16, 0.12), cloth);
+  shoulder.position.set(-0.16, 1.48, 0.03);
+  shoulder.castShadow = true;
+  g.add(shoulder);
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.17, 0.92, 10), cloth);
+  body.position.set(-0.16, 1.0, 0.04);
+  body.castShadow = true;
+  g.add(body);
+  // a coral lining glimpsed down the front fold
+  a.box(`${name}:cloak-lining`, [-0.16, 1.02, 0.12], [0.07, 0.7, 0.015], '#6a2a22', g);
+  a.block(x, z, 0.22);
+}
+
+/** A long red-plush banquette against a wall, seen from the room. `yaw` faces it inward. */
+function banquette(a: AtelierContext, name: string, x: number, z: number, len: number, yaw: number): void {
+  const g = a.group(name);
+  g.position.set(x, a.ground(x, z), z);
+  g.rotation.y = yaw;
+  const plush = a.material('#5c1b22');
+  plush.roughness = 0.75;
+  const seat = new THREE.Mesh(new THREE.BoxGeometry(len, 0.2, 0.56), plush);
+  seat.position.set(0, 0.42, 0);
+  seat.castShadow = seat.receiveShadow = true;
+  g.add(seat);
+  const bolster = new THREE.Mesh(new THREE.CapsuleGeometry(0.1, len - 0.2, 6, 12), plush);
+  bolster.rotation.z = Math.PI / 2;
+  bolster.position.set(0, 0.56, -0.2);
+  g.add(bolster);
+  const back = new THREE.Mesh(new THREE.BoxGeometry(len, 0.62, 0.14), plush);
+  back.position.set(0, 0.78, -0.28);
+  back.castShadow = true;
+  g.add(back);
+  // dark wood apron and turned feet
+  a.box(`${name}:apron`, [0, 0.26, 0.02], [len, 0.14, 0.52], '#2c1810', g);
+  for (const sx of [-1, 1]) a.limb(`${name}:foot`, [sx * (len / 2 - 0.12), 0.18, 0.18], [sx * (len / 2 - 0.12), 0, 0.18], 0.03, 0.02, '#1c120a', g);
+  // footprint across the seat
+  const c = Math.cos(yaw);
+  const s = Math.sin(yaw);
+  for (let t = -len / 2 + 0.3; t <= len / 2 - 0.3; t += 0.5) a.block(x + c * t, z - s * t, 0.32);
+}
+
+/** A champagne bucket on a stand, catching the globes — a point of interest at the rail's reach. */
+function champagne(a: AtelierContext, name: string, x: number, z: number, parent: THREE.Object3D): void {
+  cafeTable(a, `${name}:gueridon`, x, z, 0.3, parent);
+  const y = a.ground(x, z) + 0.735;
+  // silver bucket
+  const bucket = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.1, 0.082, 0.16, 20),
+    a.material('#c3c6cb'),
+  );
+  (bucket.material as THREE.MeshStandardMaterial).metalness = 0.8;
+  (bucket.material as THREE.MeshStandardMaterial).roughness = 0.18;
+  bucket.position.set(x, y + 0.08, z);
+  bucket.castShadow = true;
+  parent.add(bucket);
+  a.ellipsoid(`${name}:ice`, [x, y + 0.15, z], [0.09, 0.03, 0.09], '#dfe6ea', parent);
+  // foil-necked bottle tilted out of the ice
+  const neck = a.limb(`${name}:bottle`, [x, y + 0.12, z], [x + 0.07, y + 0.4, z - 0.02], 0.05, 0.03, '#15321f', parent);
+  neck.castShadow = true;
+  a.limb(`${name}:foil`, [x + 0.055, y + 0.33, z - 0.015], [x + 0.07, y + 0.41, z - 0.02], 0.033, 0.03, '#b89a46', parent);
+  smallGlass(a, new THREE.Vector3(x - 0.16, y, z + 0.08), parent, true);
+  smallGlass(a, new THREE.Vector3(x - 0.1, y, z + 0.17), parent, true);
+}
+
+/**
+ * Everything the painter could not see from his spot: distinct furniture, canted
+ * mirrors doubling the gas lights in green and red, and two lit still-lifes set
+ * within the viewer's reach. All of it sits outside the painted frame, so the
+ * opening view and its optical pull toward the group and May Milton's face are
+ * untouched; it only answers the empty tables and reflections off to the sides.
+ */
+export function buildSurround(a: AtelierContext): void {
+  const g = a.group('surround');
+  const { halfWidth: hw, front } = HALL;
+
+  // canted pier mirrors: two on the right wall, one on the entrance wall behind the painter
+  pierMirror(a, 'surround:mirror-r0', hw - 0.07, -1.8, -Math.PI / 2 + 0.1, 1.0, 2.0, 1.95);
+  pierMirror(a, 'surround:mirror-r1', hw - 0.07, -5.1, -Math.PI / 2 - 0.08, 1.1, 2.1, 1.95);
+  pierMirror(a, 'surround:mirror-b0', 2.9, front - 0.07, Math.PI + 0.1, 1.2, 2.0, 1.95);
+
+  // distinct beyond-the-frame furniture
+  banquette(a, 'surround:banquette', hw - 0.42, -2.6, 2.3, -Math.PI / 2);
+  palm(a, 'surround:palm', 4.6, 0.9);
+  coatStand(a, 'surround:coat-stand', 1.75, 2.9);
+
+  // two points of interest within arm's length of the spawn, off to the sides
+  champagne(a, 'surround:champagne', 2.62, -0.42, g);
+  // a rolled playbill and a coupe left on a guéridon just behind the painter's left
+  cafeTable(a, 'surround:poster-table', -1.0, 1.0, 0.28, g);
+  const py = a.ground(-1.0, 1.0) + 0.735;
+  const roll = a.limb('surround:playbill', [-1.05, py, 1.05], [-0.86, py + 0.34, 0.92], 0.028, 0.026, '#d8cba6', g);
+  roll.castShadow = true;
+  a.ellipsoid('surround:playbill-ink', [-0.95, py + 0.17, 0.985], [0.03, 0.12, 0.028], '#8a2b22', g);
+  smallGlass(a, new THREE.Vector3(-1.12, py, 0.92), g, true);
+}
