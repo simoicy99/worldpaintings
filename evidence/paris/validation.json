@@ -1,59 +1,18 @@
 {
-  "pinned_upstream": {
-    "evidence_structure_valid": true,
-    "visual_judgment": "Human inspection required; this tool does not assess image content.",
-    "worlds": [
-      {
-        "id": "paris",
-        "status": "passed",
-        "evidence_valid": true
-      }
-    ],
-    "errors": []
-  },
-  "with_explicit_lighting": {
-    "mode": "require-passed",
-    "upstream_checker": "vendor/painting-3d-world/scripts/validate-world-evidence.py",
-    "evidence_structure_valid": true,
-    "local_gates_valid": true,
-    "visual_judgment": "Human inspection required; these tools do not assess image content.",
-    "worlds": [
-      {
-        "id": "paris",
-        "status": "passed",
-        "evidence_valid": true,
-        "local_gates_valid": true,
-        "lighting_passed": true
-      }
-    ],
-    "errors": [],
-    "local_errors": []
-  },
-  "negative_controls_using_this_manifest": {
-    "missing lighting": {
-      "upstream_exit": 0,
-      "extended_exit": 1,
-      "extended_errors": [
-        "paris: missing checks.lighting (separate lighting review is required)"
-      ]
-    },
-    "failed lighting": {
-      "upstream_exit": 0,
-      "extended_exit": 1,
-      "extended_errors": [
-        "paris/lighting: lighting check failed; a passed world cannot carry failed lighting"
-      ]
-    },
-    "same photo twice": {
-      "upstream_exit": 0,
-      "extended_exit": 1,
-      "extended_errors": [
-        "paris/lighting: moved_file capture/dir-front.jpg is not associated: it is a direction capture; use file"
-      ]
+  "mode": "require-passed",
+  "upstream_checker": "vendor/painting-3d-world/scripts/validate-world-evidence.py",
+  "evidence_structure_valid": true,
+  "local_gates_valid": true,
+  "visual_judgment": "Human inspection required; these tools do not assess image content.",
+  "worlds": [
+    {
+      "id": "paris",
+      "status": "passed",
+      "evidence_valid": true,
+      "local_gates_valid": true,
+      "lighting_passed": true
     }
-  },
-  "regression_suites": {
-    "upstream": "Ran 26 tests in 0.040s",
-    "local": "Ran 35 tests in 1.707s"
-  }
+  ],
+  "errors": [],
+  "local_errors": []
 }

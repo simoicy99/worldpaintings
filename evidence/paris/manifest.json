@@ -2,7 +2,7 @@
   "worlds": [
     {
       "id": "paris",
-      "revision": "baf2f6ccd388e344ab3c5fcf40ecdd3bfa94d8fa",
+      "revision": "63b631a60ea989b413afe2ab509a71dcc918e7aa",
       "status": "passed",
       "sky_mode": "outdoor",
       "issues": [],
@@ -74,7 +74,7 @@
           ],
           "inspected": true,
           "passed": true,
-          "observation": "Across the wet setts, the opposite block has distinct shopfronts, windows, balcony rails and more distant street edges. The turn looks more squarely at this row than the left concept."
+          "observation": "Beyond the crossing, an iron balcony runs above a row of glazed shops. The wet stones show irregular light and dark joints receding toward the façade."
         },
         {
           "view": "right",
@@ -159,14 +159,14 @@
             0
           ],
           "end": [
-            -14.1283,
+            -14.1763,
             1.58,
-            -39.4756
+            -39.4738
           ],
           "file": "capture/route-1-wedge.jpg",
           "inspected": true,
           "passed": true,
-          "observation": "The sidestep opens a clear sightline past the lamp. I crossed the low curb, passed the near pedestrians and walked up to the wedge. Its shop door and windows, the depth of the cornice and the individual street figures are visible at the destination."
+          "observation": "I crossed the wet street to the narrow building. The pedestrian, lamppost and curb separated as I passed, and a broad silvery patch broke into irregular warm and grey stones by the dark shop windows."
         },
         {
           "purpose": "Stay on the continuous sidewalk, pass beside the couple, get behind their umbrella and turn back toward the painter to see their backs, the sidewalk, the shop front and the south block.",
@@ -177,14 +177,14 @@
             0
           ],
           "end": [
-            0.7196,
+            0.7649,
             1.7,
             -6.1201
           ],
           "file": "capture/route-2-pair.jpg",
           "inspected": true,
           "passed": true,
-          "observation": "I passed the couple on the sidewalk and turned toward the starting point. The underside of the umbrellas, shafts and coat backs are visible. The green shop base, uninterrupted footway and opposite façades carry through the turn."
+          "observation": "I walked behind the couple along the raised pavement. The back of the umbrella, his coat vents and her long skirt remain in front of the red shop wall while the crossing opens on the right."
         }
       ],
       "checks": {
@@ -206,11 +206,11 @@
         },
         "runtime": {
           "passed": true,
-          "note": "Both measured route endpoints were reached with real keyboard and pointer input. Reset restored the opening camera. The production capture reported 0 browser errors. Independent geometry checks cover finite transforms and attributes, valid indices, reload and disposal."
+          "note": "Both measured route endpoints were reached with real keyboard and pointer input. Reset restored the opening camera. The production capture reported 0 browser errors. Independent geometry checks cover finite transforms and attributes, valid indices, reload and disposal. Receipts: 82 geometries (113 drawable, 63 materials), no invalid or non-finite transforms, 746 standable samples within 8 m, start standable; route-1-wedge ended 0.56 m from its target after 41.94 m (path 44.95 m), route-2-pair ended 0.03 m from its target after 6.17 m (path 7.25 m); 151 of 153 frames in the together window held two touch contacts (pointer ids [4, 5], touch)."
         },
         "mobile": {
           "passed": true,
-          "note": "Chrome touch emulation at 390 × 844 CSS pixels preserves the full painting crop in the embedded stage. Two simultaneous contacts move and look. Reset, expanded framing and the comparison slider work. The p95 active frame interval was 16.7 ms on an Apple M5 Mac. Physical handset performance is unmeasured.",
+          "note": "On the phone the joystick crosses the lamppost, and a drag turns toward the red shop. The combined gesture changed position and view. Compare, original and Reset restored the opening, and the separate Jump tap returned to the ground.",
           "file": "capture/mobile-emulated-initial.jpg",
           "viewport": [
             390,
@@ -219,9 +219,9 @@
         },
         "lighting": {
           "passed": true,
-          "note": "At reset the pale overcast sky softly lights the buff stone while leaving coat fronts and umbrella undersides dark. The road catches broken pale reflections between setts. Behind the couple the undersides and soft contact at their feet stay darker than the flags around them. The wet highlights remain on the street as the camera moves.",
+          "note": "The pale sky and the grey near umbrella share a broad soft light. On the approach to the wedge, the wet cobbles break the façade reflection into irregular patches while the deep windows remain dark.",
           "file": "capture/dir-front.jpg",
-          "moved_file": "capture/route-2-pair.jpg"
+          "moved_file": "capture/route-1-wedge.jpg"
         }
       }
     }

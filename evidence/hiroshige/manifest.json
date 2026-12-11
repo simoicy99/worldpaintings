@@ -2,7 +2,7 @@
   "worlds": [
     {
       "id": "hiroshige",
-      "revision": "5892ad61c212130b985d439f30f1d52dc67447c7",
+      "revision": "63b631a60ea989b413afe2ab509a71dcc918e7aa",
       "status": "passed",
       "sky_mode": "outdoor",
       "issues": [],
@@ -17,7 +17,7 @@
         {
           "feature": "Timber bridge and trestles",
           "source_basis": "The print cuts across the lower half with railings, a pale deck and dark crossed supports.",
-          "implementation": "The cambered deck, parapets, crossbraces and piles share one physical bridge from bank to bank.",
+          "implementation": "The cambered deck, parapets, crossbraces and piles share one physical bridge from bank to bank. Along the deck the pedestrians lean into the rain. Under the nearer dark purple parasols, separate legs, sandals and bent sleeves follow the planks. The shore route looks back across the water at the diagonal bridge and its row of piers.",
           "passed": true
         },
         {
@@ -153,14 +153,14 @@
             0
           ],
           "end": [
-            -4.6773,
-            6.4951,
-            -11.0261
+            -4.6795,
+            6.4949,
+            -11.0273
           ],
           "file": "capture/route-1-deck.jpg",
           "inspected": true,
           "passed": true,
-          "observation": "I descended from the lookout, crossed the quay and entered the deck. The dark parasols grew larger, and the rails on either side carried the view beyond the walkers."
+          "observation": "I descended from the lookout, crossed the quay and entered the deck. The dark parasols grew larger, and the rails on either side carried the view beyond the walkers. Along the deck the pedestrians lean into the rain."
         },
         {
           "purpose": "From the stair foot pass the waiting shelter, cross the quay upstream of the bridge, go down the timber boat ramp to the landing at the water and turn back to see the trestles and underside of the bridge across the river surface.",
@@ -171,9 +171,9 @@
             0
           ],
           "end": [
-            -17.2134,
+            -16.6883,
             2.25,
-            -31.4086
+            -31.2739
           ],
           "file": "capture/route-2-landing.jpg",
           "inspected": true,
@@ -196,15 +196,15 @@
         },
         "hero_detail": {
           "passed": true,
-          "note": "The deck has planks, rails, separate braces and real piles. Dark umbrella rims and individual clothing colours read from the bridgehead. These close figures are simpler than the original cutting of the woodblock."
+          "note": "Along the deck the pedestrians lean into the rain. Under the nearer dark purple parasols, separate legs, sandals and bent sleeves follow the planks. The shore route looks back across the water at the diagonal bridge and its row of piers."
         },
         "runtime": {
           "passed": true,
-          "note": "Both route endpoints were reached using the keyboard and mouse. The diagnostic run reported zero browser errors and finite geometry for the bridge, people and river."
+          "note": "Both route endpoints were reached using the keyboard and mouse. The diagnostic run reported zero browser errors and finite geometry for the bridge, people and river. Receipts: 46 geometries (46 drawable, 11 materials), no invalid or non-finite transforms, 549 standable samples within 8 m, start standable; route-1-deck ended 0.02 m from its target after 11.98 m (path 29.02 m), route-2-landing ended 0.53 m from its target after 35.45 m (path 46.98 m); 152 of 154 frames in the together window held two touch contacts (pointer ids [4, 5], touch)."
         },
         "mobile": {
           "passed": true,
-          "note": "A real emulated pad gesture moved on the lookout. A drag brought the bridge lengthwise into view, and simultaneous contacts translated and turned the camera. Compare, the full source and Reset worked.",
+          "note": "A real emulated pad gesture moved on the lookout. A drag brought the bridge lengthwise into view, and simultaneous contacts translated and turned the camera. Compare, the full source and Reset worked. The public Jump control was also tapped and verified to return to its original view.",
           "file": "capture/mobile-emulated-initial.jpg",
           "viewport": [
             390,
@@ -213,7 +213,7 @@
         },
         "lighting": {
           "passed": true,
-          "note": "The warm deck reads against the cooler crossbraces and blue near-water shadow from the lookout. At river level the underside stays muted and the piles meet the water with subdued blue contact marks.",
+          "note": "Under the dark cloud band the river and timber deck stay brighter than the piles. On the deck the dark folded parasol panels cast small shadows under the pedestrians; the lower landing keeps the same subdued horizon and rain.",
           "file": "capture/dir-front.jpg",
           "moved_file": "capture/route-2-landing.jpg"
         }

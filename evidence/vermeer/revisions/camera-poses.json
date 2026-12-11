@@ -1,0 +1,507 @@
+{
+  "description": "Both versions reached the same recorded poses with keyboard movement on the regular review viewer. Rotation aligned the figure for side-by-side inspection.",
+  "earlier": {
+    "opening": {
+      "position": [
+        0,
+        1.2,
+        0
+      ],
+      "yaw": 0,
+      "pitch": -1.785,
+      "ground": {
+        "y": 0,
+        "canStand": true
+      },
+      "landmarks": [
+        {
+          "name": "casement",
+          "uv": [
+            0.1302,
+            0.0921
+          ]
+        },
+        {
+          "name": "hood",
+          "uv": [
+            0.5235,
+            0.2139
+          ]
+        },
+        {
+          "name": "map-roller",
+          "uv": [
+            0.6162,
+            0.3552
+          ]
+        },
+        {
+          "name": "pitcher",
+          "uv": [
+            0.6578,
+            0.6115
+          ]
+        },
+        {
+          "name": "basin",
+          "uv": [
+            0.4744,
+            0.7194
+          ]
+        }
+      ]
+    },
+    "three-quarter": {
+      "position": [
+        1.5984,
+        1.2,
+        -1.296
+      ],
+      "yaw": 55.7,
+      "pitch": 2.046,
+      "ground": {
+        "y": 0,
+        "canStand": true
+      },
+      "landmarks": [
+        {
+          "name": "casement",
+          "uv": [
+            0.3763,
+            0.1873
+          ]
+        },
+        {
+          "name": "hood",
+          "uv": [
+            0.5457,
+            0.2486
+          ]
+        },
+        {
+          "name": "map-roller",
+          "uv": [
+            0.8976,
+            0.408
+          ]
+        },
+        {
+          "name": "pitcher",
+          "uv": [
+            0.3514,
+            0.7543
+          ]
+        },
+        {
+          "name": "basin",
+          "uv": [
+            0.2745,
+            0.8609
+          ]
+        }
+      ]
+    },
+    "basin-side": {
+      "position": [
+        1.5984,
+        1.2,
+        -2.2896
+      ],
+      "yaw": 86.45,
+      "pitch": 1.766,
+      "ground": {
+        "y": 0,
+        "canStand": true
+      },
+      "landmarks": [
+        {
+          "name": "casement",
+          "uv": [
+            0.5879,
+            0.129
+          ]
+        },
+        {
+          "name": "hood",
+          "uv": [
+            0.5432,
+            0.1725
+          ]
+        },
+        {
+          "name": "map-roller",
+          "uv": [
+            1.0392,
+            0.3404
+          ]
+        },
+        {
+          "name": "pitcher",
+          "uv": [
+            0.1425,
+            0.7783
+          ]
+        },
+        {
+          "name": "basin",
+          "uv": [
+            0.2151,
+            0.8892
+          ]
+        }
+      ]
+    },
+    "head-and-shoulder": {
+      "position": [
+        1.5984,
+        1.2,
+        -2.2896
+      ],
+      "yaw": 85.449,
+      "pitch": 7.281,
+      "ground": {
+        "y": 0,
+        "canStand": true
+      },
+      "landmarks": [
+        {
+          "name": "casement",
+          "uv": [
+            0.5594,
+            0.2704
+          ]
+        },
+        {
+          "name": "hood",
+          "uv": [
+            0.5157,
+            0.3121
+          ]
+        },
+        {
+          "name": "map-roller",
+          "uv": [
+            1.0056,
+            0.477
+          ]
+        },
+        {
+          "name": "pitcher",
+          "uv": [
+            0.1038,
+            0.9226
+          ]
+        },
+        {
+          "name": "basin",
+          "uv": [
+            0.1762,
+            1.0401
+          ]
+        }
+      ]
+    },
+    "doorway": {
+      "position": [
+        1.5984,
+        1.2,
+        2.2032
+      ],
+      "yaw": 19.403,
+      "pitch": 0.818,
+      "ground": {
+        "y": 0,
+        "canStand": true
+      },
+      "landmarks": [
+        {
+          "name": "casement",
+          "uv": [
+            0.3526,
+            0.3437
+          ]
+        },
+        {
+          "name": "hood",
+          "uv": [
+            0.5211,
+            0.4004
+          ]
+        },
+        {
+          "name": "map-roller",
+          "uv": [
+            0.6126,
+            0.4649
+          ]
+        },
+        {
+          "name": "pitcher",
+          "uv": [
+            0.5373,
+            0.5916
+          ]
+        },
+        {
+          "name": "basin",
+          "uv": [
+            0.4622,
+            0.6408
+          ]
+        }
+      ]
+    }
+  },
+  "refined": {
+    "opening": {
+      "position": [
+        0,
+        1.2,
+        0
+      ],
+      "yaw": 0,
+      "pitch": -1.785,
+      "ground": {
+        "y": 0,
+        "canStand": true
+      },
+      "landmarks": [
+        {
+          "name": "casement",
+          "uv": [
+            0.1302,
+            0.0921
+          ]
+        },
+        {
+          "name": "hood",
+          "uv": [
+            0.5235,
+            0.2139
+          ]
+        },
+        {
+          "name": "map-roller",
+          "uv": [
+            0.6162,
+            0.3552
+          ]
+        },
+        {
+          "name": "pitcher",
+          "uv": [
+            0.6578,
+            0.6115
+          ]
+        },
+        {
+          "name": "basin",
+          "uv": [
+            0.4744,
+            0.7194
+          ]
+        }
+      ]
+    },
+    "three-quarter": {
+      "position": [
+        1.5984,
+        1.2,
+        -1.296
+      ],
+      "yaw": 55.7,
+      "pitch": 2.046,
+      "ground": {
+        "y": 0,
+        "canStand": true
+      },
+      "landmarks": [
+        {
+          "name": "casement",
+          "uv": [
+            0.3763,
+            0.1873
+          ]
+        },
+        {
+          "name": "hood",
+          "uv": [
+            0.5457,
+            0.2486
+          ]
+        },
+        {
+          "name": "map-roller",
+          "uv": [
+            0.8976,
+            0.408
+          ]
+        },
+        {
+          "name": "pitcher",
+          "uv": [
+            0.3514,
+            0.7543
+          ]
+        },
+        {
+          "name": "basin",
+          "uv": [
+            0.2745,
+            0.8609
+          ]
+        }
+      ]
+    },
+    "basin-side": {
+      "position": [
+        1.5984,
+        1.2,
+        -2.2896
+      ],
+      "yaw": 86.45,
+      "pitch": 1.766,
+      "ground": {
+        "y": 0,
+        "canStand": true
+      },
+      "landmarks": [
+        {
+          "name": "casement",
+          "uv": [
+            0.5879,
+            0.129
+          ]
+        },
+        {
+          "name": "hood",
+          "uv": [
+            0.5432,
+            0.1725
+          ]
+        },
+        {
+          "name": "map-roller",
+          "uv": [
+            1.0392,
+            0.3404
+          ]
+        },
+        {
+          "name": "pitcher",
+          "uv": [
+            0.1425,
+            0.7783
+          ]
+        },
+        {
+          "name": "basin",
+          "uv": [
+            0.2151,
+            0.8892
+          ]
+        }
+      ]
+    },
+    "head-and-shoulder": {
+      "position": [
+        1.5984,
+        1.2,
+        -2.2896
+      ],
+      "yaw": 85.449,
+      "pitch": 7.281,
+      "ground": {
+        "y": 0,
+        "canStand": true
+      },
+      "landmarks": [
+        {
+          "name": "casement",
+          "uv": [
+            0.5594,
+            0.2704
+          ]
+        },
+        {
+          "name": "hood",
+          "uv": [
+            0.5157,
+            0.3121
+          ]
+        },
+        {
+          "name": "map-roller",
+          "uv": [
+            1.0056,
+            0.477
+          ]
+        },
+        {
+          "name": "pitcher",
+          "uv": [
+            0.1038,
+            0.9226
+          ]
+        },
+        {
+          "name": "basin",
+          "uv": [
+            0.1762,
+            1.0401
+          ]
+        }
+      ]
+    },
+    "doorway": {
+      "position": [
+        1.5984,
+        1.2,
+        2.2032
+      ],
+      "yaw": 19.403,
+      "pitch": 0.818,
+      "ground": {
+        "y": 0,
+        "canStand": true
+      },
+      "landmarks": [
+        {
+          "name": "casement",
+          "uv": [
+            0.3526,
+            0.3437
+          ]
+        },
+        {
+          "name": "hood",
+          "uv": [
+            0.5211,
+            0.4004
+          ]
+        },
+        {
+          "name": "map-roller",
+          "uv": [
+            0.6126,
+            0.4649
+          ]
+        },
+        {
+          "name": "pitcher",
+          "uv": [
+            0.5373,
+            0.5916
+          ]
+        },
+        {
+          "name": "basin",
+          "uv": [
+            0.4622,
+            0.6408
+          ]
+        }
+      ]
+    }
+  }
+}

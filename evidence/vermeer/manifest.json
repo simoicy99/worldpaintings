@@ -2,7 +2,7 @@
   "worlds": [
     {
       "id": "vermeer",
-      "revision": "5892ad61c212130b985d439f30f1d52dc67447c7",
+      "revision": "63b631a60ea989b413afe2ab509a71dcc918e7aa",
       "status": "passed",
       "sky_mode": "interior",
       "issues": [],
@@ -17,7 +17,7 @@
         {
           "feature": "Open casement and window light",
           "source_basis": "Vermeer places a narrow, dark-framed casement against a pale left wall.",
-          "implementation": "The front leaf is hinged into the room. Turning left shows more glazing in the same wall and corresponding light on the return plaster.",
+          "implementation": "The front leaf is hinged into the room. Turning left shows more glazing in the same wall and corresponding light on the return plaster. Approaching from beside the table reveals the woman’s cheek under the bonnet and curled fingers around the pitcher. The forward sleeve, white cuff and rim separate from the blue garment and patterned carpet as the camera moves.",
           "passed": true
         },
         {
@@ -153,14 +153,14 @@
             0
           ],
           "end": [
-            1.6389,
+            1.594,
             1.2,
-            -2.2947
+            -2.2944
           ],
           "file": "capture/route-1-basin.jpg",
           "inspected": true,
           "passed": true,
-          "observation": "I walked along the carpeted table to the pitcher and basin, then turned toward the window. The rim and handle catch light in front of the woman’s darker sleeve."
+          "observation": "I walked along the carpeted table to the pitcher and basin, then turned toward the window. The rim and handle catch light in front of the woman’s darker sleeve. Approaching from beside the table reveals the woman’s cheek under the bonnet and curled fingers around the pitcher."
         },
         {
           "purpose": "Turn round to the oak door and bench, walk to the entrance end of the room, sidestep clear of the bench and turn back to look down the whole room past the second chair to the table, the woman and the window.",
@@ -171,9 +171,9 @@
             0
           ],
           "end": [
-            1.62,
+            1.6201,
             1.2,
-            2.295
+            2.2947
           ],
           "file": "capture/route-2-entrance.jpg",
           "inspected": true,
@@ -196,15 +196,15 @@
         },
         "hero_detail": {
           "passed": true,
-          "note": "The opening preserves the face, garment shapes, jewelry box, brass vessels and map. At arm’s length the basin and handle have depth, while the modeled forearm and blue cloth look more angular."
+          "note": "Approaching from beside the table reveals the woman’s cheek under the bonnet and curled fingers around the pitcher. The forward sleeve, white cuff and rim separate from the blue garment and patterned carpet as the camera moves."
         },
         "runtime": {
           "passed": true,
-          "note": "Both route destinations were reached by genuine input. The browser reported zero errors. The world has finite geometry and all five landmark nodes belong to their visible objects."
+          "note": "Both route destinations were reached by genuine input. The browser reported zero errors. The world has finite geometry and all five landmark nodes belong to their visible objects. Receipts: 33 geometries (33 drawable, 15 materials), no invalid or non-finite transforms, 73 standable samples within 8 m, start standable; route-1-basin ended 0.04 m from its target after 2.79 m (path 3.92 m), route-2-entrance ended 0.01 m from its target after 2.81 m (path 3.92 m); 44 of 46 frames in the together window held two touch contacts (pointer ids [4, 5], touch)."
         },
         "mobile": {
           "passed": true,
-          "note": "The touch pad moved the player toward the figure and a second finger turned toward the map and return wall. Compare, the enlarged source and Reset all responded.",
+          "note": "The touch pad moved the player toward the figure and a second finger turned toward the map and return wall. Compare, the enlarged source and Reset all responded. The public Jump control was also tapped and verified to return to its original view.",
           "file": "capture/mobile-emulated-initial.jpg",
           "viewport": [
             390,
@@ -213,7 +213,7 @@
         },
         "lighting": {
           "passed": true,
-          "note": "The leaded window produces a soft patch on the wall above the chair. Beside the table, the same side is bright through the glass and on the basin rim, while the heavy sleeve and underside of the hood remain shaded.",
+          "note": "The opening has a softly lit face and white bonnet against a muted wall. Beside the jug, the window catches the outer hood and knuckles while the far sleeve, neck and space below the rim stay dark.",
           "file": "capture/dir-right.jpg",
           "moved_file": "capture/route-1-basin.jpg"
         }

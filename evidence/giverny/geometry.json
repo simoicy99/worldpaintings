@@ -11,10 +11,10 @@
     "fov": 34.30175334319102,
     "aspect": 1.2403100775193798
   },
-  "geometry_count": 25,
-  "drawable_count": 29,
-  "instanced_objects": 10128,
-  "materials": 13,
+  "geometry_count": 26,
+  "drawable_count": 30,
+  "instanced_objects": 10155,
+  "materials": 14,
   "invalid": [],
   "walkable_0_5m_samples_within_8m": 317,
   "sampled_ground_range": [
@@ -74,5 +74,5 @@
       "parent": "planting"
     }
   ],
-  "checked_at": "2026-12-10T09:00:15.558938+00:00"
+  "checked_at": "2026-12-11T04:20:34.226230+00:00"
 }

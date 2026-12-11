@@ -2,7 +2,7 @@
   "worlds": [
     {
       "id": "giverny",
-      "revision": "aad22a431f617f0fc55c8746708db7cee577f1be",
+      "revision": "63b631a60ea989b413afe2ab509a71dcc918e7aa",
       "status": "passed",
       "sky_mode": "canopy",
       "issues": [],
@@ -17,7 +17,7 @@
         {
           "feature": "Shallow arched bridge",
           "source_basis": "The blue-green deck and its uprights span the upper third of the museum canvas.",
-          "implementation": "A continuous crowned deck joins two modeled bridgeheads. Posts, rails, planks and the underside remain visible from the bank and deck.",
+          "implementation": "A continuous crowned deck joins two modeled bridgeheads. Posts, rails, planks and the underside remain visible from the bank and deck. From the pond path the bridge rail and near irises slide past each other. At the bridgehead the deck resolves into separate weathered boards of varying turquoise and brown; from its crown one can see back down into the lilies.",
           "passed": true
         },
         {
@@ -171,14 +171,14 @@
             0
           ],
           "end": [
-            5.9848,
-            1.708,
-            -10.9346
+            5.9854,
+            1.7083,
+            -10.9142
           ],
           "file": "capture/route-1-east-bank.jpg",
           "inspected": true,
           "passed": true,
-          "observation": "I followed the east bank, saw the rail against the reeds and turned at the bridgehead. The slatted deck rises through the two railings and meets the path."
+          "observation": "I followed the east bank, saw the rail against the reeds and turned at the bridgehead. The slatted deck rises through the two railings and meets the path. From the pond path the bridge rail and near irises slide past each other."
         },
         {
           "purpose": "Take the opposite, west bank under the rose arch, climb the west bridgehead onto the boards, stop on the crown of the arch and turn to look back down the pond at the painter's bank from above the water (about 24 m, 1.3 m of climb).",
@@ -189,9 +189,9 @@
             0
           ],
           "end": [
-            -0.0023,
-            2.777,
-            -10.7574
+            0.0431,
+            2.7769,
+            -10.7576
           ],
           "file": "capture/route-2-deck.jpg",
           "inspected": true,
@@ -214,15 +214,15 @@
         },
         "hero_detail": {
           "passed": true,
-          "note": "Both sides of the arched deck, individual planks, upright posts, pointed reeds and small patterned lily pads remain distinct when approaching."
+          "note": "From the pond path the bridge rail and near irises slide past each other. At the bridgehead the deck resolves into separate weathered boards of varying turquoise and brown; from its crown one can see back down into the lilies."
         },
         "runtime": {
           "passed": true,
-          "note": "Both declared destinations were reached using normal input. The capture reported zero browser errors, and the independent mesh and ground-height checks found finite geometry."
+          "note": "Both declared destinations were reached using normal input. The capture reported zero browser errors, and the independent mesh and ground-height checks found finite geometry. Receipts: 26 geometries (30 drawable, 14 materials), no invalid or non-finite transforms, 317 standable samples within 8 m, start standable; route-1-east-bank ended 0.02 m from its target after 12.45 m (path 18.45 m), route-2-deck ended 0.15 m from its target after 10.76 m (path 24.48 m); 152 of 154 frames in the together window held two touch contacts (pointer ids [4, 5], touch)."
         },
         "mobile": {
           "passed": true,
-          "note": "The pad moved along the bank and the second contact turned the view across the reeds. The combined gesture moved 3.20 m. Opening Compare, enlarging the source and resetting all worked.",
+          "note": "The pad moved along the bank and the second contact turned the view across the reeds. The combined gesture moved 3.20 m. Opening Compare, enlarging the source and resetting all worked. The public Jump control was also tapped and verified to return to its original view.",
           "file": "capture/mobile-emulated-initial.jpg",
           "viewport": [
             390,
@@ -231,7 +231,7 @@
         },
         "lighting": {
           "passed": true,
-          "note": "The sunlit upper rail is pale turquoise against its darker lower edge at reset. From the bridgehead the balusters and planks carry alternating brighter and shaded paint, and patches of light stay on the path behind them as the camera turns.",
+          "note": "Cool blue-green light breaks into brown and pale bands on the deck. From above the pond, uneven dark water and vegetation break up the reflections beneath the light rail.",
           "file": "capture/dir-front.jpg",
           "moved_file": "capture/route-1-east-bank.jpg"
         }

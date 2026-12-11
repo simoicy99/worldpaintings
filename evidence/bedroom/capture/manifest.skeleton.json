@@ -3,7 +3,7 @@
   "worlds": [
     {
       "id": "bedroom",
-      "revision": "e3856d6",
+      "revision": "63b631a",
       "status": "needs-work",
       "sky_mode": "interior",
       "issues": [
@@ -23,7 +23,7 @@
       "captures": [
         {
           "view": "front",
-          "file": "capture/dir-front.jpg",
+          "file": "accepted-bedroom/dir-front.jpg",
           "position": [
             0,
             1.25,
@@ -41,7 +41,7 @@
         },
         {
           "view": "left",
-          "file": "capture/dir-left.jpg",
+          "file": "accepted-bedroom/dir-left.jpg",
           "position": [
             0,
             1.25,
@@ -59,7 +59,7 @@
         },
         {
           "view": "right",
-          "file": "capture/dir-right.jpg",
+          "file": "accepted-bedroom/dir-right.jpg",
           "position": [
             0,
             1.25,
@@ -77,7 +77,7 @@
         },
         {
           "view": "back",
-          "file": "capture/dir-back.jpg",
+          "file": "accepted-bedroom/dir-back.jpg",
           "position": [
             0,
             1.25,
@@ -95,7 +95,7 @@
         },
         {
           "view": "up",
-          "file": "capture/dir-up.jpg",
+          "file": "accepted-bedroom/dir-up.jpg",
           "position": [
             0,
             1.25,
@@ -113,7 +113,7 @@
         },
         {
           "view": "zenith",
-          "file": "capture/dir-zenith.jpg",
+          "file": "accepted-bedroom/dir-zenith.jpg",
           "position": [
             0,
             1.25,
@@ -142,9 +142,9 @@
           "end": [
             -1.4402,
             1.25,
-            -2.6546
+            -2.6552
           ],
-          "file": "capture/route-1-washstand.jpg",
+          "file": "accepted-bedroom/route-1-washstand.jpg",
           "inspected": false,
           "passed": null,
           "observation": ""
@@ -158,11 +158,11 @@
             0
           ],
           "end": [
-            -0.27,
+            -0.2703,
             1.25,
-            -2.7451
+            -2.7448
           ],
-          "file": "capture/route-2-bedpost.jpg",
+          "file": "accepted-bedroom/route-2-bedpost.jpg",
           "inspected": false,
           "passed": null,
           "observation": ""
@@ -192,7 +192,7 @@
         "mobile": {
           "passed": null,
           "note": "",
-          "file": "capture/mobile-emulated-initial.jpg",
+          "file": "accepted-bedroom/mobile-emulated-initial.jpg",
           "viewport": [
             390,
             844
@@ -201,8 +201,8 @@
         "lighting": {
           "passed": null,
           "note": "",
-          "file": "capture/dir-front.jpg",
-          "moved_file": "capture/route-1-washstand.jpg"
+          "file": "accepted-bedroom/dir-front.jpg",
+          "moved_file": "accepted-bedroom/route-1-washstand.jpg"
         }
       }
     }

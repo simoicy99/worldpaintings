@@ -1,0 +1,111 @@
+{
+  "site": "https://simoicy99.github.io/worldpaintings/",
+  "device": "Playwright WebKit on macOS using an iPhone 13 profile",
+  "worlds": {
+    "paris": {
+      "canvas": [
+        585,
+        996
+      ],
+      "webgl": "WebGL 2.0",
+      "joystick": 104,
+      "title": "Paris Street; Rainy Day",
+      "comparison_rgb_stddev": [
+        61.79,
+        56.58,
+        50.85
+      ],
+      "comparison_px": [
+        585,
+        454
+      ],
+      "tapped_compare_original_zoom_reset_back": true
+    },
+    "bedroom": {
+      "canvas": [
+        585,
+        996
+      ],
+      "webgl": "WebGL 2.0",
+      "joystick": 104,
+      "title": "The Bedroom",
+      "comparison_rgb_stddev": [
+        27.51,
+        22.73,
+        52.89
+      ],
+      "comparison_px": [
+        585,
+        458
+      ],
+      "tapped_compare_original_zoom_reset_back": true
+    },
+    "vermeer": {
+      "canvas": [
+        585,
+        996
+      ],
+      "webgl": "WebGL 2.0",
+      "joystick": 104,
+      "title": "Young Woman with a Water Pitcher",
+      "comparison_rgb_stddev": [
+        41.6,
+        39.73,
+        35.69
+      ],
+      "comparison_px": [
+        585,
+        658
+      ],
+      "tapped_compare_original_zoom_reset_back": true
+    },
+    "hiroshige": {
+      "canvas": [
+        585,
+        996
+      ],
+      "webgl": "WebGL 2.0",
+      "joystick": 104,
+      "title": "Sudden Shower over Shin-\u014chashi Bridge and Atake",
+      "comparison_rgb_stddev": [
+        49.53,
+        41.91,
+        30.18
+      ],
+      "comparison_px": [
+        585,
+        898
+      ],
+      "tapped_compare_original_zoom_reset_back": true
+    },
+    "giverny": {
+      "canvas": [
+        585,
+        996
+      ],
+      "webgl": "WebGL 2.0",
+      "joystick": 104,
+      "title": "The Japanese Footbridge",
+      "comparison_rgb_stddev": [
+        33.67,
+        29.71,
+        37.46
+      ],
+      "comparison_px": [
+        585,
+        472
+      ],
+      "tapped_compare_original_zoom_reset_back": true
+    }
+  },
+  "page_errors": [],
+  "http_errors": [],
+  "browser_version": "27.2",
+  "gallery": {
+    "width": 390,
+    "height": 664,
+    "scrollWidth": 390,
+    "touchPoints": 0,
+    "works": 5
+  }
+}

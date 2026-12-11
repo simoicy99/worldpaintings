@@ -3,7 +3,7 @@
   "worlds": [
     {
       "id": "paris",
-      "revision": "baf2f6c",
+      "revision": "63b631a",
       "status": "needs-work",
       "sky_mode": "outdoor",
       "issues": [
@@ -23,7 +23,7 @@
       "captures": [
         {
           "view": "front",
-          "file": "capture/dir-front.jpg",
+          "file": "accepted-paris/dir-front.jpg",
           "position": [
             0,
             1.7,
@@ -41,7 +41,7 @@
         },
         {
           "view": "left",
-          "file": "capture/dir-left.jpg",
+          "file": "accepted-paris/dir-left.jpg",
           "position": [
             0,
             1.7,
@@ -59,7 +59,7 @@
         },
         {
           "view": "right",
-          "file": "capture/dir-right.jpg",
+          "file": "accepted-paris/dir-right.jpg",
           "position": [
             0,
             1.7,
@@ -77,7 +77,7 @@
         },
         {
           "view": "back",
-          "file": "capture/dir-back.jpg",
+          "file": "accepted-paris/dir-back.jpg",
           "position": [
             0,
             1.7,
@@ -95,7 +95,7 @@
         },
         {
           "view": "up",
-          "file": "capture/dir-up.jpg",
+          "file": "accepted-paris/dir-up.jpg",
           "position": [
             0,
             1.7,
@@ -113,7 +113,7 @@
         },
         {
           "view": "zenith",
-          "file": "capture/dir-zenith.jpg",
+          "file": "accepted-paris/dir-zenith.jpg",
           "position": [
             0,
             1.7,
@@ -140,11 +140,11 @@
             0
           ],
           "end": [
-            -14.1283,
+            -14.1763,
             1.58,
-            -39.4756
+            -39.4738
           ],
-          "file": "capture/route-1-wedge.jpg",
+          "file": "accepted-paris/route-1-wedge.jpg",
           "inspected": false,
           "passed": null,
           "observation": ""
@@ -158,11 +158,11 @@
             0
           ],
           "end": [
-            0.7196,
+            0.7649,
             1.7,
             -6.1201
           ],
-          "file": "capture/route-2-pair.jpg",
+          "file": "accepted-paris/route-2-pair.jpg",
           "inspected": false,
           "passed": null,
           "observation": ""
@@ -192,7 +192,7 @@
         "mobile": {
           "passed": null,
           "note": "",
-          "file": "capture/mobile-emulated-initial.jpg",
+          "file": "accepted-paris/mobile-emulated-initial.jpg",
           "viewport": [
             390,
             844
@@ -201,8 +201,8 @@
         "lighting": {
           "passed": null,
           "note": "",
-          "file": "capture/dir-front.jpg",
-          "moved_file": "capture/route-1-wedge.jpg"
+          "file": "accepted-paris/dir-front.jpg",
+          "moved_file": "accepted-paris/route-1-wedge.jpg"
         }
       }
     }

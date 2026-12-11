@@ -2,7 +2,7 @@
   "worlds": [
     {
       "id": "bedroom",
-      "revision": "e3856d6886f662a8fffde3b38d0030c17d72bf58",
+      "revision": "63b631a60ea989b413afe2ab509a71dcc918e7aa",
       "status": "passed",
       "sky_mode": "interior",
       "issues": [],
@@ -17,7 +17,7 @@
         {
           "feature": "Yellow bed and red cover",
           "source_basis": "The nearly full-height footboard, two pale pillows and red cover occupy the right of the museum canvas.",
-          "implementation": "A paneled footboard, side rails, raised pillows and bedcover occupy one walkable room. A sidestep reveals their order.",
+          "implementation": "A paneled footboard, side rails, raised pillows and bedcover occupy one walkable room. A sidestep reveals their order. The two pillows bulge over a creased pale sheet behind the ochre footboard. The mouth of the blue-green jug is open, and its curved handle separates clearly from the body as I approach the green shutters.",
           "passed": true
         },
         {
@@ -155,12 +155,12 @@
           "end": [
             -1.4402,
             1.25,
-            -2.6546
+            -2.6552
           ],
           "file": "capture/route-1-washstand.jpg",
           "inspected": true,
           "passed": true,
-          "observation": "I passed between the chair and the bed toward the washstand. The jug, basin, towel and opened shutters grew larger and separated as I approached."
+          "observation": "I passed between the chair and the bed toward the washstand. The jug, basin, towel and opened shutters grew larger and separated as I approached. The two pillows bulge over a creased pale sheet behind the ochre footboard."
         },
         {
           "purpose": "Pass the near bedpost and go on along the bed's side rail to the far chair, then turn left through the window, washstand and left door until the view looks back down the room: side rail and red cover on the left, the near chair from behind on the right, the entrance door and stool beyond.",
@@ -171,9 +171,9 @@
             0
           ],
           "end": [
-            -0.27,
+            -0.2703,
             1.25,
-            -2.7451
+            -2.7448
           ],
           "file": "capture/route-2-bedpost.jpg",
           "inspected": true,
@@ -196,15 +196,15 @@
         },
         "hero_detail": {
           "passed": true,
-          "note": "Both pillows are visible above the blanket, and a walk beside them reveals a bed with depth and a separate frame. At the washstand the window leaves, jug, bowl and table stand apart."
+          "note": "The two pillows bulge over a creased pale sheet behind the ochre footboard. The mouth of the blue-green jug is open, and its curved handle separates clearly from the body as I approach the green shutters."
         },
         "runtime": {
           "passed": true,
-          "note": "The normal-input walks reached separate points at the washstand and beside the bed. Geometry inspection found finite attributes, and the browser completed the capture without errors."
+          "note": "The normal-input walks reached separate points at the washstand and beside the bed. Geometry inspection found finite attributes, and the browser completed the capture without errors. Receipts: 19 geometries (19 drawable, 6 materials), no invalid or non-finite transforms, 39 standable samples within 8 m, start standable; route-1-washstand ended 0.05 m from its target after 3.02 m (path 4.09 m), route-2-bedpost ended 0.04 m from its target after 2.76 m (path 3.02 m); 82 of 84 frames in the together window held two touch contacts (pointer ids [4, 5], touch)."
         },
         "mobile": {
           "passed": true,
-          "note": "The forward pad gesture entered the open aisle. Drag turned toward the bed, then simultaneous pad and drag input moved back across the floor while turning. The source comparison and Reset both worked.",
+          "note": "The forward pad gesture entered the open aisle. Drag turned toward the bed, then simultaneous pad and drag input moved back across the floor while turning. The source comparison and Reset both worked. The public Jump control was also tapped and verified to return to its original view.",
           "file": "capture/mobile-emulated-initial.jpg",
           "viewport": [
             390,
@@ -213,7 +213,7 @@
         },
         "lighting": {
           "passed": true,
-          "note": "The warm bedding and painted footboard stand out against the cool wall in the opening view. As the player approaches the green shutters, a softer shadow stays beneath the washstand and the blue vessels retain their shaded sides.",
+          "note": "The shutter shades the washstand. At the end of the first walk the rim catches the window light, while the blue inside of the jug and the shadow beneath the table stay cooler.",
           "file": "capture/dir-front.jpg",
           "moved_file": "capture/route-1-washstand.jpg"
         }

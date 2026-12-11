@@ -1,0 +1,19 @@
+{
+  "full": {
+    "earlier": 11.64,
+    "refined": 12.06
+  },
+  "hood_and_mantle": {
+    "earlier": 4.26,
+    "refined": 5.99
+  },
+  "window_hand_and_sleeve": {
+    "earlier": 9.06,
+    "refined": 8.93
+  },
+  "pitcher_arm_and_hand": {
+    "earlier": 8.14,
+    "refined": 12.84
+  },
+  "note": "Mean absolute display RGB difference from the resized museum source, 0 to 255. Rectangles include their backgrounds. Interpreted with the source and both camera views."
+}

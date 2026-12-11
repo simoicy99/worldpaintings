@@ -1,0 +1,78 @@
+{
+  "scene": "paris",
+  "opening": {
+    "position": [
+      0,
+      1.7,
+      0
+    ],
+    "yaw": 0,
+    "pitch": -3.56,
+    "fov": 54.72,
+    "aspect": 1.2880061115355232
+  },
+  "geometry_count": 82,
+  "drawable_count": 113,
+  "instanced_objects": 0,
+  "materials": 63,
+  "invalid": [],
+  "walkable_0_5m_samples_within_8m": 746,
+  "sampled_ground_range": [
+    -0.12,
+    0
+  ],
+  "start_walkable": true,
+  "anchors": [
+    {
+      "id": "wedge",
+      "world": [
+        -17.108194112967382,
+        19.770803500397772,
+        -55
+      ],
+      "in_scene": true,
+      "parent": "paris"
+    },
+    {
+      "id": "lamp",
+      "world": [
+        -0.08333333333333333,
+        0,
+        -5.2375
+      ],
+      "in_scene": true,
+      "parent": "paris"
+    },
+    {
+      "id": "hat",
+      "world": [
+        0.3522275258552108,
+        1.9647175815433573,
+        -2.75
+      ],
+      "in_scene": true,
+      "parent": "paris"
+    },
+    {
+      "id": "umbrella",
+      "world": [
+        0.5835894988066826,
+        2.3061933174224345,
+        -2.583
+      ],
+      "in_scene": true,
+      "parent": "paris"
+    },
+    {
+      "id": "curb",
+      "world": [
+        -0.4255720053835801,
+        0,
+        -2.876043068640646
+      ],
+      "in_scene": true,
+      "parent": "paris"
+    }
+  ],
+  "checked_at": "2026-12-11T04:20:32.703923+00:00"
+}
