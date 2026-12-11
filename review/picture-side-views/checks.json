@@ -675,5 +675,667 @@
       "jumpApex": 0.6,
       "grounded": true
     }
+  },
+  "publicVerification": {
+    "testedAtUTC": "2026-12-11T20:29:43+00:00",
+    "site": "https://simoicy99.github.io/worldpaintings/",
+    "runtimeSourceCommit": "8f19143bc4b383f24af2789e583a0da7a30a49b4",
+    "testedRuntimePagesCommit": "71427ecc972925ebc4ca1097fc6139b19ea74bd2",
+    "runtimeEntryModule": "assets/index-BI1sKrhS.js",
+    "galleryCount": 45,
+    "reviewPage": {
+      "path": "review/picture-side-views/",
+      "monetButtonSearch": "Woman with a Parasol",
+      "phoneWidth": {
+        "viewport": 390,
+        "document": 390
+      },
+      "browserErrors": [],
+      "filmsPlayedAndSought": [
+        {
+          "file": "parasol-walk.mp4",
+          "durationSeconds": 7.291667,
+          "firstFrameSeconds": 0.041667,
+          "requestedSeconds": 4.01041685,
+          "decodedSeconds": 4.041667,
+          "width": 960,
+          "height": 680,
+          "decodedFrames": 106
+        },
+        {
+          "file": "photo-walk.mp4",
+          "durationSeconds": 5.833333,
+          "firstFrameSeconds": 0,
+          "requestedSeconds": 3.20833315,
+          "decodedSeconds": 3.25,
+          "width": 960,
+          "height": 680,
+          "decodedFrames": 83
+        }
+      ]
+    },
+    "reviewedFileHashes": {
+      "index.html": "3794f292e15144c2ccc72b40bc17ff040f62aae95e09c1ea2968c22abb954e86",
+      "assets/index-BI1sKrhS.js": "30e4df2a6d3b7f2f199d830772745c02d0f2b83088382fea74522232577c3835",
+      "review/picture-side-views/index.html": "201cd072efc6dabceb4ab51121c89a6bad07c5d1d278acea0718abeac252b29b",
+      "review/picture-side-views/original-and-world.jpg": "7652b3c36d923fc27ecabba75265abee0e87b945d54775aeb70b4b04f9a58a42",
+      "review/picture-side-views/parasol-side-views.jpg": "be49d5d89a5d808f1877c24a3ffcd5ef2fa7b4e0034a5436909e6d0118d2c3ea",
+      "review/picture-side-views/phone-check.jpg": "c8460650bc2f7ba641441998a06ec790cb7eb716e2eec986e898afee1724fc05",
+      "review/picture-side-views/more-side-views.jpg": "e717a9c1e16d677ebc25a2e9a608ed41c39c03ecd9928291663882850250e0b2",
+      "review/picture-side-views/parasol-walk.mp4": "0f828671e6254c07534d8b95d60a6efe0ec5125ba22f1192db1b2e4bdb53c2ec",
+      "review/picture-side-views/photo-walk.mp4": "d40ade7d0639103dbb3efaeeb300f3dece104cad052a65c73a10d4dd302216bb",
+      "review/picture-side-views/garment-profile.json": "8ded3fa14c8cbe4566c17cf8c583c81156373e121d1e692cc3ab1333aa1c68ac",
+      "review/picture-side-views/measurements.json": "6826d83dd807853624ccfb80563b6dfc5275663fb2cbe0f74b3c5686a8451083",
+      "review/picture-side-views/cost.json": "4cde7048b3a56e48fc234f9922bf516b6039e85f2e789c2635949d9679fd2e3d"
+    },
+    "desktopCreator": {
+      "engine": "Google Chrome",
+      "worlds": {
+        "parasol": {
+          "title": "Woman with a Parasol - Madame Monet and Her Son",
+          "input": "Public title search, National Gallery of Art result",
+          "openingCropPixels": [
+            658,
+            815
+          ],
+          "openingMeanRGBDifferenceFromSource_0_255": 6.04382,
+          "openingMeanRGBDifferenceFromLocallyReviewedBuild_0_255": 0.0,
+          "movement": {
+            "opening": {
+              "cameraPositionMetres": [
+                0,
+                1.6,
+                0
+              ],
+              "yawDegrees": 0
+            },
+            "approach": {
+              "cameraPositionMetres": [
+                2.6552,
+                1.6,
+                -3.3747
+              ],
+              "yawDegrees": 31.57
+            },
+            "side": {
+              "cameraPositionMetres": [
+                3.51,
+                1.6,
+                -6.1196
+              ],
+              "yawDegrees": 70.87
+            },
+            "around": {
+              "cameraPositionMetres": [
+                3.51,
+                1.6,
+                -9.0442
+              ],
+              "yawDegrees": 119.187
+            }
+          },
+          "sideJump": {
+            "rise": 0.6,
+            "landed": true
+          }
+        },
+        "photo": {
+          "title": "apollo",
+          "input": "Local file selection, NASA AS11-40-5903",
+          "openingCropPixels": [
+            835,
+            815
+          ],
+          "openingMeanRGBDifferenceFromSource_0_255": 6.75363,
+          "openingMeanRGBDifferenceFromLocallyReviewedBuild_0_255": 0.0,
+          "movement": {
+            "opening": {
+              "cameraPositionMetres": [
+                0,
+                1.6,
+                0
+              ],
+              "yawDegrees": 0
+            },
+            "approach": {
+              "cameraPositionMetres": [
+                1.8001,
+                1.6,
+                -1.485
+              ],
+              "yawDegrees": 29.705
+            },
+            "side": {
+              "cameraPositionMetres": [
+                2.835,
+                1.6,
+                -3.5551
+              ],
+              "yawDegrees": 71.07
+            },
+            "around": {
+              "cameraPositionMetres": [
+                2.835,
+                1.6,
+                -6.21
+              ],
+              "yawDegrees": 121.827
+            }
+          },
+          "sideJump": {
+            "rise": 0.6,
+            "landed": true
+          }
+        },
+        "portrait": {
+          "title": "Mona Lisa",
+          "input": "Public title search for La Joconde",
+          "openingCropPixels": [
+            547,
+            815
+          ],
+          "openingMeanRGBDifferenceFromSource_0_255": 7.86666,
+          "openingMeanRGBDifferenceFromLocallyReviewedBuild_0_255": 0.0,
+          "movement": {
+            "opening": {
+              "cameraPositionMetres": [
+                0,
+                1.6,
+                0
+              ],
+              "yawDegrees": 0
+            },
+            "approach": {
+              "cameraPositionMetres": [
+                1.7998,
+                1.6,
+                -1.485
+              ],
+              "yawDegrees": 29.825
+            },
+            "side": {
+              "cameraPositionMetres": [
+                2.835,
+                1.6,
+                -3.5548
+              ],
+              "yawDegrees": 71.876
+            },
+            "around": {
+              "cameraPositionMetres": [
+                2.835,
+                1.6,
+                -6.2097
+              ],
+              "yawDegrees": 122.757
+            }
+          },
+          "sideJump": {
+            "rise": 0.6,
+            "landed": true
+          }
+        }
+      },
+      "nonReadRequests": 0,
+      "browserErrors": []
+    },
+    "phoneCreator": {
+      "device": "iPhone 13 emulation on macOS",
+      "physicalDeviceTested": false,
+      "modelChecks": {
+        "webkit": {
+          "subject": "subject: 1 salient part confirmed by depth, 16% of the picture",
+          "depth": "model",
+          "routes": 2
+        },
+        "chrome": {
+          "subject": "subject: 1 salient part confirmed by depth, 15% of the picture",
+          "depth": "model",
+          "routes": 2
+        }
+      },
+      "chromiumTouch": {
+        "inputs": "Touch joystick, drag to turn, tap Jump",
+        "cameraBefore": [
+          0,
+          1.6,
+          0
+        ],
+        "cameraBesideFigure": [
+          8.6395,
+          1.6,
+          -9.0896
+        ],
+        "yawDegrees": 70.995,
+        "jumpApexMetres": 0.6,
+        "landed": true,
+        "writeRequests": 0
+      },
+      "webkit": {
+        "result": "passed",
+        "steps": [
+          {
+            "step": "build_named",
+            "status": "passed",
+            "title": "Woman with a Parasol - Madame Monet and Her Son",
+            "seconds": 13.7
+          },
+          {
+            "step": "compare",
+            "status": "passed",
+            "seconds": 1.2
+          },
+          {
+            "step": "walk",
+            "status": "passed",
+            "strafe_dx_px": -68.0,
+            "idle_dx_px": 0.0,
+            "forward_change": 8.32,
+            "idle_change": 0.0,
+            "seconds": 6.8
+          },
+          {
+            "step": "jump",
+            "status": "passed",
+            "airborne_s": 0.53,
+            "rise_px": 29.1,
+            "landed_diff": 0.0,
+            "frames": 34,
+            "seconds": 2.9
+          },
+          {
+            "step": "library_reload",
+            "status": "passed",
+            "seconds": 17.0
+          },
+          {
+            "step": "upload",
+            "status": "passed",
+            "title": "<upload>",
+            "seconds": 7.3
+          },
+          {
+            "step": "upload_reload",
+            "status": "passed",
+            "seconds": 13.2
+          },
+          {
+            "step": "privacy",
+            "status": "passed",
+            "requests_observed": 85,
+            "write_requests": 0,
+            "seconds": 0.0
+          }
+        ],
+        "browserErrors": []
+      }
+    },
+    "galleryControllers": {
+      "keyboard": "Real keyboard events with reproducible browser animation frames. Height measured above ground using actual viewer position.",
+      "touch": "Chrome iPhone touch emulation, true touch tap on the public jump button; scene-only images sampled before, while airborne and after landing.",
+      "worlds": {
+        "paris": {
+          "walkedMetres": 0.5184,
+          "jumpApexMetres": 0.5992,
+          "airborneWhileWalkingMetres": 0.5539,
+          "phoneAirborneSceneChange_0_255": 23.709,
+          "phonePostLandingSceneChange_0_255": 0.0,
+          "status": "passed"
+        },
+        "bedroom": {
+          "walkedMetres": 0.5184,
+          "jumpApexMetres": 0.5992,
+          "airborneWhileWalkingMetres": 0.5539,
+          "phoneAirborneSceneChange_0_255": 31.487,
+          "phonePostLandingSceneChange_0_255": 0.0,
+          "status": "passed"
+        },
+        "vermeer": {
+          "walkedMetres": 0.5184,
+          "jumpApexMetres": 0.5992,
+          "airborneWhileWalkingMetres": 0.5539,
+          "phoneAirborneSceneChange_0_255": 35.478,
+          "phonePostLandingSceneChange_0_255": 0.0,
+          "status": "passed"
+        },
+        "hiroshige": {
+          "walkedMetres": 0.2592,
+          "jumpApexMetres": 0.5992,
+          "airborneWhileWalkingMetres": 0.5539,
+          "phoneAirborneSceneChange_0_255": 19.41,
+          "phonePostLandingSceneChange_0_255": 0.0,
+          "status": "passed"
+        },
+        "giverny": {
+          "walkedMetres": 0.5184,
+          "jumpApexMetres": 0.5992,
+          "airborneWhileWalkingMetres": 0.5549,
+          "phoneAirborneSceneChange_0_255": 28.879,
+          "phonePostLandingSceneChange_0_255": 0.0,
+          "status": "passed"
+        },
+        "moonwatchers": {
+          "walkedMetres": 0.5184,
+          "jumpApexMetres": 0.5992,
+          "airborneWhileWalkingMetres": 0.542,
+          "phoneAirborneSceneChange_0_255": 19.27,
+          "phonePostLandingSceneChange_0_255": 0.0,
+          "status": "passed"
+        },
+        "grande-jatte": {
+          "walkedMetres": 0.5184,
+          "jumpApexMetres": 0.5992,
+          "airborneWhileWalkingMetres": 0.5539,
+          "phoneAirborneSceneChange_0_255": 24.812,
+          "phonePostLandingSceneChange_0_255": 0.0,
+          "status": "passed"
+        },
+        "wheat-cypresses": {
+          "walkedMetres": 0.5184,
+          "jumpApexMetres": 0.5992,
+          "airborneWhileWalkingMetres": 0.5539,
+          "phoneAirborneSceneChange_0_255": 12.14,
+          "phonePostLandingSceneChange_0_255": 0.0,
+          "status": "passed"
+        },
+        "trouville": {
+          "walkedMetres": 0.5184,
+          "jumpApexMetres": 0.5992,
+          "airborneWhileWalkingMetres": 0.5539,
+          "phoneAirborneSceneChange_0_255": 11.483,
+          "phonePostLandingSceneChange_0_255": 0.0,
+          "status": "passed"
+        },
+        "oxbow": {
+          "walkedMetres": 0.5184,
+          "jumpApexMetres": 0.5992,
+          "airborneWhileWalkingMetres": 0.5539,
+          "phoneAirborneSceneChange_0_255": 5.149,
+          "phonePostLandingSceneChange_0_255": 0.0,
+          "status": "passed"
+        },
+        "landers-peak": {
+          "walkedMetres": 0.5184,
+          "jumpApexMetres": 0.5992,
+          "airborneWhileWalkingMetres": 0.5589,
+          "phoneAirborneSceneChange_0_255": 3.349,
+          "phonePostLandingSceneChange_0_255": 0.0,
+          "status": "passed"
+        },
+        "andes": {
+          "walkedMetres": 0.5184,
+          "jumpApexMetres": 0.5992,
+          "airborneWhileWalkingMetres": 0.5539,
+          "phoneAirborneSceneChange_0_255": 6.978,
+          "phonePostLandingSceneChange_0_255": 0.0,
+          "status": "passed"
+        },
+        "snap-the-whip": {
+          "walkedMetres": 0.5184,
+          "jumpApexMetres": 0.5992,
+          "airborneWhileWalkingMetres": 0.5539,
+          "phoneAirborneSceneChange_0_255": 13.079,
+          "phonePostLandingSceneChange_0_255": 0.0,
+          "status": "passed"
+        },
+        "dance-class": {
+          "walkedMetres": 0.5184,
+          "jumpApexMetres": 0.5992,
+          "airborneWhileWalkingMetres": 0.5539,
+          "phoneAirborneSceneChange_0_255": 25.585,
+          "phonePostLandingSceneChange_0_255": 0.0,
+          "status": "passed"
+        },
+        "winter-boulevard": {
+          "walkedMetres": 0.3888,
+          "jumpApexMetres": 0.5992,
+          "airborneWhileWalkingMetres": 0.5539,
+          "phoneAirborneSceneChange_0_255": 10.369,
+          "phonePostLandingSceneChange_0_255": 0.0,
+          "status": "passed"
+        },
+        "campo-angelo": {
+          "walkedMetres": 0.5184,
+          "jumpApexMetres": 0.5992,
+          "airborneWhileWalkingMetres": 0.5539,
+          "phoneAirborneSceneChange_0_255": 5.121,
+          "phonePostLandingSceneChange_0_255": 0.0,
+          "status": "passed"
+        },
+        "salisbury": {
+          "walkedMetres": 0.5184,
+          "jumpApexMetres": 0.5992,
+          "airborneWhileWalkingMetres": 0.5539,
+          "phoneAirborneSceneChange_0_255": 14.653,
+          "phonePostLandingSceneChange_0_255": 0.0,
+          "status": "passed"
+        },
+        "lion-repast": {
+          "walkedMetres": 0.5184,
+          "jumpApexMetres": 0.5992,
+          "airborneWhileWalkingMetres": 0.5539,
+          "phoneAirborneSceneChange_0_255": 17.773,
+          "phonePostLandingSceneChange_0_255": 0.0,
+          "status": "passed"
+        },
+        "sainte-victoire": {
+          "walkedMetres": 0.5184,
+          "jumpApexMetres": 0.5992,
+          "airborneWhileWalkingMetres": 0.5666,
+          "phoneAirborneSceneChange_0_255": 12.347,
+          "phonePostLandingSceneChange_0_255": 0.0,
+          "status": "passed"
+        },
+        "dutch-arbor": {
+          "walkedMetres": 0.5184,
+          "jumpApexMetres": 0.5992,
+          "airborneWhileWalkingMetres": 0.5539,
+          "phoneAirborneSceneChange_0_255": 18.851,
+          "phonePostLandingSceneChange_0_255": 0.0,
+          "status": "passed"
+        },
+        "calves": {
+          "walkedMetres": 0.5184,
+          "jumpApexMetres": 0.5992,
+          "airborneWhileWalkingMetres": 0.554,
+          "phoneAirborneSceneChange_0_255": 11.461,
+          "phonePostLandingSceneChange_0_255": 0.0,
+          "status": "passed"
+        },
+        "seashore": {
+          "walkedMetres": 0.5184,
+          "jumpApexMetres": 0.5992,
+          "airborneWhileWalkingMetres": 0.5539,
+          "phoneAirborneSceneChange_0_255": 25.102,
+          "phonePostLandingSceneChange_0_255": 0.0,
+          "status": "passed"
+        },
+        "knitting": {
+          "walkedMetres": 0.5184,
+          "jumpApexMetres": 0.5992,
+          "airborneWhileWalkingMetres": 0.5539,
+          "phoneAirborneSceneChange_0_255": 29.379,
+          "phonePostLandingSceneChange_0_255": 0.0,
+          "status": "passed"
+        },
+        "childs-bath": {
+          "walkedMetres": 0.5184,
+          "jumpApexMetres": 0.5992,
+          "airborneWhileWalkingMetres": 0.5539,
+          "phoneAirborneSceneChange_0_255": 45.979,
+          "phonePostLandingSceneChange_0_255": 0.0,
+          "status": "passed"
+        },
+        "villeneuve-bridge": {
+          "walkedMetres": 0.5184,
+          "jumpApexMetres": 0.5992,
+          "airborneWhileWalkingMetres": 0.5539,
+          "phoneAirborneSceneChange_0_255": 12.073,
+          "phonePostLandingSceneChange_0_255": 0.0,
+          "status": "passed"
+        },
+        "harvesters": {
+          "walkedMetres": 0.5184,
+          "jumpApexMetres": 0.5992,
+          "airborneWhileWalkingMetres": 0.5977,
+          "phoneAirborneSceneChange_0_255": 24.342,
+          "phonePostLandingSceneChange_0_255": 0.0,
+          "status": "passed"
+        },
+        "toledo": {
+          "walkedMetres": 0.5184,
+          "jumpApexMetres": 0.5992,
+          "airborneWhileWalkingMetres": 0.5539,
+          "phoneAirborneSceneChange_0_255": 2.683,
+          "phonePostLandingSceneChange_0_255": 0.0,
+          "status": "passed"
+        },
+        "delaware-crossing": {
+          "walkedMetres": 0.5184,
+          "jumpApexMetres": 0.5992,
+          "airborneWhileWalkingMetres": 0.5539,
+          "phoneAirborneSceneChange_0_255": 15.907,
+          "phonePostLandingSceneChange_0_255": 0.0,
+          "status": "passed"
+        },
+        "socrates": {
+          "walkedMetres": 0.5184,
+          "jumpApexMetres": 0.5992,
+          "airborneWhileWalkingMetres": 0.5539,
+          "phoneAirborneSceneChange_0_255": 15.844,
+          "phonePostLandingSceneChange_0_255": 0.0,
+          "status": "passed"
+        },
+        "madame-x": {
+          "walkedMetres": 0.5184,
+          "jumpApexMetres": 0.5992,
+          "airborneWhileWalkingMetres": 0.5539,
+          "phoneAirborneSceneChange_0_255": 35.782,
+          "phonePostLandingSceneChange_0_255": 0.0,
+          "status": "passed"
+        },
+        "card-players": {
+          "walkedMetres": 0.5184,
+          "jumpApexMetres": 0.5992,
+          "airborneWhileWalkingMetres": 0.5539,
+          "phoneAirborneSceneChange_0_255": 38.859,
+          "phonePostLandingSceneChange_0_255": 0.0,
+          "status": "passed"
+        },
+        "horse-fair": {
+          "walkedMetres": 0.5184,
+          "jumpApexMetres": 0.5992,
+          "airborneWhileWalkingMetres": 0.5539,
+          "phoneAirborneSceneChange_0_255": 16.39,
+          "phonePostLandingSceneChange_0_255": 0.0,
+          "status": "passed"
+        },
+        "circus-sideshow": {
+          "walkedMetres": 0.5184,
+          "jumpApexMetres": 0.5992,
+          "airborneWhileWalkingMetres": 0.5539,
+          "phoneAirborneSceneChange_0_255": 25.793,
+          "phonePostLandingSceneChange_0_255": 0.0,
+          "status": "passed"
+        },
+        "oude-kerk": {
+          "walkedMetres": 0.5184,
+          "jumpApexMetres": 0.5992,
+          "airborneWhileWalkingMetres": 0.5539,
+          "phoneAirborneSceneChange_0_255": 15.614,
+          "phonePostLandingSceneChange_0_255": 0.0,
+          "status": "passed"
+        },
+        "island-dead": {
+          "walkedMetres": 0.5184,
+          "jumpApexMetres": 0.5992,
+          "airborneWhileWalkingMetres": 0.5539,
+          "phoneAirborneSceneChange_0_255": 3.289,
+          "phonePostLandingSceneChange_0_255": 0.0,
+          "status": "passed"
+        },
+        "basket-apples": {
+          "walkedMetres": 0.5184,
+          "jumpApexMetres": 0.5992,
+          "airborneWhileWalkingMetres": 0.5539,
+          "phoneAirborneSceneChange_0_255": 28.203,
+          "phonePostLandingSceneChange_0_255": 0.0,
+          "status": "passed"
+        },
+        "song-lark": {
+          "walkedMetres": 0.5184,
+          "jumpApexMetres": 0.5992,
+          "airborneWhileWalkingMetres": 0.5539,
+          "phoneAirborneSceneChange_0_255": 14.218,
+          "phonePostLandingSceneChange_0_255": 0.0,
+          "status": "passed"
+        },
+        "eight-bridges": {
+          "walkedMetres": 0.5184,
+          "jumpApexMetres": 0.5992,
+          "airborneWhileWalkingMetres": 0.5539,
+          "phoneAirborneSceneChange_0_255": 41.297,
+          "phonePostLandingSceneChange_0_255": 0.0,
+          "status": "passed"
+        },
+        "gulf-stream": {
+          "walkedMetres": 0.5184,
+          "jumpApexMetres": 0.5992,
+          "airborneWhileWalkingMetres": 0.5539,
+          "phoneAirborneSceneChange_0_255": 11.26,
+          "phonePostLandingSceneChange_0_255": 0.0,
+          "status": "passed"
+        },
+        "improvisation-30": {
+          "walkedMetres": 0.5184,
+          "jumpApexMetres": 0.5992,
+          "airborneWhileWalkingMetres": 0.5529,
+          "phoneAirborneSceneChange_0_255": 21.886,
+          "phonePostLandingSceneChange_0_255": 0.0,
+          "status": "passed"
+        },
+        "moulin-rouge": {
+          "walkedMetres": 0.3456,
+          "jumpApexMetres": 0.5992,
+          "airborneWhileWalkingMetres": 0.5539,
+          "phoneAirborneSceneChange_0_255": 23.437,
+          "phonePostLandingSceneChange_0_255": 0.0,
+          "status": "passed"
+        },
+        "flowering-orchard": {
+          "walkedMetres": 0.5184,
+          "jumpApexMetres": 0.5992,
+          "airborneWhileWalkingMetres": 0.5539,
+          "phoneAirborneSceneChange_0_255": 32.274,
+          "phonePostLandingSceneChange_0_255": 0.0,
+          "status": "passed"
+        },
+        "vanitas": {
+          "walkedMetres": 0.5184,
+          "jumpApexMetres": 0.5992,
+          "airborneWhileWalkingMetres": 0.5539,
+          "phoneAirborneSceneChange_0_255": 20.27,
+          "phonePostLandingSceneChange_0_255": 0.0,
+          "status": "passed"
+        },
+        "prayer-mosque": {
+          "walkedMetres": 0.5184,
+          "jumpApexMetres": 0.5992,
+          "airborneWhileWalkingMetres": 0.5539,
+          "phoneAirborneSceneChange_0_255": 25.852,
+          "phonePostLandingSceneChange_0_255": 0.0,
+          "status": "passed"
+        },
+        "govardhan": {
+          "walkedMetres": 0.5184,
+          "jumpApexMetres": 0.5992,
+          "airborneWhileWalkingMetres": 0.5539,
+          "phoneAirborneSceneChange_0_255": 24.539,
+          "phonePostLandingSceneChange_0_255": 0.0,
+          "status": "passed"
+        }
+      },
+      "browserErrors": []
+    }
   }
 }
