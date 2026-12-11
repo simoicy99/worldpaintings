@@ -1,0 +1,78 @@
+{
+  "scene": "dance-class",
+  "opening": {
+    "position": [
+      0,
+      1.62,
+      0
+    ],
+    "yaw": 0,
+    "pitch": -11,
+    "fov": 54,
+    "aspect": 0.9187878787878788
+  },
+  "geometry_count": 63,
+  "drawable_count": 464,
+  "instanced_objects": 0,
+  "materials": 117,
+  "invalid": [],
+  "walkable_0_5m_samples_within_8m": 295,
+  "sampled_ground_range": [
+    0,
+    1.38
+  ],
+  "start_walkable": true,
+  "anchors": [
+    {
+      "id": "mirror",
+      "world": [
+        -0.7361260852680898,
+        2.888459574372915,
+        -6.114181753989015
+      ],
+      "in_scene": true,
+      "parent": "mirror:top-rail"
+    },
+    {
+      "id": "music",
+      "world": [
+        -0.5361574682217323,
+        1.1563066987883095,
+        -2.189497153650609
+      ],
+      "in_scene": true,
+      "parent": "music-stand:score"
+    },
+    {
+      "id": "desk",
+      "world": [
+        -0.5578797135457243,
+        3.469446951953614e-18,
+        -2.1933346804762706
+      ],
+      "in_scene": true,
+      "parent": "music-stand:foot"
+    },
+    {
+      "id": "red-bow",
+      "world": [
+        -0.22794783915393493,
+        1.5045390335020379,
+        -2.19
+      ],
+      "in_scene": true,
+      "parent": "dancer:red-bow"
+    },
+    {
+      "id": "master",
+      "world": [
+        1.4530941498160783,
+        1.538660510648339,
+        -3.9199999999999995
+      ],
+      "in_scene": true,
+      "parent": "master"
+    }
+  ],
+  "checked_at": "2026-12-11T04:46:25.572459+00:00"
+}

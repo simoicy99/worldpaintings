@@ -1,0 +1,205 @@
+{
+  "worlds": [
+    {
+      "id": "dance-class",
+      "revision": "d1792ea243b390e3506095a5d1993adf4016639e",
+      "status": "passed",
+      "sky_mode": "interior",
+      "issues": [],
+      "plan": {
+        "left": "Continue the wall near pianist and music stand, practice bench and paneled door, warm boards.",
+        "right": "Side windows giving cool light, wall barres and resting dancer or two toward rear.",
+        "back": "Entrance, bench and practice barre, continued polished floor, subtle studio daylight, no duplicate central teacher.",
+        "front": "Paris rehearsal room. High green walls, back mirror, foreground dancer and music stand at left, ballet master with cane right.",
+        "up": "Close the view overhead as recorded for sky_mode 'interior' in the capture plan."
+      },
+      "hero_features": [
+        {
+          "feature": "Red-bowed dancer and reading stand",
+          "source_basis": "The large white skirt and red ribbon overlap a greenish open score in the low left of the painting.",
+          "implementation": "The music stand projects in front of the figure, with the floor visible behind its legs as the camera moves.",
+          "passed": true
+        },
+        {
+          "feature": "Instructor and clustered pupils",
+          "source_basis": "The pale-suited teacher holds a long dark cane in the right-hand group.",
+          "implementation": "The teacher and standing pupils separate along the walk to the mirror and regroup when seen from the raised seating.",
+          "passed": true
+        },
+        {
+          "feature": "Practice room and mirror",
+          "source_basis": "A tall dark mirror, green walls and oblique lines in the parquet establish the rehearsal room.",
+          "implementation": "A solid mirror frame, glazed windows, barre, benches and steps define a complete room to explore.",
+          "passed": true
+        }
+      ],
+      "captures": [
+        {
+          "view": "front",
+          "file": "capture/dir-front.jpg",
+          "position": [
+            0,
+            1.62,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -11,
+          "viewport": [
+            1011,
+            1100
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The red ribbon, nearest tutu, slanted sheet music, mirror and upright teacher keep their places. Warm wood anchors the lower part of the frame against the green-grey wall."
+        },
+        {
+          "view": "left",
+          "file": "capture/dir-left.jpg",
+          "position": [
+            0,
+            1.62,
+            0
+          ],
+          "yaw": 90,
+          "pitch": -11,
+          "viewport": [
+            1011,
+            1100
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "A long low bench, folded cloth and two small framed posters sit along the green wall. The plank joints run past the bench."
+        },
+        {
+          "view": "right",
+          "file": "capture/dir-right.jpg",
+          "position": [
+            0,
+            1.62,
+            0
+          ],
+          "yaw": -90,
+          "pitch": -11,
+          "viewport": [
+            1011,
+            1100
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Tall bright windows, a handrail and a dancer at the barre cast a lattice of shadows across the planks."
+        },
+        {
+          "view": "back",
+          "file": "capture/dir-back.jpg",
+          "position": [
+            0,
+            1.62,
+            0
+          ],
+          "yaw": 180,
+          "pitch": -11,
+          "viewport": [
+            1011,
+            1100
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "A resting dancer sits bent forward at a separate bench against the rear wall. The floor continues to the doorway."
+        },
+        {
+          "view": "up",
+          "file": "capture/dir-up.jpg",
+          "position": [
+            0,
+            1.62,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 62,
+          "viewport": [
+            1011,
+            1100
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The pale green-grey ceiling has a broad sweep of paint. Its trim and hanging globe lamps are easier to see from the raised tribune."
+        }
+      ],
+      "routes": [
+        {
+          "purpose": "Close detail: pass the red-bow dancer's tutu on her right, cross in front of the master's cane, stop among the pupils under the mirror.",
+          "input": "Real input from dance-class.json: R reset, then walk to (0.8, -1.6) by W holds and Q/E turns; walk to (0.8, -3.4) by W holds and Q/E turns; walk to (0.15, -4.5) by W holds and Q/E turns; face (-0.25, 1.95, -6.92) by mouse drag; stop 500 ms; snapshot to-the-mirror-view; stop 300 ms",
+          "start": [
+            0,
+            1.62,
+            0
+          ],
+          "end": [
+            0.2289,
+            1.62,
+            -4.4411
+          ],
+          "file": "capture/route-1-to-the-mirror.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "At the mirror I could see the polished dark frame, the pale reflection, the blue ribbon on an upturned pupil and the arm of the adjoining dancer at different depths."
+        },
+        {
+          "purpose": "View over the subject: go right past the master to the window barre, climb the stair along the window wall, walk the top row and look back down the hall at the class.",
+          "input": "Real input from dance-class.json: R reset, then walk to (2.6, -1.4) by W holds and Q/E turns; walk to (5.56, -3.48) by W holds and Q/E turns; walk to (7.87, -7.34) by W holds and Q/E turns; walk to (5.86, -8.55) by W holds and Q/E turns; face (-0.2, 1.1, -2.28) by mouse drag; stop 500 ms; snapshot up-the-tribune-view; stop 300 ms",
+          "start": [
+            0,
+            1.62,
+            0
+          ],
+          "end": [
+            5.9467,
+            3,
+            -8.5596
+          ],
+          "file": "capture/route-2-up-the-tribune.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "I took the stairs along the wall and looked down the tribune past the lamps. The backs of the dancers, their spread skirts and the tall teacher line up beside the far window and music area."
+        }
+      ],
+      "checks": {
+        "composition": {
+          "passed": true,
+          "note": "The red ribbon, nearest tutu, slanted sheet music, mirror and upright teacher keep their places. Warm wood anchors the lower part of the frame against the green-grey wall. Measured landmarks project within 0.00034 of the museum image (worst: desk)."
+        },
+        "sky": {
+          "passed": true,
+          "note": "The pale green-grey ceiling has a broad sweep of paint. Its trim and hanging globe lamps are easier to see from the raised tribune."
+        },
+        "surroundings": {
+          "passed": true,
+          "note": "A long low bench, folded cloth and two small framed posters sit along the green wall. The plank joints run past the bench. Tall bright windows, a handrail and a dancer at the barre cast a lattice of shadows across the planks. A resting dancer sits bent forward at a separate bench against the rear wall. The floor continues to the doorway."
+        },
+        "hero_detail": {
+          "passed": true,
+          "note": "Red-bowed dancer and reading stand: The large white skirt and red ribbon overlap a greenish open score in the low left of the painting. The music stand projects in front of the figure, with the floor visible behind its legs as the camera moves. Instructor and clustered pupils: The pale-suited teacher holds a long dark cane in the right-hand group. The teacher and standing pupils separate along the walk to the mirror and regroup when seen from the raised seating. Practice room and mirror: A tall dark mirror, green walls and oblique lines in the parquet establish the rehearsal room. A solid mirror frame, glazed windows, barre, benches and steps define a complete room to explore."
+        },
+        "runtime": {
+          "passed": true,
+          "note": "Finite geometry: 63 geometries (464 drawable, 117 materials), no invalid or non-finite transforms, 295 standable samples within 8 m, start standable. route-1-to-the-mirror ended 0.10 m from its target after 4.45 m (path 4.77 m), route-2-up-the-tribune ended 0.09 m from its target after 10.42 m (path 13.22 m). Frame rate on the walks: 60 fps; 60 fps; long frames [0, 0]. No browser errors and no capture failures; 64 of 66 frames in the together window held two touch contacts (pointer ids [4, 5], touch)."
+        },
+        "mobile": {
+          "passed": true,
+          "note": "In the portrait phone view the opening dancer and music stand remain visible beneath the controls. The pad carried me toward the teacher, a drag revealed the tribune stairs, and the simultaneous gesture brought his head and pale jacket closer while changing direction. The original, comparison and Reset all returned a readable view. The recorded touches changed the view (mean grey difference from the initial shot: joystick 15.89, drag 14.52, together 19.49, reset 0.14), and 64 of 66 frames in the together window held two touch contacts (pointer ids [4, 5], touch).",
+          "file": "capture/mobile-emulated-initial.jpg",
+          "viewport": [
+            390,
+            844
+          ]
+        },
+        "lighting": {
+          "passed": true,
+          "note": "The vertical windows cast a sharply angled grid on the long floorboards. Approaching the mirror keeps warm light on the ribbon and faces, with a darker edge inside the mirror frame.",
+          "file": "capture/dir-front.jpg",
+          "moved_file": "capture/route-1-to-the-mirror.jpg"
+        }
+      }
+    }
+  ]
+}
