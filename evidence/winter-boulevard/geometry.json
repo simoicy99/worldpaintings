@@ -1,0 +1,78 @@
+{
+  "scene": "winter-boulevard",
+  "opening": {
+    "position": [
+      0,
+      1.6,
+      0
+    ],
+    "yaw": 0,
+    "pitch": -6.848996413850269,
+    "fov": 40,
+    "aspect": 1.240768094534712
+  },
+  "geometry_count": 259,
+  "drawable_count": 259,
+  "instanced_objects": 0,
+  "materials": 259,
+  "invalid": [],
+  "walkable_0_5m_samples_within_8m": 110,
+  "sampled_ground_range": [
+    -1.53,
+    0
+  ],
+  "start_walkable": true,
+  "anchors": [
+    {
+      "id": "road-axis",
+      "world": [
+        -55.6297012618276,
+        -10.773749630763998,
+        -296.27797326024114
+      ],
+      "in_scene": true,
+      "parent": "boulevard-roadway"
+    },
+    {
+      "id": "roof",
+      "world": [
+        21.446932513187686,
+        18.99730857694528,
+        -81.65187650179442
+      ],
+      "in_scene": true,
+      "parent": "right-row"
+    },
+    {
+      "id": "coach",
+      "world": [
+        2.440747068779097,
+        -7.893584425511763,
+        -24.693219902679775
+      ],
+      "in_scene": true,
+      "parent": "near-coach"
+    },
+    {
+      "id": "tree",
+      "world": [
+        -10.336364709222098,
+        -1.931244371321149,
+        -29.004803342525364
+      ],
+      "in_scene": true,
+      "parent": "plane-trees"
+    },
+    {
+      "id": "awning",
+      "world": [
+        18.730624615030813,
+        -8.69064370189069,
+        -60.32562067417902
+      ],
+      "in_scene": true,
+      "parent": "cafe-verandah"
+    }
+  ],
+  "checked_at": "2026-12-11T05:29:55.140438+00:00"
+}

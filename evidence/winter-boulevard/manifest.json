@@ -1,0 +1,223 @@
+{
+  "worlds": [
+    {
+      "id": "winter-boulevard",
+      "revision": "588a723ef6eba093fc84290ee820394e35c27882",
+      "status": "passed",
+      "sky_mode": "outdoor",
+      "issues": [],
+      "plan": {
+        "left": "Along hotel-side windows and balconies to adjacent mansard roofs; street extends below to the right.",
+        "right": "Along the near row of warm-grey Parisian façades in the other direction, street below on left.",
+        "back": "View toward hotel interior with French doors, a timber stair to a lower landing and dim mantel, same eye height as the balcony.",
+        "front": "View high above a late winter Paris boulevard, carriage lanes and trees below, right façade receding left.",
+        "up": "Close the view overhead as recorded for sky_mode 'outdoor' in the capture plan."
+      },
+      "hero_features": [
+        {
+          "feature": "Traffic and receding boulevard",
+          "source_basis": "Carriages and pedestrians shrink toward the vanishing point between the winter trees.",
+          "implementation": "The near coaches, groups and lamps separate from the distant street on the walk along the balcony.",
+          "passed": true
+        },
+        {
+          "feature": "Mansard roofs and café",
+          "source_basis": "Repeated windows, blue roofs and the lower café awning give the boulevard its long perspective.",
+          "implementation": "A row of corner buildings continues around the view; its café, windows, chimneys and upper rail can be seen separately.",
+          "passed": true
+        },
+        {
+          "feature": "Hotel balcony",
+          "source_basis": "The original viewpoint looks down over the street from an upper floor.",
+          "implementation": "A walkable iron balcony, second window and furnished salon connect two genuine views onto the same road.",
+          "passed": true
+        }
+      ],
+      "captures": [
+        {
+          "view": "front",
+          "file": "capture/dir-front.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -6.849,
+          "viewport": [
+            1100,
+            887
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The traffic converges toward the left of centre. Bare trees, lamps, carriages and the diagonal row of blue-grey roofs match the original street view."
+        },
+        {
+          "view": "left",
+          "file": "capture/dir-left.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 90,
+          "pitch": -6.849,
+          "viewport": [
+            1100,
+            887
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The hotel wall and a scrolled iron railing enclose a narrow balcony. Potted plants stand against the wall and the street continues below."
+        },
+        {
+          "view": "right",
+          "file": "capture/dir-right.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": -90,
+          "pitch": -6.849,
+          "viewport": [
+            1100,
+            887
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The balcony extends past the next row of windows. Its railing casts a long diagonal shadow on the stone."
+        },
+        {
+          "view": "back",
+          "file": "capture/dir-back.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 180,
+          "pitch": -6.849,
+          "viewport": [
+            1100,
+            887
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "An open, blue-walled salon contains a lit fireplace, framed mirror, red seat and rug."
+        },
+        {
+          "view": "up",
+          "file": "capture/dir-up.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 62,
+          "viewport": [
+            1100,
+            887
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Cold, pale sky meets the crisp underside of the hotel cornice."
+        },
+        {
+          "view": "zenith",
+          "file": "capture/dir-zenith.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 84,
+          "viewport": [
+            1100,
+            887
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Directly overhead, the textured soffit fills most of the view. A strip of open sky remains at its edge."
+        }
+      ],
+      "routes": [
+        {
+          "purpose": "Walk right along the iron balcony past the two shuttered windows and step out onto the round corner lookout, to its front rail. From here the right side of the boulevard is seen 9 m further right than in the painting: look up the right pavement to where the modelled corner block, with its shop fronts, recessed windows and balconies, meets the painted façade row at the café verandah, with the kiosk and the plane trees standing clear of the wall and the refuge lamp and pavement below.",
+          "input": "Real input from winter-boulevard.json: R reset, then walk to (4, 0) by W holds and Q/E turns; walk to (7.9, 0) by W holds and Q/E turns; walk to (8.7, -1.3) by W holds and Q/E turns; walk to (9.1, -2.3) by W holds and Q/E turns; face (20, -5.5, -40) by mouse drag; stop 500 ms; snapshot route-1-view; stop 300 ms",
+          "start": [
+            0,
+            1.6,
+            0
+          ],
+          "end": [
+            9.1838,
+            1.6,
+            -2.2126
+          ],
+          "file": "capture/route-1.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "I walked around the corner overlooking the café. A bright street lamp and the nearest bare branches moved in front of the horse traffic and separate stone façades below."
+        },
+        {
+          "purpose": "Turn round, go in through the open French doors, cross the salon past the table to the gallery beside the mantel, and go down the timber stair to the landing 1.53 m below. From there look back out through the landing casement: the lamp standard, the nearest carriage and the left plane tree framed by the window, from 3.5 m left of and 1.5 m below the painter's eye.",
+          "input": "Real input from winter-boulevard.json: R reset, then walk to (0, 1.95) by W holds and Q/E turns; walk to (-0.6, 4.2) by W holds and Q/E turns; walk to (-1.55, 5.65) by W holds and Q/E turns; walk to (-3.5, 5.7) by W holds and Q/E turns; walk to (-3.5, 2.1) by W holds and Q/E turns; face (-3.5, -5.2, -27) by mouse drag; stop 500 ms; snapshot route-2-view; stop 300 ms",
+          "start": [
+            0,
+            1.6,
+            0
+          ],
+          "end": [
+            -3.549,
+            0.07,
+            2.1795
+          ],
+          "file": "capture/route-2.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "I walked back through the salon to the other opening. The window jambs and the shorter iron rail frame the passing carriages and pedestrians from a second position."
+        }
+      ],
+      "checks": {
+        "composition": {
+          "passed": true,
+          "note": "The traffic converges toward the left of centre. Bare trees, lamps, carriages and the diagonal row of blue-grey roofs match the original street view. Measured landmarks project within 0.00005 of the museum image (worst: awning)."
+        },
+        "sky": {
+          "passed": true,
+          "note": "Cold, pale sky meets the crisp underside of the hotel cornice. Directly overhead, the textured soffit fills most of the view. A strip of open sky remains at its edge."
+        },
+        "surroundings": {
+          "passed": true,
+          "note": "The hotel wall and a scrolled iron railing enclose a narrow balcony. Potted plants stand against the wall and the street continues below. The balcony extends past the next row of windows. Its railing casts a long diagonal shadow on the stone. An open, blue-walled salon contains a lit fireplace, framed mirror, red seat and rug."
+        },
+        "hero_detail": {
+          "passed": true,
+          "note": "Traffic and receding boulevard: Carriages and pedestrians shrink toward the vanishing point between the winter trees. The near coaches, groups and lamps separate from the distant street on the walk along the balcony. Mansard roofs and café: Repeated windows, blue roofs and the lower café awning give the boulevard its long perspective. A row of corner buildings continues around the view; its café, windows, chimneys and upper rail can be seen separately. Hotel balcony: The original viewpoint looks down over the street from an upper floor. A walkable iron balcony, second window and furnished salon connect two genuine views onto the same road."
+        },
+        "runtime": {
+          "passed": true,
+          "note": "Finite geometry: 259 geometries (259 drawable, 259 materials), no invalid or non-finite transforms, 110 standable samples within 8 m, start standable. route-1 ended 0.12 m from its target after 9.45 m (path 10.51 m), route-2 ended 0.09 m from its target after 4.17 m (path 11.52 m). Frame rate on the walks: 60 fps; 60 fps; long frames [0, 0]. No browser errors and no capture failures; 152 of 160 frames in the together window held two touch contacts (pointer ids [4, 5], touch)."
+        },
+        "mobile": {
+          "passed": true,
+          "note": "The full street fits between the controls at reset. Walking brought the balcony rail up the screen, a drag revealed the tall modelled flank of a building, and walking while turning carried the foreground lamp past the view. Compare, original and Reset all opened cleanly. The recorded touches changed the view (mean grey difference from the initial shot: joystick 14.04, drag 34.30, together 18.03, reset 0.07), and 152 of 160 frames in the together window held two touch contacts (pointer ids [4, 5], touch).",
+          "file": "capture/mobile-emulated-initial.jpg",
+          "viewport": [
+            390,
+            844
+          ]
+        },
+        "lighting": {
+          "passed": true,
+          "note": "Cool winter haze keeps the roofs and roadway close in tone. The white lamp, dark branches and shaded side of the corner façade still read distinctly from the balcony, while the fire casts a warmer pool inside.",
+          "file": "capture/dir-front.jpg",
+          "moved_file": "capture/route-1.jpg"
+        }
+      }
+    }
+  ]
+}
