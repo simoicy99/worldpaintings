@@ -374,6 +374,13 @@ uniform float uRimR;        // radius where terrain meets the far wall
 uniform sampler2D uSur;     // registered surround: the cleaned plate inside uSurRect, generated landscape around
 uniform float uSurOn;
 uniform vec4 uSurRect;      // the museum canvas inside the surround (left, top, right, bottom; top-left uv)
+// "continuity" (AtelierSpec.continuity, off unless a world asks for it): one sky for every direction
+// off the canvas, a sloped hand-over between the front range and the side studies, and no second
+// copy of the painting's own pale range in a study
+uniform float uEnvOn;
+uniform vec3 uEnvCloud;     // sunlit cloud
+uniform vec3 uEnvShade;     // cloud in shade
+uniform vec2 uEnvClear;     // left, right study: width (from the edge next to the front view) cleared of a repeated range
 
 float tri(float x) { return 1.0 - abs(1.0 - mod(x, 2.0)); }
 
@@ -401,6 +408,24 @@ vec3 skyGrad(vec3 d, float elev) {
     c *= 0.93 + 0.14 * atFbm(vW * 1.3);
   }
   return c;
+}
+
+// Continuity sky: a function of direction only, so it has no edge, corner or pole anywhere. The
+// scene's gradient under a deck of soft cloud laid on a plane overhead (banks flatten toward the
+// horizon, as painted, and pass through the zenith without converging).
+vec3 envSky(vec3 d, float elev) {
+  vec3 c = skyBase(elev);
+  if (elev > 0.0) c = mix(uSkyH, uSkyZ, pow(clamp(elev / 1.2, 0.0, 1.0), 0.55));
+  vec2 p = d.xz / (max(d.y, 0.0) + 0.3) * 3.9;
+  vec2 warp = vec2(atFbm(vec3(p * 0.5, 2.7)), atFbm(vec3(p * 0.5, 8.3))) - 0.5;
+  vec3 q = vec3(p + warp * 1.5, 6.1);
+  float n = atFbm(q);
+  float fine = atFbm(q * 3.1 + 1.9) + 0.5 * atNoise(q * 9.7 + 4.4) - 0.75;
+  float thin = mix(1.0, 0.8, smoothstep(0.5, 1.35, elev));
+  float m = smoothstep(0.53, 0.63, n + 0.14 * fine) * smoothstep(0.015, 0.14, elev) * thin;
+  float lit = smoothstep(0.5, 0.72, n + 0.3 * fine);
+  c = mix(c, mix(uEnvShade, uEnvCloud, lit), m * 0.82);
+  return c * (0.965 + 0.04 * atNoise(d * 13.0) + 0.03 * atNoise(d * 41.0 + 2.0));
 }
 
 // plate content is sampled a little inside its edges: many originals carry a sliver of frame
@@ -448,6 +473,11 @@ const vec3 LUMA = vec3(0.3, 0.59, 0.11);
 // fixed points along the top band, skipping dark structure (a tree crown, boughs) and constant
 // across the view, so nothing streaks or blots upward from the painting.
 vec3 skyOver(sampler2D tex, vec3 d, float s, float elev, vec3 sky, bool study, out vec3 topMean) {
+  if (uEnvOn > 0.5) {
+    // continuity: the same sky over every view, so no view's own continuation shows its outline
+    topMean = vec3(1.0);
+    return sky;
+  }
   float v0 = study ? 0.06 : INSET + 0.03;
   vec3 q[5];
   float lmax = 0.0;
@@ -500,13 +530,14 @@ vec3 viewPaint(sampler2D tex, vec3 d, float elev, float heading, float pitch, ve
   // that holds only the low-frequency colour of its own top band (no copied rows) and relaxes upward
   // (a surround's top is far above the canvas; a plate's own top is the canvas edge: keep it short)
   float DT = uSurOn > 0.5 ? 0.07 : 0.032;
+  if (uEnvOn > 0.5) DT *= 1.8;
   float jt = (atFbm(d * vec3(23.0, 9.0, 23.0) + 4.2) - 0.5) * DT * 0.7;
   if (!study && v < top + DT + 0.03) {
     vec3 tm;
     vec3 over = skyOver(tex, d, max(top - v, 0.0), elev, sky, false, tm);
     vec3 band = textureLod(tex, atTex(vec2(u, top + 0.06)), lod + 7.0).rgb;
     vec3 r = clamp(band / max(tm, vec3(0.02)), vec3(0.85), vec3(1.18));
-    over *= mix(r, vec3(1.0), smoothstep(0.0, 0.3, top - v));
+    if (uEnvOn < 0.5) over *= mix(r, vec3(1.0), smoothstep(0.0, 0.3, top - v));
     float k = smoothstep(top - 0.01, top + DT, v + jt);
     if (k <= 0.0) return over;
     vec3 c0 = textureLod(tex, atTex(vec2(u, max(v, top))), lod).rgb;
@@ -521,6 +552,28 @@ vec3 viewPaint(sampler2D tex, vec3 d, float elev, float heading, float pitch, ve
   float lb = lod + 2.0 * smoothstep(low - 0.02, low + 0.1, v);
   vec3 c = textureLod(tex, atTex(vec2(u, vb)), lb).rgb;
   if (!study) return c;
+  if (uEnvOn > 0.5) {
+    // continuity: beside the front view a study may repeat the painting's own snow range. Its pale,
+    // cool paint above the study's horizon band (snow, blue rock, the sky between) gives way to the
+    // continuous sky; green and dark paint (trees, wooded foothills) and warm cloud stay as painted.
+    float cl = heading > 0.0 ? uEnvClear.y : uEnvClear.x;
+    float ue = heading > 0.0 ? u : 1.0 - u;
+    if (cl > 0.0 && abs(heading) < 2.0 && ue < cl * 1.15) {
+      vec3 k = textureLod(tex, atTex(vec2(u, vb)), lb + 1.6).rgb;
+      float key = smoothstep(0.82, 0.97, k.b / max(k.g, 1e-3)) * smoothstep(0.05, 0.12, dot(k, LUMA));
+      float jv = (atFbm(d * vec3(17.0, 29.0, 17.0) + 8.4) - 0.5) * 0.06;
+      float region = (1.0 - smoothstep(cl * 0.78, cl * 1.15, ue + jv)) * (1.0 - smoothstep(hz - 0.15, hz - 0.045, v + jv));
+      // the haze the range stood in stays as a breath of horizon light under the cleared sky
+      vec3 open = mix(sky, uSkyH, 0.35 * smoothstep(hz - 0.3, hz - 0.08, v));
+      c = mix(c, open, key * region);
+    }
+    // the study's top rows dissolve, wider and along a brushy line, into the same sky
+    if (v < top + 0.2) {
+      float j = (atFbm(d * vec3(19.0, 11.0, 19.0) + 6.6) - 0.5) * 0.1;
+      c = mix(c, sky, 1.0 - smoothstep(top, top + 0.14, v + j));
+    }
+    return c;
+  }
   // the study's top rows dissolve into the sky that continues above it
   if (v < top + 0.1) {
     float j = atNoise(d * 40.0) * 0.03;
@@ -528,6 +581,30 @@ vec3 viewPaint(sampler2D tex, vec3 d, float elev, float heading, float pitch, ve
     c = mix(c, skyOver(tex, d, 0.0, elev, sky, true, tm), 1.0 - smoothstep(top, top + 0.07, v - j));
   }
   return c;
+}
+
+// Continuity: from a little inside the front view's edge outward, its range is read with rising
+// vertical scale about the horizon, so the near mountains and woods run down to the horizon as a
+// long flank (the mirrored continuation past the edge is lower again, never a twin). Only the land
+// is read this way (envLand): where the read has risen into the view's sky, or lands on its sky's
+// cool or cloud-bright paint, the continuous sky stands instead of a compressed one.
+// open: x = risen clear above the range, y = how far the sinking has set in
+vec3 envSink(vec3 d, float elev, float fH, out vec2 open) {
+  open = vec2(0.0);
+  float az = atan(d.x, -d.z);
+  float x = smoothstep(fH - 0.1, fH + 0.5, abs(az));
+  if (x <= 0.0 || elev <= uHorizonElev) return d;
+  float e2 = min(uHorizonElev + (elev - uHorizonElev) * (1.0 + 3.2 * x), 1.5);
+  float jo = (atFbm(d * vec3(21.0, 13.0, 21.0) + 2.6) - 0.5) * 0.1;
+  open.y = smoothstep(0.0, 0.1, x);
+  open.x = open.y * smoothstep(0.38, 0.54, e2 - uHorizonElev + jo);
+  return vec3(sin(az) * cos(e2), sin(e2), -cos(az) * cos(e2));
+}
+vec3 envLand(vec3 c, vec3 sky, vec2 open) {
+  if (open.y <= 0.0) return c;
+  float l = dot(c, LUMA);
+  float key = max(smoothstep(0.82, 0.97, c.b / max(c.g, 1e-3)) * smoothstep(0.05, 0.12, l), smoothstep(0.42, 0.6, l));
+  return mix(c, sky, max(open.x, open.y * key));
 }
 
 // view i: 0 front (cleaned plate), 1 right, 2 / -2 back, -1 left
@@ -543,9 +620,15 @@ vec3 viewAt(float i, vec3 d, float elev, vec3 sky, float studyPitch) {
     if (uSurOn > 0.5) {
       // the registered surround is the front view, the canvas centred in it (same eye, same pitch)
       vec2 sz = uSurRect.zw - uSurRect.xy;
-      return viewPaint(uSur, d, elev, 0.0, uPitchRad, uTan / sz, uSurRect.y + uHorizon * sz.y, CROP_LOW * sz.y, false, sky);
+      vec2 open = vec2(0.0);
+      if (uEnvOn > 0.5) d = envSink(d, elev, atan(uTan.x / sz.x), open);
+      if (open.x >= 1.0) return sky;
+      return envLand(viewPaint(uSur, d, elev, 0.0, uPitchRad, uTan / sz, uSurRect.y + uHorizon * sz.y, CROP_LOW * sz.y, false, sky), sky, open);
     }
-    return viewPaint(uPlate, d, elev, 0.0, uPitchRad, uTan, uHorizon, CROP_LOW, false, sky);
+    vec2 open = vec2(0.0);
+    if (uEnvOn > 0.5) d = envSink(d, elev, uHalfH, open);
+    if (open.x >= 1.0) return sky;
+    return envLand(viewPaint(uPlate, d, elev, 0.0, uPitchRad, uTan, uHorizon, CROP_LOW, false, sky), sky, open);
   }
   // no study for this direction: the sky over the far ground colour
   return mix(sky, lowFar(), smoothstep(uHorizonElev + 0.02, uHorizonElev - 0.06, elev));
@@ -556,7 +639,7 @@ vec3 viewAt(float i, vec3 d, float elev, vec3 sky, float studyPitch) {
 // a little past its edges by mirroring, and handed over halfway across the gap between two
 // views with a brush-scale dissolve, so turning through a corner never crosses a hard seam.
 vec3 farOut(vec3 d, float elev, float az) {
-  vec3 sky = skyGrad(d, elev);
+  vec3 sky = uEnvOn > 0.5 ? envSky(d, elev) : skyGrad(d, elev);
   float studyPitch = uKind > 1.5 ? uPitchRad : uHorizonElev - atan((1.0 - 2.0 * uSideHz) * uTan.y * STUDY_K);
   float hS = atan(uTan.x * STUDY_K);
   float q = 1.57079632679;
@@ -586,10 +669,32 @@ vec3 farOut(vec3 d, float elev, float az) {
     gapH *= mix(1.0, 0.45, shift);
     j *= mix(1.0, 0.45, shift);
   }
+  if (uEnvOn > 0.5 && (seg == 0.0 || seg == -1.0)) {
+    // continuity: the front range does not stop on a meridian. Its hand-over to the side study leans
+    // away from the canvas as it comes down, an uneven line from just clear of the canvas at the
+    // crests to well past the front view's own edge at the foot, over the sinking flank (envSink);
+    // in the open sky above the range it widens into a broad dissolve.
+    float sgn = seg == 0.0 ? 1.0 : -1.0;
+    float h = clamp((elev - uHorizonElev) / 0.55, 0.0, 1.0);
+    float foot = fH + 0.42;
+    float crest = max(uHalfH + 0.11, fH - 0.11);
+    float a = mix(foot, crest, h);
+    a += ((atNoise(vec3(elev * 9.0, sgn * 5.0, 0.3)) - 0.5) * 0.1 + (atNoise(vec3(elev * 33.0, sgn * 9.0, 4.1)) - 0.5) * 0.035) * (1.0 - h * h);
+    mid = sgn * a;
+    gapH = 0.05 + 0.22 * smoothstep(0.5, 0.8, elev);
+    j = (atFbm(d * 14.0 + 5.0) - 0.5) * gapH * 0.9 + (atNoise(d * 61.0 + 2.0) - 0.5) * 0.012;
+  }
   float t = smoothstep(mid - 0.55 * gapH, mid + 0.55 * gapH, az + j);
   vec3 col = vec3(0.0);
   if (t < 0.999) col += viewAt(seg, d, elev, sky, studyPitch) * (1.0 - t);
   if (t > 0.001) col += viewAt(seg + 1.0, d, elev, sky, studyPitch) * t;
+  if (uEnvOn > 0.5 && uKind < 0.5) {
+    // above the canvas every view gives way to the one sky on a level, cloud-broken line, well
+    // before any view's own top edge or corner can show (the canvas itself is laid over this)
+    float e0 = uPitchRad + atan(uTan.y) + 0.035;
+    float je = (atFbm(vec3(d.x * 5.0, d.y * 3.0, d.z * 5.0) + 9.3) - 0.5) * 0.2 + (atNoise(d * 27.0 + 1.1) - 0.5) * 0.03;
+    col = mix(col, sky, smoothstep(e0, e0 + 0.2, elev + je));
+  }
   return col;
 }
 

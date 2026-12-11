@@ -898,5 +898,9 @@ export const createWorld = makeAtelier({
   bounded,
   // the sun stands high on the left: lodges and horses are lit on their left sides and throw their shade to the right
   cast: [-0.7, 0.72, 0.12],
+  // Off the canvas: one continuous summer sky (the cream cloud of the canvas, thinner overhead) in
+  // place of each view's own continuation, the front range running down to the horizon as a long flank, and the right-hand
+  // study's second Lander's Peak cleared to that sky, so the only snow summit is the painted one.
+  continuity: { cloud: '#efe9d9', shade: '#c6c1b9', clearRange: [0, 0.6] },
   build,
 });

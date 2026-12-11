@@ -55,6 +55,19 @@ export interface AtelierSpec {
   ceiling?: number;
   /** additive, interior only: half width of the room, metres (defaults to the frame width at the back wall) */
   roomHalfWidth?: number;
+  /**
+   * additive, outdoor only, off unless given: continuity of the far field outside the canvas
+   * (shaders.ts, "continuity"). One sky for every direction instead of each view's own continuation,
+   * a sloped hand-over from the front range to the side studies, and a side study's repeat of the
+   * painting's own pale range cleared to that sky. The canvas and the walk are not touched.
+   */
+  continuity?: {
+    /** sunlit and shaded cloud colours of the continuous sky */
+    cloud: string;
+    shade: string;
+    /** [left, right] study: fraction of its width, from the edge beside the front view, cleared of a repeated pale range (0: none) */
+    clearRange?: [number, number];
+  };
 }
 
 /** Hand-traced painted object made into a closed static volume. */
@@ -547,6 +560,10 @@ async function createAtelierWorld(scene: THREE.Scene, spec: AtelierSpec): Promis
       uSur: { value: surround ?? plate },
       uSurOn: { value: surround ? 1 : 0 },
       uSurRect: { value: new THREE.Vector4(...(surFit ?? [0, 0, 1, 1])) },
+      uEnvOn: { value: spec.continuity && spec.kind === 'outdoor' ? 1 : 0 },
+      uEnvCloud: { value: new THREE.Color(spec.continuity?.cloud ?? '#ffffff') },
+      uEnvShade: { value: new THREE.Color(spec.continuity?.shade ?? '#ffffff') },
+      uEnvClear: { value: new THREE.Vector2(...(spec.continuity?.clearRange ?? [0, 0])) },
     };
     const shadowRadius = Math.min(70, range + 14);
     const shell = room ? buildRoom(room, surface, envUniforms) : buildOutdoorShell(painter, R, surface, envUniforms, shadowRadius);
