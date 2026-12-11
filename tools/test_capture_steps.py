@@ -71,15 +71,20 @@ class RunStepTrace(unittest.TestCase):
 
 class SimPage:
     """Kinematic stand-in for the viewer: Q/E turn 90 deg/s, W walks 2.7 m/s toward -Z at yaw 0, a drag turns
-    0.225 deg per px (dx -> yaw, dy -> pitch). A wall may stop the walker. Time only advances in wait_for_timeout."""
+    0.225 deg per px (dx -> yaw, dy -> pitch). A wall may stop the walker. Time only advances in wait_for_timeout;
+    lag_ms is extra time every wait really takes (a host under CPU competition that polls late)."""
     viewport_size = {'width': 960, 'height': 600}
 
-    def __init__(self, pos=(0.0, 1.6, 0.0), yaw=0.0, wall_z=None):
+    def __init__(self, pos=(0.0, 1.6, 0.0), yaw=0.0, wall_z=None, lag_ms=0, gain=None, spikes=None):
         self.pos, self.yaw, self.pitch, self.wall_z = list(pos), yaw, 0.0, wall_z
         self.held, self.dragging, self.last = set(), False, None
         self.keyboard, self.mouse = self, self
         self.log = []
         self.pressed = 0
+        self.keys = []
+        self.points = []
+        self.lag_ms, self.spikes, self.waits = lag_ms, dict(spikes or {}), 0
+        self.gain = cap.DRAG_DEG_PER_PX if gain is None else gain
 
     def down(self, key=None):
         if key is None:
@@ -87,6 +92,7 @@ class SimPage:
             return
         self.held.add(key)
         self.pressed += 1
+        self.keys.append(key)
 
     def up(self, key=None):
         if key is None:
@@ -96,12 +102,16 @@ class SimPage:
 
     def move(self, x, y):
         if self.dragging and self.last is not None:
-            self.yaw = cap.wrap_deg(self.yaw + (x - self.last[0]) * cap.DRAG_DEG_PER_PX)
-            self.pitch += (y - self.last[1]) * cap.DRAG_DEG_PER_PX
+            self.yaw = cap.wrap_deg(self.yaw + (x - self.last[0]) * self.gain)
+            self.pitch += (y - self.last[1]) * self.gain
         self.last = (x, y)
+        self.points.append((x, y))
 
     def wait_for_timeout(self, ms):
         import math
+        extra = self.lag_ms + self.spikes.get(self.waits, 0)
+        self.waits += 1
+        ms += extra
         t = 0
         while t < ms:
             dt = min(16.7, ms - t)
@@ -114,7 +124,7 @@ class SimPage:
                 nx, nz = self.pos[0] - math.sin(a) * f, self.pos[2] - math.cos(a) * f
                 if self.wall_z is None or nz > self.wall_z:
                     self.pos[0], self.pos[2] = nx, nz
-        self.log.append(ms)
+        self.log.append(ms - extra)
 
 
 class AimedSteps(unittest.TestCase):
@@ -123,6 +133,8 @@ class AimedSteps(unittest.TestCase):
         r.read = lambda p: {'position': [round(v, 3) for v in p.pos], 'yaw': round(p.yaw, 3), 'pitch': round(p.pitch, 3),
                             'ground': {'canStand': True}}
         r.point_open = lambda p, x, y, sel: {'hit': True}
+        r.stage_box = lambda p: (0.0, 0.0, float(p.viewport_size['width']), float(p.viewport_size['height']))
+        r.frames = lambda p, n=3: None
         return r
 
     def go(self, page, step, limits=None):
@@ -137,7 +149,7 @@ class AimedSteps(unittest.TestCase):
         self.assertLess(((page.pos[0] - 3.0) ** 2 + (page.pos[2] + 4.0) ** 2) ** 0.5, 0.25)
         self.assertEqual(page.held, set())
         self.assertEqual(rec['trace'][0]['obstructed'], False)
-        self.assertGreater(page.pressed, 1)  # turned with Q/E and walked with W
+        self.assertGreater(page.pressed, 0)  # walked with W
 
     def test_walk_to_behind_the_walker(self):
         page = SimPage()
@@ -165,7 +177,67 @@ class AimedSteps(unittest.TestCase):
     def test_walk_is_smooth_enough(self):
         page = SimPage()
         self.go(page, {'walk_to': [0.0, -5.0]})
-        self.assertLessEqual(max(page.log), 60)  # no single blind wait longer than ~60 ms
+        # Polls stay at 25 ms; the only longer blind waits are the bounded W sub-holds near the waypoint.
+        self.assertLessEqual(max(page.log), cap.WALK_SUBHOLD_MAX_MS)
+        self.assertLessEqual(sorted(page.log)[len(page.log) // 2], 60)
+
+    def test_late_host_turns_by_drag_and_lands_on_waypoints(self):
+        # Trouville route-2 shape: a Q/E hold polled every 25 ms + 110 ms of host lag overshoots ~12 degrees per
+        # poll. Stage drags turn by pixels, so the same lag cannot spoil the aim; W sub-holds bound the overshoot.
+        page = SimPage(yaw=-159.0, lag_ms=110)
+        r = self.runner(page)
+        record = {'trace': [], 'obstructions': [], 'snapshots': []}
+        start = list(page.pos)
+        for i, wp in enumerate([[0.9, 2.6], [1.8, 5.4], [3.0, 9.0], [3.0, 13.9]]):
+            r.run_step(page, {'walk_to': wp}, {'id': 'route-2'}, i, record, {'obstruction_ratio': 0.35})
+            self.assertLessEqual(((page.pos[0] - wp[0]) ** 2 + (page.pos[2] - wp[1]) ** 2) ** 0.5, 0.2, wp)
+        self.assertNotIn('KeyQ', page.keys)
+        self.assertNotIn('KeyE', page.keys)
+        self.assertEqual(set(page.keys), {'KeyW'})
+        self.assertEqual(page.held, set())
+        self.assertFalse(page.dragging)
+        self.assertEqual(record['obstructions'], [])
+        self.assertTrue(all(0 < x < page.viewport_size['width'] and 0 < y < page.viewport_size['height']
+                            for x, y in page.points))
+        self.assertTrue(all(row['turn_drags'] >= 1 for row in record['trace'][:1]))
+        # The route's path length is every measured hold displacement, at least the straight legs.
+        legs = sum(((b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2) ** 0.5 for a, b in zip(
+            [[start[0], start[2]], [0.9, 2.6], [1.8, 5.4], [3.0, 9.0]], [[0.9, 2.6], [1.8, 5.4], [3.0, 9.0], [3.0, 13.9]]))
+        total = cap.path_length(start, record['trace'], page.pos)
+        self.assertGreaterEqual(total, legs - 0.4)
+        self.assertAlmostEqual(total, sum(row['path_m'] for row in record['trace']), places=2)
+
+    def test_late_host_overshooting_hold_walks_back(self):
+        page = SimPage(spikes={0: 700})  # the host stalls on the first poll: the hold runs ~2 m, past 1.5 m
+        rec = self.go(page, {'walk_to': [0.0, -1.5]})
+        self.assertLessEqual(abs(page.pos[2] + 1.5), 0.2)
+        row = rec['trace'][0]
+        self.assertGreaterEqual(row['overshoots'], 1)
+        self.assertGreater(row['path_m'], row['moved_m'] + 0.5)  # the way back is counted as walked
+
+    def test_late_host_wall_is_still_reported(self):
+        page = SimPage(wall_z=-2.0, lag_ms=110)
+        with self.assertRaisesRegex(cap.CaptureError, 'blocked: stopped at'):
+            self.go(page, {'walk_to': [0.0, -6.0]})
+        self.assertEqual(page.held, set())
+
+    def test_drag_that_is_not_ordinary_mouse_look_fails(self):
+        page = SimPage(yaw=-120.0, gain=cap.DRAG_DEG_PER_PX * 0.5)
+        with self.assertRaisesRegex(cap.CaptureError, 'ordinary mouse sensitivity'):
+            self.go(page, {'walk_to': [0.0, -3.0]})
+
+    def test_drag_sensitivity_matches_controls(self):
+        import math
+        import re
+        src = (HERE.parent / 'src' / 'controls.ts').read_text(encoding='utf-8')
+        m = re.search(r'MOUSE_LOOK_RADIANS_PER_PX\s*=\s*Math\.PI\s*/\s*(\d+)', src)
+        self.assertIsNotNone(m)
+        self.assertAlmostEqual(cap.DRAG_DEG_PER_PX, math.degrees(math.pi / int(m.group(1))))
+
+    def test_aborted_walk_keeps_its_travel_in_path_length(self):
+        trace = [{'position': [0, 0, 3], 'path_m': 3.0}, {'position': [0, 0, 4], 'path_m': 2.0}]
+        self.assertEqual(cap.path_length([0, 0, 0], trace, [0, 0, 5]), 6.0)
+        self.assertEqual(cap.path_length([0, 0, 0], [{'position': [3, 0, 4]}], [3, 0, 4]), 5.0)
 
     def test_helpers(self):
         self.assertAlmostEqual(cap.bearing_yaw([0, 0, 0], 0, -5), 0)
