@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { AtelierContext } from '../../atelier';
 import { Cam, PITCH } from './calib';
 import { ellipsoidGeo, eyeOnly, loftRings, mesh, paintOf, tint, tube } from './geo';
+import { headSurface } from './head';
 
 /** small creases along the normals (cloth) */
 function crumple(g: THREE.BufferGeometry, amp: number, freq: number): void {
@@ -109,25 +110,31 @@ export function buildMan(a: AtelierContext): { group: THREE.Group; head: THREE.M
   });
   mesh('man:torso', torso, skinMat, group, false);
 
-  /* ---- head and neck ---- */
+  /* ---- head, neck and shoulders ---- */
   const head = P('head');
   // the head on its own frame: face turned to the starboard quarter, chin a little down
   const face = new THREE.Vector3(0.78, -0.08, 0.62).normalize();
   const side = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), face).normalize();
   const up = new THREE.Vector3().crossVectors(face, side).normalize();
   const neckSkin = (p: THREE.Vector3) => new THREE.Color(SKIN).lerp(new THREE.Color(SKIN_LIT), 0.35 + 0.25 * Math.max(0, p.clone().sub(neck).normalize().dot(face)));
-  // one tapered column from the shoulders up the nape to well inside the skull (no stump)
+  // the base of the skull, where the nape enters the head (local up ≈ −0.075, a little behind)
+  const napeBase = head.clone().addScaledVector(up, -0.075).addScaledVector(face, -0.02);
+  // one slim tapered column up the nape into the skull — only about a third of a head of neck shows
   const ng = tube(
-    [neck.clone().addScaledVector(spine, 0.06), neck.clone().lerp(head, 0.35), neck.clone().lerp(head, 0.7).addScaledVector(face, -0.012), head.clone().addScaledVector(up, -0.04).addScaledVector(face, -0.02), head.clone().addScaledVector(up, 0.0).addScaledVector(face, -0.03)],
-    [0.1, 0.07, 0.06, 0.058, 0.05],
+    [neck.clone().addScaledVector(spine, 0.02), neck.clone().lerp(head, 0.45), napeBase.clone().addScaledVector(up, 0.02), napeBase],
+    [0.062, 0.056, 0.052, 0.05],
     14,
-    [0.085, 0.066, 0.058, 0.056, 0.05],
+    [0.056, 0.052, 0.05, 0.048],
   );
   tint(ng, neckSkin);
   mesh('man:neck', ng, skinMat, group, false);
-  // trapezius slopes blending the neck into both shoulders
+  // trapezius: rising from each shoulder up to the base of the skull — a smooth, natural slope that
+  // fills the sides so the neck reads short
   for (const sname of ['shR', 'shL'] as const) {
-    const g = tube([neck.clone().addScaledVector(spine, 0.03), P(sname).lerp(neck, 0.2)], [0.06, 0.07], 10, [0.045, 0.05]);
+    const sh = P(sname);
+    const top = napeBase.clone().lerp(sh, 0.16).addScaledVector(up, 0.01);
+    const bot = sh.clone().lerp(neck, 0.06);
+    const g = tube([top, top.clone().lerp(bot, 0.55), bot], [0.045, 0.072, 0.095], 12, [0.04, 0.062, 0.08]);
     tint(g, SKIN_LIT);
     mesh('man:trapezius', g, skinMat, group, false);
   }
@@ -137,44 +144,16 @@ export function buildMan(a: AtelierContext): { group: THREE.Group; head: THREE.M
     g.translate(head.x + side.x * at[0] + up.x * at[1] + face.x * at[2], head.y + side.y * at[0] + up.y * at[1] + face.y * at[2], head.z + side.z * at[0] + up.z * at[1] + face.z * at[2]);
     return g;
   };
-  // cranium: fuller at the back, narrower at the temples, the face plane flattened
-  const hg = ellipsoidGeo(new THREE.Vector3(), [0.078, 0.112, 0.1], undefined, 24);
-  {
-    const p = hg.getAttribute('position') as THREE.BufferAttribute;
-    for (let i = 0; i < p.count; i++) {
-      let x = p.getX(i);
-      const y = p.getY(i);
-      let z = p.getZ(i);
-      if (z < 0) z *= 1.08 + 0.06 * (y / 0.112);
-      if (z > 0.06) z = 0.06 + (z - 0.06) * 0.55;
-      if (y < -0.02) x *= 0.86 + 0.14 * Math.max(0, 1 + y / 0.112);
-      p.setXYZ(i, x, y, z);
-    }
-    hg.computeVertexNormals();
-  }
-  onHead(hg, [0, 0, -0.01]);
-  // close-cropped hair over the crown and back, skin on the face
-  tint(hg, (q) => {
-    const d = q.clone().sub(head);
-    const hair = d.dot(up) > 0.045 - 0.08 * Math.min(0, d.dot(face)) || (d.dot(face) < -0.03 && d.dot(up) > -0.04);
-    return hair ? new THREE.Color('#17100b').multiplyScalar(0.8 + 0.4 * Math.sin(q.x * 300) ** 2) : new THREE.Color(SKIN).lerp(new THREE.Color(SKIN_LIT), 0.4);
-  });
+  // one continuous facial surface — forehead, nose, mouth and chin joined into a single human profile
+  const hg = headSurface({ skin: SKIN, skinLit: SKIN_LIT, hair: '#17100b' });
+  onHead(hg, [0, 0, 0]);
   const headMesh = mesh('man:head', hg, skinMat, group, false);
-  const part = (name: string, g: THREE.BufferGeometry, at: [number, number, number], color: string) => {
-    onHead(g, at);
-    tint(g, color);
-    mesh(`man:${name}`, g, skinMat, group, false);
-  };
-  // jaw and chin, cheekbones, brow ridge, nose, lips, eye sockets, ears
-  part('jaw', ellipsoidGeo(new THREE.Vector3(), [0.06, 0.048, 0.07]), [0, -0.062, 0.012], SKIN);
-  part('chin', ellipsoidGeo(new THREE.Vector3(), [0.026, 0.022, 0.02]), [0, -0.092, 0.072], SKIN_LIT);
-  for (const sx of [-1, 1]) part('cheek', ellipsoidGeo(new THREE.Vector3(), [0.026, 0.02, 0.022]), [sx * 0.042, -0.016, 0.07], SKIN_LIT);
-  part('brow', tube([new THREE.Vector3(-0.05, 0, 0), new THREE.Vector3(0, 0.006, 0.006), new THREE.Vector3(0.05, 0, 0)], [0.012, 0.015, 0.012], 8), [0, 0.03, 0.082], SKIN_LIT);
-  part('nose', tube([new THREE.Vector3(0, 0.02, 0), new THREE.Vector3(0, -0.012, 0.022), new THREE.Vector3(0, -0.026, 0.018)], [0.009, 0.016, 0.019], 8), [0, -0.005, 0.088], SKIN_LIT);
-  part('lips', tube([new THREE.Vector3(-0.022, 0, -0.004), new THREE.Vector3(0, 0.002, 0.004), new THREE.Vector3(0.022, 0, -0.004)], [0.008, 0.011, 0.008], 8), [0, -0.052, 0.088], '#3a1f15');
+  // small ears tucked against the side plane, embedded close to the surface
   for (const sx of [-1, 1]) {
-    part('eye-socket', ellipsoidGeo(new THREE.Vector3(), [0.014, 0.008, 0.006]), [sx * 0.03, 0.01, 0.086], '#1e110b');
-    part('ear', ellipsoidGeo(new THREE.Vector3(), [0.008, 0.03, 0.02]), [sx * 0.08, -0.005, -0.01], SKIN);
+    const g = ellipsoidGeo(new THREE.Vector3(), [0.008, 0.026, 0.018], new THREE.Euler(0.15 * sx, 0.3 * sx, 0));
+    onHead(g, [sx * 0.073, -0.004, -0.012]);
+    tint(g, new THREE.Color(SKIN).lerp(new THREE.Color(SKIN_LIT), 0.3).getStyle());
+    mesh('man:ear', g, skinMat, group, false);
   }
 
   /* ---- limbs: muscle profiles along each bone (fraction along, radius) ---- */
