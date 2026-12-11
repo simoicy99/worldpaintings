@@ -1,0 +1,7 @@
+world: dance-class
+manifest revision: d1792ea243b390e3506095a5d1993adf4016639e
+capture git head: d1792ea243b390e3506095a5d1993adf4016639e
+capture dirty paths: 1
+capture finished: 2026-12-11T04:48:01+00:00
+plan sha256: c8958a3d39b56c3fa5825f4a008009c65eb00cc9b772077afd13ba48c31e4891
+validation: validation.json passed
