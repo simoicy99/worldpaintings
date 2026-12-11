@@ -1,0 +1,7 @@
+world: lion-repast
+manifest revision: 321b194aab2d5fe62a3ed26b74587047c90a2c2e
+capture git head: 321b194aab2d5fe62a3ed26b74587047c90a2c2e
+capture dirty paths: 0
+capture finished: 2026-12-11T05:45:23+00:00
+plan sha256: 48a836a3f70dffff78cd440e2a543b154cb0e300875a01185a002e3fd83df516
+validation: validation.json passed

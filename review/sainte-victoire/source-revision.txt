@@ -1,0 +1,7 @@
+world: sainte-victoire
+manifest revision: 227b1f474940261fd7dca2cf99523b3a6bf9c78a
+capture git head: 227b1f474940261fd7dca2cf99523b3a6bf9c78a
+capture dirty paths: 0
+capture finished: 2026-12-11T05:45:42+00:00
+plan sha256: 9939431982b53a7cef79732ac84640fb75137a274a4954639b69b6459f787c51
+validation: validation.json passed

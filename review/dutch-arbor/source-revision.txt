@@ -1,0 +1,7 @@
+world: dutch-arbor
+manifest revision: 321b194aab2d5fe62a3ed26b74587047c90a2c2e
+capture git head: 321b194aab2d5fe62a3ed26b74587047c90a2c2e
+capture dirty paths: 0
+capture finished: 2026-12-11T05:46:25+00:00
+plan sha256: 960855c520e91a837ee18f2f29c40f6c4253ab5ba37394bf21bce0f4f7df5afd
+validation: validation.json passed
