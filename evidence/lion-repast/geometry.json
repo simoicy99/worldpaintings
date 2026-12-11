@@ -1,0 +1,78 @@
+{
+  "scene": "lion-repast",
+  "opening": {
+    "position": [
+      0,
+      1.600000000001373,
+      0
+    ],
+    "yaw": 0,
+    "pitch": 4,
+    "fov": 40,
+    "aspect": 1.4225232853513972
+  },
+  "geometry_count": 63,
+  "drawable_count": 63,
+  "instanced_objects": 0,
+  "materials": 45,
+  "invalid": [],
+  "walkable_0_5m_samples_within_8m": 879,
+  "sampled_ground_range": [
+    3.5315387460823294e-68,
+    0.7820232370023937
+  ],
+  "start_walkable": true,
+  "anchors": [
+    {
+      "id": "sun",
+      "world": [
+        -1.400060144937573,
+        11.566861754342938,
+        -43.95
+      ],
+      "in_scene": true,
+      "parent": "sun"
+    },
+    {
+      "id": "lion",
+      "world": [
+        -0.1241138303450374,
+        0.8569124657714215,
+        -6.780421237945557
+      ],
+      "in_scene": true,
+      "parent": "lion:sculpture"
+    },
+    {
+      "id": "yellow-left",
+      "world": [
+        -1.247734328753466,
+        2.883530021439059,
+        -4.800000000000001
+      ],
+      "in_scene": true,
+      "parent": "yellow-left:1"
+    },
+    {
+      "id": "white-flower",
+      "world": [
+        -1.3479588658346189,
+        2.2383347821672337,
+        -3.52
+      ],
+      "in_scene": true,
+      "parent": "white-flower"
+    },
+    {
+      "id": "yellow-right",
+      "world": [
+        1.132603834196093,
+        2.630174643095587,
+        -4.7
+      ],
+      "in_scene": true,
+      "parent": "yellow-right:1"
+    }
+  ],
+  "checked_at": "2026-12-11T05:41:17.221294+00:00"
+}

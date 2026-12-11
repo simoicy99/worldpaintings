@@ -1,0 +1,223 @@
+{
+  "worlds": [
+    {
+      "id": "sainte-victoire",
+      "revision": "227b1f474940261fd7dca2cf99523b3a6bf9c78a",
+      "status": "passed",
+      "sky_mode": "outdoor",
+      "issues": [],
+      "plan": {
+        "left": "View along the pine-covered bank with ochre paths, fields beyond.",
+        "right": "Look across patchwork farm fields on the side slope, low walls and a farmhouse.",
+        "back": "Turn up the scrubby hill, thick pine trunks near the path, warm broken ground planes.",
+        "front": "Southern French valley in blocks of color, pine frames mountains and far viaduct; track in lower valley.",
+        "up": "Close the view overhead as recorded for sky_mode 'outdoor' in the capture plan."
+      },
+      "hero_features": [
+        {
+          "feature": "Central pine",
+          "source_basis": "A slender tilted trunk carries separate dark-green crown masses.",
+          "implementation": "The trunk and projecting branch stand above the lower path, with gaps between crown clusters as you look upward.",
+          "passed": true
+        },
+        {
+          "feature": "Valley, viaduct and peak",
+          "source_basis": "A horizontal row of arches and pale mountain sit behind the warm patchwork of fields.",
+          "implementation": "The raised viewpoint looks across the grove at the viaduct and ridge while the near tree moves across them.",
+          "passed": true
+        },
+        {
+          "feature": "Rocky terrace",
+          "source_basis": "The foreground has broken ochre ground and intersecting green paths.",
+          "implementation": "Stone parapets, stairs, shrubs and the tiled house give the return path a distinct elevation and orientation.",
+          "passed": true
+        }
+      ],
+      "captures": [
+        {
+          "view": "front",
+          "file": "capture/dir-front.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -2.501,
+          "viewport": [
+            1100,
+            881
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The leaning trunk, separated green crowns, pale mountain, strip of viaduct and winding ochre track keep the relationships in the museum painting."
+        },
+        {
+          "view": "left",
+          "file": "capture/dir-left.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 90,
+          "pitch": -2.501,
+          "viewport": [
+            1100,
+            881
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Tall trunks and spaced rocks line the sloping yellow-green ground. A band of darker trees continues behind them."
+        },
+        {
+          "view": "right",
+          "file": "capture/dir-right.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": -90,
+          "pitch": -2.501,
+          "viewport": [
+            1100,
+            881
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "A small pale house with a tiled roof stands beyond the light stone blocks of the terrace."
+        },
+        {
+          "view": "back",
+          "file": "capture/dir-back.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 180,
+          "pitch": -2.501,
+          "viewport": [
+            1100,
+            881
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The ochre path turns between stones and upright pines. The staircase branches off along the terrace wall."
+        },
+        {
+          "view": "up",
+          "file": "capture/dir-up.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 62,
+          "viewport": [
+            1100,
+            881
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The painter’s blue-grey sky softens above the crowns."
+        },
+        {
+          "view": "zenith",
+          "file": "capture/dir-zenith.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 84,
+          "viewport": [
+            1100,
+            881
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Looking straight overhead gives a quiet blue field with pale, diffuse brush colour."
+        }
+      ],
+      "routes": [
+        {
+          "purpose": "Close detail: take the footpath down the steep right-hand slope, 5.1 m below the lip, and stop under the central pine to look up its forked trunk into the separate needle masses, with the hanging bough overhead.",
+          "input": "Real input from sainte-victoire.json: R reset, then walk to (2, -4) by W holds and stage-drag turns; walk to (3.2, -8.5) by W holds and stage-drag turns; walk to (4.4, -12.4) by W holds and stage-drag turns; face (-0.2, 0, -16) by mouse drag; stop 500 ms; snapshot down-to-the-pine-view; stop 300 ms",
+          "start": [
+            0,
+            1.6,
+            0
+          ],
+          "end": [
+            4.367,
+            -3.5096,
+            -12.2921
+          ],
+          "file": "capture/route-1-down-to-the-pine.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "I descended to the central pine and looked up its textured trunk past a thin projecting branch. The green clusters separate with sky visible between their edges."
+        },
+        {
+          "purpose": "View over the subject: turn away from the valley, climb the eight stone steps onto the walled belvedere behind and to the right, pass the easel and look back over the parapet at the pines, the viaduct and the mountain from 2.25 m higher.",
+          "input": "Real input from sainte-victoire.json: R reset, then walk to (1.2, 5.6) by W holds and stage-drag turns; walk to (1.9, 7.5) by W holds and stage-drag turns; walk to (5.4, 7.5) by W holds and stage-drag turns; walk to (7.4, 8.1) by W holds and stage-drag turns; walk to (8.3, 6.7) by W holds and stage-drag turns; face (-0.5, 2.4, -16) by mouse drag; stop 500 ms; snapshot up-to-the-belvedere-view; stop 300 ms",
+          "start": [
+            0,
+            1.6,
+            0
+          ],
+          "end": [
+            8.2283,
+            3.85,
+            6.7986
+          ],
+          "file": "capture/route-2-up-to-the-belvedere.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "The steps led to a belvedere above the grove. Looking back, the pine tops overlap the distant fields and the pink-grey mountain, with the terrace stonework beneath me."
+        }
+      ],
+      "checks": {
+        "composition": {
+          "passed": true,
+          "note": "The leaning trunk, separated green crowns, pale mountain, strip of viaduct and winding ochre track keep the relationships in the museum painting. Measured landmarks project within 0.00006 of the museum image (worst: viaduct)."
+        },
+        "sky": {
+          "passed": true,
+          "note": "The painter’s blue-grey sky softens above the crowns. Looking straight overhead gives a quiet blue field with pale, diffuse brush colour."
+        },
+        "surroundings": {
+          "passed": true,
+          "note": "Tall trunks and spaced rocks line the sloping yellow-green ground. A band of darker trees continues behind them. A small pale house with a tiled roof stands beyond the light stone blocks of the terrace. The ochre path turns between stones and upright pines. The staircase branches off along the terrace wall."
+        },
+        "hero_detail": {
+          "passed": true,
+          "note": "Central pine: A slender tilted trunk carries separate dark-green crown masses. The trunk and projecting branch stand above the lower path, with gaps between crown clusters as you look upward. Valley, viaduct and peak: A horizontal row of arches and pale mountain sit behind the warm patchwork of fields. The raised viewpoint looks across the grove at the viaduct and ridge while the near tree moves across them. Rocky terrace: The foreground has broken ochre ground and intersecting green paths. Stone parapets, stairs, shrubs and the tiled house give the return path a distinct elevation and orientation."
+        },
+        "runtime": {
+          "passed": true,
+          "note": "Finite geometry: 113 geometries (174 drawable, 115 materials), no invalid or non-finite transforms, 960 standable samples within 8 m, start standable. route-1-down-to-the-pine ended 0.11 m from its target after 13.04 m (path 13.10 m), route-2-up-to-the-belvedere ended 0.12 m from its target after 10.67 m (path 14.71 m). Frame rate on the walks: 60 fps; 60 fps; long frames [0, 0]. No browser errors and no capture failures; 100 of 102 frames in the together window held two touch contacts (pointer ids [4, 5], touch)."
+        },
+        "mobile": {
+          "passed": true,
+          "note": "The mountain, three pine crowns and valley remain readable in the tall portrait viewport. A drag reaches the low green ridge, then combined walk and drag brings the pine back along the left. Compare, the original and reset all work. The recorded touches changed the view (mean grey difference from the initial shot: joystick 12.09, drag 19.34, together 16.88, reset 0.10), and 100 of 102 frames in the together window held two touch contacts (pointer ids [4, 5], touch).",
+          "file": "capture/mobile-emulated-initial.jpg",
+          "viewport": [
+            390,
+            844
+          ]
+        },
+        "lighting": {
+          "passed": true,
+          "note": "The pale ochre parts of the road and bright blocks of the parapet turn into deep green shade under the trees. At the trunk, the light edge of the bark separates clearly against the blue sky.",
+          "file": "capture/dir-front.jpg",
+          "moved_file": "capture/route-1-down-to-the-pine.jpg"
+        }
+      }
+    }
+  ]
+}

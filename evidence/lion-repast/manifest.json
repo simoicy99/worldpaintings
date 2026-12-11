@@ -1,0 +1,241 @@
+{
+  "worlds": [
+    {
+      "id": "lion-repast",
+      "revision": "321b194aab2d5fe62a3ed26b74587047c90a2c2e",
+      "status": "passed",
+      "sky_mode": "canopy",
+      "issues": [],
+      "plan": {
+        "left": "Thick layered palm stems and pale flowers, narrow gap between foreground blades.",
+        "right": "A twisting path along heavily overlapping leaves and rust-orange blooms, sun outside the frame.",
+        "back": "Shaded jungle passage with overhead canopy gaps and banded bushes, no duplicate lion.",
+        "front": "A Rousseau jungle of layered dark blue green palms and oversized flowers, low sun behind and lion at the clearing.",
+        "up": "Close the view overhead as recorded for sky_mode 'canopy' in the capture plan."
+      },
+      "hero_features": [
+        {
+          "feature": "Feeding lion",
+          "source_basis": "A tawny head and forepaws are half hidden below the blue flower.",
+          "implementation": "The two routes approach separate sides of its head, mane, flank and paws.",
+          "passed": true
+        },
+        {
+          "feature": "White and yellow flowers",
+          "source_basis": "Giant light flowers punctuate the emerald vegetation.",
+          "implementation": "Multiple bracts and petals stand on distinct stems at different depths along the paths.",
+          "passed": true
+        },
+        {
+          "feature": "Closed jungle canopy",
+          "source_basis": "Overlapping leaves meet above the dark stems and pale sky.",
+          "implementation": "The paths remain enclosed by plants, with openings between the overhead leaves and views back into the growth.",
+          "passed": true
+        }
+      ],
+      "captures": [
+        {
+          "view": "front",
+          "file": "capture/dir-front.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 4,
+          "viewport": [
+            1100,
+            773
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The pale sun, giant white flower, yellow blooms and dark blue flower stand at separate heights above the tawny head."
+        },
+        {
+          "view": "left",
+          "file": "capture/dir-left.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 90,
+          "pitch": 4,
+          "viewport": [
+            1100,
+            773
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "A cascade of narrow white bracts and a tall yellow flower hang between dark green stems."
+        },
+        {
+          "view": "right",
+          "file": "capture/dir-right.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": -90,
+          "pitch": 4,
+          "viewport": [
+            1100,
+            773
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Orange flowers lean into the path from the other side, with smaller yellow forms behind them."
+        },
+        {
+          "view": "back",
+          "file": "capture/dir-back.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 180,
+          "pitch": 4,
+          "viewport": [
+            1100,
+            773
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "A winding, exposed earthen path leads back between the flowers and thin trunks."
+        },
+        {
+          "view": "up",
+          "file": "capture/dir-up.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 62,
+          "viewport": [
+            1100,
+            773
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Broad leaves cut across the clouded sky close overhead."
+        },
+        {
+          "view": "zenith",
+          "file": "capture/dir-zenith.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 84,
+          "viewport": [
+            1100,
+            773
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "A yellow flower can be seen against a gap between the dark upper leaves."
+        },
+        {
+          "view": "upper-connection",
+          "file": "capture/dir-upper-connection.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 60,
+          "pitch": 40,
+          "viewport": [
+            1100,
+            773
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Looking up along the stems shows the broad upper leaves overlapping, with blue visible through small irregular openings."
+        }
+      ],
+      "routes": [
+        {
+          "purpose": "Walk forward through the gap between the sword rosette and the right-hand grass, then bear left to the edge of the last rank of blades and look down over it into the lion's face and the spotted prey, 1.9 m away.",
+          "input": "Real input from lion-repast.json: R reset, then walk to (0, -1.7) by W holds and stage-drag turns; walk to (0, -3.2) by W holds and stage-drag turns; walk to (-0.3, -4.4) by W holds and stage-drag turns; walk to (-0.95, -5) by W holds and stage-drag turns; face (-0.12, 0.8, -6.7) by mouse drag; stop 500 ms; snapshot route-1-view; stop 300 ms",
+          "start": [
+            0,
+            1.6,
+            0
+          ],
+          "end": [
+            -0.8949,
+            1.6007,
+            -4.9419
+          ],
+          "file": "capture/route-1.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "The first approach brings the lion’s face and forepaws into view through stems. The nearer leaves slide past its muzzle while the head and darker mane remain together."
+        },
+        {
+          "purpose": "Leave the clearing to the right on the earth path, pass outside the black stems and the hanging flowers among the rust lilies, then turn in behind them across the foot of the mossy rise to stand in the grass 1.8 m off the lion's left shoulder: its face in three-quarter view over the prey, the mane, flank and haunch lying back into the grove.",
+          "input": "Real input from lion-repast.json: R reset, then walk to (1.4, -0.9) by W holds and stage-drag turns; walk to (3.1, -2.6) by W holds and stage-drag turns; walk to (3.5, -4.8) by W holds and stage-drag turns; walk to (2.7, -6) by W holds and stage-drag turns; walk to (1.4, -5.85) by W holds and stage-drag turns; face (-0.2, 0.55, -7) by mouse drag; stop 500 ms; snapshot route-2-view; stop 300 ms",
+          "start": [
+            0,
+            1.6,
+            0
+          ],
+          "end": [
+            1.55,
+            1.8229,
+            -5.8545
+          ],
+          "file": "capture/route-2.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "The second route approaches across the animal’s flank. The recumbent body, mane and feeding head overlap the near foliage differently here."
+        }
+      ],
+      "checks": {
+        "composition": {
+          "passed": true,
+          "note": "The pale sun, giant white flower, yellow blooms and dark blue flower stand at separate heights above the tawny head. Measured landmarks project within 0.00006 of the museum image (worst: yellow-right)."
+        },
+        "sky": {
+          "passed": true,
+          "note": "Broad leaves cut across the clouded sky close overhead. A yellow flower can be seen against a gap between the dark upper leaves. Looking up along the stems shows the broad upper leaves overlapping, with blue visible through small irregular openings."
+        },
+        "surroundings": {
+          "passed": true,
+          "note": "A cascade of narrow white bracts and a tall yellow flower hang between dark green stems. Orange flowers lean into the path from the other side, with smaller yellow forms behind them. A winding, exposed earthen path leads back between the flowers and thin trunks."
+        },
+        "hero_detail": {
+          "passed": true,
+          "note": "Feeding lion: A tawny head and forepaws are half hidden below the blue flower. The two routes approach separate sides of its head, mane, flank and paws. White and yellow flowers: Giant light flowers punctuate the emerald vegetation. Multiple bracts and petals stand on distinct stems at different depths along the paths. Closed jungle canopy: Overlapping leaves meet above the dark stems and pale sky. The paths remain enclosed by plants, with openings between the overhead leaves and views back into the growth."
+        },
+        "runtime": {
+          "passed": true,
+          "note": "Finite geometry: 63 geometries (63 drawable, 45 materials), no invalid or non-finite transforms, 879 standable samples within 8 m, start standable. route-1 ended 0.08 m from its target after 5.02 m (path 5.22 m), route-2 ended 0.15 m from its target after 6.06 m (path 8.78 m). Frame rate on the walks: 60 fps; 60 fps; long frames [0, 0]. No browser errors and no capture failures; 66 of 68 frames in the together window held two touch contacts (pointer ids [4, 5], touch)."
+        },
+        "mobile": {
+          "passed": true,
+          "note": "The tall phone crop keeps the sun, large blooms and lion together. A finger drag moves into the dark stand of trees and simultaneous movement brings the lion close to the lower edge. The original and comparison open successfully; reset returns to the forest opening. The recorded touches changed the view (mean grey difference from the initial shot: joystick 13.98, drag 35.21, together 16.88, reset 0.12), and 66 of 68 frames in the together window held two touch contacts (pointer ids [4, 5], touch).",
+          "file": "capture/mobile-emulated-initial.jpg",
+          "viewport": [
+            390,
+            844
+          ]
+        },
+        "lighting": {
+          "passed": true,
+          "note": "The sun is pale against cool, dim plants. At the lion the warmer light on the brow, muzzle and paws separates the animal from the deep blue-green leaves.",
+          "file": "capture/dir-front.jpg",
+          "moved_file": "capture/route-1.jpg"
+        }
+      }
+    }
+  ]
+}
