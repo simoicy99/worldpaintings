@@ -1,0 +1,7 @@
+world: eight-bridges
+manifest revision: 8cc3fa4270ea5c046b6f1259ac23e9ac34af3eb7
+capture git head: 8cc3fa4270ea5c046b6f1259ac23e9ac34af3eb7
+capture dirty paths: 0
+capture finished: 2026-12-11T07:55:47+00:00
+plan sha256: 5d2f02232f6fccb06ecb7ec4acbd7f78045b9505b08e59239bd88829d73722df
+validation: validation.json passed

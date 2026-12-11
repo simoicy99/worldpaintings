@@ -1,0 +1,7 @@
+world: toledo
+manifest revision: 02364cda9597159ef0e4750bc10d26cb8359ff6d
+capture git head: 02364cda9597159ef0e4750bc10d26cb8359ff6d
+capture dirty paths: 0
+capture finished: 2026-12-11T08:02:59+00:00
+plan sha256: dcc2e3b7c3c61a5c1c643f30a4d0aaacb22f4539af612665b1d4d7360a4bd8d9
+validation: validation.json passed
