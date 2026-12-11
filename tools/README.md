@@ -6,6 +6,8 @@
 | `python3 tools/test_validate.py` | Validator tests (synthetic images), including the unchanged upstream suite |
 | `PY tools/capture/capture.py PLAN-OR-WORLD [--out DIR] [--url BASE]` | Browser capture for any world: directions, two real-input walks, real public desktop and phone UI, raw JSON |
 | `python3 tools/test_capture.py` | Capture harness tests (sizes, URLs, plan rules, walk checks, clean-shot checks; no browser) |
+| `python3 tools/atelier_plan.py WORLD_ID [...] [--root DIR] [--force] [--check]` | Artist world to capture plan: reads `references/<id>/{layout,source,anchors}.json`, writes `tools/capture/<id>.json`, `references/<id>/overhead.png` and `overhead.txt` |
+| `python3 tools/test_capture_atelier.py` | Atelier planner tests (temp layouts, no browser) |
 | `python3 tools/side_by_side.py RENDER OUT [--world ID]` | Original and render side by side, both whole, same height, landscape or portrait |
 | `python3 tools/reference_graphics.py` | Regenerates `references/paris/overhead.png` and `anchors.jpg` from the frozen inputs |
 
@@ -102,6 +104,7 @@ The runner serves `dist/` from its own local static server and counts every byte
    - Q/E turns
    - mouse drags (`{"drag": [dx, dy], "ms": 700}`), checked first to start on the look surface and not under a control
    - stops (`{"wait": 500}`)
+   - aimed travel (`{"walk_to": [x, z]}`) and aimed look (`{"face_toward": [x, y, z]}`), see below
    - optional mid-route stills (`{"snapshot": "name"}`)
 
    Nothing moves the camera between endpoints by script. After each hold or drag the runner reads the position (`routes[].trace`). Three facts are measured and any of them fails the run, after everything else is still captured:
@@ -111,6 +114,23 @@ The runner serves `dist/` from its own local static server and counts every byte
 3. **Public desktop** (public page, no review API, `--desktop-viewport`, default 1440 × 900). The real page with the real keyboard and mouse: the initial screen, W and E key holds, Compare opened and closed, the original inspector opened and closed, and Reset. These are real screenshots and show the page's own controls.
 4. **Mobile, public page** (emulated). 390 × 844 CSS, DPR 3, touch, mobile user agent, in desktop Chrome. Every file is named `mobile-emulated-*` and `capture.json` labels the method. A first real touch reveals the pad if it is hidden. Then: a pad hold, a one-finger drag, pad and second finger together, tap Compare, tap the original, tap Reset. Each control is looked up by selector, must be visible and inside the viewport (the pad may appear only after a touch), and is never tapped at a guessed place. Touch goes through CDP `Input.dispatchTouchEvent`. `mobile.two_touch_proof` is raw evidence from passive page listeners, not a pixel difference: frames with two live contacts, two distinct pointer ids, one landing on `#joystick`, the other on `#stage-view`. `genuine_two_touch` must be true or the run fails. `mobile.touch_frames` holds frame intervals while a contact is down.
 5. **Mobile readings** (diagnostic page with `joystick=1`). The same gestures with the camera read after each one: the pad moved it (`joystick_moved_m`), the drag turned it, and during the held pad the second finger turned it while it kept moving (`together_*`). If the diagnostic page does not show the pad, the pass records `status: skipped` and the reason. Any movement above 0.05 m counts, because a small room can wall the pad in after a metre. When a gesture hits a wall the failure says so. Point `mobile.joystick_vector` and `mobile.together_vector` (each `[x, y]` in pad units, up is `[0, -1]`) at open floor in the plan.
+
+### Aimed steps: `walk_to` and `face_toward`
+
+Both are closed loops on the real pose (`__paintingReview.read()`) using only real input. Nothing teleports, writes coordinates or calls `setLook`.
+
+- `{"walk_to": [x, z], "tol_m": 0.2, "timeout_ms": N}`. Turns toward the target with real Q/E holds (90°/s, released by polling the yaw), then holds W polled every ~25 ms and releases when the target is within about one poll of travel. Repeats until within `tol_m` (default 0.2 m; floor 0.05). If two consecutive W holds cover less than `limits.obstruction_ratio` of what they should, the step stops and fails with the position, distance still to go and `canStand`, and records the obstruction. `"expect_obstruction": true` accepts a wall instead. The step also fails on its timeout (default from the distance, at least 4 s) or after 24 corrections. Keys are always released.
+- `{"face_toward": [x, y, z], "tol_deg": 1.5}`. Computes yaw and pitch from the measured eye position and aims with real mouse drags on the look surface (0.225° per CSS px, eased, at most about 900 px/s so the video stays watchable), re-reading after each drag. A drag point covered by a control fails as for `drag`.
+- A route may also carry `"waypoints": [[x, z], ...]` and `"look_at": [x, y, z]`; they expand into leading `walk_to` and `face_toward` steps, then the explicit `steps` follow. `"start_xz": [x, z]` is optional and only sharpens the duration estimate used for `max_route_seconds`.
+- Each step writes a `routes[].trace` row. Existing `hold`, `drag`, `wait` and `snapshot` steps and plans behave as before. Route time limits, end regions, distinct endpoints, raw captures, exact crop and the timed MP4 windows are unchanged.
+
+### Atelier plans and overhead maps
+
+`python3 tools/atelier_plan.py oxbow trouville` reads each world's `layout.json` (contract: `title`, `bounds` `[minX, minZ, maxX, maxZ]`, `painter` `[x, z]`, `key`, at least 3 `features` `{id, label, at, radius?}`, two or more `routes` `{id, purpose, waypoints (1-6), lookAt [x, y, z], target}`, `sky_mode`, `map_note`), plus `source.json` and `anchors.json`. It checks every value (inside bounds, target is a feature, routes under 25 m with a warning above 15 m, end regions that do not overlap, source/anchor sizes agree) and writes nothing for a world with a problem. It refuses to overwrite a plan or text it did not generate unless `--force` is given. `--check` validates only.
+
+The plan it writes: the painter is the R start; each route is `walk_to` per waypoint, `face_toward` the `lookAt`, a stop and a snapshot; `end_region` is a 0.6 m circle on the last waypoint; the directions follow the sky mode (outdoor and canopy get a zenith at 84°; canopy gets `upper-connection` from an optional `layout.upper_connection {yaw_offset, pitch}`, else a fixed 60° side yaw at pitch 40 that the plan's `_about` flags as the engineer's default). Run it with `--size native` for the painting's own aspect. The phone pad vector points at the first waypoint of route 1 for 0.5 to 1.8 s (about 1 m or 90% of that leg), and the together vector is rotated for the drag's turn. Those vectors are aimed from the artist's marked path only; the capture run's readings decide whether they were open floor.
+
+The overhead map (`overhead.png`, `overhead.txt`) comes from the same numbers: metre axes, the bounds, the painter with the opening heading (yaw 0, along -Z), named features at their marked radius, numbered distinctly coloured routes with direction arrows and boxed ends, the dashed view direction to each `lookAt`, a legend, and non-overlapping labels where room exists (any label without a free spot is reported). With no obstacle polygons nothing about walls is drawn or claimed: the sheet says so. Nothing here marks evidence inspected or passed.
 
 ### Clean evidence and real screens
 
@@ -163,7 +183,7 @@ A control that is not visible, not inside the viewport, or covered is a recorded
 
 - no explicit `sky_mode` (except Paris)
 - fewer than two routes, or a route without a valid `end_region`, or overlapping regions
-- R inside a route, unknown keys, a hold without `ms`
+- R inside a route, a step that is not exactly one of `hold`/`drag`/`wait`/`snapshot`/`walk_to`/`face_toward`, a malformed `walk_to` `[x, z]` or `face_toward` `[x, y, z]`, a hold without `ms`
 - a route longer than `limits.max_route_seconds`, or walks longer than `limits.max_walk_video_seconds`
 - `left`, `right`, `back` that are not about ±90° and 180°, `up` below 55°, `zenith` below 75°
 
@@ -211,4 +231,6 @@ python3 tools/side_by_side.py RENDER.jpg OUT.jpg --world bedroom
 
 ```bash
 python3 tools/test_capture.py     # no browser needed; Pillow only
+python3 tools/test_capture_steps.py   # run_step, simulated walk_to / face_toward
+python3 tools/test_capture_atelier.py
 ```

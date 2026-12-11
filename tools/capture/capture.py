@@ -89,6 +89,10 @@ WALK_SPEED = 2.7  # m/s, src/controls.ts
 UPSTREAM_MIN_MOVE_M = 0.3
 UPSTREAM_MIN_SEPARATION_M = 0.3
 DESKTOP_VIEWPORT = (1440, 900)
+TURN_RATE_DEG_S = 90.0  # Q/E, src/controls.ts KEY_TURN_RADIANS_PER_S
+DRAG_DEG_PER_PX = 180 / 800  # src/controls.ts MOUSE_LOOK_RADIANS_PER_PX = pi/800; dx turns yaw +, dy pitches +
+STEP_KINDS = ('hold', 'drag', 'wait', 'snapshot', 'walk_to', 'face_toward')
+AIM_STEP_DEFAULTS = {'tol_m': 0.2, 'tol_deg': 1.5}
 # Markup contract with index.html. Visible-only matches because the page keeps some controls twice.
 SEL = {
     'stage_ready': '#stage[data-status="ready"]',
@@ -287,6 +291,41 @@ def expected_walk_m(keys, ms):
     return WALK_SPEED * ms / 1000 * min(1.0, length)
 
 
+def wrap_deg(a):
+    return (a + 180.0) % 360.0 - 180.0
+
+
+def bearing_yaw(pos, x, z):
+    """Yaw in degrees that looks from pos (x, y, z) toward world (x, z). Forward is (-sin yaw, -cos yaw)."""
+    return math.degrees(math.atan2(-(x - pos[0]), -(z - pos[2])))
+
+
+def aim_angles(pos, target):
+    """(yaw, pitch) degrees from an eye position to a 3-D target; pitch is up-positive."""
+    dx, dz = target[0] - pos[0], target[2] - pos[2]
+    flat = math.hypot(dx, dz)
+    if flat < 0.05:
+        raise CaptureError('face_toward %s is directly above or below the eye at (%.2f, %.2f)' % (
+            target, pos[0], pos[2]))
+    return bearing_yaw(pos, target[0], target[2]), math.degrees(math.atan2(target[1] - pos[1], flat))
+
+
+def expand_route(route):
+    """Declarative sugar: route.waypoints [[x, z], ...] and route.look_at [x, y, z] become leading walk_to and
+    face_toward steps (explicit steps follow). Idempotent."""
+    extra = [{'walk_to': list(w)} for w in route.pop('waypoints', None) or []]
+    if route.get('look_at') is not None:
+        extra.append({'face_toward': list(route.pop('look_at'))})
+    if extra:
+        route['steps'] = extra + list(route.get('steps', []))
+    return route
+
+
+def _numbers(value, n):
+    return isinstance(value, list) and len(value) == n and all(
+        isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x) for x in value)
+
+
 def check_directions(plan, problems):
     views = {}
     for d in plan.get('directions', []):
@@ -334,6 +373,8 @@ def check_routes(plan, problems):
         routes = []
     ids, total, regions = set(), 0.0, []
     for route in routes:
+        if isinstance(route, dict):
+            expand_route(route)
         rid = route.get('id')
         if not isinstance(rid, str) or not rid or rid in ids or not rid.replace('-', '').isalnum():
             problems.append('route ids must be unique, simple names: %r' % rid)
@@ -352,12 +393,28 @@ def check_routes(plan, problems):
             else:
                 regions.append((rid, c, r))
         seconds = 0.0
+        at = route.get('start_xz') if _numbers(route.get('start_xz'), 2) else None
         for index, step in enumerate(route.get('steps', [])):
-            kinds = [k for k in ('hold', 'drag', 'wait', 'snapshot') if k in step]
+            kinds = [k for k in STEP_KINDS if k in step]
             if len(kinds) != 1:
-                problems.append('%s: each step needs exactly one of hold/drag/wait/snapshot: %r' % (rid, step))
+                problems.append('%s: each step needs exactly one of %s: %r' % (rid, '/'.join(STEP_KINDS), step))
                 continue
             kind = kinds[0]
+            if kind in ('walk_to', 'face_toward'):
+                if not _numbers(step[kind], 2 if kind == 'walk_to' else 3):
+                    problems.append('%s: %s needs %s numbers (metres)' % (
+                        rid, kind, '[x, z]' if kind == 'walk_to' else '[x, y, z]'))
+                    continue
+                for key, floor in (('tol_m', 0.05), ('tol_deg', 0.5), ('timeout_ms', 500)):
+                    if key in step and not (isinstance(step[key], (int, float)) and step[key] >= floor):
+                        problems.append('%s: %s %s must be a number of at least %g' % (rid, kind, key, floor))
+                if kind == 'walk_to':
+                    leg = math.dist(at, step['walk_to']) if at else 4.0
+                    seconds += leg / (WALK_SPEED * 0.9) + 1.5
+                    at = step['walk_to']
+                else:
+                    seconds += 1.5
+                continue
             if kind == 'hold':
                 keys = step['hold']
                 if not isinstance(keys, list) or not keys or not set(keys) <= MOVE_KEYS:
@@ -1089,7 +1146,151 @@ class Runner:
         self.result['compare_front'] = {**compare, 'original_caption': self.painting['caption']}
         ctx.close()
 
+    # -- aimed steps: closed loop on the real pose, driven only by real keys and a real mouse drag
+
+    def hold_polled(self, page, key, keep_going, max_ms, poll_ms=25):
+        """Hold one key, polling the pose; keep_going(reading, elapsed_ms) False releases it. Always releases."""
+        t0 = time.monotonic()
+        reading, waited = None, 0
+        page.keyboard.down(key)
+        try:
+            while True:
+                page.wait_for_timeout(poll_ms)
+                waited += poll_ms
+                reading = self.read(page)
+                elapsed = max(waited, (time.monotonic() - t0) * 1000)
+                if elapsed >= max_ms or not keep_going(reading, elapsed):
+                    break
+        finally:
+            page.keyboard.up(key)
+        return reading, elapsed
+
+    def turn_to(self, page, yaw_of, tol_deg, deadline):
+        """Turn with Q/E until the yaw error (yaw_of(reading) - yaw, degrees) is inside tol_deg."""
+        for _ in range(10):
+            reading = self.read(page)
+            err = wrap_deg(yaw_of(reading) - reading['yaw'])
+            if abs(err) <= tol_deg:
+                return reading
+            if time.monotonic() > deadline:
+                raise CaptureError('timed out turning: still %.1f degrees off' % err)
+            key = 'KeyQ' if err > 0 else 'KeyE'  # Q turns left (yaw up), E right
+            lead = TURN_RATE_DEG_S * 0.05  # about one poll of travel after release
+            sign = 1 if err > 0 else -1
+            self.hold_polled(page, key, lambda r, _t: abs(wrap_deg(yaw_of(r) - r['yaw'])) > lead
+                             and wrap_deg(yaw_of(r) - r['yaw']) * sign > 0, 1000 * abs(err) / TURN_RATE_DEG_S + 400)
+        reading = self.read(page)
+        if abs(wrap_deg(yaw_of(reading) - reading['yaw'])) > tol_deg * 2:
+            raise CaptureError('could not settle the turn within %.1f degrees' % tol_deg)
+        return reading
+
+    def walk_to(self, page, step, route, index, record, limits):
+        tx, tz = step['walk_to']
+        tol_m = step.get('tol_m', AIM_STEP_DEFAULTS['tol_m'])
+        start = self.read(page)['position']
+        budget_ms = step.get('timeout_ms') or max(4000, 2400 * math.hypot(tx - start[0], tz - start[2]) / WALK_SPEED + 3000)
+        deadline = time.monotonic() + budget_ms / 1000
+        where = '%s step %d (walk_to [%g, %g])' % (route['id'], index, tx, tz)
+        stalls = 0
+        for _ in range(24):
+            reading = self.read(page)
+            pos = reading['position']
+            dist = math.hypot(tx - pos[0], tz - pos[2])
+            if dist <= tol_m:
+                return reading
+            if time.monotonic() > deadline:
+                raise CaptureError('%s timed out after %d ms, %.2f m short, at (%.2f, %.2f)' % (
+                    where, budget_ms, dist, pos[0], pos[2]))
+            bearing = bearing_yaw(pos, tx, tz)
+            if abs(wrap_deg(bearing - reading['yaw'])) > 6:
+                self.turn_to(page, lambda r: bearing_yaw(r['position'], tx, tz), 2.0, deadline)
+            before = pos
+            lead = WALK_SPEED * 0.05
+
+            def keep_going(r, elapsed):
+                p = r['position']
+                return math.hypot(tx - p[0], tz - p[2]) > max(lead, tol_m * 0.6)
+
+            after, held_ms = self.hold_polled(page, 'KeyW', keep_going, 1000 * dist / WALK_SPEED + 600)
+            moved = math.hypot(after['position'][0] - before[0], after['position'][2] - before[2])
+            held = held_ms / 1000
+            expected = WALK_SPEED * held
+            if held > 0.3 and moved < expected * limits['obstruction_ratio']:
+                stalls += 1
+                if stalls >= 2:
+                    pos = after['position']
+                    row = {'step': index, 'what': self.describe(step), 'position': pos, 'yaw': after['yaw'],
+                           'pitch': after['pitch'], 'can_stand': (after.get('ground') or {}).get('canStand'),
+                           'moved_m': round(moved, 3), 'expected_m': round(expected, 3),
+                           'ratio': round(moved / expected, 3) if expected else None, 'obstructed': True}
+                    record['trace'].append(row)
+                    if step.get('expect_obstruction'):
+                        return after
+                    record['obstructions'].append(row)
+                    raise CaptureError(
+                        '%s is blocked: stopped at (%.2f, %.2f) %.2f m short of the target after covering %.2f m of '
+                        'about %.2f m held, can_stand=%s. The harness does not route around walls or teleport: '
+                        'move the waypoint or fix the world (or mark the step "expect_obstruction": true)' % (
+                            where, pos[0], pos[2], math.hypot(tx - pos[0], tz - pos[2]), moved, expected, row['can_stand']))
+            else:
+                stalls = 0
+        raise CaptureError('%s did not converge within 24 corrections' % where)
+
+    def face_toward(self, page, step, route, index):
+        target = step['face_toward']
+        tol = step.get('tol_deg', AIM_STEP_DEFAULTS['tol_deg'])
+        viewport = page.viewport_size
+        cx, cy = viewport['width'] / 2, viewport['height'] / 2
+        hit = self.point_open(page, cx, cy, SEL['stage_view'])
+        if not hit['hit']:
+            raise CaptureError('%s step %d: the mouse drag point (%d, %d) is covered by %s, not the look surface' % (
+                route['id'], index, cx, cy, hit.get('element')))
+        deadline = time.monotonic() + step.get('timeout_ms', 8000) / 1000
+        for _ in range(8):
+            reading = self.read(page)
+            yaw, pitch = aim_angles(reading['position'], target)
+            dyaw, dpitch = wrap_deg(yaw - reading['yaw']), pitch - reading['pitch']
+            if abs(dyaw) <= tol and abs(dpitch) <= tol:
+                return reading
+            if time.monotonic() > deadline:
+                break
+            limit_x, limit_y = viewport['width'] * 0.4, viewport['height'] * 0.4
+            dx = max(-limit_x, min(limit_x, dyaw / DRAG_DEG_PER_PX))
+            dy = max(-limit_y, min(limit_y, dpitch / DRAG_DEG_PER_PX))
+            ms = max(200, math.hypot(dx, dy) / 0.9)  # at most ~900 px/s, never a jerk
+            n = max(6, int(ms / 16))
+            page.mouse.move(cx, cy)
+            page.mouse.down()
+            try:
+                for i in range(1, n + 1):
+                    t = i / n
+                    t = t * t * (3 - 2 * t)  # ease in and out
+                    page.mouse.move(cx + dx * t, cy + dy * t)
+                    page.wait_for_timeout(ms / n)
+            finally:
+                page.mouse.up()
+            page.wait_for_timeout(60)
+        reading = self.read(page)
+        yaw, pitch = aim_angles(reading['position'], target)
+        if abs(wrap_deg(yaw - reading['yaw'])) > tol * 2 or abs(pitch - reading['pitch']) > tol * 2:
+            raise CaptureError('%s step %d (face_toward %s) could not aim: yaw %.1f vs %.1f, pitch %.1f vs %.1f' % (
+                route['id'], index, target, reading['yaw'], yaw, reading['pitch'], pitch))
+        return reading
+
     def run_step(self, page, step, route, index, record, limits):
+        if 'walk_to' in step or 'face_toward' in step:
+            before = self.read(page)['position']
+            if 'walk_to' in step:
+                self.walk_to(page, step, route, index, record, limits)
+            else:
+                self.face_toward(page, step, route, index)
+            after = self.read(page)
+            record['trace'].append({
+                'step': index, 'what': self.describe(step), 'position': after['position'], 'yaw': after['yaw'],
+                'pitch': after['pitch'], 'can_stand': (after.get('ground') or {}).get('canStand'),
+                'moved_m': round(math.hypot(after['position'][0] - before[0], after['position'][2] - before[2]), 3),
+                'expected_m': None, 'ratio': None, 'obstructed': False})
+            return
         before = self.read(page)['position'] if ('hold' in step or 'drag' in step) else None
         if 'hold' in step:
             for key in step['hold']:
@@ -1236,6 +1437,10 @@ class Runner:
             return 'mouse drag (%+d, %+d) px over %d ms' % (step['drag'][0], step['drag'][1], step.get('ms', 400))
         if 'wait' in step:
             return 'stop %d ms' % step['wait']
+        if 'walk_to' in step:
+            return 'walk to (%g, %g) by W holds and Q/E turns' % tuple(step['walk_to'])
+        if 'face_toward' in step:
+            return 'face (%g, %g, %g) by mouse drag' % tuple(step['face_toward'])
         return 'snapshot ' + step['snapshot']
 
     def public_desktop(self, browser):
