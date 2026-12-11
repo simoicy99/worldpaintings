@@ -1,0 +1,166 @@
+{
+  "_generated_by": "tools/atelier_plan.py",
+  "_about": "Generated from references/childs-bath/layout.json. Routes use walk_to and face_toward: closed-loop real keyboard and pointer input, never a teleport. Run with --size native for the painting's own pixel size. Mobile pad vectors are aimed at the artist-marked first waypoint and are unverified until the capture run reads the camera. ",
+  "world": "childs-bath",
+  "original": "public/art/childs-bath/original.jpg",
+  "anchors": "references/childs-bath/anchors.json",
+  "sky_mode": "interior",
+  "comparison_title": "The Child's Bath",
+  "settle_ms": 700,
+  "limits": {
+    "max_route_seconds": 40,
+    "max_walk_video_seconds": 80,
+    "max_mobile_video_seconds": 40,
+    "obstruction_ratio": 0.35
+  },
+  "directions": [
+    {
+      "view": "front",
+      "yaw_offset": 0,
+      "pitch": "start"
+    },
+    {
+      "view": "left",
+      "yaw_offset": 90,
+      "pitch": "start"
+    },
+    {
+      "view": "right",
+      "yaw_offset": -90,
+      "pitch": "start"
+    },
+    {
+      "view": "back",
+      "yaw_offset": 180,
+      "pitch": "start"
+    },
+    {
+      "view": "up",
+      "yaw_offset": 0,
+      "pitch": 62
+    }
+  ],
+  "routes": [
+    {
+      "id": "route-1-pitcher-side",
+      "purpose": "Step out to the right of the easel line and walk down the open rug to stand 0.75 m from the pitcher on its handle side: the handle loop, the hollow mouth and the round of the basin turn in front of the skirt, with the child's feet in the water and the towel horse beyond (about 2.2 m).",
+      "target": "pitcher",
+      "start_xz": [
+        0,
+        0
+      ],
+      "end_region": {
+        "centre": [
+          0.95,
+          -1.7
+        ],
+        "radius": 0.6
+      },
+      "steps": [
+        {
+          "walk_to": [
+            0.9,
+            -0.7
+          ]
+        },
+        {
+          "walk_to": [
+            0.95,
+            -1.7
+          ]
+        },
+        {
+          "face_toward": [
+            0.0,
+            0.2,
+            -2.0
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "route-1-pitcher-side-view"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "id": "route-2-hall-doorway",
+      "purpose": "Turn away from the canvas, cross to the door behind and right of the painter, pass through the 0.9 m opening into the hall and turn round: the whole bathing group is seen in context across the room, framed by the door casing, with the chest behind and the window light from the left (about 3.3 m).",
+      "target": "doorway",
+      "start_xz": [
+        0,
+        0
+      ],
+      "end_region": {
+        "centre": [
+          0.62,
+          2.85
+        ],
+        "radius": 0.6
+      },
+      "steps": [
+        {
+          "walk_to": [
+            0.68,
+            1.2
+          ]
+        },
+        {
+          "walk_to": [
+            0.68,
+            2.45
+          ]
+        },
+        {
+          "walk_to": [
+            0.62,
+            2.85
+          ]
+        },
+        {
+          "face_toward": [
+            0.0,
+            0.6,
+            -2.4
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "route-2-hall-doorway-view"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    }
+  ],
+  "mobile": {
+    "viewport": [
+      390,
+      844
+    ],
+    "device_scale_factor": 3,
+    "screenshot_scale": "device",
+    "joystick_vector": [
+      0.671,
+      -0.522
+    ],
+    "joystick_ms": 500,
+    "drag_px": [
+      -140,
+      0
+    ],
+    "drag_ms": 700,
+    "together_vector": [
+      0.385,
+      -0.758
+    ],
+    "together_ms": 500
+  }
+}

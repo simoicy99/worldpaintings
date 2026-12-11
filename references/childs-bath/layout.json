@@ -1,0 +1,40 @@
+{
+  "title": "The Child's Bath: bathing room and hall, as built",
+  "bounds": [-2.9, -4.7, 2.9, 3.6],
+  "painter": [0, 0],
+  "key": "Metres. +X right, -Z ahead toward the painted chest. Painter's eye 1.45 m, 30 degree vertical field, pitch -23.5 degrees, looking steeply down onto the group; the rug meets the skirting on image row 0.324. Room 5.0 x 6.33 m (x -2.5 to 2.5, z -4.43 to 1.9), ceiling 2.7 m. The wall behind the painter (z 1.9 to 2.04) has a real door opening 0.9 m wide (x 0.25 to 1.15); beyond it a hall 3.7 x 1.26 m (x -1.2 to 2.5, z 2.04 to 3.3). Daylight from the casement in the left wall (toward [-0.7, 0.75, 0.25]); shadows fall to the right and a little away from the painter. Walking keeps 0.25 m from every wall and solid.",
+  "features": [
+    { "id": "bath-group", "label": "Mother on a low seat with the child on her lap; striped skirt spreads to the right", "at": [0.0, -2.6], "radius": 0.6 },
+    { "id": "basin", "label": "Wash basin 0.44 m across, 0.14 m high, the child's feet in the water", "at": [-0.09, -2.14], "radius": 0.22 },
+    { "id": "pitcher", "label": "Floral pitcher 0.36 m tall with handle loop to the right", "at": [0.22, -1.8], "radius": 0.11 },
+    { "id": "chest", "label": "Painted green chest with gold-lined drawers, 1.43 x 0.43 m, 1.0 m high, against the back wall", "at": [0.43, -4.21], "radius": 0.72 },
+    { "id": "towel-horse", "label": "Wooden towel horse with a draped towel, left of the group", "at": [-1.25, -2.75], "radius": 0.35 },
+    { "id": "linen-cabinet", "label": "Linen cabinet 0.62 x 0.5 m with folded towels and soap dish, left wall", "at": [-2.23, -3.35], "radius": 0.4 },
+    { "id": "bath-things", "label": "Soap dish and sponge on the rug by the basin", "at": [-0.74, -2.0], "radius": 0.1 },
+    { "id": "bentwood-chair", "label": "Bentwood chair with cane seat, left wall", "at": [-2.05, -1.9], "radius": 0.28 },
+    { "id": "window", "label": "Casement 1.3 m wide with two lace curtains, left wall beside the painter", "at": [-2.5, -0.1], "radius": 0.65 },
+    { "id": "stool", "label": "Upholstered stool on turned legs, right wall", "at": [2.05, -2.3], "radius": 0.28 },
+    { "id": "side-table", "label": "Side table with drawer and porcelain vase, right wall", "at": [2.22, 0.35], "radius": 0.4 },
+    { "id": "doorway", "label": "Moulded doorway 0.9 m wide behind the painter, door open into the hall", "at": [0.7, 1.97], "radius": 0.45 },
+    { "id": "hall-picture", "label": "Framed flower picture on the hall wall opposite the door", "at": [0.1, 3.28], "radius": 0.3 },
+    { "id": "peg-rail", "label": "Peg rail with hanging linen at the left end of the hall", "at": [-1.18, 2.67], "radius": 0.3 }
+  ],
+  "routes": [
+    {
+      "id": "route-1-pitcher-side",
+      "purpose": "Step out to the right of the easel line and walk down the open rug to stand 0.75 m from the pitcher on its handle side: the handle loop, the hollow mouth and the round of the basin turn in front of the skirt, with the child's feet in the water and the towel horse beyond (about 2.2 m).",
+      "waypoints": [[0, 0], [0.9, -0.7], [0.95, -1.7]],
+      "lookAt": [0.0, 0.2, -2.0],
+      "target": "pitcher"
+    },
+    {
+      "id": "route-2-hall-doorway",
+      "purpose": "Turn away from the canvas, cross to the door behind and right of the painter, pass through the 0.9 m opening into the hall and turn round: the whole bathing group is seen in context across the room, framed by the door casing, with the chest behind and the window light from the left (about 3.3 m).",
+      "waypoints": [[0, 0], [0.68, 1.2], [0.68, 2.45], [0.62, 2.85]],
+      "lookAt": [0.0, 0.6, -2.4],
+      "target": "doorway"
+    }
+  ],
+  "sky_mode": "interior",
+  "map_note": "Everything named is solid. The group, basin and pitcher close x -0.65 to 0.75 between z -3.3 and -1.45; pass them on either side. Behind the group only a 0.2 m strip (z -3.75 to -3.53) stays passable in front of the chest (front at z -4.0); neither route uses it. The door leaf stands open in the hall from the hinge at (1.15, 2.04) to (1.31, 2.93) and closes the hall to the right of x 0.88; the hall is walkable from x -0.95 to 0.88, z 2.29 to 3.05. The doorway itself is walkable for x 0.45 to 0.95. The rug is 3.5 x 5.42 m (x -1.75 to 1.75, z -4.12 to 1.3); bare boards elsewhere."
+}
