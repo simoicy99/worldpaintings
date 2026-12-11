@@ -99,6 +99,28 @@ function rasterChecks(): void {
   check('inpaint leaves unmasked paint untouched', untouched);
   check('inpaint fills sky from sky only', skyOk);
   check('inpaint fills ground from ground only', groundOk);
+
+  // a unique bright feature beside the hole (a moon) is not copied or mirrored into the fill
+  const moon = before.slice();
+  for (let y = 22; y < 28; y++) for (let x = 30; x < 36; x++) moon.set([255, 250, 230, 255], (y * W + x) * 4);
+  for (let i = 0; i < W * H; i++) if (mask[i]) moon.set([250, 10, 10, 255], i * 4);
+  inpaint(moon, W, H, mask, 50);
+  let brightest = 0;
+  for (let i = 0; i < W * H; i++) if (mask[i]) brightest = Math.max(brightest, moon[i * 4]);
+  check('inpaint does not duplicate a unique bright feature', brightest < 60 + 45, `max red ${brightest}`);
+
+  // with a guide (registered empty landscape) the hole takes the guide's paint, matched in colour at its boundary
+  const guide = new Uint8ClampedArray(W * H * 4);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) guide.set(y < 50 ? [80, 110, 220, 255] : [60, 180, 70, 255], (y * W + x) * 4);
+  const guided = before.slice();
+  for (let i = 0; i < W * H; i++) if (mask[i]) guided.set([250, 10, 10, 255], i * 4);
+  inpaint(guided, W, H, mask, 50, guide);
+  let gErr = 0;
+  for (let i = 0; i < W * H; i++) {
+    if (!mask[i]) continue;
+    for (let ch = 0; ch < 3; ch++) gErr = Math.max(gErr, Math.abs(guided[i * 4 + ch] - before[i * 4 + ch]));
+  }
+  check('guided inpaint matches the surrounding colour', gErr <= 3, `max err ${gErr}`);
 }
 
 function reliefChecks(): void {

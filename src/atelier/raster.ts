@@ -106,59 +106,94 @@ interface Level {
  * The image is split at row `split` (the painted horizon) and each band is
  * filled only from its own known pixels, so sky never bleeds into ground or
  * the reverse. Work is limited to the band's mask bounding box plus a margin.
- * Low frequencies come from a push-pull pyramid; brush detail is mirrored in
- * from the nearest unmasked pixels of the same row so the fill keeps the
- * painting's grain instead of reading as a smear.
+ *
+ * With a `guide` (an empty-landscape plate registered on the same pixels) the
+ * hole takes the guide's own paint, shifted by a smooth membrane of the
+ * original-minus-guide difference so its colour meets the surrounding original
+ * at every boundary. Without one, low frequencies come from a push-pull pyramid
+ * and brush grain is translated in tile by tile from nearby known paint (never
+ * mirrored, so nothing reflects into a symmetric copy), with strong features
+ * (a moon, a highlight, a dark limb) attenuated so no landmark is duplicated.
  */
-export function inpaint(data: Uint8ClampedArray, W: number, H: number, mask: Uint8Array, split: number): void {
+export function inpaint(
+  data: Uint8ClampedArray,
+  W: number,
+  H: number,
+  mask: Uint8Array,
+  split: number,
+  guide?: Uint8ClampedArray | null,
+): void {
   const s = Math.max(0, Math.min(H, Math.round(split)));
-  fillBand(data, W, mask, 0, s);
-  fillBand(data, W, mask, s, H);
+  fillBand(data, W, mask, 0, s, guide ?? null, guide ? null : coarseMean(data, W, mask, 0, s));
+  fillBand(data, W, mask, s, H, guide ?? null, guide ? null : coarseMean(data, W, mask, s, H));
 }
 
-function fillBand(data: Uint8ClampedArray, W: number, mask: Uint8Array, r0: number, r1: number): void {
-  if (r1 - r0 < 1) return;
-  let minX = W;
-  let maxX = -1;
-  let minY = r1;
-  let maxY = r0 - 1;
+const CB = 8; // block size of the coarse low-pass used to isolate brush detail
+
+interface Coarse {
+  r0: number; // first row of the band (blocks never straddle the horizon split)
+  bw: number;
+  bh: number;
+  c: Float32Array; // mean rgb of the known pixels of each block (or -1 when none)
+}
+
+function coarseMean(data: Uint8ClampedArray, W: number, mask: Uint8Array, r0: number, r1: number): Coarse {
+  const bw = Math.ceil(W / CB);
+  const bh = Math.max(1, Math.ceil((r1 - r0) / CB));
+  const c = new Float32Array(bw * bh * 3);
+  const n = new Float32Array(bw * bh);
   for (let y = r0; y < r1; y++) {
-    const row = y * W;
+    const by = (((y - r0) / CB) | 0) * bw;
     for (let x = 0; x < W; x++) {
-      if (!mask[row + x]) continue;
-      if (x < minX) minX = x;
-      if (x > maxX) maxX = x;
-      if (y < minY) minY = y;
-      if (y > maxY) maxY = y;
+      const i = y * W + x;
+      if (mask[i]) continue;
+      const b = by + ((x / CB) | 0);
+      n[b]++;
+      c[b * 3] += data[i * 4];
+      c[b * 3 + 1] += data[i * 4 + 1];
+      c[b * 3 + 2] += data[i * 4 + 2];
     }
   }
-  if (maxX < 0) return;
-  const margin = Math.round(24 + 0.25 * Math.max(maxX - minX, maxY - minY));
-  const x0 = Math.max(0, minX - margin);
-  const x1 = Math.min(W - 1, maxX + margin);
-  const y0 = Math.max(r0, minY - margin);
-  const y1 = Math.min(r1 - 1, maxY + margin);
-  const w = x1 - x0 + 1;
-  const h = y1 - y0 + 1;
-
-  // level 0 of the pyramid
-  const base: Level = { w, h, c: new Float32Array(w * h * 3), a: new Float32Array(w * h) };
-  let known = 0;
-  for (let y = 0; y < h; y++) {
-    for (let x = 0; x < w; x++) {
-      const gi = (y + y0) * W + (x + x0);
-      const li = y * w + x;
-      if (mask[gi]) continue;
-      known++;
-      base.a[li] = 1;
-      base.c[li * 3] = data[gi * 4];
-      base.c[li * 3 + 1] = data[gi * 4 + 1];
-      base.c[li * 3 + 2] = data[gi * 4 + 2];
-    }
+  for (let b = 0; b < n.length; b++) {
+    if (n[b] > 0) {
+      c[b * 3] /= n[b];
+      c[b * 3 + 1] /= n[b];
+      c[b * 3 + 2] /= n[b];
+    } else c[b * 3] = -1;
   }
-  if (known === 0) return; // a band fully covered by reliefs keeps its original paint
+  return { r0, bw, bh, c };
+}
 
-  // push: weighted downsampling until a single pixel
+/** Bilinear coarse mean at pixel (x, y); falls back to `own` where a block has no known paint. */
+function coarseAt(k: Coarse, x: number, y: number, ch: number, own: number): number {
+  const fx = Math.min(k.bw - 1, Math.max(0, (x + 0.5) / CB - 0.5));
+  const fy = Math.min(k.bh - 1, Math.max(0, (y - k.r0 + 0.5) / CB - 0.5));
+  const ix = Math.floor(fx);
+  const iy = Math.floor(fy);
+  const tx = fx - ix;
+  const ty = fy - iy;
+  const jx = Math.min(k.bw - 1, ix + 1);
+  const jy = Math.min(k.bh - 1, iy + 1);
+  let s = 0;
+  let w = 0;
+  const add = (bx: number, by: number, wt: number) => {
+    const b = by * k.bw + bx;
+    if (wt <= 0 || k.c[b * 3] < 0) return;
+    s += k.c[b * 3 + ch] * wt;
+    w += wt;
+  };
+  add(ix, iy, (1 - tx) * (1 - ty));
+  add(jx, iy, tx * (1 - ty));
+  add(ix, jy, (1 - tx) * ty);
+  add(jx, jy, tx * ty);
+  return w > 0 ? s / w : own;
+}
+
+/**
+ * Push-pull completion of a premultiplied level (weights 0..1): returns complete,
+ * non-premultiplied colours for every pixel, known ones unchanged.
+ */
+function pullPush(base: Level): Float32Array {
   const levels: Level[] = [base];
   while (levels[levels.length - 1].w > 1 || levels[levels.length - 1].h > 1) {
     const p = levels[levels.length - 1];
@@ -186,123 +221,192 @@ function fillBand(data: Uint8ClampedArray, W: number, mask: Uint8Array, r0: numb
     }
     levels.push(q);
   }
-
-  // pull: complete each level from its (already complete) parent, bilinear
-  const low: Float32Array[] = []; // complete colours per level (not premultiplied)
+  let parentCol: Float32Array | null = null;
+  let parent: Level | null = null;
   for (let l = levels.length - 1; l >= 0; l--) {
     const L = levels[l];
     const out = new Float32Array(L.w * L.h * 3);
-    const parent = l + 1 < levels.length ? { lv: levels[l + 1], col: low[l + 1] } : null;
     for (let y = 0; y < L.h; y++) {
       for (let x = 0; x < L.w; x++) {
         const i = y * L.w + x;
-        const a = L.a[i];
-        let pr = 0;
-        let pg = 0;
-        let pb = 0;
-        if (parent && a < 1) {
-          const P = parent.lv;
-          const fx = Math.min(P.w - 1, Math.max(0, (x + 0.5) / 2 - 0.5));
-          const fy = Math.min(P.h - 1, Math.max(0, (y + 0.5) / 2 - 0.5));
-          const ix = Math.floor(fx);
-          const iy = Math.floor(fy);
-          const tx = fx - ix;
-          const ty = fy - iy;
-          const jx = Math.min(P.w - 1, ix + 1);
-          const jy = Math.min(P.h - 1, iy + 1);
-          const col = parent.col;
-          for (let ch = 0; ch < 3; ch++) {
-            const v00 = col[(iy * P.w + ix) * 3 + ch];
-            const v10 = col[(iy * P.w + jx) * 3 + ch];
-            const v01 = col[(jy * P.w + ix) * 3 + ch];
-            const v11 = col[(jy * P.w + jx) * 3 + ch];
-            const v = (v00 * (1 - tx) + v10 * tx) * (1 - ty) + (v01 * (1 - tx) + v11 * tx) * ty;
-            if (ch === 0) pr = v;
-            else if (ch === 1) pg = v;
-            else pb = v;
-          }
+        const k = 1 - L.a[i];
+        out[i * 3] = L.c[i * 3];
+        out[i * 3 + 1] = L.c[i * 3 + 1];
+        out[i * 3 + 2] = L.c[i * 3 + 2];
+        if (!parent || !parentCol || k <= 0) continue;
+        const fx = Math.min(parent.w - 1, Math.max(0, (x + 0.5) / 2 - 0.5));
+        const fy = Math.min(parent.h - 1, Math.max(0, (y + 0.5) / 2 - 0.5));
+        const ix = Math.floor(fx);
+        const iy = Math.floor(fy);
+        const tx = fx - ix;
+        const ty = fy - iy;
+        const jx = Math.min(parent.w - 1, ix + 1);
+        const jy = Math.min(parent.h - 1, iy + 1);
+        for (let ch = 0; ch < 3; ch++) {
+          const v00 = parentCol[(iy * parent.w + ix) * 3 + ch];
+          const v10 = parentCol[(iy * parent.w + jx) * 3 + ch];
+          const v01 = parentCol[(jy * parent.w + ix) * 3 + ch];
+          const v11 = parentCol[(jy * parent.w + jx) * 3 + ch];
+          out[i * 3 + ch] += k * ((v00 * (1 - tx) + v10 * tx) * (1 - ty) + (v01 * (1 - tx) + v11 * tx) * ty);
         }
-        // premultiplied colour with weight a <= 1, completed by the parent for the missing share
-        const k = 1 - a;
-        out[i * 3] = L.c[i * 3] + k * pr;
-        out[i * 3 + 1] = L.c[i * 3 + 1] + k * pg;
-        out[i * 3 + 2] = L.c[i * 3 + 2] + k * pb;
       }
     }
-    low[l] = out;
+    parentCol = out;
+    parent = L;
   }
-  const fill = low[0];
+  return parentCol as Float32Array;
+}
 
-  // local low-pass of the known paint (level 3 of the completed pyramid) to isolate brush-scale detail
-  const blurLevel = Math.min(3, levels.length - 1);
-  const BL = levels[blurLevel];
-  const blur = low[blurLevel];
-  const scale = 1 << blurLevel;
-  const lowAt = (x: number, y: number, ch: number): number => {
-    const fx = Math.min(BL.w - 1, Math.max(0, (x + 0.5) / scale - 0.5));
-    const fy = Math.min(BL.h - 1, Math.max(0, (y + 0.5) / scale - 0.5));
-    const ix = Math.floor(fx);
-    const iy = Math.floor(fy);
-    const tx = fx - ix;
-    const ty = fy - iy;
-    const jx = Math.min(BL.w - 1, ix + 1);
-    const jy = Math.min(BL.h - 1, iy + 1);
-    const v00 = blur[(iy * BL.w + ix) * 3 + ch];
-    const v10 = blur[(iy * BL.w + jx) * 3 + ch];
-    const v01 = blur[(jy * BL.w + ix) * 3 + ch];
-    const v11 = blur[(jy * BL.w + jx) * 3 + ch];
-    return (v00 * (1 - tx) + v10 * tx) * (1 - ty) + (v01 * (1 - tx) + v11 * tx) * ty;
-  };
-  const isKnown = (x: number, y: number): boolean =>
-    x >= 0 && x < w && y >= 0 && y < h && base.a[y * w + x] > 0;
+/**
+ * Smooth completion of a sparse colour field on a w x h grid (`a` = weight per cell, `c` =
+ * rgb already multiplied by it). Exported for the surround's colour membrane.
+ */
+export function membrane(c: Float32Array, a: Float32Array, w: number, h: number): Float32Array {
+  return pullPush({ w, h, c, a });
+}
 
+function fillBand(
+  data: Uint8ClampedArray,
+  W: number,
+  mask: Uint8Array,
+  r0: number,
+  r1: number,
+  guide: Uint8ClampedArray | null,
+  coarse: Coarse | null,
+): void {
+  if (r1 - r0 < 1) return;
+  let minX = W;
+  let maxX = -1;
+  let minY = r1;
+  let maxY = r0 - 1;
+  for (let y = r0; y < r1; y++) {
+    const row = y * W;
+    for (let x = 0; x < W; x++) {
+      if (!mask[row + x]) continue;
+      if (x < minX) minX = x;
+      if (x > maxX) maxX = x;
+      if (y < minY) minY = y;
+      if (y > maxY) maxY = y;
+    }
+  }
+  if (maxX < 0) return;
+  const margin = Math.round(24 + 0.25 * Math.max(maxX - minX, maxY - minY));
+  const x0 = Math.max(0, minX - margin);
+  const x1 = Math.min(W - 1, maxX + margin);
+  const y0 = Math.max(r0, minY - margin);
+  const y1 = Math.min(r1 - 1, maxY + margin);
+  const w = x1 - x0 + 1;
+  const h = y1 - y0 + 1;
+
+  // level 0: known paint (or, with a guide, the original-minus-guide difference)
+  const base: Level = { w, h, c: new Float32Array(w * h * 3), a: new Float32Array(w * h) };
+  let known = 0;
   for (let y = 0; y < h; y++) {
-    let x = 0;
-    while (x < w) {
-      if (base.a[y * w + x] > 0) {
-        x++;
-        continue;
+    for (let x = 0; x < w; x++) {
+      const gi = (y + y0) * W + (x + x0);
+      const li = y * w + x;
+      if (mask[gi]) continue;
+      known++;
+      base.a[li] = 1;
+      for (let ch = 0; ch < 3; ch++) base.c[li * 3 + ch] = data[gi * 4 + ch] - (guide ? guide[gi * 4 + ch] : 0);
+    }
+  }
+  if (known === 0) return; // a band fully covered by reliefs keeps its original paint
+  const fill = pullPush(base);
+
+  if (guide) {
+    // the empty landscape's own paint, matched to the original along every hole boundary
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        const li = y * w + x;
+        if (base.a[li] > 0) continue;
+        const gi = (y + y0) * W + (x + x0);
+        for (let ch = 0; ch < 3; ch++) data[gi * 4 + ch] = guide[gi * 4 + ch] + fill[li * 3 + ch];
       }
-      let e = x;
-      while (e + 1 < w && base.a[y * w + e + 1] === 0) e++;
-      // masked run [x, e] on this row
-      for (let m = x; m <= e; m++) {
-        const left = m - x;
-        const right = e - m;
-        // mirror across the nearer run edge, falling back to the other side or the row above/below
-        let sx = left <= right ? x - 1 - left : e + 1 + right;
-        let sy = y;
-        if (!isKnown(sx, sy)) sx = left <= right ? e + 1 + right : x - 1 - left;
-        if (!isKnown(sx, sy)) {
-          sx = m;
-          sy = -1;
-          for (let k = 1; k < h; k++) {
-            if (isKnown(m, y - k)) {
-              sy = y - k - (k - 1);
-              break;
-            }
-            if (isKnown(m, y + k)) {
-              sy = y + k + (k - 1);
-              break;
-            }
+    }
+    return;
+  }
+
+  // brush grain, translated tile by tile from the nearest mostly-known tile of the same band
+  const TS = Math.max(16, Math.round(Math.max(W, r1 - r0, 600) / 48));
+  const H = data.length / 4 / W;
+  const known01 = (x: number, y: number): boolean => x >= 0 && x < W && y >= r0 && y < r1 && y < H && !mask[y * W + x];
+  const nx = Math.ceil(w / TS);
+  const ny = Math.ceil(h / TS);
+  const offX = new Int32Array(nx * ny);
+  const offY = new Int32Array(nx * ny);
+  const okT = new Uint8Array(nx * ny);
+  const cands: Array<[number, number]> = [];
+  for (let k = 1; k <= 14; k++) {
+    cands.push([k, 0], [-k, 0]);
+    if (k <= 6) cands.push([0, -k], [0, k], [k, -k], [-k, k], [k, k], [-k, -k]);
+  }
+  cands.sort((a, b) => Math.hypot(a[0], a[1] * 1.3) - Math.hypot(b[0], b[1] * 1.3));
+  for (let ty = 0; ty < ny; ty++) {
+    for (let tx = 0; tx < nx; tx++) {
+      const t = ty * nx + tx;
+      const gx = x0 + tx * TS;
+      const gy = y0 + ty * TS;
+      // a stable per-tile rotation of the candidate order, so neighbouring tiles rarely copy the same source
+      const r = (tx * 7 + ty * 13) % 4;
+      for (let ci = 0; ci < cands.length; ci++) {
+        const [cx, cy] = cands[ci < 4 ? (ci + r) % 4 : ci];
+        const ox = cx * TS;
+        const oy = cy * TS;
+        let good = 0;
+        for (let sy = 0; sy < 5; sy++) {
+          for (let sx = 0; sx < 5; sx++) {
+            if (known01(gx + ox + (((sx + 0.5) * TS) / 5 | 0), gy + oy + (((sy + 0.5) * TS) / 5 | 0))) good++;
           }
-          if (!isKnown(sx, sy)) sy = -1;
         }
-        const li = y * w + m;
-        const gi = (y + y0) * W + (m + x0);
-        const dist = Math.min(left, right) + 1;
-        const fade = 0.9 * Math.max(0.45, 1 - dist / 260);
-        for (let ch = 0; ch < 3; ch++) {
-          let v = fill[li * 3 + ch];
-          if (sy >= 0) {
-            const sgi = (sy + y0) * W + (sx + x0);
-            const detail = data[sgi * 4 + ch] - lowAt(sx, sy, ch);
-            v += Math.max(-70, Math.min(70, detail)) * fade;
-          }
-          data[gi * 4 + ch] = v;
+        if (good >= 22) {
+          offX[t] = ox;
+          offY[t] = oy;
+          okT[t] = 1;
+          break;
         }
       }
-      x = e + 1;
+    }
+  }
+  const k = coarse as Coarse;
+  const det = [0, 0, 0];
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const li = y * w + x;
+      if (base.a[li] > 0) continue;
+      const gx = x + x0;
+      const gy = y + y0;
+      const gi = gy * W + gx;
+      const fx = Math.min(nx - 1, Math.max(0, (x + 0.5) / TS - 0.5));
+      const fy = Math.min(ny - 1, Math.max(0, (y + 0.5) / TS - 0.5));
+      const ix = Math.floor(fx);
+      const iy = Math.floor(fy);
+      const ax = fx - ix;
+      const ay = fy - iy;
+      det[0] = det[1] = det[2] = 0;
+      let wsum = 0;
+      for (let q = 0; q < 4; q++) {
+        const tx = Math.min(nx - 1, ix + (q & 1));
+        const ty = Math.min(ny - 1, iy + (q >> 1));
+        const wt = ((q & 1) ? ax : 1 - ax) * ((q >> 1) ? ay : 1 - ay);
+        const t = ty * nx + tx;
+        if (wt <= 0 || !okT[t]) continue;
+        const sx = gx + offX[t];
+        const sy = gy + offY[t];
+        if (!known01(sx, sy)) continue;
+        const si = (sy * W + sx) * 4;
+        for (let ch = 0; ch < 3; ch++) det[ch] += (data[si + ch] - coarseAt(k, sx, sy, ch, data[si + ch])) * wt;
+        wsum += wt;
+      }
+      if (wsum > 0) {
+        for (let ch = 0; ch < 3; ch++) det[ch] /= wsum;
+      }
+      // strong features are not grain: a moon or a limb copied in would read as a second one
+      const lum = 0.3 * det[0] + 0.59 * det[1] + 0.11 * det[2];
+      const att = (0.8 * Math.min(1, wsum * 1.5)) / (1 + (lum / 26) ** 2);
+      for (let ch = 0; ch < 3; ch++) {
+        data[gi * 4 + ch] = fill[li * 3 + ch] + Math.max(-36, Math.min(36, det[ch] * att));
+      }
     }
   }
 }

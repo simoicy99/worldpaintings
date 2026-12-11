@@ -8,6 +8,7 @@ import { Painter } from './painter';
 import { dilate, fillPolygon, inpaint, meanColor, type Outline } from './raster';
 import { convexHull, reliefGeometry, type ReliefShape } from './relief';
 import { makeGrain, painterUniforms, reliefMaterial, studyHorizon, type ShaderShared } from './shaders';
+import { surroundComposite, surroundGuide, surroundRect } from './surround';
 
 export type { TreeStyle } from './flora';
 export type { ReliefShape } from './relief';
@@ -161,6 +162,43 @@ function lowerMean(img: HTMLImageElement): THREE.Color {
   return srgb(meanColor(d, 48, 0, 21, 48, 32));
 }
 
+/**
+ * Each relief's own paint: the mean of the original inside its outline over the pixels that
+ * differ from the cleaned plate there (the object, not the sky or ground its rough outline took
+ * in). Its sides and back are painted with it, so no projected front can show from behind.
+ */
+function ownPaint(img: HTMLImageElement, plate: HTMLCanvasElement, reliefs: ReliefRecord[]): void {
+  const s = Math.min(1, 192 / Math.max(img.naturalWidth, img.naturalHeight));
+  const w = Math.max(1, Math.round(img.naturalWidth * s));
+  const h = Math.max(1, Math.round(img.naturalHeight * s));
+  const c = document.createElement('canvas');
+  c.width = w;
+  c.height = h;
+  const g = c.getContext('2d', { willReadFrequently: true });
+  if (!g) return;
+  g.drawImage(img, 0, 0, w, h);
+  const o = g.getImageData(0, 0, w, h).data;
+  g.drawImage(plate, 0, 0, w, h);
+  const p = g.getImageData(0, 0, w, h).data;
+  const m = new Uint8Array(w * h);
+  for (const r of reliefs) {
+    m.fill(0);
+    fillPolygon(m, w, h, r.outline, 1);
+    const acc = [0, 0, 0, 0, 0, 0, 0, 0];
+    for (let i = 0; i < m.length; i++) {
+      if (!m[i]) continue;
+      const d = Math.abs(o[i * 4] - p[i * 4]) + Math.abs(o[i * 4 + 1] - p[i * 4 + 1]) + Math.abs(o[i * 4 + 2] - p[i * 4 + 2]);
+      const k = d > 36 ? 4 : 0; // object pixels weigh in strongly, background-like ones barely
+      const wt = k + 0.05;
+      acc[0] += o[i * 4] * wt;
+      acc[1] += o[i * 4 + 1] * wt;
+      acc[2] += o[i * 4 + 2] * wt;
+      acc[3] += wt;
+    }
+    if (acc[3] > 0) r.own.value.copy(srgb([acc[0] / acc[3], acc[1] / acc[3], acc[2] / acc[3]]));
+  }
+}
+
 const smooth = (a: number, b: number, x: number) => {
   const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
   return t * t * (3 - 2 * t);
@@ -170,6 +208,8 @@ interface ReliefRecord {
   depth: number;
   rank: THREE.IUniform<number>;
   outline: Outline;
+  /** the object's own paint (mean of its painted pixels), for its sides and back */
+  own: THREE.IUniform<THREE.Color>;
 }
 
 /**
@@ -182,8 +222,10 @@ export function makeAtelier(spec: AtelierSpec): WorldFactory {
 
 async function createAtelierWorld(scene: THREE.Scene, spec: AtelierSpec): Promise<WalkableWorld> {
   const interior = spec.kind === 'interior';
-  const [img, ...sides] = await Promise.all([
+  const surRect = surroundRect(spec.id);
+  const [img, surImg, ...sides] = await Promise.all([
     loadImage(artUrl(spec.id, 'original.jpg')),
+    surRect ? loadImage(artUrl(spec.id, 'surround.webp')).catch(() => null) : Promise.resolve(null),
     ...(['left', 'right', 'back'] as const).map((s) => loadImage(artUrl(spec.id, `${s}.webp`)).catch(() => null)),
   ]);
   const W = img.naturalWidth;
@@ -251,6 +293,7 @@ async function createAtelierWorld(scene: THREE.Scene, spec: AtelierSpec): Promis
     painter: painterUniforms(painter),
     original: { value: original },
     idMap: { value: null },
+    plate: { value: null },
   };
   const kit = new Kit(shared);
   const nav = new Nav(range, spec.bounded);
@@ -343,8 +386,9 @@ async function createAtelierWorld(scene: THREE.Scene, spec: AtelierSpec): Promis
         return g;
       }
       const rank = { value: 0 };
-      reliefs.push({ depth: o.depth, rank, outline });
-      const mesh = new THREE.Mesh(geo, reliefMaterial(shared, new THREE.Color(o.color), rank));
+      const own = { value: new THREE.Color(o.color) };
+      reliefs.push({ depth: o.depth, rank, outline, own });
+      const mesh = new THREE.Mesh(geo, reliefMaterial(shared, new THREE.Color(o.color), rank, own));
       mesh.name = `${o.name}:volume`;
       mesh.castShadow = true;
       mesh.receiveShadow = true;
@@ -423,11 +467,25 @@ async function createAtelierWorld(scene: THREE.Scene, spec: AtelierSpec): Promis
         dilate(m, W, H, pad);
         for (let i = 0; i < m.length; i++) if (m[i]) mask[i] = 1;
       }
-      inpaint(image.data, W, H, mask, horizon * H);
+      // a registered surround supplies the empty landscape behind the erased objects
+      const guide = surImg && surRect ? surroundGuide(surImg, surRect, W, H) : null;
+      inpaint(image.data, W, H, mask, horizon * H, guide);
       c2d.putImageData(image, 0, 0);
     }
     const plate = colorTexture(canvas, 8);
     ownedTextures.push(plate);
+    shared.plate.value = plate;
+    if (reliefs.length) ownPaint(img, canvas, reliefs);
+
+    /* ----- registered surround: the cleaned plate inside, the generated landscape around ----- */
+    let surround: THREE.Texture | null = null;
+    if (surImg && surRect) {
+      const comp = surroundComposite(surImg, surRect, canvas);
+      if (comp) {
+        surround = colorTexture(comp, 4);
+        ownedTextures.push(surround);
+      }
+    }
 
     /* ----- relief occlusion ranks: nearer reliefs hide their paint from farther ones ----- */
     const sorted = reliefs.slice().sort((a, b) => a.depth - b.depth);
@@ -458,6 +516,7 @@ async function createAtelierWorld(scene: THREE.Scene, spec: AtelierSpec): Promis
     const envUniforms: Record<string, THREE.IUniform> = {
       ...shared.painter,
       uPlate: { value: plate },
+      uIdMap: shared.idMap,
       uSideL: { value: sideTex[0] ?? plate },
       uSideR: { value: sideTex[1] ?? plate },
       uSideB: { value: sideTex[2] ?? plate },
@@ -479,6 +538,9 @@ async function createAtelierWorld(scene: THREE.Scene, spec: AtelierSpec): Promis
       uKind: { value: spec.kind === 'outdoor' ? 0 : spec.kind === 'canopy' ? 1 : 2 },
       ...swatchUniforms(image.data, mask, W, H, horizon, painter, fromGround),
       uRimR: { value: R },
+      uSur: { value: surround ?? plate },
+      uSurOn: { value: surround ? 1 : 0 },
+      uSurRect: { value: new THREE.Vector4(...(surRect ?? [0, 0, 1, 1])) },
     };
     const shadowRadius = Math.min(70, range + 14);
     const shell = room ? buildRoom(room, surface, envUniforms) : buildOutdoorShell(painter, R, surface, envUniforms, shadowRadius);

@@ -1,0 +1,15 @@
+{
+  "id": "landers-peak",
+  "source_rect_uv": [
+    0.18,
+    0.3083333,
+    0.82,
+    0.6916667
+  ],
+  "purpose": "An extended clean background behind physically reconstructed foreground objects. The opening still uses the museum crop.",
+  "prompt": "Paint one full-bleed SQUARE continuous environmental background plate for a historically grounded walkable painting. The first reference is a position guide: the museum painting is centered at normalized rectangle [0.18, 0.3083333, 0.82, 0.6916667] on a wider square. Use the original central composition only to REGISTER horizon height, sloping terrain, lighting and brushwork. The large margins are working space, not a mat. Fill the entire square, expand naturally beyond all four edges, no border or inset, no edge of canvas; maintain the internal geometry and perspective of the guide when central occluding objects are removed. The second reference is the same museum landscape at full size, supplied for the brushwork and palette. A broad nineteenth-century view of the grassy foothills and lake of the Wind River range. Carefully keep the distant sunlit alpine chain, evening daylight and the low far shore visually continuous at the guide position. Remove ALL near cottonwood clumps, individual foreground trunks, figures, ponies, tipis, utensils, meat rack and camp. Reveal unrhythmic grass of deep warm olive, the calm greenish reflective lake and the lighter distant valley at the physical locations those objects hid. Extend either side with natural tree belts, gentle foothills, atmosphere and pale blue cloud-streaked sky in Bierstadt’s light without placing new heroic mountains or waterfalls to either side. No painted borders, seam, repeated camp and no sudden colour change to generic bright blue. This asset should be what the painter would see in one continuous space if the objects right in front of the painter had been physically removed. Maintain relative horizon altitude in the square guide. No lettering, text labels, diagrams or composite visible.",
+  "registered_guide_sha256": "6d239c5e97ea669b91ca3410ec9924f9f078a24984ea926baa276aca11dc0696",
+  "final_webp_sha256": "cd60fcb8d34f2e1d91754ba04d919fae3191c12b31d5b4f59acc151352cf83c9",
+  "generation": "OpenAI ImageGen, source-registered edit.",
+  "review": "The meadow and lake open continuously beneath the far waterfall, sunlit ridgeline and pale blue sky. All brush and objects belonging to the near camp have been removed."
+}

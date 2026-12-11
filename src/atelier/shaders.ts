@@ -125,6 +125,8 @@ export interface ShaderShared {
   painter: PainterUniforms;
   original: THREE.IUniform<THREE.Texture | null>;
   idMap: THREE.IUniform<THREE.Texture | null>;
+  /** the cleaned plate (the background with every object erased), once built */
+  plate: THREE.IUniform<THREE.Texture | null>;
 }
 
 function patchVertexWorld(shader: THREE.WebGLProgramParametersWithUniforms): void {
@@ -172,8 +174,21 @@ export function kitMaterial(
  * through the painter's camera. Where a nearer relief overlaps this one in the
  * image (id map rank lower than ours) the front falls back to the lit side
  * paint, so no second copy of a nearer object travels on a farther one.
+ *
+ * Sides and back carry the object's own paint (`own`, its mean painted colour),
+ * never the projected original, so the front cannot leak round to the back. Seen
+ * from the painter's eye the front is exactly the original; seen from elsewhere,
+ * front paint gives way to the object's own paint where the face grazes the
+ * painter's rays (it would be stretched) and where the outline only took in
+ * background (sky between twigs, ground between legs: the cleaned plate there
+ * matches the original).
  */
-export function reliefMaterial(shared: ShaderShared, color: THREE.Color, rankU: THREE.IUniform<number>): THREE.MeshStandardMaterial {
+export function reliefMaterial(
+  shared: ShaderShared,
+  color: THREE.Color,
+  rankU: THREE.IUniform<number>,
+  ownU: THREE.IUniform<THREE.Color> = { value: color.clone() },
+): THREE.MeshStandardMaterial {
   const m = new THREE.MeshStandardMaterial({ color, roughness: 0.9, metalness: 0 });
   m.onBeforeCompile = (shader) => {
     shader.uniforms.uGrain = shared.grain;
@@ -181,7 +196,9 @@ export function reliefMaterial(shared: ShaderShared, color: THREE.Color, rankU: 
     shader.uniforms.uGrainScale = { value: 1.7 };
     shader.uniforms.uOrig = shared.original;
     shader.uniforms.uIdMap = shared.idMap;
+    shader.uniforms.uBg = shared.plate;
     shader.uniforms.uRank = rankU;
+    shader.uniforms.uOwn = ownU;
     Object.assign(shader.uniforms, shared.painter);
     patchVertexWorld(shader);
     shader.vertexShader = shader.vertexShader
@@ -195,7 +212,9 @@ export function reliefMaterial(shared: ShaderShared, color: THREE.Color, rankU: 
         ${PAINTER_GLSL}
         uniform sampler2D uOrig;
         uniform sampler2D uIdMap;
+        uniform sampler2D uBg;
         uniform float uRank;
+        uniform vec3 uOwn;
         varying float vAtPaint;`,
       )
       .replace(
@@ -206,9 +225,16 @@ export function reliefMaterial(shared: ShaderShared, color: THREE.Color, rankU: 
         float atId = texture2D(uIdMap, atT).r * 255.0;
         float atHidden = (atId > 0.5 && atId < uRank - 0.5) ? 1.0 : 0.0;
         vec3 atPaint = texture2D(uOrig, atT).rgb;
-        vec3 atSoft = textureLod(uOrig, atT, 3.5).rgb;
-        float atFront = clamp(vAtPaint, 0.0, 1.0) * (1.0 - atHidden) * step(1e-3, atC.z);
-        vec3 atSide = mix(diffuseColor.rgb, atSoft, 0.5) * atGrain();
+        vec3 atToEye = normalize(uEye - vAtW);
+        // geometric face normal, oriented by the shading normal
+        vec3 atFn = normalize(cross(dFdx(vAtW), dFdy(vAtW)));
+        atFn *= dot(atFn, vAtN) < 0.0 ? -1.0 : 1.0;
+        float atFace = smoothstep(0.03, 0.16, dot(atFn, atToEye));
+        float atObj = smoothstep(0.035, 0.09, length(sqrt(textureLod(uOrig, atT, 1.0).rgb) - sqrt(textureLod(uBg, atT, 1.0).rgb)));
+        // 0 at the painter's eye (the opening keeps the original exactly), 1 once well off his line of sight
+        float atOff = smoothstep(0.003, 0.04, 1.0 - dot(normalize(cameraPosition - vAtW), atToEye));
+        float atFront = clamp(vAtPaint, 0.0, 1.0) * (1.0 - atHidden) * step(1e-3, atC.z) * mix(1.0, atFace * atObj, atOff);
+        vec3 atSide = mix(diffuseColor.rgb, uOwn, 0.6) * atGrain();
         diffuseColor.rgb = mix(atSide, atPaint, atFront);`,
       )
       .replace(
@@ -318,6 +344,7 @@ ${NOISE_GLSL}
 ${PAINTER_GLSL}
 varying vec3 vW;
 uniform sampler2D uPlate;
+uniform sampler2D uIdMap;     // relief ranks over the original (top-left rows flipped like atTex)
 uniform sampler2D uSideL;
 uniform sampler2D uSideR;
 uniform sampler2D uSideB;
@@ -342,6 +369,9 @@ uniform vec2 uSwatchPeriod; // metres per swatch tile in x and z
 uniform vec3 uSwatchMean;   // its mean colour (linear)
 uniform float uSwatchAmp;   // grain contrast gain (lower for strongly patterned windows)
 uniform float uRimR;        // radius where terrain meets the far wall
+uniform sampler2D uSur;     // registered surround: the cleaned plate inside uSurRect, generated landscape around
+uniform float uSurOn;
+uniform vec4 uSurRect;      // the museum canvas inside the surround (left, top, right, bottom; top-left uv)
 
 float tri(float x) { return 1.0 - abs(1.0 - mod(x, 2.0)); }
 
@@ -373,8 +403,6 @@ vec3 skyGrad(vec3 d, float elev) {
 
 // plate content is sampled a little inside its edges: many originals carry a sliver of frame
 const float INSET = 0.025;
-// in-frame paint stops this close to the frame edge (sliver of frame on some originals)
-const float CUT = 0.006;
 // the directional studies are read as a slightly wider field than the original (painted, not metric)
 const float STUDY_K = 1.1;
 // how far below a view's own horizon its paint is used (fraction of image height); nearer
@@ -412,34 +440,49 @@ float viewLod(sampler2D tex, float tanX) {
 
 const vec3 LUMA = vec3(0.3, 0.59, 0.11);
 
-// Strong dark structure in a study's sky (boughs of a foreground tree the study repeats, a
-// lamp post) is lifted to the sky around it; clouds and blue gaps are far gentler than that.
-vec3 skyOnly(sampler2D tex, vec3 c, vec2 uv, float lod, vec3 sky, float k) {
-  if (k <= 0.0) return c;
-  vec3 m = textureLod(tex, atTex(uv), lod + 3.5).rgb;
-  float ref = sqrt(max(dot(m, LUMA), dot(sky, LUMA)));
-  float dark = smoothstep(0.72, 0.5, sqrt(dot(c, LUMA)) / max(1e-3, ref)) * k;
-  return mix(c, mix(sky, m, 0.3), dark);
-}
-
-// Above a view's top edge the gradient sky (its cloud masses and mottling) continues in the
-// colour of the view's own top rows, relaxing to the scene's sky colours toward the zenith, so
-// no mirror axis, tile or colour step shows where the painting ends.
-vec3 aboveView(sampler2D tex, float u, float s, float lod, vec3 sky, float elev, bool study) {
-  float l = max(lod + 4.0, 5.0);
-  vec2 uv = vec2(u, study ? 0.05 : INSET + 0.02);
-  vec3 c = textureLod(tex, atTex(uv), l).rgb;
-  if (study) c = skyOnly(tex, c, uv, l, sky, 1.0);
-  vec3 ratio = clamp(c / max(skyBase(elev), vec3(0.02)), vec3(0.6), vec3(1.6));
-  vec3 carried = sky * mix(ratio, vec3(1.0), smoothstep(0.15, 1.3, s));
-  return mix(c, carried, smoothstep(0.0, 0.1, s));
+// Sky over a view's top edge: the view's own sky continues as flat, brushy cloud masses (its
+// brightest top-band colour) and gaps (its mean sky colour), relaxing to the gradient sky (scene
+// colours) toward the zenith. s: image heights above the top edge. Both colours come from five
+// fixed points along the top band, skipping dark structure (a tree crown, boughs) and constant
+// across the view, so nothing streaks or blots upward from the painting.
+vec3 skyOver(sampler2D tex, vec3 d, float s, float elev, vec3 sky, bool study, out vec3 topMean) {
+  float v0 = study ? 0.06 : INSET + 0.03;
+  vec3 q[5];
+  float lmax = 0.0;
+  for (int i = 0; i < 5; i++) {
+    q[i] = textureLod(tex, atTex(vec2(0.1 + 0.2 * float(i), v0)), 3.5).rgb;
+    lmax = max(lmax, sqrt(dot(q[i], LUMA)));
+  }
+  vec3 mean = vec3(0.0);
+  float n = 0.0;
+  vec3 cloud = q[0];
+  float lc = -1.0;
+  for (int i = 0; i < 5; i++) {
+    float l = sqrt(dot(q[i], LUMA));
+    if (l < 0.6 * lmax) continue;
+    mean += q[i];
+    n += 1.0;
+    if (l > lc) { lc = l; cloud = q[i]; }
+  }
+  mean /= max(n, 1.0);
+  topMean = mean;
+  vec3 ratio = clamp(mean / max(skyBase(elev), vec3(0.02)), vec3(0.5), vec3(2.0));
+  float relax = smoothstep(0.3, 1.6, s);
+  vec3 col = sky * mix(ratio, vec3(1.0), relax);
+  if (uKind < 0.5 && relax < 1.0) {
+    vec3 gap = max(mean - 0.35 * (cloud - mean), vec3(0.0));
+    vec3 base = col / max(vec3(1e-3), 0.5 * (cloud + gap));
+    float f = atFbm(vec3(d.x * 9.0, d.y * 20.0, d.z * 9.0) + 3.0) + 0.1 * atNoise(d * 47.0);
+    col = mix(col, mix(gap, cloud, smoothstep(0.4, 0.66, f)) * base, 1.0 - relax);
+  }
+  return col;
 }
 
 // One directional study (or the cleaned plate) seen at its own heading. Outdoors only its
 // distance band is used: sky above, the horizon and a bounded strip below it; the band is
 // clamped below that strip so the study's near ground, rocks or figures never come in (that
 // region belongs to the terrain's world-space paint and the authored objects on it).
-vec3 viewPaint(sampler2D tex, vec3 d, float elev, float heading, float pitch, vec2 tn, float hz, bool study, vec3 sky) {
+vec3 viewPaint(sampler2D tex, vec3 d, float elev, float heading, float pitch, vec2 tn, float hz, float crop, bool study, vec3 sky) {
   vec3 p = viewUV(d, heading, pitch, tn);
   float lod = viewLod(tex, tn.x);
   float u = study ? clamp(tri(p.x), 0.003, 0.997) : INSET + (1.0 - 2.0 * INSET) * tri((p.x - INSET) / (1.0 - 2.0 * INSET));
@@ -451,14 +494,27 @@ vec3 viewPaint(sampler2D tex, vec3 d, float elev, float heading, float pitch, ve
     c = mix(c, sky, smoothstep(0.0, 0.3, top - v));
     return mix(c, lowFar(), smoothstep(0.0, 0.3, v - 1.0 + top));
   }
-  if (v < top) return aboveView(tex, u, top - v, lod, sky, elev, study);
-  float low = min(hz + CROP_LOW, 1.0 - top);
+  if (v < top) {
+    vec3 tm;
+    vec3 over = skyOver(tex, d, top - v, elev, sky, study, tm);
+    if (study) return over;
+    // above the plate: no copy of its rows, only the low-frequency colour of its own top band
+    // (heavily softened, bounded) under the brushy cloud continuation, relaxing upward
+    vec3 band = textureLod(tex, atTex(vec2(u, top + 0.05)), lod + 5.5).rgb;
+    vec3 r = clamp(band / max(tm, vec3(0.02)), vec3(0.72), vec3(1.35));
+    return over * mix(r, vec3(1.0), smoothstep(0.0, 0.35, top - v));
+  }
+  float low = min(hz + crop, 1.0 - top);
   float vb = min(v, low);
   float lb = lod + 2.0 * smoothstep(low - 0.02, low + 0.1, v);
   vec3 c = textureLod(tex, atTex(vec2(u, vb)), lb).rgb;
   if (!study) return c;
-  // the study's top rows soften into the colour it hands to the sky above it
-  c = mix(c, aboveView(tex, u, 0.0, lod, sky, elev, true), (1.0 - smoothstep(top, top + 0.08, v)) * 0.35);
+  // the study's top rows dissolve into the sky that continues above it
+  if (v < top + 0.1) {
+    float j = atNoise(d * 40.0) * 0.03;
+    vec3 tm;
+    c = mix(c, skyOver(tex, d, 0.0, elev, sky, true, tm), 1.0 - smoothstep(top, top + 0.07, v - j));
+  }
   return c;
 }
 
@@ -466,13 +522,18 @@ vec3 viewPaint(sampler2D tex, vec3 d, float elev, float heading, float pitch, ve
 vec3 viewAt(float i, vec3 d, float elev, vec3 sky, float studyPitch) {
   vec2 tn = uTan * STUDY_K;
   if (abs(i) > 1.5) {
-    if (uHasSide.z > 0.5) return viewPaint(uSideB, d, elev, 3.14159265359, studyPitch, tn, uSideHz, true, sky);
+    if (uHasSide.z > 0.5) return viewPaint(uSideB, d, elev, 3.14159265359, studyPitch, tn, uSideHz, CROP_LOW, true, sky);
   } else if (i > 0.5) {
-    if (uHasSide.y > 0.5) return viewPaint(uSideR, d, elev, 1.57079632679, studyPitch, tn, uSideHz, true, sky);
+    if (uHasSide.y > 0.5) return viewPaint(uSideR, d, elev, 1.57079632679, studyPitch, tn, uSideHz, CROP_LOW, true, sky);
   } else if (i < -0.5) {
-    if (uHasSide.x > 0.5) return viewPaint(uSideL, d, elev, -1.57079632679, studyPitch, tn, uSideHz, true, sky);
+    if (uHasSide.x > 0.5) return viewPaint(uSideL, d, elev, -1.57079632679, studyPitch, tn, uSideHz, CROP_LOW, true, sky);
   } else {
-    return viewPaint(uPlate, d, elev, 0.0, uPitchRad, uTan, uHorizon, false, sky);
+    if (uSurOn > 0.5) {
+      // the registered surround is the front view, the canvas centred in it (same eye, same pitch)
+      vec2 sz = uSurRect.zw - uSurRect.xy;
+      return viewPaint(uSur, d, elev, 0.0, uPitchRad, uTan / sz, uSurRect.y + uHorizon * sz.y, CROP_LOW * sz.y, false, sky);
+    }
+    return viewPaint(uPlate, d, elev, 0.0, uPitchRad, uTan, uHorizon, CROP_LOW, false, sky);
   }
   // no study for this direction: the sky over the far ground colour
   return mix(sky, lowFar(), smoothstep(uHorizonElev + 0.02, uHorizonElev - 0.06, elev));
@@ -489,11 +550,30 @@ vec3 farOut(vec3 d, float elev, float az) {
   float q = 1.57079632679;
   float seg = clamp(floor(az / q), -2.0, 1.0);
   float cA = seg * q;
-  float eA = cA + (seg == 0.0 ? uHalfH : hS);
-  float eB = cA + q - (seg == -1.0 ? uHalfH : hS);
+  // the front view's half width: the surround's when one is registered
+  float fH = uSurOn > 0.5 ? atan(uTan.x / (uSurRect.z - uSurRect.x)) : uHalfH;
+  float eA = cA + (seg == 0.0 ? fH : hS);
+  float eB = cA + q - (seg == -1.0 ? fH : hS);
   float mid = 0.5 * (eA + eB);
   float gapH = max(0.06, 0.5 * (eB - eA));
   float j = (atFbm(d * 14.0 + 5.0) - 0.5) * gapH * 0.9;
+  // where the plate's band next to this frame edge was mostly erased under reliefs (figures, a
+  // hero tree), its mirror would show their inpainted smear: hand over to the study nearer the edge
+  if ((seg == 0.0 || seg == -1.0) && uSurOn < 0.5) {
+    float er = 0.0;
+    for (int i = 0; i < 3; i++) {
+      for (int k = 0; k < 3; k++) {
+        float uu = 0.04 + 0.09 * float(i);
+        vec2 e = vec2(seg == 0.0 ? 1.0 - uu : uu, (0.15 + 0.3 * float(k)) * uHorizon);
+        er += step(0.5, texture(uIdMap, atTex(e)).r * 255.0);
+      }
+    }
+    // and in any case the plate's mirror stays short: it would repeat whatever stands near the edge
+    float shift = clamp(0.4 + er / 9.0 * 2.5, 0.0, 1.0);
+    mid = mix(mid, seg == 0.0 ? eA + 0.3 * gapH : eB - 0.3 * gapH, shift);
+    gapH *= mix(1.0, 0.45, shift);
+    j *= mix(1.0, 0.45, shift);
+  }
   float t = smoothstep(mid - 0.55 * gapH, mid + 0.55 * gapH, az + j);
   vec3 col = vec3(0.0);
   if (t < 0.999) col += viewAt(seg, d, elev, sky, studyPitch) * (1.0 - t);
@@ -523,27 +603,20 @@ vec3 swatchAt(vec2 q, vec2 jx, vec2 jy, float blur) {
 vec3 swatchHi(vec2 q, vec2 jx, vec2 jy) {
   return swatchAt(q, jx, jy, 1.0) - swatchAt(q, jx, jy, 8.0) * 0.5 - textureLod(uPlate, atTex(uSwatch.xy + (uSwatch.zw - uSwatch.xy) * swatchT(q)), 4.0).rgb * 0.5;
 }
-// The swatch's strokes run across the painter's line of sight, as they do in the painting: it is
-// laid in eight frames rotated with the azimuth around the painter (so a turned view never sees
-// them raked toward the horizon), the two nearest frames dissolved by noise. Odd and even frames
-// tile at different periods and offsets, so the mix never repeats.
 vec3 swatchFrame(vec2 xz, vec2 wx, vec2 wy, float a, vec2 P, vec2 off) {
-  mat2 R = mat2(cos(a), -sin(a), sin(a), cos(a)); // rows: tangent, radial
+  mat2 R = mat2(cos(a), -sin(a), sin(a), cos(a));
   return swatchHi(R * xz / P + off, R * wx / P, R * wy / P);
 }
+// Two fixed world frames (about 100 degrees apart, different periods) dissolved by broad world
+// noise: patches of differently laid strokes, with no structure centred on the painter (no rings,
+// no sectors), so the ground reads the same from anywhere on it.
 vec3 swatch(vec2 xz) {
   vec2 P = uSwatchPeriod * 1.5;
-  vec2 wx = gWx;
-  vec2 wy = gWy;
-  vec2 rel = xz - uEye.xz;
-  float sec = 0.785398163397;
-  float f = atan(rel.x, -rel.y) / sec;
-  float i0 = floor(f);
-  float n1 = atNoise(vec3(xz * 0.17, 1.7));
-  float w = smoothstep(0.2, 0.8, f - i0 + (n1 - 0.5) * 0.4);
-  float odd = mod(i0, 2.0);
-  vec3 s0 = swatchFrame(xz, wx, wy, i0 * sec, P * mix(1.0, 1.37, odd), vec2(0.31, 0.57) * odd);
-  vec3 s1 = swatchFrame(xz, wx, wy, (i0 + 1.0) * sec, P * mix(1.37, 1.0, odd), vec2(0.31, 0.57) * (1.0 - odd));
+  float w = smoothstep(0.32, 0.68, atNoise(vec3(xz * 0.11, 1.7)));
+  vec3 s0 = vec3(0.0);
+  vec3 s1 = vec3(0.0);
+  if (w < 0.999) s0 = swatchFrame(xz, gWx, gWy, 0.4, P, vec2(0.0));
+  if (w > 0.001) s1 = swatchFrame(xz, gWx, gWy, 2.2, P * 1.37, vec2(0.31, 0.57));
   return mix(s0, s1, w);
 }
 
@@ -562,7 +635,23 @@ float planks(vec2 xz) {
   return (0.86 + 0.28 * tone) * (0.9 + 0.2 * streak) * mix(0.62, 1.0, seam);
 }
 
-vec3 ground(vec3 c, out float wf) {
+// The far field in direction d from the painter's eye (c: the same point in painter-camera
+// coordinates): the cleaned plate inside the frame, its edge feathered a little inside the frame
+// line (past any sliver of frame) along a brushy, irregular line, over the continuous far function.
+vec3 farField(vec3 d, vec3 c, float elev, float az) {
+  vec3 col = farOut(d, elev, az);
+  if (c.z > 1e-3) {
+    vec2 uv = atUV(c);
+    float e = min(min(uv.x, 1.0 - uv.x), min(uv.y, 1.0 - uv.y));
+    float jt = (atFbm(d * vec3(31.0, 63.0, 31.0) + 1.3) - 0.5) * 0.024;
+    float w = smoothstep(0.006, 0.03, e + jt) * step(0.0, e);
+    vec3 p = texture(uPlate, atTex(clamp(uv, 0.0, 1.0))).rgb;
+    col = mix(col, p, w);
+  }
+  return col;
+}
+
+vec3 ground(vec3 c) {
   bool behind = c.z < 0.05;
   vec3 cm = vec3(c.xy, max(abs(c.z), 0.05));
   vec2 uv = atUV(cm);
@@ -570,12 +659,24 @@ vec3 ground(vec3 c, out float wf) {
   float outU = max(-uv.x, uv.x - 1.0);
   float outV = max(0.0, uv.y - 1.0);
   float outside = max(max(outU, 0.0), outV) + (behind ? 1.0 : 0.0);
-  wf = behind ? 0.0 : smoothstep(CUT, CUT + 0.02, min(min(uv.x, 1.0 - uv.x), 1.0 - uv.y));
-  if (!behind && outside <= 0.0 && wf >= 1.0) return texture2D(uPlate, atTex(uv)).rgb;
-  // low frequencies: the cleaned plate mirrored at the frame edge (continuous there), heavily softened
-  vec2 m = vec2(INSET + (1.0 - 2.0 * INSET) * tri(uv.x), hz + (1.0 - INSET - hz) * tri((uv.y - hz) / (1.0 - hz)));
-  if (uv.y < hz) m.y = hz;
-  vec3 low = textureLod(uPlate, atTex(m), 4.5 + (behind ? 1.0 : 0.0)).rgb;
+  // the plate's edge on the ground: feathered inside the frame line along an irregular world-space line
+  float jt = (atNoise(vec3(vW.xz * 0.45, 3.3)) - 0.5) * 0.03;
+  float e = min(min(uv.x, 1.0 - uv.x), 1.0 - uv.y);
+  float wf = behind ? 0.0 : smoothstep(0.008, 0.05, e + jt) * step(0.0, e);
+  vec3 plate = texture(uPlate, atTex(clamp(uv, 0.0, 1.0))).rgb;
+  // low frequencies past the frame: the nearest painted ground, clamped (never mirrored, so nothing
+  // reflects) and heavily softened, or the surround's own ground where one is registered
+  vec2 m = clamp(uv, vec2(INSET), vec2(1.0 - INSET));
+  m.y = max(m.y, hz);
+  vec3 low = textureLod(uPlate, atTex(m), 5.5 + (behind ? 1.0 : 0.0)).rgb;
+  float k = smoothstep(0.0, 0.35, outside);
+  if (uSurOn > 0.5 && !behind) {
+    vec2 sz = uSurRect.zw - uSurRect.xy;
+    vec2 s = uSurRect.xy + uv * sz;
+    float ws = smoothstep(0.0, 0.12, min(min(s.x, 1.0 - s.x), min(s.y, 1.0 - s.y)));
+    low = mix(low, textureLod(uSur, atTex(clamp(s, 0.0, 1.0)), 5.0).rgb, ws);
+    k = min(k, 1.0 - ws);
+  }
   // solid ground paint: broad, non-directional patches of the floor colours in world space,
   // tinted toward each directional study's own ground
   float az = atan(vW.x - uEye.x, -(vW.z - uEye.z));
@@ -585,8 +686,6 @@ vec3 ground(vec3 c, out float wf) {
   tint = mix(tint, uGroundB, smoothstep(2.2, 2.9, abs(az)));
   float rake = atFbm(vec3(vW.x, 0.0, vW.z) * 0.09) * 0.6 + atNoise(vec3(vW.x * 0.5, 2.3, vW.z * 0.5)) * 0.4;
   vec3 floorC = mix(mix(uFloorA, tint, 0.45), uFloorS, smoothstep(0.3, 0.8, rake) * 0.75);
-  // the mirror only carries continuity near the frame edge; beyond it the floor colours lead
-  float k = smoothstep(0.0, 0.35, outside);
   low = mix(low, floorC, k);
   // high frequencies: the painting's own ground grain (or laid boards indoors), re-lit to the local low colour
   vec3 ratio;
@@ -598,17 +697,24 @@ vec3 ground(vec3 c, out float wf) {
     ratio *= 0.92 + 0.16 * rake;
   }
   // grain is a near-field quality: fade it out with distance so it never aliases at the horizon
-  float far = smoothstep(25.0, 110.0, length(vW.xz - uEye.xz));
-  vec3 ext = low * mix(ratio, vec3(1.0), far);
-  // toward the rim the ground takes the far field's own colour, so the two meet without a seam
-  float rr = length(vW.xz - uEye.xz) / uRimR;
-  float rim = smoothstep(0.5, 1.0, rr);
-  if (rim > 0.0 && uKind < 1.5) {
+  float dist = length(vW.xz - uEye.xz);
+  float far = smoothstep(25.0, 110.0, dist);
+  vec3 col = low * mix(ratio, vec3(1.0), far);
+  if (!behind && outside <= 0.0) col = mix(col, plate, wf);
+  if (uKind < 1.5) {
+    // Distant ground (just under the painted horizon, well out from the walk) is the far field
+    // laid on the terrain: continuous across the frame edge into the surround or the studies, so
+    // its sea, surf or meadow never ends in the edge of the painter's frustum; toward the rim the
+    // ground takes the far wall's own colour so the two meet without a seam.
     vec3 d = normalize(vW - uEye);
-    ext = mix(ext, farOut(d, asin(clamp(d.y, -1.0, 1.0)), atan(d.x, -d.z)), rim * rim);
+    float elev = asin(clamp(d.y, -1.0, 1.0));
+    float band = max(0.02, CROP_LOW * 2.6 * uTan.y);
+    float rr = dist / uRimR;
+    float rim = smoothstep(0.5, 1.0, rr);
+    float fw = max(smoothstep(uHorizonElev - band, uHorizonElev - 0.3 * band, elev) * smoothstep(0.22, 0.42, rr), rim * rim);
+    if (fw > 0.0) col = mix(col, farField(d, c, elev, atan(d.x, -d.z)), fw);
   }
-  if (behind || outside > 0.0) return ext;
-  return mix(ext, texture2D(uPlate, atTex(uv)).rgb, wf);
+  return col;
 }
 
 void main() {
@@ -618,21 +724,10 @@ void main() {
   gWx = dFdx(vW.xz);
   gWy = dFdy(vW.xz);
 #if ATELIER_ROLE == 0
-  float wf;
-  col = ground(c, wf);
+  col = ground(c);
 #else
   vec3 d = normalize(vW - uEye);
-  float elev = asin(clamp(d.y, -1.0, 1.0));
-  float az = atan(d.x, -d.z);
-  col = farOut(d, elev, az);
-  if (c.z > 1e-3) {
-    vec2 uv = atUV(c);
-    if (uv.x > 0.0 && uv.x < 1.0 && uv.y < 1.0) {
-      float wx = smoothstep(CUT, CUT + 0.012, min(uv.x, 1.0 - uv.x));
-      // above the frame the continuous far function (already in col) takes over
-      col = mix(col, texture2D(uPlate, atTex(uv)).rgb, wx * smoothstep(CUT, CUT + 0.012, uv.y));
-    }
-  }
+  col = farField(d, c, asin(clamp(d.y, -1.0, 1.0)), atan(d.x, -d.z));
 #endif
   gl_FragColor = vec4(col, 1.0);
   #include <colorspace_fragment>

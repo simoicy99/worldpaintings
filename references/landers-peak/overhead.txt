@@ -9,7 +9,7 @@ NOTE: Route 1 is 22.5 m (over the 15 m guideline because the nearest painted obj
 
 FEATURES
   (numbers are the pins on overhead.png when it uses them)
-   1. tripod                 (-7.7, -24.4), radius 0.6 m  Hide tripod: three real poles 2.2 m tall, painted bundle with a modelled far side and quiver
+   1. tripod                 (-7.7, -24.4), radius 0.6 m  Hide tripod: three real poles 2.3 m tall, painted bundle with a modelled far side and quiver
    2. stony-bank             (-13.5, -22), radius 3.6 m  Stony bank at the knoll's foot: four painted slabs with modelled bodies, two scree stones, brush
    3. marmot                 (-10.8, -18.1), radius 0.3 m  Marmot upright at its burrow (modelled, 0.45 m)
    4. knoll                  (-2, 3), radius 6.5 m  Painter's knoll, crest about 12 m across, falling 3.6 m to the meadow over 18 m ahead
