@@ -78,15 +78,23 @@ def diff(a, b):
     return float(np.abs(a - b).mean())
 
 
-def shift(a, b):
+def shift(a, b, step=2):
     """(dx, dy, confidence): how far the picture content moved from a to b (phase correlation)."""
-    a, b = a[::2, ::2], b[::2, ::2]
+    a, b = a[::step, ::step], b[::step, ::step]
     win = np.outer(np.hanning(a.shape[0]), np.hanning(a.shape[1]))
     cross = np.fft.fft2((b - b.mean()) * win) * np.conj(np.fft.fft2((a - a.mean()) * win))
     corr = np.fft.ifft2(cross / (np.abs(cross) + 1e-9)).real
     py, px = np.unravel_index(np.argmax(corr), corr.shape)
     h, w = corr.shape
-    return 2.0 * (px if px < w / 2 else px - w), 2.0 * (py if py < h / 2 else py - h), float(corr[py, px])
+    return step * float(px if px < w / 2 else px - w), step * float(py if py < h / 2 else py - h), float(corr[py, px])
+
+
+def vshift(a, b):
+    """Rows the picture moved down from a to b: the best match of column-averaged row profiles (robust when the
+    whole view changes, as a near camera's jump does)."""
+    pa, pb, n = a.mean(axis=1), b.mean(axis=1), a.shape[0]
+    lags = range(-n // 3, n // 3 + 1)
+    return min(lags, key=lambda k: np.abs(pa[max(0, -k):n - max(0, k)] - pb[max(0, k):n - max(0, -k)]).mean())
 
 
 class Net:
@@ -137,8 +145,7 @@ class Check:
     def __init__(self, args):
         self.args, self.out = args, Path(args.out)
         self.base = args.base if args.base.endswith('/') else args.base + '/'
-        shutil.rmtree(self.out, ignore_errors=True)
-        (self.out / 'shots').mkdir(parents=True)
+        (self.out / 'shots').mkdir(parents=True, exist_ok=True)
         self.upload = self.out / ('pwqa-synthetic-%s.png' % secrets.token_hex(4))
         HIDE.extend([self.upload.name, self.upload.stem])
         make_fixture(self.upload)
@@ -311,33 +318,74 @@ class Check:
         self.shot('05-walked')
         return {'strafe_dx_px': round(dx, 1), 'idle_dx_px': round(idle_dx, 2), 'forward_change': round(fwd, 2), 'idle_change': round(idle, 2)}
 
+    # Per-render observer of the visible WebGL canvas: after every rAF the central region is drawn into a small
+    # gray canvas and kept as bytes; the page-side clock (performance.now) stamps the real input event, so a slow
+    # out-of-process screenshot cannot make the jump look late or missed. The Python side only analyses samples.
+    OBSERVE = """({sel, w, h, rect, ms}) => { window.__jump = new Promise((done) => {
+      const src = document.querySelector(sel), c = document.createElement('canvas'), x = c.getContext('2d', {willReadFrequently: true});
+      c.width = w; c.height = h;
+      const o = {input: null, frames: []}, T0 = performance.now();
+      const mark = (e) => { if (o.input === null && (e.type !== 'keydown' || e.code === 'Space')) o.input = performance.now(); };
+      const kinds = ['keydown', 'pointerdown'];
+      kinds.forEach((k) => addEventListener(k, mark, true));
+      let over = false;
+      const end = () => { if (over) return; over = true; kinds.forEach((k) => removeEventListener(k, mark, true)); done(o); };
+      const tick = (t) => {
+        if (over) return;
+        x.drawImage(src, rect.x * src.width, rect.y * src.height, rect.w * src.width, rect.h * src.height, 0, 0, w, h);
+        const d = x.getImageData(0, 0, w, h).data, g = new Uint8Array(w * h);
+        for (let i = 0; i < g.length; i++) g[i] = (d[4 * i] * 3 + d[4 * i + 1] * 6 + d[4 * i + 2]) / 10;
+        o.frames.push([t, btoa(String.fromCharCode(...g))]);
+        if (o.input !== null && t - o.input > ms) return end();
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+      setTimeout(end, 8000);  // throttled or hidden pages cannot hang the check
+    }); }"""
+    GW, GH = 128, 64
+
     def s_jump(self):
-        page, box = self.page, self.region()
+        page, phone = self.page, self.args.phone
+        v = page.locator('#stage-view canvas').first.bounding_box() or page.locator('#stage-view').bounding_box()
+        need(v and v['width'] > 200, 'no scene area to observe')
         page.wait_for_timeout(250)
-        self.frames(2)
-        ground = self.snap(box)
-        idle = max(diff(ground, self.snap(box)) for _ in range(3))
-        need(idle <= 1.0, 'the view is not still before the jump (change %.2f): not grounded' % idle)
-        t0 = time.time()
-        self.click(page.locator('#jump')) if self.args.phone else page.keyboard.press('Space')
-        series = []  # (seconds, frame change, vertical shift, horizontal shift)
-        while time.time() - t0 < JUMP_WINDOW:
-            g = self.snap(box)
-            dx, dy, conf = shift(ground, g)
-            series.append((time.time() - t0, diff(ground, g), dy if conf > .1 else 0.0, abs(dx)))
+        page.evaluate('(a) => (%s)(a)' % self.OBSERVE.strip(), {
+            'sel': '#stage-view canvas', 'w': self.GW, 'h': self.GH, 'ms': JUMP_WINDOW * 1000,
+            'rect': {'x': .2, 'y': .25, 'w': .6, 'h': .4}})
+        page.wait_for_timeout(900)  # grounded frames before the input, observed by the same per-render sampler
+        self.click(page.locator('#jump')) if phone else page.keyboard.press('Space')
+        got = page.evaluate('() => window.__jump')
+        need(got['input'] is not None, 'the page never received the physical jump input')
+        fr = [(t - got['input'], np.frombuffer(base64.b64decode(b), np.uint8).reshape(self.GH, self.GW).astype(np.float32))
+              for t, b in got['frames']]
+        before = [f for t, f in fr if -400 < t < -60]  # settled: the walk's last frames are not the baseline
+        need(len(before) >= 3, 'only %d rendered frames were observed before the jump input' % len(before))
+        ground = np.median(before, axis=0)
+        need(ground.std() > 2, 'the observed canvas is blank (std %.1f): it cannot show a jump' % ground.std())
+        idle = max(diff(ground, f) for f in before)
+        need(idle <= 1.0, 'the view is not still before the jump (change %.2f): not grounded %s' % (
+            idle, [(round(t), round(diff(ground, f), 1), round(float(f.mean()))) for t, f in fr if t < 0][-14:]))
+        series = []  # (seconds after the input, frame change, vertical shift in css px, horizontal shift in css px)
+        k, ky = v['width'] * .6 / self.GW, v['height'] * .4 / self.GH
+        for t, f in fr:
+            if t >= -60:  # rAF stamps the frame start: the frame that shows the input may be stamped just before it
+                dx = shift(ground, f, 1)[0]
+                series.append((max(t, 0) / 1000, diff(ground, f), vshift(ground, f) * ky, abs(dx) * k))
+        need(len(series) >= 6, 'only %d frames rendered in the jump window (throttled page)' % len(series))
         up = [i for i, s in enumerate(series) if s[1] > max(1.0, 3 * idle)]
         need(up, 'the jump changed the view no more than standing still (max change %.2f)' % max(s[1] for s in series))
         first, last = up[0], up[-1]
         need(series[first][0] <= .6, 'the view only changed %.2fs after the jump input' % series[first][0])
-        need(last < len(series) - 2, 'still off the ground %.1fs after the jump (%d frames; changes %s)'
+        need(last < len(series) - 2, 'still off the ground at the end of the %.1fs window (%d frames; changes %s)'
              % (JUMP_WINDOW, len(series), [round(f[1], 1) for f in series]))
         rise = max(series[first:last + 1], key=lambda s: s[2])
-        need(rise[2] >= 3 and rise[2] > 2 * rise[3], 'no clear rise: best vertical shift %.1fpx (horizontal %.1fpx)' % (rise[2], rise[3]))
+        need(rise[2] >= 3 and rise[2] > 2 * rise[3], 'no clear rise: best vertical shift %.1fpx (horizontal %.1fpx); %s'
+             % (rise[2], rise[3], [tuple(round(float(x), 2) for x in s) for s in series[first:last + 1]]))
         landed = max(s[1] for s in series[last + 1:])
         need(landed <= max(0.5, 2 * idle), 'did not land back on the same ground (view differs by %.2f)' % landed)
         air = series[last + 1][0] - series[first][0]
         need(.2 <= air <= 1.2, 'the excursion lasted %.2fs, not a jump' % air)
-        return {'airborne_s': round(air, 2), 'rise_px': round(rise[2], 1), 'landed_diff': round(landed, 2)}
+        return {'airborne_s': round(air, 2), 'rise_px': round(rise[2], 1), 'landed_diff': round(landed, 2), 'frames': len(fr)}
 
     def s_library_reload(self):
         page = self.page
@@ -423,16 +471,26 @@ class Check:
             self.page.on('console', lambda m: m.type == 'error' and self.errors.append('console: ' + m.text[:200]))
             if self.args.phone and self.args.browser == 'chromium':
                 self.touch = ctx.new_cdp_session(self.page)
+            earlier = False
             try:
-                for name in ('build_named', 'compare', 'walk', 'jump', 'library_reload', 'upload', 'upload_reload'):
-                    self.step(name, getattr(self, 's_' + name))
+                try:
+                    for name in ('build_named', 'compare', 'walk', 'jump', 'library_reload', 'upload', 'upload_reload'):
+                        self.step(name, getattr(self, 's_' + name))
+                except BaseException:
+                    earlier = True
+                    raise
+                finally:
+                    try:
+                        self.step('privacy', self.s_privacy)
+                    except Exception:
+                        if not earlier:
+                            raise  # privacy alone failed: it must decide the verdict
+                        # otherwise the earlier failure stays the reported error; privacy's failure is in report steps
             finally:
                 try:
-                    self.step('privacy', self.s_privacy)
-                except Exception:
-                    pass
-                ctx.close()
-                self.fresh_browser.close()
+                    ctx.close()
+                finally:
+                    self.fresh_browser.close()
 
 
 def main(argv=None):
