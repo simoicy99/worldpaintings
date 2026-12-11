@@ -1,0 +1,223 @@
+{
+  "worlds": [
+    {
+      "id": "knitting",
+      "revision": "588a723ef6eba093fc84290ee820394e35c27882",
+      "status": "passed",
+      "sky_mode": "outdoor",
+      "issues": [],
+      "plan": {
+        "left": "Pink roses, leafy garden wall behind the sitter and edge of pale terrace.",
+        "right": "Continue light gravel path around the empty chair, shrubbery at right and low edging.",
+        "back": "Sunny path curves out under leafy shade, one simple garden bench, loose summer brushwork.",
+        "front": "Light creamy garden terrace with seated woman knitting left of an empty golden chair, flowering hedge and a pale path.",
+        "up": "Close the view overhead as recorded for sky_mode 'outdoor' in the capture plan."
+      },
+      "hero_features": [
+        {
+          "feature": "Seated knitter",
+          "source_basis": "A pale dress, flowered hat, pink work and moving hands mark the centre of the painting.",
+          "implementation": "The sitter occupies her own chair with the skirt around her knees and the spare chair standing separately beside her.",
+          "passed": true
+        },
+        {
+          "feature": "Empty rush chair",
+          "source_basis": "An ochre spindle chair fills the right edge of the canvas.",
+          "implementation": "Woven strips, rails, uprights and feet are separately visible from the first route.",
+          "passed": true
+        },
+        {
+          "feature": "Rose garden and gravel",
+          "source_basis": "A pale diagonal path runs against the darker green rose bed.",
+          "implementation": "The paths, lawns, trellis and bench extend the garden far enough to look back on the sitter.",
+          "passed": true
+        }
+      ],
+      "captures": [
+        {
+          "view": "front",
+          "file": "capture/dir-front.jpg",
+          "position": [
+            0,
+            1.57,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -17,
+          "viewport": [
+            1100,
+            913
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The pale dress, dark pink hat ribbon, moving hands and golden chair backs emerge from the surrounding green foliage and light path in the same places as the canvas."
+        },
+        {
+          "view": "left",
+          "file": "capture/dir-left.jpg",
+          "position": [
+            0,
+            1.57,
+            0
+          ],
+          "yaw": 90,
+          "pitch": -17,
+          "viewport": [
+            1100,
+            913
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "A green timber door opens in a pale garden wall, flanked by tall roses."
+        },
+        {
+          "view": "right",
+          "file": "capture/dir-right.jpg",
+          "position": [
+            0,
+            1.57,
+            0
+          ],
+          "yaw": -90,
+          "pitch": -17,
+          "viewport": [
+            1100,
+            913
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "A climbing frame stands against the hedge. Its open lattice shows the dark leaves behind it."
+        },
+        {
+          "view": "back",
+          "file": "capture/dir-back.jpg",
+          "position": [
+            0,
+            1.57,
+            0
+          ],
+          "yaw": 180,
+          "pitch": -17,
+          "viewport": [
+            1100,
+            913
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "A gravel walk divides two edged lawns and leads up to a bench at the garden wall."
+        },
+        {
+          "view": "up",
+          "file": "capture/dir-up.jpg",
+          "position": [
+            0,
+            1.57,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 62,
+          "viewport": [
+            1100,
+            913
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Clouds soften the blue over the open garden."
+        },
+        {
+          "view": "zenith",
+          "file": "capture/dir-zenith.jpg",
+          "position": [
+            0,
+            1.57,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 84,
+          "viewport": [
+            1100,
+            913
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The almost vertical sky is an unobstructed pale blue with light cloud colour."
+        }
+      ],
+      "routes": [
+        {
+          "purpose": "Step forward and right across the gravel, then turn in beside the empty rush chair and stand a little over a metre from it: the bamboo-jointed posts, spindles and woven rush seat close to, with the sitter's skirt and shoes just beyond its near post.",
+          "input": "Real input from knitting.json: R reset, then walk to (0.9, -0.6) by W holds and Q/E turns; walk to (1.55, -1.5) by W holds and Q/E turns; face (0.66, 0.55, -2.3) by mouse drag; stop 500 ms; snapshot route-1-view; stop 300 ms",
+          "start": [
+            0,
+            1.57,
+            0
+          ],
+          "end": [
+            1.561,
+            1.57,
+            -1.4609
+          ],
+          "file": "capture/route-1.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "At the empty chair the rails, turned spindles, woven seat and cross stretchers separate. The woman’s skirt and shoes remain just to its left."
+        },
+        {
+          "purpose": "Turn round and walk back down the gravel walk between the two lawn panels to the bench under the south wall, then look back up the garden: the sitter and both chairs from behind, the rose bed and wall on the left, the lawn and the far hedge beyond.",
+          "input": "Real input from knitting.json: R reset, then walk to (0.6, 2.5) by W holds and Q/E turns; walk to (0.75, 5.5) by W holds and Q/E turns; walk to (0.75, 7.9) by W holds and Q/E turns; face (-0.05, 0.95, -2.2) by mouse drag; stop 500 ms; snapshot route-2-view; stop 300 ms",
+          "start": [
+            0,
+            1.57,
+            0
+          ],
+          "end": [
+            0.761,
+            1.57,
+            7.84
+          ],
+          "file": "capture/route-2.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "I followed the gravel between the lawns to the back bench, turned and saw both chairs well away across the path. The sitter stays beside the roses while the trees and garden borders stretch behind her."
+        }
+      ],
+      "checks": {
+        "composition": {
+          "passed": true,
+          "note": "The pale dress, dark pink hat ribbon, moving hands and golden chair backs emerge from the surrounding green foliage and light path in the same places as the canvas. Measured landmarks project within 0.00005 of the museum image (worst: hand)."
+        },
+        "sky": {
+          "passed": true,
+          "note": "Clouds soften the blue over the open garden. The almost vertical sky is an unobstructed pale blue with light cloud colour."
+        },
+        "surroundings": {
+          "passed": true,
+          "note": "A green timber door opens in a pale garden wall, flanked by tall roses. A climbing frame stands against the hedge. Its open lattice shows the dark leaves behind it. A gravel walk divides two edged lawns and leads up to a bench at the garden wall."
+        },
+        "hero_detail": {
+          "passed": true,
+          "note": "Seated knitter: A pale dress, flowered hat, pink work and moving hands mark the centre of the painting. The sitter occupies her own chair with the skirt around her knees and the spare chair standing separately beside her. Empty rush chair: An ochre spindle chair fills the right edge of the canvas. Woven strips, rails, uprights and feet are separately visible from the first route. Rose garden and gravel: A pale diagonal path runs against the darker green rose bed. The paths, lawns, trellis and bench extend the garden far enough to look back on the sitter."
+        },
+        "runtime": {
+          "passed": true,
+          "note": "Finite geometry: 84 geometries (84 drawable, 54 materials), no invalid or non-finite transforms, 877 standable samples within 8 m, start standable. route-1 ended 0.04 m from its target after 2.14 m (path 2.16 m), route-2 ended 0.06 m from its target after 7.88 m (path 7.92 m). Frame rate on the walks: 60 fps; 60 fps; long frames [0, 1]. No browser errors and no capture failures; 63 of 65 frames in the together window held two touch contacts (pointer ids [4, 5], touch)."
+        },
+        "mobile": {
+          "passed": true,
+          "note": "The opening keeps the hat, lap and spare chair together in the tall viewport. Walking moved the chair toward the lower left. A drag brought the hedge and side lawn into view, and simultaneous walking and turning brought back the gravel. The comparison and original opened, and Reset restored the sitter. The recorded touches changed the view (mean grey difference from the initial shot: joystick 17.84, drag 25.59, together 22.03, reset 0.09), and 63 of 65 frames in the together window held two touch contacts (pointer ids [4, 5], touch).",
+          "file": "capture/mobile-emulated-initial.jpg",
+          "viewport": [
+            390,
+            844
+          ]
+        },
+        "lighting": {
+          "passed": true,
+          "note": "Sunlight washes the pale dress and gravel. Near the empty chair the lit upper rails, shaded sides of the spindles and the shadow of the sitter’s hem remain distinct.",
+          "file": "capture/dir-front.jpg",
+          "moved_file": "capture/route-1.jpg"
+        }
+      }
+    }
+  ]
+}

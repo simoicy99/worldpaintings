@@ -1,0 +1,78 @@
+{
+  "scene": "knitting",
+  "opening": {
+    "position": [
+      0,
+      1.57,
+      0
+    ],
+    "yaw": 0,
+    "pitch": -17,
+    "fov": 30,
+    "aspect": 1.2051649928263988
+  },
+  "geometry_count": 84,
+  "drawable_count": 84,
+  "instanced_objects": 0,
+  "materials": 54,
+  "invalid": [],
+  "walkable_0_5m_samples_within_8m": 877,
+  "sampled_ground_range": [
+    0,
+    0
+  ],
+  "start_walkable": true,
+  "anchors": [
+    {
+      "id": "left-chair",
+      "world": [
+        -0.3343570501650669,
+        1.088887074175032,
+        -2.24
+      ],
+      "in_scene": true,
+      "parent": "occupied-chair"
+    },
+    {
+      "id": "hand",
+      "world": [
+        0.000864911718095237,
+        0.8714010391371456,
+        -2.14
+      ],
+      "in_scene": true,
+      "parent": "sitter"
+    },
+    {
+      "id": "hat",
+      "world": [
+        -0.12483987568126935,
+        1.3301481677203515,
+        -2.335
+      ],
+      "in_scene": true,
+      "parent": "sitter-hat"
+    },
+    {
+      "id": "chair-back",
+      "world": [
+        0.44351064928347056,
+        0.9339845782204086,
+        -2.13
+      ],
+      "in_scene": true,
+      "parent": "empty-chair"
+    },
+    {
+      "id": "flowers",
+      "world": [
+        -0.8069342963170058,
+        0.6955389790684685,
+        -5.22
+      ],
+      "in_scene": true,
+      "parent": "rose-bed"
+    }
+  ],
+  "checked_at": "2026-12-11T05:29:53.780985+00:00"
+}

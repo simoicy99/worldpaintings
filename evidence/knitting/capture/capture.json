@@ -1,0 +1,3610 @@
+{
+  "tool": "tools/capture/capture.py",
+  "warning": "Raw capture record. Nothing here is a visual judgment; inspect every image and video.",
+  "started": "2026-12-11T05:31:35+00:00",
+  "world": "knitting",
+  "sky_mode": "outdoor",
+  "plan_file": "tools/capture/knitting.json",
+  "plan_sha256": "480d2096593437843e47452fec882a50b07af8784a0a9ca2ff0fe85b44d39b57",
+  "painting": {
+    "original": "public/art/knitting/original.jpg",
+    "size": [
+      1680,
+      1394
+    ],
+    "aspect": 1.20516,
+    "orientation": "landscape",
+    "source_json": "references/knitting/source.json",
+    "mismatches": [],
+    "caption": "Berthe Morisot, Young Woman Knitting (ca. 1883). The Metropolitan Museum of Art, 67.187.89."
+  },
+  "viewport": {
+    "size_spec": "long:1100",
+    "css": [
+      1100,
+      913
+    ],
+    "aspect": 1.20482,
+    "aspect_error_vs_painting": -0.00029
+  },
+  "served": {
+    "dist": "dist",
+    "url": "http://127.0.0.1:49421/",
+    "mode": "local-dist",
+    "index_sha256": "0354c65af21dfc0f2e229897f8329ded8e7702631e4d7b75be8e2a7c802314f4",
+    "note": "Local uncompressed static server (no gzip/brotli); GitHub Pages compresses text."
+  },
+  "urls": {
+    "public": "http://127.0.0.1:49421/?world=knitting",
+    "diagnostic": "http://127.0.0.1:49421/?world=knitting&review=1"
+  },
+  "git": {
+    "head": "588a723ef6eba093fc84290ee820394e35c27882",
+    "dirty_paths": 0,
+    "describe": "588a723"
+  },
+  "environment": {
+    "browser": "chrome",
+    "browser_version": "159.0.8154.58",
+    "headless": true,
+    "playwright": "1.65.3",
+    "python": "3.12.14",
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "chrome_flags": [
+      "--disable-background-timer-throttling",
+      "--disable-backgrounding-occluded-windows",
+      "--disable-renderer-backgrounding"
+    ],
+    "gpu": {
+      "vendor": "Google Inc. (Apple)",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+  },
+  "cold_load": {
+    "context": "fresh browser context (empty cache), desktop diagnostic page at the painting aspect",
+    "ready_seconds_wall": 1.72,
+    "viewer_load_ms": 1658,
+    "resource_timing_same_origin": {
+      "count": 19,
+      "transfer_bytes": 3029123,
+      "navigation": {
+        "transferSize": 8511,
+        "encodedBodySize": 8211,
+        "domContentLoadedMs": 23,
+        "loadMs": 45
+      },
+      "resources": [
+        {
+          "name": "http://127.0.0.1:49421/fonts/baskervville-latin-400.woff2",
+          "type": "link",
+          "transferSize": 19052,
+          "encodedBodySize": 18752,
+          "decodedBodySize": 18752,
+          "durationMs": 5
+        },
+        {
+          "name": "http://127.0.0.1:49421/assets/index-rWqio7of.js",
+          "type": "script",
+          "transferSize": 37412,
+          "encodedBodySize": 37112,
+          "decodedBodySize": 37112,
+          "durationMs": 5
+        },
+        {
+          "name": "http://127.0.0.1:49421/assets/index-YzDfVC29.css",
+          "type": "link",
+          "transferSize": 19691,
+          "encodedBodySize": 19391,
+          "decodedBodySize": 19391,
+          "durationMs": 5
+        },
+        {
+          "name": "http://127.0.0.1:49421/assets/viewer-5jZF9Vlg.js",
+          "type": "script",
+          "transferSize": 373170,
+          "encodedBodySize": 372870,
+          "decodedBodySize": 372870,
+          "durationMs": 4
+        },
+        {
+          "name": "http://127.0.0.1:49421/art/bedroom/thumb.webp",
+          "type": "img",
+          "transferSize": 97490,
+          "encodedBodySize": 97190,
+          "decodedBodySize": 97190,
+          "durationMs": 3
+        },
+        {
+          "name": "http://127.0.0.1:49421/art/paris/thumb.webp",
+          "type": "img",
+          "transferSize": 58860,
+          "encodedBodySize": 58560,
+          "decodedBodySize": 58560,
+          "durationMs": 3
+        },
+        {
+          "name": "http://127.0.0.1:49421/assets/three.core-QsMSBUp-.js",
+          "type": "script",
+          "transferSize": 235550,
+          "encodedBodySize": 235250,
+          "decodedBodySize": 235250,
+          "durationMs": 2
+        },
+        {
+          "name": "http://127.0.0.1:49421/art/vermeer/thumb.webp",
+          "type": "img",
+          "transferSize": 61006,
+          "encodedBodySize": 60706,
+          "decodedBodySize": 60706,
+          "durationMs": 3
+        },
+        {
+          "name": "http://127.0.0.1:49421/assets/review-CEorfTRw.js",
+          "type": "script",
+          "transferSize": 813,
+          "encodedBodySize": 513,
+          "decodedBodySize": 513,
+          "durationMs": 4
+        },
+        {
+          "name": "http://127.0.0.1:49421/art/knitting/thumb.webp",
+          "type": "img",
+          "transferSize": 74030,
+          "encodedBodySize": 73730,
+          "decodedBodySize": 73730,
+          "durationMs": 5
+        },
+        {
+          "name": "http://127.0.0.1:49421/art/knitting/original.jpg",
+          "type": "img",
+          "transferSize": 1045564,
+          "encodedBodySize": 1045264,
+          "decodedBodySize": 1045264,
+          "durationMs": 7
+        },
+        {
+          "name": "http://127.0.0.1:49421/assets/knitting-DtTBxEVN.js",
+          "type": "script",
+          "transferSize": 32219,
+          "encodedBodySize": 31919,
+          "decodedBodySize": 31919,
+          "durationMs": 2
+        },
+        {
+          "name": "http://127.0.0.1:49421/assets/atelier-DE2qWqQ2.js",
+          "type": "script",
+          "transferSize": 79548,
+          "encodedBodySize": 79248,
+          "decodedBodySize": 79248,
+          "durationMs": 2
+        },
+        {
+          "name": "http://127.0.0.1:49421/art/knitting/surround.webp",
+          "type": "img",
+          "transferSize": 386146,
+          "encodedBodySize": 385846,
+          "decodedBodySize": 385846,
+          "durationMs": 3
+        },
+        {
+          "name": "http://127.0.0.1:49421/art/knitting/right.webp",
+          "type": "img",
+          "transferSize": 176702,
+          "encodedBodySize": 176402,
+          "decodedBodySize": 176402,
+          "durationMs": 2
+        },
+        {
+          "name": "http://127.0.0.1:49421/art/knitting/left.webp",
+          "type": "img",
+          "transferSize": 162704,
+          "encodedBodySize": 162404,
+          "decodedBodySize": 162404,
+          "durationMs": 2
+        },
+        {
+          "name": "http://127.0.0.1:49421/art/knitting/back.webp",
+          "type": "img",
+          "transferSize": 160006,
+          "encodedBodySize": 159706,
+          "decodedBodySize": 159706,
+          "durationMs": 3
+        },
+        {
+          "name": "http://127.0.0.1:49421/favicon.svg",
+          "type": "other",
+          "transferSize": 649,
+          "encodedBodySize": 349,
+          "decodedBodySize": 349,
+          "durationMs": 2
+        }
+      ]
+    },
+    "cross_origin_requests": [],
+    "server_bytes_total": 3023423,
+    "server_requests": [
+      {
+        "path": "/?world=knitting&review=1",
+        "status": 200,
+        "bytes": 8211
+      },
+      {
+        "path": "/assets/index-YzDfVC29.css",
+        "status": 200,
+        "bytes": 19391
+      },
+      {
+        "path": "/fonts/baskervville-latin-400.woff2",
+        "status": 200,
+        "bytes": 18752
+      },
+      {
+        "path": "/assets/index-rWqio7of.js",
+        "status": 200,
+        "bytes": 37112
+      },
+      {
+        "path": "/assets/three.core-QsMSBUp-.js",
+        "status": 200,
+        "bytes": 235250
+      },
+      {
+        "path": "/art/bedroom/thumb.webp",
+        "status": 200,
+        "bytes": 97190
+      },
+      {
+        "path": "/art/paris/thumb.webp",
+        "status": 200,
+        "bytes": 58560
+      },
+      {
+        "path": "/art/vermeer/thumb.webp",
+        "status": 200,
+        "bytes": 60706
+      },
+      {
+        "path": "/assets/viewer-5jZF9Vlg.js",
+        "status": 200,
+        "bytes": 372870
+      },
+      {
+        "path": "/assets/review-CEorfTRw.js",
+        "status": 200,
+        "bytes": 513
+      },
+      {
+        "path": "/art/knitting/thumb.webp",
+        "status": 200,
+        "bytes": 73730
+      },
+      {
+        "path": "/art/knitting/original.jpg",
+        "status": 200,
+        "bytes": 1045264
+      },
+      {
+        "path": "/assets/atelier-DE2qWqQ2.js",
+        "status": 200,
+        "bytes": 79248
+      },
+      {
+        "path": "/assets/knitting-DtTBxEVN.js",
+        "status": 200,
+        "bytes": 31919
+      },
+      {
+        "path": "/favicon.svg",
+        "status": 200,
+        "bytes": 349
+      },
+      {
+        "path": "/art/knitting/right.webp",
+        "status": 200,
+        "bytes": 176402
+      },
+      {
+        "path": "/art/knitting/left.webp",
+        "status": 200,
+        "bytes": 162404
+      },
+      {
+        "path": "/art/knitting/surround.webp",
+        "status": 200,
+        "bytes": 385846
+      },
+      {
+        "path": "/art/knitting/back.webp",
+        "status": 200,
+        "bytes": 159706
+      }
+    ]
+  },
+  "identity": {
+    "checked": true,
+    "anchor_ids": [
+      "chair-back",
+      "flowers",
+      "hand",
+      "hat",
+      "left-chair"
+    ],
+    "landmark_names": [
+      "chair-back",
+      "flowers",
+      "hand",
+      "hat",
+      "left-chair"
+    ],
+    "shared": [
+      "chair-back",
+      "flowers",
+      "hand",
+      "hat",
+      "left-chair"
+    ],
+    "start_aspect": 1.2051649928263988,
+    "start_aspect_vs_painting": 0.0
+  },
+  "page_overlays_diagnostic": [
+    {
+      "selector": ".hud",
+      "present": true,
+      "shown": true,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        1100,
+        913
+      ]
+    },
+    {
+      "selector": "#stage-status",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#stage-poster",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": ".stage-poster",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#source",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#joystick",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#controls-help",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#open-compare",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "[data-reset]",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "dialog[open]",
+      "present": false
+    }
+  ],
+  "clean_capture": {
+    "method": "WebGL canvas read in the same task as an in-place re-render (setLook with the pose just read, which rounds yaw/pitch to 0.001 degree); no screenshot of the page",
+    "why": "page overlays (HUD, pad, caption, original thumbnail) cannot appear in these images",
+    "viewport_css": [
+      1100,
+      913
+    ],
+    "device_pixel_ratio": 1
+  },
+  "start_reading": {
+    "status": "ready",
+    "error": null,
+    "position": [
+      0,
+      1.57,
+      0
+    ],
+    "yaw": 0,
+    "pitch": -17,
+    "fov": 30.008,
+    "eyeHeight": 1.57,
+    "ground": {
+      "y": 0,
+      "canStand": true
+    },
+    "jump": {
+      "grounded": true,
+      "offset": 0,
+      "velocity": 0,
+      "apex": 0.6,
+      "jumps": 0,
+      "headroom": null
+    },
+    "start": {
+      "position": [
+        0,
+        1.57,
+        0
+      ],
+      "yaw": 0,
+      "pitch": -17,
+      "fov": 30,
+      "aspect": 1.2051649928263988
+    },
+    "canvas": {
+      "cssWidth": 1100,
+      "cssHeight": 913,
+      "pixelWidth": 1100,
+      "pixelHeight": 913,
+      "pixelRatio": 1,
+      "aspect": 1.2048
+    },
+    "landmarks": [
+      {
+        "name": "left-chair",
+        "world": [
+          -0.3344,
+          1.0889,
+          -2.24
+        ],
+        "uv": [
+          0.2732,
+          0.3408
+        ],
+        "frameUv": [
+          0.2732,
+          0.3407
+        ],
+        "inFront": true,
+        "onCanvas": true
+      },
+      {
+        "name": "hand",
+        "world": [
+          0.0009,
+          0.8714,
+          -2.14
+        ],
+        "uv": [
+          0.5006,
+          0.5351
+        ],
+        "frameUv": [
+          0.5006,
+          0.5352
+        ],
+        "inFront": true,
+        "onCanvas": true
+      },
+      {
+        "name": "hat",
+        "world": [
+          -0.1248,
+          1.3301,
+          -2.335
+        ],
+        "uv": [
+          0.4161,
+          0.1328
+        ],
+        "frameUv": [
+          0.4161,
+          0.1327
+        ],
+        "inFront": true,
+        "onCanvas": true
+      },
+      {
+        "name": "chair-back",
+        "world": [
+          0.4435,
+          0.934,
+          -2.13
+        ],
+        "uv": [
+          0.8089,
+          0.4878
+        ],
+        "frameUv": [
+          0.8089,
+          0.4878
+        ],
+        "inFront": true,
+        "onCanvas": true
+      },
+      {
+        "name": "flowers",
+        "world": [
+          -0.8069,
+          0.6955,
+          -5.22
+        ],
+        "uv": [
+          0.2619,
+          0.2547
+        ],
+        "frameUv": [
+          0.2619,
+          0.2547
+        ],
+        "inFront": true,
+        "onCanvas": true
+      }
+    ],
+    "renderer": {
+      "drawCalls": 106,
+      "trianglesDrawn": 1059890,
+      "geometries": 76,
+      "textures": 11,
+      "programs": 10
+    },
+    "scene": {
+      "objects": 138,
+      "meshes": 84,
+      "instancedMeshes": 0,
+      "triangles": 618272,
+      "materials": 54,
+      "textures": 6,
+      "lights": {
+        "HemisphereLight": 1,
+        "DirectionalLight": 1
+      },
+      "shadowCastingLights": 1,
+      "shadowCastingMeshes": 73,
+      "fog": {
+        "type": "Fog",
+        "color": "#dfe7e2",
+        "near": 40,
+        "far": 220
+      },
+      "background": "#dfe7e2",
+      "bounds": {
+        "min": [
+          -48,
+          -0.666,
+          -49.935
+        ],
+        "max": [
+          48,
+          35.841,
+          48
+        ]
+      }
+    },
+    "frames": {
+      "frames": 49,
+      "sampleSize": 48,
+      "fps": 61.3,
+      "intervalMs": {
+        "mean": 16.32,
+        "p50": 16.7,
+        "p95": 16.7,
+        "max": 16.8
+      },
+      "renderCpuMs": {
+        "mean": 0.51,
+        "p50": 0.5,
+        "p95": 0.7,
+        "max": 0.8
+      },
+      "longFrames": 0
+    },
+    "loadMs": 1658
+  },
+  "directions": {
+    "front": {
+      "file": "dir-front.jpg",
+      "pixels": [
+        1100,
+        913
+      ],
+      "bytes": 241913,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": -0.00029,
+      "requested": {
+        "yaw": 0,
+        "pitch": -17
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.57,
+          0
+        ],
+        "yaw": 0,
+        "pitch": -17,
+        "fov": 30.008,
+        "eyeHeight": 1.57,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        1100,
+        913
+      ],
+      "renderer": {
+        "drawCalls": 106,
+        "trianglesDrawn": 1059890,
+        "geometries": 76,
+        "textures": 11,
+        "programs": 10
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.57,
+          0
+        ],
+        "yaw": 0,
+        "pitch": -17,
+        "fov": 30.008,
+        "eyeHeight": 1.57,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.57,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -17,
+          "fov": 30,
+          "aspect": 1.2051649928263988
+        },
+        "canvas": {
+          "cssWidth": 1100,
+          "cssHeight": 913,
+          "pixelWidth": 1100,
+          "pixelHeight": 913,
+          "pixelRatio": 1,
+          "aspect": 1.2048
+        },
+        "landmarks": [
+          {
+            "name": "left-chair",
+            "world": [
+              -0.3344,
+              1.0889,
+              -2.24
+            ],
+            "uv": [
+              0.2732,
+              0.3408
+            ],
+            "frameUv": [
+              0.2732,
+              0.3407
+            ],
+            "inFront": true,
+            "onCanvas": true
+          },
+          {
+            "name": "hand",
+            "world": [
+              0.0009,
+              0.8714,
+              -2.14
+            ],
+            "uv": [
+              0.5006,
+              0.5351
+            ],
+            "frameUv": [
+              0.5006,
+              0.5352
+            ],
+            "inFront": true,
+            "onCanvas": true
+          },
+          {
+            "name": "hat",
+            "world": [
+              -0.1248,
+              1.3301,
+              -2.335
+            ],
+            "uv": [
+              0.4161,
+              0.1328
+            ],
+            "frameUv": [
+              0.4161,
+              0.1327
+            ],
+            "inFront": true,
+            "onCanvas": true
+          },
+          {
+            "name": "chair-back",
+            "world": [
+              0.4435,
+              0.934,
+              -2.13
+            ],
+            "uv": [
+              0.8089,
+              0.4878
+            ],
+            "frameUv": [
+              0.8089,
+              0.4878
+            ],
+            "inFront": true,
+            "onCanvas": true
+          },
+          {
+            "name": "flowers",
+            "world": [
+              -0.8069,
+              0.6955,
+              -5.22
+            ],
+            "uv": [
+              0.2619,
+              0.2547
+            ],
+            "frameUv": [
+              0.2619,
+              0.2547
+            ],
+            "inFront": true,
+            "onCanvas": true
+          }
+        ],
+        "renderer": {
+          "drawCalls": 106,
+          "trianglesDrawn": 1059890,
+          "geometries": 76,
+          "textures": 11,
+          "programs": 10
+        },
+        "scene": {
+          "objects": 138,
+          "meshes": 84,
+          "instancedMeshes": 0,
+          "triangles": 618272,
+          "materials": 54,
+          "textures": 6,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 73,
+          "fog": {
+            "type": "Fog",
+            "color": "#dfe7e2",
+            "near": 40,
+            "far": 220
+          },
+          "background": "#dfe7e2",
+          "bounds": {
+            "min": [
+              -48,
+              -0.666,
+              -49.935
+            ],
+            "max": [
+              48,
+              35.841,
+              48
+            ]
+          }
+        },
+        "frames": {
+          "frames": 67,
+          "sampleSize": 66,
+          "fps": 60.9,
+          "intervalMs": {
+            "mean": 16.41,
+            "p50": 16.7,
+            "p95": 16.7,
+            "max": 16.8
+          },
+          "renderCpuMs": {
+            "mean": 0.49,
+            "p50": 0.5,
+            "p95": 0.7,
+            "max": 0.8
+          },
+          "longFrames": 0
+        },
+        "loadMs": 1658
+      }
+    },
+    "left": {
+      "file": "dir-left.jpg",
+      "pixels": [
+        1100,
+        913
+      ],
+      "bytes": 168153,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": -0.00029,
+      "requested": {
+        "yaw": 90,
+        "pitch": -17
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.57,
+          0
+        ],
+        "yaw": 90,
+        "pitch": -17,
+        "fov": 30.008,
+        "eyeHeight": 1.57,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        1100,
+        913
+      ],
+      "renderer": {
+        "drawCalls": 84,
+        "trianglesDrawn": 973180,
+        "geometries": 77,
+        "textures": 11,
+        "programs": 10
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.57,
+          0
+        ],
+        "yaw": 90,
+        "pitch": -17,
+        "fov": 30.008,
+        "eyeHeight": 1.57,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.57,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -17,
+          "fov": 30,
+          "aspect": 1.2051649928263988
+        },
+        "canvas": {
+          "cssWidth": 1100,
+          "cssHeight": 913,
+          "pixelWidth": 1100,
+          "pixelHeight": 913,
+          "pixelRatio": 1,
+          "aspect": 1.2048
+        },
+        "landmarks": [
+          {
+            "name": "left-chair",
+            "world": [
+              -0.3344,
+              1.0889,
+              -2.24
+            ],
+            "uv": [
+              8.0331,
+              1.9681
+            ],
+            "frameUv": [
+              8.0331,
+              1.9685
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "hand",
+            "world": [
+              0.0009,
+              0.8714,
+              -2.14
+            ],
+            "uv": [
+              16.7886,
+              6.6289
+            ],
+            "frameUv": [
+              16.7886,
+              6.6306
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "hat",
+            "world": [
+              -0.1248,
+              1.3301,
+              -2.335
+            ],
+            "uv": [
+              19.5776,
+              2.3986
+            ],
+            "frameUv": [
+              19.5776,
+              2.3991
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "chair-back",
+            "world": [
+              0.4435,
+              0.934,
+              -2.13
+            ],
+            "uv": [
+              -13.3468,
+              -5.2794
+            ],
+            "frameUv": [
+              -13.3468,
+              -5.2811
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "flowers",
+            "world": [
+              -0.8069,
+              0.6955,
+              -5.22
+            ],
+            "uv": [
+              8.3673,
+              1.5901
+            ],
+            "frameUv": [
+              8.3673,
+              1.5904
+            ],
+            "inFront": true,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 84,
+          "trianglesDrawn": 973180,
+          "geometries": 77,
+          "textures": 11,
+          "programs": 10
+        },
+        "scene": {
+          "objects": 138,
+          "meshes": 84,
+          "instancedMeshes": 0,
+          "triangles": 618272,
+          "materials": 54,
+          "textures": 6,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 73,
+          "fog": {
+            "type": "Fog",
+            "color": "#dfe7e2",
+            "near": 40,
+            "far": 220
+          },
+          "background": "#dfe7e2",
+          "bounds": {
+            "min": [
+              -48,
+              -0.666,
+              -49.935
+            ],
+            "max": [
+              48,
+              35.841,
+              48
+            ]
+          }
+        },
+        "frames": {
+          "frames": 90,
+          "sampleSize": 89,
+          "fps": 60,
+          "intervalMs": {
+            "mean": 16.67,
+            "p50": 16.7,
+            "p95": 16.7,
+            "max": 33.3
+          },
+          "renderCpuMs": {
+            "mean": 0.44,
+            "p50": 0.4,
+            "p95": 0.7,
+            "max": 0.8
+          },
+          "longFrames": 0
+        },
+        "loadMs": 1658
+      }
+    },
+    "right": {
+      "file": "dir-right.jpg",
+      "pixels": [
+        1100,
+        913
+      ],
+      "bytes": 163206,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": -0.00029,
+      "requested": {
+        "yaw": -90,
+        "pitch": -17
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.57,
+          0
+        ],
+        "yaw": -90,
+        "pitch": -17,
+        "fov": 30.008,
+        "eyeHeight": 1.57,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        1100,
+        913
+      ],
+      "renderer": {
+        "drawCalls": 87,
+        "trianglesDrawn": 950936,
+        "geometries": 78,
+        "textures": 11,
+        "programs": 10
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.57,
+          0
+        ],
+        "yaw": -90,
+        "pitch": -17,
+        "fov": 30.008,
+        "eyeHeight": 1.57,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.57,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -17,
+          "fov": 30,
+          "aspect": 1.2051649928263988
+        },
+        "canvas": {
+          "cssWidth": 1100,
+          "cssHeight": 913,
+          "pixelWidth": 1100,
+          "pixelHeight": 913,
+          "pixelRatio": 1,
+          "aspect": 1.2048
+        },
+        "landmarks": [
+          {
+            "name": "left-chair",
+            "world": [
+              -0.3344,
+              1.0889,
+              -2.24
+            ],
+            "uv": [
+              19.8671,
+              -5.311
+            ],
+            "frameUv": [
+              19.8671,
+              -5.3127
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "hand",
+            "world": [
+              0.0009,
+              0.8714,
+              -2.14
+            ],
+            "uv": [
+              -15.6572,
+              6.5748
+            ],
+            "frameUv": [
+              -15.6572,
+              6.5766
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "hat",
+            "world": [
+              -0.1248,
+              1.3301,
+              -2.335
+            ],
+            "uv": [
+              73.8959,
+              -9.5688
+            ],
+            "frameUv": [
+              73.8959,
+              -9.5717
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "chair-back",
+            "world": [
+              0.4435,
+              0.934,
+              -2.13
+            ],
+            "uv": [
+              -4.9058,
+              1.9633
+            ],
+            "frameUv": [
+              -4.9058,
+              1.9637
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "flowers",
+            "world": [
+              -0.8069,
+              0.6955,
+              -5.22
+            ],
+            "uv": [
+              16.1634,
+              -3.3762
+            ],
+            "frameUv": [
+              16.1634,
+              -3.3773
+            ],
+            "inFront": false,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 87,
+          "trianglesDrawn": 950936,
+          "geometries": 78,
+          "textures": 11,
+          "programs": 10
+        },
+        "scene": {
+          "objects": 138,
+          "meshes": 84,
+          "instancedMeshes": 0,
+          "triangles": 618272,
+          "materials": 54,
+          "textures": 6,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 73,
+          "fog": {
+            "type": "Fog",
+            "color": "#dfe7e2",
+            "near": 40,
+            "far": 220
+          },
+          "background": "#dfe7e2",
+          "bounds": {
+            "min": [
+              -48,
+              -0.666,
+              -49.935
+            ],
+            "max": [
+              48,
+              35.841,
+              48
+            ]
+          }
+        },
+        "frames": {
+          "frames": 113,
+          "sampleSize": 112,
+          "fps": 59.5,
+          "intervalMs": {
+            "mean": 16.81,
+            "p50": 16.7,
+            "p95": 16.7,
+            "max": 33.4
+          },
+          "renderCpuMs": {
+            "mean": 0.41,
+            "p50": 0.4,
+            "p95": 0.7,
+            "max": 0.8
+          },
+          "longFrames": 0
+        },
+        "loadMs": 1658
+      }
+    },
+    "back": {
+      "file": "dir-back.jpg",
+      "pixels": [
+        1100,
+        913
+      ],
+      "bytes": 166604,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": -0.00029,
+      "requested": {
+        "yaw": 180,
+        "pitch": -17
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.57,
+          0
+        ],
+        "yaw": 180,
+        "pitch": -17,
+        "fov": 30.008,
+        "eyeHeight": 1.57,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        1100,
+        913
+      ],
+      "renderer": {
+        "drawCalls": 87,
+        "trianglesDrawn": 947924,
+        "geometries": 78,
+        "textures": 11,
+        "programs": 10
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.57,
+          0
+        ],
+        "yaw": 180,
+        "pitch": -17,
+        "fov": 30.008,
+        "eyeHeight": 1.57,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.57,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -17,
+          "fov": 30,
+          "aspect": 1.2051649928263988
+        },
+        "canvas": {
+          "cssWidth": 1100,
+          "cssHeight": 913,
+          "pixelWidth": 1100,
+          "pixelHeight": 913,
+          "pixelRatio": 1,
+          "aspect": 1.2048
+        },
+        "landmarks": [
+          {
+            "name": "left-chair",
+            "world": [
+              -0.3344,
+              1.0889,
+              -2.24
+            ],
+            "uv": [
+              0.2413,
+              -0.5393
+            ],
+            "frameUv": [
+              0.2413,
+              -0.5396
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "hand",
+            "world": [
+              0.0009,
+              0.8714,
+              -2.14
+            ],
+            "uv": [
+              0.5007,
+              -0.8101
+            ],
+            "frameUv": [
+              0.5007,
+              -0.8105
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "hat",
+            "world": [
+              -0.1248,
+              1.3301,
+              -2.335
+            ],
+            "uv": [
+              0.4106,
+              -0.2867
+            ],
+            "frameUv": [
+              0.4106,
+              -0.2869
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "chair-back",
+            "world": [
+              0.4435,
+              0.934,
+              -2.13
+            ],
+            "uv": [
+              0.871,
+              -0.7406
+            ],
+            "frameUv": [
+              0.871,
+              -0.741
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "flowers",
+            "world": [
+              -0.8069,
+              0.6955,
+              -5.22
+            ],
+            "uv": [
+              0.2362,
+              -0.4305
+            ],
+            "frameUv": [
+              0.2362,
+              -0.4308
+            ],
+            "inFront": false,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 87,
+          "trianglesDrawn": 947924,
+          "geometries": 78,
+          "textures": 11,
+          "programs": 10
+        },
+        "scene": {
+          "objects": 138,
+          "meshes": 84,
+          "instancedMeshes": 0,
+          "triangles": 618272,
+          "materials": 54,
+          "textures": 6,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 73,
+          "fog": {
+            "type": "Fog",
+            "color": "#dfe7e2",
+            "near": 40,
+            "far": 220
+          },
+          "background": "#dfe7e2",
+          "bounds": {
+            "min": [
+              -48,
+              -0.666,
+              -49.935
+            ],
+            "max": [
+              48,
+              35.841,
+              48
+            ]
+          }
+        },
+        "frames": {
+          "frames": 136,
+          "sampleSize": 135,
+          "fps": 59.6,
+          "intervalMs": {
+            "mean": 16.79,
+            "p50": 16.7,
+            "p95": 16.7,
+            "max": 33.4
+          },
+          "renderCpuMs": {
+            "mean": 0.39,
+            "p50": 0.4,
+            "p95": 0.7,
+            "max": 0.8
+          },
+          "longFrames": 0
+        },
+        "loadMs": 1658
+      }
+    },
+    "up": {
+      "file": "dir-up.jpg",
+      "pixels": [
+        1100,
+        913
+      ],
+      "bytes": 19984,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": -0.00029,
+      "requested": {
+        "yaw": 0,
+        "pitch": 62
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.57,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 62,
+        "fov": 30.008,
+        "eyeHeight": 1.57,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        1100,
+        913
+      ],
+      "renderer": {
+        "drawCalls": 79,
+        "trianglesDrawn": 967278,
+        "geometries": 78,
+        "textures": 11,
+        "programs": 10
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.57,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 62,
+        "fov": 30.008,
+        "eyeHeight": 1.57,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.57,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -17,
+          "fov": 30,
+          "aspect": 1.2051649928263988
+        },
+        "canvas": {
+          "cssWidth": 1100,
+          "cssHeight": 913,
+          "pixelWidth": 1100,
+          "pixelHeight": 913,
+          "pixelRatio": 1,
+          "aspect": 1.2048
+        },
+        "landmarks": [
+          {
+            "name": "left-chair",
+            "world": [
+              -0.3344,
+              1.0889,
+              -2.24
+            ],
+            "uv": [
+              -0.3259,
+              7.0584
+            ],
+            "frameUv": [
+              -0.3259,
+              7.0603
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "hand",
+            "world": [
+              0.0009,
+              0.8714,
+              -2.14
+            ],
+            "uv": [
+              0.5035,
+              11.1659
+            ],
+            "frameUv": [
+              0.5035,
+              11.1689
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "hat",
+            "world": [
+              -0.1248,
+              1.3301,
+              -2.335
+            ],
+            "uv": [
+              0.2814,
+              5.0861
+            ],
+            "frameUv": [
+              0.2814,
+              5.0874
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "chair-back",
+            "world": [
+              0.4435,
+              0.934,
+              -2.13
+            ],
+            "uv": [
+              2.0664,
+              9.7731
+            ],
+            "frameUv": [
+              2.0664,
+              9.7758
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "flowers",
+            "world": [
+              -0.8069,
+              0.6955,
+              -5.22
+            ],
+            "uv": [
+              -0.2444,
+              6.0786
+            ],
+            "frameUv": [
+              -0.2444,
+              6.0802
+            ],
+            "inFront": true,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 79,
+          "trianglesDrawn": 967278,
+          "geometries": 78,
+          "textures": 11,
+          "programs": 10
+        },
+        "scene": {
+          "objects": 138,
+          "meshes": 84,
+          "instancedMeshes": 0,
+          "triangles": 618272,
+          "materials": 54,
+          "textures": 6,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 73,
+          "fog": {
+            "type": "Fog",
+            "color": "#dfe7e2",
+            "near": 40,
+            "far": 220
+          },
+          "background": "#dfe7e2",
+          "bounds": {
+            "min": [
+              -48,
+              -0.666,
+              -49.935
+            ],
+            "max": [
+              48,
+              35.841,
+              48
+            ]
+          }
+        },
+        "frames": {
+          "frames": 159,
+          "sampleSize": 158,
+          "fps": 59.6,
+          "intervalMs": {
+            "mean": 16.77,
+            "p50": 16.7,
+            "p95": 16.7,
+            "max": 33.4
+          },
+          "renderCpuMs": {
+            "mean": 0.38,
+            "p50": 0.3,
+            "p95": 0.6,
+            "max": 0.8
+          },
+          "longFrames": 0
+        },
+        "loadMs": 1658
+      }
+    },
+    "zenith": {
+      "file": "dir-zenith.jpg",
+      "pixels": [
+        1100,
+        913
+      ],
+      "bytes": 17533,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": -0.00029,
+      "requested": {
+        "yaw": 0,
+        "pitch": 84
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.57,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 84,
+        "fov": 30.008,
+        "eyeHeight": 1.57,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        1100,
+        913
+      ],
+      "renderer": {
+        "drawCalls": 77,
+        "trianglesDrawn": 927442,
+        "geometries": 78,
+        "textures": 11,
+        "programs": 10
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.57,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 84,
+        "fov": 30.008,
+        "eyeHeight": 1.57,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.57,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -17,
+          "fov": 30,
+          "aspect": 1.2051649928263988
+        },
+        "canvas": {
+          "cssWidth": 1100,
+          "cssHeight": 913,
+          "pixelWidth": 1100,
+          "pixelHeight": 913,
+          "pixelRatio": 1,
+          "aspect": 1.2048
+        },
+        "landmarks": [
+          {
+            "name": "left-chair",
+            "world": [
+              -0.3344,
+              1.0889,
+              -2.24
+            ],
+            "uv": [
+              2.6188,
+              -16.8927
+            ],
+            "frameUv": [
+              2.6188,
+              -16.8977
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "hand",
+            "world": [
+              0.0009,
+              0.8714,
+              -2.14
+            ],
+            "uv": [
+              0.4972,
+              -8.2172
+            ],
+            "frameUv": [
+              0.4972,
+              -8.2197
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "hat",
+            "world": [
+              -0.1248,
+              1.3301,
+              -2.335
+            ],
+            "uv": [
+              -34.4159,
+              791.4642
+            ],
+            "frameUv": [
+              -34.4159,
+              791.6912
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "chair-back",
+            "world": [
+              0.4435,
+              0.934,
+              -2.13
+            ],
+            "uv": [
+              -1.1754,
+              -9.4436
+            ],
+            "frameUv": [
+              -1.1754,
+              -9.4465
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "flowers",
+            "world": [
+              -0.8069,
+              0.6955,
+              -5.22
+            ],
+            "uv": [
+              4.3559,
+              -29.9138
+            ],
+            "frameUv": [
+              4.3559,
+              -29.9225
+            ],
+            "inFront": false,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 77,
+          "trianglesDrawn": 927442,
+          "geometries": 78,
+          "textures": 11,
+          "programs": 10
+        },
+        "scene": {
+          "objects": 138,
+          "meshes": 84,
+          "instancedMeshes": 0,
+          "triangles": 618272,
+          "materials": 54,
+          "textures": 6,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 73,
+          "fog": {
+            "type": "Fog",
+            "color": "#dfe7e2",
+            "near": 40,
+            "far": 220
+          },
+          "background": "#dfe7e2",
+          "bounds": {
+            "min": [
+              -48,
+              -0.666,
+              -49.935
+            ],
+            "max": [
+              48,
+              35.841,
+              48
+            ]
+          }
+        },
+        "frames": {
+          "frames": 179,
+          "sampleSize": 178,
+          "fps": 59.7,
+          "intervalMs": {
+            "mean": 16.76,
+            "p50": 16.7,
+            "p95": 16.7,
+            "max": 33.4
+          },
+          "renderCpuMs": {
+            "mean": 0.37,
+            "p50": 0.3,
+            "p95": 0.6,
+            "max": 0.8
+          },
+          "longFrames": 0
+        },
+        "loadMs": 1658
+      }
+    }
+  },
+  "reset_after_directions": {
+    "pose": {
+      "position": [
+        0,
+        1.57,
+        0
+      ],
+      "yaw": 0,
+      "pitch": -17,
+      "fov": 30.008,
+      "eyeHeight": 1.57,
+      "ground": {
+        "y": 0,
+        "canStand": true
+      }
+    },
+    "position_delta_m": 0.0,
+    "yaw_delta_deg": 0,
+    "pitch_delta_deg": 0
+  },
+  "projection_front": {
+    "anchors_file": "references/knitting/anchors.json",
+    "painting_size": [
+      1680,
+      1394
+    ],
+    "camera": {
+      "position": [
+        0,
+        1.57,
+        0
+      ],
+      "target": [
+        0.0,
+        1.2776282952772633,
+        -0.9563047559630354
+      ],
+      "fov": 30.008,
+      "aspect": 1.2048
+    },
+    "landmarks": [
+      {
+        "id": "left-chair",
+        "world": [
+          -0.3344,
+          1.0889,
+          -2.24
+        ],
+        "viewer_uv": [
+          0.2732,
+          0.3408
+        ],
+        "viewer_frame_uv": [
+          0.2732,
+          0.3407
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.273214,
+          0.340746
+        ],
+        "source_pixel": [
+          459,
+          475
+        ],
+        "frame_error_uv": 5e-05,
+        "frame_error_painting_px": 0.1,
+        "upstream_canvas_uv": [
+          0.27318,
+          0.34078
+        ],
+        "upstream_vs_viewer_uv": 3e-05
+      },
+      {
+        "id": "hand",
+        "world": [
+          0.0009,
+          0.8714,
+          -2.14
+        ],
+        "viewer_uv": [
+          0.5006,
+          0.5351
+        ],
+        "viewer_frame_uv": [
+          0.5006,
+          0.5352
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.500595,
+          0.535151
+        ],
+        "source_pixel": [
+          841,
+          746
+        ],
+        "frame_error_uv": 5e-05,
+        "frame_error_painting_px": 0.1,
+        "upstream_canvas_uv": [
+          0.50062,
+          0.53514
+        ],
+        "upstream_vs_viewer_uv": 5e-05
+      },
+      {
+        "id": "hat",
+        "world": [
+          -0.1248,
+          1.3301,
+          -2.335
+        ],
+        "viewer_uv": [
+          0.4161,
+          0.1328
+        ],
+        "viewer_frame_uv": [
+          0.4161,
+          0.1327
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.416071,
+          0.132712
+        ],
+        "source_pixel": [
+          699,
+          185
+        ],
+        "frame_error_uv": 3e-05,
+        "frame_error_painting_px": 0.1,
+        "upstream_canvas_uv": [
+          0.4161,
+          0.13285
+        ],
+        "upstream_vs_viewer_uv": 5e-05
+      },
+      {
+        "id": "chair-back",
+        "world": [
+          0.4435,
+          0.934,
+          -2.13
+        ],
+        "viewer_uv": [
+          0.8089,
+          0.4878
+        ],
+        "viewer_frame_uv": [
+          0.8089,
+          0.4878
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.808929,
+          0.487805
+        ],
+        "source_pixel": [
+          1359,
+          680
+        ],
+        "frame_error_uv": 3e-05,
+        "frame_error_painting_px": 0.0,
+        "upstream_canvas_uv": [
+          0.80893,
+          0.4878
+        ],
+        "upstream_vs_viewer_uv": 3e-05
+      },
+      {
+        "id": "flowers",
+        "world": [
+          -0.8069,
+          0.6955,
+          -5.22
+        ],
+        "viewer_uv": [
+          0.2619,
+          0.2547
+        ],
+        "viewer_frame_uv": [
+          0.2619,
+          0.2547
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.261905,
+          0.254663
+        ],
+        "source_pixel": [
+          440,
+          355
+        ],
+        "frame_error_uv": 4e-05,
+        "frame_error_painting_px": 0.1,
+        "upstream_canvas_uv": [
+          0.26191,
+          0.25475
+        ],
+        "upstream_vs_viewer_uv": 5e-05
+      }
+    ],
+    "anchors_without_world_landmark": [],
+    "note": "frame_error compares frameUv (start.aspect frame) with the measured painting uv. Numbers only; composition is judged by looking at compare-front.jpg."
+  },
+  "frames_directions_viewer": {
+    "frames": 184,
+    "sampleSize": 183,
+    "fps": 59.7,
+    "intervalMs": {
+      "mean": 16.76,
+      "p50": 16.7,
+      "p95": 16.7,
+      "max": 33.4
+    },
+    "renderCpuMs": {
+      "mean": 0.37,
+      "p50": 0.3,
+      "p95": 0.6,
+      "max": 0.8
+    },
+    "longFrames": 0
+  },
+  "compare_front": {
+    "file": "/private/tmp/painting-worlds-six/releases/588a723ef6/captures/knitting/capture/compare-front.jpg",
+    "size": [
+      2256,
+      979
+    ],
+    "original_aspect": 1.20516,
+    "render_aspect": 1.20482,
+    "original_caption": "Berthe Morisot, Young Woman Knitting (ca. 1883). The Metropolitan Museum of Art, 67.187.89."
+  },
+  "walk_video": {
+    "file": "walks.mp4",
+    "start_s": 2.27,
+    "duration_s": 15.94,
+    "bytes": 2277749,
+    "codec": "h264 (libx264 crf 27), no audio",
+    "source": "Playwright screencast recording (about 25 fps); use capture.json for frame timings",
+    "frame_check": {
+      "samples": 7,
+      "band_rows": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rejected": false,
+      "status": "ok",
+      "times_s": [
+        1.28,
+        3.51,
+        5.75,
+        7.98,
+        10.21,
+        12.45,
+        14.68
+      ]
+    }
+  },
+  "routes": [
+    {
+      "id": "route-1",
+      "purpose": "Step forward and right across the gravel, then turn in beside the empty rush chair and stand a little over a metre from it: the bamboo-jointed posts, spindles and woven rush seat close to, with the sitter's skirt and shoes just beyond its near post.",
+      "steps": [
+        {
+          "walk_to": [
+            0.9,
+            -0.6
+          ]
+        },
+        {
+          "walk_to": [
+            1.55,
+            -1.5
+          ]
+        },
+        {
+          "face_toward": [
+            0.66,
+            0.55,
+            -2.3
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "route-1-view"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "input": "Real input from knitting.json: R reset, then walk to (0.9, -0.6) by W holds and Q/E turns; walk to (1.55, -1.5) by W holds and Q/E turns; face (0.66, 0.55, -2.3) by mouse drag; stop 500 ms; snapshot route-1-view; stop 300 ms",
+      "start_pose": {
+        "position": [
+          0,
+          1.57,
+          0
+        ],
+        "yaw": 0,
+        "pitch": -17,
+        "fov": 30.008,
+        "eyeHeight": 1.57,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "snapshots": [
+        {
+          "file": "route-1-view.jpg",
+          "pixels": [
+            1100,
+            913
+          ],
+          "bytes": 184713,
+          "source": "webgl canvas",
+          "overlays_in_image": false,
+          "aspect_error_vs_painting": -0.00029,
+          "pose": {
+            "position": [
+              1.561,
+              1.57,
+              -1.4609
+            ],
+            "yaw": 47.037,
+            "pitch": -39.64,
+            "fov": 30.008,
+            "eyeHeight": 1.57,
+            "ground": {
+              "y": 0,
+              "canStand": true
+            }
+          },
+          "landmarks": [
+            {
+              "name": "left-chair",
+              "world": [
+                -0.3344,
+                1.0889,
+                -2.24
+              ],
+              "uv": [
+                -0.1263,
+                -0.3921
+              ],
+              "frameUv": [
+                -0.1263,
+                -0.3924
+              ],
+              "inFront": true,
+              "onCanvas": false
+            },
+            {
+              "name": "hand",
+              "world": [
+                0.0009,
+                0.8714,
+                -2.14
+              ],
+              "uv": [
+                -0.0215,
+                -0.0389
+              ],
+              "frameUv": [
+                -0.0215,
+                -0.039
+              ],
+              "inFront": true,
+              "onCanvas": false
+            },
+            {
+              "name": "hat",
+              "world": [
+                -0.1248,
+                1.3301,
+                -2.335
+              ],
+              "uv": [
+                -0.0049,
+                -0.6734
+              ],
+              "frameUv": [
+                -0.0049,
+                -0.6738
+              ],
+              "inFront": true,
+              "onCanvas": false
+            },
+            {
+              "name": "chair-back",
+              "world": [
+                0.4435,
+                0.934,
+                -2.13
+              ],
+              "uv": [
+                0.1964,
+                0.0657
+              ],
+              "frameUv": [
+                0.1964,
+                0.0655
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "flowers",
+              "world": [
+                -0.8069,
+                0.6955,
+                -5.22
+              ],
+              "uv": [
+                0.9555,
+                -0.4974
+              ],
+              "frameUv": [
+                0.9555,
+                -0.4977
+              ],
+              "inFront": true,
+              "onCanvas": false
+            }
+          ]
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "what": "walk to (0.9, -0.6) by W holds and Q/E turns",
+          "position": [
+            0.8533,
+            1.57,
+            -0.5866
+          ],
+          "yaw": -55.494,
+          "pitch": -17,
+          "can_stand": true,
+          "moved_m": 1.035,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false
+        },
+        {
+          "step": 1,
+          "what": "walk to (1.55, -1.5) by W holds and Q/E turns",
+          "position": [
+            1.561,
+            1.57,
+            -1.4609
+          ],
+          "yaw": -38.988,
+          "pitch": -17,
+          "can_stand": true,
+          "moved_m": 1.125,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false
+        },
+        {
+          "step": 2,
+          "what": "face (0.66, 0.55, -2.3) by mouse drag",
+          "position": [
+            1.561,
+            1.57,
+            -1.4609
+          ],
+          "yaw": 47.037,
+          "pitch": -39.64,
+          "can_stand": true,
+          "moved_m": 0.0,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false
+        }
+      ],
+      "obstructions": [],
+      "walk_seconds_wall": 5.52,
+      "end_pose": {
+        "position": [
+          1.561,
+          1.57,
+          -1.4609
+        ],
+        "yaw": 47.037,
+        "pitch": -39.64,
+        "fov": 30.008,
+        "eyeHeight": 1.57,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "straight_line_m": 2.138,
+      "path_length_m": 2.16,
+      "frames_raf": {
+        "frames": 329,
+        "mean_ms": 16.77,
+        "fps": 59.6,
+        "p50_ms": 16.7,
+        "p95_ms": 16.8,
+        "p99_ms": 16.8,
+        "max_ms": 49.9,
+        "over_50ms": 0,
+        "over_100ms": 0
+      },
+      "frames_viewer": {
+        "frames": 418,
+        "sampleSize": 240,
+        "fps": 59.5,
+        "intervalMs": {
+          "mean": 16.81,
+          "p50": 16.7,
+          "p95": 16.8,
+          "max": 49.9
+        },
+        "renderCpuMs": {
+          "mean": 0.55,
+          "p50": 0.5,
+          "p95": 0.9,
+          "max": 3.6
+        },
+        "longFrames": 0
+      },
+      "endpoint": {
+        "file": "route-1.jpg",
+        "pixels": [
+          1100,
+          913
+        ],
+        "bytes": 184713,
+        "source": "webgl canvas",
+        "overlays_in_image": false,
+        "aspect_error_vs_painting": -0.00029
+      },
+      "endpoint_landmarks": [
+        {
+          "name": "left-chair",
+          "world": [
+            -0.3344,
+            1.0889,
+            -2.24
+          ],
+          "uv": [
+            -0.1263,
+            -0.3921
+          ],
+          "frameUv": [
+            -0.1263,
+            -0.3924
+          ],
+          "inFront": true,
+          "onCanvas": false
+        },
+        {
+          "name": "hand",
+          "world": [
+            0.0009,
+            0.8714,
+            -2.14
+          ],
+          "uv": [
+            -0.0215,
+            -0.0389
+          ],
+          "frameUv": [
+            -0.0215,
+            -0.039
+          ],
+          "inFront": true,
+          "onCanvas": false
+        },
+        {
+          "name": "hat",
+          "world": [
+            -0.1248,
+            1.3301,
+            -2.335
+          ],
+          "uv": [
+            -0.0049,
+            -0.6734
+          ],
+          "frameUv": [
+            -0.0049,
+            -0.6738
+          ],
+          "inFront": true,
+          "onCanvas": false
+        },
+        {
+          "name": "chair-back",
+          "world": [
+            0.4435,
+            0.934,
+            -2.13
+          ],
+          "uv": [
+            0.1964,
+            0.0657
+          ],
+          "frameUv": [
+            0.1964,
+            0.0655
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "flowers",
+          "world": [
+            -0.8069,
+            0.6955,
+            -5.22
+          ],
+          "uv": [
+            0.9555,
+            -0.4974
+          ],
+          "frameUv": [
+            0.9555,
+            -0.4977
+          ],
+          "inFront": true,
+          "onCanvas": false
+        }
+      ],
+      "end_region": {
+        "centre": [
+          1.55,
+          -1.5
+        ],
+        "radius": 0.6,
+        "measured_xz": [
+          1.561,
+          -1.4609
+        ],
+        "distance_m": 0.041,
+        "inside": true
+      },
+      "video_window_s": [
+        2.57,
+        8.95
+      ]
+    },
+    {
+      "id": "route-2",
+      "purpose": "Turn round and walk back down the gravel walk between the two lawn panels to the bench under the south wall, then look back up the garden: the sitter and both chairs from behind, the rose bed and wall on the left, the lawn and the far hedge beyond.",
+      "steps": [
+        {
+          "walk_to": [
+            0.6,
+            2.5
+          ]
+        },
+        {
+          "walk_to": [
+            0.75,
+            5.5
+          ]
+        },
+        {
+          "walk_to": [
+            0.75,
+            7.9
+          ]
+        },
+        {
+          "face_toward": [
+            -0.05,
+            0.95,
+            -2.2
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "route-2-view"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "input": "Real input from knitting.json: R reset, then walk to (0.6, 2.5) by W holds and Q/E turns; walk to (0.75, 5.5) by W holds and Q/E turns; walk to (0.75, 7.9) by W holds and Q/E turns; face (-0.05, 0.95, -2.2) by mouse drag; stop 500 ms; snapshot route-2-view; stop 300 ms",
+      "start_pose": {
+        "position": [
+          0,
+          1.57,
+          0
+        ],
+        "yaw": 0,
+        "pitch": -17,
+        "fov": 30.008,
+        "eyeHeight": 1.57,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "snapshots": [
+        {
+          "file": "route-2-view.jpg",
+          "pixels": [
+            1100,
+            913
+          ],
+          "bytes": 210229,
+          "source": "webgl canvas",
+          "overlays_in_image": false,
+          "aspect_error_vs_painting": -0.00029,
+          "pose": {
+            "position": [
+              0.761,
+              1.57,
+              7.84
+            ],
+            "yaw": 4.618,
+            "pitch": -3.523,
+            "fov": 30.008,
+            "eyeHeight": 1.57,
+            "ground": {
+              "y": 0,
+              "canStand": true
+            }
+          },
+          "landmarks": [
+            {
+              "name": "left-chair",
+              "world": [
+                -0.3344,
+                1.0889,
+                -2.24
+              ],
+              "uv": [
+                0.4572,
+                0.4738
+              ],
+              "frameUv": [
+                0.4572,
+                0.4738
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "hand",
+              "world": [
+                0.0009,
+                0.8714,
+                -2.14
+              ],
+              "uv": [
+                0.5071,
+                0.5153
+              ],
+              "frameUv": [
+                0.5071,
+                0.5153
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "hat",
+              "world": [
+                -0.1248,
+                1.3301,
+                -2.335
+              ],
+              "uv": [
+                0.4903,
+                0.4291
+              ],
+              "frameUv": [
+                0.4903,
+                0.429
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "chair-back",
+              "world": [
+                0.4435,
+                0.934,
+                -2.13
+              ],
+              "uv": [
+                0.5754,
+                0.5042
+              ],
+              "frameUv": [
+                0.5754,
+                0.5042
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "flowers",
+              "world": [
+                -0.8069,
+                0.6955,
+                -5.22
+              ],
+              "uv": [
+                0.4399,
+                0.5092
+              ],
+              "frameUv": [
+                0.4399,
+                0.5092
+              ],
+              "inFront": true,
+              "onCanvas": true
+            }
+          ]
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "what": "walk to (0.6, 2.5) by W holds and Q/E turns",
+          "position": [
+            0.5879,
+            1.57,
+            2.4504
+          ],
+          "yaw": -166.509,
+          "pitch": -17,
+          "can_stand": true,
+          "moved_m": 2.52,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false
+        },
+        {
+          "step": 1,
+          "what": "walk to (0.75, 5.5) by W holds and Q/E turns",
+          "position": [
+            0.8239,
+            1.57,
+            5.4559
+          ],
+          "yaw": -175.509,
+          "pitch": -17,
+          "can_stand": true,
+          "moved_m": 3.015,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false
+        },
+        {
+          "step": 2,
+          "what": "walk to (0.75, 7.9) by W holds and Q/E turns",
+          "position": [
+            0.761,
+            1.57,
+            7.84
+          ],
+          "yaw": 178.488,
+          "pitch": -17,
+          "can_stand": true,
+          "moved_m": 2.385,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false
+        },
+        {
+          "step": 3,
+          "what": "face (-0.05, 0.95, -2.2) by mouse drag",
+          "position": [
+            0.761,
+            1.57,
+            7.84
+          ],
+          "yaw": 4.618,
+          "pitch": -3.523,
+          "can_stand": true,
+          "moved_m": 0.0,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false
+        }
+      ],
+      "obstructions": [],
+      "walk_seconds_wall": 7.88,
+      "end_pose": {
+        "position": [
+          0.761,
+          1.57,
+          7.84
+        ],
+        "yaw": 4.618,
+        "pitch": -3.523,
+        "fov": 30.008,
+        "eyeHeight": 1.57,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "straight_line_m": 7.877,
+      "path_length_m": 7.92,
+      "frames_raf": {
+        "frames": 471,
+        "mean_ms": 16.74,
+        "fps": 59.7,
+        "p50_ms": 16.7,
+        "p95_ms": 16.7,
+        "p99_ms": 16.8,
+        "max_ms": 50.1,
+        "over_50ms": 1,
+        "over_100ms": 0
+      },
+      "frames_viewer": {
+        "frames": 939,
+        "sampleSize": 240,
+        "fps": 59.5,
+        "intervalMs": {
+          "mean": 16.8,
+          "p50": 16.7,
+          "p95": 16.8,
+          "max": 50.1
+        },
+        "renderCpuMs": {
+          "mean": 0.46,
+          "p50": 0.4,
+          "p95": 0.8,
+          "max": 1.1
+        },
+        "longFrames": 1
+      },
+      "endpoint": {
+        "file": "route-2.jpg",
+        "pixels": [
+          1100,
+          913
+        ],
+        "bytes": 210229,
+        "source": "webgl canvas",
+        "overlays_in_image": false,
+        "aspect_error_vs_painting": -0.00029
+      },
+      "endpoint_landmarks": [
+        {
+          "name": "left-chair",
+          "world": [
+            -0.3344,
+            1.0889,
+            -2.24
+          ],
+          "uv": [
+            0.4572,
+            0.4738
+          ],
+          "frameUv": [
+            0.4572,
+            0.4738
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "hand",
+          "world": [
+            0.0009,
+            0.8714,
+            -2.14
+          ],
+          "uv": [
+            0.5071,
+            0.5153
+          ],
+          "frameUv": [
+            0.5071,
+            0.5153
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "hat",
+          "world": [
+            -0.1248,
+            1.3301,
+            -2.335
+          ],
+          "uv": [
+            0.4903,
+            0.4291
+          ],
+          "frameUv": [
+            0.4903,
+            0.429
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "chair-back",
+          "world": [
+            0.4435,
+            0.934,
+            -2.13
+          ],
+          "uv": [
+            0.5754,
+            0.5042
+          ],
+          "frameUv": [
+            0.5754,
+            0.5042
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "flowers",
+          "world": [
+            -0.8069,
+            0.6955,
+            -5.22
+          ],
+          "uv": [
+            0.4399,
+            0.5092
+          ],
+          "frameUv": [
+            0.4399,
+            0.5092
+          ],
+          "inFront": true,
+          "onCanvas": true
+        }
+      ],
+      "end_region": {
+        "centre": [
+          0.75,
+          7.9
+        ],
+        "radius": 0.6,
+        "measured_xz": [
+          0.761,
+          7.84
+        ],
+        "distance_m": 0.061,
+        "inside": true
+      },
+      "video_window_s": [
+        8.95,
+        17.71
+      ]
+    }
+  ],
+  "reached": {
+    "min_travel_m": 0.3,
+    "min_endpoint_separation_m": 0.3,
+    "floors_note": "defaults are the upstream validator floors (0.3 m); small rooms are not asked for more",
+    "endpoint_gap_m": {
+      "route-1/route-2": 9.335
+    }
+  },
+  "public_desktop": {
+    "label": "real public page, desktop Chrome, 1440x900 CSS, mouse and keyboard",
+    "url": "http://127.0.0.1:49421/?world=knitting",
+    "viewport": [
+      1440,
+      900
+    ],
+    "shots": {
+      "initial": {
+        "file": "public-desktop-initial.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 231878,
+        "source": "page screenshot",
+        "note": "Public page at load, before any input"
+      },
+      "walked": {
+        "file": "public-desktop-walked.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 166500,
+        "source": "page screenshot",
+        "note": "After real key holds W 900 ms and E 500 ms"
+      },
+      "compare": {
+        "file": "public-desktop-compare.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 152979,
+        "source": "page screenshot",
+        "note": "Compare dialog opened with the mouse"
+      },
+      "original": {
+        "file": "public-desktop-original.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 170558,
+        "source": "page screenshot",
+        "note": "Original inspector opened with the mouse"
+      },
+      "reset": {
+        "file": "public-desktop-reset.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 231929,
+        "source": "page screenshot",
+        "note": "After clicking Reset"
+      }
+    },
+    "review_api_absent_on_public_page": true,
+    "layout": {
+      "inner": [
+        1440,
+        900
+      ],
+      "document": [
+        1440,
+        900
+      ],
+      "hasTouchClass": false,
+      "pointerCoarse": false,
+      "title": "Young Woman Knitting"
+    },
+    "difference_from_initial": {
+      "walked": 38.99,
+      "reset": 0.02
+    },
+    "has_touch_class_after_mouse_use": false
+  },
+  "mobile": {
+    "label": {
+      "emulated": true,
+      "real_device": false,
+      "method": "Desktop chrome with Playwright device emulation: 390x844 CSS viewport, DPR 3, touch, mobile user agent (Pixel 7 string). Touch via CDP Input.dispatchTouchEvent."
+    },
+    "url": "http://127.0.0.1:49421/?world=knitting",
+    "shots": {
+      "initial": {
+        "file": "mobile-emulated-initial.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 316981,
+        "source": "page screenshot",
+        "note": "Public page at load, before any input"
+      },
+      "joystick": {
+        "file": "mobile-emulated-joystick.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 311202,
+        "source": "page screenshot",
+        "note": "After holding the touch pad at [0.707, -0.471] of travel for 500 ms"
+      },
+      "drag": {
+        "file": "mobile-emulated-drag.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 268356,
+        "source": "page screenshot",
+        "note": "After a one-finger touch drag of (-140, +0) CSS px on the stage"
+      },
+      "together": {
+        "file": "mobile-emulated-together.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 296013,
+        "source": "page screenshot",
+        "note": "Pad held with one finger while a second finger drags the opposite way"
+      },
+      "compare": {
+        "file": "mobile-emulated-compare.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 231109,
+        "source": "page screenshot",
+        "note": "Compare dialog opened by tapping Compare"
+      },
+      "original": {
+        "file": "mobile-emulated-original.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 331778,
+        "source": "page screenshot",
+        "note": "Original inspector opened by tapping the original thumbnail"
+      },
+      "reset": {
+        "file": "mobile-emulated-reset.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 317369,
+        "source": "page screenshot",
+        "note": "After tapping Reset"
+      }
+    },
+    "viewport": [
+      390,
+      844
+    ],
+    "device_scale_factor": 3,
+    "review_api_absent_on_public_page": true,
+    "layout": {
+      "inner": [
+        390,
+        844
+      ],
+      "document": [
+        390,
+        844
+      ],
+      "hasTouchClass": false,
+      "pointerCoarse": true,
+      "title": "Young Woman Knitting"
+    },
+    "control_boxes_css_before_touch": {
+      "joystick": {
+        "x": 14.390625,
+        "y": 725.609375,
+        "width": 104,
+        "height": 104
+      },
+      "compare_open": {
+        "x": 211.015625,
+        "y": 70.65625,
+        "width": 90.859375,
+        "height": 44
+      },
+      "reset": {
+        "x": 309.875,
+        "y": 70.65625,
+        "width": 68.125,
+        "height": 44
+      },
+      "original_open": {
+        "x": 239.40625,
+        "y": 677.03125,
+        "width": 132.59375,
+        "height": 109.96875
+      }
+    },
+    "stage_box_css": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844
+    },
+    "joystick_visible": true,
+    "has_touch_class": false,
+    "look_start_css": [
+      253.5,
+      337.6
+    ],
+    "joystick_box_css": {
+      "x": 14.390625,
+      "y": 725.609375,
+      "width": 104,
+      "height": 104
+    },
+    "touch_frames": {
+      "label": "desktop Chrome touch emulation (CDP touch events), not a real device",
+      "method": "passive touch listeners + requestAnimationFrame; only intervals with a contact down at both ends",
+      "frames_total": 441,
+      "sample_count": 205,
+      "active_seconds": 3.42,
+      "mean_fps": 60.0,
+      "mean_ms": 16.67,
+      "p50_ms": 16.7,
+      "p95_ms": 16.8
+    },
+    "two_touch_proof": {
+      "method": "passive touch + pointer listeners in the page; every animation frame stamped with the number of live contacts",
+      "max_contacts_whole_run": 2,
+      "pointerdowns_whole_run": 9,
+      "window": "together",
+      "frames_in_window": 65,
+      "frames_with_two_contacts": 63,
+      "max_contacts_in_window": 2,
+      "distinct_pointer_ids": [
+        4,
+        5
+      ],
+      "pointer_types": [
+        "touch"
+      ],
+      "pointer_targets": [
+        "joystick",
+        "stage-view"
+      ],
+      "genuine_two_touch": true
+    },
+    "difference_from_initial": {
+      "joystick": 17.84,
+      "drag": 25.59,
+      "together": 22.03,
+      "reset": 0.09
+    },
+    "difference_note": "Mean absolute grey difference (0-255) against the initial screenshot; raw numbers, not a pass/fail threshold.",
+    "video": {
+      "file": "mobile.mp4",
+      "start_s": 2.39,
+      "duration_s": 7.6,
+      "bytes": 428944,
+      "codec": "h264 (libx264 crf 27), no audio",
+      "source": "Playwright screencast recording (about 25 fps); use capture.json for frame timings",
+      "frame_check": {
+        "samples": 7,
+        "band_rows": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejected": false,
+        "status": "ok",
+        "times_s": [
+          0.61,
+          1.67,
+          2.74,
+          3.8,
+          4.86,
+          5.93,
+          6.99
+        ]
+      }
+    }
+  },
+  "mobile_readings": {
+    "label": "phone emulation on the diagnostic page; camera read after each real touch gesture",
+    "url": "http://127.0.0.1:49421/?world=knitting&review=1&joystick=1",
+    "stage_box_css": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844
+    },
+    "joystick_visible": true,
+    "has_touch_class": false,
+    "look_start_css": [
+      253.5,
+      337.6
+    ],
+    "joystick_box_css": {
+      "x": 14.390625,
+      "y": 725.609375,
+      "width": 104,
+      "height": 104
+    },
+    "two_touch_proof": {
+      "method": "passive touch + pointer listeners in the page; every animation frame stamped with the number of live contacts",
+      "max_contacts_whole_run": 2,
+      "pointerdowns_whole_run": 4,
+      "window": "together",
+      "frames_in_window": 100,
+      "frames_with_two_contacts": 96,
+      "max_contacts_in_window": 2,
+      "distinct_pointer_ids": [
+        4,
+        5
+      ],
+      "pointer_types": [
+        "touch"
+      ],
+      "pointer_targets": [
+        "joystick",
+        "stage-view"
+      ],
+      "genuine_two_touch": true
+    },
+    "poses": {
+      "start": {
+        "position": [
+          0,
+          1.57,
+          0
+        ],
+        "yaw": 0,
+        "pitch": -17,
+        "fov": 69.895,
+        "eyeHeight": 1.57,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "joystick": {
+        "position": [
+          1.3415,
+          1.57,
+          -0.8937
+        ],
+        "yaw": 0,
+        "pitch": -17,
+        "fov": 69.895,
+        "eyeHeight": 1.57,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "note": "After holding the touch pad at [0.707, -0.471] of travel for 500 ms"
+      },
+      "drag": {
+        "position": [
+          1.3415,
+          1.57,
+          -0.8937
+        ],
+        "yaw": -50.4,
+        "pitch": -17,
+        "fov": 69.895,
+        "eyeHeight": 1.57,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "note": "After a one-finger touch drag of (-140, +0) CSS px on the stage"
+      },
+      "together": {
+        "position": [
+          3.7917,
+          1.57,
+          -2.7257
+        ],
+        "yaw": -0.0,
+        "pitch": -17,
+        "fov": 69.895,
+        "eyeHeight": 1.57,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "note": "Pad held with one finger while a second finger drags the opposite way"
+      }
+    },
+    "effects": {
+      "joystick_moved_m": 1.612,
+      "drag_turned_deg": 50.4,
+      "together_moved_m": 3.059,
+      "together_turned_deg": 50.4
+    },
+    "status": "done"
+  },
+  "finished": "2026-12-11T05:32:33+00:00",
+  "status": "complete",
+  "browser_errors": [],
+  "failures": [],
+  "files": [
+    "compare-front.jpg",
+    "dir-back.jpg",
+    "dir-front.jpg",
+    "dir-left.jpg",
+    "dir-right.jpg",
+    "dir-up.jpg",
+    "dir-zenith.jpg",
+    "manifest.skeleton.json",
+    "mobile-emulated-compare.jpg",
+    "mobile-emulated-drag.jpg",
+    "mobile-emulated-initial.jpg",
+    "mobile-emulated-joystick.jpg",
+    "mobile-emulated-original.jpg",
+    "mobile-emulated-reset.jpg",
+    "mobile-emulated-together.jpg",
+    "mobile.mp4",
+    "public-desktop-compare.jpg",
+    "public-desktop-initial.jpg",
+    "public-desktop-original.jpg",
+    "public-desktop-reset.jpg",
+    "public-desktop-walked.jpg",
+    "route-1-view.jpg",
+    "route-1.jpg",
+    "route-2-view.jpg",
+    "route-2.jpg",
+    "walks.mp4"
+  ],
+  "total_output_bytes": 7790698
+}
