@@ -1,0 +1,78 @@
+{
+  "scene": "madame-x",
+  "opening": {
+    "position": [
+      0,
+      1.6,
+      0
+    ],
+    "yaw": 0,
+    "pitch": -8.6,
+    "fov": 28,
+    "aspect": 0.5218181818181818
+  },
+  "geometry_count": 68,
+  "drawable_count": 243,
+  "instanced_objects": 0,
+  "materials": 74,
+  "invalid": [],
+  "walkable_0_5m_samples_within_8m": 228,
+  "sampled_ground_range": [
+    0,
+    0
+  ],
+  "start_walkable": true,
+  "anchors": [
+    {
+      "id": "table",
+      "world": [
+        -0.34353163839266143,
+        0.7726312602317583,
+        -3.901618086034415
+      ],
+      "in_scene": true,
+      "parent": "madame-x:tabletop"
+    },
+    {
+      "id": "profile",
+      "world": [
+        0.06184558631665163,
+        1.6095530396518907,
+        -4.268817353141072
+      ],
+      "in_scene": true,
+      "parent": "madame-x:sitter"
+    },
+    {
+      "id": "strap",
+      "world": [
+        0.07057491698460515,
+        1.4322439954924298,
+        -4.230133101211718
+      ],
+      "in_scene": true,
+      "parent": "madame-x:sitter"
+    },
+    {
+      "id": "hand",
+      "world": [
+        0.20448028167400378,
+        0.8479815408692469,
+        -4.097330141151195
+      ],
+      "in_scene": true,
+      "parent": "madame-x:sitter"
+    },
+    {
+      "id": "hem",
+      "world": [
+        0.15763560907786098,
+        0.038207277850175636,
+        -4.178285746756612
+      ],
+      "in_scene": true,
+      "parent": "madame-x:sitter"
+    }
+  ],
+  "checked_at": "2026-12-11T08:26:59.752829+00:00"
+}
