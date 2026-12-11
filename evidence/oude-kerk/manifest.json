@@ -1,0 +1,205 @@
+{
+  "worlds": [
+    {
+      "id": "oude-kerk",
+      "revision": "79001ce48a1f6e57e6b552a93f6e7395d18f083e",
+      "status": "passed",
+      "sky_mode": "interior",
+      "issues": [],
+      "plan": {
+        "left": "Walk down a darker aisle past the wood screen and empty slabs, repeating pale pillars, high timber vault.",
+        "right": "Across the sunlit side aisle see the foot of a second pier, the church dog and the reflected tall windows.",
+        "back": "Look back along the length of the Delft church to distant woodwork, pale arch openings and alternating bands of floor light.",
+        "front": "Massive cylindrical pale piers divide an irregular dark flagstone floor. Monument panels, small figures and a dog give scale, soft lateral church daylight.",
+        "up": "Close the view overhead as recorded for sky_mode 'interior' in the capture plan."
+      },
+      "hero_features": [
+        {
+          "feature": "Pier and hatchment",
+          "source_basis": "A diamond funerary shield hangs on the broad central shaft above the boys.",
+          "implementation": "The shield and plinth stay with the pier as the player walks round it.",
+          "passed": true
+        },
+        {
+          "feature": "Children and grave boards",
+          "source_basis": "Two dark coats, loose grave boards and the pale dog interrupt the paving.",
+          "implementation": "Near the plinth the shoulders and plank edges overlap and hide different parts of the background.",
+          "passed": true
+        },
+        {
+          "feature": "Choir screen",
+          "source_basis": "Dark timber, balustrades and a carved pediment close the right-hand arcade.",
+          "implementation": "The second route reaches its posts from the side and looks up at the projecting pediment.",
+          "passed": true
+        }
+      ],
+      "captures": [
+        {
+          "view": "front",
+          "file": "capture/dir-front.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 12,
+          "viewport": [
+            786,
+            1100
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Two boys huddle at the base of a broad, pale shaft. The dog lies to its right, the dark diamond shield hangs above, and upright columns recede towards a high window."
+        },
+        {
+          "view": "left",
+          "file": "capture/dir-left.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 90,
+          "pitch": 12,
+          "viewport": [
+            786,
+            1100
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Pointed arches down the side aisle pick up successively cooler patches of daylight. Large alternating stone flags reach the base of the next pier."
+        },
+        {
+          "view": "right",
+          "file": "capture/dir-right.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": -90,
+          "pitch": 12,
+          "viewport": [
+            786,
+            1100
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The pale piers break the view into bays. A bright tracery window and the narrower opening beyond it look through separate arches."
+        },
+        {
+          "view": "back",
+          "file": "capture/dir-back.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 180,
+          "pitch": 12,
+          "viewport": [
+            786,
+            1100
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Two tall leaded openings rise above dark panelling and a small wall tablet. The near column and the edge of a timber screen intrude from the right."
+        },
+        {
+          "view": "up",
+          "file": "capture/dir-up.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 62,
+          "viewport": [
+            786,
+            1100
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "A dark timber soffit crosses the top of the frame. Beyond its edge the pale capitals and vaulted wall return."
+        }
+      ],
+      "routes": [
+        {
+          "purpose": "Close detail: walk forward and right of the grave gear and stop about 2.5 m from P1, 28° off the painter's line, looking down at the two boys, P1's plinth and the hatchment above them.",
+          "input": "Real input from oude-kerk.json: R reset, then walk to (1.6, -2.6) by W holds and stage-drag turns; walk to (1.05, -4.95) by W holds and stage-drag turns; face (-0.1, 1.3, -7.6) by mouse drag; stop 500 ms; snapshot to-the-boys-view; stop 300 ms",
+          "start": [
+            0,
+            1.6,
+            0
+          ],
+          "end": [
+            1.0772,
+            1.6,
+            -4.82
+          ],
+          "file": "capture/route-1-to-the-boys.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "Beside the first pier, the two boys come level with the viewer. Its plinth hides the distant floor, and the grave boards sit behind the figures."
+        },
+        {
+          "purpose": "Beside and behind the subject: pass right of the grave boards, go behind P1 between it and P2 (behind the dog), cross the bay and end beside the two men, looking up at the choir screen's portal and pediment.",
+          "input": "Real input from oude-kerk.json: R reset, then walk to (3.4, -3.6) by W holds and stage-drag turns; walk to (3, -7.6) by W holds and stage-drag turns; walk to (1.55, -9.45) by W holds and stage-drag turns; walk to (0.9, -13) by W holds and stage-drag turns; face (3.35, 2.4, -17.7) by mouse drag; stop 500 ms; snapshot through-the-arcade-view; stop 300 ms",
+          "start": [
+            0,
+            1.6,
+            0
+          ],
+          "end": [
+            0.9092,
+            1.6,
+            -12.8642
+          ],
+          "file": "capture/route-2-through-the-arcade.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "Past the first pillar the carved pediment fills the upper view. Uprights, balustrades and the dark-clad figure stand at visibly different distances."
+        }
+      ],
+      "checks": {
+        "composition": {
+          "passed": true,
+          "note": "Two boys huddle at the base of a broad, pale shaft. The dog lies to its right, the dark diamond shield hangs above, and upright columns recede towards a high window. Measured landmarks project within 0.00005 of the museum image (worst: window)."
+        },
+        "sky": {
+          "passed": true,
+          "note": "A dark timber soffit crosses the top of the frame. Beyond its edge the pale capitals and vaulted wall return."
+        },
+        "surroundings": {
+          "passed": true,
+          "note": "Pointed arches down the side aisle pick up successively cooler patches of daylight. Large alternating stone flags reach the base of the next pier. The pale piers break the view into bays. A bright tracery window and the narrower opening beyond it look through separate arches. Two tall leaded openings rise above dark panelling and a small wall tablet. The near column and the edge of a timber screen intrude from the right."
+        },
+        "hero_detail": {
+          "passed": true,
+          "note": "Pier and hatchment: A diamond funerary shield hangs on the broad central shaft above the boys. The shield and plinth stay with the pier as the player walks round it. Children and grave boards: Two dark coats, loose grave boards and the pale dog interrupt the paving. Near the plinth the shoulders and plank edges overlap and hide different parts of the background. Choir screen: Dark timber, balustrades and a carved pediment close the right-hand arcade. The second route reaches its posts from the side and looks up at the projecting pediment."
+        },
+        "runtime": {
+          "passed": true,
+          "note": "Finite geometry: 170 geometries (261 drawable, 72 materials), no invalid or non-finite transforms, 976 standable samples within 8 m, start standable. route-1-to-the-boys ended 0.13 m from its target after 4.94 m (path 5.31 m), route-2-through-the-arcade ended 0.14 m from its target after 12.90 m (path 14.72 m). Frame rate on the walks: 60 fps; 60 fps; long frames [0, 0]. No browser errors and no capture failures; 68 of 70 frames in the together window held two touch contacts (pointer ids [4, 5], touch)."
+        },
+        "mobile": {
+          "passed": true,
+          "note": "On the portrait screen I could move across the flags, drag to look up the aisle, open the split comparison and the museum original, then reset to the boys. The recorded touches changed the view (mean grey difference from the initial shot: joystick 26.41, drag 28.79, together 29.74, reset 0.12), and 68 of 70 frames in the together window held two touch contacts (pointer ids [4, 5], touch).",
+          "file": "capture/mobile-emulated-initial.jpg",
+          "viewport": [
+            390,
+            844
+          ]
+        },
+        "lighting": {
+          "passed": true,
+          "note": "Window light cuts across the white stone pillar and leaves the timber screen in brown shadow. From beside the boys the plinth has a bright rim, and the aisle beyond the screen stays much darker.",
+          "file": "capture/dir-front.jpg",
+          "moved_file": "capture/route-1-to-the-boys.jpg"
+        }
+      }
+    }
+  ]
+}

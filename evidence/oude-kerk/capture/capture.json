@@ -1,0 +1,3381 @@
+{
+  "tool": "tools/capture/capture.py",
+  "warning": "Raw capture record. Nothing here is a visual judgment; inspect every image and video.",
+  "started": "2026-12-11T07:28:11+00:00",
+  "world": "oude-kerk",
+  "sky_mode": "interior",
+  "plan_file": "tools/capture/oude-kerk.json",
+  "plan_sha256": "e67c3624ae142f73d5495f6bfdafa44a004a1ba58c63e2e01bea8fbbd7de15d0",
+  "painting": {
+    "original": "public/art/oude-kerk/original.jpg",
+    "size": [
+      1179,
+      1650
+    ],
+    "aspect": 0.71455,
+    "orientation": "portrait",
+    "source_json": "references/oude-kerk/source.json",
+    "mismatches": [],
+    "caption": "Emanuel de Witte, Interior of the Oude Kerk, Delft (probably 1650). The Metropolitan Museum of Art, 2001.403."
+  },
+  "viewport": {
+    "size_spec": "long:1100",
+    "css": [
+      786,
+      1100
+    ],
+    "aspect": 0.71455,
+    "aspect_error_vs_painting": 0.0
+  },
+  "served": {
+    "dist": "dist",
+    "url": "http://127.0.0.1:61892/",
+    "mode": "local-dist",
+    "index_sha256": "4520377ad974295b01fd828f2a9ce69ec4258c73a9707faf45aeb538188c8aa9",
+    "note": "Local uncompressed static server (no gzip/brotli); GitHub Pages compresses text."
+  },
+  "urls": {
+    "public": "http://127.0.0.1:61892/?world=oude-kerk",
+    "diagnostic": "http://127.0.0.1:61892/?world=oude-kerk&review=1"
+  },
+  "git": {
+    "head": "79001ce48a1f6e57e6b552a93f6e7395d18f083e",
+    "dirty_paths": 0,
+    "describe": "79001ce"
+  },
+  "environment": {
+    "browser": "chrome",
+    "browser_version": "159.0.8154.58",
+    "headless": true,
+    "playwright": "1.65.3",
+    "python": "3.12.14",
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "chrome_flags": [
+      "--disable-background-timer-throttling",
+      "--disable-backgrounding-occluded-windows",
+      "--disable-renderer-backgrounding"
+    ],
+    "gpu": {
+      "vendor": "Google Inc. (Apple)",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+  },
+  "cold_load": {
+    "context": "fresh browser context (empty cache), desktop diagnostic page at the painting aspect",
+    "ready_seconds_wall": 0.89,
+    "viewer_load_ms": 816,
+    "resource_timing_same_origin": {
+      "count": 18,
+      "transfer_bytes": 1862010,
+      "navigation": {
+        "transferSize": 8511,
+        "encodedBodySize": 8211,
+        "domContentLoadedMs": 24,
+        "loadMs": 30
+      },
+      "resources": [
+        {
+          "name": "http://127.0.0.1:61892/fonts/baskervville-latin-400.woff2",
+          "type": "link",
+          "transferSize": 19052,
+          "encodedBodySize": 18752,
+          "decodedBodySize": 18752,
+          "durationMs": 5
+        },
+        {
+          "name": "http://127.0.0.1:61892/assets/index-YzDfVC29.css",
+          "type": "link",
+          "transferSize": 19691,
+          "encodedBodySize": 19391,
+          "decodedBodySize": 19391,
+          "durationMs": 5
+        },
+        {
+          "name": "http://127.0.0.1:61892/assets/index-DQZzR51w.js",
+          "type": "script",
+          "transferSize": 54104,
+          "encodedBodySize": 53804,
+          "decodedBodySize": 53804,
+          "durationMs": 5
+        },
+        {
+          "name": "http://127.0.0.1:61892/assets/viewer-CwUxUghq.js",
+          "type": "script",
+          "transferSize": 373155,
+          "encodedBodySize": 372855,
+          "decodedBodySize": 372855,
+          "durationMs": 4
+        },
+        {
+          "name": "http://127.0.0.1:61892/assets/three.core-DFqN5Hot.js",
+          "type": "script",
+          "transferSize": 245945,
+          "encodedBodySize": 245645,
+          "decodedBodySize": 245645,
+          "durationMs": 3
+        },
+        {
+          "name": "http://127.0.0.1:61892/art/paris/thumb.webp",
+          "type": "img",
+          "transferSize": 58860,
+          "encodedBodySize": 58560,
+          "decodedBodySize": 58560,
+          "durationMs": 3
+        },
+        {
+          "name": "http://127.0.0.1:61892/art/vermeer/thumb.webp",
+          "type": "img",
+          "transferSize": 61006,
+          "encodedBodySize": 60706,
+          "decodedBodySize": 60706,
+          "durationMs": 3
+        },
+        {
+          "name": "http://127.0.0.1:61892/art/bedroom/thumb.webp",
+          "type": "img",
+          "transferSize": 97490,
+          "encodedBodySize": 97190,
+          "decodedBodySize": 97190,
+          "durationMs": 4
+        },
+        {
+          "name": "http://127.0.0.1:61892/art/oude-kerk/thumb.webp",
+          "type": "img",
+          "transferSize": 36122,
+          "encodedBodySize": 35822,
+          "decodedBodySize": 35822,
+          "durationMs": 5
+        },
+        {
+          "name": "http://127.0.0.1:61892/art/oude-kerk/original.jpg",
+          "type": "img",
+          "transferSize": 607896,
+          "encodedBodySize": 607596,
+          "decodedBodySize": 607596,
+          "durationMs": 6
+        },
+        {
+          "name": "http://127.0.0.1:61892/assets/review-CEorfTRw.js",
+          "type": "script",
+          "transferSize": 813,
+          "encodedBodySize": 513,
+          "decodedBodySize": 513,
+          "durationMs": 5
+        },
+        {
+          "name": "http://127.0.0.1:61892/assets/oude-kerk-8E6UcifV.js",
+          "type": "script",
+          "transferSize": 39249,
+          "encodedBodySize": 38949,
+          "decodedBodySize": 38949,
+          "durationMs": 2
+        },
+        {
+          "name": "http://127.0.0.1:61892/assets/atelier-BFz1l5Zb.js",
+          "type": "script",
+          "transferSize": 92973,
+          "encodedBodySize": 92673,
+          "decodedBodySize": 92673,
+          "durationMs": 2
+        },
+        {
+          "name": "http://127.0.0.1:61892/favicon.svg",
+          "type": "other",
+          "transferSize": 649,
+          "encodedBodySize": 349,
+          "decodedBodySize": 349,
+          "durationMs": 1
+        },
+        {
+          "name": "http://127.0.0.1:61892/art/oude-kerk/left.webp",
+          "type": "img",
+          "transferSize": 46318,
+          "encodedBodySize": 46018,
+          "decodedBodySize": 46018,
+          "durationMs": 2
+        },
+        {
+          "name": "http://127.0.0.1:61892/art/oude-kerk/right.webp",
+          "type": "img",
+          "transferSize": 49456,
+          "encodedBodySize": 49156,
+          "decodedBodySize": 49156,
+          "durationMs": 2
+        },
+        {
+          "name": "http://127.0.0.1:61892/art/oude-kerk/back.webp",
+          "type": "img",
+          "transferSize": 50720,
+          "encodedBodySize": 50420,
+          "decodedBodySize": 50420,
+          "durationMs": 2
+        }
+      ]
+    },
+    "cross_origin_requests": [],
+    "server_bytes_total": 1856610,
+    "server_requests": [
+      {
+        "path": "/?world=oude-kerk&review=1",
+        "status": 200,
+        "bytes": 8211
+      },
+      {
+        "path": "/assets/index-DQZzR51w.js",
+        "status": 200,
+        "bytes": 53804
+      },
+      {
+        "path": "/fonts/baskervville-latin-400.woff2",
+        "status": 200,
+        "bytes": 18752
+      },
+      {
+        "path": "/assets/index-YzDfVC29.css",
+        "status": 200,
+        "bytes": 19391
+      },
+      {
+        "path": "/art/paris/thumb.webp",
+        "status": 200,
+        "bytes": 58560
+      },
+      {
+        "path": "/assets/three.core-DFqN5Hot.js",
+        "status": 200,
+        "bytes": 245645
+      },
+      {
+        "path": "/art/vermeer/thumb.webp",
+        "status": 200,
+        "bytes": 60706
+      },
+      {
+        "path": "/assets/viewer-CwUxUghq.js",
+        "status": 200,
+        "bytes": 372855
+      },
+      {
+        "path": "/art/bedroom/thumb.webp",
+        "status": 200,
+        "bytes": 97190
+      },
+      {
+        "path": "/art/oude-kerk/thumb.webp",
+        "status": 200,
+        "bytes": 35822
+      },
+      {
+        "path": "/assets/review-CEorfTRw.js",
+        "status": 200,
+        "bytes": 513
+      },
+      {
+        "path": "/art/oude-kerk/original.jpg",
+        "status": 200,
+        "bytes": 607596
+      },
+      {
+        "path": "/assets/atelier-BFz1l5Zb.js",
+        "status": 200,
+        "bytes": 92673
+      },
+      {
+        "path": "/assets/oude-kerk-8E6UcifV.js",
+        "status": 200,
+        "bytes": 38949
+      },
+      {
+        "path": "/favicon.svg",
+        "status": 200,
+        "bytes": 349
+      },
+      {
+        "path": "/art/oude-kerk/left.webp",
+        "status": 200,
+        "bytes": 46018
+      },
+      {
+        "path": "/art/oude-kerk/back.webp",
+        "status": 200,
+        "bytes": 50420
+      },
+      {
+        "path": "/art/oude-kerk/right.webp",
+        "status": 200,
+        "bytes": 49156
+      }
+    ]
+  },
+  "identity": {
+    "checked": true,
+    "anchor_ids": [
+      "boys",
+      "column",
+      "dog",
+      "shield",
+      "window"
+    ],
+    "landmark_names": [
+      "boys",
+      "column",
+      "dog",
+      "shield",
+      "window"
+    ],
+    "shared": [
+      "boys",
+      "column",
+      "dog",
+      "shield",
+      "window"
+    ],
+    "start_aspect": 0.7145454545454546,
+    "start_aspect_vs_painting": -1e-05
+  },
+  "page_overlays_diagnostic": [
+    {
+      "selector": ".hud",
+      "present": true,
+      "shown": true,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        786,
+        1100
+      ]
+    },
+    {
+      "selector": "#stage-status",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#stage-poster",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": ".stage-poster",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#source",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#joystick",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#controls-help",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#open-compare",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "[data-reset]",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "dialog[open]",
+      "present": false
+    }
+  ],
+  "clean_capture": {
+    "method": "WebGL canvas read in the same task as an in-place re-render (setLook with the pose just read, which rounds yaw/pitch to 0.001 degree); no screenshot of the page",
+    "why": "page overlays (HUD, pad, caption, original thumbnail) cannot appear in these images",
+    "viewport_css": [
+      786,
+      1100
+    ],
+    "device_pixel_ratio": 1
+  },
+  "start_reading": {
+    "status": "ready",
+    "error": null,
+    "position": [
+      0,
+      1.6,
+      0
+    ],
+    "yaw": 0,
+    "pitch": 12,
+    "fov": 56,
+    "eyeHeight": 1.6,
+    "ground": {
+      "y": 0,
+      "canStand": true
+    },
+    "jump": {
+      "grounded": true,
+      "offset": 0,
+      "velocity": 0,
+      "apex": 0.6,
+      "jumps": 0,
+      "headroom": null
+    },
+    "start": {
+      "position": [
+        0,
+        1.6,
+        0
+      ],
+      "yaw": 0,
+      "pitch": 12,
+      "fov": 56,
+      "aspect": 0.7145454545454546
+    },
+    "canvas": {
+      "cssWidth": 786,
+      "cssHeight": 1100,
+      "pixelWidth": 786,
+      "pixelHeight": 1100,
+      "pixelRatio": 1,
+      "aspect": 0.7145
+    },
+    "landmarks": [
+      {
+        "name": "shield",
+        "world": [
+          0.2502,
+          4.8052,
+          -8.043
+        ],
+        "uv": [
+          0.5386,
+          0.3388
+        ],
+        "frameUv": [
+          0.5386,
+          0.3388
+        ],
+        "inFront": true,
+        "onCanvas": true
+      },
+      {
+        "name": "dog",
+        "world": [
+          2.2913,
+          0.2907,
+          -9.7065
+        ],
+        "uv": [
+          0.827,
+          0.8364
+        ],
+        "frameUv": [
+          0.827,
+          0.8364
+        ],
+        "inFront": true,
+        "onCanvas": true
+      },
+      {
+        "name": "column",
+        "world": [
+          -0.1147,
+          2.0778,
+          -7.986
+        ],
+        "uv": [
+          0.4809,
+          0.6418
+        ],
+        "frameUv": [
+          0.4809,
+          0.6418
+        ],
+        "inFront": true,
+        "onCanvas": true
+      },
+      {
+        "name": "boys",
+        "world": [
+          -0.2935,
+          0.8989,
+          -6.752
+        ],
+        "uv": [
+          0.4402,
+          0.8042
+        ],
+        "frameUv": [
+          0.4402,
+          0.8042
+        ],
+        "inFront": true,
+        "onCanvas": true
+      },
+      {
+        "name": "window",
+        "world": [
+          4.4783,
+          10.8343,
+          -34.94
+        ],
+        "uv": [
+          0.6633,
+          0.4539
+        ],
+        "frameUv": [
+          0.6633,
+          0.4539
+        ],
+        "inFront": true,
+        "onCanvas": true
+      }
+    ],
+    "renderer": {
+      "drawCalls": 341,
+      "trianglesDrawn": 802246,
+      "geometries": 169,
+      "textures": 11,
+      "programs": 10
+    },
+    "scene": {
+      "objects": 309,
+      "meshes": 261,
+      "instancedMeshes": 0,
+      "triangles": 510888,
+      "materials": 72,
+      "textures": 7,
+      "lights": {
+        "HemisphereLight": 1,
+        "DirectionalLight": 1
+      },
+      "shadowCastingLights": 1,
+      "shadowCastingMeshes": 246,
+      "fog": null,
+      "background": "#cbc2b1",
+      "bounds": {
+        "min": [
+          -17.913,
+          -0.6,
+          -35
+        ],
+        "max": [
+          17.959,
+          19,
+          19.26
+        ]
+      }
+    },
+    "frames": {
+      "frames": 49,
+      "sampleSize": 48,
+      "fps": 61.3,
+      "intervalMs": {
+        "mean": 16.32,
+        "p50": 16.7,
+        "p95": 16.7,
+        "max": 16.8
+      },
+      "renderCpuMs": {
+        "mean": 0.7,
+        "p50": 0.7,
+        "p95": 1,
+        "max": 1.5
+      },
+      "longFrames": 0
+    },
+    "loadMs": 816
+  },
+  "directions": {
+    "front": {
+      "file": "dir-front.jpg",
+      "pixels": [
+        786,
+        1100
+      ],
+      "bytes": 161871,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": 0.0,
+      "requested": {
+        "yaw": 0,
+        "pitch": 12
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 12,
+        "fov": 56,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        786,
+        1100
+      ],
+      "renderer": {
+        "drawCalls": 341,
+        "trianglesDrawn": 802246,
+        "geometries": 169,
+        "textures": 11,
+        "programs": 10
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 12,
+        "fov": 56,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 12,
+          "fov": 56,
+          "aspect": 0.7145454545454546
+        },
+        "canvas": {
+          "cssWidth": 786,
+          "cssHeight": 1100,
+          "pixelWidth": 786,
+          "pixelHeight": 1100,
+          "pixelRatio": 1,
+          "aspect": 0.7145
+        },
+        "landmarks": [
+          {
+            "name": "shield",
+            "world": [
+              0.2502,
+              4.8052,
+              -8.043
+            ],
+            "uv": [
+              0.5386,
+              0.3388
+            ],
+            "frameUv": [
+              0.5386,
+              0.3388
+            ],
+            "inFront": true,
+            "onCanvas": true
+          },
+          {
+            "name": "dog",
+            "world": [
+              2.2913,
+              0.2907,
+              -9.7065
+            ],
+            "uv": [
+              0.827,
+              0.8364
+            ],
+            "frameUv": [
+              0.827,
+              0.8364
+            ],
+            "inFront": true,
+            "onCanvas": true
+          },
+          {
+            "name": "column",
+            "world": [
+              -0.1147,
+              2.0778,
+              -7.986
+            ],
+            "uv": [
+              0.4809,
+              0.6418
+            ],
+            "frameUv": [
+              0.4809,
+              0.6418
+            ],
+            "inFront": true,
+            "onCanvas": true
+          },
+          {
+            "name": "boys",
+            "world": [
+              -0.2935,
+              0.8989,
+              -6.752
+            ],
+            "uv": [
+              0.4402,
+              0.8042
+            ],
+            "frameUv": [
+              0.4402,
+              0.8042
+            ],
+            "inFront": true,
+            "onCanvas": true
+          },
+          {
+            "name": "window",
+            "world": [
+              4.4783,
+              10.8343,
+              -34.94
+            ],
+            "uv": [
+              0.6633,
+              0.4539
+            ],
+            "frameUv": [
+              0.6633,
+              0.4539
+            ],
+            "inFront": true,
+            "onCanvas": true
+          }
+        ],
+        "renderer": {
+          "drawCalls": 341,
+          "trianglesDrawn": 802246,
+          "geometries": 169,
+          "textures": 11,
+          "programs": 10
+        },
+        "scene": {
+          "objects": 309,
+          "meshes": 261,
+          "instancedMeshes": 0,
+          "triangles": 510888,
+          "materials": 72,
+          "textures": 7,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 246,
+          "fog": null,
+          "background": "#cbc2b1",
+          "bounds": {
+            "min": [
+              -17.913,
+              -0.6,
+              -35
+            ],
+            "max": [
+              17.959,
+              19,
+              19.26
+            ]
+          }
+        },
+        "frames": {
+          "frames": 67,
+          "sampleSize": 66,
+          "fps": 60.9,
+          "intervalMs": {
+            "mean": 16.41,
+            "p50": 16.7,
+            "p95": 16.7,
+            "max": 16.8
+          },
+          "renderCpuMs": {
+            "mean": 0.67,
+            "p50": 0.6,
+            "p95": 0.9,
+            "max": 1.5
+          },
+          "longFrames": 0
+        },
+        "loadMs": 816
+      }
+    },
+    "left": {
+      "file": "dir-left.jpg",
+      "pixels": [
+        786,
+        1100
+      ],
+      "bytes": 126513,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": 0.0,
+      "requested": {
+        "yaw": 90,
+        "pitch": 12
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 90,
+        "pitch": 12,
+        "fov": 56,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        786,
+        1100
+      ],
+      "renderer": {
+        "drawCalls": 273,
+        "trianglesDrawn": 707733,
+        "geometries": 170,
+        "textures": 11,
+        "programs": 10
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 90,
+        "pitch": 12,
+        "fov": 56,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 12,
+          "fov": 56,
+          "aspect": 0.7145454545454546
+        },
+        "canvas": {
+          "cssWidth": 786,
+          "cssHeight": 1100,
+          "pixelWidth": 786,
+          "pixelHeight": 1100,
+          "pixelRatio": 1,
+          "aspect": 0.7145
+        },
+        "landmarks": [
+          {
+            "name": "shield",
+            "world": [
+              0.2502,
+              4.8052,
+              -8.043
+            ],
+            "uv": [
+              25.6044,
+              -6.6085
+            ],
+            "frameUv": [
+              25.6044,
+              -6.6085
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "dog",
+            "world": [
+              2.2913,
+              0.2907,
+              -9.7065
+            ],
+            "uv": [
+              -4.5823,
+              0.1991
+            ],
+            "frameUv": [
+              -4.5823,
+              0.1991
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "column",
+            "world": [
+              -0.1147,
+              2.0778,
+              -7.986
+            ],
+            "uv": [
+              50.1812,
+              -1.4714
+            ],
+            "frameUv": [
+              50.1812,
+              -1.4714
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "boys",
+            "world": [
+              -0.2935,
+              0.8989,
+              -6.752
+            ],
+            "uv": [
+              63.3967,
+              5.4709
+            ],
+            "frameUv": [
+              63.3967,
+              5.4709
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "window",
+            "world": [
+              4.4783,
+              10.8343,
+              -34.94
+            ],
+            "uv": [
+              -18.1878,
+              4.3079
+            ],
+            "frameUv": [
+              -18.1878,
+              4.3079
+            ],
+            "inFront": false,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 273,
+          "trianglesDrawn": 707733,
+          "geometries": 170,
+          "textures": 11,
+          "programs": 10
+        },
+        "scene": {
+          "objects": 309,
+          "meshes": 261,
+          "instancedMeshes": 0,
+          "triangles": 510888,
+          "materials": 72,
+          "textures": 7,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 246,
+          "fog": null,
+          "background": "#cbc2b1",
+          "bounds": {
+            "min": [
+              -17.913,
+              -0.6,
+              -35
+            ],
+            "max": [
+              17.959,
+              19,
+              19.26
+            ]
+          }
+        },
+        "frames": {
+          "frames": 90,
+          "sampleSize": 89,
+          "fps": 60.7,
+          "intervalMs": {
+            "mean": 16.48,
+            "p50": 16.7,
+            "p95": 16.7,
+            "max": 16.8
+          },
+          "renderCpuMs": {
+            "mean": 0.63,
+            "p50": 0.6,
+            "p95": 0.8,
+            "max": 1.5
+          },
+          "longFrames": 0
+        },
+        "loadMs": 816
+      }
+    },
+    "right": {
+      "file": "dir-right.jpg",
+      "pixels": [
+        786,
+        1100
+      ],
+      "bytes": 130126,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": 0.0,
+      "requested": {
+        "yaw": -90,
+        "pitch": 12
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": -90,
+        "pitch": 12,
+        "fov": 56,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        786,
+        1100
+      ],
+      "renderer": {
+        "drawCalls": 274,
+        "trianglesDrawn": 701457,
+        "geometries": 170,
+        "textures": 11,
+        "programs": 10
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": -90,
+        "pitch": 12,
+        "fov": 56,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 12,
+          "fov": 56,
+          "aspect": 0.7145454545454546
+        },
+        "canvas": {
+          "cssWidth": 786,
+          "cssHeight": 1100,
+          "pixelWidth": 786,
+          "pixelHeight": 1100,
+          "pixelRatio": 1,
+          "aspect": 0.7145
+        },
+        "landmarks": [
+          {
+            "name": "shield",
+            "world": [
+              0.2502,
+              4.8052,
+              -8.043
+            ],
+            "uv": [
+              -11.1165,
+              -2.6819
+            ],
+            "frameUv": [
+              -11.1165,
+              -2.6819
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "dog",
+            "world": [
+              2.2913,
+              0.2907,
+              -9.7065
+            ],
+            "uv": [
+              -5.9876,
+              1.3391
+            ],
+            "frameUv": [
+              -5.9876,
+              1.3391
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "column",
+            "world": [
+              -0.1147,
+              2.0778,
+              -7.986
+            ],
+            "uv": [
+              816.8537,
+              36.3778
+            ],
+            "frameUv": [
+              816.8537,
+              36.3778
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "boys",
+            "world": [
+              -0.2935,
+              0.8989,
+              -6.752
+            ],
+            "uv": [
+              21.0301,
+              -0.8574
+            ],
+            "frameUv": [
+              21.0301,
+              -0.8574
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "window",
+            "world": [
+              4.4783,
+              10.8343,
+              -34.94
+            ],
+            "uv": [
+              -6.7983,
+              -0.7092
+            ],
+            "frameUv": [
+              -6.7983,
+              -0.7092
+            ],
+            "inFront": true,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 274,
+          "trianglesDrawn": 701457,
+          "geometries": 170,
+          "textures": 11,
+          "programs": 10
+        },
+        "scene": {
+          "objects": 309,
+          "meshes": 261,
+          "instancedMeshes": 0,
+          "triangles": 510888,
+          "materials": 72,
+          "textures": 7,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 246,
+          "fog": null,
+          "background": "#cbc2b1",
+          "bounds": {
+            "min": [
+              -17.913,
+              -0.6,
+              -35
+            ],
+            "max": [
+              17.959,
+              19,
+              19.26
+            ]
+          }
+        },
+        "frames": {
+          "frames": 113,
+          "sampleSize": 112,
+          "fps": 60.5,
+          "intervalMs": {
+            "mean": 16.52,
+            "p50": 16.7,
+            "p95": 16.7,
+            "max": 16.8
+          },
+          "renderCpuMs": {
+            "mean": 0.6,
+            "p50": 0.6,
+            "p95": 0.8,
+            "max": 1.5
+          },
+          "longFrames": 0
+        },
+        "loadMs": 816
+      }
+    },
+    "back": {
+      "file": "dir-back.jpg",
+      "pixels": [
+        786,
+        1100
+      ],
+      "bytes": 209943,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": 0.0,
+      "requested": {
+        "yaw": 180,
+        "pitch": 12
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 180,
+        "pitch": 12,
+        "fov": 56,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        786,
+        1100
+      ],
+      "renderer": {
+        "drawCalls": 324,
+        "trianglesDrawn": 722169,
+        "geometries": 170,
+        "textures": 11,
+        "programs": 10
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 180,
+        "pitch": 12,
+        "fov": 56,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 12,
+          "fov": 56,
+          "aspect": 0.7145454545454546
+        },
+        "canvas": {
+          "cssWidth": 786,
+          "cssHeight": 1100,
+          "pixelWidth": 786,
+          "pixelHeight": 1100,
+          "pixelRatio": 1,
+          "aspect": 0.7145
+        },
+        "landmarks": [
+          {
+            "name": "shield",
+            "world": [
+              0.2502,
+              4.8052,
+              -8.043
+            ],
+            "uv": [
+              0.5457,
+              1.1278
+            ],
+            "frameUv": [
+              0.5457,
+              1.1278
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "dog",
+            "world": [
+              2.2913,
+              0.2907,
+              -9.7065
+            ],
+            "uv": [
+              0.8087,
+              0.571
+            ],
+            "frameUv": [
+              0.8087,
+              0.571
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "column",
+            "world": [
+              -0.1147,
+              2.0778,
+              -7.986
+            ],
+            "uv": [
+              0.4804,
+              0.7594
+            ],
+            "frameUv": [
+              0.4804,
+              0.7594
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "boys",
+            "world": [
+              -0.2935,
+              0.8989,
+              -6.752
+            ],
+            "uv": [
+              0.4428,
+              0.6
+            ],
+            "frameUv": [
+              0.4428,
+              0.6
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "window",
+            "world": [
+              4.4783,
+              10.8343,
+              -34.94
+            ],
+            "uv": [
+              0.6827,
+              0.9751
+            ],
+            "frameUv": [
+              0.6827,
+              0.9751
+            ],
+            "inFront": false,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 324,
+          "trianglesDrawn": 722169,
+          "geometries": 170,
+          "textures": 11,
+          "programs": 10
+        },
+        "scene": {
+          "objects": 309,
+          "meshes": 261,
+          "instancedMeshes": 0,
+          "triangles": 510888,
+          "materials": 72,
+          "textures": 7,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 246,
+          "fog": null,
+          "background": "#cbc2b1",
+          "bounds": {
+            "min": [
+              -17.913,
+              -0.6,
+              -35
+            ],
+            "max": [
+              17.959,
+              19,
+              19.26
+            ]
+          }
+        },
+        "frames": {
+          "frames": 136,
+          "sampleSize": 135,
+          "fps": 60.5,
+          "intervalMs": {
+            "mean": 16.54,
+            "p50": 16.7,
+            "p95": 16.7,
+            "max": 16.8
+          },
+          "renderCpuMs": {
+            "mean": 0.6,
+            "p50": 0.6,
+            "p95": 0.8,
+            "max": 1.5
+          },
+          "longFrames": 0
+        },
+        "loadMs": 816
+      }
+    },
+    "up": {
+      "file": "dir-up.jpg",
+      "pixels": [
+        786,
+        1100
+      ],
+      "bytes": 141176,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": 0.0,
+      "requested": {
+        "yaw": 0,
+        "pitch": 62
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 62,
+        "fov": 56,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        786,
+        1100
+      ],
+      "renderer": {
+        "drawCalls": 276,
+        "trianglesDrawn": 713874,
+        "geometries": 170,
+        "textures": 11,
+        "programs": 10
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 62,
+        "fov": 56,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 12,
+          "fov": 56,
+          "aspect": 0.7145454545454546
+        },
+        "canvas": {
+          "cssWidth": 786,
+          "cssHeight": 1100,
+          "pixelWidth": 786,
+          "pixelHeight": 1100,
+          "pixelRatio": 1,
+          "aspect": 0.7145
+        },
+        "landmarks": [
+          {
+            "name": "shield",
+            "world": [
+              0.2502,
+              4.8052,
+              -8.043
+            ],
+            "uv": [
+              0.5499,
+              1.2967
+            ],
+            "frameUv": [
+              0.5499,
+              1.2967
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "dog",
+            "world": [
+              2.2913,
+              0.2907,
+              -9.7065
+            ],
+            "uv": [
+              1.3866,
+              3.0397
+            ],
+            "frameUv": [
+              1.3866,
+              3.0397
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "column",
+            "world": [
+              -0.1147,
+              2.0778,
+              -7.986
+            ],
+            "uv": [
+              0.4638,
+              2.0391
+            ],
+            "frameUv": [
+              0.4638,
+              2.0391
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "boys",
+            "world": [
+              -0.2935,
+              0.8989,
+              -6.752
+            ],
+            "uv": [
+              0.3486,
+              2.8191
+            ],
+            "frameUv": [
+              0.3486,
+              2.8191
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "window",
+            "world": [
+              4.4783,
+              10.8343,
+              -34.94
+            ],
+            "uv": [
+              0.74,
+              1.5153
+            ],
+            "frameUv": [
+              0.74,
+              1.5153
+            ],
+            "inFront": true,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 276,
+          "trianglesDrawn": 713874,
+          "geometries": 170,
+          "textures": 11,
+          "programs": 10
+        },
+        "scene": {
+          "objects": 309,
+          "meshes": 261,
+          "instancedMeshes": 0,
+          "triangles": 510888,
+          "materials": 72,
+          "textures": 7,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 246,
+          "fog": null,
+          "background": "#cbc2b1",
+          "bounds": {
+            "min": [
+              -17.913,
+              -0.6,
+              -35
+            ],
+            "max": [
+              17.959,
+              19,
+              19.26
+            ]
+          }
+        },
+        "frames": {
+          "frames": 159,
+          "sampleSize": 158,
+          "fps": 60.4,
+          "intervalMs": {
+            "mean": 16.56,
+            "p50": 16.7,
+            "p95": 16.7,
+            "max": 16.8
+          },
+          "renderCpuMs": {
+            "mean": 0.58,
+            "p50": 0.6,
+            "p95": 0.8,
+            "max": 1.5
+          },
+          "longFrames": 0
+        },
+        "loadMs": 816
+      }
+    }
+  },
+  "reset_after_directions": {
+    "pose": {
+      "position": [
+        0,
+        1.6,
+        0
+      ],
+      "yaw": 0,
+      "pitch": 12,
+      "fov": 56,
+      "eyeHeight": 1.6,
+      "ground": {
+        "y": 0,
+        "canStand": true
+      }
+    },
+    "position_delta_m": 0.0,
+    "yaw_delta_deg": 0,
+    "pitch_delta_deg": 0
+  },
+  "projection_front": {
+    "anchors_file": "references/oude-kerk/anchors.json",
+    "painting_size": [
+      1179,
+      1650
+    ],
+    "camera": {
+      "position": [
+        0,
+        1.6,
+        0
+      ],
+      "target": [
+        0.0,
+        1.8079116908177595,
+        -0.9781476007338057
+      ],
+      "fov": 56,
+      "aspect": 0.7145
+    },
+    "landmarks": [
+      {
+        "id": "shield",
+        "world": [
+          0.2502,
+          4.8052,
+          -8.043
+        ],
+        "viewer_uv": [
+          0.5386,
+          0.3388
+        ],
+        "viewer_frame_uv": [
+          0.5386,
+          0.3388
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.538592,
+          0.338788
+        ],
+        "source_pixel": [
+          635,
+          559
+        ],
+        "frame_error_uv": 1e-05,
+        "frame_error_painting_px": 0.0,
+        "upstream_canvas_uv": [
+          0.53859,
+          0.33879
+        ],
+        "upstream_vs_viewer_uv": 1e-05
+      },
+      {
+        "id": "dog",
+        "world": [
+          2.2913,
+          0.2907,
+          -9.7065
+        ],
+        "viewer_uv": [
+          0.827,
+          0.8364
+        ],
+        "viewer_frame_uv": [
+          0.827,
+          0.8364
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.826972,
+          0.836364
+        ],
+        "source_pixel": [
+          975,
+          1380
+        ],
+        "frame_error_uv": 5e-05,
+        "frame_error_painting_px": 0.1,
+        "upstream_canvas_uv": [
+          0.827,
+          0.83637
+        ],
+        "upstream_vs_viewer_uv": 3e-05
+      },
+      {
+        "id": "column",
+        "world": [
+          -0.1147,
+          2.0778,
+          -7.986
+        ],
+        "viewer_uv": [
+          0.4809,
+          0.6418
+        ],
+        "viewer_frame_uv": [
+          0.4809,
+          0.6418
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.480916,
+          0.641818
+        ],
+        "source_pixel": [
+          567,
+          1059
+        ],
+        "frame_error_uv": 2e-05,
+        "frame_error_painting_px": 0.0,
+        "upstream_canvas_uv": [
+          0.48092,
+          0.64182
+        ],
+        "upstream_vs_viewer_uv": 2e-05
+      },
+      {
+        "id": "boys",
+        "world": [
+          -0.2935,
+          0.8989,
+          -6.752
+        ],
+        "viewer_uv": [
+          0.4402,
+          0.8042
+        ],
+        "viewer_frame_uv": [
+          0.4402,
+          0.8042
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.440204,
+          0.804242
+        ],
+        "source_pixel": [
+          519,
+          1327
+        ],
+        "frame_error_uv": 4e-05,
+        "frame_error_painting_px": 0.1,
+        "upstream_canvas_uv": [
+          0.44019,
+          0.80424
+        ],
+        "upstream_vs_viewer_uv": 4e-05
+      },
+      {
+        "id": "window",
+        "world": [
+          4.4783,
+          10.8343,
+          -34.94
+        ],
+        "viewer_uv": [
+          0.6633,
+          0.4539
+        ],
+        "viewer_frame_uv": [
+          0.6633,
+          0.4539
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.663274,
+          0.453939
+        ],
+        "source_pixel": [
+          782,
+          749
+        ],
+        "frame_error_uv": 5e-05,
+        "frame_error_painting_px": 0.1,
+        "upstream_canvas_uv": [
+          0.66328,
+          0.45394
+        ],
+        "upstream_vs_viewer_uv": 4e-05
+      }
+    ],
+    "anchors_without_world_landmark": [],
+    "note": "frame_error compares frameUv (start.aspect frame) with the measured painting uv. Numbers only; composition is judged by looking at compare-front.jpg."
+  },
+  "frames_directions_viewer": {
+    "frames": 167,
+    "sampleSize": 166,
+    "fps": 60.4,
+    "intervalMs": {
+      "mean": 16.57,
+      "p50": 16.7,
+      "p95": 16.7,
+      "max": 16.8
+    },
+    "renderCpuMs": {
+      "mean": 0.57,
+      "p50": 0.6,
+      "p95": 0.8,
+      "max": 1.5
+    },
+    "longFrames": 0
+  },
+  "compare_front": {
+    "file": "/private/tmp/painting-worlds-45/releases/79001ce48a/captures/oude-kerk/capture/compare-front.jpg",
+    "size": [
+      1486,
+      1066
+    ],
+    "original_aspect": 0.71455,
+    "render_aspect": 0.71455,
+    "original_caption": "Emanuel de Witte, Interior of the Oude Kerk, Delft (probably 1650). The Metropolitan Museum of Art, 2001.403."
+  },
+  "walk_video": {
+    "file": "walks.mp4",
+    "start_s": 1.34,
+    "duration_s": 15.74,
+    "bytes": 1862948,
+    "codec": "h264 (libx264 crf 27), no audio",
+    "source": "Playwright screencast recording (about 25 fps); use capture.json for frame timings",
+    "frame_check": {
+      "samples": 7,
+      "band_rows": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rejected": false,
+      "status": "ok",
+      "times_s": [
+        1.26,
+        3.46,
+        5.66,
+        7.86,
+        10.06,
+        12.26,
+        14.46
+      ]
+    }
+  },
+  "routes": [
+    {
+      "id": "route-1-to-the-boys",
+      "purpose": "Close detail: walk forward and right of the grave gear and stop about 2.5 m from P1, 28° off the painter's line, looking down at the two boys, P1's plinth and the hatchment above them.",
+      "steps": [
+        {
+          "walk_to": [
+            1.6,
+            -2.6
+          ]
+        },
+        {
+          "walk_to": [
+            1.05,
+            -4.95
+          ]
+        },
+        {
+          "face_toward": [
+            -0.1,
+            1.3,
+            -7.6
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "to-the-boys-view"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "input": "Real input from oude-kerk.json: R reset, then walk to (1.6, -2.6) by W holds and stage-drag turns; walk to (1.05, -4.95) by W holds and stage-drag turns; face (-0.1, 1.3, -7.6) by mouse drag; stop 500 ms; snapshot to-the-boys-view; stop 300 ms",
+      "start_pose": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 12,
+        "fov": 56,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "snapshots": [
+        {
+          "file": "to-the-boys-view.jpg",
+          "pixels": [
+            786,
+            1100
+          ],
+          "bytes": 148378,
+          "source": "webgl canvas",
+          "overlays_in_image": false,
+          "aspect_error_vs_painting": 0.0,
+          "pose": {
+            "position": [
+              1.0772,
+              1.6,
+              -4.82
+            ],
+            "yaw": 22.95,
+            "pitch": -5.675,
+            "fov": 56,
+            "eyeHeight": 1.6,
+            "ground": {
+              "y": 0,
+              "canStand": true
+            }
+          },
+          "landmarks": [
+            {
+              "name": "shield",
+              "world": [
+                0.2502,
+                4.8052,
+                -8.043
+              ],
+              "uv": [
+                0.7204,
+                -0.6177
+              ],
+              "frameUv": [
+                0.7204,
+                -0.6177
+              ],
+              "inFront": true,
+              "onCanvas": false
+            },
+            {
+              "name": "dog",
+              "world": [
+                2.2913,
+                0.2907,
+                -9.7065
+              ],
+              "uv": [
+                1.462,
+                0.7057
+              ],
+              "frameUv": [
+                1.462,
+                0.7057
+              ],
+              "inFront": true,
+              "onCanvas": false
+            },
+            {
+              "name": "column",
+              "world": [
+                -0.1147,
+                2.0778,
+                -7.986
+              ],
+              "uv": [
+                0.5543,
+                0.2704
+              ],
+              "frameUv": [
+                0.5543,
+                0.2704
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "boys",
+              "world": [
+                -0.2935,
+                0.8989,
+                -6.752
+              ],
+              "uv": [
+                0.2176,
+                0.6859
+              ],
+              "frameUv": [
+                0.2176,
+                0.6859
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "window",
+              "world": [
+                4.4783,
+                10.8343,
+                -34.94
+              ],
+              "uv": [
+                1.2718,
+                0.0626
+              ],
+              "frameUv": [
+                1.2718,
+                0.0626
+              ],
+              "inFront": true,
+              "onCanvas": false
+            }
+          ]
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "what": "walk to (1.6, -2.6) by W holds and stage-drag turns",
+          "position": [
+            1.5564,
+            1.6,
+            -2.5292
+          ],
+          "yaw": -31.608,
+          "pitch": 12,
+          "can_stand": true,
+          "moved_m": 2.97,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 2.97,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 140.5
+        },
+        {
+          "step": 1,
+          "what": "walk to (1.05, -4.95) by W holds and stage-drag turns",
+          "position": [
+            1.0772,
+            1.6,
+            -4.82
+          ],
+          "yaw": 11.816,
+          "pitch": 12,
+          "can_stand": true,
+          "moved_m": 2.34,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 2.34,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 193.0
+        },
+        {
+          "step": 2,
+          "what": "face (-0.1, 1.3, -7.6) by mouse drag",
+          "position": [
+            1.0772,
+            1.6,
+            -4.82
+          ],
+          "yaw": 22.95,
+          "pitch": -5.675,
+          "can_stand": true,
+          "moved_m": 0.0,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false
+        }
+      ],
+      "obstructions": [],
+      "walk_seconds_wall": 4.47,
+      "end_pose": {
+        "position": [
+          1.0772,
+          1.6,
+          -4.82
+        ],
+        "yaw": 22.95,
+        "pitch": -5.675,
+        "fov": 56,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "straight_line_m": 4.939,
+      "path_length_m": 5.31,
+      "frames_raf": {
+        "frames": 269,
+        "mean_ms": 16.67,
+        "fps": 60.0,
+        "p50_ms": 16.7,
+        "p95_ms": 16.7,
+        "p99_ms": 16.8,
+        "max_ms": 16.8,
+        "over_50ms": 0,
+        "over_100ms": 0
+      },
+      "frames_viewer": {
+        "frames": 357,
+        "sampleSize": 240,
+        "fps": 60,
+        "intervalMs": {
+          "mean": 16.67,
+          "p50": 16.7,
+          "p95": 16.8,
+          "max": 16.8
+        },
+        "renderCpuMs": {
+          "mean": 0.61,
+          "p50": 0.6,
+          "p95": 0.7,
+          "max": 1.2
+        },
+        "longFrames": 0
+      },
+      "endpoint": {
+        "file": "route-1-to-the-boys.jpg",
+        "pixels": [
+          786,
+          1100
+        ],
+        "bytes": 148378,
+        "source": "webgl canvas",
+        "overlays_in_image": false,
+        "aspect_error_vs_painting": 0.0
+      },
+      "endpoint_landmarks": [
+        {
+          "name": "shield",
+          "world": [
+            0.2502,
+            4.8052,
+            -8.043
+          ],
+          "uv": [
+            0.7204,
+            -0.6177
+          ],
+          "frameUv": [
+            0.7204,
+            -0.6177
+          ],
+          "inFront": true,
+          "onCanvas": false
+        },
+        {
+          "name": "dog",
+          "world": [
+            2.2913,
+            0.2907,
+            -9.7065
+          ],
+          "uv": [
+            1.462,
+            0.7057
+          ],
+          "frameUv": [
+            1.462,
+            0.7057
+          ],
+          "inFront": true,
+          "onCanvas": false
+        },
+        {
+          "name": "column",
+          "world": [
+            -0.1147,
+            2.0778,
+            -7.986
+          ],
+          "uv": [
+            0.5543,
+            0.2704
+          ],
+          "frameUv": [
+            0.5543,
+            0.2704
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "boys",
+          "world": [
+            -0.2935,
+            0.8989,
+            -6.752
+          ],
+          "uv": [
+            0.2176,
+            0.6859
+          ],
+          "frameUv": [
+            0.2176,
+            0.6859
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "window",
+          "world": [
+            4.4783,
+            10.8343,
+            -34.94
+          ],
+          "uv": [
+            1.2718,
+            0.0626
+          ],
+          "frameUv": [
+            1.2718,
+            0.0626
+          ],
+          "inFront": true,
+          "onCanvas": false
+        }
+      ],
+      "end_region": {
+        "centre": [
+          1.05,
+          -4.95
+        ],
+        "radius": 0.6,
+        "measured_xz": [
+          1.0772,
+          -4.82
+        ],
+        "distance_m": 0.133,
+        "inside": true
+      },
+      "video_window_s": [
+        1.64,
+        6.94
+      ]
+    },
+    {
+      "id": "route-2-through-the-arcade",
+      "purpose": "Beside and behind the subject: pass right of the grave boards, go behind P1 between it and P2 (behind the dog), cross the bay and end beside the two men, looking up at the choir screen's portal and pediment.",
+      "steps": [
+        {
+          "walk_to": [
+            3.4,
+            -3.6
+          ]
+        },
+        {
+          "walk_to": [
+            3.0,
+            -7.6
+          ]
+        },
+        {
+          "walk_to": [
+            1.55,
+            -9.45
+          ]
+        },
+        {
+          "walk_to": [
+            0.9,
+            -13.0
+          ]
+        },
+        {
+          "face_toward": [
+            3.35,
+            2.4,
+            -17.7
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "through-the-arcade-view"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "input": "Real input from oude-kerk.json: R reset, then walk to (3.4, -3.6) by W holds and stage-drag turns; walk to (3, -7.6) by W holds and stage-drag turns; walk to (1.55, -9.45) by W holds and stage-drag turns; walk to (0.9, -13) by W holds and stage-drag turns; face (3.35, 2.4, -17.7) by mouse drag; stop 500 ms; snapshot through-the-arcade-view; stop 300 ms",
+      "start_pose": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 12,
+        "fov": 56,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "snapshots": [
+        {
+          "file": "through-the-arcade-view.jpg",
+          "pixels": [
+            786,
+            1100
+          ],
+          "bytes": 147420,
+          "source": "webgl canvas",
+          "overlays_in_image": false,
+          "aspect_error_vs_painting": 0.0,
+          "pose": {
+            "position": [
+              0.9092,
+              1.6,
+              -12.8642
+            ],
+            "yaw": -26.782,
+            "pitch": 8.401,
+            "fov": 56,
+            "eyeHeight": 1.6,
+            "ground": {
+              "y": 0,
+              "canStand": true
+            }
+          },
+          "landmarks": [
+            {
+              "name": "shield",
+              "world": [
+                0.2502,
+                4.8052,
+                -8.043
+              ],
+              "uv": [
+                -0.0105,
+                1.385
+              ],
+              "frameUv": [
+                -0.0105,
+                1.385
+              ],
+              "inFront": false,
+              "onCanvas": false
+            },
+            {
+              "name": "dog",
+              "world": [
+                2.2913,
+                0.2907,
+                -9.7065
+              ],
+              "uv": [
+                -0.979,
+                0.1124
+              ],
+              "frameUv": [
+                -0.979,
+                0.1124
+              ],
+              "inFront": false,
+              "onCanvas": false
+            },
+            {
+              "name": "column",
+              "world": [
+                -0.1147,
+                2.0778,
+                -7.986
+              ],
+              "uv": [
+                0.1401,
+                0.7356
+              ],
+              "frameUv": [
+                0.1401,
+                0.7356
+              ],
+              "inFront": false,
+              "onCanvas": false
+            },
+            {
+              "name": "boys",
+              "world": [
+                -0.2935,
+                0.8989,
+                -6.752
+              ],
+              "uv": [
+                0.1336,
+                0.5285
+              ],
+              "frameUv": [
+                0.1336,
+                0.5285
+              ],
+              "inFront": false,
+              "onCanvas": false
+            },
+            {
+              "name": "window",
+              "world": [
+                4.4783,
+                10.8343,
+                -34.94
+              ],
+              "uv": [
+                0.1034,
+                0.2476
+              ],
+              "frameUv": [
+                0.1034,
+                0.2476
+              ],
+              "inFront": true,
+              "onCanvas": true
+            }
+          ]
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "what": "walk to (3.4, -3.6) by W holds and stage-drag turns",
+          "position": [
+            3.3058,
+            1.6,
+            -3.5003
+          ],
+          "yaw": -43.363,
+          "pitch": 12,
+          "can_stand": true,
+          "moved_m": 4.815,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 4.815,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 192.7
+        },
+        {
+          "step": 1,
+          "what": "walk to (3, -7.6) by W holds and stage-drag turns",
+          "position": [
+            3.0114,
+            1.6,
+            -7.4486
+          ],
+          "yaw": 4.265,
+          "pitch": 12,
+          "can_stand": true,
+          "moved_m": 3.959,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 3.959,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 211.7
+        },
+        {
+          "step": 2,
+          "what": "walk to (1.55, -9.45) by W holds and stage-drag turns",
+          "position": [
+            1.6049,
+            1.6,
+            -9.3747
+          ],
+          "yaw": 36.137,
+          "pitch": 12,
+          "can_stand": true,
+          "moved_m": 2.385,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 2.385,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 141.7
+        },
+        {
+          "step": 3,
+          "what": "walk to (0.9, -13) by W holds and stage-drag turns",
+          "position": [
+            0.9092,
+            1.6,
+            -12.8642
+          ],
+          "yaw": 11.003,
+          "pitch": 12,
+          "can_stand": true,
+          "moved_m": 3.558,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 3.558,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 111.7
+        },
+        {
+          "step": 4,
+          "what": "face (3.35, 2.4, -17.7) by mouse drag",
+          "position": [
+            0.9092,
+            1.6,
+            -12.8642
+          ],
+          "yaw": -26.782,
+          "pitch": 8.401,
+          "can_stand": true,
+          "moved_m": 0.0,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false
+        }
+      ],
+      "obstructions": [],
+      "walk_seconds_wall": 8.85,
+      "end_pose": {
+        "position": [
+          0.9092,
+          1.6,
+          -12.8642
+        ],
+        "yaw": -26.782,
+        "pitch": 8.401,
+        "fov": 56,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "straight_line_m": 12.896,
+      "path_length_m": 14.717,
+      "frames_raf": {
+        "frames": 530,
+        "mean_ms": 16.67,
+        "fps": 60.0,
+        "p50_ms": 16.7,
+        "p95_ms": 16.7,
+        "p99_ms": 16.8,
+        "max_ms": 16.8,
+        "over_50ms": 0,
+        "over_100ms": 0
+      },
+      "frames_viewer": {
+        "frames": 936,
+        "sampleSize": 240,
+        "fps": 60,
+        "intervalMs": {
+          "mean": 16.67,
+          "p50": 16.7,
+          "p95": 16.7,
+          "max": 16.8
+        },
+        "renderCpuMs": {
+          "mean": 0.49,
+          "p50": 0.5,
+          "p95": 0.6,
+          "max": 0.7
+        },
+        "longFrames": 0
+      },
+      "endpoint": {
+        "file": "route-2-through-the-arcade.jpg",
+        "pixels": [
+          786,
+          1100
+        ],
+        "bytes": 147420,
+        "source": "webgl canvas",
+        "overlays_in_image": false,
+        "aspect_error_vs_painting": 0.0
+      },
+      "endpoint_landmarks": [
+        {
+          "name": "shield",
+          "world": [
+            0.2502,
+            4.8052,
+            -8.043
+          ],
+          "uv": [
+            -0.0105,
+            1.385
+          ],
+          "frameUv": [
+            -0.0105,
+            1.385
+          ],
+          "inFront": false,
+          "onCanvas": false
+        },
+        {
+          "name": "dog",
+          "world": [
+            2.2913,
+            0.2907,
+            -9.7065
+          ],
+          "uv": [
+            -0.979,
+            0.1124
+          ],
+          "frameUv": [
+            -0.979,
+            0.1124
+          ],
+          "inFront": false,
+          "onCanvas": false
+        },
+        {
+          "name": "column",
+          "world": [
+            -0.1147,
+            2.0778,
+            -7.986
+          ],
+          "uv": [
+            0.1401,
+            0.7356
+          ],
+          "frameUv": [
+            0.1401,
+            0.7356
+          ],
+          "inFront": false,
+          "onCanvas": false
+        },
+        {
+          "name": "boys",
+          "world": [
+            -0.2935,
+            0.8989,
+            -6.752
+          ],
+          "uv": [
+            0.1336,
+            0.5285
+          ],
+          "frameUv": [
+            0.1336,
+            0.5285
+          ],
+          "inFront": false,
+          "onCanvas": false
+        },
+        {
+          "name": "window",
+          "world": [
+            4.4783,
+            10.8343,
+            -34.94
+          ],
+          "uv": [
+            0.1034,
+            0.2476
+          ],
+          "frameUv": [
+            0.1034,
+            0.2476
+          ],
+          "inFront": true,
+          "onCanvas": true
+        }
+      ],
+      "end_region": {
+        "centre": [
+          0.9,
+          -13.0
+        ],
+        "radius": 0.6,
+        "measured_xz": [
+          0.9092,
+          -12.8642
+        ],
+        "distance_m": 0.136,
+        "inside": true
+      },
+      "video_window_s": [
+        6.94,
+        16.58
+      ]
+    }
+  ],
+  "reached": {
+    "min_travel_m": 0.3,
+    "min_endpoint_separation_m": 0.3,
+    "floors_note": "defaults are the upstream validator floors (0.3 m); small rooms are not asked for more",
+    "endpoint_gap_m": {
+      "route-1-to-the-boys/route-2-through-the-arcade": 8.046
+    }
+  },
+  "public_desktop": {
+    "label": "real public page, desktop Chrome, 1440x900 CSS, mouse and keyboard",
+    "url": "http://127.0.0.1:61892/?world=oude-kerk",
+    "viewport": [
+      1440,
+      900
+    ],
+    "shots": {
+      "initial": {
+        "file": "public-desktop-initial.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 190585,
+        "source": "page screenshot",
+        "note": "Public page at load, before any input"
+      },
+      "walked": {
+        "file": "public-desktop-walked.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 193378,
+        "source": "page screenshot",
+        "note": "After real key holds W 900 ms and E 500 ms"
+      },
+      "compare": {
+        "file": "public-desktop-compare.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 93902,
+        "source": "page screenshot",
+        "note": "Compare dialog opened with the mouse"
+      },
+      "original": {
+        "file": "public-desktop-original.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 111348,
+        "source": "page screenshot",
+        "note": "Original inspector opened with the mouse"
+      },
+      "reset": {
+        "file": "public-desktop-reset.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 190671,
+        "source": "page screenshot",
+        "note": "After clicking Reset"
+      }
+    },
+    "review_api_absent_on_public_page": true,
+    "layout": {
+      "inner": [
+        1440,
+        900
+      ],
+      "document": [
+        1440,
+        900
+      ],
+      "hasTouchClass": false,
+      "pointerCoarse": false,
+      "title": "Interior of the Oude Kerk, Delft"
+    },
+    "difference_from_initial": {
+      "walked": 34.88,
+      "reset": 0.03
+    },
+    "has_touch_class_after_mouse_use": false
+  },
+  "mobile": {
+    "label": {
+      "emulated": true,
+      "real_device": false,
+      "method": "Desktop chrome with Playwright device emulation: 390x844 CSS viewport, DPR 3, touch, mobile user agent (Pixel 7 string). Touch via CDP Input.dispatchTouchEvent."
+    },
+    "url": "http://127.0.0.1:61892/?world=oude-kerk",
+    "shots": {
+      "initial": {
+        "file": "mobile-emulated-initial.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 271078,
+        "source": "page screenshot",
+        "note": "Public page at load, before any input"
+      },
+      "joystick": {
+        "file": "mobile-emulated-joystick.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 278734,
+        "source": "page screenshot",
+        "note": "After holding the touch pad at [0.445, -0.724] of travel for 658 ms"
+      },
+      "drag": {
+        "file": "mobile-emulated-drag.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 256624,
+        "source": "page screenshot",
+        "note": "After a one-finger touch drag of (-140, +0) CSS px on the stage"
+      },
+      "together": {
+        "file": "mobile-emulated-together.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 275389,
+        "source": "page screenshot",
+        "note": "Pad held with one finger while a second finger drags the opposite way"
+      },
+      "compare": {
+        "file": "mobile-emulated-compare.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 252487,
+        "source": "page screenshot",
+        "note": "Compare dialog opened by tapping Compare"
+      },
+      "original": {
+        "file": "mobile-emulated-original.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 383658,
+        "source": "page screenshot",
+        "note": "Original inspector opened by tapping the original thumbnail"
+      },
+      "reset": {
+        "file": "mobile-emulated-reset.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 271759,
+        "source": "page screenshot",
+        "note": "After tapping Reset"
+      }
+    },
+    "viewport": [
+      390,
+      844
+    ],
+    "device_scale_factor": 3,
+    "review_api_absent_on_public_page": true,
+    "layout": {
+      "inner": [
+        390,
+        844
+      ],
+      "document": [
+        390,
+        844
+      ],
+      "hasTouchClass": false,
+      "pointerCoarse": true,
+      "title": "Interior of the Oude Kerk, Delft"
+    },
+    "control_boxes_css_before_touch": {
+      "joystick": {
+        "x": 14.390625,
+        "y": 725.609375,
+        "width": 104,
+        "height": 104
+      },
+      "compare_open": {
+        "x": 211.015625,
+        "y": 70.65625,
+        "width": 90.859375,
+        "height": 44
+      },
+      "reset": {
+        "x": 309.875,
+        "y": 70.65625,
+        "width": 68.125,
+        "height": 44
+      },
+      "original_open": {
+        "x": 239.40625,
+        "y": 601.484375,
+        "width": 132.59375,
+        "height": 185.515625
+      }
+    },
+    "stage_box_css": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844
+    },
+    "joystick_visible": true,
+    "has_touch_class": false,
+    "look_start_css": [
+      253.5,
+      337.6
+    ],
+    "joystick_box_css": {
+      "x": 14.390625,
+      "y": 725.609375,
+      "width": 104,
+      "height": 104
+    },
+    "touch_frames": {
+      "label": "desktop Chrome touch emulation (CDP touch events), not a real device",
+      "method": "passive touch listeners + requestAnimationFrame; only intervals with a contact down at both ends",
+      "frames_total": 459,
+      "sample_count": 223,
+      "active_seconds": 3.72,
+      "mean_fps": 60.0,
+      "mean_ms": 16.67,
+      "p50_ms": 16.7,
+      "p95_ms": 16.7
+    },
+    "two_touch_proof": {
+      "method": "passive touch + pointer listeners in the page; every animation frame stamped with the number of live contacts",
+      "max_contacts_whole_run": 2,
+      "pointerdowns_whole_run": 9,
+      "window": "together",
+      "frames_in_window": 70,
+      "frames_with_two_contacts": 68,
+      "max_contacts_in_window": 2,
+      "distinct_pointer_ids": [
+        4,
+        5
+      ],
+      "pointer_types": [
+        "touch"
+      ],
+      "pointer_targets": [
+        "joystick",
+        "stage-view"
+      ],
+      "genuine_two_touch": true
+    },
+    "difference_from_initial": {
+      "joystick": 26.41,
+      "drag": 28.79,
+      "together": 29.74,
+      "reset": 0.12
+    },
+    "difference_note": "Mean absolute grey difference (0-255) against the initial screenshot; raw numbers, not a pass/fail threshold.",
+    "video": {
+      "file": "mobile.mp4",
+      "start_s": 1.43,
+      "duration_s": 7.86,
+      "bytes": 389927,
+      "codec": "h264 (libx264 crf 27), no audio",
+      "source": "Playwright screencast recording (about 25 fps); use capture.json for frame timings",
+      "frame_check": {
+        "samples": 7,
+        "band_rows": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejected": false,
+        "status": "ok",
+        "times_s": [
+          0.63,
+          1.73,
+          2.84,
+          3.94,
+          5.04,
+          6.15,
+          7.25
+        ]
+      }
+    }
+  },
+  "mobile_readings": {
+    "label": "phone emulation on the diagnostic page; camera read after each real touch gesture",
+    "url": "http://127.0.0.1:61892/?world=oude-kerk&review=1&joystick=1",
+    "stage_box_css": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844
+    },
+    "joystick_visible": true,
+    "has_touch_class": false,
+    "look_start_css": [
+      253.5,
+      337.6
+    ],
+    "joystick_box_css": {
+      "x": 14.390625,
+      "y": 725.609375,
+      "width": 104,
+      "height": 104
+    },
+    "two_touch_proof": {
+      "method": "passive touch + pointer listeners in the page; every animation frame stamped with the number of live contacts",
+      "max_contacts_whole_run": 2,
+      "pointerdowns_whole_run": 4,
+      "window": "together",
+      "frames_in_window": 106,
+      "frames_with_two_contacts": 102,
+      "max_contacts_in_window": 2,
+      "distinct_pointer_ids": [
+        4,
+        5
+      ],
+      "pointer_types": [
+        "touch"
+      ],
+      "pointer_targets": [
+        "joystick",
+        "stage-view"
+      ],
+      "genuine_two_touch": true
+    },
+    "poses": {
+      "start": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 12,
+        "fov": 78.855,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "joystick": {
+        "position": [
+          1.045,
+          1.6,
+          -1.7002
+        ],
+        "yaw": 0,
+        "pitch": 12,
+        "fov": 78.855,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "note": "After holding the touch pad at [0.445, -0.724] of travel for 658 ms"
+      },
+      "drag": {
+        "position": [
+          1.045,
+          1.6,
+          -1.7002
+        ],
+        "yaw": -50.4,
+        "pitch": 12,
+        "fov": 78.855,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "note": "After a one-finger touch drag of (-140, +0) CSS px on the stage"
+      },
+      "together": {
+        "position": [
+          2.6166,
+          1.6,
+          -4.5799
+        ],
+        "yaw": -0.0,
+        "pitch": 12,
+        "fov": 78.855,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "note": "Pad held with one finger while a second finger drags the opposite way"
+      }
+    },
+    "effects": {
+      "joystick_moved_m": 1.996,
+      "drag_turned_deg": 50.4,
+      "together_moved_m": 3.281,
+      "together_turned_deg": 50.4
+    },
+    "status": "done"
+  },
+  "finished": "2026-12-11T07:29:02+00:00",
+  "status": "complete",
+  "browser_errors": [],
+  "failures": [],
+  "files": [
+    "compare-front.jpg",
+    "dir-back.jpg",
+    "dir-front.jpg",
+    "dir-left.jpg",
+    "dir-right.jpg",
+    "dir-up.jpg",
+    "manifest.skeleton.json",
+    "mobile-emulated-compare.jpg",
+    "mobile-emulated-drag.jpg",
+    "mobile-emulated-initial.jpg",
+    "mobile-emulated-joystick.jpg",
+    "mobile-emulated-original.jpg",
+    "mobile-emulated-reset.jpg",
+    "mobile-emulated-together.jpg",
+    "mobile.mp4",
+    "public-desktop-compare.jpg",
+    "public-desktop-initial.jpg",
+    "public-desktop-original.jpg",
+    "public-desktop-reset.jpg",
+    "public-desktop-walked.jpg",
+    "route-1-to-the-boys.jpg",
+    "route-2-through-the-arcade.jpg",
+    "through-the-arcade-view.jpg",
+    "to-the-boys-view.jpg",
+    "walks.mp4"
+  ],
+  "total_output_bytes": 6661502
+}

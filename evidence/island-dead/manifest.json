@@ -1,0 +1,223 @@
+{
+  "worlds": [
+    {
+      "id": "island-dead",
+      "revision": "79001ce48a1f6e57e6b552a93f6e7395d18f083e",
+      "status": "passed",
+      "sky_mode": "outdoor",
+      "issues": [],
+      "plan": {
+        "left": "Face the sheer inner rock and a hewn landing with dark openings just above water. Small ripples pick up the ochre light.",
+        "right": "Rugged stone steps bend into a cypress grove above the inlet, with still water visible through the gap.",
+        "back": "The dark lake opens behind the viewpoint, a low boat jetty against a distant indigo shore and faint sky reflections.",
+        "front": "Still water at night, narrow rowboat and white figure at the cove, ochre rock walls and tall cypresses nearly black against blue. Keep water and safe footing separate.",
+        "up": "Close the view overhead as recorded for sky_mode 'outdoor' in the capture plan."
+      },
+      "hero_features": [
+        {
+          "feature": "Funerary boat",
+          "source_basis": "The upright pale figure, rower and casket form a small light accent at the mouth of the island.",
+          "implementation": "They occupy a separate hull across the water, with a change in the visible side of the hull from the lookout.",
+          "passed": true
+        },
+        {
+          "feature": "Rock tombs",
+          "source_basis": "Pale rectangular chambers are cut into the orange flanks around the dark grove.",
+          "implementation": "The cliff masses overlap the central trees, and the near tomb has a recessed opening, lintel and threshold.",
+          "passed": true
+        },
+        {
+          "feature": "Cypress grove and lookout",
+          "source_basis": "Tall narrow dark cypresses form the centre of the silhouette above the shrouded figure.",
+          "implementation": "A narrow stair on the near quay climbs beside related cypresses and gives an elevated view back across the water.",
+          "passed": true
+        }
+      ],
+      "captures": [
+        {
+          "view": "front",
+          "file": "capture/dir-front.jpg",
+          "position": [
+            0,
+            2,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 15.034,
+          "viewport": [
+            1100,
+            665
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "A pale upright figure in the boat is the smallest bright shape in the centre. Deep green cypresses rise between the warm orange cliffs and their shadowed rectangular tombs."
+        },
+        {
+          "view": "left",
+          "file": "capture/dir-left.jpg",
+          "position": [
+            0,
+            2,
+            0
+          ],
+          "yaw": 90,
+          "pitch": 15.034,
+          "viewport": [
+            1100,
+            665
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The opening of a tomb is set into the dark face of the near rock. Its pale stone lintel and projecting threshold mark the depth of the recess."
+        },
+        {
+          "view": "right",
+          "file": "capture/dir-right.jpg",
+          "position": [
+            0,
+            2,
+            0
+          ],
+          "yaw": -90,
+          "pitch": 15.034,
+          "viewport": [
+            1100,
+            665
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The stone wall turns to reveal an outdoor stair between the rock and the cypresses. Its low treads climb above the water level."
+        },
+        {
+          "view": "back",
+          "file": "capture/dir-back.jpg",
+          "position": [
+            0,
+            2,
+            0
+          ],
+          "yaw": 180,
+          "pitch": 15.034,
+          "viewport": [
+            1100,
+            665
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The flagstones of the jetty run away across the dark lake. At the horizon a low shoreline is just visible beneath the night sky."
+        },
+        {
+          "view": "up",
+          "file": "capture/dir-up.jpg",
+          "position": [
+            0,
+            2,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 62,
+          "viewport": [
+            1100,
+            665
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "A deep blue-green sky fills the upper view and grows a little lighter close to the waterline."
+        },
+        {
+          "view": "zenith",
+          "file": "capture/dir-zenith.jpg",
+          "position": [
+            0,
+            2,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 84,
+          "viewport": [
+            1100,
+            665
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "At the zenith pointed tips of vegetation enter from the margin against the darker sky."
+        }
+      ],
+      "routes": [
+        {
+          "purpose": "Close detail: walk straight out along the narrow mole to its head and the mooring ring, and look across the last 13 m of water at the boat, the rower and the white-draped figure arriving below the island's crags.",
+          "input": "Real input from island-dead.json: R reset, then walk to (0, -3.5) by W holds and stage-drag turns; walk to (0, -6.9) by W holds and stage-drag turns; face (-2.14, 1.5, -20.4) by mouse drag; stop 500 ms; snapshot out-along-the-mole-view; stop 300 ms",
+          "start": [
+            0,
+            2,
+            0
+          ],
+          "end": [
+            0,
+            2,
+            -6.7951
+          ],
+          "file": "capture/route-1-out-along-the-mole.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "Walking to the head of the jetty closes the gap to the boat. The pale shroud and the smaller rower stand out in front of the dark landing between the cliffs."
+        },
+        {
+          "purpose": "Beside and over: cross the quay to the right, climb the eleven-step flight to the landing, turn and climb eight more steps onto the lookout terrace among the cypresses, then look out over the boat from 4.2 m up to the whole island, its crags, cypress grove and the tomb door.",
+          "input": "Real input from island-dead.json: R reset, then walk to (2.6, 1) by W holds and stage-drag turns; walk to (4.2, 1) by W holds and stage-drag turns; walk to (7.75, 1) by W holds and stage-drag turns; walk to (7.8, -2.2) by W holds and stage-drag turns; walk to (7.9, -4.2) by W holds and stage-drag turns; face (0, 6, -32) by mouse drag; stop 500 ms; snapshot up-to-the-cypress-lookout-view; stop 300 ms",
+          "start": [
+            0,
+            2,
+            0
+          ],
+          "end": [
+            7.8868,
+            5.8,
+            -4.0213
+          ],
+          "file": "capture/route-2-up-to-the-cypress-lookout.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "The stair rises along the cypress rock. From the lookout I could see down past the stone edge to the boat, with the right-hand tomb and a separate shoreline boulder beyond it."
+        }
+      ],
+      "checks": {
+        "composition": {
+          "passed": true,
+          "note": "A pale upright figure in the boat is the smallest bright shape in the centre. Deep green cypresses rise between the warm orange cliffs and their shadowed rectangular tombs. Measured landmarks project within 0.00005 of the museum image (worst: door)."
+        },
+        "sky": {
+          "passed": true,
+          "note": "A deep blue-green sky fills the upper view and grows a little lighter close to the waterline. At the zenith pointed tips of vegetation enter from the margin against the darker sky."
+        },
+        "surroundings": {
+          "passed": true,
+          "note": "The opening of a tomb is set into the dark face of the near rock. Its pale stone lintel and projecting threshold mark the depth of the recess. The stone wall turns to reveal an outdoor stair between the rock and the cypresses. Its low treads climb above the water level. The flagstones of the jetty run away across the dark lake. At the horizon a low shoreline is just visible beneath the night sky."
+        },
+        "hero_detail": {
+          "passed": true,
+          "note": "Funerary boat: The upright pale figure, rower and casket form a small light accent at the mouth of the island. They occupy a separate hull across the water, with a change in the visible side of the hull from the lookout. Rock tombs: Pale rectangular chambers are cut into the orange flanks around the dark grove. The cliff masses overlap the central trees, and the near tomb has a recessed opening, lintel and threshold. Cypress grove and lookout: Tall narrow dark cypresses form the centre of the silhouette above the shrouded figure. A narrow stair on the near quay climbs beside related cypresses and gives an elevated view back across the water."
+        },
+        "runtime": {
+          "passed": true,
+          "note": "Finite geometry: 92 geometries (92 drawable, 34 materials), no invalid or non-finite transforms, 244 standable samples within 8 m, start standable. route-1-out-along-the-mole ended 0.10 m from its target after 6.79 m (path 6.79 m), route-2-up-to-the-cypress-lookout ended 0.18 m from its target after 8.85 m (path 12.87 m). Frame rate on the walks: 60 fps; 60 fps; long frames [0, 0]. No browser errors and no capture failures; 78 of 80 frames in the together window held two touch contacts (pointer ids [4, 5], touch)."
+        },
+        "mobile": {
+          "passed": true,
+          "note": "The portrait view shows the paving underfoot and the entire small island ahead. Moving and dragging together passes the corner of the quay. The original image, comparison and reset all opened in the touch run. The recorded touches changed the view (mean grey difference from the initial shot: joystick 3.38, drag 8.50, together 4.64, reset 0.18), and 78 of 80 frames in the together window held two touch contacts (pointer ids [4, 5], touch).",
+          "file": "capture/mobile-emulated-initial.jpg",
+          "viewport": [
+            390,
+            844
+          ]
+        },
+        "lighting": {
+          "passed": true,
+          "note": "Amber surfaces on the two cliffs face the visitor while the cypress grove stays in deep shadow. From the end of the jetty the pale rectangular tomb and the white figure still separate clearly from the surrounding dark stone and water.",
+          "file": "capture/dir-front.jpg",
+          "moved_file": "capture/route-1-out-along-the-mole.jpg"
+        }
+      }
+    }
+  ]
+}

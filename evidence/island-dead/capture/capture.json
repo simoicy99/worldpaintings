@@ -1,0 +1,3676 @@
+{
+  "tool": "tools/capture/capture.py",
+  "warning": "Raw capture record. Nothing here is a visual judgment; inspect every image and video.",
+  "started": "2026-12-11T07:27:21+00:00",
+  "world": "island-dead",
+  "sky_mode": "outdoor",
+  "plan_file": "tools/capture/island-dead.json",
+  "plan_sha256": "7de2816daeefb9d6ec1b94ddae96a08eb95413fbf729f1e1b9bae5906034de59",
+  "painting": {
+    "original": "public/art/island-dead/original.jpg",
+    "size": [
+      1680,
+      1016
+    ],
+    "aspect": 1.65354,
+    "orientation": "landscape",
+    "source_json": "references/island-dead/source.json",
+    "mismatches": [],
+    "caption": "Arnold Böcklin, Island of the Dead (1880). The Metropolitan Museum of Art, 26.90."
+  },
+  "viewport": {
+    "size_spec": "long:1100",
+    "css": [
+      1100,
+      665
+    ],
+    "aspect": 1.65414,
+    "aspect_error_vs_painting": 0.00036
+  },
+  "served": {
+    "dist": "dist",
+    "url": "http://127.0.0.1:61634/",
+    "mode": "local-dist",
+    "index_sha256": "4520377ad974295b01fd828f2a9ce69ec4258c73a9707faf45aeb538188c8aa9",
+    "note": "Local uncompressed static server (no gzip/brotli); GitHub Pages compresses text."
+  },
+  "urls": {
+    "public": "http://127.0.0.1:61634/?world=island-dead",
+    "diagnostic": "http://127.0.0.1:61634/?world=island-dead&review=1"
+  },
+  "git": {
+    "head": "79001ce48a1f6e57e6b552a93f6e7395d18f083e",
+    "dirty_paths": 0,
+    "describe": "79001ce"
+  },
+  "environment": {
+    "browser": "chrome",
+    "browser_version": "159.0.8154.58",
+    "headless": true,
+    "playwright": "1.65.3",
+    "python": "3.12.14",
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "chrome_flags": [
+      "--disable-background-timer-throttling",
+      "--disable-backgrounding-occluded-windows",
+      "--disable-renderer-backgrounding"
+    ],
+    "gpu": {
+      "vendor": "Google Inc. (Apple)",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+  },
+  "cold_load": {
+    "context": "fresh browser context (empty cache), desktop diagnostic page at the painting aspect",
+    "ready_seconds_wall": 1.42,
+    "viewer_load_ms": 1333,
+    "resource_timing_same_origin": {
+      "count": 18,
+      "transfer_bytes": 1601001,
+      "navigation": {
+        "transferSize": 8511,
+        "encodedBodySize": 8211,
+        "domContentLoadedMs": 29,
+        "loadMs": 35
+      },
+      "resources": [
+        {
+          "name": "http://127.0.0.1:61634/fonts/baskervville-latin-400.woff2",
+          "type": "link",
+          "transferSize": 19052,
+          "encodedBodySize": 18752,
+          "decodedBodySize": 18752,
+          "durationMs": 6
+        },
+        {
+          "name": "http://127.0.0.1:61634/assets/index-DQZzR51w.js",
+          "type": "script",
+          "transferSize": 54104,
+          "encodedBodySize": 53804,
+          "decodedBodySize": 53804,
+          "durationMs": 6
+        },
+        {
+          "name": "http://127.0.0.1:61634/assets/index-YzDfVC29.css",
+          "type": "link",
+          "transferSize": 19691,
+          "encodedBodySize": 19391,
+          "decodedBodySize": 19391,
+          "durationMs": 6
+        },
+        {
+          "name": "http://127.0.0.1:61634/assets/viewer-CwUxUghq.js",
+          "type": "script",
+          "transferSize": 373155,
+          "encodedBodySize": 372855,
+          "decodedBodySize": 372855,
+          "durationMs": 2
+        },
+        {
+          "name": "http://127.0.0.1:61634/assets/three.core-DFqN5Hot.js",
+          "type": "script",
+          "transferSize": 245945,
+          "encodedBodySize": 245645,
+          "decodedBodySize": 245645,
+          "durationMs": 2
+        },
+        {
+          "name": "http://127.0.0.1:61634/art/paris/thumb.webp",
+          "type": "img",
+          "transferSize": 58860,
+          "encodedBodySize": 58560,
+          "decodedBodySize": 58560,
+          "durationMs": 3
+        },
+        {
+          "name": "http://127.0.0.1:61634/art/bedroom/thumb.webp",
+          "type": "img",
+          "transferSize": 97490,
+          "encodedBodySize": 97190,
+          "decodedBodySize": 97190,
+          "durationMs": 4
+        },
+        {
+          "name": "http://127.0.0.1:61634/art/vermeer/thumb.webp",
+          "type": "img",
+          "transferSize": 61006,
+          "encodedBodySize": 60706,
+          "decodedBodySize": 60706,
+          "durationMs": 5
+        },
+        {
+          "name": "http://127.0.0.1:61634/art/island-dead/original.jpg",
+          "type": "img",
+          "transferSize": 407586,
+          "encodedBodySize": 407286,
+          "decodedBodySize": 407286,
+          "durationMs": 6
+        },
+        {
+          "name": "http://127.0.0.1:61634/art/island-dead/thumb.webp",
+          "type": "img",
+          "transferSize": 15008,
+          "encodedBodySize": 14708,
+          "decodedBodySize": 14708,
+          "durationMs": 6
+        },
+        {
+          "name": "http://127.0.0.1:61634/assets/review-CEorfTRw.js",
+          "type": "script",
+          "transferSize": 813,
+          "encodedBodySize": 513,
+          "decodedBodySize": 513,
+          "durationMs": 7
+        },
+        {
+          "name": "http://127.0.0.1:61634/assets/island-dead-C4ueSwq-.js",
+          "type": "script",
+          "transferSize": 43998,
+          "encodedBodySize": 43698,
+          "decodedBodySize": 43698,
+          "durationMs": 2
+        },
+        {
+          "name": "http://127.0.0.1:61634/assets/atelier-BFz1l5Zb.js",
+          "type": "script",
+          "transferSize": 92973,
+          "encodedBodySize": 92673,
+          "decodedBodySize": 92673,
+          "durationMs": 2
+        },
+        {
+          "name": "http://127.0.0.1:61634/favicon.svg",
+          "type": "other",
+          "transferSize": 649,
+          "encodedBodySize": 349,
+          "decodedBodySize": 349,
+          "durationMs": 1
+        },
+        {
+          "name": "http://127.0.0.1:61634/art/island-dead/left.webp",
+          "type": "img",
+          "transferSize": 30658,
+          "encodedBodySize": 30358,
+          "decodedBodySize": 30358,
+          "durationMs": 2
+        },
+        {
+          "name": "http://127.0.0.1:61634/art/island-dead/right.webp",
+          "type": "img",
+          "transferSize": 39700,
+          "encodedBodySize": 39400,
+          "decodedBodySize": 39400,
+          "durationMs": 1
+        },
+        {
+          "name": "http://127.0.0.1:61634/art/island-dead/back.webp",
+          "type": "img",
+          "transferSize": 31802,
+          "encodedBodySize": 31502,
+          "decodedBodySize": 31502,
+          "durationMs": 2
+        }
+      ]
+    },
+    "cross_origin_requests": [],
+    "server_bytes_total": 1595601,
+    "server_requests": [
+      {
+        "path": "/?world=island-dead&review=1",
+        "status": 200,
+        "bytes": 8211
+      },
+      {
+        "path": "/assets/index-YzDfVC29.css",
+        "status": 200,
+        "bytes": 19391
+      },
+      {
+        "path": "/assets/index-DQZzR51w.js",
+        "status": 200,
+        "bytes": 53804
+      },
+      {
+        "path": "/fonts/baskervville-latin-400.woff2",
+        "status": 200,
+        "bytes": 18752
+      },
+      {
+        "path": "/assets/three.core-DFqN5Hot.js",
+        "status": 200,
+        "bytes": 245645
+      },
+      {
+        "path": "/assets/viewer-CwUxUghq.js",
+        "status": 200,
+        "bytes": 372855
+      },
+      {
+        "path": "/art/paris/thumb.webp",
+        "status": 200,
+        "bytes": 58560
+      },
+      {
+        "path": "/art/bedroom/thumb.webp",
+        "status": 200,
+        "bytes": 97190
+      },
+      {
+        "path": "/art/vermeer/thumb.webp",
+        "status": 200,
+        "bytes": 60706
+      },
+      {
+        "path": "/art/island-dead/original.jpg",
+        "status": 200,
+        "bytes": 407286
+      },
+      {
+        "path": "/art/island-dead/thumb.webp",
+        "status": 200,
+        "bytes": 14708
+      },
+      {
+        "path": "/assets/review-CEorfTRw.js",
+        "status": 200,
+        "bytes": 513
+      },
+      {
+        "path": "/assets/atelier-BFz1l5Zb.js",
+        "status": 200,
+        "bytes": 92673
+      },
+      {
+        "path": "/assets/island-dead-C4ueSwq-.js",
+        "status": 200,
+        "bytes": 43698
+      },
+      {
+        "path": "/favicon.svg",
+        "status": 200,
+        "bytes": 349
+      },
+      {
+        "path": "/art/island-dead/right.webp",
+        "status": 200,
+        "bytes": 39400
+      },
+      {
+        "path": "/art/island-dead/left.webp",
+        "status": 200,
+        "bytes": 30358
+      },
+      {
+        "path": "/art/island-dead/back.webp",
+        "status": 200,
+        "bytes": 31502
+      }
+    ]
+  },
+  "identity": {
+    "checked": true,
+    "anchor_ids": [
+      "boat",
+      "cypress",
+      "door",
+      "figure",
+      "left-wall"
+    ],
+    "landmark_names": [
+      "boat",
+      "cypress",
+      "door",
+      "figure",
+      "left-wall"
+    ],
+    "shared": [
+      "boat",
+      "cypress",
+      "door",
+      "figure",
+      "left-wall"
+    ],
+    "start_aspect": 1.6535433070866141,
+    "start_aspect_vs_painting": 0.0
+  },
+  "page_overlays_diagnostic": [
+    {
+      "selector": ".hud",
+      "present": true,
+      "shown": true,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        1100,
+        665
+      ]
+    },
+    {
+      "selector": "#stage-status",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#stage-poster",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": ".stage-poster",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#source",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#joystick",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#controls-help",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#open-compare",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "[data-reset]",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "dialog[open]",
+      "present": false
+    }
+  ],
+  "clean_capture": {
+    "method": "WebGL canvas read in the same task as an in-place re-render (setLook with the pose just read, which rounds yaw/pitch to 0.001 degree); no screenshot of the page",
+    "why": "page overlays (HUD, pad, caption, original thumbnail) cannot appear in these images",
+    "viewport_css": [
+      1100,
+      665
+    ],
+    "device_pixel_ratio": 1
+  },
+  "start_reading": {
+    "status": "ready",
+    "error": null,
+    "position": [
+      0,
+      2,
+      0
+    ],
+    "yaw": 0,
+    "pitch": 15.034,
+    "fov": 50,
+    "eyeHeight": 1.6,
+    "ground": {
+      "y": 0.4,
+      "canStand": true
+    },
+    "jump": {
+      "grounded": true,
+      "offset": 0,
+      "velocity": 0,
+      "apex": 0.6,
+      "jumps": 0,
+      "headroom": null
+    },
+    "start": {
+      "position": [
+        0,
+        2,
+        0
+      ],
+      "yaw": 0,
+      "pitch": 15.034422203964589,
+      "fov": 50,
+      "aspect": 1.6535433070866141
+    },
+    "canvas": {
+      "cssWidth": 1100,
+      "cssHeight": 665,
+      "pixelWidth": 1100,
+      "pixelHeight": 665,
+      "pixelRatio": 1,
+      "aspect": 1.6541
+    },
+    "landmarks": [
+      {
+        "name": "left-wall",
+        "world": [
+          -10.772,
+          9.3323,
+          -27.1
+        ],
+        "uv": [
+          0.2513,
+          0.498
+        ],
+        "frameUv": [
+          0.2512,
+          0.498
+        ],
+        "inFront": true,
+        "onCanvas": true
+      },
+      {
+        "name": "cypress",
+        "world": [
+          3.4974,
+          37.6137,
+          -46
+        ],
+        "uv": [
+          0.5422,
+          0.0512
+        ],
+        "frameUv": [
+          0.5423,
+          0.0512
+        ],
+        "inFront": true,
+        "onCanvas": true
+      },
+      {
+        "name": "door",
+        "world": [
+          11.7402,
+          7.525,
+          -29.75
+        ],
+        "uv": [
+          0.7523,
+          0.5846
+        ],
+        "frameUv": [
+          0.7524,
+          0.5846
+        ],
+        "inFront": true,
+        "onCanvas": true
+      },
+      {
+        "name": "boat",
+        "world": [
+          -2.6299,
+          0.4449,
+          -20.7365
+        ],
+        "uv": [
+          0.4131,
+          0.876
+        ],
+        "frameUv": [
+          0.4131,
+          0.876
+        ],
+        "inFront": true,
+        "onCanvas": true
+      },
+      {
+        "name": "figure",
+        "world": [
+          -2.288,
+          1.5099,
+          -21.8198
+        ],
+        "uv": [
+          0.4292,
+          0.814
+        ],
+        "frameUv": [
+          0.4292,
+          0.814
+        ],
+        "inFront": true,
+        "onCanvas": true
+      }
+    ],
+    "renderer": {
+      "drawCalls": 170,
+      "trianglesDrawn": 379652,
+      "geometries": 89,
+      "textures": 12,
+      "programs": 12
+    },
+    "scene": {
+      "objects": 130,
+      "meshes": 92,
+      "instancedMeshes": 0,
+      "triangles": 237645,
+      "materials": 34,
+      "textures": 7,
+      "lights": {
+        "HemisphereLight": 1,
+        "DirectionalLight": 1
+      },
+      "shadowCastingLights": 1,
+      "shadowCastingMeshes": 85,
+      "fog": {
+        "type": "Fog",
+        "color": "#151b1e",
+        "near": 40,
+        "far": 880.0000000000001
+      },
+      "background": "#151b1e",
+      "bounds": {
+        "min": [
+          -400,
+          -18.704,
+          -400
+        ],
+        "max": [
+          400,
+          587.117,
+          400
+        ]
+      }
+    },
+    "frames": {
+      "frames": 49,
+      "sampleSize": 48,
+      "fps": 61.3,
+      "intervalMs": {
+        "mean": 16.32,
+        "p50": 16.7,
+        "p95": 16.7,
+        "max": 16.7
+      },
+      "renderCpuMs": {
+        "mean": 0.46,
+        "p50": 0.4,
+        "p95": 0.9,
+        "max": 1.1
+      },
+      "longFrames": 0
+    },
+    "loadMs": 1333
+  },
+  "directions": {
+    "front": {
+      "file": "dir-front.jpg",
+      "pixels": [
+        1100,
+        665
+      ],
+      "bytes": 83733,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": 0.00036,
+      "requested": {
+        "yaw": 0,
+        "pitch": 15.034422203964589
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          2,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 15.034,
+        "fov": 50,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0.4,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        1100,
+        665
+      ],
+      "renderer": {
+        "drawCalls": 170,
+        "trianglesDrawn": 379652,
+        "geometries": 89,
+        "textures": 12,
+        "programs": 12
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          2,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 15.034,
+        "fov": 50,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0.4,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            2,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 15.034422203964589,
+          "fov": 50,
+          "aspect": 1.6535433070866141
+        },
+        "canvas": {
+          "cssWidth": 1100,
+          "cssHeight": 665,
+          "pixelWidth": 1100,
+          "pixelHeight": 665,
+          "pixelRatio": 1,
+          "aspect": 1.6541
+        },
+        "landmarks": [
+          {
+            "name": "left-wall",
+            "world": [
+              -10.772,
+              9.3323,
+              -27.1
+            ],
+            "uv": [
+              0.2513,
+              0.498
+            ],
+            "frameUv": [
+              0.2512,
+              0.498
+            ],
+            "inFront": true,
+            "onCanvas": true
+          },
+          {
+            "name": "cypress",
+            "world": [
+              3.4974,
+              37.6137,
+              -46
+            ],
+            "uv": [
+              0.5422,
+              0.0512
+            ],
+            "frameUv": [
+              0.5423,
+              0.0512
+            ],
+            "inFront": true,
+            "onCanvas": true
+          },
+          {
+            "name": "door",
+            "world": [
+              11.7402,
+              7.525,
+              -29.75
+            ],
+            "uv": [
+              0.7523,
+              0.5846
+            ],
+            "frameUv": [
+              0.7524,
+              0.5846
+            ],
+            "inFront": true,
+            "onCanvas": true
+          },
+          {
+            "name": "boat",
+            "world": [
+              -2.6299,
+              0.4449,
+              -20.7365
+            ],
+            "uv": [
+              0.4131,
+              0.876
+            ],
+            "frameUv": [
+              0.4131,
+              0.876
+            ],
+            "inFront": true,
+            "onCanvas": true
+          },
+          {
+            "name": "figure",
+            "world": [
+              -2.288,
+              1.5099,
+              -21.8198
+            ],
+            "uv": [
+              0.4292,
+              0.814
+            ],
+            "frameUv": [
+              0.4292,
+              0.814
+            ],
+            "inFront": true,
+            "onCanvas": true
+          }
+        ],
+        "renderer": {
+          "drawCalls": 170,
+          "trianglesDrawn": 379652,
+          "geometries": 89,
+          "textures": 12,
+          "programs": 12
+        },
+        "scene": {
+          "objects": 130,
+          "meshes": 92,
+          "instancedMeshes": 0,
+          "triangles": 237645,
+          "materials": 34,
+          "textures": 7,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 85,
+          "fog": {
+            "type": "Fog",
+            "color": "#151b1e",
+            "near": 40,
+            "far": 880.0000000000001
+          },
+          "background": "#151b1e",
+          "bounds": {
+            "min": [
+              -400,
+              -18.704,
+              -400
+            ],
+            "max": [
+              400,
+              587.117,
+              400
+            ]
+          }
+        },
+        "frames": {
+          "frames": 67,
+          "sampleSize": 66,
+          "fps": 60.9,
+          "intervalMs": {
+            "mean": 16.41,
+            "p50": 16.7,
+            "p95": 16.7,
+            "max": 16.7
+          },
+          "renderCpuMs": {
+            "mean": 0.45,
+            "p50": 0.4,
+            "p95": 0.7,
+            "max": 1.1
+          },
+          "longFrames": 0
+        },
+        "loadMs": 1333
+      }
+    },
+    "left": {
+      "file": "dir-left.jpg",
+      "pixels": [
+        1100,
+        665
+      ],
+      "bytes": 33659,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": 0.00036,
+      "requested": {
+        "yaw": 90,
+        "pitch": 15.034422203964589
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          2,
+          0
+        ],
+        "yaw": 90,
+        "pitch": 15.034,
+        "fov": 50,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0.4,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        1100,
+        665
+      ],
+      "renderer": {
+        "drawCalls": 91,
+        "trianglesDrawn": 284641,
+        "geometries": 89,
+        "textures": 12,
+        "programs": 12
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          2,
+          0
+        ],
+        "yaw": 90,
+        "pitch": 15.034,
+        "fov": 50,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0.4,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            2,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 15.034422203964589,
+          "fov": 50,
+          "aspect": 1.6535433070866141
+        },
+        "canvas": {
+          "cssWidth": 1100,
+          "cssHeight": 665,
+          "pixelWidth": 1100,
+          "pixelHeight": 665,
+          "pixelRatio": 1,
+          "aspect": 1.6541
+        },
+        "landmarks": [
+          {
+            "name": "left-wall",
+            "world": [
+              -10.772,
+              9.3323,
+              -27.1
+            ],
+            "uv": [
+              1.9276,
+              0.1264
+            ],
+            "frameUv": [
+              1.9281,
+              0.1264
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "cypress",
+            "world": [
+              3.4974,
+              37.6137,
+              -46
+            ],
+            "uv": [
+              5.5883,
+              -5.9593
+            ],
+            "frameUv": [
+              5.5901,
+              -5.9593
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "door",
+            "world": [
+              11.7402,
+              7.525,
+              -29.75
+            ],
+            "uv": [
+              -1.4469,
+              1.4073
+            ],
+            "frameUv": [
+              -1.4476,
+              1.4073
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "boat",
+            "world": [
+              -2.6299,
+              0.4449,
+              -20.7365
+            ],
+            "uv": [
+              6.7916,
+              1.5961
+            ],
+            "frameUv": [
+              6.7939,
+              1.5961
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "figure",
+            "world": [
+              -2.288,
+              1.5099,
+              -21.8198
+            ],
+            "uv": [
+              7.2918,
+              1.0493
+            ],
+            "frameUv": [
+              7.2942,
+              1.0493
+            ],
+            "inFront": true,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 91,
+          "trianglesDrawn": 284641,
+          "geometries": 89,
+          "textures": 12,
+          "programs": 12
+        },
+        "scene": {
+          "objects": 130,
+          "meshes": 92,
+          "instancedMeshes": 0,
+          "triangles": 237645,
+          "materials": 34,
+          "textures": 7,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 85,
+          "fog": {
+            "type": "Fog",
+            "color": "#151b1e",
+            "near": 40,
+            "far": 880.0000000000001
+          },
+          "background": "#151b1e",
+          "bounds": {
+            "min": [
+              -400,
+              -18.704,
+              -400
+            ],
+            "max": [
+              400,
+              587.117,
+              400
+            ]
+          }
+        },
+        "frames": {
+          "frames": 89,
+          "sampleSize": 88,
+          "fps": 60.7,
+          "intervalMs": {
+            "mean": 16.48,
+            "p50": 16.7,
+            "p95": 16.7,
+            "max": 16.8
+          },
+          "renderCpuMs": {
+            "mean": 0.41,
+            "p50": 0.4,
+            "p95": 0.7,
+            "max": 1.1
+          },
+          "longFrames": 0
+        },
+        "loadMs": 1333
+      }
+    },
+    "right": {
+      "file": "dir-right.jpg",
+      "pixels": [
+        1100,
+        665
+      ],
+      "bytes": 73745,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": 0.00036,
+      "requested": {
+        "yaw": -90,
+        "pitch": 15.034422203964589
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          2,
+          0
+        ],
+        "yaw": -90,
+        "pitch": 15.034,
+        "fov": 50,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0.4,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        1100,
+        665
+      ],
+      "renderer": {
+        "drawCalls": 91,
+        "trianglesDrawn": 284641,
+        "geometries": 89,
+        "textures": 12,
+        "programs": 12
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          2,
+          0
+        ],
+        "yaw": -90,
+        "pitch": 15.034,
+        "fov": 50,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0.4,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            2,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 15.034422203964589,
+          "fov": 50,
+          "aspect": 1.6535433070866141
+        },
+        "canvas": {
+          "cssWidth": 1100,
+          "cssHeight": 665,
+          "pixelWidth": 1100,
+          "pixelHeight": 665,
+          "pixelRatio": 1,
+          "aspect": 1.6541
+        },
+        "landmarks": [
+          {
+            "name": "left-wall",
+            "world": [
+              -10.772,
+              9.3323,
+              -27.1
+            ],
+            "uv": [
+              2.5664,
+              1.7456
+            ],
+            "frameUv": [
+              2.5671,
+              1.7456
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "cypress",
+            "world": [
+              3.4974,
+              37.6137,
+              -46
+            ],
+            "uv": [
+              -1.8636,
+              -2.3462
+            ],
+            "frameUv": [
+              -1.8645,
+              -2.3462
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "door",
+            "world": [
+              11.7402,
+              7.525,
+              -29.75
+            ],
+            "uv": [
+              -1.01,
+              0.3077
+            ],
+            "frameUv": [
+              -1.0105,
+              0.3077
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "boat",
+            "world": [
+              -2.6299,
+              0.4449,
+              -20.7365
+            ],
+            "uv": [
+              5.0671,
+              0.2014
+            ],
+            "frameUv": [
+              5.0687,
+              0.2014
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "figure",
+            "world": [
+              -2.288,
+              1.5099,
+              -21.8198
+            ],
+            "uv": [
+              6.5529,
+              0.5552
+            ],
+            "frameUv": [
+              6.555,
+              0.5552
+            ],
+            "inFront": false,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 91,
+          "trianglesDrawn": 284641,
+          "geometries": 89,
+          "textures": 12,
+          "programs": 12
+        },
+        "scene": {
+          "objects": 130,
+          "meshes": 92,
+          "instancedMeshes": 0,
+          "triangles": 237645,
+          "materials": 34,
+          "textures": 7,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 85,
+          "fog": {
+            "type": "Fog",
+            "color": "#151b1e",
+            "near": 40,
+            "far": 880.0000000000001
+          },
+          "background": "#151b1e",
+          "bounds": {
+            "min": [
+              -400,
+              -18.704,
+              -400
+            ],
+            "max": [
+              400,
+              587.117,
+              400
+            ]
+          }
+        },
+        "frames": {
+          "frames": 109,
+          "sampleSize": 108,
+          "fps": 60.6,
+          "intervalMs": {
+            "mean": 16.51,
+            "p50": 16.7,
+            "p95": 16.7,
+            "max": 16.8
+          },
+          "renderCpuMs": {
+            "mean": 0.38,
+            "p50": 0.4,
+            "p95": 0.6,
+            "max": 1.1
+          },
+          "longFrames": 0
+        },
+        "loadMs": 1333
+      }
+    },
+    "back": {
+      "file": "dir-back.jpg",
+      "pixels": [
+        1100,
+        665
+      ],
+      "bytes": 31809,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": 0.00036,
+      "requested": {
+        "yaw": 180,
+        "pitch": 15.034422203964589
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          2,
+          0
+        ],
+        "yaw": 180,
+        "pitch": 15.034,
+        "fov": 50,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0.4,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        1100,
+        665
+      ],
+      "renderer": {
+        "drawCalls": 91,
+        "trianglesDrawn": 284641,
+        "geometries": 89,
+        "textures": 12,
+        "programs": 12
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          2,
+          0
+        ],
+        "yaw": 180,
+        "pitch": 15.034,
+        "fov": 50,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0.4,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            2,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 15.034422203964589,
+          "fov": 50,
+          "aspect": 1.6535433070866141
+        },
+        "canvas": {
+          "cssWidth": 1100,
+          "cssHeight": 665,
+          "pixelWidth": 1100,
+          "pixelHeight": 665,
+          "pixelRatio": 1,
+          "aspect": 1.6541
+        },
+        "landmarks": [
+          {
+            "name": "left-wall",
+            "world": [
+              -10.772,
+              9.3323,
+              -27.1
+            ],
+            "uv": [
+              0.2123,
+              1.1234
+            ],
+            "frameUv": [
+              0.2122,
+              1.1234
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "cypress",
+            "world": [
+              3.4974,
+              37.6137,
+              -46
+            ],
+            "uv": [
+              0.5644,
+              1.9117
+            ],
+            "frameUv": [
+              0.5645,
+              1.9117
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "door",
+            "world": [
+              11.7402,
+              7.525,
+              -29.75
+            ],
+            "uv": [
+              0.7788,
+              1.0127
+            ],
+            "frameUv": [
+              0.7789,
+              1.0127
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "boat",
+            "world": [
+              -2.6299,
+              0.4449,
+              -20.7365
+            ],
+            "uv": [
+              0.4166,
+              0.7035
+            ],
+            "frameUv": [
+              0.4165,
+              0.7035
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "figure",
+            "world": [
+              -2.288,
+              1.5099,
+              -21.8198
+            ],
+            "uv": [
+              0.43,
+              0.7623
+            ],
+            "frameUv": [
+              0.43,
+              0.7623
+            ],
+            "inFront": false,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 91,
+          "trianglesDrawn": 284641,
+          "geometries": 89,
+          "textures": 12,
+          "programs": 12
+        },
+        "scene": {
+          "objects": 130,
+          "meshes": 92,
+          "instancedMeshes": 0,
+          "triangles": 237645,
+          "materials": 34,
+          "textures": 7,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 85,
+          "fog": {
+            "type": "Fog",
+            "color": "#151b1e",
+            "near": 40,
+            "far": 880.0000000000001
+          },
+          "background": "#151b1e",
+          "bounds": {
+            "min": [
+              -400,
+              -18.704,
+              -400
+            ],
+            "max": [
+              400,
+              587.117,
+              400
+            ]
+          }
+        },
+        "frames": {
+          "frames": 129,
+          "sampleSize": 128,
+          "fps": 60.5,
+          "intervalMs": {
+            "mean": 16.54,
+            "p50": 16.7,
+            "p95": 16.7,
+            "max": 16.8
+          },
+          "renderCpuMs": {
+            "mean": 0.36,
+            "p50": 0.3,
+            "p95": 0.6,
+            "max": 1.1
+          },
+          "longFrames": 0
+        },
+        "loadMs": 1333
+      }
+    },
+    "up": {
+      "file": "dir-up.jpg",
+      "pixels": [
+        1100,
+        665
+      ],
+      "bytes": 19653,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": 0.00036,
+      "requested": {
+        "yaw": 0,
+        "pitch": 62
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          2,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 62,
+        "fov": 50,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0.4,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        1100,
+        665
+      ],
+      "renderer": {
+        "drawCalls": 94,
+        "trianglesDrawn": 288403,
+        "geometries": 89,
+        "textures": 12,
+        "programs": 12
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          2,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 62,
+        "fov": 50,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0.4,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            2,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 15.034422203964589,
+          "fov": 50,
+          "aspect": 1.6535433070866141
+        },
+        "canvas": {
+          "cssWidth": 1100,
+          "cssHeight": 665,
+          "pixelWidth": 1100,
+          "pixelHeight": 665,
+          "pixelRatio": 1,
+          "aspect": 1.6541
+        },
+        "landmarks": [
+          {
+            "name": "left-wall",
+            "world": [
+              -10.772,
+              9.3323,
+              -27.1
+            ],
+            "uv": [
+              0.1363,
+              1.6442
+            ],
+            "frameUv": [
+              0.1361,
+              1.6442
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "cypress",
+            "world": [
+              3.4974,
+              37.6137,
+              -46
+            ],
+            "uv": [
+              0.5427,
+              0.9831
+            ],
+            "frameUv": [
+              0.5428,
+              0.9831
+            ],
+            "inFront": true,
+            "onCanvas": true
+          },
+          {
+            "name": "door",
+            "world": [
+              11.7402,
+              7.525,
+              -29.75
+            ],
+            "uv": [
+              0.9038,
+              1.847
+            ],
+            "frameUv": [
+              0.904,
+              1.847
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "boat",
+            "world": [
+              -2.6299,
+              0.4449,
+              -20.7365
+            ],
+            "uv": [
+              0.2961,
+              2.9414
+            ],
+            "frameUv": [
+              0.2961,
+              2.9414
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "figure",
+            "world": [
+              -2.288,
+              1.5099,
+              -21.8198
+            ],
+            "uv": [
+              0.3488,
+              2.6307
+            ],
+            "frameUv": [
+              0.3488,
+              2.6307
+            ],
+            "inFront": true,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 94,
+          "trianglesDrawn": 288403,
+          "geometries": 89,
+          "textures": 12,
+          "programs": 12
+        },
+        "scene": {
+          "objects": 130,
+          "meshes": 92,
+          "instancedMeshes": 0,
+          "triangles": 237645,
+          "materials": 34,
+          "textures": 7,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 85,
+          "fog": {
+            "type": "Fog",
+            "color": "#151b1e",
+            "near": 40,
+            "far": 880.0000000000001
+          },
+          "background": "#151b1e",
+          "bounds": {
+            "min": [
+              -400,
+              -18.704,
+              -400
+            ],
+            "max": [
+              400,
+              587.117,
+              400
+            ]
+          }
+        },
+        "frames": {
+          "frames": 149,
+          "sampleSize": 148,
+          "fps": 60.4,
+          "intervalMs": {
+            "mean": 16.55,
+            "p50": 16.7,
+            "p95": 16.7,
+            "max": 16.8
+          },
+          "renderCpuMs": {
+            "mean": 0.33,
+            "p50": 0.3,
+            "p95": 0.6,
+            "max": 1.1
+          },
+          "longFrames": 0
+        },
+        "loadMs": 1333
+      }
+    },
+    "zenith": {
+      "file": "dir-zenith.jpg",
+      "pixels": [
+        1100,
+        665
+      ],
+      "bytes": 20660,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": 0.00036,
+      "requested": {
+        "yaw": 0,
+        "pitch": 84
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          2,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 84,
+        "fov": 50,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0.4,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        1100,
+        665
+      ],
+      "renderer": {
+        "drawCalls": 91,
+        "trianglesDrawn": 284641,
+        "geometries": 89,
+        "textures": 12,
+        "programs": 12
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          2,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 84,
+        "fov": 50,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0.4,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            2,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 15.034422203964589,
+          "fov": 50,
+          "aspect": 1.6535433070866141
+        },
+        "canvas": {
+          "cssWidth": 1100,
+          "cssHeight": 665,
+          "pixelWidth": 1100,
+          "pixelHeight": 665,
+          "pixelRatio": 1,
+          "aspect": 1.6541
+        },
+        "landmarks": [
+          {
+            "name": "left-wall",
+            "world": [
+              -10.772,
+              9.3323,
+              -27.1
+            ],
+            "uv": [
+              -0.1897,
+              3.2731
+            ],
+            "frameUv": [
+              -0.1899,
+              3.2731
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "cypress",
+            "world": [
+              3.4974,
+              37.6137,
+              -46
+            ],
+            "uv": [
+              0.5564,
+              1.6202
+            ],
+            "frameUv": [
+              0.5564,
+              1.6202
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "door",
+            "world": [
+              11.7402,
+              7.525,
+              -29.75
+            ],
+            "uv": [
+              1.3845,
+              4.1151
+            ],
+            "frameUv": [
+              1.3848,
+              4.1151
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "boat",
+            "world": [
+              -2.6299,
+              0.4449,
+              -20.7365
+            ],
+            "uv": [
+              -2.2452,
+              36.3896
+            ],
+            "frameUv": [
+              -2.2462,
+              36.3896
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "figure",
+            "world": [
+              -2.288,
+              1.5099,
+              -21.8198
+            ],
+            "uv": [
+              -0.327,
+              13.5048
+            ],
+            "frameUv": [
+              -0.3273,
+              13.5048
+            ],
+            "inFront": true,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 91,
+          "trianglesDrawn": 284641,
+          "geometries": 89,
+          "textures": 12,
+          "programs": 12
+        },
+        "scene": {
+          "objects": 130,
+          "meshes": 92,
+          "instancedMeshes": 0,
+          "triangles": 237645,
+          "materials": 34,
+          "textures": 7,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 85,
+          "fog": {
+            "type": "Fog",
+            "color": "#151b1e",
+            "near": 40,
+            "far": 880.0000000000001
+          },
+          "background": "#151b1e",
+          "bounds": {
+            "min": [
+              -400,
+              -18.704,
+              -400
+            ],
+            "max": [
+              400,
+              587.117,
+              400
+            ]
+          }
+        },
+        "frames": {
+          "frames": 168,
+          "sampleSize": 167,
+          "fps": 60.4,
+          "intervalMs": {
+            "mean": 16.57,
+            "p50": 16.7,
+            "p95": 16.7,
+            "max": 16.8
+          },
+          "renderCpuMs": {
+            "mean": 0.33,
+            "p50": 0.3,
+            "p95": 0.6,
+            "max": 1.1
+          },
+          "longFrames": 0
+        },
+        "loadMs": 1333
+      }
+    }
+  },
+  "reset_after_directions": {
+    "pose": {
+      "position": [
+        0,
+        2,
+        0
+      ],
+      "yaw": 0,
+      "pitch": 15.034,
+      "fov": 50,
+      "eyeHeight": 1.6,
+      "ground": {
+        "y": 0.4,
+        "canStand": true
+      }
+    },
+    "position_delta_m": 0.0,
+    "yaw_delta_deg": 0,
+    "pitch_delta_deg": 0.0
+  },
+  "projection_front": {
+    "anchors_file": "references/island-dead/anchors.json",
+    "painting_size": [
+      1680,
+      1016
+    ],
+    "camera": {
+      "position": [
+        0,
+        2,
+        0
+      ],
+      "target": [
+        0.0,
+        2.2593921914228643,
+        -0.9657720699154869
+      ],
+      "fov": 50,
+      "aspect": 1.6541
+    },
+    "landmarks": [
+      {
+        "id": "left-wall",
+        "world": [
+          -10.772,
+          9.3323,
+          -27.1
+        ],
+        "viewer_uv": [
+          0.2513,
+          0.498
+        ],
+        "viewer_frame_uv": [
+          0.2512,
+          0.498
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.25119,
+          0.498031
+        ],
+        "source_pixel": [
+          422,
+          506
+        ],
+        "frame_error_uv": 3e-05,
+        "frame_error_painting_px": 0.0,
+        "upstream_canvas_uv": [
+          0.25127,
+          0.49802
+        ],
+        "upstream_vs_viewer_uv": 3e-05
+      },
+      {
+        "id": "cypress",
+        "world": [
+          3.4974,
+          37.6137,
+          -46
+        ],
+        "viewer_uv": [
+          0.5422,
+          0.0512
+        ],
+        "viewer_frame_uv": [
+          0.5423,
+          0.0512
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.542262,
+          0.051181
+        ],
+        "source_pixel": [
+          911,
+          52
+        ],
+        "frame_error_uv": 4e-05,
+        "frame_error_painting_px": 0.1,
+        "upstream_canvas_uv": [
+          0.54225,
+          0.05117
+        ],
+        "upstream_vs_viewer_uv": 6e-05
+      },
+      {
+        "id": "door",
+        "world": [
+          11.7402,
+          7.525,
+          -29.75
+        ],
+        "viewer_uv": [
+          0.7523,
+          0.5846
+        ],
+        "viewer_frame_uv": [
+          0.7524,
+          0.5846
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.752381,
+          0.584646
+        ],
+        "source_pixel": [
+          1264,
+          594
+        ],
+        "frame_error_uv": 5e-05,
+        "frame_error_painting_px": 0.1,
+        "upstream_canvas_uv": [
+          0.7523,
+          0.58464
+        ],
+        "upstream_vs_viewer_uv": 4e-05
+      },
+      {
+        "id": "boat",
+        "world": [
+          -2.6299,
+          0.4449,
+          -20.7365
+        ],
+        "viewer_uv": [
+          0.4131,
+          0.876
+        ],
+        "viewer_frame_uv": [
+          0.4131,
+          0.876
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.413095,
+          0.875984
+        ],
+        "source_pixel": [
+          694,
+          890
+        ],
+        "frame_error_uv": 2e-05,
+        "frame_error_painting_px": 0.0,
+        "upstream_canvas_uv": [
+          0.41312,
+          0.87598
+        ],
+        "upstream_vs_viewer_uv": 3e-05
+      },
+      {
+        "id": "figure",
+        "world": [
+          -2.288,
+          1.5099,
+          -21.8198
+        ],
+        "viewer_uv": [
+          0.4292,
+          0.814
+        ],
+        "viewer_frame_uv": [
+          0.4292,
+          0.814
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.429167,
+          0.813976
+        ],
+        "source_pixel": [
+          721,
+          827
+        ],
+        "frame_error_uv": 4e-05,
+        "frame_error_painting_px": 0.1,
+        "upstream_canvas_uv": [
+          0.42919,
+          0.81397
+        ],
+        "upstream_vs_viewer_uv": 3e-05
+      }
+    ],
+    "anchors_without_world_landmark": [],
+    "note": "frame_error compares frameUv (start.aspect frame) with the measured painting uv. Numbers only; composition is judged by looking at compare-front.jpg."
+  },
+  "frames_directions_viewer": {
+    "frames": 172,
+    "sampleSize": 171,
+    "fps": 60.4,
+    "intervalMs": {
+      "mean": 16.57,
+      "p50": 16.7,
+      "p95": 16.7,
+      "max": 16.8
+    },
+    "renderCpuMs": {
+      "mean": 0.33,
+      "p50": 0.3,
+      "p95": 0.6,
+      "max": 1.1
+    },
+    "longFrames": 0
+  },
+  "compare_front": {
+    "file": "/private/tmp/painting-worlds-45/releases/79001ce48a/captures/island-dead/capture/compare-front.jpg",
+    "size": [
+      2256,
+      731
+    ],
+    "original_aspect": 1.65354,
+    "render_aspect": 1.65414,
+    "original_caption": "Arnold Böcklin, Island of the Dead (1880). The Metropolitan Museum of Art, 26.90."
+  },
+  "walk_video": {
+    "file": "walks.mp4",
+    "start_s": 1.27,
+    "duration_s": 15.53,
+    "bytes": 965181,
+    "codec": "h264 (libx264 crf 27), no audio",
+    "source": "Playwright screencast recording (about 25 fps); use capture.json for frame timings",
+    "frame_check": {
+      "samples": 7,
+      "band_rows": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rejected": false,
+      "status": "ok",
+      "times_s": [
+        1.24,
+        3.42,
+        5.6,
+        7.78,
+        9.96,
+        12.14,
+        14.32
+      ]
+    }
+  },
+  "routes": [
+    {
+      "id": "route-1-out-along-the-mole",
+      "purpose": "Close detail: walk straight out along the narrow mole to its head and the mooring ring, and look across the last 13 m of water at the boat, the rower and the white-draped figure arriving below the island's crags.",
+      "steps": [
+        {
+          "walk_to": [
+            0,
+            -3.5
+          ]
+        },
+        {
+          "walk_to": [
+            0,
+            -6.9
+          ]
+        },
+        {
+          "face_toward": [
+            -2.14,
+            1.5,
+            -20.4
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "out-along-the-mole-view"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "input": "Real input from island-dead.json: R reset, then walk to (0, -3.5) by W holds and stage-drag turns; walk to (0, -6.9) by W holds and stage-drag turns; face (-2.14, 1.5, -20.4) by mouse drag; stop 500 ms; snapshot out-along-the-mole-view; stop 300 ms",
+      "start_pose": {
+        "position": [
+          0,
+          2,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 15.034,
+        "fov": 50,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0.4,
+          "canStand": true
+        }
+      },
+      "snapshots": [
+        {
+          "file": "out-along-the-mole-view.jpg",
+          "pixels": [
+            1100,
+            665
+          ],
+          "bytes": 86972,
+          "source": "webgl canvas",
+          "overlays_in_image": false,
+          "aspect_error_vs_painting": 0.00036,
+          "pose": {
+            "position": [
+              0,
+              2,
+              -6.7951
+            ],
+            "yaw": 8.939,
+            "pitch": -2.079,
+            "fov": 50,
+            "eyeHeight": 1.6,
+            "ground": {
+              "y": 0.4,
+              "canStand": true
+            }
+          },
+          "landmarks": [
+            {
+              "name": "left-wall",
+              "world": [
+                -10.772,
+                9.3323,
+                -27.1
+              ],
+              "uv": [
+                0.2738,
+                0.0943
+              ],
+              "frameUv": [
+                0.2737,
+                0.0943
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "cypress",
+              "world": [
+                3.4974,
+                37.6137,
+                -46
+              ],
+              "uv": [
+                0.6679,
+                -0.5754
+              ],
+              "frameUv": [
+                0.6679,
+                -0.5754
+              ],
+              "inFront": true,
+              "onCanvas": false
+            },
+            {
+              "name": "door",
+              "world": [
+                11.7402,
+                7.525,
+                -29.75
+              ],
+              "uv": [
+                0.9763,
+                0.1738
+              ],
+              "frameUv": [
+                0.9765,
+                0.1738
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "boat",
+              "world": [
+                -2.6299,
+                0.4449,
+                -20.7365
+              ],
+              "uv": [
+                0.4803,
+                0.5783
+              ],
+              "frameUv": [
+                0.4803,
+                0.5783
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "figure",
+              "world": [
+                -2.288,
+                1.5099,
+                -21.8198
+              ],
+              "uv": [
+                0.5032,
+                0.4957
+              ],
+              "frameUv": [
+                0.5032,
+                0.4957
+              ],
+              "inFront": true,
+              "onCanvas": true
+            }
+          ]
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "what": "walk to (0, -3.5) by W holds and stage-drag turns",
+          "position": [
+            0,
+            2,
+            -3.375
+          ],
+          "yaw": 0,
+          "pitch": 15.034,
+          "can_stand": true,
+          "moved_m": 3.375,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 3.375,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 0,
+          "drag_px": 0.0
+        },
+        {
+          "step": 1,
+          "what": "walk to (0, -6.9) by W holds and stage-drag turns",
+          "position": [
+            0,
+            2,
+            -6.7951
+          ],
+          "yaw": 0,
+          "pitch": 15.034,
+          "can_stand": true,
+          "moved_m": 3.42,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 3.42,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 0,
+          "drag_px": 0.0
+        },
+        {
+          "step": 2,
+          "what": "face (-2.14, 1.5, -20.4) by mouse drag",
+          "position": [
+            0,
+            2,
+            -6.7951
+          ],
+          "yaw": 8.939,
+          "pitch": -2.079,
+          "can_stand": true,
+          "moved_m": 0.0,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false
+        }
+      ],
+      "obstructions": [],
+      "walk_seconds_wall": 3.88,
+      "end_pose": {
+        "position": [
+          0,
+          2,
+          -6.7951
+        ],
+        "yaw": 8.939,
+        "pitch": -2.079,
+        "fov": 50,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0.4,
+          "canStand": true
+        }
+      },
+      "straight_line_m": 6.795,
+      "path_length_m": 6.795,
+      "frames_raf": {
+        "frames": 233,
+        "mean_ms": 16.67,
+        "fps": 60.0,
+        "p50_ms": 16.7,
+        "p95_ms": 16.7,
+        "p99_ms": 16.8,
+        "max_ms": 16.8,
+        "over_50ms": 0,
+        "over_100ms": 0
+      },
+      "frames_viewer": {
+        "frames": 321,
+        "sampleSize": 240,
+        "fps": 60,
+        "intervalMs": {
+          "mean": 16.67,
+          "p50": 16.7,
+          "p95": 16.7,
+          "max": 16.8
+        },
+        "renderCpuMs": {
+          "mean": 0.39,
+          "p50": 0.4,
+          "p95": 0.5,
+          "max": 0.5
+        },
+        "longFrames": 0
+      },
+      "endpoint": {
+        "file": "route-1-out-along-the-mole.jpg",
+        "pixels": [
+          1100,
+          665
+        ],
+        "bytes": 86972,
+        "source": "webgl canvas",
+        "overlays_in_image": false,
+        "aspect_error_vs_painting": 0.00036
+      },
+      "endpoint_landmarks": [
+        {
+          "name": "left-wall",
+          "world": [
+            -10.772,
+            9.3323,
+            -27.1
+          ],
+          "uv": [
+            0.2738,
+            0.0943
+          ],
+          "frameUv": [
+            0.2737,
+            0.0943
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "cypress",
+          "world": [
+            3.4974,
+            37.6137,
+            -46
+          ],
+          "uv": [
+            0.6679,
+            -0.5754
+          ],
+          "frameUv": [
+            0.6679,
+            -0.5754
+          ],
+          "inFront": true,
+          "onCanvas": false
+        },
+        {
+          "name": "door",
+          "world": [
+            11.7402,
+            7.525,
+            -29.75
+          ],
+          "uv": [
+            0.9763,
+            0.1738
+          ],
+          "frameUv": [
+            0.9765,
+            0.1738
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "boat",
+          "world": [
+            -2.6299,
+            0.4449,
+            -20.7365
+          ],
+          "uv": [
+            0.4803,
+            0.5783
+          ],
+          "frameUv": [
+            0.4803,
+            0.5783
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "figure",
+          "world": [
+            -2.288,
+            1.5099,
+            -21.8198
+          ],
+          "uv": [
+            0.5032,
+            0.4957
+          ],
+          "frameUv": [
+            0.5032,
+            0.4957
+          ],
+          "inFront": true,
+          "onCanvas": true
+        }
+      ],
+      "end_region": {
+        "centre": [
+          0,
+          -6.9
+        ],
+        "radius": 0.6,
+        "measured_xz": [
+          0,
+          -6.7951
+        ],
+        "distance_m": 0.105,
+        "inside": true
+      },
+      "video_window_s": [
+        1.57,
+        6.23
+      ]
+    },
+    {
+      "id": "route-2-up-to-the-cypress-lookout",
+      "purpose": "Beside and over: cross the quay to the right, climb the eleven-step flight to the landing, turn and climb eight more steps onto the lookout terrace among the cypresses, then look out over the boat from 4.2 m up to the whole island, its crags, cypress grove and the tomb door.",
+      "steps": [
+        {
+          "walk_to": [
+            2.6,
+            1.0
+          ]
+        },
+        {
+          "walk_to": [
+            4.2,
+            1.0
+          ]
+        },
+        {
+          "walk_to": [
+            7.75,
+            1.0
+          ]
+        },
+        {
+          "walk_to": [
+            7.8,
+            -2.2
+          ]
+        },
+        {
+          "walk_to": [
+            7.9,
+            -4.2
+          ]
+        },
+        {
+          "face_toward": [
+            0,
+            6,
+            -32
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "up-to-the-cypress-lookout-view"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "input": "Real input from island-dead.json: R reset, then walk to (2.6, 1) by W holds and stage-drag turns; walk to (4.2, 1) by W holds and stage-drag turns; walk to (7.75, 1) by W holds and stage-drag turns; walk to (7.8, -2.2) by W holds and stage-drag turns; walk to (7.9, -4.2) by W holds and stage-drag turns; face (0, 6, -32) by mouse drag; stop 500 ms; snapshot up-to-the-cypress-lookout-view; stop 300 ms",
+      "start_pose": {
+        "position": [
+          0,
+          2,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 15.034,
+        "fov": 50,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0.4,
+          "canStand": true
+        }
+      },
+      "snapshots": [
+        {
+          "file": "up-to-the-cypress-lookout-view.jpg",
+          "pixels": [
+            1100,
+            665
+          ],
+          "bytes": 95814,
+          "source": "webgl canvas",
+          "overlays_in_image": false,
+          "aspect_error_vs_painting": 0.00036,
+          "pose": {
+            "position": [
+              7.8868,
+              5.8,
+              -4.0213
+            ],
+            "yaw": 15.742,
+            "pitch": 0.395,
+            "fov": 50,
+            "eyeHeight": 1.6,
+            "ground": {
+              "y": 4.2,
+              "canStand": true
+            }
+          },
+          "landmarks": [
+            {
+              "name": "left-wall",
+              "world": [
+                -10.772,
+                9.3323,
+                -27.1
+              ],
+              "uv": [
+                0.2222,
+                0.3686
+              ],
+              "frameUv": [
+                0.2221,
+                0.3686
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "cypress",
+              "world": [
+                3.4974,
+                37.6137,
+                -46
+              ],
+              "uv": [
+                0.6111,
+                -0.3085
+              ],
+              "frameUv": [
+                0.6111,
+                -0.3085
+              ],
+              "inFront": true,
+              "onCanvas": false
+            },
+            {
+              "name": "door",
+              "world": [
+                11.7402,
+                7.525,
+                -29.75
+              ],
+              "uv": [
+                0.792,
+                0.4294
+              ],
+              "frameUv": [
+                0.7921,
+                0.4294
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "boat",
+              "world": [
+                -2.6299,
+                0.4449,
+                -20.7365
+              ],
+              "uv": [
+                0.3084,
+                0.8111
+              ],
+              "frameUv": [
+                0.3083,
+                0.8111
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "figure",
+              "world": [
+                -2.288,
+                1.5099,
+                -21.8198
+              ],
+              "uv": [
+                0.338,
+                0.739
+              ],
+              "frameUv": [
+                0.3379,
+                0.739
+              ],
+              "inFront": true,
+              "onCanvas": true
+            }
+          ]
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "what": "walk to (2.6, 1) by W holds and stage-drag turns",
+          "position": [
+            2.4779,
+            2,
+            0.9531
+          ],
+          "yaw": -111.038,
+          "pitch": 15.034,
+          "can_stand": true,
+          "moved_m": 2.655,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 2.655,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 493.5
+        },
+        {
+          "step": 1,
+          "what": "walk to (4.2, 1) by W holds and stage-drag turns",
+          "position": [
+            4.0525,
+            2.1927,
+            0.9959
+          ],
+          "yaw": -91.56,
+          "pitch": 15.034,
+          "can_stand": true,
+          "moved_m": 1.575,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 1.575,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 86.6
+        },
+        {
+          "step": 2,
+          "what": "walk to (7.75, 1) by W holds and stage-drag turns",
+          "position": [
+            7.6469,
+            4.2,
+            1.0128
+          ],
+          "yaw": -82.931,
+          "pitch": 15.034,
+          "can_stand": true,
+          "moved_m": 3.594,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 3.6,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 38.3
+        },
+        {
+          "step": 3,
+          "what": "walk to (7.8, -2.2) by W holds and stage-drag turns",
+          "position": [
+            7.7926,
+            5.4756,
+            -2.0439
+          ],
+          "yaw": -2.728,
+          "pitch": 15.034,
+          "can_stand": true,
+          "moved_m": 3.06,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 3.06,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 356.5
+        },
+        {
+          "step": 4,
+          "what": "walk to (7.9, -4.2) by W holds and stage-drag turns",
+          "position": [
+            7.8868,
+            5.8,
+            -4.0213
+          ],
+          "yaw": -2.728,
+          "pitch": 15.034,
+          "can_stand": true,
+          "moved_m": 1.98,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 1.98,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 0,
+          "drag_px": 0.0
+        },
+        {
+          "step": 5,
+          "what": "face (0, 6, -32) by mouse drag",
+          "position": [
+            7.8868,
+            5.8,
+            -4.0213
+          ],
+          "yaw": 15.742,
+          "pitch": 0.395,
+          "can_stand": true,
+          "moved_m": 0.0,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false
+        }
+      ],
+      "obstructions": [],
+      "walk_seconds_wall": 9.29,
+      "end_pose": {
+        "position": [
+          7.8868,
+          5.8,
+          -4.0213
+        ],
+        "yaw": 15.742,
+        "pitch": 0.395,
+        "fov": 50,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 4.2,
+          "canStand": true
+        }
+      },
+      "straight_line_m": 8.853,
+      "path_length_m": 12.87,
+      "frames_raf": {
+        "frames": 558,
+        "mean_ms": 16.67,
+        "fps": 60.0,
+        "p50_ms": 16.7,
+        "p95_ms": 16.7,
+        "p99_ms": 16.8,
+        "max_ms": 16.8,
+        "over_50ms": 0,
+        "over_100ms": 0
+      },
+      "frames_viewer": {
+        "frames": 925,
+        "sampleSize": 240,
+        "fps": 60,
+        "intervalMs": {
+          "mean": 16.67,
+          "p50": 16.7,
+          "p95": 16.7,
+          "max": 16.8
+        },
+        "renderCpuMs": {
+          "mean": 0.37,
+          "p50": 0.4,
+          "p95": 0.5,
+          "max": 0.6
+        },
+        "longFrames": 0
+      },
+      "endpoint": {
+        "file": "route-2-up-to-the-cypress-lookout.jpg",
+        "pixels": [
+          1100,
+          665
+        ],
+        "bytes": 95814,
+        "source": "webgl canvas",
+        "overlays_in_image": false,
+        "aspect_error_vs_painting": 0.00036
+      },
+      "endpoint_landmarks": [
+        {
+          "name": "left-wall",
+          "world": [
+            -10.772,
+            9.3323,
+            -27.1
+          ],
+          "uv": [
+            0.2222,
+            0.3686
+          ],
+          "frameUv": [
+            0.2221,
+            0.3686
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "cypress",
+          "world": [
+            3.4974,
+            37.6137,
+            -46
+          ],
+          "uv": [
+            0.6111,
+            -0.3085
+          ],
+          "frameUv": [
+            0.6111,
+            -0.3085
+          ],
+          "inFront": true,
+          "onCanvas": false
+        },
+        {
+          "name": "door",
+          "world": [
+            11.7402,
+            7.525,
+            -29.75
+          ],
+          "uv": [
+            0.792,
+            0.4294
+          ],
+          "frameUv": [
+            0.7921,
+            0.4294
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "boat",
+          "world": [
+            -2.6299,
+            0.4449,
+            -20.7365
+          ],
+          "uv": [
+            0.3084,
+            0.8111
+          ],
+          "frameUv": [
+            0.3083,
+            0.8111
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "figure",
+          "world": [
+            -2.288,
+            1.5099,
+            -21.8198
+          ],
+          "uv": [
+            0.338,
+            0.739
+          ],
+          "frameUv": [
+            0.3379,
+            0.739
+          ],
+          "inFront": true,
+          "onCanvas": true
+        }
+      ],
+      "end_region": {
+        "centre": [
+          7.9,
+          -4.2
+        ],
+        "radius": 0.6,
+        "measured_xz": [
+          7.8868,
+          -4.0213
+        ],
+        "distance_m": 0.179,
+        "inside": true
+      },
+      "video_window_s": [
+        6.23,
+        16.3
+      ]
+    }
+  ],
+  "reached": {
+    "min_travel_m": 0.3,
+    "min_endpoint_separation_m": 0.3,
+    "floors_note": "defaults are the upstream validator floors (0.3 m); small rooms are not asked for more",
+    "endpoint_gap_m": {
+      "route-1-out-along-the-mole/route-2-up-to-the-cypress-lookout": 9.183
+    }
+  },
+  "public_desktop": {
+    "label": "real public page, desktop Chrome, 1440x900 CSS, mouse and keyboard",
+    "url": "http://127.0.0.1:61634/?world=island-dead",
+    "viewport": [
+      1440,
+      900
+    ],
+    "shots": {
+      "initial": {
+        "file": "public-desktop-initial.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 116830,
+        "source": "page screenshot",
+        "note": "Public page at load, before any input"
+      },
+      "walked": {
+        "file": "public-desktop-walked.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 108420,
+        "source": "page screenshot",
+        "note": "After real key holds W 900 ms and E 500 ms"
+      },
+      "compare": {
+        "file": "public-desktop-compare.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 106773,
+        "source": "page screenshot",
+        "note": "Compare dialog opened with the mouse"
+      },
+      "original": {
+        "file": "public-desktop-original.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 115264,
+        "source": "page screenshot",
+        "note": "Original inspector opened with the mouse"
+      },
+      "reset": {
+        "file": "public-desktop-reset.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 116973,
+        "source": "page screenshot",
+        "note": "After clicking Reset"
+      }
+    },
+    "review_api_absent_on_public_page": true,
+    "layout": {
+      "inner": [
+        1440,
+        900
+      ],
+      "document": [
+        1440,
+        900
+      ],
+      "hasTouchClass": false,
+      "pointerCoarse": false,
+      "title": "Island of the Dead"
+    },
+    "difference_from_initial": {
+      "walked": 11.02,
+      "reset": 0.04
+    },
+    "has_touch_class_after_mouse_use": false
+  },
+  "mobile": {
+    "label": {
+      "emulated": true,
+      "real_device": false,
+      "method": "Desktop chrome with Playwright device emulation: 390x844 CSS viewport, DPR 3, touch, mobile user agent (Pixel 7 string). Touch via CDP Input.dispatchTouchEvent."
+    },
+    "url": "http://127.0.0.1:61634/?world=island-dead",
+    "shots": {
+      "initial": {
+        "file": "mobile-emulated-initial.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 150979,
+        "source": "page screenshot",
+        "note": "Public page at load, before any input"
+      },
+      "joystick": {
+        "file": "mobile-emulated-joystick.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 152055,
+        "source": "page screenshot",
+        "note": "After holding the touch pad at [0.0, -0.85] of travel for 754 ms"
+      },
+      "drag": {
+        "file": "mobile-emulated-drag.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 153181,
+        "source": "page screenshot",
+        "note": "After a one-finger touch drag of (-140, +0) CSS px on the stage"
+      },
+      "together": {
+        "file": "mobile-emulated-together.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 153866,
+        "source": "page screenshot",
+        "note": "Pad held with one finger while a second finger drags the opposite way"
+      },
+      "compare": {
+        "file": "mobile-emulated-compare.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 125445,
+        "source": "page screenshot",
+        "note": "Compare dialog opened by tapping Compare"
+      },
+      "original": {
+        "file": "mobile-emulated-original.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 170465,
+        "source": "page screenshot",
+        "note": "Original inspector opened by tapping the original thumbnail"
+      },
+      "reset": {
+        "file": "mobile-emulated-reset.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 151440,
+        "source": "page screenshot",
+        "note": "After tapping Reset"
+      }
+    },
+    "viewport": [
+      390,
+      844
+    ],
+    "device_scale_factor": 3,
+    "review_api_absent_on_public_page": true,
+    "layout": {
+      "inner": [
+        390,
+        844
+      ],
+      "document": [
+        390,
+        844
+      ],
+      "hasTouchClass": false,
+      "pointerCoarse": true,
+      "title": "Island of the Dead"
+    },
+    "control_boxes_css_before_touch": {
+      "joystick": {
+        "x": 14.390625,
+        "y": 725.609375,
+        "width": 104,
+        "height": 104
+      },
+      "compare_open": {
+        "x": 211.015625,
+        "y": 70.65625,
+        "width": 90.859375,
+        "height": 44
+      },
+      "reset": {
+        "x": 309.875,
+        "y": 70.65625,
+        "width": 68.125,
+        "height": 44
+      },
+      "original_open": {
+        "x": 239.40625,
+        "y": 706.859375,
+        "width": 132.59375,
+        "height": 80.140625
+      }
+    },
+    "stage_box_css": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844
+    },
+    "joystick_visible": true,
+    "has_touch_class": false,
+    "look_start_css": [
+      253.5,
+      337.6
+    ],
+    "joystick_box_css": {
+      "x": 14.390625,
+      "y": 725.609375,
+      "width": 104,
+      "height": 104
+    },
+    "touch_frames": {
+      "label": "desktop Chrome touch emulation (CDP touch events), not a real device",
+      "method": "passive touch listeners + requestAnimationFrame; only intervals with a contact down at both ends",
+      "frames_total": 465,
+      "sample_count": 235,
+      "active_seconds": 3.92,
+      "mean_fps": 60.0,
+      "mean_ms": 16.67,
+      "p50_ms": 16.7,
+      "p95_ms": 16.8
+    },
+    "two_touch_proof": {
+      "method": "passive touch + pointer listeners in the page; every animation frame stamped with the number of live contacts",
+      "max_contacts_whole_run": 2,
+      "pointerdowns_whole_run": 9,
+      "window": "together",
+      "frames_in_window": 80,
+      "frames_with_two_contacts": 78,
+      "max_contacts_in_window": 2,
+      "distinct_pointer_ids": [
+        4,
+        5
+      ],
+      "pointer_types": [
+        "touch"
+      ],
+      "pointer_targets": [
+        "joystick",
+        "stage-view"
+      ],
+      "genuine_two_touch": true
+    },
+    "difference_from_initial": {
+      "joystick": 3.38,
+      "drag": 8.5,
+      "together": 4.64,
+      "reset": 0.18
+    },
+    "difference_note": "Mean absolute grey difference (0-255) against the initial screenshot; raw numbers, not a pass/fail threshold.",
+    "video": {
+      "file": "mobile.mp4",
+      "start_s": 1.33,
+      "duration_s": 7.98,
+      "bytes": 202483,
+      "codec": "h264 (libx264 crf 27), no audio",
+      "source": "Playwright screencast recording (about 25 fps); use capture.json for frame timings",
+      "frame_check": {
+        "samples": 7,
+        "band_rows": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejected": false,
+        "status": "ok",
+        "times_s": [
+          0.64,
+          1.75,
+          2.87,
+          3.98,
+          5.09,
+          6.21,
+          7.32
+        ]
+      }
+    }
+  },
+  "mobile_readings": {
+    "label": "phone emulation on the diagnostic page; camera read after each real touch gesture",
+    "url": "http://127.0.0.1:61634/?world=island-dead&review=1&joystick=1",
+    "stage_box_css": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844
+    },
+    "joystick_visible": true,
+    "has_touch_class": false,
+    "look_start_css": [
+      253.5,
+      337.6
+    ],
+    "joystick_box_css": {
+      "x": 14.390625,
+      "y": 725.609375,
+      "width": 104,
+      "height": 104
+    },
+    "two_touch_proof": {
+      "method": "passive touch + pointer listeners in the page; every animation frame stamped with the number of live contacts",
+      "max_contacts_whole_run": 2,
+      "pointerdowns_whole_run": 4,
+      "window": "together",
+      "frames_in_window": 162,
+      "frames_with_two_contacts": 156,
+      "max_contacts_in_window": 2,
+      "distinct_pointer_ids": [
+        4,
+        5
+      ],
+      "pointer_types": [
+        "touch"
+      ],
+      "pointer_targets": [
+        "joystick",
+        "stage-view"
+      ],
+      "genuine_two_touch": true
+    },
+    "poses": {
+      "start": {
+        "position": [
+          0,
+          2,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 15.034,
+        "fov": 118.133,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0.4,
+          "canStand": true
+        }
+      },
+      "joystick": {
+        "position": [
+          0,
+          2,
+          -2.32
+        ],
+        "yaw": 0,
+        "pitch": 15.034,
+        "fov": 118.133,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0.4,
+          "canStand": true
+        },
+        "note": "After holding the touch pad at [0.0, -0.85] of travel for 754 ms"
+      },
+      "drag": {
+        "position": [
+          0,
+          2,
+          -2.32
+        ],
+        "yaw": -50.4,
+        "pitch": 15.034,
+        "fov": 118.133,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0.4,
+          "canStand": true
+        },
+        "note": "After a one-finger touch drag of (-140, +0) CSS px on the stage"
+      },
+      "together": {
+        "position": [
+          -0.2274,
+          2,
+          -7.1733
+        ],
+        "yaw": -0.0,
+        "pitch": 15.034,
+        "fov": 118.133,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0.4,
+          "canStand": true
+        },
+        "note": "Pad held with one finger while a second finger drags the opposite way"
+      }
+    },
+    "effects": {
+      "joystick_moved_m": 2.32,
+      "drag_turned_deg": 50.4,
+      "together_moved_m": 4.859,
+      "together_turned_deg": 50.4
+    },
+    "status": "done"
+  },
+  "finished": "2026-12-11T07:28:11+00:00",
+  "status": "complete",
+  "browser_errors": [],
+  "failures": [],
+  "files": [
+    "compare-front.jpg",
+    "dir-back.jpg",
+    "dir-front.jpg",
+    "dir-left.jpg",
+    "dir-right.jpg",
+    "dir-up.jpg",
+    "dir-zenith.jpg",
+    "manifest.skeleton.json",
+    "mobile-emulated-compare.jpg",
+    "mobile-emulated-drag.jpg",
+    "mobile-emulated-initial.jpg",
+    "mobile-emulated-joystick.jpg",
+    "mobile-emulated-original.jpg",
+    "mobile-emulated-reset.jpg",
+    "mobile-emulated-together.jpg",
+    "mobile.mp4",
+    "out-along-the-mole-view.jpg",
+    "public-desktop-compare.jpg",
+    "public-desktop-initial.jpg",
+    "public-desktop-original.jpg",
+    "public-desktop-reset.jpg",
+    "public-desktop-walked.jpg",
+    "route-1-out-along-the-mole.jpg",
+    "route-2-up-to-the-cypress-lookout.jpg",
+    "up-to-the-cypress-lookout-view.jpg",
+    "walks.mp4"
+  ],
+  "total_output_bytes": 3606016
+}

@@ -1,0 +1,78 @@
+{
+  "scene": "oude-kerk",
+  "opening": {
+    "position": [
+      0,
+      1.6,
+      0
+    ],
+    "yaw": 0,
+    "pitch": 12,
+    "fov": 56,
+    "aspect": 0.7145454545454546
+  },
+  "geometry_count": 170,
+  "drawable_count": 261,
+  "instanced_objects": 0,
+  "materials": 72,
+  "invalid": [],
+  "walkable_0_5m_samples_within_8m": 976,
+  "sampled_ground_range": [
+    0,
+    0
+  ],
+  "start_walkable": true,
+  "anchors": [
+    {
+      "id": "shield",
+      "world": [
+        0.25024494013695653,
+        4.805242334759347,
+        -8.042980867268119
+      ],
+      "in_scene": true,
+      "parent": "hatchment"
+    },
+    {
+      "id": "dog",
+      "world": [
+        2.2912845219166025,
+        0.29074711947459186,
+        -9.706513223718037
+      ],
+      "in_scene": true,
+      "parent": "dog"
+    },
+    {
+      "id": "column",
+      "world": [
+        -0.11471655160358722,
+        2.0777778464730434,
+        -7.986015341061883
+      ],
+      "in_scene": true,
+      "parent": "pier:p1"
+    },
+    {
+      "id": "boys",
+      "world": [
+        -0.2934613652075416,
+        0.8988770803481827,
+        -6.752011377756416
+      ],
+      "in_scene": true,
+      "parent": "boy-left"
+    },
+    {
+      "id": "window",
+      "world": [
+        4.478319853963031,
+        10.83430483480997,
+        -34.94
+      ],
+      "in_scene": true,
+      "parent": "window-glass:painted"
+    }
+  ],
+  "checked_at": "2026-12-11T07:27:21.012352+00:00"
+}
