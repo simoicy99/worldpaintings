@@ -1,0 +1,46 @@
+{
+  "title": "The Horse Fair: as-built plan",
+  "bounds": [-20, -27, 20, 21],
+  "painter": [0, 0],
+  "key": "Metres. +X right, -Z ahead across the avenue. Painter standing at the origin, eye 1.60 m, 30 degree vertical field, pitch +0.46 degrees (ground horizon at v 0.515). The procession crosses 8-14 m ahead moving toward +X. Walk limit 20 m; the spectators' bank (x > 6) is closed except on the timber steps and along its 1.3 m crest; the verge fence (z 4.7, x < -2.8) and the paddock rail (x 5.2, z > 4.2) close the lane behind.",
+  "features": [
+    { "id": "white-head", "label": "Rearing white horse, head and raised forelegs (anchor white-head)", "at": [-0.45, -10.1], "radius": 0.7 },
+    { "id": "rearing", "label": "Rearing black horse with the rider in blue (anchor rearing)", "at": [-1.0, -10.7], "radius": 0.6 },
+    { "id": "lead-horse", "label": "Dappled grey lead Percheron, knotted tail, legs modelled apart (anchor lead-horse)", "at": [2.15, -8.95], "radius": 1.1 },
+    { "id": "handler", "label": "Dark horse leaving at the right with its rider; forehand modelled away in depth (anchor handler)", "at": [4.3, -9.4], "radius": 0.9 },
+    { "id": "chestnut", "label": "Chestnut with the plaid blanket", "at": [-1.8, -8.6], "radius": 0.9 },
+    { "id": "dark-bay", "label": "Dark bay with the handler in the open shirt", "at": [-3.2, -8.3], "radius": 0.9 },
+    { "id": "white-percheron", "label": "White Percheron with the rider in a white shirt", "at": [1.2, -9.5], "radius": 0.8 },
+    { "id": "bearded-handler", "label": "Bearded handler on foot under the rearing white", "at": [0.45, -10.35], "radius": 0.35 },
+    { "id": "white-pair", "label": "Two white horses walking away, forehands modelled", "at": [5.1, -14.0], "radius": 1.0 },
+    { "id": "avenue-trees", "label": "Nearest avenue plane trees (painted trunks, modelled boughs above the frame)", "at": [11.0, -25.0], "radius": 1.8 },
+    { "id": "bank-steps", "label": "Timber steps up the spectators' bank, eight treads, 1.24 m wide, rising 1.3 m from x 5.95 to 8.35", "at": [7.15, -3.0], "radius": 0.7 },
+    { "id": "bank-lookout", "label": "Bank crest walk at 1.3 m, x 8.05-9.2, z -8.6 to 8.6, behind a two-rail fence with standing onlookers", "at": [8.6, 1.4], "radius": 0.6 },
+    { "id": "bank-planes", "label": "Plane trees on the bank with flaking bark", "at": [11.2, -1.0], "radius": 0.5 },
+    { "id": "verge", "label": "Grass verge 0.42 m high on our side of the avenue, four seated onlookers and a dealer, fence at z 4.7", "at": [-7.0, 3.2], "radius": 1.5 },
+    { "id": "left-leaving", "label": "Bay with rider and a grey led away toward the open left end", "at": [-13.8, -8.8], "radius": 1.6 },
+    { "id": "right-going-on", "label": "Grey with handler and a ridden bay carrying the procession on to the right", "at": [11.6, -12.4], "radius": 1.6 },
+    { "id": "lane", "label": "Rutted carriage lane, ruts at x +/-0.75, two puddles", "at": [0.0, 10.0], "radius": 0.9 },
+    { "id": "tie-rail", "label": "Paddock and tie rail along the lane, two tethered horses heads to the rail", "at": [4.2, 8.0], "radius": 1.4 },
+    { "id": "led-away", "label": "Dealer leading a grey away up the lane, ridden bay beyond", "at": [0.4, 14.6], "radius": 1.4 },
+    { "id": "hay-cart", "label": "Two-wheeled hay cart and fallen hay beyond the verge fence", "at": [-5.6, 8.2], "radius": 1.6 }
+  ],
+  "routes": [
+    {
+      "id": "route-1",
+      "purpose": "Walk straight into the procession through the gap between the chestnut and the white Percheron, which slide past on either side, and stop under the rearing white horse to look up at its head, flying mane and raised forelegs with the black horse rearing behind.",
+      "waypoints": [[-0.1, -3.0], [-0.25, -6.0], [-0.25, -7.9]],
+      "lookAt": [-0.25, 2.05, -9.9],
+      "target": "white-head"
+    },
+    {
+      "id": "route-2",
+      "purpose": "Cross the avenue edge to the right, climb the timber steps onto the spectators' bank and walk along its crest behind the rail to look back down over the whole procession from 1.3 m higher, the dark horse and the white pair now seen going away in depth.",
+      "waypoints": [[2.8, -1.6], [5.6, -3.0], [8.5, -3.0], [8.6, -0.8], [8.6, 1.4]],
+      "lookAt": [0.5, 1.4, -10.0],
+      "target": "bank-lookout"
+    }
+  ],
+  "sky_mode": "outdoor",
+  "map_note": "Route 1 is 7.9 m on level dust and passes 0.45 m clear of the chestnut (its walk block ends at x -0.7) and 0.42 m clear of the white Percheron (its block starts at x 0.17). Route 2 is 13.7 m; the steps corridor is 1.0 m wide at z -3.0 and the crest strip ends at the rail. Both were walked from reset with the W key in a headless browser to within 0.15 m of each waypoint and sampled every 5 cm against the built blocks. The dome of the Salpetriere (anchor dome) stands beyond the plan at (-56, -125), its drum on the ground. Avenue trunks a and c stand at (9.6, -26) and (12.4, -24), outside the walk."
+}
