@@ -1,0 +1,223 @@
+{
+  "worlds": [
+    {
+      "id": "harvesters",
+      "revision": "0c4f988d61daae5f04f4a6bc422a9c4700bd44ae",
+      "status": "passed",
+      "sky_mode": "outdoor",
+      "issues": [],
+      "plan": {
+        "left": "Turn into the standing wheat and the strip just cut. Shocks cast short shadows. Distant hills descend toward water.",
+        "right": "Stand in the shade looking along the pear roots, ochre sheaves and a pale diagonal track leading past the orchard.",
+        "back": "Look uphill across cut stubble to a low hedgerow, baskets and a narrow farm lane. Keep the broad noon daylight.",
+        "front": "High summer in a yellow field with a dark pear tree and a meal in its shade. Sloping stubble meets the deeper green Flemish countryside.",
+        "up": "Close the view overhead as recorded for sky_mode 'outdoor' in the capture plan."
+      },
+      "hero_features": [
+        {
+          "feature": "Pear tree",
+          "source_basis": "One tree rises above the group and divides the sky and the standing wheat.",
+          "implementation": "The trunk and close canopy pass in front of the distant fields as the viewer walks down towards the meal.",
+          "passed": true
+        },
+        {
+          "feature": "Noontime meal",
+          "source_basis": "A sleeper stretches across the stubble beside the people cutting bread and eating.",
+          "implementation": "The downhill route ends close enough for the sleeper, diners, bowls and the foot of the tree to fill the screen.",
+          "passed": true
+        },
+        {
+          "feature": "Mown and uncut fields",
+          "source_basis": "Working figures mark the edge where standing yellow wheat gives way to the short stubble.",
+          "implementation": "Reapers, cut stems and tied stooks occupy either side of a walkable path leading back to the gate.",
+          "passed": true
+        }
+      ],
+      "captures": [
+        {
+          "view": "front",
+          "file": "capture/dir-front.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -8.212,
+          "viewport": [
+            1100,
+            807
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "A tall, dark pear tree divides the hot yellow field. The people eating and sleeping beneath it occupy the lower right, while a path of reapers draws the eye to the distant blue-green valley."
+        },
+        {
+          "view": "left",
+          "file": "capture/dir-left.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 90,
+          "pitch": -8.212,
+          "viewport": [
+            1100,
+            807
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The close bank of standing wheat rises behind the backs of the reapers. Pale cut stalks overlap along the foreground strip of stubble."
+        },
+        {
+          "view": "right",
+          "file": "capture/dir-right.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": -90,
+          "pitch": -8.212,
+          "viewport": [
+            1100,
+            807
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "A bound stook stands at arm’s length in the harvested field. A line of trees and a path separate it from the more distant slope."
+        },
+        {
+          "view": "back",
+          "file": "capture/dir-back.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 180,
+          "pitch": -8.212,
+          "viewport": [
+            1100,
+            807
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "A basket sits beside the footpath leading to a timber gate. Low steps, tree trunks and a red-roofed farm building stand beyond the cut straw."
+        },
+        {
+          "view": "up",
+          "file": "capture/dir-up.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 62,
+          "viewport": [
+            1100,
+            807
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The fine dark tips of the tree break into a broad warm, hazy sky."
+        },
+        {
+          "view": "zenith",
+          "file": "capture/dir-zenith.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 84,
+          "viewport": [
+            1100,
+            807
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Overhead the sky has a muted, mottled buff colour that gets lighter across the frame."
+        }
+      ],
+      "routes": [
+        {
+          "purpose": "Walk straight down the stubble slope toward the pear tree, along the painter's own line of sight, and stop 3.7 m from the meal. From there the sleeper, the bread cutter, the straw-hat woman and the boy fill the view at twice the painter's scale, the trunk rising behind them and the stook beside it, the mower and the jug-bearer at the wheat on the left.",
+          "input": "Real input from harvesters.json: R reset, then walk to (0.1, -1.8) by W holds and stage-drag turns; walk to (0.35, -3.6) by W holds and stage-drag turns; face (1, -1.7, -7.4) by mouse drag; stop 500 ms; snapshot route-1-view; stop 300 ms",
+          "start": [
+            0,
+            1.6,
+            0
+          ],
+          "end": [
+            0.3398,
+            0.2095,
+            -3.527
+          ],
+          "file": "capture/route-1.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "Walking downhill brings the sleeper’s outstretched legs and the diners into the foreground. The tree and the stook separate them from the people still cutting."
+        },
+        {
+          "purpose": "Turn round and climb the footpath behind the painter past the reapers' baskets and jug, up the log steps on the hedge bank into the gateway. Look back from 1.8 m above the painter's ground over the whole field: the stubble with its stooks, the pear tree and the meal under it, the standing wheat with its lane, and the valley beyond.",
+          "input": "Real input from harvesters.json: R reset, then walk to (0.6, 2.6) by W holds and stage-drag turns; walk to (1.4, 6.2) by W holds and stage-drag turns; walk to (2.1, 9.4) by W holds and stage-drag turns; walk to (2.4, 11.75) by W holds and stage-drag turns; face (1.6, -1, -8.8) by mouse drag; stop 500 ms; snapshot route-2-view; stop 300 ms",
+          "start": [
+            0,
+            1.6,
+            0
+          ],
+          "end": [
+            2.4241,
+            3.4118,
+            11.9385
+          ],
+          "file": "capture/route-2.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "After climbing the path and turning round, I could look downhill over the basket, scattered stooks and seated workers under the pear tree to the distant landscape."
+        }
+      ],
+      "checks": {
+        "composition": {
+          "passed": true,
+          "note": "A tall, dark pear tree divides the hot yellow field. The people eating and sleeping beneath it occupy the lower right, while a path of reapers draws the eye to the distant blue-green valley. Measured landmarks project within 0.00007 of the museum image (worst: sheaf)."
+        },
+        "sky": {
+          "passed": true,
+          "note": "The fine dark tips of the tree break into a broad warm, hazy sky. Overhead the sky has a muted, mottled buff colour that gets lighter across the frame."
+        },
+        "surroundings": {
+          "passed": true,
+          "note": "The close bank of standing wheat rises behind the backs of the reapers. Pale cut stalks overlap along the foreground strip of stubble. A bound stook stands at arm’s length in the harvested field. A line of trees and a path separate it from the more distant slope. A basket sits beside the footpath leading to a timber gate. Low steps, tree trunks and a red-roofed farm building stand beyond the cut straw."
+        },
+        "hero_detail": {
+          "passed": true,
+          "note": "Pear tree: One tree rises above the group and divides the sky and the standing wheat. The trunk and close canopy pass in front of the distant fields as the viewer walks down towards the meal. Noontime meal: A sleeper stretches across the stubble beside the people cutting bread and eating. The downhill route ends close enough for the sleeper, diners, bowls and the foot of the tree to fill the screen. Mown and uncut fields: Working figures mark the edge where standing yellow wheat gives way to the short stubble. Reapers, cut stems and tied stooks occupy either side of a walkable path leading back to the gate."
+        },
+        "runtime": {
+          "passed": true,
+          "note": "Finite geometry: 141 geometries (219 drawable, 135 materials), no invalid or non-finite transforms, 790 standable samples within 8 m, start standable. route-1 ended 0.07 m from its target after 3.54 m (path 3.56 m), route-2 ended 0.19 m from its target after 12.18 m (path 12.91 m). Frame rate on the walks: 50 fps; 57 fps; long frames [1, 1]. No browser errors and no capture failures; 69 of 71 frames in the together window held two touch contacts (pointer ids [4, 5], touch)."
+        },
+        "mobile": {
+          "passed": true,
+          "note": "On a portrait screen the tree and diners remain legible. The thumb stick moves down the field, while dragging turns far enough to reveal the orchard edge. Reset returns to the original arrangement. The recorded touches changed the view (mean grey difference from the initial shot: joystick 23.91, drag 26.42, together 34.46, reset 0.08), and 69 of 71 frames in the together window held two touch contacts (pointer ids [4, 5], touch).",
+          "file": "capture/mobile-emulated-initial.jpg",
+          "viewport": [
+            390,
+            844
+          ]
+        },
+        "lighting": {
+          "passed": true,
+          "note": "The uncut wheat stays golden in the light beyond the trunk. On the near walk the sleeper’s pale shirt catches light while the clothing and soil of the meal group deepen in shade.",
+          "file": "capture/dir-front.jpg",
+          "moved_file": "capture/route-1.jpg"
+        }
+      }
+    }
+  ]
+}

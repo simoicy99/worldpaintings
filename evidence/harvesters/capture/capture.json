@@ -1,0 +1,3701 @@
+{
+  "tool": "tools/capture/capture.py",
+  "warning": "Raw capture record. Nothing here is a visual judgment; inspect every image and video.",
+  "started": "2026-12-11T08:43:16+00:00",
+  "world": "harvesters",
+  "sky_mode": "outdoor",
+  "plan_file": "tools/capture/harvesters.json",
+  "plan_sha256": "2f556c7d5a73cca593e9ab51a0dab6eb7d84e9d4c48ed12776c0f00dac7efd14",
+  "painting": {
+    "original": "public/art/harvesters/original.jpg",
+    "size": [
+      1680,
+      1233
+    ],
+    "aspect": 1.36253,
+    "orientation": "landscape",
+    "source_json": "references/harvesters/source.json",
+    "mismatches": [],
+    "caption": "Pieter Bruegel the Elder, The Harvesters (1565). The Metropolitan Museum of Art, 19.164."
+  },
+  "viewport": {
+    "size_spec": "long:1100",
+    "css": [
+      1100,
+      807
+    ],
+    "aspect": 1.36307,
+    "aspect_error_vs_painting": 0.0004
+  },
+  "served": {
+    "dist": "dist",
+    "url": "http://127.0.0.1:64721/",
+    "mode": "local-dist",
+    "index_sha256": "d12bf05d8ae44d6d8161c6f554f1c5fe21c1ba726142c77793ad4a8e945f8762",
+    "note": "Local uncompressed static server (no gzip/brotli); GitHub Pages compresses text."
+  },
+  "urls": {
+    "public": "http://127.0.0.1:64721/?world=harvesters",
+    "diagnostic": "http://127.0.0.1:64721/?world=harvesters&review=1"
+  },
+  "git": {
+    "head": "0c4f988d61daae5f04f4a6bc422a9c4700bd44ae",
+    "dirty_paths": 0,
+    "describe": "0c4f988"
+  },
+  "environment": {
+    "browser": "chrome",
+    "browser_version": "159.0.8154.58",
+    "headless": true,
+    "playwright": "1.65.3",
+    "python": "3.12.14",
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "chrome_flags": [
+      "--disable-background-timer-throttling",
+      "--disable-backgrounding-occluded-windows",
+      "--disable-renderer-backgrounding"
+    ],
+    "gpu": {
+      "vendor": "Google Inc. (Apple)",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+  },
+  "cold_load": {
+    "context": "fresh browser context (empty cache), desktop diagnostic page at the painting aspect",
+    "ready_seconds_wall": 3.95,
+    "viewer_load_ms": 3755,
+    "resource_timing_same_origin": {
+      "count": 22,
+      "transfer_bytes": 2827680,
+      "navigation": {
+        "transferSize": 15800,
+        "encodedBodySize": 15500,
+        "domContentLoadedMs": 76,
+        "loadMs": 136
+      },
+      "resources": [
+        {
+          "name": "http://127.0.0.1:64721/fonts/baskervville-latin-400.woff2",
+          "type": "link",
+          "transferSize": 19052,
+          "encodedBodySize": 18752,
+          "decodedBodySize": 18752,
+          "durationMs": 9
+        },
+        {
+          "name": "http://127.0.0.1:64721/assets/index-CF-MxAAx.css",
+          "type": "link",
+          "transferSize": 30143,
+          "encodedBodySize": 29843,
+          "decodedBodySize": 29843,
+          "durationMs": 9
+        },
+        {
+          "name": "http://127.0.0.1:64721/assets/index-CD7639RV.js",
+          "type": "script",
+          "transferSize": 68448,
+          "encodedBodySize": 68148,
+          "decodedBodySize": 68148,
+          "durationMs": 12
+        },
+        {
+          "name": "http://127.0.0.1:64721/fonts/instrument-sans-latin-400.woff2",
+          "type": "css",
+          "transferSize": 17552,
+          "encodedBodySize": 17252,
+          "decodedBodySize": 17252,
+          "durationMs": 17
+        },
+        {
+          "name": "http://127.0.0.1:64721/fonts/baskervville-italic-latin-400.woff2",
+          "type": "css",
+          "transferSize": 20188,
+          "encodedBodySize": 19888,
+          "decodedBodySize": 19888,
+          "durationMs": 20
+        },
+        {
+          "name": "http://127.0.0.1:64721/fonts/instrument-sans-latin-500.woff2",
+          "type": "css",
+          "transferSize": 17972,
+          "encodedBodySize": 17672,
+          "decodedBodySize": 17672,
+          "durationMs": 23
+        },
+        {
+          "name": "http://127.0.0.1:64721/fonts/instrument-sans-latin-600.woff2",
+          "type": "css",
+          "transferSize": 18088,
+          "encodedBodySize": 17788,
+          "decodedBodySize": 17788,
+          "durationMs": 22
+        },
+        {
+          "name": "http://127.0.0.1:64721/assets/viewer-mDkGrySB.js",
+          "type": "script",
+          "transferSize": 373155,
+          "encodedBodySize": 372855,
+          "decodedBodySize": 372855,
+          "durationMs": 14
+        },
+        {
+          "name": "http://127.0.0.1:64721/assets/three.core-XGGSrQM6.js",
+          "type": "script",
+          "transferSize": 248712,
+          "encodedBodySize": 248412,
+          "decodedBodySize": 248412,
+          "durationMs": 12
+        },
+        {
+          "name": "http://127.0.0.1:64721/art/paris/thumb.webp",
+          "type": "img",
+          "transferSize": 58860,
+          "encodedBodySize": 58560,
+          "decodedBodySize": 58560,
+          "durationMs": 28
+        },
+        {
+          "name": "http://127.0.0.1:64721/art/bedroom/thumb.webp",
+          "type": "img",
+          "transferSize": 97490,
+          "encodedBodySize": 97190,
+          "decodedBodySize": 97190,
+          "durationMs": 29
+        },
+        {
+          "name": "http://127.0.0.1:64721/art/vermeer/thumb.webp",
+          "type": "img",
+          "transferSize": 61006,
+          "encodedBodySize": 60706,
+          "decodedBodySize": 60706,
+          "durationMs": 30
+        },
+        {
+          "name": "http://127.0.0.1:64721/art/harvesters/original.jpg",
+          "type": "img",
+          "transferSize": 1021669,
+          "encodedBodySize": 1021369,
+          "decodedBodySize": 1021369,
+          "durationMs": 37
+        },
+        {
+          "name": "http://127.0.0.1:64721/art/harvesters/thumb.webp",
+          "type": "img",
+          "transferSize": 87068,
+          "encodedBodySize": 86768,
+          "decodedBodySize": 86768,
+          "durationMs": 41
+        },
+        {
+          "name": "http://127.0.0.1:64721/assets/review-CEorfTRw.js",
+          "type": "script",
+          "transferSize": 813,
+          "encodedBodySize": 513,
+          "decodedBodySize": 513,
+          "durationMs": 28
+        },
+        {
+          "name": "http://127.0.0.1:64721/assets/harvesters-C38LSiVU.js",
+          "type": "script",
+          "transferSize": 65941,
+          "encodedBodySize": 65641,
+          "decodedBodySize": 65641,
+          "durationMs": 11
+        },
+        {
+          "name": "http://127.0.0.1:64721/assets/atelier-BHXr27Ex.js",
+          "type": "script",
+          "transferSize": 93154,
+          "encodedBodySize": 92854,
+          "decodedBodySize": 92854,
+          "durationMs": 12
+        },
+        {
+          "name": "http://127.0.0.1:64721/art/harvesters/right.webp",
+          "type": "img",
+          "transferSize": 175486,
+          "encodedBodySize": 175186,
+          "decodedBodySize": 175186,
+          "durationMs": 14
+        },
+        {
+          "name": "http://127.0.0.1:64721/art/harvesters/left.webp",
+          "type": "img",
+          "transferSize": 157454,
+          "encodedBodySize": 157154,
+          "decodedBodySize": 157154,
+          "durationMs": 14
+        },
+        {
+          "name": "http://127.0.0.1:64721/art/harvesters/back.webp",
+          "type": "img",
+          "transferSize": 178980,
+          "encodedBodySize": 178680,
+          "decodedBodySize": 178680,
+          "durationMs": 17
+        },
+        {
+          "name": "http://127.0.0.1:64721/favicon.svg",
+          "type": "other",
+          "transferSize": 649,
+          "encodedBodySize": 349,
+          "decodedBodySize": 349,
+          "durationMs": 12
+        }
+      ]
+    },
+    "cross_origin_requests": [],
+    "server_bytes_total": 2821080,
+    "server_requests": [
+      {
+        "path": "/?world=harvesters&review=1",
+        "status": 200,
+        "bytes": 15500
+      },
+      {
+        "path": "/fonts/baskervville-latin-400.woff2",
+        "status": 200,
+        "bytes": 18752
+      },
+      {
+        "path": "/assets/index-CF-MxAAx.css",
+        "status": 200,
+        "bytes": 29843
+      },
+      {
+        "path": "/assets/index-CD7639RV.js",
+        "status": 200,
+        "bytes": 68148
+      },
+      {
+        "path": "/fonts/instrument-sans-latin-400.woff2",
+        "status": 200,
+        "bytes": 17252
+      },
+      {
+        "path": "/fonts/baskervville-italic-latin-400.woff2",
+        "status": 200,
+        "bytes": 19888
+      },
+      {
+        "path": "/fonts/instrument-sans-latin-600.woff2",
+        "status": 200,
+        "bytes": 17788
+      },
+      {
+        "path": "/fonts/instrument-sans-latin-500.woff2",
+        "status": 200,
+        "bytes": 17672
+      },
+      {
+        "path": "/assets/three.core-XGGSrQM6.js",
+        "status": 200,
+        "bytes": 248412
+      },
+      {
+        "path": "/assets/viewer-mDkGrySB.js",
+        "status": 200,
+        "bytes": 372855
+      },
+      {
+        "path": "/art/paris/thumb.webp",
+        "status": 200,
+        "bytes": 58560
+      },
+      {
+        "path": "/assets/review-CEorfTRw.js",
+        "status": 200,
+        "bytes": 513
+      },
+      {
+        "path": "/art/bedroom/thumb.webp",
+        "status": 200,
+        "bytes": 97190
+      },
+      {
+        "path": "/art/vermeer/thumb.webp",
+        "status": 200,
+        "bytes": 60706
+      },
+      {
+        "path": "/art/harvesters/original.jpg",
+        "status": 200,
+        "bytes": 1021369
+      },
+      {
+        "path": "/art/harvesters/thumb.webp",
+        "status": 200,
+        "bytes": 86768
+      },
+      {
+        "path": "/assets/harvesters-C38LSiVU.js",
+        "status": 200,
+        "bytes": 65641
+      },
+      {
+        "path": "/assets/atelier-BHXr27Ex.js",
+        "status": 200,
+        "bytes": 92854
+      },
+      {
+        "path": "/favicon.svg",
+        "status": 200,
+        "bytes": 349
+      },
+      {
+        "path": "/art/harvesters/left.webp",
+        "status": 200,
+        "bytes": 157154
+      },
+      {
+        "path": "/art/harvesters/right.webp",
+        "status": 200,
+        "bytes": 175186
+      },
+      {
+        "path": "/art/harvesters/back.webp",
+        "status": 200,
+        "bytes": 178680
+      }
+    ]
+  },
+  "identity": {
+    "checked": true,
+    "anchor_ids": [
+      "church",
+      "mower",
+      "sheaf",
+      "sleeper",
+      "trunk"
+    ],
+    "landmark_names": [
+      "church",
+      "mower",
+      "sheaf",
+      "sleeper",
+      "trunk"
+    ],
+    "shared": [
+      "church",
+      "mower",
+      "sheaf",
+      "sleeper",
+      "trunk"
+    ],
+    "start_aspect": 1.362530413625304,
+    "start_aspect_vs_painting": 0.0
+  },
+  "page_overlays_diagnostic": [
+    {
+      "selector": ".hud",
+      "present": true,
+      "shown": true,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        1100,
+        807
+      ]
+    },
+    {
+      "selector": "#stage-status",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#stage-poster",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": ".stage-poster",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#source",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#joystick",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#controls-help",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#open-compare",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "[data-reset]",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "dialog[open]",
+      "present": false
+    }
+  ],
+  "clean_capture": {
+    "method": "WebGL canvas read in the same task as an in-place re-render (setLook with the pose just read, which rounds yaw/pitch to 0.001 degree); no screenshot of the page",
+    "why": "page overlays (HUD, pad, caption, original thumbnail) cannot appear in these images",
+    "viewport_css": [
+      1100,
+      807
+    ],
+    "device_pixel_ratio": 1
+  },
+  "start_reading": {
+    "status": "ready",
+    "error": null,
+    "position": [
+      0,
+      1.6,
+      0
+    ],
+    "yaw": 0,
+    "pitch": -8.212,
+    "fov": 46,
+    "eyeHeight": 1.6,
+    "ground": {
+      "y": 0,
+      "canStand": true
+    },
+    "jump": {
+      "grounded": true,
+      "offset": 0,
+      "velocity": 0,
+      "apex": 0.6,
+      "jumps": 0,
+      "headroom": null
+    },
+    "start": {
+      "position": [
+        0,
+        1.6,
+        0
+      ],
+      "yaw": 0,
+      "pitch": -8.212305391588384,
+      "fov": 46,
+      "aspect": 1.362530413625304
+    },
+    "canvas": {
+      "cssWidth": 1100,
+      "cssHeight": 807,
+      "pixelWidth": 1100,
+      "pixelHeight": 807,
+      "pixelRatio": 1,
+      "aspect": 1.3631
+    },
+    "landmarks": [
+      {
+        "name": "trunk",
+        "world": [
+          1.3266,
+          -0.2221,
+          -8.021
+        ],
+        "uv": [
+          0.6398,
+          0.5945
+        ],
+        "frameUv": [
+          0.6399,
+          0.5945
+        ],
+        "inFront": true,
+        "onCanvas": true
+      },
+      {
+        "name": "sleeper",
+        "world": [
+          0.824,
+          -1.8823,
+          -7.2484
+        ],
+        "uv": [
+          0.5928,
+          0.8702
+        ],
+        "frameUv": [
+          0.5929,
+          0.8702
+        ],
+        "inFront": true,
+        "onCanvas": true
+      },
+      {
+        "name": "sheaf",
+        "world": [
+          4.8446,
+          -1.3464,
+          -10.6309
+        ],
+        "uv": [
+          0.8826,
+          0.6504
+        ],
+        "frameUv": [
+          0.8827,
+          0.6504
+        ],
+        "inFront": true,
+        "onCanvas": true
+      },
+      {
+        "name": "mower",
+        "world": [
+          -3.7327,
+          -2.1345,
+          -11.0905
+        ],
+        "uv": [
+          0.2198,
+          0.7161
+        ],
+        "frameUv": [
+          0.2196,
+          0.7161
+        ],
+        "inFront": true,
+        "onCanvas": true
+      },
+      {
+        "name": "church",
+        "world": [
+          -21.3567,
+          -4.1131,
+          -221.44
+        ],
+        "uv": [
+          0.4161,
+          0.3609
+        ],
+        "frameUv": [
+          0.4161,
+          0.3609
+        ],
+        "inFront": true,
+        "onCanvas": true
+      }
+    ],
+    "renderer": {
+      "drawCalls": 249,
+      "trianglesDrawn": 1553372,
+      "geometries": 128,
+      "textures": 11,
+      "programs": 20
+    },
+    "scene": {
+      "objects": 308,
+      "meshes": 219,
+      "instancedMeshes": 25,
+      "triangles": 1418628,
+      "materials": 135,
+      "textures": 6,
+      "lights": {
+        "HemisphereLight": 1,
+        "DirectionalLight": 1
+      },
+      "shadowCastingLights": 1,
+      "shadowCastingMeshes": 195,
+      "fog": {
+        "type": "Fog",
+        "color": "#dbd3bf",
+        "near": 55,
+        "far": 924.0000000000001
+      },
+      "background": "#dbd3bf",
+      "bounds": {
+        "min": [
+          -420,
+          -263.4,
+          -420
+        ],
+        "max": [
+          420,
+          325.23,
+          420
+        ]
+      }
+    },
+    "frames": {
+      "frames": 52,
+      "sampleSize": 51,
+      "fps": 60,
+      "intervalMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.8,
+        "max": 16.8
+      },
+      "renderCpuMs": {
+        "mean": 2.05,
+        "p50": 1.7,
+        "p95": 3.3,
+        "max": 15.6
+      },
+      "longFrames": 0
+    },
+    "loadMs": 3755
+  },
+  "directions": {
+    "front": {
+      "file": "dir-front.jpg",
+      "pixels": [
+        1100,
+        807
+      ],
+      "bytes": 246155,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": 0.0004,
+      "requested": {
+        "yaw": 0,
+        "pitch": -8.212305391588384
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": -8.212,
+        "fov": 46,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        1100,
+        807
+      ],
+      "renderer": {
+        "drawCalls": 249,
+        "trianglesDrawn": 1553372,
+        "geometries": 128,
+        "textures": 11,
+        "programs": 20
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": -8.212,
+        "fov": 46,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -8.212305391588384,
+          "fov": 46,
+          "aspect": 1.362530413625304
+        },
+        "canvas": {
+          "cssWidth": 1100,
+          "cssHeight": 807,
+          "pixelWidth": 1100,
+          "pixelHeight": 807,
+          "pixelRatio": 1,
+          "aspect": 1.3631
+        },
+        "landmarks": [
+          {
+            "name": "trunk",
+            "world": [
+              1.3266,
+              -0.2221,
+              -8.021
+            ],
+            "uv": [
+              0.6398,
+              0.5945
+            ],
+            "frameUv": [
+              0.6399,
+              0.5945
+            ],
+            "inFront": true,
+            "onCanvas": true
+          },
+          {
+            "name": "sleeper",
+            "world": [
+              0.824,
+              -1.8823,
+              -7.2484
+            ],
+            "uv": [
+              0.5928,
+              0.8702
+            ],
+            "frameUv": [
+              0.5929,
+              0.8702
+            ],
+            "inFront": true,
+            "onCanvas": true
+          },
+          {
+            "name": "sheaf",
+            "world": [
+              4.8446,
+              -1.3464,
+              -10.6309
+            ],
+            "uv": [
+              0.8826,
+              0.6505
+            ],
+            "frameUv": [
+              0.8827,
+              0.6505
+            ],
+            "inFront": true,
+            "onCanvas": true
+          },
+          {
+            "name": "mower",
+            "world": [
+              -3.7327,
+              -2.1345,
+              -11.0905
+            ],
+            "uv": [
+              0.2198,
+              0.7161
+            ],
+            "frameUv": [
+              0.2196,
+              0.7161
+            ],
+            "inFront": true,
+            "onCanvas": true
+          },
+          {
+            "name": "church",
+            "world": [
+              -21.3567,
+              -4.1131,
+              -221.44
+            ],
+            "uv": [
+              0.4161,
+              0.3609
+            ],
+            "frameUv": [
+              0.4161,
+              0.3609
+            ],
+            "inFront": true,
+            "onCanvas": true
+          }
+        ],
+        "renderer": {
+          "drawCalls": 249,
+          "trianglesDrawn": 1553372,
+          "geometries": 128,
+          "textures": 11,
+          "programs": 20
+        },
+        "scene": {
+          "objects": 308,
+          "meshes": 219,
+          "instancedMeshes": 25,
+          "triangles": 1418628,
+          "materials": 135,
+          "textures": 6,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 195,
+          "fog": {
+            "type": "Fog",
+            "color": "#dbd3bf",
+            "near": 55,
+            "far": 924.0000000000001
+          },
+          "background": "#dbd3bf",
+          "bounds": {
+            "min": [
+              -420,
+              -263.4,
+              -420
+            ],
+            "max": [
+              420,
+              325.23,
+              420
+            ]
+          }
+        },
+        "frames": {
+          "frames": 71,
+          "sampleSize": 70,
+          "fps": 60,
+          "intervalMs": {
+            "mean": 16.67,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 16.8
+          },
+          "renderCpuMs": {
+            "mean": 1.95,
+            "p50": 1.7,
+            "p95": 2.4,
+            "max": 15.6
+          },
+          "longFrames": 0
+        },
+        "loadMs": 3755
+      }
+    },
+    "left": {
+      "file": "dir-left.jpg",
+      "pixels": [
+        1100,
+        807
+      ],
+      "bytes": 145427,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": 0.0004,
+      "requested": {
+        "yaw": 90,
+        "pitch": -8.212305391588384
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 90,
+        "pitch": -8.212,
+        "fov": 46,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        1100,
+        807
+      ],
+      "renderer": {
+        "drawCalls": 232,
+        "trianglesDrawn": 1520984,
+        "geometries": 128,
+        "textures": 11,
+        "programs": 20
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 90,
+        "pitch": -8.212,
+        "fov": 46,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -8.212305391588384,
+          "fov": 46,
+          "aspect": 1.362530413625304
+        },
+        "canvas": {
+          "cssWidth": 1100,
+          "cssHeight": 807,
+          "pixelWidth": 1100,
+          "pixelHeight": 807,
+          "pixelRatio": 1,
+          "aspect": 1.3631
+        },
+        "landmarks": [
+          {
+            "name": "trunk",
+            "world": [
+              1.3266,
+              -0.2221,
+              -8.021
+            ],
+            "uv": [
+              -6.0841,
+              -1.7298
+            ],
+            "frameUv": [
+              -6.0867,
+              -1.7298
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "sleeper",
+            "world": [
+              0.824,
+              -1.8823,
+              -7.2484
+            ],
+            "uv": [
+              -19.1889,
+              -12.6969
+            ],
+            "frameUv": [
+              -19.1967,
+              -12.6969
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "sheaf",
+            "world": [
+              4.8446,
+              -1.3464,
+              -10.6309
+            ],
+            "uv": [
+              -1.6003,
+              -0.4717
+            ],
+            "frameUv": [
+              -1.6012,
+              -0.4717
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "mower",
+            "world": [
+              -3.7327,
+              -2.1345,
+              -11.0905
+            ],
+            "uv": [
+              2.7669,
+              1.3813
+            ],
+            "frameUv": [
+              2.7678,
+              1.3813
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "church",
+            "world": [
+              -21.3567,
+              -4.1131,
+              -221.44
+            ],
+            "uv": [
+              9.2166,
+              0.6397
+            ],
+            "frameUv": [
+              9.2201,
+              0.6397
+            ],
+            "inFront": true,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 232,
+          "trianglesDrawn": 1520984,
+          "geometries": 128,
+          "textures": 11,
+          "programs": 20
+        },
+        "scene": {
+          "objects": 308,
+          "meshes": 219,
+          "instancedMeshes": 25,
+          "triangles": 1418628,
+          "materials": 135,
+          "textures": 6,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 195,
+          "fog": {
+            "type": "Fog",
+            "color": "#dbd3bf",
+            "near": 55,
+            "far": 924.0000000000001
+          },
+          "background": "#dbd3bf",
+          "bounds": {
+            "min": [
+              -420,
+              -263.4,
+              -420
+            ],
+            "max": [
+              420,
+              325.23,
+              420
+            ]
+          }
+        },
+        "frames": {
+          "frames": 99,
+          "sampleSize": 98,
+          "fps": 56.5,
+          "intervalMs": {
+            "mean": 17.69,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 116.7
+          },
+          "renderCpuMs": {
+            "mean": 1.86,
+            "p50": 1.7,
+            "p95": 2.3,
+            "max": 15.6
+          },
+          "longFrames": 1
+        },
+        "loadMs": 3755
+      }
+    },
+    "right": {
+      "file": "dir-right.jpg",
+      "pixels": [
+        1100,
+        807
+      ],
+      "bytes": 254995,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": 0.0004,
+      "requested": {
+        "yaw": -90,
+        "pitch": -8.212305391588384
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": -90,
+        "pitch": -8.212,
+        "fov": 46,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        1100,
+        807
+      ],
+      "renderer": {
+        "drawCalls": 241,
+        "trianglesDrawn": 1822430,
+        "geometries": 129,
+        "textures": 11,
+        "programs": 20
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": -90,
+        "pitch": -8.212,
+        "fov": 46,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -8.212305391588384,
+          "fov": 46,
+          "aspect": 1.362530413625304
+        },
+        "canvas": {
+          "cssWidth": 1100,
+          "cssHeight": 807,
+          "pixelWidth": 1100,
+          "pixelHeight": 807,
+          "pixelRatio": 1,
+          "aspect": 1.3631
+        },
+        "landmarks": [
+          {
+            "name": "trunk",
+            "world": [
+              1.3266,
+              -0.2221,
+              -8.021
+            ],
+            "uv": [
+              -3.9058,
+              1.7083
+            ],
+            "frameUv": [
+              -3.9075,
+              1.7083
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "sleeper",
+            "world": [
+              0.824,
+              -1.8823,
+              -7.2484
+            ],
+            "uv": [
+              -4.2708,
+              3.4866
+            ],
+            "frameUv": [
+              -4.2727,
+              3.4866
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "sheaf",
+            "world": [
+              4.8446,
+              -1.3464,
+              -10.6309
+            ],
+            "uv": [
+              -1.2614,
+              1.0023
+            ],
+            "frameUv": [
+              -1.2621,
+              1.0023
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "mower",
+            "world": [
+              -3.7327,
+              -2.1345,
+              -11.0905
+            ],
+            "uv": [
+              3.532,
+              -1.076
+            ],
+            "frameUv": [
+              3.5332,
+              -1.076
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "church",
+            "world": [
+              -21.3567,
+              -4.1131,
+              -221.44
+            ],
+            "uv": [
+              9.9166,
+              -0.0046
+            ],
+            "frameUv": [
+              9.9204,
+              -0.0046
+            ],
+            "inFront": false,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 241,
+          "trianglesDrawn": 1822430,
+          "geometries": 129,
+          "textures": 11,
+          "programs": 20
+        },
+        "scene": {
+          "objects": 308,
+          "meshes": 219,
+          "instancedMeshes": 25,
+          "triangles": 1418628,
+          "materials": 135,
+          "textures": 6,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 195,
+          "fog": {
+            "type": "Fog",
+            "color": "#dbd3bf",
+            "near": 55,
+            "far": 924.0000000000001
+          },
+          "background": "#dbd3bf",
+          "bounds": {
+            "min": [
+              -420,
+              -263.4,
+              -420
+            ],
+            "max": [
+              420,
+              325.23,
+              420
+            ]
+          }
+        },
+        "frames": {
+          "frames": 123,
+          "sampleSize": 122,
+          "fps": 55.5,
+          "intervalMs": {
+            "mean": 18.03,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 116.7
+          },
+          "renderCpuMs": {
+            "mean": 1.81,
+            "p50": 1.6,
+            "p95": 2.2,
+            "max": 15.6
+          },
+          "longFrames": 2
+        },
+        "loadMs": 3755
+      }
+    },
+    "back": {
+      "file": "dir-back.jpg",
+      "pixels": [
+        1100,
+        807
+      ],
+      "bytes": 253071,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": 0.0004,
+      "requested": {
+        "yaw": 180,
+        "pitch": -8.212305391588384
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 180,
+        "pitch": -8.212,
+        "fov": 46,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        1100,
+        807
+      ],
+      "renderer": {
+        "drawCalls": 293,
+        "trianglesDrawn": 1764220,
+        "geometries": 129,
+        "textures": 11,
+        "programs": 20
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 180,
+        "pitch": -8.212,
+        "fov": 46,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -8.212305391588384,
+          "fov": 46,
+          "aspect": 1.362530413625304
+        },
+        "canvas": {
+          "cssWidth": 1100,
+          "cssHeight": 807,
+          "pixelWidth": 1100,
+          "pixelHeight": 807,
+          "pixelRatio": 1,
+          "aspect": 1.3631
+        },
+        "landmarks": [
+          {
+            "name": "trunk",
+            "world": [
+              1.3266,
+              -0.2221,
+              -8.021
+            ],
+            "uv": [
+              0.6493,
+              0.0476
+            ],
+            "frameUv": [
+              0.6494,
+              0.0476
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "sleeper",
+            "world": [
+              0.824,
+              -1.8823,
+              -7.2484
+            ],
+            "uv": [
+              0.6067,
+              -0.2907
+            ],
+            "frameUv": [
+              0.6067,
+              -0.2907
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "sheaf",
+            "world": [
+              4.8446,
+              -1.3464,
+              -10.6309
+            ],
+            "uv": [
+              0.9145,
+              -0.0171
+            ],
+            "frameUv": [
+              0.9146,
+              -0.0171
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "mower",
+            "world": [
+              -3.7327,
+              -2.1345,
+              -11.0905
+            ],
+            "uv": [
+              0.1911,
+              -0.0956
+            ],
+            "frameUv": [
+              0.191,
+              -0.0956
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "church",
+            "world": [
+              -21.3567,
+              -4.1131,
+              -221.44
+            ],
+            "uv": [
+              0.4155,
+              0.2989
+            ],
+            "frameUv": [
+              0.4154,
+              0.2989
+            ],
+            "inFront": false,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 293,
+          "trianglesDrawn": 1764220,
+          "geometries": 129,
+          "textures": 11,
+          "programs": 20
+        },
+        "scene": {
+          "objects": 308,
+          "meshes": 219,
+          "instancedMeshes": 25,
+          "triangles": 1418628,
+          "materials": 135,
+          "textures": 6,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 195,
+          "fog": {
+            "type": "Fog",
+            "color": "#dbd3bf",
+            "near": 55,
+            "far": 924.0000000000001
+          },
+          "background": "#dbd3bf",
+          "bounds": {
+            "min": [
+              -420,
+              -263.4,
+              -420
+            ],
+            "max": [
+              420,
+              325.23,
+              420
+            ]
+          }
+        },
+        "frames": {
+          "frames": 149,
+          "sampleSize": 148,
+          "fps": 54.5,
+          "intervalMs": {
+            "mean": 18.36,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 116.7
+          },
+          "renderCpuMs": {
+            "mean": 1.8,
+            "p50": 1.7,
+            "p95": 2.3,
+            "max": 15.6
+          },
+          "longFrames": 3
+        },
+        "loadMs": 3755
+      }
+    },
+    "up": {
+      "file": "dir-up.jpg",
+      "pixels": [
+        1100,
+        807
+      ],
+      "bytes": 18448,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": 0.0004,
+      "requested": {
+        "yaw": 0,
+        "pitch": 62
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 62,
+        "fov": 46,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        1100,
+        807
+      ],
+      "renderer": {
+        "drawCalls": 217,
+        "trianglesDrawn": 1514818,
+        "geometries": 129,
+        "textures": 11,
+        "programs": 20
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 62,
+        "fov": 46,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -8.212305391588384,
+          "fov": 46,
+          "aspect": 1.362530413625304
+        },
+        "canvas": {
+          "cssWidth": 1100,
+          "cssHeight": 807,
+          "pixelWidth": 1100,
+          "pixelHeight": 807,
+          "pixelRatio": 1,
+          "aspect": 1.3631
+        },
+        "landmarks": [
+          {
+            "name": "trunk",
+            "world": [
+              1.3266,
+              -0.2221,
+              -8.021
+            ],
+            "uv": [
+              1.0315,
+              4.835
+            ],
+            "frameUv": [
+              1.0317,
+              4.835
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "sleeper",
+            "world": [
+              0.824,
+              -1.8823,
+              -7.2484
+            ],
+            "uv": [
+              2.6695,
+              29.3359
+            ],
+            "frameUv": [
+              2.6704,
+              29.3359
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "sheaf",
+            "world": [
+              4.8446,
+              -1.3464,
+              -10.6309
+            ],
+            "uv": [
+              2.2521,
+              5.8092
+            ],
+            "frameUv": [
+              2.2528,
+              5.8092
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "mower",
+            "world": [
+              -3.7327,
+              -2.1345,
+              -11.0905
+            ],
+            "uv": [
+              -1.1895,
+              7.6229
+            ],
+            "frameUv": [
+              -1.1901,
+              7.6229
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "church",
+            "world": [
+              -21.3567,
+              -4.1131,
+              -221.44
+            ],
+            "uv": [
+              0.3134,
+              2.8603
+            ],
+            "frameUv": [
+              0.3133,
+              2.8603
+            ],
+            "inFront": true,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 217,
+          "trianglesDrawn": 1514818,
+          "geometries": 129,
+          "textures": 11,
+          "programs": 20
+        },
+        "scene": {
+          "objects": 308,
+          "meshes": 219,
+          "instancedMeshes": 25,
+          "triangles": 1418628,
+          "materials": 135,
+          "textures": 6,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 195,
+          "fog": {
+            "type": "Fog",
+            "color": "#dbd3bf",
+            "near": 55,
+            "far": 924.0000000000001
+          },
+          "background": "#dbd3bf",
+          "bounds": {
+            "min": [
+              -420,
+              -263.4,
+              -420
+            ],
+            "max": [
+              420,
+              325.23,
+              420
+            ]
+          }
+        },
+        "frames": {
+          "frames": 175,
+          "sampleSize": 174,
+          "fps": 53.5,
+          "intervalMs": {
+            "mean": 18.68,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 116.7
+          },
+          "renderCpuMs": {
+            "mean": 1.76,
+            "p50": 1.6,
+            "p95": 2.2,
+            "max": 15.6
+          },
+          "longFrames": 4
+        },
+        "loadMs": 3755
+      }
+    },
+    "zenith": {
+      "file": "dir-zenith.jpg",
+      "pixels": [
+        1100,
+        807
+      ],
+      "bytes": 14444,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": 0.0004,
+      "requested": {
+        "yaw": 0,
+        "pitch": 84
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 84,
+        "fov": 46,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        1100,
+        807
+      ],
+      "renderer": {
+        "drawCalls": 216,
+        "trianglesDrawn": 1510560,
+        "geometries": 129,
+        "textures": 11,
+        "programs": 20
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 84,
+        "fov": 46,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": -8.212305391588384,
+          "fov": 46,
+          "aspect": 1.362530413625304
+        },
+        "canvas": {
+          "cssWidth": 1100,
+          "cssHeight": 807,
+          "pixelWidth": 1100,
+          "pixelHeight": 807,
+          "pixelRatio": 1,
+          "aspect": 1.3631
+        },
+        "landmarks": [
+          {
+            "name": "trunk",
+            "world": [
+              1.3266,
+              -0.2221,
+              -8.021
+            ],
+            "uv": [
+              -0.6774,
+              -9.3808
+            ],
+            "frameUv": [
+              -0.6779,
+              -9.3808
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "sleeper",
+            "world": [
+              0.824,
+              -1.8823,
+              -7.2484
+            ],
+            "uv": [
+              0.2368,
+              -2.7969
+            ],
+            "frameUv": [
+              0.2367,
+              -2.7969
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "sheaf",
+            "world": [
+              4.8446,
+              -1.3464,
+              -10.6309
+            ],
+            "uv": [
+              -1.8016,
+              -6.546
+            ],
+            "frameUv": [
+              -1.8025,
+              -6.546
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "mower",
+            "world": [
+              -3.7327,
+              -2.1345,
+              -11.0905
+            ],
+            "uv": [
+              1.7626,
+              -4.7655
+            ],
+            "frameUv": [
+              1.7631,
+              -4.7655
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "church",
+            "world": [
+              -21.3567,
+              -4.1131,
+              -221.44
+            ],
+            "uv": [
+              -0.5567,
+              15.3935
+            ],
+            "frameUv": [
+              -0.5572,
+              15.3935
+            ],
+            "inFront": true,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 216,
+          "trianglesDrawn": 1510560,
+          "geometries": 129,
+          "textures": 11,
+          "programs": 20
+        },
+        "scene": {
+          "objects": 308,
+          "meshes": 219,
+          "instancedMeshes": 25,
+          "triangles": 1418628,
+          "materials": 135,
+          "textures": 6,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 195,
+          "fog": {
+            "type": "Fog",
+            "color": "#dbd3bf",
+            "near": 55,
+            "far": 924.0000000000001
+          },
+          "background": "#dbd3bf",
+          "bounds": {
+            "min": [
+              -420,
+              -263.4,
+              -420
+            ],
+            "max": [
+              420,
+              325.23,
+              420
+            ]
+          }
+        },
+        "frames": {
+          "frames": 197,
+          "sampleSize": 196,
+          "fps": 53.7,
+          "intervalMs": {
+            "mean": 18.62,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 116.7
+          },
+          "renderCpuMs": {
+            "mean": 1.72,
+            "p50": 1.6,
+            "p95": 2.2,
+            "max": 15.6
+          },
+          "longFrames": 4
+        },
+        "loadMs": 3755
+      }
+    }
+  },
+  "reset_after_directions": {
+    "pose": {
+      "position": [
+        0,
+        1.6,
+        0
+      ],
+      "yaw": 0,
+      "pitch": -8.212,
+      "fov": 46,
+      "eyeHeight": 1.6,
+      "ground": {
+        "y": 0,
+        "canStand": true
+      }
+    },
+    "position_delta_m": 0.0,
+    "yaw_delta_deg": 0,
+    "pitch_delta_deg": 0.0
+  },
+  "projection_front": {
+    "anchors_file": "references/harvesters/anchors.json",
+    "painting_size": [
+      1680,
+      1233
+    ],
+    "camera": {
+      "position": [
+        0,
+        1.6,
+        0
+      ],
+      "target": [
+        0.0,
+        1.4571637711751586,
+        -0.9897463370657643
+      ],
+      "fov": 46,
+      "aspect": 1.3631
+    },
+    "landmarks": [
+      {
+        "id": "trunk",
+        "world": [
+          1.3266,
+          -0.2221,
+          -8.021
+        ],
+        "viewer_uv": [
+          0.6398,
+          0.5945
+        ],
+        "viewer_frame_uv": [
+          0.6399,
+          0.5945
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.639881,
+          0.594485
+        ],
+        "source_pixel": [
+          1075,
+          733
+        ],
+        "frame_error_uv": 2e-05,
+        "frame_error_painting_px": 0.0,
+        "upstream_canvas_uv": [
+          0.63982,
+          0.59449
+        ],
+        "upstream_vs_viewer_uv": 2e-05
+      },
+      {
+        "id": "sleeper",
+        "world": [
+          0.824,
+          -1.8823,
+          -7.2484
+        ],
+        "viewer_uv": [
+          0.5928,
+          0.8702
+        ],
+        "viewer_frame_uv": [
+          0.5929,
+          0.8702
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.592857,
+          0.870235
+        ],
+        "source_pixel": [
+          996,
+          1073
+        ],
+        "frame_error_uv": 6e-05,
+        "frame_error_painting_px": 0.1,
+        "upstream_canvas_uv": [
+          0.59282,
+          0.87024
+        ],
+        "upstream_vs_viewer_uv": 4e-05
+      },
+      {
+        "id": "sheaf",
+        "world": [
+          4.8446,
+          -1.3464,
+          -10.6309
+        ],
+        "viewer_uv": [
+          0.8826,
+          0.6505
+        ],
+        "viewer_frame_uv": [
+          0.8827,
+          0.6505
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.882738,
+          0.650446
+        ],
+        "source_pixel": [
+          1483,
+          802
+        ],
+        "frame_error_uv": 7e-05,
+        "frame_error_painting_px": 0.1,
+        "upstream_canvas_uv": [
+          0.88258,
+          0.65046
+        ],
+        "upstream_vs_viewer_uv": 5e-05
+      },
+      {
+        "id": "mower",
+        "world": [
+          -3.7327,
+          -2.1345,
+          -11.0905
+        ],
+        "viewer_uv": [
+          0.2198,
+          0.7161
+        ],
+        "viewer_frame_uv": [
+          0.2196,
+          0.7161
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.219643,
+          0.716139
+        ],
+        "source_pixel": [
+          369,
+          883
+        ],
+        "frame_error_uv": 6e-05,
+        "frame_error_painting_px": 0.1,
+        "upstream_canvas_uv": [
+          0.21976,
+          0.71615
+        ],
+        "upstream_vs_viewer_uv": 6e-05
+      },
+      {
+        "id": "church",
+        "world": [
+          -21.3567,
+          -4.1131,
+          -221.44
+        ],
+        "viewer_uv": [
+          0.4161,
+          0.3609
+        ],
+        "viewer_frame_uv": [
+          0.4161,
+          0.3609
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.416071,
+          0.360908
+        ],
+        "source_pixel": [
+          699,
+          445
+        ],
+        "frame_error_uv": 3e-05,
+        "frame_error_painting_px": 0.0,
+        "upstream_canvas_uv": [
+          0.41611,
+          0.36091
+        ],
+        "upstream_vs_viewer_uv": 2e-05
+      }
+    ],
+    "anchors_without_world_landmark": [],
+    "note": "frame_error compares frameUv (start.aspect frame) with the measured painting uv. Numbers only; composition is judged by looking at compare-front.jpg."
+  },
+  "frames_directions_viewer": {
+    "frames": 204,
+    "sampleSize": 203,
+    "fps": 53,
+    "intervalMs": {
+      "mean": 18.88,
+      "p50": 16.7,
+      "p95": 16.8,
+      "max": 116.7
+    },
+    "renderCpuMs": {
+      "mean": 1.71,
+      "p50": 1.6,
+      "p95": 2.1,
+      "max": 15.6
+    },
+    "longFrames": 5
+  },
+  "compare_front": {
+    "file": "/private/tmp/painting-worlds-45/releases/0c4f988d61/captures/harvesters/capture/compare-front.jpg",
+    "size": [
+      2256,
+      873
+    ],
+    "original_aspect": 1.36253,
+    "render_aspect": 1.36307,
+    "original_caption": "Pieter Bruegel the Elder, The Harvesters (1565). The Metropolitan Museum of Art, 19.164."
+  },
+  "walk_video": {
+    "file": "walks.mp4",
+    "start_s": 3.02,
+    "duration_s": 35.98,
+    "bytes": 6863965,
+    "codec": "h264 (libx264 crf 27), no audio",
+    "source": "Playwright screencast recording (about 25 fps); use capture.json for frame timings",
+    "frame_check": {
+      "samples": 7,
+      "band_rows": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rejected": false,
+      "status": "ok",
+      "times_s": [
+        2.88,
+        7.91,
+        12.95,
+        17.98,
+        23.01,
+        28.05,
+        33.08
+      ]
+    }
+  },
+  "routes": [
+    {
+      "id": "route-1",
+      "purpose": "Walk straight down the stubble slope toward the pear tree, along the painter's own line of sight, and stop 3.7 m from the meal. From there the sleeper, the bread cutter, the straw-hat woman and the boy fill the view at twice the painter's scale, the trunk rising behind them and the stook beside it, the mower and the jug-bearer at the wheat on the left.",
+      "steps": [
+        {
+          "walk_to": [
+            0.1,
+            -1.8
+          ]
+        },
+        {
+          "walk_to": [
+            0.35,
+            -3.6
+          ]
+        },
+        {
+          "face_toward": [
+            1.0,
+            -1.7,
+            -7.4
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "route-1-view"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "input": "Real input from harvesters.json: R reset, then walk to (0.1, -1.8) by W holds and stage-drag turns; walk to (0.35, -3.6) by W holds and stage-drag turns; face (1, -1.7, -7.4) by mouse drag; stop 500 ms; snapshot route-1-view; stop 300 ms",
+      "start_pose": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": -8.212,
+        "fov": 46,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "snapshots": [
+        {
+          "file": "route-1-view.jpg",
+          "pixels": [
+            1100,
+            807
+          ],
+          "bytes": 234081,
+          "source": "webgl canvas",
+          "overlays_in_image": false,
+          "aspect_error_vs_painting": 0.0004,
+          "pose": {
+            "position": [
+              0.3398,
+              0.2095,
+              -3.527
+            ],
+            "yaw": -9.673,
+            "pitch": -26.459,
+            "fov": 46,
+            "eyeHeight": 1.6,
+            "ground": {
+              "y": -1.3905,
+              "canStand": true
+            }
+          },
+          "landmarks": [
+            {
+              "name": "trunk",
+              "world": [
+                1.3266,
+                -0.2221,
+                -8.021
+              ],
+              "uv": [
+                0.5437,
+                0.0456
+              ],
+              "frameUv": [
+                0.5437,
+                0.0456
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "sleeper",
+              "world": [
+                0.824,
+                -1.8823,
+                -7.2484
+              ],
+              "uv": [
+                0.4702,
+                0.5554
+              ],
+              "frameUv": [
+                0.4702,
+                0.5554
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "sheaf",
+              "world": [
+                4.8446,
+                -1.3464,
+                -10.6309
+              ],
+              "uv": [
+                0.8673,
+                0.1817
+              ],
+              "frameUv": [
+                0.8674,
+                0.1817
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "mower",
+              "world": [
+                -3.7327,
+                -2.1345,
+                -11.0905
+              ],
+              "uv": [
+                -0.1427,
+                0.3477
+              ],
+              "frameUv": [
+                -0.143,
+                0.3477
+              ],
+              "inFront": true,
+              "onCanvas": false
+            },
+            {
+              "name": "church",
+              "world": [
+                -21.3567,
+                -4.1131,
+                -221.44
+              ],
+              "uv": [
+                0.2375,
+                -0.0565
+              ],
+              "frameUv": [
+                0.2374,
+                -0.0565
+              ],
+              "inFront": true,
+              "onCanvas": false
+            }
+          ]
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "what": "walk to (0.1, -1.8) by W holds and stage-drag turns",
+          "position": [
+            0.0971,
+            1.0127,
+            -1.7883
+          ],
+          "yaw": -13.873,
+          "pitch": -8.212,
+          "can_stand": true,
+          "moved_m": 1.791,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 1.8,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 61.7
+        },
+        {
+          "step": 1,
+          "what": "walk to (0.35, -3.6) by W holds and stage-drag turns",
+          "position": [
+            0.3398,
+            0.2673,
+            -3.527
+          ],
+          "yaw": -7.947,
+          "pitch": -8.212,
+          "can_stand": true,
+          "moved_m": 1.756,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 1.756,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 26.3
+        },
+        {
+          "step": 2,
+          "what": "face (1, -1.7, -7.4) by mouse drag",
+          "position": [
+            0.3398,
+            0.2095,
+            -3.527
+          ],
+          "yaw": -9.673,
+          "pitch": -26.459,
+          "can_stand": true,
+          "moved_m": 0.0,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false
+        }
+      ],
+      "obstructions": [],
+      "walk_seconds_wall": 5.88,
+      "end_pose": {
+        "position": [
+          0.3398,
+          0.2095,
+          -3.527
+        ],
+        "yaw": -9.673,
+        "pitch": -26.459,
+        "fov": 46,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": -1.3905,
+          "canStand": true
+        }
+      },
+      "straight_line_m": 3.543,
+      "path_length_m": 3.556,
+      "frames_raf": {
+        "frames": 296,
+        "mean_ms": 20.06,
+        "fps": 49.9,
+        "p50_ms": 16.7,
+        "p95_ms": 33.4,
+        "p99_ms": 66.7,
+        "max_ms": 116.7,
+        "over_50ms": 3,
+        "over_100ms": 1
+      },
+      "frames_viewer": {
+        "frames": 379,
+        "sampleSize": 240,
+        "fps": 51.3,
+        "intervalMs": {
+          "mean": 19.51,
+          "p50": 16.7,
+          "p95": 33.4,
+          "max": 116.7
+        },
+        "renderCpuMs": {
+          "mean": 2.25,
+          "p50": 2.2,
+          "p95": 2.8,
+          "max": 9
+        },
+        "longFrames": 1
+      },
+      "endpoint": {
+        "file": "route-1.jpg",
+        "pixels": [
+          1100,
+          807
+        ],
+        "bytes": 234081,
+        "source": "webgl canvas",
+        "overlays_in_image": false,
+        "aspect_error_vs_painting": 0.0004
+      },
+      "endpoint_landmarks": [
+        {
+          "name": "trunk",
+          "world": [
+            1.3266,
+            -0.2221,
+            -8.021
+          ],
+          "uv": [
+            0.5437,
+            0.0456
+          ],
+          "frameUv": [
+            0.5437,
+            0.0456
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "sleeper",
+          "world": [
+            0.824,
+            -1.8823,
+            -7.2484
+          ],
+          "uv": [
+            0.4702,
+            0.5554
+          ],
+          "frameUv": [
+            0.4702,
+            0.5554
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "sheaf",
+          "world": [
+            4.8446,
+            -1.3464,
+            -10.6309
+          ],
+          "uv": [
+            0.8673,
+            0.1817
+          ],
+          "frameUv": [
+            0.8674,
+            0.1817
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "mower",
+          "world": [
+            -3.7327,
+            -2.1345,
+            -11.0905
+          ],
+          "uv": [
+            -0.1427,
+            0.3477
+          ],
+          "frameUv": [
+            -0.143,
+            0.3477
+          ],
+          "inFront": true,
+          "onCanvas": false
+        },
+        {
+          "name": "church",
+          "world": [
+            -21.3567,
+            -4.1131,
+            -221.44
+          ],
+          "uv": [
+            0.2375,
+            -0.0565
+          ],
+          "frameUv": [
+            0.2374,
+            -0.0565
+          ],
+          "inFront": true,
+          "onCanvas": false
+        }
+      ],
+      "end_region": {
+        "centre": [
+          0.35,
+          -3.6
+        ],
+        "radius": 0.6,
+        "measured_xz": [
+          0.3398,
+          -3.527
+        ],
+        "distance_m": 0.074,
+        "inside": true
+      },
+      "video_window_s": [
+        3.32,
+        10.46
+      ]
+    },
+    {
+      "id": "route-2",
+      "purpose": "Turn round and climb the footpath behind the painter past the reapers' baskets and jug, up the log steps on the hedge bank into the gateway. Look back from 1.8 m above the painter's ground over the whole field: the stubble with its stooks, the pear tree and the meal under it, the standing wheat with its lane, and the valley beyond.",
+      "steps": [
+        {
+          "walk_to": [
+            0.6,
+            2.6
+          ]
+        },
+        {
+          "walk_to": [
+            1.4,
+            6.2
+          ]
+        },
+        {
+          "walk_to": [
+            2.1,
+            9.4
+          ]
+        },
+        {
+          "walk_to": [
+            2.4,
+            11.75
+          ]
+        },
+        {
+          "face_toward": [
+            1.6,
+            -1.0,
+            -8.8
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "route-2-view"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "input": "Real input from harvesters.json: R reset, then walk to (0.6, 2.6) by W holds and stage-drag turns; walk to (1.4, 6.2) by W holds and stage-drag turns; walk to (2.1, 9.4) by W holds and stage-drag turns; walk to (2.4, 11.75) by W holds and stage-drag turns; face (1.6, -1, -8.8) by mouse drag; stop 500 ms; snapshot route-2-view; stop 300 ms",
+      "start_pose": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": -8.212,
+        "fov": 46,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "snapshots": [
+        {
+          "file": "route-2-view.jpg",
+          "pixels": [
+            1100,
+            807
+          ],
+          "bytes": 229264,
+          "source": "webgl canvas",
+          "overlays_in_image": false,
+          "aspect_error_vs_painting": 0.0004,
+          "pose": {
+            "position": [
+              2.4241,
+              3.4118,
+              11.9385
+            ],
+            "yaw": 2.275,
+            "pitch": -12.001,
+            "fov": 46,
+            "eyeHeight": 1.6,
+            "ground": {
+              "y": 1.8118,
+              "canStand": true
+            }
+          },
+          "landmarks": [
+            {
+              "name": "trunk",
+              "world": [
+                1.3266,
+                -0.2221,
+                -8.021
+              ],
+              "uv": [
+                0.487,
+                0.4651
+              ],
+              "frameUv": [
+                0.487,
+                0.4651
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "sleeper",
+              "world": [
+                0.824,
+                -1.8823,
+                -7.2484
+              ],
+              "uv": [
+                0.4637,
+                0.5697
+              ],
+              "frameUv": [
+                0.4637,
+                0.5697
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "sheaf",
+              "world": [
+                4.8446,
+                -1.3464,
+                -10.6309
+              ],
+              "uv": [
+                0.6248,
+                0.4992
+              ],
+              "frameUv": [
+                0.6248,
+                0.4992
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "mower",
+              "world": [
+                -3.7327,
+                -2.1345,
+                -11.0905
+              ],
+              "uv": [
+                0.3106,
+                0.5291
+              ],
+              "frameUv": [
+                0.3105,
+                0.5291
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "church",
+              "world": [
+                -21.3567,
+                -4.1131,
+                -221.44
+              ],
+              "uv": [
+                0.4457,
+                0.2889
+              ],
+              "frameUv": [
+                0.4456,
+                0.2889
+              ],
+              "inFront": true,
+              "onCanvas": true
+            }
+          ]
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "what": "walk to (0.6, 2.6) by W holds and stage-drag turns",
+          "position": [
+            0.597,
+            1.7921,
+            2.5869
+          ],
+          "yaw": -167.005,
+          "pitch": -8.212,
+          "can_stand": true,
+          "moved_m": 2.655,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 2.655,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 742.2
+        },
+        {
+          "step": 1,
+          "what": "walk to (1.4, 6.2) by W holds and stage-drag turns",
+          "position": [
+            1.4368,
+            2.3237,
+            6.2262
+          ],
+          "yaw": -167.005,
+          "pitch": -8.212,
+          "can_stand": true,
+          "moved_m": 3.735,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 3.735,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 0,
+          "drag_px": 0.0
+        },
+        {
+          "step": 2,
+          "what": "walk to (2.1, 9.4) by W holds and stage-drag turns",
+          "position": [
+            2.104,
+            2.8407,
+            9.4393
+          ],
+          "yaw": 5.896,
+          "pitch": -8.212,
+          "can_stand": true,
+          "moved_m": 3.282,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 3.915,
+          "w_holds": 3,
+          "overshoots": 1,
+          "turn_drags": 2,
+          "drag_px": 831.6
+        },
+        {
+          "step": 3,
+          "what": "walk to (2.4, 11.75) by W holds and stage-drag turns",
+          "position": [
+            2.4241,
+            3.4118,
+            11.9385
+          ],
+          "yaw": 7.304,
+          "pitch": -8.212,
+          "can_stand": true,
+          "moved_m": 2.52,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 2.61,
+          "w_holds": 3,
+          "overshoots": 1,
+          "turn_drags": 2,
+          "drag_px": 1593.8
+        },
+        {
+          "step": 4,
+          "what": "face (1.6, -1, -8.8) by mouse drag",
+          "position": [
+            2.4241,
+            3.4118,
+            11.9385
+          ],
+          "yaw": 2.275,
+          "pitch": -12.001,
+          "can_stand": true,
+          "moved_m": 0.0,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false
+        }
+      ],
+      "obstructions": [],
+      "walk_seconds_wall": 26.44,
+      "end_pose": {
+        "position": [
+          2.4241,
+          3.4118,
+          11.9385
+        ],
+        "yaw": 2.275,
+        "pitch": -12.001,
+        "fov": 46,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 1.8118,
+          "canStand": true
+        }
+      },
+      "straight_line_m": 12.182,
+      "path_length_m": 12.915,
+      "frames_raf": {
+        "frames": 1506,
+        "mean_ms": 17.6,
+        "fps": 56.8,
+        "p50_ms": 16.7,
+        "p95_ms": 33.2,
+        "p99_ms": 33.4,
+        "max_ms": 133.4,
+        "over_50ms": 1,
+        "over_100ms": 1
+      },
+      "frames_viewer": {
+        "frames": 1942,
+        "sampleSize": 240,
+        "fps": 53.3,
+        "intervalMs": {
+          "mean": 18.75,
+          "p50": 16.7,
+          "p95": 33.3,
+          "max": 133.4
+        },
+        "renderCpuMs": {
+          "mean": 2.53,
+          "p50": 2.5,
+          "p95": 3,
+          "max": 4.3
+        },
+        "longFrames": 1
+      },
+      "endpoint": {
+        "file": "route-2.jpg",
+        "pixels": [
+          1100,
+          807
+        ],
+        "bytes": 229264,
+        "source": "webgl canvas",
+        "overlays_in_image": false,
+        "aspect_error_vs_painting": 0.0004
+      },
+      "endpoint_landmarks": [
+        {
+          "name": "trunk",
+          "world": [
+            1.3266,
+            -0.2221,
+            -8.021
+          ],
+          "uv": [
+            0.487,
+            0.4651
+          ],
+          "frameUv": [
+            0.487,
+            0.4651
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "sleeper",
+          "world": [
+            0.824,
+            -1.8823,
+            -7.2484
+          ],
+          "uv": [
+            0.4637,
+            0.5697
+          ],
+          "frameUv": [
+            0.4637,
+            0.5697
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "sheaf",
+          "world": [
+            4.8446,
+            -1.3464,
+            -10.6309
+          ],
+          "uv": [
+            0.6248,
+            0.4992
+          ],
+          "frameUv": [
+            0.6248,
+            0.4992
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "mower",
+          "world": [
+            -3.7327,
+            -2.1345,
+            -11.0905
+          ],
+          "uv": [
+            0.3106,
+            0.5291
+          ],
+          "frameUv": [
+            0.3105,
+            0.5291
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "church",
+          "world": [
+            -21.3567,
+            -4.1131,
+            -221.44
+          ],
+          "uv": [
+            0.4457,
+            0.2889
+          ],
+          "frameUv": [
+            0.4456,
+            0.2889
+          ],
+          "inFront": true,
+          "onCanvas": true
+        }
+      ],
+      "end_region": {
+        "centre": [
+          2.4,
+          11.75
+        ],
+        "radius": 0.6,
+        "measured_xz": [
+          2.4241,
+          11.9385
+        ],
+        "distance_m": 0.19,
+        "inside": true
+      },
+      "video_window_s": [
+        10.46,
+        38.5
+      ]
+    }
+  ],
+  "reached": {
+    "min_travel_m": 0.3,
+    "min_endpoint_separation_m": 0.3,
+    "floors_note": "defaults are the upstream validator floors (0.3 m); small rooms are not asked for more",
+    "endpoint_gap_m": {
+      "route-1/route-2": 15.93
+    }
+  },
+  "public_desktop": {
+    "label": "real public page, desktop Chrome, 1440x900 CSS, mouse and keyboard",
+    "url": "http://127.0.0.1:64721/?world=harvesters",
+    "viewport": [
+      1440,
+      900
+    ],
+    "shots": {
+      "initial": {
+        "file": "public-desktop-initial.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 264156,
+        "source": "page screenshot",
+        "note": "Public page at load, before any input"
+      },
+      "walked": {
+        "file": "public-desktop-walked.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 269423,
+        "source": "page screenshot",
+        "note": "After real key holds W 900 ms and E 500 ms"
+      },
+      "compare": {
+        "file": "public-desktop-compare.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 174626,
+        "source": "page screenshot",
+        "note": "Compare dialog opened with the mouse"
+      },
+      "original": {
+        "file": "public-desktop-original.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 213214,
+        "source": "page screenshot",
+        "note": "Original inspector opened with the mouse"
+      },
+      "reset": {
+        "file": "public-desktop-reset.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 264257,
+        "source": "page screenshot",
+        "note": "After clicking Reset"
+      }
+    },
+    "review_api_absent_on_public_page": true,
+    "layout": {
+      "inner": [
+        1440,
+        900
+      ],
+      "document": [
+        1440,
+        900
+      ],
+      "hasTouchClass": false,
+      "pointerCoarse": false,
+      "title": "The Harvesters"
+    },
+    "difference_from_initial": {
+      "walked": 43.21,
+      "reset": 0.01
+    },
+    "has_touch_class_after_mouse_use": false
+  },
+  "mobile": {
+    "label": {
+      "emulated": true,
+      "real_device": false,
+      "method": "Desktop chrome with Playwright device emulation: 390x844 CSS viewport, DPR 3, touch, mobile user agent (Pixel 7 string). Touch via CDP Input.dispatchTouchEvent."
+    },
+    "url": "http://127.0.0.1:64721/?world=harvesters",
+    "shots": {
+      "initial": {
+        "file": "mobile-emulated-initial.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 332412,
+        "source": "page screenshot",
+        "note": "Public page at load, before any input"
+      },
+      "joystick": {
+        "file": "mobile-emulated-joystick.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 392087,
+        "source": "page screenshot",
+        "note": "After holding the touch pad at [0.047, -0.849] of travel for 500 ms"
+      },
+      "drag": {
+        "file": "mobile-emulated-drag.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 334267,
+        "source": "page screenshot",
+        "note": "After a one-finger touch drag of (-140, +0) CSS px on the stage"
+      },
+      "together": {
+        "file": "mobile-emulated-together.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 352498,
+        "source": "page screenshot",
+        "note": "Pad held with one finger while a second finger drags the opposite way"
+      },
+      "compare": {
+        "file": "mobile-emulated-compare.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 210158,
+        "source": "page screenshot",
+        "note": "Compare dialog opened by tapping Compare"
+      },
+      "original": {
+        "file": "mobile-emulated-original.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 337220,
+        "source": "page screenshot",
+        "note": "Original inspector opened by tapping the original thumbnail"
+      },
+      "reset": {
+        "file": "mobile-emulated-reset.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 332722,
+        "source": "page screenshot",
+        "note": "After tapping Reset"
+      }
+    },
+    "viewport": [
+      390,
+      844
+    ],
+    "device_scale_factor": 3,
+    "review_api_absent_on_public_page": true,
+    "layout": {
+      "inner": [
+        390,
+        844
+      ],
+      "document": [
+        390,
+        844
+      ],
+      "hasTouchClass": false,
+      "pointerCoarse": true,
+      "title": "The Harvesters"
+    },
+    "control_boxes_css_before_touch": {
+      "joystick": {
+        "x": 14.390625,
+        "y": 725.609375,
+        "width": 104,
+        "height": 104
+      },
+      "compare_open": {
+        "x": 211.015625,
+        "y": 70.65625,
+        "width": 90.859375,
+        "height": 44
+      },
+      "reset": {
+        "x": 309.875,
+        "y": 70.65625,
+        "width": 68.125,
+        "height": 44
+      },
+      "original_open": {
+        "x": 239.40625,
+        "y": 689.703125,
+        "width": 132.59375,
+        "height": 97.296875
+      }
+    },
+    "stage_box_css": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844
+    },
+    "joystick_visible": true,
+    "has_touch_class": false,
+    "look_start_css": [
+      253.5,
+      337.6
+    ],
+    "joystick_box_css": {
+      "x": 14.390625,
+      "y": 725.609375,
+      "width": 104,
+      "height": 104
+    },
+    "touch_frames": {
+      "label": "desktop Chrome touch emulation (CDP touch events), not a real device",
+      "method": "passive touch listeners + requestAnimationFrame; only intervals with a contact down at both ends",
+      "frames_total": 526,
+      "sample_count": 231,
+      "active_seconds": 5.95,
+      "mean_fps": 38.8,
+      "mean_ms": 25.76,
+      "p50_ms": 16.7,
+      "p95_ms": 50.0
+    },
+    "two_touch_proof": {
+      "method": "passive touch + pointer listeners in the page; every animation frame stamped with the number of live contacts",
+      "max_contacts_whole_run": 2,
+      "pointerdowns_whole_run": 9,
+      "window": "together",
+      "frames_in_window": 71,
+      "frames_with_two_contacts": 69,
+      "max_contacts_in_window": 2,
+      "distinct_pointer_ids": [
+        4,
+        5
+      ],
+      "pointer_types": [
+        "touch"
+      ],
+      "pointer_targets": [
+        "joystick",
+        "stage-view"
+      ],
+      "genuine_two_touch": true
+    },
+    "difference_from_initial": {
+      "joystick": 23.91,
+      "drag": 26.42,
+      "together": 34.46,
+      "reset": 0.08
+    },
+    "difference_note": "Mean absolute grey difference (0-255) against the initial screenshot; raw numbers, not a pass/fail threshold.",
+    "video": {
+      "file": "mobile.mp4",
+      "start_s": 3.4,
+      "duration_s": 12.63,
+      "bytes": 1041681,
+      "codec": "h264 (libx264 crf 27), no audio",
+      "source": "Playwright screencast recording (about 25 fps); use capture.json for frame timings",
+      "frame_check": {
+        "samples": 7,
+        "band_rows": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejected": false,
+        "status": "ok",
+        "times_s": [
+          1.01,
+          2.78,
+          4.55,
+          6.32,
+          8.09,
+          9.86,
+          11.63
+        ]
+      }
+    }
+  },
+  "mobile_readings": {
+    "label": "phone emulation on the diagnostic page; camera read after each real touch gesture",
+    "url": "http://127.0.0.1:64721/?world=harvesters&review=1&joystick=1",
+    "stage_box_css": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844
+    },
+    "joystick_visible": true,
+    "has_touch_class": false,
+    "look_start_css": [
+      253.5,
+      337.6
+    ],
+    "joystick_box_css": {
+      "x": 14.390625,
+      "y": 725.609375,
+      "width": 104,
+      "height": 104
+    },
+    "two_touch_proof": {
+      "method": "passive touch + pointer listeners in the page; every animation frame stamped with the number of live contacts",
+      "max_contacts_whole_run": 2,
+      "pointerdowns_whole_run": 4,
+      "window": "together",
+      "frames_in_window": 117,
+      "frames_with_two_contacts": 108,
+      "max_contacts_in_window": 2,
+      "distinct_pointer_ids": [
+        4,
+        5
+      ],
+      "pointer_types": [
+        "touch"
+      ],
+      "pointer_targets": [
+        "joystick",
+        "stage-view"
+      ],
+      "genuine_two_touch": true
+    },
+    "poses": {
+      "start": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": -8.212,
+        "fov": 102.753,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "joystick": {
+        "position": [
+          0.097,
+          1.012,
+          -1.7515
+        ],
+        "yaw": 0,
+        "pitch": -8.212,
+        "fov": 102.753,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": -0.5898,
+          "canStand": true
+        },
+        "note": "After holding the touch pad at [0.047, -0.849] of travel for 500 ms"
+      },
+      "drag": {
+        "position": [
+          0.097,
+          1.0102,
+          -1.7515
+        ],
+        "yaw": -50.4,
+        "pitch": -8.212,
+        "fov": 102.753,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": -0.5898,
+          "canStand": true
+        },
+        "note": "After a one-finger touch drag of (-140, +0) CSS px on the stage"
+      },
+      "together": {
+        "position": [
+          0.1787,
+          -0.4185,
+          -5.0902
+        ],
+        "yaw": -0.0,
+        "pitch": -8.212,
+        "fov": 102.753,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": -2.02,
+          "canStand": true
+        },
+        "note": "Pad held with one finger while a second finger drags the opposite way"
+      }
+    },
+    "effects": {
+      "joystick_moved_m": 1.754,
+      "drag_turned_deg": 50.4,
+      "together_moved_m": 3.34,
+      "together_turned_deg": 50.4
+    },
+    "status": "done"
+  },
+  "finished": "2026-12-11T08:46:39+00:00",
+  "status": "complete",
+  "browser_errors": [],
+  "failures": [],
+  "files": [
+    "compare-front.jpg",
+    "dir-back.jpg",
+    "dir-front.jpg",
+    "dir-left.jpg",
+    "dir-right.jpg",
+    "dir-up.jpg",
+    "dir-zenith.jpg",
+    "manifest.skeleton.json",
+    "mobile-emulated-compare.jpg",
+    "mobile-emulated-drag.jpg",
+    "mobile-emulated-initial.jpg",
+    "mobile-emulated-joystick.jpg",
+    "mobile-emulated-original.jpg",
+    "mobile-emulated-reset.jpg",
+    "mobile-emulated-together.jpg",
+    "mobile.mp4",
+    "public-desktop-compare.jpg",
+    "public-desktop-initial.jpg",
+    "public-desktop-original.jpg",
+    "public-desktop-reset.jpg",
+    "public-desktop-walked.jpg",
+    "route-1-view.jpg",
+    "route-1.jpg",
+    "route-2-view.jpg",
+    "route-2.jpg",
+    "walks.mp4"
+  ],
+  "total_output_bytes": 13746032
+}
