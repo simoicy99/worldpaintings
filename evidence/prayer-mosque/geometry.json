@@ -1,0 +1,78 @@
+{
+  "scene": "prayer-mosque",
+  "opening": {
+    "position": [
+      0,
+      1.55,
+      0
+    ],
+    "yaw": 0,
+    "pitch": 9.251471738937054,
+    "fov": 57,
+    "aspect": 0.8539393939393939
+  },
+  "geometry_count": 134,
+  "drawable_count": 135,
+  "instanced_objects": 0,
+  "materials": 40,
+  "invalid": [],
+  "walkable_0_5m_samples_within_8m": 965,
+  "sampled_ground_range": [
+    0,
+    0
+  ],
+  "start_walkable": true,
+  "anchors": [
+    {
+      "id": "cap",
+      "world": [
+        1.1050022196809866,
+        1.6694414031677338,
+        -6.08874918376972
+      ],
+      "in_scene": true,
+      "parent": "figure: red-robed man"
+    },
+    {
+      "id": "lamp",
+      "world": [
+        0.3792073056763136,
+        5.6761675456759715,
+        -7.5
+      ],
+      "in_scene": true,
+      "parent": "chandelier:glass"
+    },
+    {
+      "id": "arch",
+      "world": [
+        -1.00783263001582,
+        10.05528355090546,
+        -22.66963270963746
+      ],
+      "in_scene": true,
+      "parent": "arcade across 22.8"
+    },
+    {
+      "id": "column",
+      "world": [
+        -2.8749645882788757,
+        1.9826196573106611,
+        -10.556096738381052
+      ],
+      "in_scene": true,
+      "parent": "column -4,10.4"
+    },
+    {
+      "id": "rug",
+      "world": [
+        0.5514551334557991,
+        0.014000000000000012,
+        -6.292603521158686
+      ],
+      "in_scene": true,
+      "parent": "prayer rug"
+    }
+  ],
+  "checked_at": "2026-12-11T08:43:15.411675+00:00"
+}

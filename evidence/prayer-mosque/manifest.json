@@ -1,0 +1,205 @@
+{
+  "worlds": [
+    {
+      "id": "prayer-mosque",
+      "revision": "0c4f988d61daae5f04f4a6bc422a9c4700bd44ae",
+      "status": "passed",
+      "sky_mode": "interior",
+      "issues": [],
+      "plan": {
+        "left": "Walk beside the shaded left colonnade, pigeons and shallow bands of light on cracked paving, repeating arch openings.",
+        "right": "Look down the right aisle past the red prayer rug, figures and the great column at the edge into distant sunlit bays.",
+        "back": "Back toward the entrance light through a high arch, hanging lamp chains and cool stone paving in perspective.",
+        "front": "High arcades of banded stone, hanging oil lamps, ranks of pillars, pigeons on paving and worshippers at prayer. Respectful quiet interior with a distinct red rug and angled daylight.",
+        "up": "Close the view overhead as recorded for sky_mode 'interior' in the capture plan."
+      },
+      "hero_features": [
+        {
+          "feature": "Banded arcade",
+          "source_basis": "Alternating red and cream voussoirs carry the eye through the high sanctuary.",
+          "implementation": "The repeated bays have independent piers, soffits and tie beams, with a walkable aisle between them.",
+          "passed": true
+        },
+        {
+          "feature": "Prayer group and rugs",
+          "source_basis": "Rich clothes rise above the patterned red rug in the front right.",
+          "implementation": "The rug lies on the floor and nearby columns change which figures are visible as the player passes.",
+          "passed": true
+        },
+        {
+          "feature": "Hanging chandelier",
+          "source_basis": "A dark fixture hangs centrally below the timber roof.",
+          "implementation": "Looking up under the arches and back from the entrance changes its overlap with the beams.",
+          "passed": true
+        }
+      ],
+      "captures": [
+        {
+          "view": "front",
+          "file": "capture/dir-front.jpg",
+          "position": [
+            0,
+            1.55,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 9.251,
+          "viewport": [
+            939,
+            1100
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The alternating stone bands lead towards the central chandelier. Worshippers in red, green and dark clothes stand on the right, opposite the columns and rugs."
+        },
+        {
+          "view": "left",
+          "file": "capture/dir-left.jpg",
+          "position": [
+            0,
+            1.55,
+            0
+          ],
+          "yaw": 90,
+          "pitch": 9.251,
+          "viewport": [
+            939,
+            1100
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Rows of red rugs lead under the tied arches. Dark transverse timbers and the closer round shaft interrupt the earlier view along the aisle."
+        },
+        {
+          "view": "right",
+          "file": "capture/dir-right.jpg",
+          "position": [
+            0,
+            1.55,
+            0
+          ],
+          "yaw": -90,
+          "pitch": 9.251,
+          "viewport": [
+            939,
+            1100
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Warm stone and square patches of floor light run to a banded arch. Grilles cut small pale rectangles into the wall between the ties."
+        },
+        {
+          "view": "back",
+          "file": "capture/dir-back.jpg",
+          "position": [
+            0,
+            1.55,
+            0
+          ],
+          "yaw": 180,
+          "pitch": 9.251,
+          "viewport": [
+            939,
+            1100
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Through the entrance door an intensely lit courtyard and low pale basin contrast with the darker inner passage."
+        },
+        {
+          "view": "up",
+          "file": "capture/dir-up.jpg",
+          "position": [
+            0,
+            1.55,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 62,
+          "viewport": [
+            939,
+            1100
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The ceiling boards appear between cream ribs, banded arches and hanging fixtures. Their different depths remain visible when looking overhead."
+        }
+      ],
+      "routes": [
+        {
+          "purpose": "Walk forward along the open edge of the prayer floor, left of the prayer rug and past the first left column, and stop two metres short of the pigeon flock, with the anchor column, the left bay's worshippers and the bather just beyond.",
+          "input": "Real input from prayer-mosque.json: R reset, then walk to (-1.4, -2.6) by W holds and stage-drag turns; walk to (-1.9, -5.4) by W holds and stage-drag turns; walk to (-1.9, -6.6) by W holds and stage-drag turns; face (-2.4, 0.4, -8.8) by mouse drag; stop 500 ms; snapshot route-1-view; stop 300 ms",
+          "start": [
+            0,
+            1.55,
+            0
+          ],
+          "end": [
+            -1.8983,
+            1.55,
+            -6.4493
+          ],
+          "file": "capture/route-1.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "A flock of blue-grey pigeons fills the floor at the foot of the nearest column. Looking past it, the blue and cream robes fall into shadow behind the shaft."
+        },
+        {
+          "purpose": "Turn back down the aisle between the two columns behind the painter to the entrance door, past the benches and the grilled windows, and stand on the threshold of the sunlit court to look back at the chandelier, the man on his rug and the depth of the colonnade.",
+          "input": "Real input from prayer-mosque.json: R reset, then walk to (-0.9, 3) by W holds and stage-drag turns; walk to (-1.7, 6.2) by W holds and stage-drag turns; walk to (-2.06, 8.75) by W holds and stage-drag turns; face (0.4, 3, -7.4) by mouse drag; stop 500 ms; snapshot route-2-view; stop 300 ms",
+          "start": [
+            0,
+            1.55,
+            0
+          ],
+          "end": [
+            -2.0836,
+            1.55,
+            8.9221
+          ],
+          "file": "capture/route-2.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "From the doorway, the rows, dark ties, suspended chandelier and distant prayer group make a single long view back into the hall."
+        }
+      ],
+      "checks": {
+        "composition": {
+          "passed": true,
+          "note": "The alternating stone bands lead towards the central chandelier. Worshippers in red, green and dark clothes stand on the right, opposite the columns and rugs. Measured landmarks project within 0.00005 of the museum image (worst: lamp)."
+        },
+        "sky": {
+          "passed": true,
+          "note": "The ceiling boards appear between cream ribs, banded arches and hanging fixtures. Their different depths remain visible when looking overhead."
+        },
+        "surroundings": {
+          "passed": true,
+          "note": "Rows of red rugs lead under the tied arches. Dark transverse timbers and the closer round shaft interrupt the earlier view along the aisle. Warm stone and square patches of floor light run to a banded arch. Grilles cut small pale rectangles into the wall between the ties. Through the entrance door an intensely lit courtyard and low pale basin contrast with the darker inner passage."
+        },
+        "hero_detail": {
+          "passed": true,
+          "note": "Banded arcade: Alternating red and cream voussoirs carry the eye through the high sanctuary. The repeated bays have independent piers, soffits and tie beams, with a walkable aisle between them. Prayer group and rugs: Rich clothes rise above the patterned red rug in the front right. The rug lies on the floor and nearby columns change which figures are visible as the player passes. Hanging chandelier: A dark fixture hangs centrally below the timber roof. Looking up under the arches and back from the entrance changes its overlap with the beams."
+        },
+        "runtime": {
+          "passed": true,
+          "note": "Finite geometry: 134 geometries (135 drawable, 40 materials), no invalid or non-finite transforms, 965 standable samples within 8 m, start standable. route-1 ended 0.15 m from its target after 6.72 m (path 6.84 m), route-2 ended 0.17 m from its target after 9.16 m (path 9.18 m). Frame rate on the walks: 59 fps; 60 fps; long frames [1, 1]. No browser errors and no capture failures; 89 of 91 frames in the together window held two touch contacts (pointer ids [4, 5], touch)."
+        },
+        "mobile": {
+          "passed": true,
+          "note": "The touch view keeps the chandelier above the worshippers. A drag turns into the side arcade and the museum original and comparison retain the tall composition. The recorded touches changed the view (mean grey difference from the initial shot: joystick 23.88, drag 23.04, together 25.92, reset 0.16), and 89 of 91 frames in the together window held two touch contacts (pointer ids [4, 5], touch).",
+          "file": "capture/mobile-emulated-initial.jpg",
+          "viewport": [
+            390,
+            844
+          ]
+        },
+        "lighting": {
+          "passed": true,
+          "note": "The warm shaft picks up a vertical band of light. At its foot the lit backs of the blue-grey birds stand out from their darker heads and the brown floor beneath them.",
+          "file": "capture/dir-front.jpg",
+          "moved_file": "capture/route-1.jpg"
+        }
+      }
+    }
+  ]
+}
