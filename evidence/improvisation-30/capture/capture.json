@@ -1,0 +1,3703 @@
+{
+  "tool": "tools/capture/capture.py",
+  "warning": "Raw capture record. Nothing here is a visual judgment; inspect every image and video.",
+  "started": "2026-12-11T07:46:21+00:00",
+  "world": "improvisation-30",
+  "sky_mode": "outdoor",
+  "plan_file": "tools/capture/improvisation-30.json",
+  "plan_sha256": "b3b6889e1514969379c11010246f8969f2f3266994e6b5ce254d8ebb28f56914",
+  "painting": {
+    "original": "public/art/improvisation-30/original.jpg",
+    "size": [
+      1643,
+      1650
+    ],
+    "aspect": 0.99576,
+    "orientation": "portrait",
+    "source_json": "references/improvisation-30/source.json",
+    "mismatches": [],
+    "caption": "Vasily Kandinsky, Improvisation No. 30 (Cannons) (1913). The Art Institute of Chicago, 1931.511."
+  },
+  "viewport": {
+    "size_spec": "long:1100",
+    "css": [
+      1095,
+      1100
+    ],
+    "aspect": 0.99545,
+    "aspect_error_vs_painting": -0.0003
+  },
+  "served": {
+    "dist": "dist",
+    "url": "http://127.0.0.1:51712/",
+    "mode": "local-dist",
+    "index_sha256": "66c08bb6aef144839b6efba31c5a60ebf6ad07614f6269d7feb2bd609957157d",
+    "note": "Local uncompressed static server (no gzip/brotli); GitHub Pages compresses text."
+  },
+  "urls": {
+    "public": "http://127.0.0.1:51712/?world=improvisation-30",
+    "diagnostic": "http://127.0.0.1:51712/?world=improvisation-30&review=1"
+  },
+  "git": {
+    "head": "5afb5bbafdde9672c170a09e79dc9d2d0c3e743a",
+    "dirty_paths": 0,
+    "describe": "5afb5bb"
+  },
+  "environment": {
+    "browser": "chrome",
+    "browser_version": "159.0.8154.58",
+    "headless": true,
+    "playwright": "1.65.3",
+    "python": "3.12.14",
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "chrome_flags": [
+      "--disable-background-timer-throttling",
+      "--disable-backgrounding-occluded-windows",
+      "--disable-renderer-backgrounding"
+    ],
+    "gpu": {
+      "vendor": "Google Inc. (Apple)",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+  },
+  "cold_load": {
+    "context": "fresh browser context (empty cache), desktop diagnostic page at the painting aspect",
+    "ready_seconds_wall": 0.97,
+    "viewer_load_ms": 849,
+    "resource_timing_same_origin": {
+      "count": 18,
+      "transfer_bytes": 2391759,
+      "navigation": {
+        "transferSize": 8511,
+        "encodedBodySize": 8211,
+        "domContentLoadedMs": 27,
+        "loadMs": 33
+      },
+      "resources": [
+        {
+          "name": "http://127.0.0.1:51712/fonts/baskervville-latin-400.woff2",
+          "type": "link",
+          "transferSize": 19052,
+          "encodedBodySize": 18752,
+          "decodedBodySize": 18752,
+          "durationMs": 6
+        },
+        {
+          "name": "http://127.0.0.1:51712/assets/index-YzDfVC29.css",
+          "type": "link",
+          "transferSize": 19691,
+          "encodedBodySize": 19391,
+          "decodedBodySize": 19391,
+          "durationMs": 7
+        },
+        {
+          "name": "http://127.0.0.1:51712/assets/index-CDkSKbXn.js",
+          "type": "script",
+          "transferSize": 55299,
+          "encodedBodySize": 54999,
+          "decodedBodySize": 54999,
+          "durationMs": 5
+        },
+        {
+          "name": "http://127.0.0.1:51712/assets/viewer-B5IBJ7Uh.js",
+          "type": "script",
+          "transferSize": 373177,
+          "encodedBodySize": 372877,
+          "decodedBodySize": 372877,
+          "durationMs": 3
+        },
+        {
+          "name": "http://127.0.0.1:51712/assets/three.core-DRmbmpn8.js",
+          "type": "script",
+          "transferSize": 247386,
+          "encodedBodySize": 247086,
+          "decodedBodySize": 247086,
+          "durationMs": 3
+        },
+        {
+          "name": "http://127.0.0.1:51712/art/paris/thumb.webp",
+          "type": "img",
+          "transferSize": 58860,
+          "encodedBodySize": 58560,
+          "decodedBodySize": 58560,
+          "durationMs": 3
+        },
+        {
+          "name": "http://127.0.0.1:51712/art/vermeer/thumb.webp",
+          "type": "img",
+          "transferSize": 61006,
+          "encodedBodySize": 60706,
+          "decodedBodySize": 60706,
+          "durationMs": 4
+        },
+        {
+          "name": "http://127.0.0.1:51712/art/bedroom/thumb.webp",
+          "type": "img",
+          "transferSize": 97490,
+          "encodedBodySize": 97190,
+          "decodedBodySize": 97190,
+          "durationMs": 5
+        },
+        {
+          "name": "http://127.0.0.1:51712/art/improvisation-30/thumb.webp",
+          "type": "img",
+          "transferSize": 75000,
+          "encodedBodySize": 74700,
+          "decodedBodySize": 74700,
+          "durationMs": 5
+        },
+        {
+          "name": "http://127.0.0.1:51712/art/improvisation-30/original.jpg",
+          "type": "img",
+          "transferSize": 931992,
+          "encodedBodySize": 931692,
+          "decodedBodySize": 931692,
+          "durationMs": 5
+        },
+        {
+          "name": "http://127.0.0.1:51712/assets/review-CEorfTRw.js",
+          "type": "script",
+          "transferSize": 813,
+          "encodedBodySize": 513,
+          "decodedBodySize": 513,
+          "durationMs": 4
+        },
+        {
+          "name": "http://127.0.0.1:51712/assets/improvisation-30-DTGSkY1Z.js",
+          "type": "script",
+          "transferSize": 34162,
+          "encodedBodySize": 33862,
+          "decodedBodySize": 33862,
+          "durationMs": 1
+        },
+        {
+          "name": "http://127.0.0.1:51712/assets/atelier-CWrDlIW-.js",
+          "type": "script",
+          "transferSize": 93137,
+          "encodedBodySize": 92837,
+          "decodedBodySize": 92837,
+          "durationMs": 1
+        },
+        {
+          "name": "http://127.0.0.1:51712/favicon.svg",
+          "type": "other",
+          "transferSize": 649,
+          "encodedBodySize": 349,
+          "decodedBodySize": 349,
+          "durationMs": 1
+        },
+        {
+          "name": "http://127.0.0.1:51712/art/improvisation-30/right.webp",
+          "type": "img",
+          "transferSize": 85036,
+          "encodedBodySize": 84736,
+          "decodedBodySize": 84736,
+          "durationMs": 3
+        },
+        {
+          "name": "http://127.0.0.1:51712/art/improvisation-30/back.webp",
+          "type": "img",
+          "transferSize": 93354,
+          "encodedBodySize": 93054,
+          "decodedBodySize": 93054,
+          "durationMs": 3
+        },
+        {
+          "name": "http://127.0.0.1:51712/art/improvisation-30/left.webp",
+          "type": "img",
+          "transferSize": 137144,
+          "encodedBodySize": 136844,
+          "decodedBodySize": 136844,
+          "durationMs": 3
+        }
+      ]
+    },
+    "cross_origin_requests": [],
+    "server_bytes_total": 2386359,
+    "server_requests": [
+      {
+        "path": "/?world=improvisation-30&review=1",
+        "status": 200,
+        "bytes": 8211
+      },
+      {
+        "path": "/assets/index-CDkSKbXn.js",
+        "status": 200,
+        "bytes": 54999
+      },
+      {
+        "path": "/fonts/baskervville-latin-400.woff2",
+        "status": 200,
+        "bytes": 18752
+      },
+      {
+        "path": "/assets/index-YzDfVC29.css",
+        "status": 200,
+        "bytes": 19391
+      },
+      {
+        "path": "/art/paris/thumb.webp",
+        "status": 200,
+        "bytes": 58560
+      },
+      {
+        "path": "/assets/viewer-B5IBJ7Uh.js",
+        "status": 200,
+        "bytes": 372877
+      },
+      {
+        "path": "/assets/three.core-DRmbmpn8.js",
+        "status": 200,
+        "bytes": 247086
+      },
+      {
+        "path": "/art/vermeer/thumb.webp",
+        "status": 200,
+        "bytes": 60706
+      },
+      {
+        "path": "/assets/review-CEorfTRw.js",
+        "status": 200,
+        "bytes": 513
+      },
+      {
+        "path": "/art/bedroom/thumb.webp",
+        "status": 200,
+        "bytes": 97190
+      },
+      {
+        "path": "/art/improvisation-30/thumb.webp",
+        "status": 200,
+        "bytes": 74700
+      },
+      {
+        "path": "/art/improvisation-30/original.jpg",
+        "status": 200,
+        "bytes": 931692
+      },
+      {
+        "path": "/assets/improvisation-30-DTGSkY1Z.js",
+        "status": 200,
+        "bytes": 33862
+      },
+      {
+        "path": "/assets/atelier-CWrDlIW-.js",
+        "status": 200,
+        "bytes": 92837
+      },
+      {
+        "path": "/favicon.svg",
+        "status": 200,
+        "bytes": 349
+      },
+      {
+        "path": "/art/improvisation-30/back.webp",
+        "status": 200,
+        "bytes": 93054
+      },
+      {
+        "path": "/art/improvisation-30/left.webp",
+        "status": 200,
+        "bytes": 136844
+      },
+      {
+        "path": "/art/improvisation-30/right.webp",
+        "status": 200,
+        "bytes": 84736
+      }
+    ]
+  },
+  "identity": {
+    "checked": true,
+    "anchor_ids": [
+      "blue",
+      "red",
+      "sun",
+      "wheel",
+      "white"
+    ],
+    "landmark_names": [
+      "blue",
+      "red",
+      "sun",
+      "wheel",
+      "white"
+    ],
+    "shared": [
+      "blue",
+      "red",
+      "sun",
+      "wheel",
+      "white"
+    ],
+    "start_aspect": 0.9957575757575757,
+    "start_aspect_vs_painting": -0.0
+  },
+  "page_overlays_diagnostic": [
+    {
+      "selector": ".hud",
+      "present": true,
+      "shown": true,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        1095,
+        1100
+      ]
+    },
+    {
+      "selector": "#stage-status",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#stage-poster",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": ".stage-poster",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#source",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#joystick",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#controls-help",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "#open-compare",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "[data-reset]",
+      "present": true,
+      "shown": false,
+      "opacity": "1",
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "selector": "dialog[open]",
+      "present": false
+    }
+  ],
+  "clean_capture": {
+    "method": "WebGL canvas read in the same task as an in-place re-render (setLook with the pose just read, which rounds yaw/pitch to 0.001 degree); no screenshot of the page",
+    "why": "page overlays (HUD, pad, caption, original thumbnail) cannot appear in these images",
+    "viewport_css": [
+      1095,
+      1100
+    ],
+    "device_pixel_ratio": 1
+  },
+  "start_reading": {
+    "status": "ready",
+    "error": null,
+    "position": [
+      0,
+      1.6,
+      0
+    ],
+    "yaw": 0,
+    "pitch": 3,
+    "fov": 52.014,
+    "eyeHeight": 1.6,
+    "ground": {
+      "y": 0,
+      "canStand": true
+    },
+    "jump": {
+      "grounded": true,
+      "offset": 0,
+      "velocity": 0,
+      "apex": 0.6,
+      "jumps": 0,
+      "headroom": null
+    },
+    "start": {
+      "position": [
+        0,
+        1.6,
+        0
+      ],
+      "yaw": 0,
+      "pitch": 3,
+      "fov": 52,
+      "aspect": 0.9957575757575757
+    },
+    "canvas": {
+      "cssWidth": 1095,
+      "cssHeight": 1100,
+      "pixelWidth": 1095,
+      "pixelHeight": 1100,
+      "pixelRatio": 1,
+      "aspect": 0.9955
+    },
+    "landmarks": [
+      {
+        "name": "blue",
+        "world": [
+          -0.3783,
+          1.7643,
+          -11.4606
+        ],
+        "uv": [
+          0.466,
+          0.539
+        ],
+        "frameUv": [
+          0.466,
+          0.539
+        ],
+        "inFront": true,
+        "onCanvas": true
+      },
+      {
+        "name": "sun",
+        "world": [
+          9.9749,
+          11.8421,
+          -27.56
+        ],
+        "uv": [
+          0.866,
+          0.1791
+        ],
+        "frameUv": [
+          0.866,
+          0.179
+        ],
+        "inFront": true,
+        "onCanvas": true
+      },
+      {
+        "name": "red",
+        "world": [
+          4.3527,
+          4.4475,
+          -21.74
+        ],
+        "uv": [
+          0.705,
+          0.42
+        ],
+        "frameUv": [
+          0.705,
+          0.42
+        ],
+        "inFront": true,
+        "onCanvas": true
+      },
+      {
+        "name": "wheel",
+        "world": [
+          1.8257,
+          0.2922,
+          -4.9701
+        ],
+        "uv": [
+          0.884,
+          0.8279
+        ],
+        "frameUv": [
+          0.884,
+          0.828
+        ],
+        "inFront": true,
+        "onCanvas": true
+      },
+      {
+        "name": "white",
+        "world": [
+          -0.0047,
+          0.6907,
+          -4.859
+        ],
+        "uv": [
+          0.499,
+          0.7479
+        ],
+        "frameUv": [
+          0.499,
+          0.748
+        ],
+        "inFront": true,
+        "onCanvas": true
+      }
+    ],
+    "renderer": {
+      "drawCalls": 506,
+      "trianglesDrawn": 385584,
+      "geometries": 314,
+      "textures": 10,
+      "programs": 8
+    },
+    "scene": {
+      "objects": 368,
+      "meshes": 314,
+      "instancedMeshes": 0,
+      "triangles": 261758,
+      "materials": 68,
+      "textures": 5,
+      "lights": {
+        "HemisphereLight": 1,
+        "DirectionalLight": 1
+      },
+      "shadowCastingLights": 1,
+      "shadowCastingMeshes": 311,
+      "fog": {
+        "type": "Fog",
+        "color": "#e6cfc2",
+        "near": 42.5,
+        "far": 220
+      },
+      "background": "#e6cfc2",
+      "bounds": {
+        "min": [
+          -70,
+          -0.833,
+          -70
+        ],
+        "max": [
+          70,
+          78.89,
+          70
+        ]
+      }
+    },
+    "frames": {
+      "frames": 50,
+      "sampleSize": 49,
+      "fps": 60,
+      "intervalMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.8,
+        "max": 16.8
+      },
+      "renderCpuMs": {
+        "mean": 0.91,
+        "p50": 0.9,
+        "p95": 1.3,
+        "max": 2.7
+      },
+      "longFrames": 0
+    },
+    "loadMs": 849
+  },
+  "directions": {
+    "front": {
+      "file": "dir-front.jpg",
+      "pixels": [
+        1095,
+        1100
+      ],
+      "bytes": 256403,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": -0.0003,
+      "requested": {
+        "yaw": 0,
+        "pitch": 3
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 3,
+        "fov": 52.014,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        1095,
+        1100
+      ],
+      "renderer": {
+        "drawCalls": 506,
+        "trianglesDrawn": 385584,
+        "geometries": 314,
+        "textures": 10,
+        "programs": 8
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 3,
+        "fov": 52.014,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 3,
+          "fov": 52,
+          "aspect": 0.9957575757575757
+        },
+        "canvas": {
+          "cssWidth": 1095,
+          "cssHeight": 1100,
+          "pixelWidth": 1095,
+          "pixelHeight": 1100,
+          "pixelRatio": 1,
+          "aspect": 0.9955
+        },
+        "landmarks": [
+          {
+            "name": "blue",
+            "world": [
+              -0.3783,
+              1.7643,
+              -11.4606
+            ],
+            "uv": [
+              0.466,
+              0.539
+            ],
+            "frameUv": [
+              0.466,
+              0.539
+            ],
+            "inFront": true,
+            "onCanvas": true
+          },
+          {
+            "name": "sun",
+            "world": [
+              9.9749,
+              11.8421,
+              -27.56
+            ],
+            "uv": [
+              0.866,
+              0.1791
+            ],
+            "frameUv": [
+              0.866,
+              0.179
+            ],
+            "inFront": true,
+            "onCanvas": true
+          },
+          {
+            "name": "red",
+            "world": [
+              4.3527,
+              4.4475,
+              -21.74
+            ],
+            "uv": [
+              0.705,
+              0.42
+            ],
+            "frameUv": [
+              0.705,
+              0.42
+            ],
+            "inFront": true,
+            "onCanvas": true
+          },
+          {
+            "name": "wheel",
+            "world": [
+              1.8257,
+              0.2922,
+              -4.9701
+            ],
+            "uv": [
+              0.884,
+              0.8279
+            ],
+            "frameUv": [
+              0.884,
+              0.828
+            ],
+            "inFront": true,
+            "onCanvas": true
+          },
+          {
+            "name": "white",
+            "world": [
+              -0.0047,
+              0.6907,
+              -4.859
+            ],
+            "uv": [
+              0.499,
+              0.7479
+            ],
+            "frameUv": [
+              0.499,
+              0.748
+            ],
+            "inFront": true,
+            "onCanvas": true
+          }
+        ],
+        "renderer": {
+          "drawCalls": 506,
+          "trianglesDrawn": 385584,
+          "geometries": 314,
+          "textures": 10,
+          "programs": 8
+        },
+        "scene": {
+          "objects": 368,
+          "meshes": 314,
+          "instancedMeshes": 0,
+          "triangles": 261758,
+          "materials": 68,
+          "textures": 5,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 311,
+          "fog": {
+            "type": "Fog",
+            "color": "#e6cfc2",
+            "near": 42.5,
+            "far": 220
+          },
+          "background": "#e6cfc2",
+          "bounds": {
+            "min": [
+              -70,
+              -0.833,
+              -70
+            ],
+            "max": [
+              70,
+              78.89,
+              70
+            ]
+          }
+        },
+        "frames": {
+          "frames": 68,
+          "sampleSize": 67,
+          "fps": 60,
+          "intervalMs": {
+            "mean": 16.67,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 16.8
+          },
+          "renderCpuMs": {
+            "mean": 0.88,
+            "p50": 0.8,
+            "p95": 1.2,
+            "max": 2.7
+          },
+          "longFrames": 0
+        },
+        "loadMs": 849
+      }
+    },
+    "left": {
+      "file": "dir-left.jpg",
+      "pixels": [
+        1095,
+        1100
+      ],
+      "bytes": 228923,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": -0.0003,
+      "requested": {
+        "yaw": 90,
+        "pitch": 3
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 90,
+        "pitch": 3,
+        "fov": 52.014,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        1095,
+        1100
+      ],
+      "renderer": {
+        "drawCalls": 336,
+        "trianglesDrawn": 286594,
+        "geometries": 314,
+        "textures": 10,
+        "programs": 8
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 90,
+        "pitch": 3,
+        "fov": 52.014,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 3,
+          "fov": 52,
+          "aspect": 0.9957575757575757
+        },
+        "canvas": {
+          "cssWidth": 1095,
+          "cssHeight": 1100,
+          "pixelWidth": 1095,
+          "pixelHeight": 1100,
+          "pixelRatio": 1,
+          "aspect": 0.9955
+        },
+        "landmarks": [
+          {
+            "name": "blue",
+            "world": [
+              -0.3783,
+              1.7643,
+              -11.4606
+            ],
+            "uv": [
+              31.0408,
+              0.1173
+            ],
+            "frameUv": [
+              31.0408,
+              0.1172
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "sun",
+            "world": [
+              9.9749,
+              11.8421,
+              -27.56
+            ],
+            "uv": [
+              -2.5104,
+              1.6689
+            ],
+            "frameUv": [
+              -2.5104,
+              1.6693
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "red",
+            "world": [
+              4.3527,
+              4.4475,
+              -21.74
+            ],
+            "uv": [
+              -4.832,
+              1.2499
+            ],
+            "frameUv": [
+              -4.832,
+              1.2501
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "wheel",
+            "world": [
+              1.8257,
+              0.2922,
+              -4.9701
+            ],
+            "uv": [
+              -2.2049,
+              -0.1558
+            ],
+            "frameUv": [
+              -2.2049,
+              -0.156
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "white",
+            "world": [
+              -0.0047,
+              0.6907,
+              -4.859
+            ],
+            "uv": [
+              -116.031,
+              -21.184
+            ],
+            "frameUv": [
+              -116.031,
+              -21.1906
+            ],
+            "inFront": false,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 336,
+          "trianglesDrawn": 286594,
+          "geometries": 314,
+          "textures": 10,
+          "programs": 8
+        },
+        "scene": {
+          "objects": 368,
+          "meshes": 314,
+          "instancedMeshes": 0,
+          "triangles": 261758,
+          "materials": 68,
+          "textures": 5,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 311,
+          "fog": {
+            "type": "Fog",
+            "color": "#e6cfc2",
+            "near": 42.5,
+            "far": 220
+          },
+          "background": "#e6cfc2",
+          "bounds": {
+            "min": [
+              -70,
+              -0.833,
+              -70
+            ],
+            "max": [
+              70,
+              78.89,
+              70
+            ]
+          }
+        },
+        "frames": {
+          "frames": 92,
+          "sampleSize": 91,
+          "fps": 59.3,
+          "intervalMs": {
+            "mean": 16.85,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 33.3
+          },
+          "renderCpuMs": {
+            "mean": 0.82,
+            "p50": 0.8,
+            "p95": 1.1,
+            "max": 2.7
+          },
+          "longFrames": 0
+        },
+        "loadMs": 849
+      }
+    },
+    "right": {
+      "file": "dir-right.jpg",
+      "pixels": [
+        1095,
+        1100
+      ],
+      "bytes": 219111,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": -0.0003,
+      "requested": {
+        "yaw": -90,
+        "pitch": 3
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": -90,
+        "pitch": 3,
+        "fov": 52.014,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        1095,
+        1100
+      ],
+      "renderer": {
+        "drawCalls": 329,
+        "trianglesDrawn": 275078,
+        "geometries": 314,
+        "textures": 10,
+        "programs": 8
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": -90,
+        "pitch": 3,
+        "fov": 52.014,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 3,
+          "fov": 52,
+          "aspect": 0.9957575757575757
+        },
+        "canvas": {
+          "cssWidth": 1095,
+          "cssHeight": 1100,
+          "pixelWidth": 1095,
+          "pixelHeight": 1100,
+          "pixelRatio": 1,
+          "aspect": 0.9955
+        },
+        "landmarks": [
+          {
+            "name": "blue",
+            "world": [
+              -0.3783,
+              1.7643,
+              -11.4606
+            ],
+            "uv": [
+              32.4636,
+              1.0105
+            ],
+            "frameUv": [
+              32.4636,
+              1.0106
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "sun",
+            "world": [
+              9.9749,
+              11.8421,
+              -27.56
+            ],
+            "uv": [
+              -2.203,
+              -0.4476
+            ],
+            "frameUv": [
+              -2.203,
+              -0.4479
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "red",
+            "world": [
+              4.3527,
+              4.4475,
+              -21.74
+            ],
+            "uv": [
+              -4.4785,
+              -0.0963
+            ],
+            "frameUv": [
+              -4.4785,
+              -0.0965
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "wheel",
+            "world": [
+              1.8257,
+              0.2922,
+              -4.9701
+            ],
+            "uv": [
+              -2.4159,
+              1.3185
+            ],
+            "frameUv": [
+              -2.4159,
+              1.3188
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "white",
+            "world": [
+              -0.0047,
+              0.6907,
+              -4.859
+            ],
+            "uv": [
+              96.242,
+              -17.306
+            ],
+            "frameUv": [
+              96.242,
+              -17.3114
+            ],
+            "inFront": false,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 329,
+          "trianglesDrawn": 275078,
+          "geometries": 314,
+          "textures": 10,
+          "programs": 8
+        },
+        "scene": {
+          "objects": 368,
+          "meshes": 314,
+          "instancedMeshes": 0,
+          "triangles": 261758,
+          "materials": 68,
+          "textures": 5,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 311,
+          "fog": {
+            "type": "Fog",
+            "color": "#e6cfc2",
+            "near": 42.5,
+            "far": 220
+          },
+          "background": "#e6cfc2",
+          "bounds": {
+            "min": [
+              -70,
+              -0.833,
+              -70
+            ],
+            "max": [
+              70,
+              78.89,
+              70
+            ]
+          }
+        },
+        "frames": {
+          "frames": 117,
+          "sampleSize": 116,
+          "fps": 59,
+          "intervalMs": {
+            "mean": 16.95,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 33.3
+          },
+          "renderCpuMs": {
+            "mean": 0.8,
+            "p50": 0.8,
+            "p95": 1.1,
+            "max": 2.7
+          },
+          "longFrames": 0
+        },
+        "loadMs": 849
+      }
+    },
+    "back": {
+      "file": "dir-back.jpg",
+      "pixels": [
+        1095,
+        1100
+      ],
+      "bytes": 186283,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": -0.0003,
+      "requested": {
+        "yaw": 180,
+        "pitch": 3
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 180,
+        "pitch": 3,
+        "fov": 52.014,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        1095,
+        1100
+      ],
+      "renderer": {
+        "drawCalls": 344,
+        "trianglesDrawn": 306682,
+        "geometries": 314,
+        "textures": 10,
+        "programs": 8
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 180,
+        "pitch": 3,
+        "fov": 52.014,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 3,
+          "fov": 52,
+          "aspect": 0.9957575757575757
+        },
+        "canvas": {
+          "cssWidth": 1095,
+          "cssHeight": 1100,
+          "pixelWidth": 1095,
+          "pixelHeight": 1100,
+          "pixelRatio": 1,
+          "aspect": 0.9955
+        },
+        "landmarks": [
+          {
+            "name": "blue",
+            "world": [
+              -0.3783,
+              1.7643,
+              -11.4606
+            ],
+            "uv": [
+              0.4659,
+              0.5685
+            ],
+            "frameUv": [
+              0.4659,
+              0.5685
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "sun",
+            "world": [
+              9.9749,
+              11.8421,
+              -27.56
+            ],
+            "uv": [
+              0.8805,
+              0.9432
+            ],
+            "frameUv": [
+              0.8805,
+              0.9433
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "red",
+            "world": [
+              4.3527,
+              4.4475,
+              -21.74
+            ],
+            "uv": [
+              0.7078,
+              0.6892
+            ],
+            "frameUv": [
+              0.7078,
+              0.6893
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "wheel",
+            "world": [
+              1.8257,
+              0.2922,
+              -4.9701
+            ],
+            "uv": [
+              0.8736,
+              0.287
+            ],
+            "frameUv": [
+              0.8736,
+              0.2869
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "white",
+            "world": [
+              -0.0047,
+              0.6907,
+              -4.859
+            ],
+            "uv": [
+              0.499,
+              0.3633
+            ],
+            "frameUv": [
+              0.499,
+              0.3632
+            ],
+            "inFront": false,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 344,
+          "trianglesDrawn": 306682,
+          "geometries": 314,
+          "textures": 10,
+          "programs": 8
+        },
+        "scene": {
+          "objects": 368,
+          "meshes": 314,
+          "instancedMeshes": 0,
+          "triangles": 261758,
+          "materials": 68,
+          "textures": 5,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 311,
+          "fog": {
+            "type": "Fog",
+            "color": "#e6cfc2",
+            "near": 42.5,
+            "far": 220
+          },
+          "background": "#e6cfc2",
+          "bounds": {
+            "min": [
+              -70,
+              -0.833,
+              -70
+            ],
+            "max": [
+              70,
+              78.89,
+              70
+            ]
+          }
+        },
+        "frames": {
+          "frames": 141,
+          "sampleSize": 140,
+          "fps": 58.3,
+          "intervalMs": {
+            "mean": 17.14,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 50
+          },
+          "renderCpuMs": {
+            "mean": 0.77,
+            "p50": 0.7,
+            "p95": 1.1,
+            "max": 2.7
+          },
+          "longFrames": 0
+        },
+        "loadMs": 849
+      }
+    },
+    "up": {
+      "file": "dir-up.jpg",
+      "pixels": [
+        1095,
+        1100
+      ],
+      "bytes": 47995,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": -0.0003,
+      "requested": {
+        "yaw": 0,
+        "pitch": 62
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 62,
+        "fov": 52.014,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        1095,
+        1100
+      ],
+      "renderer": {
+        "drawCalls": 319,
+        "trianglesDrawn": 271286,
+        "geometries": 314,
+        "textures": 10,
+        "programs": 8
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 62,
+        "fov": 52.014,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 3,
+          "fov": 52,
+          "aspect": 0.9957575757575757
+        },
+        "canvas": {
+          "cssWidth": 1095,
+          "cssHeight": 1100,
+          "pixelWidth": 1095,
+          "pixelHeight": 1100,
+          "pixelRatio": 1,
+          "aspect": 0.9955
+        },
+        "landmarks": [
+          {
+            "name": "blue",
+            "world": [
+              -0.3783,
+              1.7643,
+              -11.4606
+            ],
+            "uv": [
+              0.4295,
+              2.3625
+            ],
+            "frameUv": [
+              0.4295,
+              2.3631
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "sun",
+            "world": [
+              9.9749,
+              11.8421,
+              -27.56
+            ],
+            "uv": [
+              0.9672,
+              1.4103
+            ],
+            "frameUv": [
+              0.9672,
+              1.4106
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "red",
+            "world": [
+              4.3527,
+              4.4475,
+              -21.74
+            ],
+            "uv": [
+              0.8523,
+              1.9388
+            ],
+            "frameUv": [
+              0.8523,
+              1.9392
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "wheel",
+            "world": [
+              1.8257,
+              0.2922,
+              -4.9701
+            ],
+            "uv": [
+              2.0948,
+              4.8497
+            ],
+            "frameUv": [
+              2.0948,
+              4.851
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "white",
+            "world": [
+              -0.0047,
+              0.6907,
+              -4.859
+            ],
+            "uv": [
+              0.4967,
+              3.7702
+            ],
+            "frameUv": [
+              0.4967,
+              3.7712
+            ],
+            "inFront": true,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 319,
+          "trianglesDrawn": 271286,
+          "geometries": 314,
+          "textures": 10,
+          "programs": 8
+        },
+        "scene": {
+          "objects": 368,
+          "meshes": 314,
+          "instancedMeshes": 0,
+          "triangles": 261758,
+          "materials": 68,
+          "textures": 5,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 311,
+          "fog": {
+            "type": "Fog",
+            "color": "#e6cfc2",
+            "near": 42.5,
+            "far": 220
+          },
+          "background": "#e6cfc2",
+          "bounds": {
+            "min": [
+              -70,
+              -0.833,
+              -70
+            ],
+            "max": [
+              70,
+              78.89,
+              70
+            ]
+          }
+        },
+        "frames": {
+          "frames": 165,
+          "sampleSize": 164,
+          "fps": 58.2,
+          "intervalMs": {
+            "mean": 17.17,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 50
+          },
+          "renderCpuMs": {
+            "mean": 0.73,
+            "p50": 0.7,
+            "p95": 1.1,
+            "max": 2.7
+          },
+          "longFrames": 0
+        },
+        "loadMs": 849
+      }
+    },
+    "zenith": {
+      "file": "dir-zenith.jpg",
+      "pixels": [
+        1095,
+        1100
+      ],
+      "bytes": 35762,
+      "source": "webgl canvas",
+      "overlays_in_image": false,
+      "aspect_error_vs_painting": -0.0003,
+      "requested": {
+        "yaw": 0,
+        "pitch": 84
+      },
+      "defaulted": false,
+      "pose": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 84,
+        "fov": 52.014,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "viewport": [
+        1095,
+        1100
+      ],
+      "renderer": {
+        "drawCalls": 318,
+        "trianglesDrawn": 267406,
+        "geometries": 314,
+        "textures": 10,
+        "programs": 8
+      },
+      "reading": {
+        "status": "ready",
+        "error": null,
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 84,
+        "fov": 52.014,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 0,
+          "headroom": null
+        },
+        "start": {
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 3,
+          "fov": 52,
+          "aspect": 0.9957575757575757
+        },
+        "canvas": {
+          "cssWidth": 1095,
+          "cssHeight": 1100,
+          "pixelWidth": 1095,
+          "pixelHeight": 1100,
+          "pixelRatio": 1,
+          "aspect": 0.9955
+        },
+        "landmarks": [
+          {
+            "name": "blue",
+            "world": [
+              -0.3783,
+              1.7643,
+              -11.4606
+            ],
+            "uv": [
+              0.2139,
+              9.0674
+            ],
+            "frameUv": [
+              0.2139,
+              9.07
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "sun",
+            "world": [
+              9.9749,
+              11.8421,
+              -27.56
+            ],
+            "uv": [
+              1.2859,
+              2.5657
+            ],
+            "frameUv": [
+              1.2859,
+              2.5664
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "red",
+            "world": [
+              4.3527,
+              4.4475,
+              -21.74
+            ],
+            "uv": [
+              1.3779,
+              4.7812
+            ],
+            "frameUv": [
+              1.3779,
+              4.7825
+            ],
+            "inFront": true,
+            "onCanvas": false
+          },
+          {
+            "name": "wheel",
+            "world": [
+              1.8257,
+              0.2922,
+              -4.9701
+            ],
+            "uv": [
+              -1.9063,
+              -6.1645
+            ],
+            "frameUv": [
+              -1.9063,
+              -6.1665
+            ],
+            "inFront": false,
+            "onCanvas": false
+          },
+          {
+            "name": "white",
+            "world": [
+              -0.0047,
+              0.6907,
+              -4.859
+            ],
+            "uv": [
+              0.5121,
+              -12.2391
+            ],
+            "frameUv": [
+              0.5121,
+              -12.243
+            ],
+            "inFront": false,
+            "onCanvas": false
+          }
+        ],
+        "renderer": {
+          "drawCalls": 318,
+          "trianglesDrawn": 267406,
+          "geometries": 314,
+          "textures": 10,
+          "programs": 8
+        },
+        "scene": {
+          "objects": 368,
+          "meshes": 314,
+          "instancedMeshes": 0,
+          "triangles": 261758,
+          "materials": 68,
+          "textures": 5,
+          "lights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1
+          },
+          "shadowCastingLights": 1,
+          "shadowCastingMeshes": 311,
+          "fog": {
+            "type": "Fog",
+            "color": "#e6cfc2",
+            "near": 42.5,
+            "far": 220
+          },
+          "background": "#e6cfc2",
+          "bounds": {
+            "min": [
+              -70,
+              -0.833,
+              -70
+            ],
+            "max": [
+              70,
+              78.89,
+              70
+            ]
+          }
+        },
+        "frames": {
+          "frames": 187,
+          "sampleSize": 186,
+          "fps": 58.4,
+          "intervalMs": {
+            "mean": 17.11,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 50
+          },
+          "renderCpuMs": {
+            "mean": 0.71,
+            "p50": 0.7,
+            "p95": 1.1,
+            "max": 2.7
+          },
+          "longFrames": 0
+        },
+        "loadMs": 849
+      }
+    }
+  },
+  "reset_after_directions": {
+    "pose": {
+      "position": [
+        0,
+        1.6,
+        0
+      ],
+      "yaw": 0,
+      "pitch": 3,
+      "fov": 52.014,
+      "eyeHeight": 1.6,
+      "ground": {
+        "y": 0,
+        "canStand": true
+      }
+    },
+    "position_delta_m": 0.0,
+    "yaw_delta_deg": 0,
+    "pitch_delta_deg": 0
+  },
+  "projection_front": {
+    "anchors_file": "references/improvisation-30/anchors.json",
+    "painting_size": [
+      1643,
+      1650
+    ],
+    "camera": {
+      "position": [
+        0,
+        1.6,
+        0
+      ],
+      "target": [
+        0.0,
+        1.6523359562429438,
+        -0.9986295347545738
+      ],
+      "fov": 52.014,
+      "aspect": 0.9955
+    },
+    "landmarks": [
+      {
+        "id": "blue",
+        "world": [
+          -0.3783,
+          1.7643,
+          -11.4606
+        ],
+        "viewer_uv": [
+          0.466,
+          0.539
+        ],
+        "viewer_frame_uv": [
+          0.466,
+          0.539
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.46622,
+          0.538788
+        ],
+        "source_pixel": [
+          766,
+          889
+        ],
+        "frame_error_uv": 0.00031,
+        "frame_error_painting_px": 0.5,
+        "upstream_canvas_uv": [
+          0.466,
+          0.53899
+        ],
+        "upstream_vs_viewer_uv": 1e-05
+      },
+      {
+        "id": "sun",
+        "world": [
+          9.9749,
+          11.8421,
+          -27.56
+        ],
+        "viewer_uv": [
+          0.866,
+          0.1791
+        ],
+        "viewer_frame_uv": [
+          0.866,
+          0.179
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.866099,
+          0.178788
+        ],
+        "source_pixel": [
+          1423,
+          295
+        ],
+        "frame_error_uv": 0.00023,
+        "frame_error_painting_px": 0.4,
+        "upstream_canvas_uv": [
+          0.86598,
+          0.1791
+        ],
+        "upstream_vs_viewer_uv": 2e-05
+      },
+      {
+        "id": "red",
+        "world": [
+          4.3527,
+          4.4475,
+          -21.74
+        ],
+        "viewer_uv": [
+          0.705,
+          0.42
+        ],
+        "viewer_frame_uv": [
+          0.705,
+          0.42
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.704808,
+          0.42
+        ],
+        "source_pixel": [
+          1158,
+          693
+        ],
+        "frame_error_uv": 0.00019,
+        "frame_error_painting_px": 0.3,
+        "upstream_canvas_uv": [
+          0.70499,
+          0.42003
+        ],
+        "upstream_vs_viewer_uv": 3e-05
+      },
+      {
+        "id": "wheel",
+        "world": [
+          1.8257,
+          0.2922,
+          -4.9701
+        ],
+        "viewer_uv": [
+          0.884,
+          0.8279
+        ],
+        "viewer_frame_uv": [
+          0.884,
+          0.828
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.883749,
+          0.827879
+        ],
+        "source_pixel": [
+          1452,
+          1366
+        ],
+        "frame_error_uv": 0.00028,
+        "frame_error_painting_px": 0.5,
+        "upstream_canvas_uv": [
+          0.88397,
+          0.8279
+        ],
+        "upstream_vs_viewer_uv": 3e-05
+      },
+      {
+        "id": "white",
+        "world": [
+          -0.0047,
+          0.6907,
+          -4.859
+        ],
+        "viewer_uv": [
+          0.499,
+          0.7479
+        ],
+        "viewer_frame_uv": [
+          0.499,
+          0.748
+        ],
+        "in_front": true,
+        "on_canvas": true,
+        "source_uv": [
+          0.499087,
+          0.747879
+        ],
+        "source_pixel": [
+          820,
+          1234
+        ],
+        "frame_error_uv": 0.00015,
+        "frame_error_painting_px": 0.2,
+        "upstream_canvas_uv": [
+          0.49899,
+          0.74793
+        ],
+        "upstream_vs_viewer_uv": 3e-05
+      }
+    ],
+    "anchors_without_world_landmark": [],
+    "note": "frame_error compares frameUv (start.aspect frame) with the measured painting uv. Numbers only; composition is judged by looking at compare-front.jpg."
+  },
+  "frames_directions_viewer": {
+    "frames": 193,
+    "sampleSize": 192,
+    "fps": 58.5,
+    "intervalMs": {
+      "mean": 17.1,
+      "p50": 16.7,
+      "p95": 16.8,
+      "max": 50
+    },
+    "renderCpuMs": {
+      "mean": 0.71,
+      "p50": 0.7,
+      "p95": 1.1,
+      "max": 2.7
+    },
+    "longFrames": 0
+  },
+  "compare_front": {
+    "file": "/private/tmp/painting-worlds-45/releases/5afb5bbafd/captures/improvisation-30/capture/compare-front.jpg",
+    "size": [
+      2047,
+      1066
+    ],
+    "original_aspect": 0.99576,
+    "render_aspect": 0.99545,
+    "original_caption": "Vasily Kandinsky, Improvisation No. 30 (Cannons) (1913). The Art Institute of Chicago, 1931.511."
+  },
+  "walk_video": {
+    "file": "walks.mp4",
+    "start_s": 1.49,
+    "duration_s": 21.45,
+    "bytes": 3437798,
+    "codec": "h264 (libx264 crf 27), no audio",
+    "source": "Playwright screencast recording (about 25 fps); use capture.json for frame timings",
+    "frame_check": {
+      "samples": 7,
+      "band_rows": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rejected": false,
+      "status": "ok",
+      "times_s": [
+        1.72,
+        4.72,
+        7.72,
+        10.72,
+        13.72,
+        16.72,
+        19.72
+      ]
+    }
+  },
+  "routes": [
+    {
+      "id": "route-1",
+      "purpose": "Close detail. Walk right of the wheel and the gun carriage, past their trail poles in the turquoise basin. Stop at the ultramarine mound's right flank, where the rust cannon lines leave the carriage and climb over and round the mound toward the lantern and the onion loop.",
+      "steps": [
+        {
+          "walk_to": [
+            2.4,
+            -2.4
+          ]
+        },
+        {
+          "walk_to": [
+            3.4,
+            -5.6
+          ]
+        },
+        {
+          "walk_to": [
+            3.5,
+            -8.0
+          ]
+        },
+        {
+          "walk_to": [
+            2.5,
+            -10.2
+          ]
+        },
+        {
+          "face_toward": [
+            -0.4,
+            2.2,
+            -12.6
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "route-1-view"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "input": "Real input from improvisation-30.json: R reset, then walk to (2.4, -2.4) by W holds and stage-drag turns; walk to (3.4, -5.6) by W holds and stage-drag turns; walk to (3.5, -8) by W holds and stage-drag turns; walk to (2.5, -10.2) by W holds and stage-drag turns; face (-0.4, 2.2, -12.6) by mouse drag; stop 500 ms; snapshot route-1-view; stop 300 ms",
+      "start_pose": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 3,
+        "fov": 52.014,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "snapshots": [
+        {
+          "file": "route-1-view.jpg",
+          "pixels": [
+            1095,
+            1100
+          ],
+          "bytes": 167153,
+          "source": "webgl canvas",
+          "overlays_in_image": false,
+          "aspect_error_vs_painting": -0.0003,
+          "pose": {
+            "position": [
+              2.556,
+              1.6093,
+              -10.0655
+            ],
+            "yaw": 49.39,
+            "pitch": 8.708,
+            "fov": 52.014,
+            "eyeHeight": 1.6,
+            "ground": {
+              "y": 0.0093,
+              "canStand": true
+            }
+          },
+          "landmarks": [
+            {
+              "name": "blue",
+              "world": [
+                -0.3783,
+                1.7643,
+                -11.4606
+              ],
+              "uv": [
+                0.2195,
+                0.6055
+              ],
+              "frameUv": [
+                0.2195,
+                0.6055
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "sun",
+              "world": [
+                9.9749,
+                11.8421,
+                -27.56
+              ],
+              "uv": [
+                3.0759,
+                -0.8088
+              ],
+              "frameUv": [
+                3.0759,
+                -0.8092
+              ],
+              "inFront": true,
+              "onCanvas": false
+            },
+            {
+              "name": "red",
+              "world": [
+                4.3527,
+                4.4475,
+                -21.74
+              ],
+              "uv": [
+                2.0666,
+                0.2106
+              ],
+              "frameUv": [
+                2.0666,
+                0.2105
+              ],
+              "inFront": true,
+              "onCanvas": false
+            },
+            {
+              "name": "wheel",
+              "world": [
+                1.8257,
+                0.2922,
+                -4.9701
+              ],
+              "uv": [
+                2.0263,
+                0.1909
+              ],
+              "frameUv": [
+                2.0263,
+                0.1908
+              ],
+              "inFront": false,
+              "onCanvas": false
+            },
+            {
+              "name": "white",
+              "world": [
+                -0.0047,
+                0.6907,
+                -4.859
+              ],
+              "uv": [
+                4.1909,
+                0.0493
+              ],
+              "frameUv": [
+                4.1909,
+                0.0492
+              ],
+              "inFront": false,
+              "onCanvas": false
+            }
+          ]
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "what": "walk to (2.4, -2.4) by W holds and stage-drag turns",
+          "position": [
+            2.3231,
+            1.5534,
+            -2.3231
+          ],
+          "yaw": -45,
+          "pitch": 3,
+          "can_stand": true,
+          "moved_m": 3.285,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 3.285,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 200.0
+        },
+        {
+          "step": 1,
+          "what": "walk to (3.4, -5.6) by W holds and stage-drag turns",
+          "position": [
+            3.3626,
+            1.5772,
+            -5.4863
+          ],
+          "yaw": -18.192,
+          "pitch": 3,
+          "can_stand": true,
+          "moved_m": 3.33,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 3.33,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 119.1
+        },
+        {
+          "step": 2,
+          "what": "walk to (3.5, -8) by W holds and stage-drag turns",
+          "position": [
+            3.4904,
+            1.6023,
+            -7.8226
+          ],
+          "yaw": -3.129,
+          "pitch": 3,
+          "can_stand": true,
+          "moved_m": 2.34,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 2.34,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 66.9
+        },
+        {
+          "step": 3,
+          "what": "walk to (2.5, -10.2) by W holds and stage-drag turns",
+          "position": [
+            2.556,
+            1.6036,
+            -10.0655
+          ],
+          "yaw": 22.616,
+          "pitch": 3,
+          "can_stand": true,
+          "moved_m": 2.43,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 2.43,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 114.4
+        },
+        {
+          "step": 4,
+          "what": "face (-0.4, 2.2, -12.6) by mouse drag",
+          "position": [
+            2.556,
+            1.6093,
+            -10.0655
+          ],
+          "yaw": 49.39,
+          "pitch": 8.708,
+          "can_stand": true,
+          "moved_m": 0.0,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false
+        }
+      ],
+      "obstructions": [],
+      "walk_seconds_wall": 7.75,
+      "end_pose": {
+        "position": [
+          2.556,
+          1.6093,
+          -10.0655
+        ],
+        "yaw": 49.39,
+        "pitch": 8.708,
+        "fov": 52.014,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0.0093,
+          "canStand": true
+        }
+      },
+      "straight_line_m": 10.385,
+      "path_length_m": 11.385,
+      "frames_raf": {
+        "frames": 463,
+        "mean_ms": 16.74,
+        "fps": 59.7,
+        "p50_ms": 16.7,
+        "p95_ms": 16.7,
+        "p99_ms": 16.8,
+        "max_ms": 50.0,
+        "over_50ms": 0,
+        "over_100ms": 0
+      },
+      "frames_viewer": {
+        "frames": 557,
+        "sampleSize": 240,
+        "fps": 59.5,
+        "intervalMs": {
+          "mean": 16.8,
+          "p50": 16.7,
+          "p95": 16.8,
+          "max": 50
+        },
+        "renderCpuMs": {
+          "mean": 0.79,
+          "p50": 0.8,
+          "p95": 1.1,
+          "max": 1.6
+        },
+        "longFrames": 0
+      },
+      "endpoint": {
+        "file": "route-1.jpg",
+        "pixels": [
+          1095,
+          1100
+        ],
+        "bytes": 167153,
+        "source": "webgl canvas",
+        "overlays_in_image": false,
+        "aspect_error_vs_painting": -0.0003
+      },
+      "endpoint_landmarks": [
+        {
+          "name": "blue",
+          "world": [
+            -0.3783,
+            1.7643,
+            -11.4606
+          ],
+          "uv": [
+            0.2195,
+            0.6055
+          ],
+          "frameUv": [
+            0.2195,
+            0.6055
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "sun",
+          "world": [
+            9.9749,
+            11.8421,
+            -27.56
+          ],
+          "uv": [
+            3.0759,
+            -0.8088
+          ],
+          "frameUv": [
+            3.0759,
+            -0.8092
+          ],
+          "inFront": true,
+          "onCanvas": false
+        },
+        {
+          "name": "red",
+          "world": [
+            4.3527,
+            4.4475,
+            -21.74
+          ],
+          "uv": [
+            2.0666,
+            0.2106
+          ],
+          "frameUv": [
+            2.0666,
+            0.2105
+          ],
+          "inFront": true,
+          "onCanvas": false
+        },
+        {
+          "name": "wheel",
+          "world": [
+            1.8257,
+            0.2922,
+            -4.9701
+          ],
+          "uv": [
+            2.0263,
+            0.1909
+          ],
+          "frameUv": [
+            2.0263,
+            0.1908
+          ],
+          "inFront": false,
+          "onCanvas": false
+        },
+        {
+          "name": "white",
+          "world": [
+            -0.0047,
+            0.6907,
+            -4.859
+          ],
+          "uv": [
+            4.1909,
+            0.0493
+          ],
+          "frameUv": [
+            4.1909,
+            0.0492
+          ],
+          "inFront": false,
+          "onCanvas": false
+        }
+      ],
+      "end_region": {
+        "centre": [
+          2.5,
+          -10.2
+        ],
+        "radius": 0.6,
+        "measured_xz": [
+          2.556,
+          -10.0655
+        ],
+        "distance_m": 0.146,
+        "inside": true
+      },
+      "video_window_s": [
+        1.79,
+        10.39
+      ]
+    },
+    {
+      "id": "route-2",
+      "purpose": "Elevated view over the scene. Walk left round the stake thicket to the bastion and climb both flights of steps to the upper tier beside the pagoda. Look back down over the mound, at eye height 4.2 m, to the gun carriage, the white burst, the thicket, the yellow terraces with their sails, and the white folds behind the painter, with the cannon lines running past like rails to the pagoda.",
+      "steps": [
+        {
+          "walk_to": [
+            -6.15,
+            -5.3
+          ]
+        },
+        {
+          "walk_to": [
+            -6.15,
+            -9.2
+          ]
+        },
+        {
+          "walk_to": [
+            -6.15,
+            -13.5
+          ]
+        },
+        {
+          "walk_to": [
+            -5.0,
+            -13.6
+          ]
+        },
+        {
+          "face_toward": [
+            2.0,
+            0.8,
+            -7.0
+          ]
+        },
+        {
+          "wait": 500
+        },
+        {
+          "snapshot": "route-2-view"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "input": "Real input from improvisation-30.json: R reset, then walk to (-6.15, -5.3) by W holds and stage-drag turns; walk to (-6.15, -9.2) by W holds and stage-drag turns; walk to (-6.15, -13.5) by W holds and stage-drag turns; walk to (-5, -13.6) by W holds and stage-drag turns; face (2, 0.8, -7) by mouse drag; stop 500 ms; snapshot route-2-view; stop 300 ms",
+      "start_pose": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 3,
+        "fov": 52.014,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "snapshots": [
+        {
+          "file": "route-2-view.jpg",
+          "pixels": [
+            1095,
+            1100
+          ],
+          "bytes": 241177,
+          "source": "webgl canvas",
+          "overlays_in_image": false,
+          "aspect_error_vs_painting": -0.0003,
+          "pose": {
+            "position": [
+              -4.9994,
+              4.2,
+              -13.6002
+            ],
+            "yaw": -133.319,
+            "pitch": -19.464,
+            "fov": 52.014,
+            "eyeHeight": 1.6,
+            "ground": {
+              "y": 2.6,
+              "canStand": true
+            }
+          },
+          "landmarks": [
+            {
+              "name": "blue",
+              "world": [
+                -0.3783,
+                1.7643,
+                -11.4606
+              ],
+              "uv": [
+                0.1904,
+                0.6312
+              ],
+              "frameUv": [
+                0.1904,
+                0.6313
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "sun",
+              "world": [
+                9.9749,
+                11.8421,
+                -27.56
+              ],
+              "uv": [
+                16.6224,
+                6.5052
+              ],
+              "frameUv": [
+                16.6224,
+                6.507
+              ],
+              "inFront": false,
+              "onCanvas": false
+            },
+            {
+              "name": "red",
+              "world": [
+                4.3527,
+                4.4475,
+                -21.74
+              ],
+              "uv": [
+                -11.3997,
+                -0.1142
+              ],
+              "frameUv": [
+                -11.3997,
+                -0.1144
+              ],
+              "inFront": true,
+              "onCanvas": false
+            },
+            {
+              "name": "wheel",
+              "world": [
+                1.8257,
+                0.2922,
+                -4.9701
+              ],
+              "uv": [
+                0.6421,
+                0.505
+              ],
+              "frameUv": [
+                0.6421,
+                0.5051
+              ],
+              "inFront": true,
+              "onCanvas": true
+            },
+            {
+              "name": "white",
+              "world": [
+                -0.0047,
+                0.6907,
+                -4.859
+              ],
+              "uv": [
+                0.7946,
+                0.51
+              ],
+              "frameUv": [
+                0.7946,
+                0.51
+              ],
+              "inFront": true,
+              "onCanvas": true
+            }
+          ]
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "what": "walk to (-6.15, -5.3) by W holds and stage-drag turns",
+          "position": [
+            -6.0336,
+            1.5413,
+            -5.1997
+          ],
+          "yaw": 49.246,
+          "pitch": 3,
+          "can_stand": true,
+          "moved_m": 7.965,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 7.965,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 218.9
+        },
+        {
+          "step": 1,
+          "what": "walk to (-6.15, -9.2) by W holds and stage-drag turns",
+          "position": [
+            -6.1475,
+            2.8993,
+            -9.113
+          ],
+          "yaw": 1.666,
+          "pitch": 3,
+          "can_stand": true,
+          "moved_m": 3.915,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 3.915,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 211.5
+        },
+        {
+          "step": 2,
+          "what": "walk to (-6.15, -13.5) by W holds and stage-drag turns",
+          "position": [
+            -6.1499,
+            4.1977,
+            -13.3879
+          ],
+          "yaw": 0.033,
+          "pitch": 3,
+          "can_stand": true,
+          "moved_m": 4.275,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 4.275,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 7.3
+        },
+        {
+          "step": 3,
+          "what": "walk to (-5, -13.6) by W holds and stage-drag turns",
+          "position": [
+            -4.9994,
+            4.2,
+            -13.6002
+          ],
+          "yaw": -79.549,
+          "pitch": 3,
+          "can_stand": true,
+          "moved_m": 1.17,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false,
+          "path_m": 1.17,
+          "w_holds": 3,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 353.7
+        },
+        {
+          "step": 4,
+          "what": "face (2, 0.8, -7) by mouse drag",
+          "position": [
+            -4.9994,
+            4.2,
+            -13.6002
+          ],
+          "yaw": -133.319,
+          "pitch": -19.464,
+          "can_stand": true,
+          "moved_m": 0.0,
+          "expected_m": null,
+          "ratio": null,
+          "obstructed": false
+        }
+      ],
+      "obstructions": [],
+      "walk_seconds_wall": 11.12,
+      "end_pose": {
+        "position": [
+          -4.9994,
+          4.2,
+          -13.6002
+        ],
+        "yaw": -133.319,
+        "pitch": -19.464,
+        "fov": 52.014,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 2.6,
+          "canStand": true
+        }
+      },
+      "straight_line_m": 14.49,
+      "path_length_m": 17.325,
+      "frames_raf": {
+        "frames": 665,
+        "mean_ms": 16.74,
+        "fps": 59.7,
+        "p50_ms": 16.7,
+        "p95_ms": 16.8,
+        "p99_ms": 16.8,
+        "max_ms": 66.7,
+        "over_50ms": 1,
+        "over_100ms": 0
+      },
+      "frames_viewer": {
+        "frames": 1271,
+        "sampleSize": 240,
+        "fps": 59.3,
+        "intervalMs": {
+          "mean": 16.87,
+          "p50": 16.7,
+          "p95": 16.7,
+          "max": 66.7
+        },
+        "renderCpuMs": {
+          "mean": 0.83,
+          "p50": 0.8,
+          "p95": 1.1,
+          "max": 1.5
+        },
+        "longFrames": 1
+      },
+      "endpoint": {
+        "file": "route-2.jpg",
+        "pixels": [
+          1095,
+          1100
+        ],
+        "bytes": 241177,
+        "source": "webgl canvas",
+        "overlays_in_image": false,
+        "aspect_error_vs_painting": -0.0003
+      },
+      "endpoint_landmarks": [
+        {
+          "name": "blue",
+          "world": [
+            -0.3783,
+            1.7643,
+            -11.4606
+          ],
+          "uv": [
+            0.1904,
+            0.6312
+          ],
+          "frameUv": [
+            0.1904,
+            0.6313
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "sun",
+          "world": [
+            9.9749,
+            11.8421,
+            -27.56
+          ],
+          "uv": [
+            16.6224,
+            6.5052
+          ],
+          "frameUv": [
+            16.6224,
+            6.507
+          ],
+          "inFront": false,
+          "onCanvas": false
+        },
+        {
+          "name": "red",
+          "world": [
+            4.3527,
+            4.4475,
+            -21.74
+          ],
+          "uv": [
+            -11.3997,
+            -0.1142
+          ],
+          "frameUv": [
+            -11.3997,
+            -0.1144
+          ],
+          "inFront": true,
+          "onCanvas": false
+        },
+        {
+          "name": "wheel",
+          "world": [
+            1.8257,
+            0.2922,
+            -4.9701
+          ],
+          "uv": [
+            0.6421,
+            0.505
+          ],
+          "frameUv": [
+            0.6421,
+            0.5051
+          ],
+          "inFront": true,
+          "onCanvas": true
+        },
+        {
+          "name": "white",
+          "world": [
+            -0.0047,
+            0.6907,
+            -4.859
+          ],
+          "uv": [
+            0.7946,
+            0.51
+          ],
+          "frameUv": [
+            0.7946,
+            0.51
+          ],
+          "inFront": true,
+          "onCanvas": true
+        }
+      ],
+      "end_region": {
+        "centre": [
+          -5.0,
+          -13.6
+        ],
+        "radius": 0.6,
+        "measured_xz": [
+          -4.9994,
+          -13.6002
+        ],
+        "distance_m": 0.001,
+        "inside": true
+      },
+      "video_window_s": [
+        10.39,
+        22.44
+      ]
+    }
+  ],
+  "reached": {
+    "min_travel_m": 0.3,
+    "min_endpoint_separation_m": 0.3,
+    "floors_note": "defaults are the upstream validator floors (0.3 m); small rooms are not asked for more",
+    "endpoint_gap_m": {
+      "route-1/route-2": 8.734
+    }
+  },
+  "public_desktop": {
+    "label": "real public page, desktop Chrome, 1440x900 CSS, mouse and keyboard",
+    "url": "http://127.0.0.1:51712/?world=improvisation-30",
+    "viewport": [
+      1440,
+      900
+    ],
+    "shots": {
+      "initial": {
+        "file": "public-desktop-initial.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 225548,
+        "source": "page screenshot",
+        "note": "Public page at load, before any input"
+      },
+      "walked": {
+        "file": "public-desktop-walked.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 229228,
+        "source": "page screenshot",
+        "note": "After real key holds W 900 ms and E 500 ms"
+      },
+      "compare": {
+        "file": "public-desktop-compare.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 132555,
+        "source": "page screenshot",
+        "note": "Compare dialog opened with the mouse"
+      },
+      "original": {
+        "file": "public-desktop-original.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 145684,
+        "source": "page screenshot",
+        "note": "Original inspector opened with the mouse"
+      },
+      "reset": {
+        "file": "public-desktop-reset.jpg",
+        "pixels": [
+          1440,
+          900
+        ],
+        "bytes": 225575,
+        "source": "page screenshot",
+        "note": "After clicking Reset"
+      }
+    },
+    "review_api_absent_on_public_page": true,
+    "layout": {
+      "inner": [
+        1440,
+        900
+      ],
+      "document": [
+        1440,
+        900
+      ],
+      "hasTouchClass": false,
+      "pointerCoarse": false,
+      "title": "Improvisation No. 30 (Cannons)"
+    },
+    "difference_from_initial": {
+      "walked": 39.71,
+      "reset": 0.02
+    },
+    "has_touch_class_after_mouse_use": false
+  },
+  "mobile": {
+    "label": {
+      "emulated": true,
+      "real_device": false,
+      "method": "Desktop chrome with Playwright device emulation: 390x844 CSS viewport, DPR 3, touch, mobile user agent (Pixel 7 string). Touch via CDP Input.dispatchTouchEvent."
+    },
+    "url": "http://127.0.0.1:51712/?world=improvisation-30",
+    "shots": {
+      "initial": {
+        "file": "mobile-emulated-initial.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 296807,
+        "source": "page screenshot",
+        "note": "Public page at load, before any input"
+      },
+      "joystick": {
+        "file": "mobile-emulated-joystick.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 299328,
+        "source": "page screenshot",
+        "note": "After holding the touch pad at [0.601, -0.601] of travel for 732 ms"
+      },
+      "drag": {
+        "file": "mobile-emulated-drag.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 279228,
+        "source": "page screenshot",
+        "note": "After a one-finger touch drag of (-140, +0) CSS px on the stage"
+      },
+      "together": {
+        "file": "mobile-emulated-together.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 284402,
+        "source": "page screenshot",
+        "note": "Pad held with one finger while a second finger drags the opposite way"
+      },
+      "compare": {
+        "file": "mobile-emulated-compare.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 241151,
+        "source": "page screenshot",
+        "note": "Compare dialog opened by tapping Compare"
+      },
+      "original": {
+        "file": "mobile-emulated-original.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 337205,
+        "source": "page screenshot",
+        "note": "Original inspector opened by tapping the original thumbnail"
+      },
+      "reset": {
+        "file": "mobile-emulated-reset.jpg",
+        "pixels": [
+          1170,
+          2532
+        ],
+        "bytes": 297165,
+        "source": "page screenshot",
+        "note": "After tapping Reset"
+      }
+    },
+    "viewport": [
+      390,
+      844
+    ],
+    "device_scale_factor": 3,
+    "review_api_absent_on_public_page": true,
+    "layout": {
+      "inner": [
+        390,
+        844
+      ],
+      "document": [
+        390,
+        844
+      ],
+      "hasTouchClass": false,
+      "pointerCoarse": true,
+      "title": "Improvisation No. 30 (Cannons)"
+    },
+    "control_boxes_css_before_touch": {
+      "joystick": {
+        "x": 14.390625,
+        "y": 725.609375,
+        "width": 104,
+        "height": 104
+      },
+      "compare_open": {
+        "x": 211.015625,
+        "y": 70.65625,
+        "width": 90.859375,
+        "height": 44
+      },
+      "reset": {
+        "x": 309.875,
+        "y": 70.65625,
+        "width": 68.125,
+        "height": 44
+      },
+      "original_open": {
+        "x": 239.40625,
+        "y": 653.828125,
+        "width": 132.59375,
+        "height": 133.171875
+      }
+    },
+    "stage_box_css": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844
+    },
+    "joystick_visible": true,
+    "has_touch_class": false,
+    "look_start_css": [
+      253.5,
+      337.6
+    ],
+    "joystick_box_css": {
+      "x": 14.390625,
+      "y": 725.609375,
+      "width": 104,
+      "height": 104
+    },
+    "touch_frames": {
+      "label": "desktop Chrome touch emulation (CDP touch events), not a real device",
+      "method": "passive touch listeners + requestAnimationFrame; only intervals with a contact down at both ends",
+      "frames_total": 496,
+      "sample_count": 254,
+      "active_seconds": 4.23,
+      "mean_fps": 60.0,
+      "mean_ms": 16.67,
+      "p50_ms": 16.7,
+      "p95_ms": 16.7
+    },
+    "two_touch_proof": {
+      "method": "passive touch + pointer listeners in the page; every animation frame stamped with the number of live contacts",
+      "max_contacts_whole_run": 2,
+      "pointerdowns_whole_run": 9,
+      "window": "together",
+      "frames_in_window": 86,
+      "frames_with_two_contacts": 83,
+      "max_contacts_in_window": 2,
+      "distinct_pointer_ids": [
+        4,
+        5
+      ],
+      "pointer_types": [
+        "touch"
+      ],
+      "pointer_targets": [
+        "joystick",
+        "stage-view"
+      ],
+      "genuine_two_touch": true
+    },
+    "difference_from_initial": {
+      "joystick": 17.47,
+      "drag": 28.41,
+      "together": 23.93,
+      "reset": 0.09
+    },
+    "difference_note": "Mean absolute grey difference (0-255) against the initial screenshot; raw numbers, not a pass/fail threshold.",
+    "video": {
+      "file": "mobile.mp4",
+      "start_s": 1.6,
+      "duration_s": 8.5,
+      "bytes": 458460,
+      "codec": "h264 (libx264 crf 27), no audio",
+      "source": "Playwright screencast recording (about 25 fps); use capture.json for frame timings",
+      "frame_check": {
+        "samples": 7,
+        "band_rows": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rejected": false,
+        "status": "ok",
+        "times_s": [
+          0.68,
+          1.87,
+          3.07,
+          4.26,
+          5.45,
+          6.65,
+          7.84
+        ]
+      }
+    }
+  },
+  "mobile_readings": {
+    "label": "phone emulation on the diagnostic page; camera read after each real touch gesture",
+    "url": "http://127.0.0.1:51712/?world=improvisation-30&review=1&joystick=1",
+    "stage_box_css": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844
+    },
+    "joystick_visible": true,
+    "has_touch_class": false,
+    "look_start_css": [
+      253.5,
+      337.6
+    ],
+    "joystick_box_css": {
+      "x": 14.390625,
+      "y": 725.609375,
+      "width": 104,
+      "height": 104
+    },
+    "two_touch_proof": {
+      "method": "passive touch + pointer listeners in the page; every animation frame stamped with the number of live contacts",
+      "max_contacts_whole_run": 2,
+      "pointerdowns_whole_run": 4,
+      "window": "together",
+      "frames_in_window": 80,
+      "frames_with_two_contacts": 78,
+      "max_contacts_in_window": 2,
+      "distinct_pointer_ids": [
+        4,
+        5
+      ],
+      "pointer_types": [
+        "touch"
+      ],
+      "pointer_targets": [
+        "joystick",
+        "stage-view"
+      ],
+      "genuine_two_touch": true
+    },
+    "poses": {
+      "start": {
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "yaw": 0,
+        "pitch": 3,
+        "fov": 92.85,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": 0,
+          "canStand": true
+        }
+      },
+      "joystick": {
+        "position": [
+          1.5584,
+          1.571,
+          -1.5584
+        ],
+        "yaw": 0,
+        "pitch": 3,
+        "fov": 92.85,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": -0.0291,
+          "canStand": true
+        },
+        "note": "After holding the touch pad at [0.601, -0.601] of travel for 732 ms"
+      },
+      "drag": {
+        "position": [
+          1.5584,
+          1.5709,
+          -1.5584
+        ],
+        "yaw": -50.4,
+        "pitch": 3,
+        "fov": 92.85,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": -0.0291,
+          "canStand": true
+        },
+        "note": "After a one-finger touch drag of (-140, +0) CSS px on the stage"
+      },
+      "together": {
+        "position": [
+          3.2443,
+          1.547,
+          -3.4219
+        ],
+        "yaw": -0.0,
+        "pitch": 3,
+        "fov": 92.85,
+        "eyeHeight": 1.6,
+        "ground": {
+          "y": -0.0529,
+          "canStand": true
+        },
+        "note": "Pad held with one finger while a second finger drags the opposite way"
+      }
+    },
+    "effects": {
+      "joystick_moved_m": 2.204,
+      "drag_turned_deg": 50.4,
+      "together_moved_m": 2.513,
+      "together_turned_deg": 50.4
+    },
+    "status": "done"
+  },
+  "finished": "2026-12-11T07:47:39+00:00",
+  "status": "complete",
+  "browser_errors": [],
+  "failures": [],
+  "files": [
+    "compare-front.jpg",
+    "dir-back.jpg",
+    "dir-front.jpg",
+    "dir-left.jpg",
+    "dir-right.jpg",
+    "dir-up.jpg",
+    "dir-zenith.jpg",
+    "manifest.skeleton.json",
+    "mobile-emulated-compare.jpg",
+    "mobile-emulated-drag.jpg",
+    "mobile-emulated-initial.jpg",
+    "mobile-emulated-joystick.jpg",
+    "mobile-emulated-original.jpg",
+    "mobile-emulated-reset.jpg",
+    "mobile-emulated-together.jpg",
+    "mobile.mp4",
+    "public-desktop-compare.jpg",
+    "public-desktop-initial.jpg",
+    "public-desktop-original.jpg",
+    "public-desktop-reset.jpg",
+    "public-desktop-walked.jpg",
+    "route-1-view.jpg",
+    "route-1.jpg",
+    "route-2-view.jpg",
+    "route-2.jpg",
+    "walks.mp4"
+  ],
+  "total_output_bytes": 9118510
+}

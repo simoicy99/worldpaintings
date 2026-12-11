@@ -1,0 +1,223 @@
+{
+  "worlds": [
+    {
+      "id": "improvisation-30",
+      "revision": "5afb5bbafdde9672c170a09e79dc9d2d0c3e743a",
+      "status": "passed",
+      "sky_mode": "outdoor",
+      "issues": [],
+      "plan": {
+        "left": "Move through a loose group of looping black arcs and thin crimson edges, pale turquoise planes layered behind.",
+        "right": "Broad yellow fields meet vermilion sails, suspended blue strokes and a broken black wheel arc. Open walking gaps.",
+        "back": "See the backs of folded white shapes, a lower lilac plane and independent sweeping charcoal ribbons over an ochre ground.",
+        "front": "Kandinsky’s improvisation has sweeping charcoal arcs, an ultramarine central mass, warm vermilion uprights and pale yellow disks; interpret these as individual sculptural forms that can be circled. Painterly, energetic, fully abstract.",
+        "up": "Close the view overhead as recorded for sky_mode 'outdoor' in the capture plan."
+      },
+      "hero_features": [
+        {
+          "feature": "Ultramarine mound",
+          "source_basis": "The central blue and cream area carries several looping rust lines.",
+          "implementation": "The mound has a rounded flank that can be approached closely, separate from the lines above it.",
+          "passed": true
+        },
+        {
+          "feature": "Wheel and burst",
+          "source_basis": "A dark wheel, white burst and ochre lines pull the lower right together.",
+          "implementation": "From the upper steps the wheel and burst overlap in a different order.",
+          "passed": true
+        },
+        {
+          "feature": "Red planes and stairs",
+          "source_basis": "Small red shapes stand upright amid the yellow bands.",
+          "implementation": "Across the room they become free-standing planes on terraces reached by real steps.",
+          "passed": true
+        }
+      ],
+      "captures": [
+        {
+          "view": "front",
+          "file": "capture/dir-front.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 3,
+          "viewport": [
+            1095,
+            1100
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The rust-coloured curves cross the large blue form at the centre. A dark spoked wheel, a pale burst and a red vertical shape anchor the lower and upper right."
+        },
+        {
+          "view": "left",
+          "file": "capture/dir-left.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 90,
+          "pitch": 3,
+          "viewport": [
+            1095,
+            1100
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Broad black arcs rise nearly vertically from the pale ground. Thinner red loops pass through the spaces between them."
+        },
+        {
+          "view": "right",
+          "file": "capture/dir-right.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": -90,
+          "pitch": 3,
+          "viewport": [
+            1095,
+            1100
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "A red sail-like plane stands on a dark upright above yellow steps. Long blue, yellow and red strokes cross the distance."
+        },
+        {
+          "view": "back",
+          "file": "capture/dir-back.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 180,
+          "pitch": 3,
+          "viewport": [
+            1095,
+            1100
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Pale rounded folds rise from the lavender floor. Two black strokes sweep above them at different heights."
+        },
+        {
+          "view": "up",
+          "file": "capture/dir-up.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 62,
+          "viewport": [
+            1095,
+            1100
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "Soft rose and white clouds blend into deeper blue-grey paint overhead."
+        },
+        {
+          "view": "zenith",
+          "file": "capture/dir-zenith.jpg",
+          "position": [
+            0,
+            1.6,
+            0
+          ],
+          "yaw": 0,
+          "pitch": 84,
+          "viewport": [
+            1095,
+            1100
+          ],
+          "inspected": true,
+          "passed": true,
+          "observation": "The top of the sky is quieter and bluer, with a soft-edged dark patch extending beyond the frame."
+        }
+      ],
+      "routes": [
+        {
+          "purpose": "Close detail. Walk right of the wheel and the gun carriage, past their trail poles in the turquoise basin. Stop at the ultramarine mound's right flank, where the rust cannon lines leave the carriage and climb over and round the mound toward the lantern and the onion loop.",
+          "input": "Real input from improvisation-30.json: R reset, then walk to (2.4, -2.4) by W holds and stage-drag turns; walk to (3.4, -5.6) by W holds and stage-drag turns; walk to (3.5, -8) by W holds and stage-drag turns; walk to (2.5, -10.2) by W holds and stage-drag turns; face (-0.4, 2.2, -12.6) by mouse drag; stop 500 ms; snapshot route-1-view; stop 300 ms",
+          "start": [
+            0,
+            1.6,
+            0
+          ],
+          "end": [
+            2.556,
+            1.6093,
+            -10.0655
+          ],
+          "file": "capture/route-1.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "Beside the blue mound, rust lines separate from its surface and rise across its side. Close by, the broken blue and cream brushmarks change direction over the bend."
+        },
+        {
+          "purpose": "Elevated view over the scene. Walk left round the stake thicket to the bastion and climb both flights of steps to the upper tier beside the pagoda. Look back down over the mound, at eye height 4.2 m, to the gun carriage, the white burst, the thicket, the yellow terraces with their sails, and the white folds behind the painter, with the cannon lines running past like rails to the pagoda.",
+          "input": "Real input from improvisation-30.json: R reset, then walk to (-6.15, -5.3) by W holds and stage-drag turns; walk to (-6.15, -9.2) by W holds and stage-drag turns; walk to (-6.15, -13.5) by W holds and stage-drag turns; walk to (-5, -13.6) by W holds and stage-drag turns; face (2, 0.8, -7) by mouse drag; stop 500 ms; snapshot route-2-view; stop 300 ms",
+          "start": [
+            0,
+            1.6,
+            0
+          ],
+          "end": [
+            -4.9994,
+            4.2,
+            -13.6002
+          ],
+          "file": "capture/route-2.jpg",
+          "inspected": true,
+          "passed": true,
+          "observation": "Looking back from the upper stair, the brown lines cross the white burst and wheel below. The yellow terraces and red planes now sit across the space on the far side."
+        }
+      ],
+      "checks": {
+        "composition": {
+          "passed": true,
+          "note": "The rust-coloured curves cross the large blue form at the centre. A dark spoked wheel, a pale burst and a red vertical shape anchor the lower and upper right. Measured landmarks project within 0.00031 of the museum image (worst: blue)."
+        },
+        "sky": {
+          "passed": true,
+          "note": "Soft rose and white clouds blend into deeper blue-grey paint overhead. The top of the sky is quieter and bluer, with a soft-edged dark patch extending beyond the frame."
+        },
+        "surroundings": {
+          "passed": true,
+          "note": "Broad black arcs rise nearly vertically from the pale ground. Thinner red loops pass through the spaces between them. A red sail-like plane stands on a dark upright above yellow steps. Long blue, yellow and red strokes cross the distance. Pale rounded folds rise from the lavender floor. Two black strokes sweep above them at different heights."
+        },
+        "hero_detail": {
+          "passed": true,
+          "note": "Ultramarine mound: The central blue and cream area carries several looping rust lines. The mound has a rounded flank that can be approached closely, separate from the lines above it. Wheel and burst: A dark wheel, white burst and ochre lines pull the lower right together. From the upper steps the wheel and burst overlap in a different order. Red planes and stairs: Small red shapes stand upright amid the yellow bands. Across the room they become free-standing planes on terraces reached by real steps."
+        },
+        "runtime": {
+          "passed": true,
+          "note": "Finite geometry: 314 geometries (314 drawable, 68 materials), no invalid or non-finite transforms, 915 standable samples within 8 m, start standable. route-1 ended 0.15 m from its target after 10.38 m (path 11.38 m), route-2 ended 0.00 m from its target after 14.49 m (path 17.32 m). Frame rate on the walks: 60 fps; 60 fps; long frames [0, 1]. No browser errors and no capture failures; 83 of 86 frames in the together window held two touch contacts (pointer ids [4, 5], touch)."
+        },
+        "mobile": {
+          "passed": true,
+          "note": "The phone starts with the blue centre and wheel in view. Moving and dragging reveals the edge of a yellow platform. The full original and the split comparison keep the painted square intact. The recorded touches changed the view (mean grey difference from the initial shot: joystick 17.47, drag 28.41, together 23.93, reset 0.09), and 83 of 86 frames in the together window held two touch contacts (pointer ids [4, 5], touch).",
+          "file": "capture/mobile-emulated-initial.jpg",
+          "viewport": [
+            390,
+            844
+          ]
+        },
+        "lighting": {
+          "passed": true,
+          "note": "The black lines stand sharply against the brighter ground. From the near mound, one side of the large blue form is shaded even where the adjacent cream and rust strokes remain bright.",
+          "file": "capture/dir-front.jpg",
+          "moved_file": "capture/route-1.jpg"
+        }
+      }
+    }
+  ]
+}

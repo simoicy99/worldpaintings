@@ -1,0 +1,78 @@
+{
+  "scene": "gulf-stream",
+  "opening": {
+    "position": [
+      0,
+      2.757,
+      0
+    ],
+    "yaw": 0,
+    "pitch": -10.096049468532891,
+    "fov": 36,
+    "aspect": 1.671641791044776
+  },
+  "geometry_count": 329,
+  "drawable_count": 329,
+  "instanced_objects": 0,
+  "materials": 18,
+  "invalid": [],
+  "walkable_0_5m_samples_within_8m": 66,
+  "sampled_ground_range": [
+    0.5,
+    1.157
+  ],
+  "start_walkable": true,
+  "anchors": [
+    {
+      "id": "head",
+      "world": [
+        0.9888728336659596,
+        1.845922857286816,
+        -8.056724887389347
+      ],
+      "in_scene": true,
+      "parent": "man:head"
+    },
+    {
+      "id": "hatch",
+      "world": [
+        -0.8564057054829582,
+        0.8988350657088344,
+        -10.696147748673608
+      ],
+      "in_scene": true,
+      "parent": "sloop:companionway"
+    },
+    {
+      "id": "bow",
+      "world": [
+        1.4691804587563668,
+        1.1854187265535867,
+        -7.4388319582654425
+      ],
+      "in_scene": true,
+      "parent": "sloop:transom"
+    },
+    {
+      "id": "fin",
+      "world": [
+        0.9789559560968569,
+        0.6171635643294384,
+        -6.276145458221435
+      ],
+      "in_scene": true,
+      "parent": "shark B open jaws:fin-0"
+    },
+    {
+      "id": "spout",
+      "world": [
+        219.8933718504751,
+        19.17198808675994,
+        -596.4302554764387
+      ],
+      "in_scene": true,
+      "parent": "waterspout"
+    }
+  ],
+  "checked_at": "2026-12-11T07:46:19.309875+00:00"
+}
