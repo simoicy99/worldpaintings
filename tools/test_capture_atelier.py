@@ -185,6 +185,30 @@ class Atelier(unittest.TestCase):
             layout = json.loads(path.read_text())
             self.assertEqual(atl.draw_overhead(world, layout, out)['unplaced_labels'], [], world)
 
+    def test_far_off_map_lookat_is_allowed_and_preserved(self):
+        lay = copy.deepcopy(LAYOUT)
+        lay['routes'][0]['lookAt'] = [26, 22, -246]
+        self.assertEqual(problems_for(lay), [])
+        for bad in ([float('nan'), 1, -5], [float('inf'), 1, -5], [1, 2]):
+            l2 = copy.deepcopy(LAYOUT)
+            l2['routes'][0]['lookAt'] = bad
+            self.assertTrue(any('lookAt' in p for p in problems_for(l2)), bad)
+        l3 = copy.deepcopy(LAYOUT)
+        l3['routes'][0]['waypoints'].append([40, 0])
+        self.assertTrue(any('outside bounds' in p for p in problems_for(l3)))
+        root = make_root(lay)
+        res = atl.process('demo', root, False, False)
+        self.assertEqual(res['unplaced_labels'], [])
+        plan = json.loads((root / 'tools/capture/demo.json').read_text())
+        self.assertIn({'face_toward': [26, 22, -246]}, plan['routes'][0]['steps'])
+        text = (root / 'references/demo/overhead.txt').read_text()
+        self.assertIn('lookAt (26, 22, -246)  [off map', text)
+        self.assertNotIn('off map', text.split('Route 2 (')[1])
+        self.assertTrue((root / 'references/demo/overhead.png').stat().st_size > 500)
+        self.assertTrue(atl.look_on_map(lay['bounds'], [-6, 4, -12]))
+        self.assertFalse(atl.look_on_map(lay['bounds'], [26, 22, -246]))
+        self.assertEqual(atl.exact_g(0.1234567), '0.1234567')
+
     def test_source_anchor_mismatch(self):
         problems = []
         atl.check_source('demo', {'title': 't', 'museum': 'm', 'accession': 'a', 'size': [100, 50]},

@@ -162,8 +162,8 @@ def check_layout(layout, problems, warnings):
                     problems.append('route %s waypoint %s lies outside bounds' % (rid, w))
         if not nums(route.get('lookAt'), 3):
             problems.append('route %s lookAt must be [x, y, z]' % rid)
-        elif inside and not inside([route['lookAt'][0], route['lookAt'][2]]):
-            problems.append('route %s lookAt %s lies outside bounds' % (rid, route['lookAt']))
+        # lookAt only needs to be finite: at genuine distance scale the view may end on the map and face a
+        # horizon target beyond it. Painter, waypoints and features stay bounds-checked.
         target = route.get('target')
         if not isinstance(target, str) or not target.strip():
             problems.append('route %s needs a target (the named subject or structure it finishes on)' % rid)
@@ -271,7 +271,7 @@ def build_plan(world, layout, source):
     for index, route in enumerate(layout['routes']):
         wps = route['waypoints']
         steps = [{'walk_to': [round(x, 3), round(z, 3)]} for x, z in wps]
-        steps.append({'face_toward': [round(v, 3) for v in route['lookAt']]})
+        steps.append({'face_toward': list(route['lookAt'])})
         steps += [{'wait': 500}, {'snapshot': '%s-view' % route['id']}, {'wait': 300}]
         routes.append({
             'id': 'route-%d-%s' % (index + 1, route['id']) if not route['id'].startswith('route-') else route['id'],
@@ -414,6 +414,15 @@ def dashed(draw, a, b, color, width=2, dash=9, gap=7):
         e = min(d, t + dash)
         draw.line([(a[0] + ux * t, a[1] + uy * t), (a[0] + ux * e, a[1] + uy * e)], fill=color, width=width)
         t += dash + gap
+
+
+def exact_g(v):
+    """%g when it round-trips (so existing text is unchanged), otherwise the exact repr."""
+    return '%g' % v if float('%g' % v) == v else repr(v)
+
+
+def look_on_map(bounds, look):
+    return bounds[0] <= look[0] <= bounds[2] and bounds[1] <= look[2] <= bounds[3]
 
 
 def clip_to_rect(a, b, rect):
@@ -569,6 +578,7 @@ def _render(world, layout, out_png, pins):
 
     # ---- routes
     P = px(painter)
+    off_tips = {}
     for i, r in enumerate(routes):
         col = PALETTE[i % len(PALETTE)]
         pts = [P] + [px(wp) for wp in r['waypoints']]
@@ -582,11 +592,16 @@ def _render(world, layout, out_png, pins):
                 arrow(d, (m[0] - u[0] * 12, m[1] - u[1] * 12), (m[0] + u[0] * 14, m[1] + u[1] * 14), col, 5, 17)
         end = pts[-1]
         look = px([r['lookAt'][0], r['lookAt'][2]])
-        if math.dist(end, look) > 24:
-            tip = clip_to_rect(end, look, plot)
-            dashed(d, end, tip, col, 3)
-            arrow(d, end, tip, col, 3, 12)
-            d.ellipse([tip[0] - 5, tip[1] - 5, tip[0] + 5, tip[1] + 5], outline=col, width=3)
+        if look_on_map(layout['bounds'], r['lookAt']):
+            if math.dist(end, look) > 24:
+                dashed(d, end, look, col, 3)
+                arrow(d, end, look, col, 3, 12)
+                d.ellipse([look[0] - 5, look[1] - 5, look[0] + 5, look[1] + 5], outline=col, width=3)
+        else:  # off-map: direction only. Dotted shaft, big filled head at the edge, no ring (no true point here)
+            tip = clip_to_rect(end, look, (plot[0] + 8, plot[1] + 8, plot[2] - 8, plot[3] - 8))
+            dashed(d, end, tip, col, 3, dash=3, gap=6)
+            arrow(d, end, tip, col, 3, 22)
+            off_tips[r['id']] = tip
     for i, r in enumerate(routes):
         col = PALETTE[i % len(PALETTE)]
         for n, wp in enumerate(r['waypoints'], 1):
@@ -609,6 +624,8 @@ def _render(world, layout, out_png, pins):
                 q = (a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n)
                 placer.add((q[0] - 9, q[1] - 9, q[0] + 9, q[1] + 9))
         look, end = px([r['lookAt'][0], r['lookAt'][2]]), pts[-1]
+        if r['id'] in off_tips:
+            look = off_tips[r['id']]
         if math.dist(end, look) < 400:
             for k in range(1, 9):
                 q = (end[0] + (look[0] - end[0]) * k / 8, end[1] + (look[1] - end[1]) * k / 8)
@@ -657,6 +674,11 @@ def _render(world, layout, out_png, pins):
         tgt = names.get(r['target'])
         end_text = 'Route %d end%s' % (i + 1, (', facing #%d' % tgt) if (pins and tgt) else '')
         box_label(d, placer, end_text, f_tag, pts[-1], col, 'end %s' % r['id'])
+        if r['id'] in off_tips:
+            tx, ty = off_tips[r['id']]
+            box_label(d, placer, 'R%d looks off map (%g, %g)' % (i + 1, r['lookAt'][0], r['lookAt'][2]), f_tag,
+                      (min(max(tx, plot[0] + 110), plot[2] - 110), min(max(ty, plot[1] + 24), plot[3] - 24)),
+                      col, 'offmap %s' % r['id'])
 
     # ---- trim anything that ran past the bounds, then axes
     for strip in ((0, 100, lx - 1, plot[1] - 2), (0, plot[1] - 2, plot[0] - 2, plot[3] + 2),
@@ -704,8 +726,13 @@ def _render(world, layout, out_png, pins):
     d.text((lx + 70, y + 2), 'Route, waypoints numbered in order', font=f_body, fill=INK)
     y += 38
     dashed(d, (lx, y + 12), (lx + 52, y + 12), PALETTE[0], 3)
-    d.text((lx + 70, y + 2), 'Final view direction (ring = lookAt)', font=f_body, fill=INK)
+    d.text((lx + 70, y + 2), 'Final view direction (ring = true lookAt on map)', font=f_body, fill=INK)
     y += 38
+    if any(not look_on_map(layout['bounds'], r['lookAt']) for r in routes):
+        dashed(d, (lx, y + 12), (lx + 40, y + 12), PALETTE[0], 3, dash=3, gap=6)
+        arrow(d, (lx + 36, y + 12), (lx + 56, y + 12), PALETTE[0], 3, 18)
+        d.text((lx + 70, y + 2), 'Dotted arrow at map edge: lookAt is off map (direction only)', font=f_body, fill=INK)
+        y += 38
     d.rectangle([lx, y, lx + 26, y + 20], outline=INK, width=3)
     d.text((lx + 40, y), 'Plan bounds; boxed waypoint = route end', font=f_body, fill=INK)
     y += 50
@@ -755,7 +782,9 @@ def overhead_text(world, layout):
         out.append('     %s' % r['purpose'])
         out.append('     start (%g, %g)' % tuple(painter) + ''.join(
             '  ->  (%g, %g) [%.1f m]' % (b[0], b[1], math.dist(a, b)) for a, b in zip(pts, pts[1:])))
-        out.append('     lookAt (%g, %g, %g)' % tuple(r['lookAt']))
+        out.append('     lookAt (%s)%s' % (', '.join(exact_g(v) for v in r['lookAt']),
+                                          '' if look_on_map(layout['bounds'], r['lookAt']) else
+                                          '  [off map: finite far target, direction only on overhead.png]'))
     # coarse character map from the same numbers
     cols, rows = 72, max(8, int(72 * (maxz - minz) / (maxx - minx) * 0.5))
     grid = [['.'] * cols for _ in range(rows)]

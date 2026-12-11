@@ -1,0 +1,15 @@
+{
+  "id": "andes",
+  "source_rect_uv": [
+    0.18,
+    0.325,
+    0.82,
+    0.6741667
+  ],
+  "purpose": "An extended clean background behind physically reconstructed foreground objects. The opening still uses the museum crop.",
+  "prompt": "Paint one full-bleed SQUARE continuous environmental background plate for a historically grounded walkable painting. The first reference is a position guide: the museum painting is centered at normalized rectangle [0.18, 0.325, 0.82, 0.6741667] on a wider square. Use the original central composition only to REGISTER horizon height, sloping terrain, lighting and brushwork. The large margins are working space, not a mat. Fill the entire square, expand naturally beyond all four edges, no border or inset, no edge of canvas; maintain the internal geometry and perspective of the guide when central occluding objects are removed. The second reference is the same museum landscape at full size, supplied for the brushwork and palette. A quiet unoccupied Andean valley in the damp, dense atmosphere of Frederic Church’s painting, with the snowy distant massif, scattered mid-valley fields, rainforest slopes and water. Strip away all foreground tall dark tree trunks, large crossing limbs, near shrubs, near traveller, cross, props, leaning vegetation and prominent foreground rocks. Reveal the shaded, earthy, softly mossy near path and understory behind, with misty mid-valley foliage and distant sunlit foothills, keeping the bright far sky and snowy peaks at the guide height. Continue beyond the framing crop using the same airy palette and dense botanical brushwork, with no additional isolated large waterfall, ceremonial cross, duplicate peak, people or full tree silhouette in the middle. This asset should be what the painter would see in one continuous space if the objects right in front of the painter had been physically removed. Maintain relative horizon altitude in the square guide. No lettering, text labels, diagrams or composite visible.",
+  "registered_guide_sha256": "3b69af2517044e543a7e941fab05a3060989e800da825edb93ae4947da2ba212",
+  "final_webp_sha256": "f560607b12b86d5408c320025aea42251c525907706251b6ae1ae897301956da",
+  "generation": "OpenAI ImageGen, source-registered edit.",
+  "review": "The square opens the valley around the snowy massif and waterfall. The cross, people and nearest trunks are gone, leaving a path and low foliage in the area that moving around those objects reveals."
+}
