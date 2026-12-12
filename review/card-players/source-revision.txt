@@ -1,7 +1,7 @@
 world: card-players
-manifest revision: 03f0dbd5c9e0e042c36345e9043e2714085ee46d
-capture git head: 03f0dbd5c9e0e042c36345e9043e2714085ee46d
+manifest revision: e42b1a64033495d0e67e1507881b7099a4f3071b
+capture git head: e42b1a64033495d0e67e1507881b7099a4f3071b
 capture dirty paths: 0
-capture finished: 2026-12-11T08:40:50+00:00
+capture finished: 2026-12-12T00:09:01+00:00
 plan sha256: 101f3284a46a03ca836a90b1064abbd11ab854f189340c6e466e78bc3c9513bf
 validation: validation.json passed

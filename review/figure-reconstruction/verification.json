@@ -1,0 +1,1715 @@
+{
+  "title": "Walking around the figures",
+  "verifiedAtUTC": "2026-12-12T00:09:17.130594+00:00",
+  "verificationEnvironment": "Production build before publication",
+  "sourceRevision": "e42b1a64033495d0e67e1507881b7099a4f3071b",
+  "sourceTree": "https://github.com/simoicy99/worldpaintings/tree/e42b1a64033495d0e67e1507881b7099a4f3071b",
+  "previousRevision": "40a119474fb38ae4eb24d75139a58859f504b92e",
+  "scope": {
+    "knownWorldsScreened": 45,
+    "existingRouteEndpointsLookedAt": 90,
+    "surveyContactSheets": [
+      "gallery-walks-01-15.jpg",
+      "gallery-walks-16-30.jpg",
+      "gallery-walks-31-45.jpg"
+    ],
+    "worldsWithRebuiltFigures": [
+      "socrates",
+      "card-players",
+      "madame-x"
+    ],
+    "furtherObservedIssue": "Circus Sideshow still has a featureless face on the ticket seller at its first walk endpoint."
+  },
+  "method": {
+    "screenshotRegistration": {
+      "method": "Scale the captured viewport to 1092x657, exclude application chrome and match SIFT features to an independent keyboard walk in the old public build. Descriptor ratio <0.72 and displacement <15 px.",
+      "matches": 168,
+      "medianPixels": 3.22,
+      "p90Pixels": 5.66,
+      "inspectionViewport": [
+        1092,
+        657
+      ]
+    },
+    "walking": "Real keyboard and pointer travel from Reset. Browser animation clock controls repeatable steps. Camera samples are read-only.",
+    "openingComparison": "The original in Compare and the independent WebGL render share the same viewpoint and aspect. Error is mean absolute RGB difference on a 0–255 scale. A close front image alone cannot establish figure quality.",
+    "surfaceInspection": "The first drawable surface under each museum landmark must be the intended part, with the registered point within five centimetres.",
+    "geometryInspection": "The two geometry renders use the same camera. A normal material replaces all surface paint to expose faceting, silhouettes and duplicated forms.",
+    "phone": "iPhone 13 emulation on a Mac in installed Chrome and Playwright WebKit. Chrome receives touch joystick, a separate drag and a jump tap. WebKit receives the jump tap. Hardware phones were not measured."
+  },
+  "originalFailure": {
+    "oldFirstSurfaceAtTheOriginallyRegisteredFinger": "atelier:socrates/prison/prison:back-wall",
+    "distanceFromOriginalMarkerMetres": 1.6243,
+    "allThreePreviousCloseupsRejected": true,
+    "previousLandmarksOnWrongOrUnregisteredSurfaces": {
+      "socrates": [
+        "finger",
+        "plato",
+        "bed",
+        "arch"
+      ],
+      "card-players": [
+        "pipe",
+        "left-hat"
+      ],
+      "madame-x": [
+        "profile"
+      ]
+    }
+  },
+  "sampledLighting": {
+    "method": "Manually chosen patches on the visible subject and comparison surface, sampled in the museum image, aligned artist-view render, and a real walked render. Median display luma uses the Rec. 709 RGB coefficients on 0–255 channel values. These illustrate the lighting observations.",
+    "worlds": {
+      "socrates": {
+        "reference": {
+          "patches": [
+            {
+              "subject": "Sunlit torso",
+              "sourceRectangleUV": [
+                0.627,
+                0.44,
+                0.658,
+                0.49
+              ],
+              "medianDisplayLuma_0_255": 116.06
+            },
+            {
+              "subject": "Shaded masonry",
+              "sourceRectangleUV": [
+                0.55,
+                0.19,
+                0.6,
+                0.23
+              ],
+              "medianDisplayLuma_0_255": 36.99
+            }
+          ],
+          "medianLumaDifference": 79.07
+        },
+        "opening": {
+          "patches": [
+            {
+              "subject": "Sunlit torso",
+              "sourceRectangleUV": [
+                0.627,
+                0.44,
+                0.658,
+                0.49
+              ],
+              "medianDisplayLuma_0_255": 116.24
+            },
+            {
+              "subject": "Shaded masonry",
+              "sourceRectangleUV": [
+                0.55,
+                0.19,
+                0.6,
+                0.23
+              ],
+              "medianDisplayLuma_0_255": 35.63
+            }
+          ],
+          "medianLumaDifference": 80.61
+        },
+        "moved": {
+          "patches": [
+            {
+              "subject": "Sunlit torso",
+              "sourceRectangleUV": [
+                0.55,
+                0.82,
+                0.63,
+                0.88
+              ],
+              "medianDisplayLuma_0_255": 120.05
+            },
+            {
+              "subject": "Shaded masonry",
+              "sourceRectangleUV": [
+                0.28,
+                0.32,
+                0.36,
+                0.39
+              ],
+              "medianDisplayLuma_0_255": 38.13
+            }
+          ],
+          "medianLumaDifference": 81.92
+        },
+        "movedView": "cup"
+      },
+      "card-players": {
+        "reference": {
+          "patches": [
+            {
+              "subject": "Light tabletop",
+              "sourceRectangleUV": [
+                0.435,
+                0.709,
+                0.485,
+                0.727
+              ],
+              "medianDisplayLuma_0_255": 163.95
+            },
+            {
+              "subject": "Centre player’s felt hat",
+              "sourceRectangleUV": [
+                0.532,
+                0.291,
+                0.554,
+                0.318
+              ],
+              "medianDisplayLuma_0_255": 51.28
+            }
+          ],
+          "medianLumaDifference": 112.67
+        },
+        "opening": {
+          "patches": [
+            {
+              "subject": "Light tabletop",
+              "sourceRectangleUV": [
+                0.435,
+                0.709,
+                0.485,
+                0.727
+              ],
+              "medianDisplayLuma_0_255": 162.08
+            },
+            {
+              "subject": "Centre player’s felt hat",
+              "sourceRectangleUV": [
+                0.532,
+                0.291,
+                0.554,
+                0.318
+              ],
+              "medianDisplayLuma_0_255": 50.74
+            }
+          ],
+          "medianLumaDifference": 111.34
+        },
+        "moved": {
+          "patches": [
+            {
+              "subject": "Light tabletop",
+              "sourceRectangleUV": [
+                0.17,
+                0.905,
+                0.27,
+                0.946
+              ],
+              "medianDisplayLuma_0_255": 122.87
+            },
+            {
+              "subject": "Centre player’s felt hat",
+              "sourceRectangleUV": [
+                0.51,
+                0.105,
+                0.565,
+                0.15
+              ],
+              "medianDisplayLuma_0_255": 43.0
+            }
+          ],
+          "medianLumaDifference": 79.87
+        },
+        "movedView": "table"
+      },
+      "madame-x": {
+        "reference": {
+          "patches": [
+            {
+              "subject": "Light on skin",
+              "sourceRectangleUV": [
+                0.428,
+                0.287,
+                0.47,
+                0.31
+              ],
+              "medianDisplayLuma_0_255": 175.92
+            },
+            {
+              "subject": "Studio wall",
+              "sourceRectangleUV": [
+                0.2,
+                0.27,
+                0.26,
+                0.31
+              ],
+              "medianDisplayLuma_0_255": 68.11
+            }
+          ],
+          "medianLumaDifference": 107.81
+        },
+        "opening": {
+          "patches": [
+            {
+              "subject": "Light on skin",
+              "sourceRectangleUV": [
+                0.428,
+                0.287,
+                0.47,
+                0.31
+              ],
+              "medianDisplayLuma_0_255": 176.0
+            },
+            {
+              "subject": "Studio wall",
+              "sourceRectangleUV": [
+                0.2,
+                0.27,
+                0.26,
+                0.31
+              ],
+              "medianDisplayLuma_0_255": 68.04
+            }
+          ],
+          "medianLumaDifference": 107.96
+        },
+        "moved": {
+          "patches": [
+            {
+              "subject": "Light on skin",
+              "sourceRectangleUV": [
+                0.433,
+                0.5,
+                0.475,
+                0.545
+              ],
+              "medianDisplayLuma_0_255": 178.26
+            },
+            {
+              "subject": "Studio wall",
+              "sourceRectangleUV": [
+                0.25,
+                0.48,
+                0.32,
+                0.55
+              ],
+              "medianDisplayLuma_0_255": 58.54
+            }
+          ],
+          "medianLumaDifference": 119.72
+        },
+        "movedView": "profile"
+      }
+    }
+  },
+  "lightingGateControls": {
+    "socrates": {
+      "intact": {
+        "pinnedUpstreamPassed": true,
+        "lightingGatePassed": true,
+        "lightingObservations": []
+      },
+      "noLighting": {
+        "pinnedUpstreamPassed": true,
+        "lightingGatePassed": false,
+        "lightingObservations": [
+          "socrates: missing checks.lighting (separate lighting review is required)"
+        ]
+      },
+      "missingMovedFrame": {
+        "pinnedUpstreamPassed": true,
+        "lightingGatePassed": false,
+        "lightingObservations": [
+          "socrates/lighting: moved_file must name at least one route file of this world"
+        ]
+      },
+      "sameFrameTwice": {
+        "pinnedUpstreamPassed": true,
+        "lightingGatePassed": false,
+        "lightingObservations": [
+          "socrates/lighting: moved_file capture/dir-front.jpg is not associated: it is a direction capture; use file"
+        ]
+      }
+    },
+    "card-players": {
+      "intact": {
+        "pinnedUpstreamPassed": true,
+        "lightingGatePassed": true,
+        "lightingObservations": []
+      },
+      "noLighting": {
+        "pinnedUpstreamPassed": true,
+        "lightingGatePassed": false,
+        "lightingObservations": [
+          "card-players: missing checks.lighting (separate lighting review is required)"
+        ]
+      },
+      "missingMovedFrame": {
+        "pinnedUpstreamPassed": true,
+        "lightingGatePassed": false,
+        "lightingObservations": [
+          "card-players/lighting: moved_file must name at least one route file of this world"
+        ]
+      },
+      "sameFrameTwice": {
+        "pinnedUpstreamPassed": true,
+        "lightingGatePassed": false,
+        "lightingObservations": [
+          "card-players/lighting: moved_file capture/dir-front.jpg is not associated: it is a direction capture; use file"
+        ]
+      }
+    },
+    "madame-x": {
+      "intact": {
+        "pinnedUpstreamPassed": true,
+        "lightingGatePassed": true,
+        "lightingObservations": []
+      },
+      "noLighting": {
+        "pinnedUpstreamPassed": true,
+        "lightingGatePassed": false,
+        "lightingObservations": [
+          "madame-x: missing checks.lighting (separate lighting review is required)"
+        ]
+      },
+      "missingMovedFrame": {
+        "pinnedUpstreamPassed": true,
+        "lightingGatePassed": false,
+        "lightingObservations": [
+          "madame-x/lighting: moved_file must name at least one route file of this world"
+        ]
+      },
+      "sameFrameTwice": {
+        "pinnedUpstreamPassed": true,
+        "lightingGatePassed": false,
+        "lightingObservations": [
+          "madame-x/lighting: moved_file capture/dir-front.jpg is not associated: it is a direction capture; use file"
+        ]
+      }
+    }
+  },
+  "physicalLandmarksPassed": 15,
+  "calibratedCloseups": {
+    "socrates": {
+      "museum": "https://www.metmuseum.org/art/collection/search/436105",
+      "play": "https://simoicy99.github.io/worldpaintings/?world=socrates&view=right-aisle",
+      "pairedFrames": [
+        "socrates-before.jpg",
+        "socrates-after.jpg"
+      ],
+      "sourceComparison": {
+        "sourceWindowUV": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "meanAbsoluteRGB_0_255": 6.277,
+        "luminanceCorrelation": 0.801
+      },
+      "inspection": "The lamp divides the red-clad attendant from Socrates in white. The copper cup hangs between their hands. The arch, bed and seated Crito hold their places around them. Socrates’ jaw is squarer and the mourners on the right form a more upright cluster than in David’s painting.",
+      "largestObservedDifference": "Crito’s blue cloak has a broad, stiff shoulder from the right aisle. Several background mourners share a face, and Socrates’ beard has less grey curl and a squarer lower edge than David’s.",
+      "sourceLandmarksRemeasured": [
+        "arch",
+        "cup",
+        "finger"
+      ],
+      "visibleSurfaceChecks": [
+        {
+          "id": "finger",
+          "sourcePixel": [
+            1165,
+            330
+          ],
+          "firstVisibleMesh": "atelier:socrates/people/socrates/socrates:body",
+          "markerDistanceMetres": 0.0
+        },
+        {
+          "id": "cup",
+          "sourcePixel": [
+            883,
+            503
+          ],
+          "firstVisibleMesh": "atelier:socrates/people/cup",
+          "markerDistanceMetres": 0.0
+        },
+        {
+          "id": "plato",
+          "sourcePixel": [
+            460,
+            549
+          ],
+          "firstVisibleMesh": "atelier:socrates/people/plato/plato/plato:head",
+          "markerDistanceMetres": 0.0
+        },
+        {
+          "id": "bed",
+          "sourcePixel": [
+            1036,
+            712
+          ],
+          "firstVisibleMesh": "atelier:socrates/people/socrates/socrates:linen-lap",
+          "markerDistanceMetres": 0.0
+        },
+        {
+          "id": "arch",
+          "sourcePixel": [
+            573,
+            201
+          ],
+          "firstVisibleMesh": "atelier:socrates/prison/prison:passage/prison:arch-reveal",
+          "markerDistanceMetres": 0.0
+        }
+      ],
+      "walkedViews": {
+        "reported": {
+          "positionMetres": [
+            3.896,
+            1.55,
+            -5.9184
+          ],
+          "yawDegrees": 83.732,
+          "pitchDegrees": 1.005,
+          "walkedViaXZMetres": [
+            [
+              0,
+              0
+            ],
+            [
+              3.888,
+              0
+            ],
+            [
+              3.896,
+              -5.9184
+            ]
+          ],
+          "jumpHeightMetres": 0.5992,
+          "landed": true
+        },
+        "aisle": {
+          "positionMetres": [
+            3.8995,
+            1.55,
+            -4.5432
+          ],
+          "yawDegrees": 65.573,
+          "pitchDegrees": 2.422,
+          "walkedViaXZMetres": [
+            [
+              0,
+              0
+            ],
+            [
+              3.6399,
+              -1.097
+            ],
+            [
+              3.8995,
+              -4.5432
+            ]
+          ],
+          "jumpHeightMetres": 0.5992,
+          "landed": true
+        },
+        "cup": {
+          "positionMetres": [
+            0.2985,
+            1.55,
+            -4.7162
+          ],
+          "yawDegrees": -12.368,
+          "pitchDegrees": 6.511,
+          "walkedViaXZMetres": [
+            [
+              0,
+              0
+            ],
+            [
+              0.5448,
+              -2.1793
+            ],
+            [
+              0.2985,
+              -4.7162
+            ]
+          ],
+          "jumpHeightMetres": 0.5992,
+          "landed": true
+        },
+        "plato": {
+          "positionMetres": [
+            -3.0463,
+            1.55,
+            -10.9839
+          ],
+          "yawDegrees": -156.77,
+          "pitchDegrees": 1.617,
+          "walkedViaXZMetres": [
+            [
+              0,
+              0
+            ],
+            [
+              -3.1622,
+              -4.2163
+            ],
+            [
+              -2.9488,
+              -7.0162
+            ],
+            [
+              -2.4607,
+              -7.2939
+            ],
+            [
+              -2.4498,
+              -8.4171
+            ],
+            [
+              -3.0463,
+              -10.9839
+            ]
+          ],
+          "jumpHeightMetres": 0.5992,
+          "landed": true
+        }
+      },
+      "savedLink": {
+        "measuredWalkToDirectLinkMetres": 0.0,
+        "yawErrorDegrees": 0.0,
+        "grounded": true,
+        "resetToArtistPose": true,
+        "comparisonRestoredSceneMeanRGB_0_255": 0.09,
+        "resetChangedDisplayedView": 17.292,
+        "unrecognisedViewUsesPainting": true,
+        "passed": true
+      },
+      "canonicalWalkFilm": "../socrates/walks.mp4",
+      "canonicalWalks": [
+        {
+          "id": "route-1-to-the-cup",
+          "distanceMetres": 4.635,
+          "endRegion": {
+            "centre": [
+              0.3,
+              -4.7
+            ],
+            "radius": 0.6,
+            "measured_xz": [
+              0.3119,
+              -4.5612
+            ],
+            "distance_m": 0.139,
+            "inside": true
+          }
+        },
+        {
+          "id": "route-2-through-the-prison-door",
+          "distanceMetres": 12.105,
+          "endRegion": {
+            "centre": [
+              -3.05,
+              -11.0
+            ],
+            "radius": 0.6,
+            "measured_xz": [
+              -3.0137,
+              -10.8329
+            ],
+            "distance_m": 0.171,
+            "inside": true
+          }
+        }
+      ],
+      "lighting": {
+        "visualObservation": "At the opening a warm light crosses Socrates’ chest and white linen against the dark wall. At the cup the same light picks out his forearm and the copper rim. The hand supporting the stem remains in softer shade.",
+        "pinnedValidatorPassed": true,
+        "lightingEvidencePassed": true
+      },
+      "phone": {
+        "chrome": {
+          "joystickDisplacementMetres": 0.5934,
+          "dragYawDegrees": 8.64,
+          "jumpApexMetres": 0.6,
+          "landed": true,
+          "passed": true
+        },
+        "webkit": {
+          "jumpApexMetres": 0.5998,
+          "landed": true,
+          "passed": true
+        }
+      },
+      "acceptedViewGate": {
+        "pose_verified": true,
+        "rois": {
+          "face_arm": {
+            "lf_after": 0.00185,
+            "mae_after": 0.00407,
+            "lf_before": 0.0655,
+            "mae_before": 0.05186,
+            "separation": 0.06551
+          },
+          "right_robes": {
+            "lf_after": 0.00182,
+            "mae_after": 0.00436,
+            "lf_before": 0.05912,
+            "mae_before": 0.05374,
+            "separation": 0.0592
+          }
+        },
+        "passed": true
+      }
+    },
+    "card-players": {
+      "museum": "https://www.metmuseum.org/art/collection/search/435868",
+      "play": "https://simoicy99.github.io/worldpaintings/?world=card-players&view=blue-coat",
+      "pairedFrames": [
+        "card-players-before.jpg",
+        "card-players-after.jpg"
+      ],
+      "sourceComparison": {
+        "sourceWindowUV": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "meanAbsoluteRGB_0_255": 9.519,
+        "luminanceCorrelation": 0.884
+      },
+      "inspection": "Three men sit around the pale rectangular table beneath a standing pipe smoker. The left player’s dark lapels frame his shirt, the centre man holds the cards, and the curved blue sleeve reaches in from the right. The centre bowler has a taller crown than the painted hat.",
+      "largestObservedDifference": "The centre bowler is taller and rounder than Cézanne’s. His broken brushstrokes in the sleeves, fingers and coat backs also simplify into larger passages of colour when seen from across the table.",
+      "sourceLandmarksRemeasured": [
+        "left-hat",
+        "pipe"
+      ],
+      "visibleSurfaceChecks": [
+        {
+          "id": "pipe",
+          "sourcePixel": [
+            626,
+            155
+          ],
+          "firstVisibleMesh": "atelier:card-players/observer/observer:pipe-stem",
+          "markerDistanceMetres": 0.0
+        },
+        {
+          "id": "left-hat",
+          "sourcePixel": [
+            494,
+            430
+          ],
+          "firstVisibleMesh": "atelier:card-players/left-player/left-player:hat",
+          "markerDistanceMetres": 0.0
+        },
+        {
+          "id": "center-hat",
+          "sourcePixel": [
+            896,
+            434
+          ],
+          "firstVisibleMesh": "atelier:card-players/center-player/center-player:hat",
+          "markerDistanceMetres": 0.0
+        },
+        {
+          "id": "cards",
+          "sourcePixel": [
+            887,
+            857
+          ],
+          "firstVisibleMesh": "atelier:card-players/card-table/card-table:cards",
+          "markerDistanceMetres": 0.0
+        },
+        {
+          "id": "drawer",
+          "sourcePixel": [
+            851,
+            1036
+          ],
+          "firstVisibleMesh": "atelier:card-players/card-table/card-table:drawer-face",
+          "markerDistanceMetres": 0.0
+        }
+      ],
+      "walkedViews": {
+        "table": {
+          "positionMetres": [
+            -0.1056,
+            1.58,
+            -2.0312
+          ],
+          "yawDegrees": -4.52,
+          "pitchDegrees": -20.63,
+          "walkedViaXZMetres": [
+            [
+              0,
+              0
+            ],
+            [
+              -0.3508,
+              -1.2027
+            ],
+            [
+              -0.1056,
+              -2.0312
+            ]
+          ],
+          "jumpHeightMetres": 0.5992,
+          "landed": true
+        },
+        "blue": {
+          "positionMetres": [
+            1.6999,
+            1.58,
+            -4.0036
+          ],
+          "yawDegrees": 103.826,
+          "pitchDegrees": -13.966,
+          "walkedViaXZMetres": [
+            [
+              0,
+              0
+            ],
+            [
+              1.2934,
+              -1.3929
+            ],
+            [
+              1.7443,
+              -2.8813
+            ],
+            [
+              1.6999,
+              -4.0036
+            ]
+          ],
+          "jumpHeightMetres": 0.5992,
+          "landed": true
+        },
+        "opposite": {
+          "positionMetres": [
+            -1.7588,
+            1.58,
+            -3.3449
+          ],
+          "yawDegrees": -78.953,
+          "pitchDegrees": -10.994,
+          "walkedViaXZMetres": [
+            [
+              0,
+              0
+            ],
+            [
+              -1.639,
+              -1.8377
+            ],
+            [
+              -1.7588,
+              -3.3449
+            ]
+          ],
+          "jumpHeightMetres": 0.5992,
+          "landed": true
+        }
+      },
+      "savedLink": {
+        "measuredWalkToDirectLinkMetres": 0.0,
+        "yawErrorDegrees": 0.0,
+        "grounded": true,
+        "resetToArtistPose": true,
+        "comparisonRestoredSceneMeanRGB_0_255": 0.064,
+        "resetChangedDisplayedView": 32.761,
+        "unrecognisedViewUsesPainting": true,
+        "passed": true
+      },
+      "canonicalWalkFilm": "../card-players/walks.mp4",
+      "canonicalWalks": [
+        {
+          "id": "route-1-to-the-cards",
+          "distanceMetres": 2.025,
+          "endRegion": {
+            "centre": [
+              -0.1,
+              -2.05
+            ],
+            "radius": 0.6,
+            "measured_xz": [
+              -0.1173,
+              -1.9632
+            ],
+            "distance_m": 0.089,
+            "inside": true
+          }
+        },
+        {
+          "id": "route-2-behind-the-blue-coat",
+          "distanceMetres": 4.455,
+          "endRegion": {
+            "centre": [
+              1.7,
+              -4.0
+            ],
+            "radius": 0.6,
+            "measured_xz": [
+              1.6994,
+              -3.9024
+            ],
+            "distance_m": 0.098,
+            "inside": true
+          }
+        }
+      ],
+      "lighting": {
+        "visualObservation": "The pale tabletop carries the strongest broad light in the opening. At the near edge, the cards and left cuff stay lighter than the centre player’s felt hat and the underside of the blue sleeve.",
+        "pinnedValidatorPassed": true,
+        "lightingEvidencePassed": true
+      },
+      "phone": {
+        "chrome": {
+          "joystickDisplacementMetres": 0.3659,
+          "dragYawDegrees": 8.64,
+          "jumpApexMetres": 0.6,
+          "landed": true,
+          "passed": true
+        },
+        "webkit": {
+          "jumpApexMetres": 0.5998,
+          "landed": true,
+          "passed": true
+        }
+      },
+      "acceptedViewGate": {
+        "pose_verified": true,
+        "rois": {
+          "foreground": {
+            "lf_after": 0.00167,
+            "mae_after": 0.00463,
+            "lf_before": 0.14784,
+            "mae_before": 0.1247,
+            "separation": 0.1479
+          },
+          "faces": {
+            "lf_after": 0.00173,
+            "mae_after": 0.00466,
+            "lf_before": 0.0831,
+            "mae_before": 0.07033,
+            "separation": 0.08307
+          }
+        },
+        "passed": true
+      }
+    },
+    "madame-x": {
+      "museum": "https://www.metmuseum.org/art/collection/search/12127",
+      "play": "https://simoicy99.github.io/worldpaintings/?world=madame-x&view=profile",
+      "pairedFrames": [
+        "madame-x-before.jpg",
+        "madame-x-after.jpg"
+      ],
+      "sourceComparison": {
+        "sourceWindowUV": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "meanAbsoluteRGB_0_255": 3.01,
+        "luminanceCorrelation": 0.959
+      },
+      "inspection": "The powdered cheek and long pale arm stand out against the umber studio. A narrow golden strap crosses the shoulder and the fan lies diagonally against black satin. The model’s reddish knot and the table’s lower ring are more prominent than in Sargent’s canvas.",
+      "largestObservedDifference": "The hair knot still sits lower and looks redder than Sargent’s dark auburn. The table’s lower ring shows too clearly and a light, finely jagged edge is visible on the pale forearm against the wall at close range.",
+      "sourceLandmarksRemeasured": [
+        "profile",
+        "strap"
+      ],
+      "visibleSurfaceChecks": [
+        {
+          "id": "profile",
+          "sourcePixel": [
+            499,
+            331
+          ],
+          "firstVisibleMesh": "atelier:madame-x/madame-x:sitter/madame-x:head/madame-x:head:head",
+          "markerDistanceMetres": 0.0
+        },
+        {
+          "id": "strap",
+          "sourcePixel": [
+            499,
+            458
+          ],
+          "firstVisibleMesh": "atelier:madame-x/madame-x:sitter/madame-x:strap-front-left",
+          "markerDistanceMetres": 0.0
+        },
+        {
+          "id": "hand",
+          "sourcePixel": [
+            593,
+            929
+          ],
+          "firstVisibleMesh": "atelier:madame-x/madame-x:sitter/madame-x:left-hand/madame-x:left-hand-back",
+          "markerDistanceMetres": 0.0
+        },
+        {
+          "id": "table",
+          "sourcePixel": [
+            145,
+            1020
+          ],
+          "firstVisibleMesh": "atelier:madame-x/madame-x:gueridon/madame-x:table-band",
+          "markerDistanceMetres": 0.0009
+        },
+        {
+          "id": "hem",
+          "sourcePixel": [
+            550,
+            1522
+          ],
+          "firstVisibleMesh": "atelier:madame-x/madame-x:sitter/madame-x:body",
+          "markerDistanceMetres": 0.0
+        }
+      ],
+      "walkedViews": {
+        "profile": {
+          "positionMetres": [
+            1.2484,
+            1.6,
+            -4.4387
+          ],
+          "yawDegrees": 94.899,
+          "pitchDegrees": 4.491,
+          "walkedViaXZMetres": [
+            [
+              0,
+              0
+            ],
+            [
+              0.8449,
+              -1.9879
+            ],
+            [
+              1.295,
+              -3.8791
+            ],
+            [
+              1.2484,
+              -4.4387
+            ]
+          ],
+          "jumpHeightMetres": 0.5992,
+          "landed": true
+        },
+        "back": {
+          "positionMetres": [
+            0.3368,
+            1.6,
+            -5.9556
+          ],
+          "yawDegrees": 168.564,
+          "pitchDegrees": 0.348,
+          "walkedViaXZMetres": [
+            [
+              0,
+              0
+            ],
+            [
+              0.8449,
+              -1.9879
+            ],
+            [
+              1.295,
+              -3.8791
+            ],
+            [
+              1.2497,
+              -5.5633
+            ],
+            [
+              0.3368,
+              -5.9556
+            ]
+          ],
+          "jumpHeightMetres": 0.5992,
+          "landed": true
+        },
+        "gueridon": {
+          "positionMetres": [
+            -0.9524,
+            1.6,
+            -3.361
+          ],
+          "yawDegrees": -45.101,
+          "pitchDegrees": 0.843,
+          "walkedViaXZMetres": [
+            [
+              0,
+              0
+            ],
+            [
+              -0.3534,
+              -1.5145
+            ],
+            [
+              -0.849,
+              -2.8972
+            ],
+            [
+              -0.9524,
+              -3.361
+            ]
+          ],
+          "jumpHeightMetres": 0.5992,
+          "landed": true
+        }
+      },
+      "savedLink": {
+        "measuredWalkToDirectLinkMetres": 0.0,
+        "yawErrorDegrees": 0.0,
+        "grounded": true,
+        "resetToArtistPose": true,
+        "comparisonRestoredSceneMeanRGB_0_255": 0.083,
+        "resetChangedDisplayedView": 19.171,
+        "unrecognisedViewUsesPainting": true,
+        "passed": true
+      },
+      "canonicalWalkFilm": "../madame-x/walks.mp4",
+      "canonicalWalks": [
+        {
+          "id": "route-1-gueridon",
+          "distanceMetres": 3.375,
+          "endRegion": {
+            "centre": [
+              -0.95,
+              -3.35
+            ],
+            "radius": 0.6,
+            "measured_xz": [
+              -0.9648,
+              -3.2287
+            ],
+            "distance_m": 0.122,
+            "inside": true
+          }
+        },
+        {
+          "id": "route-2-behind-sitter",
+          "distanceMetres": 6.57,
+          "endRegion": {
+            "centre": [
+              0.35,
+              -5.95
+            ],
+            "radius": 0.6,
+            "measured_xz": [
+              0.4437,
+              -5.8932
+            ],
+            "distance_m": 0.11,
+            "inside": true
+          }
+        }
+      ],
+      "lighting": {
+        "visualObservation": "In the opening the high light runs from her cheek down the shoulder and bare arm. Beside the table a narrow highlight remains along the forearm and fingertips, while the tabletop and the satin beyond stay dark.",
+        "pinnedValidatorPassed": true,
+        "lightingEvidencePassed": true
+      },
+      "phone": {
+        "chrome": {
+          "joystickDisplacementMetres": 1.08,
+          "dragYawDegrees": 8.64,
+          "jumpApexMetres": 0.6,
+          "landed": true,
+          "passed": true
+        },
+        "webkit": {
+          "jumpApexMetres": 0.5999,
+          "landed": true,
+          "passed": true
+        }
+      },
+      "acceptedViewGate": {
+        "pose_verified": true,
+        "rois": {
+          "face_eye": {
+            "lf_after": 0.002,
+            "mae_after": 0.00539,
+            "lf_before": 0.23619,
+            "mae_before": 0.1731,
+            "separation": 0.23603
+          },
+          "neck_shoulder": {
+            "lf_after": 0.00208,
+            "mae_after": 0.00425,
+            "lf_before": 0.17098,
+            "mae_before": 0.12169,
+            "separation": 0.17073
+          }
+        },
+        "passed": true
+      }
+    }
+  },
+  "socratesWalkFilms": {
+    "aisle": {
+      "file": "socrates-aisle.mp4",
+      "durationSeconds": 10.125,
+      "walkingDistanceMetres": 10.1329,
+      "screenFrames": 243,
+      "framesPerSecond": 24,
+      "maximumJumpMetres": 0.596,
+      "end": {
+        "frame": 242,
+        "segment": "end view",
+        "position": [
+          3.878,
+          1.55,
+          -5.9291
+        ],
+        "yaw": 83.732,
+        "pitch": 1.005,
+        "jump": 0
+      }
+    },
+    "passage": {
+      "file": "socrates-passage.mp4",
+      "durationSeconds": 15.458,
+      "walkingDistanceMetres": 13.0573,
+      "screenFrames": 371,
+      "framesPerSecond": 24,
+      "maximumJumpMetres": 0,
+      "end": {
+        "frame": 370,
+        "segment": "end view",
+        "position": [
+          -3.0359,
+          1.55,
+          -10.9831
+        ],
+        "yaw": -156.869,
+        "pitch": 1.618,
+        "jump": 0
+      }
+    }
+  },
+  "galleryLoadSequence": [
+    {
+      "world": "paris",
+      "portraitAssets": [],
+      "visibleCanvases": 1
+    },
+    {
+      "world": "socrates",
+      "portraitAssets": [
+        [
+          "heads.json",
+          200
+        ],
+        [
+          "heads.bin",
+          200
+        ],
+        [
+          "socrates.webp",
+          200
+        ],
+        [
+          "youth.webp",
+          200
+        ],
+        [
+          "crito.webp",
+          200
+        ],
+        [
+          "plato.webp",
+          200
+        ]
+      ],
+      "visibleCanvases": 1
+    },
+    {
+      "world": "card-players",
+      "portraitAssets": [
+        [
+          "card-players/heads.json",
+          200
+        ],
+        [
+          "card-players/heads.bin",
+          200
+        ],
+        [
+          "card-players/left-player.webp",
+          200
+        ],
+        [
+          "card-players/center-player.webp",
+          200
+        ],
+        [
+          "card-players/right-player.webp",
+          200
+        ],
+        [
+          "card-players/observer.webp",
+          200
+        ]
+      ],
+      "visibleCanvases": 1
+    },
+    {
+      "world": "madame-x",
+      "portraitAssets": [
+        [
+          "madame-x/heads.json",
+          200
+        ],
+        [
+          "madame-x/heads.bin",
+          200
+        ],
+        [
+          "madame-x/gautreau.webp",
+          200
+        ]
+      ],
+      "visibleCanvases": 1
+    },
+    {
+      "world": "socrates",
+      "portraitAssets": [],
+      "visibleCanvases": 1
+    }
+  ],
+  "runtimeErrors": [],
+  "research": {
+    "sourceRecord": "https://github.com/simoicy99/worldpaintings/blob/e42b1a64033495d0e67e1507881b7099a4f3071b/references/figure-reconstruction/sources.json",
+    "directionalStudySheets": [
+      "socrates-heads.webp",
+      "socrates-cloth.webp",
+      "card-players-heads.webp",
+      "madame-x-head.webp"
+    ],
+    "critosRobeStudy": "https://www.metmuseum.org/art/collection/search/334226",
+    "directionalStudyPixelChecks": [
+      {
+        "study": "socrates-heads.webp",
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "archivedSha256": "4767edb09763cc25b7df43e9d2fb5235cea6c026c948d65c360d14f9a413741d",
+        "pixelsMatchAnOriginalGeneratedSheet": true
+      },
+      {
+        "study": "socrates-cloth.webp",
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "archivedSha256": "0a5250912da40a972fac1742bd2a53b5adebed120cd96fc2a7a9e8d3ee810a44",
+        "pixelsMatchAnOriginalGeneratedSheet": true
+      },
+      {
+        "study": "card-players-heads.webp",
+        "dimensions": [
+          1086,
+          1448
+        ],
+        "archivedSha256": "a50dfd8dd8a20cfc1177979570ca10c62878312f1d88af31f2c958337a4a8720",
+        "pixelsMatchAnOriginalGeneratedSheet": true
+      },
+      {
+        "study": "madame-x-head.webp",
+        "dimensions": [
+          2172,
+          724
+        ],
+        "archivedSha256": "ca48714ae62f077b1f8d79217d85df0941193cff48bd30cf33735c83d4d894d6",
+        "pixelsMatchAnOriginalGeneratedSheet": true
+      }
+    ]
+  },
+  "productionCost": {
+    "currency": "USD",
+    "claudeCodeReportedEquivalent": 171.95,
+    "billingStatus": "CLI-reported model usage for this repair, summed once per session. The account invoice and image-generation price were unavailable.",
+    "imageGenerationCost": null,
+    "hostedModelCallsWhilePlayingTheseScenes": 0
+  },
+  "missingPortraitNegativeControl": {
+    "method": "Return 404 for the on-demand portrait packs in an isolated browser context; run the identical acceptance code while the ordinary graceful fallbacks are visible.",
+    "worlds": {
+      "socrates": {
+        "blockedResources": [
+          "heads.json",
+          "heads.bin"
+        ],
+        "landmarkRowsStillPassing": 5,
+        "figureFailures": [
+          "socrates: head has no painted texture, the procedural fallback is showing",
+          "crito: head has no painted texture, the procedural fallback is showing",
+          "plato: head has no painted texture, the procedural fallback is showing",
+          "mourner-old: head has no painted texture, the procedural fallback is showing",
+          "boy: head has no painted texture, the procedural fallback is showing",
+          "door-man: head has no painted texture, the procedural fallback is showing",
+          "mourner-yellow: head has no painted texture, the procedural fallback is showing",
+          "mourner-fair: head has no painted texture, the procedural fallback is showing",
+          "mourner-dark: head has no painted texture, the procedural fallback is showing",
+          "mourner-red: head has no painted texture, the procedural fallback is showing"
+        ]
+      },
+      "card-players": {
+        "blockedResources": [
+          "card-players/heads.json",
+          "card-players/heads.bin"
+        ],
+        "landmarkRowsStillPassing": 5,
+        "figureFailures": [
+          "left-player:head: no portrait head placed (scene fallback or missing)",
+          "center-player:head: no portrait head placed (scene fallback or missing)",
+          "right-player:head: no portrait head placed (scene fallback or missing)",
+          "observer:head: no portrait head placed (scene fallback or missing)"
+        ]
+      },
+      "madame-x": {
+        "blockedResources": [
+          "madame-x/heads.json",
+          "madame-x/heads.bin"
+        ],
+        "landmarkRowsStillPassing": 4,
+        "figureFailures": [
+          "madame-x:head: no portrait head placed (scene fallback or missing)"
+        ]
+      }
+    }
+  },
+  "raisedHandAtReportedView": {
+    "method": "Unlit white silhouette of the visible physical Socrates skin at the actual walked pose. For each box the interior excludes the outline. The nearby plaster is sampled in a 3–8 pixel annulus. Values are display luma on a 0–255 scale; absolute contrast depends on the room light.",
+    "previousMaterialOnRebuiltFigures": {
+      "pointing_hand": {
+        "rect": [
+          450,
+          162,
+          521,
+          236
+        ],
+        "skinSamples": 865,
+        "adjacentSamples": 1316,
+        "skinMedian": 50.54,
+        "wallMedian": 48.61,
+        "skinP90MinusP10": 4.5,
+        "difference": 1.92
+      },
+      "raised_wrist": {
+        "rect": [
+          450,
+          236,
+          525,
+          262
+        ],
+        "skinSamples": 555,
+        "adjacentSamples": 493,
+        "skinMedian": 50.82,
+        "wallMedian": 46.26,
+        "skinP90MinusP10": 5.66,
+        "difference": 4.56
+      }
+    },
+    "releasedMaterial": {
+      "pointing_hand": {
+        "rect": [
+          450,
+          162,
+          521,
+          236
+        ],
+        "skinSamples": 865,
+        "adjacentSamples": 1316,
+        "skinMedian": 59.45,
+        "wallMedian": 48.4,
+        "skinP90MinusP10": 15.6,
+        "difference": 11.04
+      },
+      "raised_wrist": {
+        "rect": [
+          450,
+          236,
+          525,
+          262
+        ],
+        "skinSamples": 555,
+        "adjacentSamples": 493,
+        "skinMedian": 52.38,
+        "wallMedian": 46.26,
+        "skinP90MinusP10": 10.14,
+        "difference": 6.12
+      }
+    }
+  },
+  "sameSurfaceSidestep": {
+    "socrates": {
+      "method": "Actual keyboard strafes. Project the same physically visible point on the same mesh into each real browser frame. Median of 3x3 pixels at each position, absolute RGB difference in 0–255. Specular response and sampling contribute.",
+      "previous": [
+        {
+          "xMetres": 0.1728,
+          "sameSurfaceSamples": 365,
+          "medianAbsoluteRGB": 0.33,
+          "p90AbsoluteRGB": 2.67,
+          "above20of255": 0
+        },
+        {
+          "xMetres": 1.1232,
+          "sameSurfaceSamples": 324,
+          "medianAbsoluteRGB": 0.67,
+          "p90AbsoluteRGB": 5.33,
+          "above20of255": 0
+        }
+      ],
+      "released": [
+        {
+          "xMetres": 0.1728,
+          "sameSurfaceSamples": 360,
+          "medianAbsoluteRGB": 0.33,
+          "p90AbsoluteRGB": 3.33,
+          "above20of255": 2
+        },
+        {
+          "xMetres": 1.1232,
+          "sameSurfaceSamples": 313,
+          "medianAbsoluteRGB": 0.33,
+          "p90AbsoluteRGB": 3.6,
+          "above20of255": 1
+        }
+      ]
+    },
+    "card-players": {
+      "method": "Actual keyboard strafes. Project the same physically visible point on the same mesh into each real browser frame. Median of 3x3 pixels at each position, absolute RGB difference in 0–255. Specular response and sampling contribute.",
+      "previous": [
+        {
+          "xMetres": 0.1728,
+          "sameSurfaceSamples": 353,
+          "medianAbsoluteRGB": 0.67,
+          "p90AbsoluteRGB": 2.33,
+          "above20of255": 0
+        },
+        {
+          "xMetres": 1.1232,
+          "sameSurfaceSamples": 141,
+          "medianAbsoluteRGB": 0.67,
+          "p90AbsoluteRGB": 15.0,
+          "above20of255": 11
+        }
+      ],
+      "released": [
+        {
+          "xMetres": 0.1728,
+          "sameSurfaceSamples": 353,
+          "medianAbsoluteRGB": 0.33,
+          "p90AbsoluteRGB": 2.0,
+          "above20of255": 3
+        },
+        {
+          "xMetres": 1.1232,
+          "sameSurfaceSamples": 144,
+          "medianAbsoluteRGB": 0.67,
+          "p90AbsoluteRGB": 2.33,
+          "above20of255": 2
+        }
+      ]
+    },
+    "madame-x": {
+      "method": "Actual keyboard strafes. Project the same physically visible point on the same mesh into each real browser frame. Median of 3x3 pixels at each position, absolute RGB difference in 0–255. Specular response and sampling contribute.",
+      "previous": [
+        {
+          "xMetres": 0.1728,
+          "sameSurfaceSamples": 327,
+          "medianAbsoluteRGB": 0.33,
+          "p90AbsoluteRGB": 3.0,
+          "above20of255": 4
+        },
+        {
+          "xMetres": 1.1232,
+          "sameSurfaceSamples": 15,
+          "medianAbsoluteRGB": 0.33,
+          "p90AbsoluteRGB": 0.87,
+          "above20of255": 1
+        }
+      ],
+      "released": [
+        {
+          "xMetres": 0.1728,
+          "sameSurfaceSamples": 327,
+          "medianAbsoluteRGB": 0.33,
+          "p90AbsoluteRGB": 2.33,
+          "above20of255": 3
+        },
+        {
+          "xMetres": 1.1232,
+          "sameSurfaceSamples": 15,
+          "medianAbsoluteRGB": 0.33,
+          "p90AbsoluteRGB": 0.87,
+          "above20of255": 0
+        }
+      ]
+    }
+  },
+  "standaloneArtReplay": {
+    "method": "Archived sources and museum references from the committed Git tree, rebaked all three head packs, body, cloth and fallback into an empty tree, and compared every runtime asset by SHA-256.",
+    "bakedSourceRevision": "3142ea09e92e4b254d0e6b280eebff0b4cc181d0",
+    "inputAndOutputBlobsUnchangedAtRelease": true,
+    "files": 19,
+    "allByteIdentical": true
+  },
+  "sargentDetailWalks": {
+    "resting-hand": {
+      "end": [
+        -0.8005,
+        1.6,
+        -3.4852
+      ],
+      "groundedAfterJump": true
+    },
+    "fan-hand": {
+      "end": [
+        0.7665,
+        1.6,
+        -3.9177
+      ],
+      "groundedAfterJump": true
+    },
+    "waist-back": {
+      "end": [
+        0.3368,
+        1.6,
+        -5.9556
+      ],
+      "groundedAfterJump": true
+    }
+  },
+  "paintedFigures": {
+    "socrates": [
+      {
+        "placement": "socrates",
+        "variant": "socrates",
+        "paint": "portrait:socrates",
+        "vertices": 4877,
+        "jewellery": null
+      },
+      {
+        "placement": "boy",
+        "variant": "youth",
+        "paint": "portrait:youth",
+        "vertices": 4877,
+        "jewellery": null
+      },
+      {
+        "placement": "crito",
+        "variant": "crito",
+        "paint": "portrait:crito",
+        "vertices": 4877,
+        "jewellery": null
+      },
+      {
+        "placement": "plato",
+        "variant": "plato",
+        "paint": "portrait:plato",
+        "vertices": 4877,
+        "jewellery": null
+      },
+      {
+        "placement": "door-man",
+        "variant": "youth",
+        "paint": "portrait:youth",
+        "vertices": 4877,
+        "jewellery": null
+      },
+      {
+        "placement": "mourner-yellow",
+        "variant": "youth",
+        "paint": "portrait:youth",
+        "vertices": 4877,
+        "jewellery": null
+      },
+      {
+        "placement": "mourner-fair",
+        "variant": "youth",
+        "paint": "portrait:youth",
+        "vertices": 4877,
+        "jewellery": null
+      },
+      {
+        "placement": "mourner-dark",
+        "variant": "youth",
+        "paint": "portrait:youth",
+        "vertices": 4877,
+        "jewellery": null
+      },
+      {
+        "placement": "mourner-old",
+        "variant": "plato",
+        "paint": "portrait:plato",
+        "vertices": 4877,
+        "jewellery": null
+      },
+      {
+        "placement": "mourner-red",
+        "variant": "youth",
+        "paint": "portrait:youth",
+        "vertices": 4877,
+        "jewellery": null
+      }
+    ],
+    "card-players": [
+      {
+        "placement": "left-player:head",
+        "variant": "left-player",
+        "paint": "portrait:left-player",
+        "vertices": 4877,
+        "jewellery": null
+      },
+      {
+        "placement": "center-player:head",
+        "variant": "center-player",
+        "paint": "portrait:center-player",
+        "vertices": 4877,
+        "jewellery": null
+      },
+      {
+        "placement": "right-player:head",
+        "variant": "right-player",
+        "paint": "portrait:right-player",
+        "vertices": 4877,
+        "jewellery": null
+      },
+      {
+        "placement": "observer:head",
+        "variant": "observer",
+        "paint": "portrait:observer",
+        "vertices": 4877,
+        "jewellery": null
+      }
+    ],
+    "madame-x": [
+      {
+        "placement": "madame-x:head",
+        "variant": "gautreau",
+        "paint": "portrait:gautreau",
+        "vertices": 23763,
+        "jewellery": "madame-x:head:crescent"
+      }
+    ]
+  },
+  "artifactSHA256": {
+    "card-players-after.jpg": "2df5c75dc86945d24ed2cb2dd369e7fbf36d1c052a8269f59d89235d7dd541c2",
+    "card-players-before.jpg": "fbc95c14f996d9301a408411d6284cd64d05c74bc7539c61fb0b994bae348945",
+    "gallery-walks-01-15.jpg": "d29966508f2d88a71dba95fdf2dae08bc345b814d10d4716627e39e731fb4225",
+    "gallery-walks-16-30.jpg": "de37e1643a07cf233c7b75a6bf88b258e36ba9eed672feaea1f53bb7ebd46454",
+    "gallery-walks-31-45.jpg": "4bf1c43b406ca33dd69318ec6686f66ecbc478c5a5d0e3a3c391896257a19a6e",
+    "geometry-comparisons.jpg": "05cda1bcd3a6d6343e5ee8d4a1b08747a51d8f2a88317607196aeb1a85bd2bb5",
+    "madame-x-after.jpg": "b658c218c83d1f747e9306e67617427818213ae3a81e1e4ec8ebc828b75bccf2",
+    "madame-x-before.jpg": "47a86db6640a35d5629d2d8ffdfaeadbb2e702200c16b0d0675085b88cf67b67",
+    "opening-comparisons.jpg": "223f6ec2fec83a7b6fa10650df03456ea8c3200a3e0cfdc7616d3f34da224fd7",
+    "phone-check.jpg": "60bf6d03b8cf1e901d568a13a504e690c80bef72885fa4fb23b248bdc54a7517",
+    "socrates-after.jpg": "be5f8f79bdd1998974ce6c3bcb258ab574a4c7e09b56ca7ff8c9701d3aca193b",
+    "socrates-aisle.mp4": "e73ff5b57f78617c9f2d5bc86acf3a810b6bd42adbd09977b422e32d26506b4f",
+    "socrates-before.jpg": "c37f5e2d85248599e7c8964b7aa6d4091d29b6f5ed8afb968e455145b3127383",
+    "socrates-passage.mp4": "bb8f0f35880f840d1b3715f957e06da61d58e0f69074c352dd83a901390c4e39"
+  }
+}
