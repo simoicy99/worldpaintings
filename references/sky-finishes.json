@@ -1,0 +1,860 @@
+{
+  "inputs": "Open-sky rectangles are measured in normalized top-left image coordinates in tools/sky/profiles.json. The crops use the museum painting and the existing directional studies for that same work.",
+  "keyAndColourBake": {
+    "tool": "tools/sky/bake_skies.py",
+    "worldsPerInvocation": [
+      [
+        "flowering-orchard",
+        "campo-angelo",
+        "snap-the-whip",
+        "winter-boulevard",
+        "dutch-arbor",
+        "knitting",
+        "horse-fair",
+        "delaware-crossing",
+        "grande-jatte",
+        "landers-peak",
+        "andes",
+        "salisbury",
+        "oxbow",
+        "wheat-cypresses"
+      ],
+      [
+        "toledo",
+        "gulf-stream",
+        "villeneuve-bridge",
+        "seashore"
+      ]
+    ]
+  },
+  "paintFinish": {
+    "tool": "Embark Studios texture-synthesis 0.8.2",
+    "release": "https://github.com/EmbarkStudios/texture-synthesis/releases/tag/0.8.2",
+    "arm64MacArchiveSHA256": "77e4f206440237c73285bb1470649ce465e512b7b4821aab0cdcb5346fbfb188",
+    "python": "3.12.14",
+    "pillow": "13.0.0",
+    "numpy": "2.5.5",
+    "cropPreparation": [
+      "Multiply normalized coordinates by the corresponding source dimensions and round to the nearest pixel (ties to even). Crop the original pixels in RGB.",
+      "Scale each rectangle isotropically by min(512/longest side, max(900/source image width, 36/shortest side)). Round each output side to the nearest pixel (ties to even), with a minimum of four. Resize with Pillow Lanczos.",
+      "Decode IEC sRGB to linear RGB. Multiply each channel by the ratio of the baked sky.json tileMean channel to its own arithmetic mean, using a denominator floor of 0.000001. Convert to 8-bit sRGB, clipping and rounding to the nearest integer. Save the swatches as PNG in profile crop order."
+    ],
+    "command": "texture-synthesis --out-size 512 --tiling --seed 1729 --threads 1 --backtrack-stages 3 --k-neighs 20 --m-rand 20 --no-progress -o master.png generate <swatches in crop order>",
+    "output": "Resize the master to the original baked tile dimensions with Lanczos, match its linear RGB mean to tileMean again and save RGB using Pillow WebP quality 86, method 6. The finished sky.webp replaces the preliminary quilt. The key and measured pigment data stay as baked. The viewer loads these finished files directly.",
+    "modelCalls": 0
+  },
+  "paintings": {
+    "flowering-orchard": {
+      "swatches": [
+        {
+          "image": "original",
+          "sourceSHA256": "fb59b00c0d6a17681b2134dc2d1eb7053a77418cea976948573d6aaaf04c0520",
+          "rectangle": [
+            0.671,
+            0.011,
+            0.697,
+            0.042
+          ],
+          "preparedSHA256": "3d721e7c829b386d437dafb3d627af1efe154732b34d5c02edb7c7fb6bb4ddd5"
+        },
+        {
+          "image": "left",
+          "sourceSHA256": "93614fe20c50b8546c1501e2030d5f9fbc02e01943c6654d3a31461df308485f",
+          "rectangle": [
+            0.854,
+            0.005,
+            0.995,
+            0.078
+          ],
+          "preparedSHA256": "3ebe81acfed87203f6d620325c23d41d2eb6e6bca831e8127bd5ba01a699d5fb"
+        },
+        {
+          "image": "right",
+          "sourceSHA256": "e3c3c3af570bebc148b1490596c25094af121f3829946b6b1474c42bc469ae98",
+          "rectangle": [
+            0.643,
+            0.005,
+            0.805,
+            0.068
+          ],
+          "preparedSHA256": "c62e62caef89881fe18a0d6dba3b20680d5c53aa8321a23d0db12a6beeea7a55"
+        },
+        {
+          "image": "back",
+          "sourceSHA256": "8ed47f219d944c1baf1a898e9ecf2fe727211fb4c8893d044aaf41b81eee415a",
+          "rectangle": [
+            0.003,
+            0.005,
+            0.14,
+            0.092
+          ],
+          "preparedSHA256": "ef3e78dd046cb157225c87c825cf6c1f408b6140ea5112f04c8270433b96c864"
+        }
+      ],
+      "masterSHA256": "1315b6ce940695a5a9e10eebacdf726999649492200457abe4e4ad3a40064a78",
+      "finishedWebPSHA256": "eecf5f36812c3d5e12c02ec3fcdf94eaadad13fa06048c5fcf7c79184688983f"
+    },
+    "campo-angelo": {
+      "swatches": [
+        {
+          "image": "original",
+          "sourceSHA256": "299716ecab270c544b9003823789a44ecb5b039a17fc9a64250bb77f54221c68",
+          "rectangle": [
+            0.044,
+            0.045,
+            0.328,
+            0.211
+          ],
+          "preparedSHA256": "eec9362dfadad852009508249ecf798cd33e24da276e14d7b3506584c8bf366b"
+        },
+        {
+          "image": "original",
+          "sourceSHA256": "299716ecab270c544b9003823789a44ecb5b039a17fc9a64250bb77f54221c68",
+          "rectangle": [
+            0.486,
+            0.03,
+            0.855,
+            0.262
+          ],
+          "preparedSHA256": "c86c3494105c3cd06984d26b060fe081bc355b8c5a8b834002a71df47e98fed7"
+        },
+        {
+          "image": "right",
+          "sourceSHA256": "bfbb6bcde329118192f22fa016b1b9865620896f22263a77261f70e8abd5987a",
+          "rectangle": [
+            0.018,
+            0.013,
+            0.494,
+            0.228
+          ],
+          "preparedSHA256": "9a3d5e93cf49dcf64b3ee8d07e65627be49aad2df03ca1c07fbd346bac638476"
+        },
+        {
+          "image": "back",
+          "sourceSHA256": "99459f6d27160bc180ded9cd17f79614de196684587308627fb5d7ad8602ea78",
+          "rectangle": [
+            0.213,
+            0.018,
+            0.8,
+            0.243
+          ],
+          "preparedSHA256": "45c2cc97d3a195e0afa65e22996860a4131085382cdbf08a8de843f2714d3755"
+        }
+      ],
+      "masterSHA256": "9f5f15ed05b0e368111c402d40b1d0aa25d6bd0f98671ed23c37988986a3e7a4",
+      "finishedWebPSHA256": "7bfd791c33ec6b5636eed56231ba982abdc52d8f2f2f08af8d10813d044617d5"
+    },
+    "snap-the-whip": {
+      "swatches": [
+        {
+          "image": "original",
+          "sourceSHA256": "79df8a9fa02b1806f28224ae2283e989cca35d0ec699fac9d98a4f4a7f910cff",
+          "rectangle": [
+            0.025,
+            0.028,
+            0.587,
+            0.19
+          ],
+          "preparedSHA256": "6e8594f735d06265c14a717bb5d2795b50c31d9d34bb6bc0ebd9059a51bbe8ac"
+        },
+        {
+          "image": "left",
+          "sourceSHA256": "1f3d8e87af3f83cc0747bdb60ddbbe79f93817d9722e6aea74f524f59b6d9275",
+          "rectangle": [
+            0.32,
+            0.018,
+            0.889,
+            0.208
+          ],
+          "preparedSHA256": "06bfbcf84f66496f8ca6766921f316a72308eb83776e757829e4f219dc803561"
+        },
+        {
+          "image": "right",
+          "sourceSHA256": "cfbac863fc0d2515f6c52bd0e7e9fbd97f911fbbc66197e021139c307e17a2ea",
+          "rectangle": [
+            0.006,
+            0.014,
+            0.264,
+            0.171
+          ],
+          "preparedSHA256": "66455fab6171cf70409cb0866df60eed0a2aa779115584ae70f33818907405ef"
+        },
+        {
+          "image": "back",
+          "sourceSHA256": "7e23a0472fea24b0c3b0a4c04bb2d7b35e29ce03b31d6e33360c6aa69f8230dc",
+          "rectangle": [
+            0.56,
+            0.022,
+            0.95,
+            0.223
+          ],
+          "preparedSHA256": "dc2258d324edb28618f49d9c4fa5155517cfd4f700f49d872e3c2a128cb2b423"
+        }
+      ],
+      "masterSHA256": "5947c2936e674fa494535c6f4250c88af66b1f94785002b2fcae1f9e32bdacb5",
+      "finishedWebPSHA256": "49540d704c215db88b05187403794e896194d08fcd82e1e02c09a860e5cb9663"
+    },
+    "winter-boulevard": {
+      "swatches": [
+        {
+          "image": "original",
+          "sourceSHA256": "c6fbed17a72fc53fa6ff64e6e8e252242ababf266e7a4058fb510ddf794b0476",
+          "rectangle": [
+            0.11,
+            0.02,
+            0.395,
+            0.112
+          ],
+          "preparedSHA256": "e52757d554a8a39239e616ccbca00192d93ee239da345048452136a455a65dc5"
+        },
+        {
+          "image": "left",
+          "sourceSHA256": "954e3357dcc1b0053f8c42fbf107e4adc9617c3e40afd233ad9fa584e1a22f54",
+          "rectangle": [
+            0.578,
+            0.006,
+            0.947,
+            0.164
+          ],
+          "preparedSHA256": "37143ec9b8effbd6d2b07fc181838f4ad5a3fe2ebdd6b555b816bb8dcacfe24c"
+        },
+        {
+          "image": "right",
+          "sourceSHA256": "505af6a2718fd99a970888b06e5c241767dc6b9d28e9504caa9974680a2e5086",
+          "rectangle": [
+            0.035,
+            0.01,
+            0.495,
+            0.09
+          ],
+          "preparedSHA256": "48b5a11fe808b90e25dfd793b5df81890f7f8dc60d27527ee4c0ddd689d2d5bf"
+        }
+      ],
+      "masterSHA256": "5e178feb58fd6df8ef597a9fcc38b1be05c7bdc055b1bdf5f466af9e02834d6b",
+      "finishedWebPSHA256": "f56b9c4de0a0133875952f5b7e3e0ef4711946dbb5b48dba521c4ccde0f45a7f"
+    },
+    "dutch-arbor": {
+      "swatches": [
+        {
+          "image": "left",
+          "sourceSHA256": "8984bf3693626a39a437796fac5a87b333ca9e2f558bb0a125f25bd9dbfe1e1e",
+          "rectangle": [
+            0.955,
+            0.057,
+            0.995,
+            0.09
+          ],
+          "preparedSHA256": "d5cd6e8f8d20b42aa720852a15655c5b3eb41f2eca320c494a8341167e991c5c"
+        },
+        {
+          "image": "right",
+          "sourceSHA256": "05e9f6c1fda869f580df1b234abd84f68ce94c8f693dac828a4ce43b693fccca",
+          "rectangle": [
+            0.874,
+            0.126,
+            0.973,
+            0.157
+          ],
+          "preparedSHA256": "d1ac01fb0ea0a5e9bd28e4f3214f3f2f53d16d20d785906ce627f0e4571f1163"
+        },
+        {
+          "image": "back",
+          "sourceSHA256": "09af48fc125b5cb6eb4ceccee2eeda62768a9f537dcf42f74f47e628b027c7fe",
+          "rectangle": [
+            0.706,
+            0.208,
+            0.793,
+            0.243
+          ],
+          "preparedSHA256": "08642e3e7e0e02d69b635eb576c003948512a50966a1bc162c0a50fbc7df8234"
+        }
+      ],
+      "masterSHA256": "ba9ec1e23bdb7a26756649e8f2168d64b3f8c5ba1df3e05920f3b826a0c17dfc",
+      "finishedWebPSHA256": "79924189b640bbcee5643a6c68c2b82e01de9a08bf30d283985b04dc7d475fe4"
+    },
+    "knitting": {
+      "swatches": [
+        {
+          "image": "left",
+          "sourceSHA256": "f87ecf5ccc77ffc16e60e2015882d487699e9ea98f7bbcd44ed47695aa637325",
+          "rectangle": [
+            0.898,
+            0.009,
+            0.968,
+            0.054
+          ],
+          "preparedSHA256": "3ee1de1e95de313816ff6f1405f0665d5ec7f09a44ea3338ab04a2a0a0d01c1b"
+        },
+        {
+          "image": "right",
+          "sourceSHA256": "c68f5c8535e03367a46d3f6b078410b89247a72f4c2c8d1d7e234c00389eedef",
+          "rectangle": [
+            0.387,
+            0.005,
+            0.443,
+            0.047
+          ],
+          "preparedSHA256": "e99065b149f48b48d06c4c1b0f3e8f7d691223d0cdaf56e6bde7332413676b3f"
+        }
+      ],
+      "masterSHA256": "06b550d0a2326f27ae642fac034808048c3cfef36993bb0fc04be37a3e44790d",
+      "finishedWebPSHA256": "6e9e81242043160fb2be4a0db6e1b53926f68b89f90006708c8b020f58e287a5"
+    },
+    "horse-fair": {
+      "swatches": [
+        {
+          "image": "original",
+          "sourceSHA256": "92463c401935cfea165a7f50ac5441e6cfcd4d9915557df733333ccb0aa421cf",
+          "rectangle": [
+            0.04,
+            0.022,
+            0.31,
+            0.203
+          ],
+          "preparedSHA256": "d0c6674c8456c08c76cad585a7329d8cda75edafa3ee145c284b3aeb9d2f7574"
+        },
+        {
+          "image": "left",
+          "sourceSHA256": "3d6f351a67a0d5d0eb6a1221bb2994cccd40aa01a790b0c6e2896b4bfea502b0",
+          "rectangle": [
+            0.027,
+            0.015,
+            0.455,
+            0.222
+          ],
+          "preparedSHA256": "293b585900d690143a0f7e2198c24f759ed37b5212137ba04a8e0c67ceae8a40"
+        },
+        {
+          "image": "right",
+          "sourceSHA256": "065794fbff5edd83cb0452460c6d1020febce9407a8e4abe3ad357cff7f4f961",
+          "rectangle": [
+            0.013,
+            0.019,
+            0.465,
+            0.217
+          ],
+          "preparedSHA256": "afbec39eca81de5d137cbc43f77723dd123e66fb2686111ba09aeef09f4070f0"
+        }
+      ],
+      "masterSHA256": "fdfc870587f4d2862e999bfffb12ac7ef8a4b467f90f9ec4979eca33f0778e50",
+      "finishedWebPSHA256": "965f11842e2b38099291b1403eb39bf5a01a90f55e8a6d80ccb9928f3a514d74"
+    },
+    "delaware-crossing": {
+      "swatches": [
+        {
+          "image": "original",
+          "sourceSHA256": "0120523cdaffc41779b13138c264492ce2594006be4afc27ac13e4a7cf0e2b94",
+          "rectangle": [
+            0.037,
+            0.015,
+            0.518,
+            0.244
+          ],
+          "preparedSHA256": "1250df1b7172e0e9be1fa5ce301fe1b44df98ae367c98866661fa0d0e54207c1"
+        },
+        {
+          "image": "original",
+          "sourceSHA256": "0120523cdaffc41779b13138c264492ce2594006be4afc27ac13e4a7cf0e2b94",
+          "rectangle": [
+            0.775,
+            0.025,
+            0.976,
+            0.239
+          ],
+          "preparedSHA256": "21f8bf53253eca62934bf5fc63147b1a592de5770cdf20b7cc4846ce5c9fcb29"
+        },
+        {
+          "image": "left",
+          "sourceSHA256": "8fa89b8a6dd43f1b54d3fc6f299e14053a81cb83affdc63a19fd332144131cae",
+          "rectangle": [
+            0.034,
+            0.014,
+            0.704,
+            0.171
+          ],
+          "preparedSHA256": "5d1c58a71665dfa1f982b548e4ca1e3eb6f6ad62f91a116b070971217918b568"
+        },
+        {
+          "image": "right",
+          "sourceSHA256": "1ce3050b25e2afb1a1a7bbf9914518adbdd3cde799eaf1d07b2487f83f1a5632",
+          "rectangle": [
+            0.382,
+            0.023,
+            0.975,
+            0.189
+          ],
+          "preparedSHA256": "d272ed39aabf20e9afe53f375b7b085abed6c8a79c7800391ebc5b6366e18ea0"
+        },
+        {
+          "image": "back",
+          "sourceSHA256": "16f193fd535c48c877d335d2ff2b25de501ed33c7d44a6e6025d52a676beb22a",
+          "rectangle": [
+            0.389,
+            0.018,
+            0.975,
+            0.164
+          ],
+          "preparedSHA256": "121ae686b67ef34a2c06eb7bcb0ed5eb152103b24bb0b19a0be1bd2ad5b460f8"
+        }
+      ],
+      "masterSHA256": "d5b6b7460b0e50a37d5368563ff2712c55d1e13a06be0ef1e74c685e4d7231a4",
+      "finishedWebPSHA256": "d66d29489c753297c6f19215441b758346ed79700ca322661a54b11a58f54962"
+    },
+    "grande-jatte": {
+      "swatches": [
+        {
+          "image": "left",
+          "sourceSHA256": "e5c5573019774c9027c0975ac702c9cc9c5bd26c2bed7430b48bd58f73c8c807",
+          "rectangle": [
+            0.017,
+            0.01,
+            0.246,
+            0.148
+          ],
+          "preparedSHA256": "6ef0eef5af66b7e663ac5519d9ee5e2b989d8249bcbfd82557b1b4b6f5eb1f97"
+        },
+        {
+          "image": "right",
+          "sourceSHA256": "95a971e5131ef9106f7fe3c9d6fad0c80ed66f1b7a6cd26c84653816ef953c11",
+          "rectangle": [
+            0.008,
+            0.057,
+            0.065,
+            0.159
+          ],
+          "preparedSHA256": "a1647f252fbf33bea7c2348974e71ad01fa8fd874c567691ee37dbc3931bf43a"
+        },
+        {
+          "image": "original",
+          "sourceSHA256": "efd42d74f68facac4efac8020c87c8cdc7bebbce500bbfe792fc1efc8c38eb3c",
+          "rectangle": [
+            0.061,
+            0.023,
+            0.117,
+            0.09
+          ],
+          "preparedSHA256": "5de8fab01170d879325287248bb9ed21e84b3a57cd1d4005c4186f003b5bcdab"
+        }
+      ],
+      "masterSHA256": "0478bf0934988e04308ffaa21f718777b7e16a25b2edcf5554a50b66e9e26827",
+      "finishedWebPSHA256": "9975c3a52e84b790d01538c9d2f9fe1f37e340bee3cd1ff4378d5893487e0133"
+    },
+    "landers-peak": {
+      "swatches": [
+        {
+          "image": "original",
+          "sourceSHA256": "5274e16089cd3a1d8e4b0c4e7dd4cd0edacd53039900fc58ff49cab10bede695",
+          "rectangle": [
+            0.027,
+            0.016,
+            0.888,
+            0.092
+          ],
+          "preparedSHA256": "bfb67ce8f49b80408f4fe084ca9a838003ae35a6167e111676d53a3b2a6d5d14"
+        },
+        {
+          "image": "left",
+          "sourceSHA256": "dd88914373facf0ac6678a0f7dd1a9eb3ff63835f823cd63c0b433ac0a1aaa33",
+          "rectangle": [
+            0.604,
+            0.012,
+            0.986,
+            0.187
+          ],
+          "preparedSHA256": "956b28a64e56c01a7ea3fc501fbe2fafaf4e754dfa7aa76c71963899c06e944b"
+        },
+        {
+          "image": "right",
+          "sourceSHA256": "9f32a2ff42c39b13a5a41ca92719f836fb1913fd8aa74021b69192b43a752a85",
+          "rectangle": [
+            0.224,
+            0.015,
+            0.827,
+            0.109
+          ],
+          "preparedSHA256": "0407be2b5a763903e3cb2c305940d67f316af1198da49763e2306af9c8d8b990"
+        },
+        {
+          "image": "back",
+          "sourceSHA256": "d918639e46ade63f28d40f23c42cb6f278eb268e878a8f0677beea13e0dc6695",
+          "rectangle": [
+            0.7,
+            0.014,
+            0.969,
+            0.114
+          ],
+          "preparedSHA256": "5d16122a05661213458300c35b97aa656f7b3938f25d7e3c1f4240303897889b"
+        }
+      ],
+      "masterSHA256": "348303af208964cb212e8add3c84b13682b228ef1986bc244520ef0d48e643af",
+      "finishedWebPSHA256": "19e1c2b76d71a5dcb6535de13f22d5cea54d025e3afa2152d444296b59e841ff"
+    },
+    "andes": {
+      "swatches": [
+        {
+          "image": "original",
+          "sourceSHA256": "0af4a62aee971e8ed6fbf576fd3bf9304fd2d85849c16167095fbc4e620b5691",
+          "rectangle": [
+            0.029,
+            0.018,
+            0.72,
+            0.135
+          ],
+          "preparedSHA256": "9a5bf9225a68600f55ae3a6c1051aff8805caeb4fd39263db1d340c1990bed11"
+        },
+        {
+          "image": "left",
+          "sourceSHA256": "0ea511b131169fa88a42fefae5a286ede3dae5722f5ac5ac5b30f81e9b06407a",
+          "rectangle": [
+            0.763,
+            0.015,
+            0.981,
+            0.103
+          ],
+          "preparedSHA256": "5e64c1e16ce0118c0c4b959b8c4eba8ecfe270545eb2360eed52aa09569ce898"
+        },
+        {
+          "image": "right",
+          "sourceSHA256": "46ce0b707d2e0c9350ea08a794335ffe94c36fb49d89367750980825aa8028cc",
+          "rectangle": [
+            0.488,
+            0.022,
+            0.735,
+            0.099
+          ],
+          "preparedSHA256": "44a201804ff3b24a7694132151408f66ad13bdc602c0d30c8335577b16e97bf5"
+        }
+      ],
+      "masterSHA256": "9e8e4e56de76224bd330b74f337bc38653fe176193ff6f4677aeda0ddae85aad",
+      "finishedWebPSHA256": "c8a73e9738cb06f2cbf0635eadea3313601039b8b89e55b0fe24b7eeddea2e44"
+    },
+    "salisbury": {
+      "swatches": [
+        {
+          "image": "original",
+          "sourceSHA256": "b72ce54e5624208cd0f0eae3d0b59be109be30f4ab44711407638c4cdea52e3f",
+          "rectangle": [
+            0.619,
+            0.039,
+            0.664,
+            0.197
+          ],
+          "preparedSHA256": "fa37f74b8fdb43eebe551413916a79a4ad20ea7e492ddd7623ddbe13710060c6"
+        },
+        {
+          "image": "left",
+          "sourceSHA256": "b981620f0c7b27e979d31347d46f5e6b97fee2031582039c08609a3ef6bcb245",
+          "rectangle": [
+            0.89,
+            0.035,
+            0.985,
+            0.19
+          ],
+          "preparedSHA256": "65cf8630ab4d288a4e82fbdc3e74ecd381364d116dc5a5606b5fd79f1422e3b9"
+        },
+        {
+          "image": "right",
+          "sourceSHA256": "93d044dd21077a8d5e5d84490bef34870b888ed8764b8c7a43dfd09cd3892897",
+          "rectangle": [
+            0.332,
+            0.224,
+            0.572,
+            0.362
+          ],
+          "preparedSHA256": "dda7a8c9ea5be754dc8dba670f3535eeffb7fdbab231394aae66568aeca7dd60"
+        }
+      ],
+      "masterSHA256": "8e9cb99bbae13e34d736e701ec28b698ce178429e074d7d967de226e25568d6e",
+      "finishedWebPSHA256": "14560fd23d6b8f221f17ebdbfb94254959fa1df57707da75b78b947e0833366e"
+    },
+    "oxbow": {
+      "swatches": [
+        {
+          "image": "original",
+          "sourceSHA256": "99a00de5a1b4b79ba2bf4c11c9899561e9dae623ef201e458df23cb58a3dc2fa",
+          "rectangle": [
+            0.195,
+            0.02,
+            0.48,
+            0.203
+          ],
+          "preparedSHA256": "c601522cfd0ae73f5e14e944fb98af938e45bdb8c22b1d774d01acd52c35d58a"
+        },
+        {
+          "image": "original",
+          "sourceSHA256": "99a00de5a1b4b79ba2bf4c11c9899561e9dae623ef201e458df23cb58a3dc2fa",
+          "rectangle": [
+            0.535,
+            0.018,
+            0.986,
+            0.263
+          ],
+          "preparedSHA256": "b532a556d03a8dbabf929db55fc696ef2dd687487bb79d199fe6106bddb4e23d"
+        },
+        {
+          "image": "right",
+          "sourceSHA256": "4145e598ce47294bff99b47bc17c8fbe2dcbf59fe669012f6f0156541ba1212c",
+          "rectangle": [
+            0.59,
+            0.022,
+            0.965,
+            0.28
+          ],
+          "preparedSHA256": "c05dba3acb6b7a7f12f5c74408cb616d0fdd0d172528acea3c8be1569a5740d4"
+        }
+      ],
+      "masterSHA256": "56db5bb4b6225033865853c3cd2600945a8c38e90a1e293a15362dcf5d6af0a8",
+      "finishedWebPSHA256": "bde00be613e6a064ac091d1854ef327fab1de0a7fcd73a3cc6e658fc1054dc54"
+    },
+    "wheat-cypresses": {
+      "swatches": [
+        {
+          "image": "original",
+          "sourceSHA256": "efd6c6d17d0687c319b8c7a22cfafc439e71df33c41d0c76d8823ce293fc2fbc",
+          "rectangle": [
+            0.015,
+            0.015,
+            0.722,
+            0.406
+          ],
+          "preparedSHA256": "645dffb76b13bdf94877e22a3f7dd3870fa2c926728e3d52423c8812baf2f7f6"
+        },
+        {
+          "image": "left",
+          "sourceSHA256": "7080406bc1aef31b77c35999c1c623a7d56a8de75d0ee092740819f44794697b",
+          "rectangle": [
+            0.4,
+            0.012,
+            0.91,
+            0.189
+          ],
+          "preparedSHA256": "a31c2c99dbe1adf5c84b3a0b3164cfea773c4ce63761c6951001a84c38559ca8"
+        },
+        {
+          "image": "right",
+          "sourceSHA256": "8856c192c1d66e2f80b2f71d4243e355114a33010e711031ee3c9b3b155de843",
+          "rectangle": [
+            0.01,
+            0.012,
+            0.622,
+            0.254
+          ],
+          "preparedSHA256": "20c6a8424e83a69d99bfa800932e3cc5a9dd1e545df39f02423df98860d53c25"
+        },
+        {
+          "image": "back",
+          "sourceSHA256": "9fbfa46a163bd32c3c0a6767624275f883f0be19bbf7caf7db70e3e08b7999da",
+          "rectangle": [
+            0.2,
+            0.008,
+            0.985,
+            0.268
+          ],
+          "preparedSHA256": "f3d87d06f1d06f0cf675d96ee7e3f9dd4b42a56ec6f5ac98e62ab73e9dfe3255"
+        }
+      ],
+      "masterSHA256": "edf708ff7e35dd331c89407b60f86562637cfdfa41030513ea12f2eec7f2f7f1",
+      "finishedWebPSHA256": "f45ecf1c0b02c7f9cb68fffbe24e02a49b44a7ce1be068749524c3a62d8e753f"
+    },
+    "toledo": {
+      "swatches": [
+        {
+          "image": "original",
+          "sourceSHA256": "d81207ae071eecc834a631e4330ebcdad823aaae860b7939fdbd584566814dbe",
+          "rectangle": [
+            0.045,
+            0.012,
+            0.945,
+            0.225
+          ],
+          "preparedSHA256": "aaf0ccc500a5d42b3db6ff2637ca2e9994093e8b84d6cba9aa137e7f26ab8af7"
+        },
+        {
+          "image": "left",
+          "sourceSHA256": "ab42c41b8118df24f60ac6c94918b582187a6ccc19b914512def2a0f707e7034",
+          "rectangle": [
+            0.031,
+            0.012,
+            0.961,
+            0.484
+          ],
+          "preparedSHA256": "0737a1a18d65ff7e8b84855d28aa47c42aa3e5c20537fd9b249f814cf006a66b"
+        },
+        {
+          "image": "right",
+          "sourceSHA256": "2cd8ff0eb5c7a3dd25f7325dd074d307969e0349cee67c7af3a0416e6668664c",
+          "rectangle": [
+            0.1,
+            0.012,
+            0.774,
+            0.468
+          ],
+          "preparedSHA256": "d5811af0254a96aceb256208eef5d04e5cd970ae4e5c2f876c7aefa5b4566e7f"
+        },
+        {
+          "image": "back",
+          "sourceSHA256": "e2c357a87cf1377922c7a8fbcd663ac93418a70ebd7fa785aad0c69d153db389",
+          "rectangle": [
+            0.055,
+            0.018,
+            0.943,
+            0.47
+          ],
+          "preparedSHA256": "e1befe1b2c0a83376047e391baaaf315c52cc6e89a82d2ce7cc15e267ae5958d"
+        }
+      ],
+      "masterSHA256": "c8675876669df8d9d5ac19647a500dee7d4733727d9c8ea2caeed540f405ea4a",
+      "finishedWebPSHA256": "c4a090c11945ed07b425f996e055f3fc4bb2e188aeba5134523327ffad773143"
+    },
+    "gulf-stream": {
+      "swatches": [
+        {
+          "image": "original",
+          "sourceSHA256": "f475e9acaa784ce77aabcbe39f47c95b2898924cae16b831534cb7ea447c2034",
+          "rectangle": [
+            0.022,
+            0.012,
+            0.695,
+            0.165
+          ],
+          "preparedSHA256": "4419363f149c809464c5ffd2d7ae80a6d36bb678b75322fe8c6bb36c330369b7"
+        },
+        {
+          "image": "left",
+          "sourceSHA256": "0408d2b6a2f7e8944e1f11e534aa02704748a12cea35e8679fd705b9293f69cf",
+          "rectangle": [
+            0.105,
+            0.016,
+            0.967,
+            0.291
+          ],
+          "preparedSHA256": "7c5e7f68949213fbc988c6aa05d88c409aa34f5d1080f33be6e874cbb23f12f4"
+        },
+        {
+          "image": "right",
+          "sourceSHA256": "8fa48b46ad272cb10d68e689253ea6d982187da5053a26791c6e45e510371245",
+          "rectangle": [
+            0.052,
+            0.017,
+            0.713,
+            0.174
+          ],
+          "preparedSHA256": "793c48d53bcacab99de33bffe07cca0a2727638c6ff0d0cb30c8fa3a8e85ea3f"
+        },
+        {
+          "image": "back",
+          "sourceSHA256": "01b997e477b668a55e78738cd7a5744b9f705350d255174f2c0dbbadab433551",
+          "rectangle": [
+            0.3,
+            0.015,
+            0.973,
+            0.177
+          ],
+          "preparedSHA256": "21ca6f2e129d7416b97a521eb45b44a1124ff959c769ed541399e1d70874c9e6"
+        }
+      ],
+      "masterSHA256": "030c0c68d0ec4df61f48188d7eb5f06159ac1800fb71b257dd51332624129ffe",
+      "finishedWebPSHA256": "37bec0b0b47ec7007bd7e947c7e95ccf0e428a4c35f9b5c6a7b357cbaaa88ee7"
+    },
+    "villeneuve-bridge": {
+      "swatches": [
+        {
+          "image": "original",
+          "sourceSHA256": "153913e5cb5366c0fab19303cf477d80913be2c37a0be27a62d8d35c814c6c7f",
+          "rectangle": [
+            0.239,
+            0.019,
+            0.908,
+            0.157
+          ],
+          "preparedSHA256": "d2c3569ed657c6b93ff5fcd0e495142cb0d59c2f013c40a6077c9678e4216b6a"
+        },
+        {
+          "image": "original",
+          "sourceSHA256": "153913e5cb5366c0fab19303cf477d80913be2c37a0be27a62d8d35c814c6c7f",
+          "rectangle": [
+            0.722,
+            0.059,
+            0.954,
+            0.236
+          ],
+          "preparedSHA256": "f20e75b834ccfaddbd498ddc4465b43594a739dd0ddc4efd7d8a77a5ef9dbacf"
+        },
+        {
+          "image": "left",
+          "sourceSHA256": "c0076476396f529570c1f7f5e0828c35ed7ac7e7d1395bead02dc91db53cced5",
+          "rectangle": [
+            0.016,
+            0.012,
+            0.391,
+            0.168
+          ],
+          "preparedSHA256": "7999f0cb1d33e5ffb2d6c172a59ffecb754ace5e692dd89a000f496a2e4d9852"
+        },
+        {
+          "image": "right",
+          "sourceSHA256": "1b5a9025bbd27890f333d60927b837102258e5ef970d59737799c4c044020b3c",
+          "rectangle": [
+            0.51,
+            0.013,
+            0.989,
+            0.237
+          ],
+          "preparedSHA256": "23b9d50be6b8859e534e78834be8c7cf97a6c740439f74bcef06060ab1203358"
+        },
+        {
+          "image": "back",
+          "sourceSHA256": "af80c208f3c9e11369c33d6504339d1594740603449ff344585fd4d39de27ced",
+          "rectangle": [
+            0.016,
+            0.016,
+            0.4,
+            0.168
+          ],
+          "preparedSHA256": "f9a2276e9acbd762aab46766b8c8f525b43d350161238d7aecc19a9e37864e59"
+        }
+      ],
+      "masterSHA256": "2dd4a7d5fade8fb881c8efbbf9590a047b944c1d0dac9e02b476db522c8f9180",
+      "finishedWebPSHA256": "23c22d38bf656a5c59f4df6ad0987f34494d15ae633fcd30106b277ef9f25b2a"
+    },
+    "seashore": {
+      "swatches": [
+        {
+          "image": "original",
+          "sourceSHA256": "57158623357c8cf1a176d203dc6b1453ffbc6bbf24627cb56d0ad042453d85ae",
+          "rectangle": [
+            0.615,
+            0.014,
+            0.984,
+            0.133
+          ],
+          "preparedSHA256": "d3344ca5cfe5d8f9e3084327cf4cd031aa3931731547ad062c707aeb88db3c89"
+        },
+        {
+          "image": "right",
+          "sourceSHA256": "dd7b63d7a1b259837de16774ff5b668cb86c54d942a2ecd495f78fc170588700",
+          "rectangle": [
+            0.777,
+            0.215,
+            0.987,
+            0.324
+          ],
+          "preparedSHA256": "361201572f69bedf8331ba02fe676513ceaab8f9c29f95e452e90bbad8442a76"
+        },
+        {
+          "image": "left",
+          "sourceSHA256": "ac6a94d6901fd0446d1592fc523369464b88abc9ab974e55c6b34e5982615439",
+          "rectangle": [
+            0.925,
+            0.208,
+            0.984,
+            0.274
+          ],
+          "preparedSHA256": "a73501928a262ce8e359e293e6e9b789579378afc2da17fcfd528a26646b75f6"
+        }
+      ],
+      "masterSHA256": "a0ccf45160c1b246d4c496375a58acec2aa75c996b5546cdfe09780fbe53e00e",
+      "finishedWebPSHA256": "a1a992c8adb3c844a340a9ba0efcf31165be76e4a59af04805219104608e6f81"
+    }
+  }
+}
