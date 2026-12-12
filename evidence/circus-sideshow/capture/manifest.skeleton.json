@@ -3,7 +3,7 @@
   "worlds": [
     {
       "id": "circus-sideshow",
-      "revision": "bca969a",
+      "revision": "376bbb2",
       "status": "needs-work",
       "sky_mode": "outdoor",
       "issues": [
@@ -32,8 +32,8 @@
           "yaw": 0,
           "pitch": 7.75,
           "viewport": [
-            1100,
-            727
+            960,
+            635
           ],
           "inspected": false,
           "passed": null,
@@ -50,8 +50,8 @@
           "yaw": 90,
           "pitch": 7.75,
           "viewport": [
-            1100,
-            727
+            960,
+            635
           ],
           "inspected": false,
           "passed": null,
@@ -68,8 +68,8 @@
           "yaw": -90,
           "pitch": 7.75,
           "viewport": [
-            1100,
-            727
+            960,
+            635
           ],
           "inspected": false,
           "passed": null,
@@ -86,8 +86,8 @@
           "yaw": 180,
           "pitch": 7.75,
           "viewport": [
-            1100,
-            727
+            960,
+            635
           ],
           "inspected": false,
           "passed": null,
@@ -104,8 +104,8 @@
           "yaw": 0,
           "pitch": 62,
           "viewport": [
-            1100,
-            727
+            960,
+            635
           ],
           "inspected": false,
           "passed": null,
@@ -122,8 +122,8 @@
           "yaw": 0,
           "pitch": 84,
           "viewport": [
-            1100,
-            727
+            960,
+            635
           ],
           "inspected": false,
           "passed": null,
@@ -140,9 +140,9 @@
             0
           ],
           "end": [
-            4.7864,
+            4.511,
             1.62,
-            -1.7081
+            -1.6814
           ],
           "file": "capture/route-1-ticket-window.jpg",
           "inspected": false,
@@ -158,9 +158,9 @@
             0
           ],
           "end": [
-            2.6282,
+            2.7062,
             2.92,
-            -7.7422
+            -7.7087
           ],
           "file": "capture/route-2-over-the-crowd.jpg",
           "inspected": false,

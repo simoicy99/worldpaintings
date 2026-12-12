@@ -1,7 +1,7 @@
 {
   "tool": "tools/capture/capture.py",
   "warning": "Raw capture record. Nothing here is a visual judgment; inspect every image and video.",
-  "started": "2026-12-11T08:40:57+00:00",
+  "started": "2026-12-12T08:05:05+00:00",
   "world": "flowering-orchard",
   "sky_mode": "outdoor",
   "plan_file": "tools/capture/flowering-orchard.json",
@@ -19,29 +19,29 @@
     "caption": "Vincent van Gogh, The Flowering Orchard (1888). The Metropolitan Museum of Art, 56.13."
   },
   "viewport": {
-    "size_spec": "long:1100",
+    "size_spec": "long:960",
     "css": [
-      806,
-      1100
+      703,
+      960
     ],
-    "aspect": 0.73273,
-    "aspect_error_vs_painting": 0.0
+    "aspect": 0.73229,
+    "aspect_error_vs_painting": -0.00059
   },
   "served": {
     "dist": "dist",
-    "url": "http://127.0.0.1:64213/",
+    "url": "http://127.0.0.1:61674/",
     "mode": "local-dist",
-    "index_sha256": "a4edd674775ab83d253f7addc00aeeaac4067648500d9a06ae0ba6c71def3b63",
+    "index_sha256": "c625ea8b536075ab84df3257a0e4c9f15b591ff6425792be7843d5628121d77a",
     "note": "Local uncompressed static server (no gzip/brotli); GitHub Pages compresses text."
   },
   "urls": {
-    "public": "http://127.0.0.1:64213/?world=flowering-orchard",
-    "diagnostic": "http://127.0.0.1:64213/?world=flowering-orchard&review=1"
+    "public": "http://127.0.0.1:61674/?world=flowering-orchard",
+    "diagnostic": "http://127.0.0.1:61674/?world=flowering-orchard&review=1"
   },
   "git": {
-    "head": "03f0dbd5c9e0e042c36345e9043e2714085ee46d",
+    "head": "7583c66e5cc37b32b43a1c526e3abe9baa8f04fe",
     "dirty_paths": 0,
-    "describe": "03f0dbd"
+    "describe": "7583c66"
   },
   "environment": {
     "browser": "chrome",
@@ -64,20 +64,20 @@
   },
   "cold_load": {
     "context": "fresh browser context (empty cache), desktop diagnostic page at the painting aspect",
-    "ready_seconds_wall": 3.14,
-    "viewer_load_ms": 2680,
+    "ready_seconds_wall": 1.38,
+    "viewer_load_ms": 1201,
     "resource_timing_same_origin": {
       "count": 22,
-      "transfer_bytes": 3497906,
+      "transfer_bytes": 3712778,
       "navigation": {
         "transferSize": 15800,
         "encodedBodySize": 15500,
-        "domContentLoadedMs": 116,
-        "loadMs": 125
+        "domContentLoadedMs": 32,
+        "loadMs": 42
       },
       "resources": [
         {
-          "name": "http://127.0.0.1:64213/fonts/baskervville-latin-400.woff2",
+          "name": "http://127.0.0.1:61674/fonts/baskervville-latin-400.woff2",
           "type": "link",
           "transferSize": 19052,
           "encodedBodySize": 18752,
@@ -85,169 +85,169 @@
           "durationMs": 6
         },
         {
-          "name": "http://127.0.0.1:64213/assets/index-CF-MxAAx.css",
+          "name": "http://127.0.0.1:61674/assets/index-nNwPPyfW.js",
+          "type": "script",
+          "transferSize": 73560,
+          "encodedBodySize": 73260,
+          "decodedBodySize": 73260,
+          "durationMs": 6
+        },
+        {
+          "name": "http://127.0.0.1:61674/assets/index-CF-MxAAx.css",
           "type": "link",
           "transferSize": 30143,
           "encodedBodySize": 29843,
           "decodedBodySize": 29843,
-          "durationMs": 6
+          "durationMs": 5
         },
         {
-          "name": "http://127.0.0.1:64213/assets/index-jrRvrunV.js",
+          "name": "http://127.0.0.1:61674/assets/viewer-CT2NWEkr.js",
           "type": "script",
-          "transferSize": 68448,
-          "encodedBodySize": 68148,
-          "decodedBodySize": 68148,
-          "durationMs": 6
-        },
-        {
-          "name": "http://127.0.0.1:64213/fonts/instrument-sans-latin-400.woff2",
-          "type": "css",
-          "transferSize": 17552,
-          "encodedBodySize": 17252,
-          "decodedBodySize": 17252,
-          "durationMs": 10
-        },
-        {
-          "name": "http://127.0.0.1:64213/fonts/instrument-sans-latin-600.woff2",
-          "type": "css",
-          "transferSize": 18088,
-          "encodedBodySize": 17788,
-          "decodedBodySize": 17788,
-          "durationMs": 10
-        },
-        {
-          "name": "http://127.0.0.1:64213/fonts/baskervville-italic-latin-400.woff2",
-          "type": "css",
-          "transferSize": 20188,
-          "encodedBodySize": 19888,
-          "decodedBodySize": 19888,
-          "durationMs": 10
-        },
-        {
-          "name": "http://127.0.0.1:64213/fonts/instrument-sans-latin-500.woff2",
-          "type": "css",
-          "transferSize": 17972,
-          "encodedBodySize": 17672,
-          "decodedBodySize": 17672,
-          "durationMs": 10
-        },
-        {
-          "name": "http://127.0.0.1:64213/assets/viewer--wt_d2mT.js",
-          "type": "script",
-          "transferSize": 373155,
-          "encodedBodySize": 372855,
-          "decodedBodySize": 372855,
-          "durationMs": 4
-        },
-        {
-          "name": "http://127.0.0.1:64213/assets/three.core-XGGSrQM6.js",
-          "type": "script",
-          "transferSize": 248712,
-          "encodedBodySize": 248412,
-          "decodedBodySize": 248412,
-          "durationMs": 4
-        },
-        {
-          "name": "http://127.0.0.1:64213/art/vermeer/thumb.webp",
-          "type": "img",
-          "transferSize": 61006,
-          "encodedBodySize": 60706,
-          "decodedBodySize": 60706,
+          "transferSize": 21023,
+          "encodedBodySize": 20723,
+          "decodedBodySize": 20723,
           "durationMs": 3
         },
         {
-          "name": "http://127.0.0.1:64213/art/paris/thumb.webp",
+          "name": "http://127.0.0.1:61674/assets/three.module-DQq6R5wf.js",
+          "type": "script",
+          "transferSize": 365485,
+          "encodedBodySize": 365185,
+          "decodedBodySize": 365185,
+          "durationMs": 4
+        },
+        {
+          "name": "http://127.0.0.1:61674/assets/three.core-DYovrwfO.js",
+          "type": "script",
+          "transferSize": 383411,
+          "encodedBodySize": 383111,
+          "decodedBodySize": 383111,
+          "durationMs": 4
+        },
+        {
+          "name": "http://127.0.0.1:61674/art/paris/thumb.webp",
           "type": "img",
           "transferSize": 58860,
           "encodedBodySize": 58560,
           "decodedBodySize": 58560,
-          "durationMs": 3
+          "durationMs": 6
         },
         {
-          "name": "http://127.0.0.1:64213/art/bedroom/thumb.webp",
+          "name": "http://127.0.0.1:61674/art/bedroom/thumb.webp",
           "type": "img",
           "transferSize": 97490,
           "encodedBodySize": 97190,
           "decodedBodySize": 97190,
-          "durationMs": 4
+          "durationMs": 6
         },
         {
-          "name": "http://127.0.0.1:64213/art/flowering-orchard/thumb.webp",
+          "name": "http://127.0.0.1:61674/art/vermeer/thumb.webp",
+          "type": "img",
+          "transferSize": 61006,
+          "encodedBodySize": 60706,
+          "decodedBodySize": 60706,
+          "durationMs": 5
+        },
+        {
+          "name": "http://127.0.0.1:61674/art/flowering-orchard/thumb.webp",
           "type": "img",
           "transferSize": 128968,
           "encodedBodySize": 128668,
           "decodedBodySize": 128668,
-          "durationMs": 5
+          "durationMs": 8
         },
         {
-          "name": "http://127.0.0.1:64213/art/flowering-orchard/original.jpg",
+          "name": "http://127.0.0.1:61674/art/flowering-orchard/original.jpg",
           "type": "img",
           "transferSize": 1604455,
           "encodedBodySize": 1604155,
           "decodedBodySize": 1604155,
-          "durationMs": 9
+          "durationMs": 10
         },
         {
-          "name": "http://127.0.0.1:64213/assets/review-CEorfTRw.js",
+          "name": "http://127.0.0.1:61674/assets/review-CEorfTRw.js",
           "type": "script",
           "transferSize": 813,
           "encodedBodySize": 513,
           "decodedBodySize": 513,
-          "durationMs": 4
+          "durationMs": 7
         },
         {
-          "name": "http://127.0.0.1:64213/assets/flowering-orchard-Du__epkC.js",
-          "type": "script",
-          "transferSize": 44329,
-          "encodedBodySize": 44029,
-          "decodedBodySize": 44029,
-          "durationMs": 2
-        },
-        {
-          "name": "http://127.0.0.1:64213/assets/atelier-BHXr27Ex.js",
-          "type": "script",
-          "transferSize": 93154,
-          "encodedBodySize": 92854,
-          "decodedBodySize": 92854,
-          "durationMs": 2
-        },
-        {
-          "name": "http://127.0.0.1:64213/favicon.svg",
+          "name": "http://127.0.0.1:61674/favicon.svg",
           "type": "other",
           "transferSize": 649,
           "encodedBodySize": 349,
           "decodedBodySize": 349,
+          "durationMs": 1
+        },
+        {
+          "name": "http://127.0.0.1:61674/assets/flowering-orchard-BIsJ30JM.js",
+          "type": "script",
+          "transferSize": 48396,
+          "encodedBodySize": 48096,
+          "decodedBodySize": 48096,
           "durationMs": 2
         },
         {
-          "name": "http://127.0.0.1:64213/art/flowering-orchard/right.webp",
-          "type": "img",
-          "transferSize": 186662,
-          "encodedBodySize": 186362,
-          "decodedBodySize": 186362,
+          "name": "http://127.0.0.1:61674/assets/atelier-Ba8c8bkJ.js",
+          "type": "script",
+          "transferSize": 104914,
+          "encodedBodySize": 104614,
+          "decodedBodySize": 104614,
+          "durationMs": 2
+        },
+        {
+          "name": "http://127.0.0.1:61674/art/flowering-orchard/sky.json",
+          "type": "fetch",
+          "transferSize": 2702,
+          "encodedBodySize": 2402,
+          "decodedBodySize": 2402,
           "durationMs": 3
         },
         {
-          "name": "http://127.0.0.1:64213/art/flowering-orchard/left.webp",
+          "name": "http://127.0.0.1:61674/art/flowering-orchard/sky.webp",
+          "type": "img",
+          "transferSize": 112080,
+          "encodedBodySize": 111780,
+          "decodedBodySize": 111780,
+          "durationMs": 2
+        },
+        {
+          "name": "http://127.0.0.1:61674/art/flowering-orchard/left.webp",
           "type": "img",
           "transferSize": 199052,
           "encodedBodySize": 198752,
           "decodedBodySize": 198752,
-          "durationMs": 3
+          "durationMs": 5
         },
         {
-          "name": "http://127.0.0.1:64213/art/flowering-orchard/back.webp",
+          "name": "http://127.0.0.1:61674/art/flowering-orchard/sky-key.png",
+          "type": "img",
+          "transferSize": 4899,
+          "encodedBodySize": 4599,
+          "decodedBodySize": 4599,
+          "durationMs": 5
+        },
+        {
+          "name": "http://127.0.0.1:61674/art/flowering-orchard/back.webp",
           "type": "img",
           "transferSize": 193358,
           "encodedBodySize": 193058,
           "decodedBodySize": 193058,
-          "durationMs": 3
+          "durationMs": 7
+        },
+        {
+          "name": "http://127.0.0.1:61674/art/flowering-orchard/right.webp",
+          "type": "img",
+          "transferSize": 186662,
+          "encodedBodySize": 186362,
+          "decodedBodySize": 186362,
+          "durationMs": 7
         }
       ]
     },
     "cross_origin_requests": [],
-    "server_bytes_total": 3491306,
+    "server_bytes_total": 3706178,
     "server_requests": [
       {
         "path": "/?world=flowering-orchard&review=1",
@@ -255,39 +255,34 @@
         "bytes": 15500
       },
       {
-        "path": "/fonts/baskervville-latin-400.woff2",
-        "status": 200,
-        "bytes": 18752
-      },
-      {
         "path": "/assets/index-CF-MxAAx.css",
         "status": 200,
         "bytes": 29843
       },
       {
-        "path": "/assets/index-jrRvrunV.js",
+        "path": "/fonts/baskervville-latin-400.woff2",
         "status": 200,
-        "bytes": 68148
+        "bytes": 18752
       },
       {
-        "path": "/fonts/instrument-sans-latin-400.woff2",
+        "path": "/assets/index-nNwPPyfW.js",
         "status": 200,
-        "bytes": 17252
+        "bytes": 73260
       },
       {
-        "path": "/fonts/baskervville-italic-latin-400.woff2",
+        "path": "/assets/viewer-CT2NWEkr.js",
         "status": 200,
-        "bytes": 19888
+        "bytes": 20723
       },
       {
-        "path": "/fonts/instrument-sans-latin-600.woff2",
+        "path": "/assets/three.module-DQq6R5wf.js",
         "status": 200,
-        "bytes": 17788
+        "bytes": 365185
       },
       {
-        "path": "/fonts/instrument-sans-latin-500.woff2",
+        "path": "/assets/three.core-DYovrwfO.js",
         "status": 200,
-        "bytes": 17672
+        "bytes": 383111
       },
       {
         "path": "/art/vermeer/thumb.webp",
@@ -298,16 +293,6 @@
         "path": "/art/paris/thumb.webp",
         "status": 200,
         "bytes": 58560
-      },
-      {
-        "path": "/assets/viewer--wt_d2mT.js",
-        "status": 200,
-        "bytes": 372855
-      },
-      {
-        "path": "/assets/three.core-XGGSrQM6.js",
-        "status": 200,
-        "bytes": 248412
       },
       {
         "path": "/art/bedroom/thumb.webp",
@@ -330,24 +315,29 @@
         "bytes": 1604155
       },
       {
-        "path": "/assets/flowering-orchard-Du__epkC.js",
-        "status": 200,
-        "bytes": 44029
-      },
-      {
-        "path": "/assets/atelier-BHXr27Ex.js",
-        "status": 200,
-        "bytes": 92854
-      },
-      {
         "path": "/favicon.svg",
         "status": 200,
         "bytes": 349
       },
       {
-        "path": "/art/flowering-orchard/right.webp",
+        "path": "/assets/flowering-orchard-BIsJ30JM.js",
         "status": 200,
-        "bytes": 186362
+        "bytes": 48096
+      },
+      {
+        "path": "/assets/atelier-Ba8c8bkJ.js",
+        "status": 200,
+        "bytes": 104614
+      },
+      {
+        "path": "/art/flowering-orchard/sky.webp",
+        "status": 200,
+        "bytes": 111780
+      },
+      {
+        "path": "/art/flowering-orchard/sky.json",
+        "status": 200,
+        "bytes": 2402
       },
       {
         "path": "/art/flowering-orchard/left.webp",
@@ -355,9 +345,19 @@
         "bytes": 198752
       },
       {
+        "path": "/art/flowering-orchard/sky-key.png",
+        "status": 200,
+        "bytes": 4599
+      },
+      {
         "path": "/art/flowering-orchard/back.webp",
         "status": 200,
         "bytes": 193058
+      },
+      {
+        "path": "/art/flowering-orchard/right.webp",
+        "status": 200,
+        "bytes": 186362
       }
     ]
   },
@@ -396,8 +396,8 @@
       "rect": [
         0,
         0,
-        806,
-        1100
+        703,
+        960
       ]
     },
     {
@@ -505,8 +505,8 @@
     "method": "WebGL canvas read in the same task as an in-place re-render (setLook with the pose just read, which rounds yaw/pitch to 0.001 degree); no screenshot of the page",
     "why": "page overlays (HUD, pad, caption, original thumbnail) cannot appear in these images",
     "viewport_css": [
-      806,
-      1100
+      703,
+      960
     ],
     "device_pixel_ratio": 1
   },
@@ -520,7 +520,7 @@
     ],
     "yaw": 0,
     "pitch": -1.23,
-    "fov": 52,
+    "fov": 52.027,
     "eyeHeight": 1.55,
     "ground": {
       "y": 0,
@@ -546,12 +546,12 @@
       "aspect": 0.7327272727272728
     },
     "canvas": {
-      "cssWidth": 806,
-      "cssHeight": 1100,
-      "pixelWidth": 806,
-      "pixelHeight": 1100,
+      "cssWidth": 703,
+      "cssHeight": 960,
+      "pixelWidth": 703,
+      "pixelHeight": 960,
       "pixelRatio": 1,
-      "aspect": 0.7327
+      "aspect": 0.7323
     },
     "landmarks": [
       {
@@ -563,7 +563,7 @@
         ],
         "uv": [
           0.7834,
-          0.7709
+          0.7707
         ],
         "frameUv": [
           0.7834,
@@ -581,7 +581,7 @@
         ],
         "uv": [
           0.7899,
-          0.6073
+          0.6072
         ],
         "frameUv": [
           0.7899,
@@ -617,7 +617,7 @@
         ],
         "uv": [
           0.7767,
-          0.243
+          0.2432
         ],
         "frameUv": [
           0.7767,
@@ -635,7 +635,7 @@
         ],
         "uv": [
           0.206,
-          0.5261
+          0.526
         ],
         "frameUv": [
           0.206,
@@ -646,19 +646,19 @@
       }
     ],
     "renderer": {
-      "drawCalls": 114,
-      "trianglesDrawn": 3210960,
+      "drawCalls": 113,
+      "trianglesDrawn": 3285804,
       "geometries": 45,
-      "textures": 10,
-      "programs": 23
+      "textures": 13,
+      "programs": 20
     },
     "scene": {
-      "objects": 157,
-      "meshes": 112,
+      "objects": 154,
+      "meshes": 111,
       "instancedMeshes": 17,
-      "triangles": 1854803,
+      "triangles": 1892717,
       "materials": 41,
-      "textures": 5,
+      "textures": 8,
       "lights": {
         "HemisphereLight": 1,
         "DirectionalLight": 1
@@ -675,7 +675,7 @@
       "bounds": {
         "min": [
           -70,
-          -2.346,
+          -3.379,
           -70
         ],
         "max": [
@@ -686,36 +686,36 @@
       }
     },
     "frames": {
-      "frames": 68,
-      "sampleSize": 67,
-      "fps": 60,
+      "frames": 53,
+      "sampleSize": 52,
+      "fps": 58.9,
       "intervalMs": {
-        "mean": 16.66,
+        "mean": 16.99,
         "p50": 16.7,
         "p95": 16.7,
-        "max": 16.8
+        "max": 33.35
       },
       "renderCpuMs": {
-        "mean": 1.76,
-        "p50": 1.5,
-        "p95": 2.6,
-        "max": 14.2
+        "mean": 1.07,
+        "p50": 0.6,
+        "p95": 1.3,
+        "max": 25.5
       },
       "longFrames": 0
     },
-    "loadMs": 2680
+    "loadMs": 1201
   },
   "directions": {
     "front": {
       "file": "dir-front.jpg",
       "pixels": [
-        806,
-        1100
+        703,
+        960
       ],
-      "bytes": 352663,
+      "bytes": 277424,
       "source": "webgl canvas",
       "overlays_in_image": false,
-      "aspect_error_vs_painting": 0.0,
+      "aspect_error_vs_painting": -0.00059,
       "requested": {
         "yaw": 0,
         "pitch": -1.23
@@ -729,7 +729,7 @@
         ],
         "yaw": 0,
         "pitch": -1.23,
-        "fov": 52,
+        "fov": 52.027,
         "eyeHeight": 1.55,
         "ground": {
           "y": 0,
@@ -737,15 +737,15 @@
         }
       },
       "viewport": [
-        806,
-        1100
+        703,
+        960
       ],
       "renderer": {
-        "drawCalls": 114,
-        "trianglesDrawn": 3210960,
+        "drawCalls": 113,
+        "trianglesDrawn": 3285804,
         "geometries": 45,
-        "textures": 10,
-        "programs": 23
+        "textures": 13,
+        "programs": 20
       },
       "reading": {
         "status": "ready",
@@ -757,7 +757,7 @@
         ],
         "yaw": 0,
         "pitch": -1.23,
-        "fov": 52,
+        "fov": 52.027,
         "eyeHeight": 1.55,
         "ground": {
           "y": 0,
@@ -783,12 +783,12 @@
           "aspect": 0.7327272727272728
         },
         "canvas": {
-          "cssWidth": 806,
-          "cssHeight": 1100,
-          "pixelWidth": 806,
-          "pixelHeight": 1100,
+          "cssWidth": 703,
+          "cssHeight": 960,
+          "pixelWidth": 703,
+          "pixelHeight": 960,
           "pixelRatio": 1,
-          "aspect": 0.7327
+          "aspect": 0.7323
         },
         "landmarks": [
           {
@@ -800,7 +800,7 @@
             ],
             "uv": [
               0.7834,
-              0.7709
+              0.7707
             ],
             "frameUv": [
               0.7834,
@@ -818,7 +818,7 @@
             ],
             "uv": [
               0.7899,
-              0.6073
+              0.6072
             ],
             "frameUv": [
               0.7899,
@@ -854,7 +854,7 @@
             ],
             "uv": [
               0.7767,
-              0.243
+              0.2432
             ],
             "frameUv": [
               0.7767,
@@ -872,7 +872,7 @@
             ],
             "uv": [
               0.206,
-              0.5261
+              0.526
             ],
             "frameUv": [
               0.206,
@@ -883,19 +883,19 @@
           }
         ],
         "renderer": {
-          "drawCalls": 114,
-          "trianglesDrawn": 3210960,
+          "drawCalls": 113,
+          "trianglesDrawn": 3285804,
           "geometries": 45,
-          "textures": 10,
-          "programs": 23
+          "textures": 13,
+          "programs": 20
         },
         "scene": {
-          "objects": 157,
-          "meshes": 112,
+          "objects": 154,
+          "meshes": 111,
           "instancedMeshes": 17,
-          "triangles": 1854803,
+          "triangles": 1892717,
           "materials": 41,
-          "textures": 5,
+          "textures": 8,
           "lights": {
             "HemisphereLight": 1,
             "DirectionalLight": 1
@@ -912,7 +912,7 @@
           "bounds": {
             "min": [
               -70,
-              -2.346,
+              -3.379,
               -70
             ],
             "max": [
@@ -923,36 +923,36 @@
           }
         },
         "frames": {
-          "frames": 86,
-          "sampleSize": 85,
-          "fps": 60,
+          "frames": 71,
+          "sampleSize": 70,
+          "fps": 59.2,
           "intervalMs": {
-            "mean": 16.66,
+            "mean": 16.9,
             "p50": 16.7,
             "p95": 16.7,
-            "max": 16.8
+            "max": 33.35
           },
           "renderCpuMs": {
-            "mean": 1.69,
-            "p50": 1.4,
-            "p95": 2.5,
-            "max": 14.2
+            "mean": 0.93,
+            "p50": 0.5,
+            "p95": 0.9,
+            "max": 25.5
           },
           "longFrames": 0
         },
-        "loadMs": 2680
+        "loadMs": 1201
       }
     },
     "left": {
       "file": "dir-left.jpg",
       "pixels": [
-        806,
-        1100
+        703,
+        960
       ],
-      "bytes": 284031,
+      "bytes": 236524,
       "source": "webgl canvas",
       "overlays_in_image": false,
-      "aspect_error_vs_painting": 0.0,
+      "aspect_error_vs_painting": -0.00059,
       "requested": {
         "yaw": 90,
         "pitch": -1.23
@@ -966,7 +966,7 @@
         ],
         "yaw": 90,
         "pitch": -1.23,
-        "fov": 52,
+        "fov": 52.027,
         "eyeHeight": 1.55,
         "ground": {
           "y": 0,
@@ -974,15 +974,15 @@
         }
       },
       "viewport": [
-        806,
-        1100
+        703,
+        960
       ],
       "renderer": {
         "drawCalls": 89,
-        "trianglesDrawn": 2751764,
+        "trianglesDrawn": 2790578,
         "geometries": 49,
-        "textures": 10,
-        "programs": 23
+        "textures": 13,
+        "programs": 20
       },
       "reading": {
         "status": "ready",
@@ -994,7 +994,7 @@
         ],
         "yaw": 90,
         "pitch": -1.23,
-        "fov": 52,
+        "fov": 52.027,
         "eyeHeight": 1.55,
         "ground": {
           "y": 0,
@@ -1020,12 +1020,12 @@
           "aspect": 0.7327272727272728
         },
         "canvas": {
-          "cssWidth": 806,
-          "cssHeight": 1100,
-          "pixelWidth": 806,
-          "pixelHeight": 1100,
+          "cssWidth": 703,
+          "cssHeight": 960,
+          "pixelWidth": 703,
+          "pixelHeight": 960,
           "pixelRatio": 1,
-          "aspect": 0.7327
+          "aspect": 0.7323
         },
         "landmarks": [
           {
@@ -1037,7 +1037,7 @@
             ],
             "uv": [
               -6.5836,
-              -1.0136
+              -1.0127
             ],
             "frameUv": [
               -6.5836,
@@ -1055,7 +1055,7 @@
             ],
             "uv": [
               -6.326,
-              -0.1543
+              -0.1539
             ],
             "frameUv": [
               -6.326,
@@ -1073,7 +1073,7 @@
             ],
             "uv": [
               28.1142,
-              -1.5112
+              -1.51
             ],
             "frameUv": [
               28.1142,
@@ -1091,7 +1091,7 @@
             ],
             "uv": [
               -6.4403,
-              1.6376
+              1.6369
             ],
             "frameUv": [
               -6.4403,
@@ -1109,7 +1109,7 @@
             ],
             "uv": [
               7.1216,
-              0.7057
+              0.7056
             ],
             "frameUv": [
               7.1216,
@@ -1121,18 +1121,18 @@
         ],
         "renderer": {
           "drawCalls": 89,
-          "trianglesDrawn": 2751764,
+          "trianglesDrawn": 2790578,
           "geometries": 49,
-          "textures": 10,
-          "programs": 23
+          "textures": 13,
+          "programs": 20
         },
         "scene": {
-          "objects": 157,
-          "meshes": 112,
+          "objects": 154,
+          "meshes": 111,
           "instancedMeshes": 17,
-          "triangles": 1854803,
+          "triangles": 1892717,
           "materials": 41,
-          "textures": 5,
+          "textures": 8,
           "lights": {
             "HemisphereLight": 1,
             "DirectionalLight": 1
@@ -1149,7 +1149,7 @@
           "bounds": {
             "min": [
               -70,
-              -2.346,
+              -3.379,
               -70
             ],
             "max": [
@@ -1160,36 +1160,36 @@
           }
         },
         "frames": {
-          "frames": 132,
-          "sampleSize": 131,
-          "fps": 57.8,
+          "frames": 94,
+          "sampleSize": 93,
+          "fps": 58.1,
           "intervalMs": {
-            "mean": 17.3,
+            "mean": 17.2,
             "p50": 16.7,
             "p95": 16.7,
-            "max": 99.9
+            "max": 50
           },
           "renderCpuMs": {
-            "mean": 1.54,
-            "p50": 1.4,
-            "p95": 2.2,
-            "max": 14.2
+            "mean": 0.82,
+            "p50": 0.5,
+            "p95": 0.9,
+            "max": 25.5
           },
-          "longFrames": 1
+          "longFrames": 0
         },
-        "loadMs": 2680
+        "loadMs": 1201
       }
     },
     "right": {
       "file": "dir-right.jpg",
       "pixels": [
-        806,
-        1100
+        703,
+        960
       ],
-      "bytes": 265679,
+      "bytes": 227657,
       "source": "webgl canvas",
       "overlays_in_image": false,
-      "aspect_error_vs_painting": 0.0,
+      "aspect_error_vs_painting": -0.00059,
       "requested": {
         "yaw": -90,
         "pitch": -1.23
@@ -1203,7 +1203,7 @@
         ],
         "yaw": -90,
         "pitch": -1.23,
-        "fov": 52,
+        "fov": 52.027,
         "eyeHeight": 1.55,
         "ground": {
           "y": 0,
@@ -1211,15 +1211,15 @@
         }
       },
       "viewport": [
-        806,
-        1100
+        703,
+        960
       ],
       "renderer": {
         "drawCalls": 90,
-        "trianglesDrawn": 2752716,
+        "trianglesDrawn": 2791530,
         "geometries": 53,
-        "textures": 10,
-        "programs": 23
+        "textures": 13,
+        "programs": 20
       },
       "reading": {
         "status": "ready",
@@ -1231,7 +1231,7 @@
         ],
         "yaw": -90,
         "pitch": -1.23,
-        "fov": 52,
+        "fov": 52.027,
         "eyeHeight": 1.55,
         "ground": {
           "y": 0,
@@ -1257,12 +1257,12 @@
           "aspect": 0.7327272727272728
         },
         "canvas": {
-          "cssWidth": 806,
-          "cssHeight": 1100,
-          "pixelWidth": 806,
-          "pixelHeight": 1100,
+          "cssWidth": 703,
+          "cssHeight": 960,
+          "pixelWidth": 703,
+          "pixelHeight": 960,
           "pixelRatio": 1,
-          "aspect": 0.7327
+          "aspect": 0.7323
         },
         "landmarks": [
           {
@@ -1274,7 +1274,7 @@
             ],
             "uv": [
               -6.1672,
-              1.8819
+              1.8811
             ],
             "frameUv": [
               -6.1672,
@@ -1292,7 +1292,7 @@
             ],
             "uv": [
               -6.1499,
-              1.094
+              1.0937
             ],
             "frameUv": [
               -6.1499,
@@ -1310,7 +1310,7 @@
             ],
             "uv": [
               25.9912,
-              2.3142
+              2.3132
             ],
             "frameUv": [
               25.9912,
@@ -1328,7 +1328,7 @@
             ],
             "uv": [
               -6.7945,
-              -0.7407
+              -0.74
             ],
             "frameUv": [
               -6.7945,
@@ -1346,7 +1346,7 @@
             ],
             "uv": [
               7.1854,
-              0.2481
+              0.2483
             ],
             "frameUv": [
               7.1854,
@@ -1358,18 +1358,18 @@
         ],
         "renderer": {
           "drawCalls": 90,
-          "trianglesDrawn": 2752716,
+          "trianglesDrawn": 2791530,
           "geometries": 53,
-          "textures": 10,
-          "programs": 23
+          "textures": 13,
+          "programs": 20
         },
         "scene": {
-          "objects": 157,
-          "meshes": 112,
+          "objects": 154,
+          "meshes": 111,
           "instancedMeshes": 17,
-          "triangles": 1854803,
+          "triangles": 1892717,
           "materials": 41,
-          "textures": 5,
+          "textures": 8,
           "lights": {
             "HemisphereLight": 1,
             "DirectionalLight": 1
@@ -1386,7 +1386,7 @@
           "bounds": {
             "min": [
               -70,
-              -2.346,
+              -3.379,
               -70
             ],
             "max": [
@@ -1397,36 +1397,36 @@
           }
         },
         "frames": {
-          "frames": 174,
-          "sampleSize": 173,
-          "fps": 56.7,
+          "frames": 116,
+          "sampleSize": 115,
+          "fps": 58.5,
           "intervalMs": {
-            "mean": 17.63,
+            "mean": 17.1,
             "p50": 16.7,
             "p95": 16.8,
-            "max": 100
+            "max": 50
           },
           "renderCpuMs": {
-            "mean": 1.42,
-            "p50": 1.3,
-            "p95": 2,
-            "max": 14.2
+            "mean": 0.75,
+            "p50": 0.5,
+            "p95": 0.9,
+            "max": 25.5
           },
-          "longFrames": 2
+          "longFrames": 0
         },
-        "loadMs": 2680
+        "loadMs": 1201
       }
     },
     "back": {
       "file": "dir-back.jpg",
       "pixels": [
-        806,
-        1100
+        703,
+        960
       ],
-      "bytes": 278277,
+      "bytes": 232387,
       "source": "webgl canvas",
       "overlays_in_image": false,
-      "aspect_error_vs_painting": 0.0,
+      "aspect_error_vs_painting": -0.00059,
       "requested": {
         "yaw": 180,
         "pitch": -1.23
@@ -1440,7 +1440,7 @@
         ],
         "yaw": 180,
         "pitch": -1.23,
-        "fov": 52,
+        "fov": 52.027,
         "eyeHeight": 1.55,
         "ground": {
           "y": 0,
@@ -1448,15 +1448,15 @@
         }
       },
       "viewport": [
-        806,
-        1100
+        703,
+        960
       ],
       "renderer": {
         "drawCalls": 97,
-        "trianglesDrawn": 2766132,
+        "trianglesDrawn": 2804946,
         "geometries": 56,
-        "textures": 10,
-        "programs": 23
+        "textures": 13,
+        "programs": 20
       },
       "reading": {
         "status": "ready",
@@ -1468,7 +1468,7 @@
         ],
         "yaw": 180,
         "pitch": -1.23,
-        "fov": 52,
+        "fov": 52.027,
         "eyeHeight": 1.55,
         "ground": {
           "y": 0,
@@ -1494,12 +1494,12 @@
           "aspect": 0.7327272727272728
         },
         "canvas": {
-          "cssWidth": 806,
-          "cssHeight": 1100,
-          "pixelWidth": 806,
-          "pixelHeight": 1100,
+          "cssWidth": 703,
+          "cssHeight": 960,
+          "pixelWidth": 703,
+          "pixelHeight": 960,
           "pixelRatio": 1,
-          "aspect": 0.7327
+          "aspect": 0.7323
         },
         "landmarks": [
           {
@@ -1511,7 +1511,7 @@
             ],
             "uv": [
               0.7869,
-              0.1815
+              0.1817
             ],
             "frameUv": [
               0.7869,
@@ -1529,7 +1529,7 @@
             ],
             "uv": [
               0.7915,
-              0.348
+              0.3481
             ],
             "frameUv": [
               0.7915,
@@ -1547,7 +1547,7 @@
             ],
             "uv": [
               0.4263,
-              0.5786
+              0.5785
             ],
             "frameUv": [
               0.4263,
@@ -1565,7 +1565,7 @@
             ],
             "uv": [
               0.774,
-              0.7107
+              0.7105
             ],
             "frameUv": [
               0.774,
@@ -1583,7 +1583,7 @@
             ],
             "uv": [
               0.2054,
-              0.4298
+              0.4299
             ],
             "frameUv": [
               0.2054,
@@ -1595,18 +1595,18 @@
         ],
         "renderer": {
           "drawCalls": 97,
-          "trianglesDrawn": 2766132,
+          "trianglesDrawn": 2804946,
           "geometries": 56,
-          "textures": 10,
-          "programs": 23
+          "textures": 13,
+          "programs": 20
         },
         "scene": {
-          "objects": 157,
-          "meshes": 112,
+          "objects": 154,
+          "meshes": 111,
           "instancedMeshes": 17,
-          "triangles": 1854803,
+          "triangles": 1892717,
           "materials": 41,
-          "textures": 5,
+          "textures": 8,
           "lights": {
             "HemisphereLight": 1,
             "DirectionalLight": 1
@@ -1623,7 +1623,7 @@
           "bounds": {
             "min": [
               -70,
-              -2.346,
+              -3.379,
               -70
             ],
             "max": [
@@ -1634,36 +1634,36 @@
           }
         },
         "frames": {
-          "frames": 213,
-          "sampleSize": 212,
-          "fps": 56.3,
+          "frames": 138,
+          "sampleSize": 137,
+          "fps": 58.3,
           "intervalMs": {
-            "mean": 17.77,
+            "mean": 17.15,
             "p50": 16.7,
             "p95": 16.8,
-            "max": 100
+            "max": 50
           },
           "renderCpuMs": {
-            "mean": 1.35,
-            "p50": 1.3,
-            "p95": 1.7,
-            "max": 14.2
+            "mean": 0.7,
+            "p50": 0.5,
+            "p95": 0.9,
+            "max": 25.5
           },
-          "longFrames": 3
+          "longFrames": 0
         },
-        "loadMs": 2680
+        "loadMs": 1201
       }
     },
     "up": {
       "file": "dir-up.jpg",
       "pixels": [
-        806,
-        1100
+        703,
+        960
       ],
-      "bytes": 17215,
+      "bytes": 90391,
       "source": "webgl canvas",
       "overlays_in_image": false,
-      "aspect_error_vs_painting": 0.0,
+      "aspect_error_vs_painting": -0.00059,
       "requested": {
         "yaw": 0,
         "pitch": 62
@@ -1677,7 +1677,7 @@
         ],
         "yaw": 0,
         "pitch": 62,
-        "fov": 52,
+        "fov": 52.027,
         "eyeHeight": 1.55,
         "ground": {
           "y": 0,
@@ -1685,15 +1685,15 @@
         }
       },
       "viewport": [
-        806,
-        1100
+        703,
+        960
       ],
       "renderer": {
-        "drawCalls": 85,
-        "trianglesDrawn": 3040114,
+        "drawCalls": 84,
+        "trianglesDrawn": 3107062,
         "geometries": 56,
-        "textures": 10,
-        "programs": 23
+        "textures": 13,
+        "programs": 20
       },
       "reading": {
         "status": "ready",
@@ -1705,7 +1705,7 @@
         ],
         "yaw": 0,
         "pitch": 62,
-        "fov": 52,
+        "fov": 52.027,
         "eyeHeight": 1.55,
         "ground": {
           "y": 0,
@@ -1731,12 +1731,12 @@
           "aspect": 0.7327272727272728
         },
         "canvas": {
-          "cssWidth": 806,
-          "cssHeight": 1100,
-          "pixelWidth": 806,
-          "pixelHeight": 1100,
+          "cssWidth": 703,
+          "cssHeight": 960,
+          "pixelWidth": 703,
+          "pixelHeight": 960,
           "pixelRatio": 1,
-          "aspect": 0.7327
+          "aspect": 0.7323
         },
         "landmarks": [
           {
@@ -1748,7 +1748,7 @@
             ],
             "uv": [
               1.8209,
-              5.3356
+              5.3327
             ],
             "frameUv": [
               1.8209,
@@ -1766,7 +1766,7 @@
             ],
             "uv": [
               1.3121,
-              3.1993
+              3.1977
             ],
             "frameUv": [
               1.3121,
@@ -1784,7 +1784,7 @@
             ],
             "uv": [
               0.3672,
-              2.0422
+              2.0413
             ],
             "frameUv": [
               0.3672,
@@ -1802,7 +1802,7 @@
             ],
             "uv": [
               0.9104,
-              1.6859
+              1.6852
             ],
             "frameUv": [
               0.9104,
@@ -1820,7 +1820,7 @@
             ],
             "uv": [
               -0.1875,
-              2.6674
+              2.6661
             ],
             "frameUv": [
               -0.1875,
@@ -1831,19 +1831,19 @@
           }
         ],
         "renderer": {
-          "drawCalls": 85,
-          "trianglesDrawn": 3040114,
+          "drawCalls": 84,
+          "trianglesDrawn": 3107062,
           "geometries": 56,
-          "textures": 10,
-          "programs": 23
+          "textures": 13,
+          "programs": 20
         },
         "scene": {
-          "objects": 157,
-          "meshes": 112,
+          "objects": 154,
+          "meshes": 111,
           "instancedMeshes": 17,
-          "triangles": 1854803,
+          "triangles": 1892717,
           "materials": 41,
-          "textures": 5,
+          "textures": 8,
           "lights": {
             "HemisphereLight": 1,
             "DirectionalLight": 1
@@ -1860,7 +1860,7 @@
           "bounds": {
             "min": [
               -70,
-              -2.346,
+              -3.379,
               -70
             ],
             "max": [
@@ -1871,36 +1871,36 @@
           }
         },
         "frames": {
-          "frames": 247,
-          "sampleSize": 240,
-          "fps": 55.8,
+          "frames": 160,
+          "sampleSize": 159,
+          "fps": 58.5,
           "intervalMs": {
-            "mean": 17.92,
+            "mean": 17.09,
             "p50": 16.7,
             "p95": 16.8,
-            "max": 100
+            "max": 50
           },
           "renderCpuMs": {
-            "mean": 1.22,
-            "p50": 1.2,
-            "p95": 1.7,
-            "max": 2.2
+            "mean": 0.66,
+            "p50": 0.5,
+            "p95": 0.8,
+            "max": 25.5
           },
-          "longFrames": 4
+          "longFrames": 0
         },
-        "loadMs": 2680
+        "loadMs": 1201
       }
     },
     "zenith": {
       "file": "dir-zenith.jpg",
       "pixels": [
-        806,
-        1100
+        703,
+        960
       ],
-      "bytes": 15991,
+      "bytes": 87922,
       "source": "webgl canvas",
       "overlays_in_image": false,
-      "aspect_error_vs_painting": 0.0,
+      "aspect_error_vs_painting": -0.00059,
       "requested": {
         "yaw": 0,
         "pitch": 84
@@ -1914,7 +1914,7 @@
         ],
         "yaw": 0,
         "pitch": 84,
-        "fov": 52,
+        "fov": 52.027,
         "eyeHeight": 1.55,
         "ground": {
           "y": 0,
@@ -1922,15 +1922,15 @@
         }
       },
       "viewport": [
-        806,
-        1100
+        703,
+        960
       ],
       "renderer": {
-        "drawCalls": 81,
-        "trianglesDrawn": 2746228,
+        "drawCalls": 82,
+        "trianglesDrawn": 2788498,
         "geometries": 56,
-        "textures": 10,
-        "programs": 23
+        "textures": 13,
+        "programs": 20
       },
       "reading": {
         "status": "ready",
@@ -1942,7 +1942,7 @@
         ],
         "yaw": 0,
         "pitch": 84,
-        "fov": 52,
+        "fov": 52.027,
         "eyeHeight": 1.55,
         "ground": {
           "y": 0,
@@ -1968,12 +1968,12 @@
           "aspect": 0.7327272727272728
         },
         "canvas": {
-          "cssWidth": 806,
-          "cssHeight": 1100,
-          "pixelWidth": 806,
-          "pixelHeight": 1100,
+          "cssWidth": 703,
+          "cssHeight": 960,
+          "pixelWidth": 703,
+          "pixelHeight": 960,
           "pixelRatio": 1,
-          "aspect": 0.7327
+          "aspect": 0.7323
         },
         "landmarks": [
           {
@@ -1985,7 +1985,7 @@
             ],
             "uv": [
               -1.0729,
-              -5.2959
+              -5.2925
             ],
             "frameUv": [
               -1.0729,
@@ -2003,7 +2003,7 @@
             ],
             "uv": [
               -13.2251,
-              -48.2877
+              -48.2587
             ],
             "frameUv": [
               -13.2251,
@@ -2021,7 +2021,7 @@
             ],
             "uv": [
               0.1349,
-              5.4882
+              5.4853
             ],
             "frameUv": [
               0.1349,
@@ -2039,7 +2039,7 @@
             ],
             "uv": [
               1.331,
-              3.5041
+              3.5023
             ],
             "frameUv": [
               1.331,
@@ -2057,7 +2057,7 @@
             ],
             "uv": [
               -4.5853,
-              18.2054
+              18.1948
             ],
             "frameUv": [
               -4.5853,
@@ -2068,19 +2068,19 @@
           }
         ],
         "renderer": {
-          "drawCalls": 81,
-          "trianglesDrawn": 2746228,
+          "drawCalls": 82,
+          "trianglesDrawn": 2788498,
           "geometries": 56,
-          "textures": 10,
-          "programs": 23
+          "textures": 13,
+          "programs": 20
         },
         "scene": {
-          "objects": 157,
-          "meshes": 112,
+          "objects": 154,
+          "meshes": 111,
           "instancedMeshes": 17,
-          "triangles": 1854803,
+          "triangles": 1892717,
           "materials": 41,
-          "textures": 5,
+          "textures": 8,
           "lights": {
             "HemisphereLight": 1,
             "DirectionalLight": 1
@@ -2097,7 +2097,7 @@
           "bounds": {
             "min": [
               -70,
-              -2.346,
+              -3.379,
               -70
             ],
             "max": [
@@ -2108,24 +2108,24 @@
           }
         },
         "frames": {
-          "frames": 277,
-          "sampleSize": 240,
-          "fps": 55.6,
+          "frames": 184,
+          "sampleSize": 183,
+          "fps": 58.7,
           "intervalMs": {
-            "mean": 17.99,
+            "mean": 17.03,
             "p50": 16.7,
             "p95": 16.8,
-            "max": 100
+            "max": 50
           },
           "renderCpuMs": {
-            "mean": 1.14,
-            "p50": 1.1,
-            "p95": 1.6,
-            "max": 1.7
+            "mean": 0.65,
+            "p50": 0.5,
+            "p95": 0.9,
+            "max": 25.5
           },
-          "longFrames": 4
+          "longFrames": 0
         },
-        "loadMs": 2680
+        "loadMs": 1201
       }
     }
   },
@@ -2138,7 +2138,7 @@
       ],
       "yaw": 0,
       "pitch": -1.23,
-      "fov": 52,
+      "fov": 52.027,
       "eyeHeight": 1.55,
       "ground": {
         "y": 0,
@@ -2166,8 +2166,8 @@
         1.5285340990695697,
         -0.9997695810021652
       ],
-      "fov": 52,
-      "aspect": 0.7327
+      "fov": 52.027,
+      "aspect": 0.7323
     },
     "landmarks": [
       {
@@ -2179,7 +2179,7 @@
         ],
         "viewer_uv": [
           0.7834,
-          0.7709
+          0.7707
         ],
         "viewer_frame_uv": [
           0.7834,
@@ -2198,8 +2198,8 @@
         "frame_error_uv": 0.00605,
         "frame_error_painting_px": 9.5,
         "upstream_canvas_uv": [
-          0.78338,
-          0.77087
+          0.78336,
+          0.77071
         ],
         "upstream_vs_viewer_uv": 4e-05
       },
@@ -2212,7 +2212,7 @@
         ],
         "viewer_uv": [
           0.7899,
-          0.6073
+          0.6072
         ],
         "viewer_frame_uv": [
           0.7899,
@@ -2231,10 +2231,10 @@
         "frame_error_uv": 3e-05,
         "frame_error_painting_px": 0.0,
         "upstream_canvas_uv": [
-          0.78991,
-          0.60727
+          0.7899,
+          0.60721
         ],
-        "upstream_vs_viewer_uv": 3e-05
+        "upstream_vs_viewer_uv": 1e-05
       },
       {
         "id": "fork",
@@ -2265,9 +2265,9 @@
         "frame_error_painting_px": 0.1,
         "upstream_canvas_uv": [
           0.42596,
-          0.37698
+          0.37705
         ],
-        "upstream_vs_viewer_uv": 4e-05
+        "upstream_vs_viewer_uv": 6e-05
       },
       {
         "id": "blossom",
@@ -2278,7 +2278,7 @@
         ],
         "viewer_uv": [
           0.7767,
-          0.243
+          0.2432
         ],
         "viewer_frame_uv": [
           0.7767,
@@ -2297,8 +2297,8 @@
         "frame_error_uv": 4e-05,
         "frame_error_painting_px": 0.1,
         "upstream_canvas_uv": [
-          0.77669,
-          0.24303
+          0.77668,
+          0.24318
         ],
         "upstream_vs_viewer_uv": 3e-05
       },
@@ -2311,7 +2311,7 @@
         ],
         "viewer_uv": [
           0.206,
-          0.5261
+          0.526
         ],
         "viewer_frame_uv": [
           0.206,
@@ -2330,48 +2330,49 @@
         "frame_error_uv": 6e-05,
         "frame_error_painting_px": 0.1,
         "upstream_canvas_uv": [
-          0.20595,
-          0.52606
+          0.20596,
+          0.52604
         ],
-        "upstream_vs_viewer_uv": 7e-05
+        "upstream_vs_viewer_uv": 6e-05
       }
     ],
     "anchors_without_world_landmark": [],
     "note": "frame_error compares frameUv (start.aspect frame) with the measured painting uv. Numbers only; composition is judged by looking at compare-front.jpg."
   },
   "frames_directions_viewer": {
-    "frames": 302,
-    "sampleSize": 240,
-    "fps": 55.2,
+    "frames": 192,
+    "sampleSize": 191,
+    "fps": 58.8,
     "intervalMs": {
-      "mean": 18.12,
+      "mean": 17.01,
       "p50": 16.7,
       "p95": 16.8,
-      "max": 100
+      "max": 50
     },
     "renderCpuMs": {
-      "mean": 1.11,
-      "p50": 1.1,
-      "p95": 1.5,
-      "max": 1.7
+      "mean": 0.65,
+      "p50": 0.5,
+      "p95": 0.9,
+      "max": 25.5
     },
-    "longFrames": 4
+    "longFrames": 0
   },
   "compare_front": {
-    "file": "/private/tmp/painting-worlds-45/releases/03f0dbd5c9/captures/flowering-orchard/capture/compare-front.jpg",
+    "file": "/private/tmp/painting-worlds-walkaround/canonical-release/flowering-orchard/capture/compare-front.jpg",
     "size": [
-      1522,
-      1066
+      1462,
+      1026
     ],
     "original_aspect": 0.73273,
-    "render_aspect": 0.73273,
+    "render_aspect": 0.73229,
     "original_caption": "Vincent van Gogh, The Flowering Orchard (1888). The Metropolitan Museum of Art, 56.13."
   },
   "walk_video": {
     "file": "walks.mp4",
-    "start_s": 4.24,
-    "duration_s": 51.6,
-    "bytes": 12757663,
+    "start_s": 1.72,
+    "duration_s": 15.46,
+    "encoded_s": 15.48,
+    "bytes": 3606960,
     "codec": "h264 (libx264 crf 27), no audio",
     "source": "Playwright screencast recording (about 25 fps); use capture.json for frame timings",
     "frame_check": {
@@ -2388,13 +2389,13 @@
       "rejected": false,
       "status": "ok",
       "times_s": [
-        4.13,
-        11.35,
-        18.58,
-        25.8,
-        33.02,
-        40.25,
-        47.47
+        1.24,
+        3.41,
+        5.57,
+        7.74,
+        9.91,
+        12.07,
+        14.24
       ]
     }
   },
@@ -2447,7 +2448,7 @@
         ],
         "yaw": 0,
         "pitch": -1.23,
-        "fov": 52,
+        "fov": 52.027,
         "eyeHeight": 1.55,
         "ground": {
           "y": 0,
@@ -2458,22 +2459,22 @@
         {
           "file": "to-the-rake-and-trunk-view.jpg",
           "pixels": [
-            806,
-            1100
+            703,
+            960
           ],
-          "bytes": 323862,
+          "bytes": 278481,
           "source": "webgl canvas",
           "overlays_in_image": false,
-          "aspect_error_vs_painting": 0.0,
+          "aspect_error_vs_painting": -0.00059,
           "pose": {
             "position": [
-              -0.193,
+              -0.1877,
               1.55,
-              -5.5111
+              -5.4281
             ],
-            "yaw": -35.852,
-            "pitch": 7.725,
-            "fov": 52,
+            "yaw": -34.955,
+            "pitch": 7.579,
+            "fov": 52.027,
             "eyeHeight": 1.55,
             "ground": {
               "y": 0,
@@ -2489,12 +2490,12 @@
                 -5.1684
               ],
               "uv": [
-                7.3204,
-                6.8257
+                5.9771,
+                5.7911
               ],
               "frameUv": [
-                7.3204,
-                6.8257
+                5.9771,
+                5.7943
               ],
               "inFront": true,
               "onCanvas": false
@@ -2507,12 +2508,12 @@
                 -8.0107
               ],
               "uv": [
-                0.5195,
-                0.9942
+                0.5177,
+                0.9833
               ],
               "frameUv": [
-                0.5195,
-                0.9942
+                0.5177,
+                0.9836
               ],
               "inFront": true,
               "onCanvas": true
@@ -2525,12 +2526,12 @@
                 -7.1164
               ],
               "uv": [
-                -0.692,
-                0.0726
+                -0.656,
+                0.1036
               ],
               "frameUv": [
-                -0.692,
-                0.0726
+                -0.656,
+                0.1034
               ],
               "inFront": true,
               "onCanvas": false
@@ -2543,12 +2544,12 @@
                 -7.6764
               ],
               "uv": [
-                0.553,
-                0.028
+                0.548,
+                0.0377
               ],
               "frameUv": [
-                0.553,
-                0.028
+                0.548,
+                0.0375
               ],
               "inFront": true,
               "onCanvas": true
@@ -2561,12 +2562,12 @@
                 -11.1311
               ],
               "uv": [
-                -1.7026,
-                0.8081
+                -1.6072,
+                0.7979
               ],
               "frameUv": [
-                -1.7026,
-                0.8081
+                -1.6072,
+                0.798
               ],
               "inFront": true,
               "onCanvas": false
@@ -2579,18 +2580,18 @@
           "step": 0,
           "what": "walk to (0.1, -2.5) by W holds and stage-drag turns",
           "position": [
-            0.1082,
+            0.0763,
             1.55,
-            -2.5573
+            -2.3344
           ],
           "yaw": -8.131,
           "pitch": -1.23,
           "can_stand": true,
-          "moved_m": 2.56,
+          "moved_m": 2.336,
           "expected_m": null,
           "ratio": null,
           "obstructed": false,
-          "path_m": 2.565,
+          "path_m": 2.34,
           "w_holds": 2,
           "overshoots": 0,
           "turn_drags": 1,
@@ -2600,54 +2601,54 @@
           "step": 1,
           "what": "walk to (-0.1, -4.4) by W holds and stage-drag turns",
           "position": [
-            -0.1191,
+            -0.0882,
             1.55,
-            -4.569
+            -4.2625
           ],
-          "yaw": -173.542,
+          "yaw": 4.878,
           "pitch": -1.23,
           "can_stand": true,
-          "moved_m": 2.025,
+          "moved_m": 1.935,
           "expected_m": null,
           "ratio": null,
           "obstructed": false,
-          "path_m": 2.115,
-          "w_holds": 3,
-          "overshoots": 1,
-          "turn_drags": 3,
-          "drag_px": 864.8
+          "path_m": 1.935,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 57.8
         },
         {
           "step": 2,
           "what": "walk to (-0.2, -5.6) by W holds and stage-drag turns",
           "position": [
-            -0.193,
+            -0.1877,
             1.55,
-            -5.5111
+            -5.4281
           ],
-          "yaw": 4.487,
+          "yaw": 4.878,
           "pitch": -1.23,
           "can_stand": true,
-          "moved_m": 0.945,
+          "moved_m": 1.17,
           "expected_m": null,
           "ratio": null,
           "obstructed": false,
-          "path_m": 0.945,
+          "path_m": 1.17,
           "w_holds": 2,
           "overshoots": 0,
-          "turn_drags": 2,
-          "drag_px": 791.3
+          "turn_drags": 0,
+          "drag_px": 0.0
         },
         {
           "step": 3,
           "what": "face (1.75, 2, -8.2) by mouse drag",
           "position": [
-            -0.193,
+            -0.1877,
             1.55,
-            -5.5111
+            -5.4281
           ],
-          "yaw": -35.852,
-          "pitch": 7.725,
+          "yaw": -34.955,
+          "pitch": 7.579,
           "can_stand": true,
           "moved_m": 0.0,
           "expected_m": null,
@@ -2656,63 +2657,63 @@
         }
       ],
       "obstructions": [],
-      "walk_seconds_wall": 15.78,
+      "walk_seconds_wall": 3.84,
       "end_pose": {
         "position": [
-          -0.193,
+          -0.1877,
           1.55,
-          -5.5111
+          -5.4281
         ],
-        "yaw": -35.852,
-        "pitch": 7.725,
-        "fov": 52,
+        "yaw": -34.955,
+        "pitch": 7.579,
+        "fov": 52.027,
         "eyeHeight": 1.55,
         "ground": {
           "y": 0,
           "canStand": true
         }
       },
-      "straight_line_m": 5.514,
-      "path_length_m": 5.625,
+      "straight_line_m": 5.431,
+      "path_length_m": 5.445,
       "frames_raf": {
-        "frames": 940,
-        "mean_ms": 16.81,
-        "fps": 59.5,
+        "frames": 230,
+        "mean_ms": 16.74,
+        "fps": 59.7,
         "p50_ms": 16.7,
         "p95_ms": 16.8,
         "p99_ms": 16.8,
-        "max_ms": 66.7,
-        "over_50ms": 1,
+        "max_ms": 33.4,
+        "over_50ms": 0,
         "over_100ms": 0
       },
       "frames_viewer": {
-        "frames": 1064,
+        "frames": 316,
         "sampleSize": 240,
-        "fps": 59.3,
+        "fps": 59.7,
         "intervalMs": {
-          "mean": 16.87,
+          "mean": 16.74,
           "p50": 16.7,
           "p95": 16.8,
-          "max": 66.7
+          "max": 33.4
         },
         "renderCpuMs": {
-          "mean": 1.27,
-          "p50": 1.2,
-          "p95": 1.5,
-          "max": 2
+          "mean": 0.55,
+          "p50": 0.5,
+          "p95": 0.7,
+          "max": 1.3
         },
-        "longFrames": 1
+        "longFrames": 0
       },
       "endpoint": {
         "file": "route-1-to-the-rake-and-trunk.jpg",
         "pixels": [
-          806,
-          1100
+          703,
+          960
         ],
-        "bytes": 323862,
+        "bytes": 278481,
         "source": "webgl canvas",
         "overlays_in_image": false,
-        "aspect_error_vs_painting": 0.0
+        "aspect_error_vs_painting": -0.00059
       },
       "endpoint_landmarks": [
         {
@@ -2723,12 +2724,12 @@
             -5.1684
           ],
           "uv": [
-            7.3204,
-            6.8257
+            5.9771,
+            5.7911
           ],
           "frameUv": [
-            7.3204,
-            6.8257
+            5.9771,
+            5.7943
           ],
           "inFront": true,
           "onCanvas": false
@@ -2741,12 +2742,12 @@
             -8.0107
           ],
           "uv": [
-            0.5195,
-            0.9942
+            0.5177,
+            0.9833
           ],
           "frameUv": [
-            0.5195,
-            0.9942
+            0.5177,
+            0.9836
           ],
           "inFront": true,
           "onCanvas": true
@@ -2759,12 +2760,12 @@
             -7.1164
           ],
           "uv": [
-            -0.692,
-            0.0726
+            -0.656,
+            0.1036
           ],
           "frameUv": [
-            -0.692,
-            0.0726
+            -0.656,
+            0.1034
           ],
           "inFront": true,
           "onCanvas": false
@@ -2777,12 +2778,12 @@
             -7.6764
           ],
           "uv": [
-            0.553,
-            0.028
+            0.548,
+            0.0377
           ],
           "frameUv": [
-            0.553,
-            0.028
+            0.548,
+            0.0375
           ],
           "inFront": true,
           "onCanvas": true
@@ -2795,12 +2796,12 @@
             -11.1311
           ],
           "uv": [
-            -1.7026,
-            0.8081
+            -1.6072,
+            0.7979
           ],
           "frameUv": [
-            -1.7026,
-            0.8081
+            -1.6072,
+            0.798
           ],
           "inFront": true,
           "onCanvas": false
@@ -2813,15 +2814,15 @@
         ],
         "radius": 0.6,
         "measured_xz": [
-          -0.193,
-          -5.5111
+          -0.1877,
+          -5.4281
         ],
-        "distance_m": 0.089,
+        "distance_m": 0.172,
         "inside": true
       },
       "video_window_s": [
-        4.54,
-        22.06
+        2.02,
+        6.68
       ]
     },
     {
@@ -2878,7 +2879,7 @@
         ],
         "yaw": 0,
         "pitch": -1.23,
-        "fov": 52,
+        "fov": 52.027,
         "eyeHeight": 1.55,
         "ground": {
           "y": 0,
@@ -2889,25 +2890,25 @@
         {
           "file": "rear-lane-to-the-bank-view.jpg",
           "pixels": [
-            806,
-            1100
+            703,
+            960
           ],
-          "bytes": 251964,
+          "bytes": 193516,
           "source": "webgl canvas",
           "overlays_in_image": false,
-          "aspect_error_vs_painting": 0.0,
+          "aspect_error_vs_painting": -0.00059,
           "pose": {
             "position": [
-              -0.1695,
-              3.2997,
-              15.3816
+              -0.173,
+              3.3027,
+              15.2023
             ],
-            "yaw": -4.755,
-            "pitch": -2.168,
-            "fov": 52,
+            "yaw": -4.798,
+            "pitch": -2.191,
+            "fov": 52.027,
             "eyeHeight": 1.55,
             "ground": {
-              "y": 1.7497,
+              "y": 1.7527,
               "canStand": true
             }
           },
@@ -2920,12 +2921,12 @@
                 -5.1684
               ],
               "uv": [
-                0.4672,
-                0.6216
+                0.4671,
+                0.6226
               ],
               "frameUv": [
-                0.4672,
-                0.6216
+                0.4671,
+                0.6227
               ],
               "inFront": true,
               "onCanvas": true
@@ -2939,11 +2940,11 @@
               ],
               "uv": [
                 0.4934,
-                0.5815
+                0.5821
               ],
               "frameUv": [
                 0.4934,
-                0.5815
+                0.5821
               ],
               "inFront": true,
               "onCanvas": true
@@ -2956,12 +2957,12 @@
                 -7.1164
               ],
               "uv": [
-                0.3708,
-                0.5092
+                0.3699,
+                0.5093
               ],
               "frameUv": [
-                0.3708,
-                0.5092
+                0.3699,
+                0.5093
               ],
               "inFront": true,
               "onCanvas": true
@@ -2975,11 +2976,11 @@
               ],
               "uv": [
                 0.4856,
-                0.4612
+                0.4609
               ],
               "frameUv": [
                 0.4856,
-                0.4612
+                0.4609
               ],
               "inFront": true,
               "onCanvas": true
@@ -2992,12 +2993,12 @@
                 -11.1311
               ],
               "uv": [
-                0.268,
-                0.5498
+                0.2664,
+                0.5501
               ],
               "frameUv": [
-                0.268,
-                0.5498
+                0.2664,
+                0.5501
               ],
               "inFront": true,
               "onCanvas": true
@@ -3010,53 +3011,53 @@
           "step": 0,
           "what": "walk to (-0.2, 3) by W holds and stage-drag turns",
           "position": [
-            -0.1886,
+            -0.1916,
             1.55,
-            2.8285
+            2.8734
           ],
           "yaw": 176.186,
           "pitch": -1.23,
           "can_stand": true,
-          "moved_m": 2.835,
+          "moved_m": 2.88,
           "expected_m": null,
           "ratio": null,
           "obstructed": false,
-          "path_m": 2.835,
-          "w_holds": 1,
+          "path_m": 2.88,
+          "w_holds": 2,
           "overshoots": 0,
           "turn_drags": 2,
-          "drag_px": 783.1
+          "drag_px": 783.0
         },
         {
           "step": 1,
           "what": "walk to (-0.25, 7.5) by W holds and stage-drag turns",
           "position": [
-            -0.2501,
-            1.5112,
-            7.5074
+            -0.2484,
+            1.519,
+            7.3726
           ],
-          "yaw": 179.247,
+          "yaw": 179.277,
           "pitch": -1.23,
           "can_stand": true,
-          "moved_m": 4.679,
+          "moved_m": 4.5,
           "expected_m": null,
           "ratio": null,
           "obstructed": false,
-          "path_m": 4.679,
+          "path_m": 4.5,
           "w_holds": 2,
           "overshoots": 0,
           "turn_drags": 1,
-          "drag_px": 13.6
+          "drag_px": 13.7
         },
         {
           "step": 2,
           "what": "walk to (-0.2, 12.4) by W holds and stage-drag turns",
           "position": [
-            -0.1999,
-            1.6341,
-            12.412
+            -0.2012,
+            1.5694,
+            12.2775
           ],
-          "yaw": -179.413,
+          "yaw": -179.449,
           "pitch": -1.23,
           "can_stand": true,
           "moved_m": 4.905,
@@ -3067,25 +3068,25 @@
           "w_holds": 2,
           "overshoots": 0,
           "turn_drags": 1,
-          "drag_px": 6.0
+          "drag_px": 5.7
         },
         {
           "step": 3,
           "what": "walk to (-0.2, 15.3) by W holds and stage-drag turns",
           "position": [
-            -0.1695,
-            3.2972,
-            15.3816
+            -0.173,
+            3.278,
+            15.2023
           ],
-          "yaw": -179.413,
+          "yaw": -179.449,
           "pitch": -1.23,
           "can_stand": true,
-          "moved_m": 2.97,
+          "moved_m": 2.925,
           "expected_m": null,
           "ratio": null,
           "obstructed": false,
-          "path_m": 2.97,
-          "w_holds": 1,
+          "path_m": 2.925,
+          "w_holds": 2,
           "overshoots": 0,
           "turn_drags": 0,
           "drag_px": 0.0
@@ -3094,12 +3095,12 @@
           "step": 4,
           "what": "face (1.8, 2.4, -8.3) by mouse drag",
           "position": [
-            -0.1695,
-            3.2997,
-            15.3816
+            -0.173,
+            3.3027,
+            15.2023
           ],
-          "yaw": -4.755,
-          "pitch": -2.168,
+          "yaw": -4.798,
+          "pitch": -2.191,
           "can_stand": true,
           "moved_m": 0.0,
           "expected_m": null,
@@ -3108,63 +3109,63 @@
         }
       ],
       "obstructions": [],
-      "walk_seconds_wall": 31.16,
+      "walk_seconds_wall": 9.19,
       "end_pose": {
         "position": [
-          -0.1695,
-          3.2997,
-          15.3816
+          -0.173,
+          3.3027,
+          15.2023
         ],
-        "yaw": -4.755,
-        "pitch": -2.168,
-        "fov": 52,
+        "yaw": -4.798,
+        "pitch": -2.191,
+        "fov": 52.027,
         "eyeHeight": 1.55,
         "ground": {
-          "y": 1.7497,
+          "y": 1.7527,
           "canStand": true
         }
       },
-      "straight_line_m": 15.383,
-      "path_length_m": 15.389,
+      "straight_line_m": 15.203,
+      "path_length_m": 15.21,
       "frames_raf": {
-        "frames": 1862,
-        "mean_ms": 16.75,
-        "fps": 59.7,
+        "frames": 551,
+        "mean_ms": 16.7,
+        "fps": 59.9,
         "p50_ms": 16.7,
-        "p95_ms": 16.8,
+        "p95_ms": 16.7,
         "p99_ms": 16.8,
-        "max_ms": 116.6,
-        "over_50ms": 1,
-        "over_100ms": 1
+        "max_ms": 33.3,
+        "over_50ms": 0,
+        "over_100ms": 0
       },
       "frames_viewer": {
-        "frames": 3031,
+        "frames": 915,
         "sampleSize": 240,
-        "fps": 57.8,
+        "fps": 59.7,
         "intervalMs": {
-          "mean": 17.29,
+          "mean": 16.74,
           "p50": 16.7,
           "p95": 16.8,
-          "max": 116.6
+          "max": 33.3
         },
         "renderCpuMs": {
-          "mean": 1.35,
-          "p50": 1.4,
-          "p95": 1.8,
-          "max": 2.4
+          "mean": 0.44,
+          "p50": 0.4,
+          "p95": 0.6,
+          "max": 1.1
         },
-        "longFrames": 1
+        "longFrames": 0
       },
       "endpoint": {
         "file": "route-2-rear-lane-to-the-bank.jpg",
         "pixels": [
-          806,
-          1100
+          703,
+          960
         ],
-        "bytes": 251964,
+        "bytes": 193516,
         "source": "webgl canvas",
         "overlays_in_image": false,
-        "aspect_error_vs_painting": 0.0
+        "aspect_error_vs_painting": -0.00059
       },
       "endpoint_landmarks": [
         {
@@ -3175,12 +3176,12 @@
             -5.1684
           ],
           "uv": [
-            0.4672,
-            0.6216
+            0.4671,
+            0.6226
           ],
           "frameUv": [
-            0.4672,
-            0.6216
+            0.4671,
+            0.6227
           ],
           "inFront": true,
           "onCanvas": true
@@ -3194,11 +3195,11 @@
           ],
           "uv": [
             0.4934,
-            0.5815
+            0.5821
           ],
           "frameUv": [
             0.4934,
-            0.5815
+            0.5821
           ],
           "inFront": true,
           "onCanvas": true
@@ -3211,12 +3212,12 @@
             -7.1164
           ],
           "uv": [
-            0.3708,
-            0.5092
+            0.3699,
+            0.5093
           ],
           "frameUv": [
-            0.3708,
-            0.5092
+            0.3699,
+            0.5093
           ],
           "inFront": true,
           "onCanvas": true
@@ -3230,11 +3231,11 @@
           ],
           "uv": [
             0.4856,
-            0.4612
+            0.4609
           ],
           "frameUv": [
             0.4856,
-            0.4612
+            0.4609
           ],
           "inFront": true,
           "onCanvas": true
@@ -3247,12 +3248,12 @@
             -11.1311
           ],
           "uv": [
-            0.268,
-            0.5498
+            0.2664,
+            0.5501
           ],
           "frameUv": [
-            0.268,
-            0.5498
+            0.2664,
+            0.5501
           ],
           "inFront": true,
           "onCanvas": true
@@ -3265,15 +3266,15 @@
         ],
         "radius": 0.6,
         "measured_xz": [
-          -0.1695,
-          15.3816
+          -0.173,
+          15.2023
         ],
-        "distance_m": 0.087,
+        "distance_m": 0.101,
         "inside": true
       },
       "video_window_s": [
-        22.06,
-        55.34
+        6.68,
+        16.68
       ]
     }
   ],
@@ -3282,12 +3283,12 @@
     "min_endpoint_separation_m": 0.3,
     "floors_note": "defaults are the upstream validator floors (0.3 m); small rooms are not asked for more",
     "endpoint_gap_m": {
-      "route-1-to-the-rake-and-trunk/route-2-rear-lane-to-the-bank": 20.966
+      "route-1-to-the-rake-and-trunk/route-2-rear-lane-to-the-bank": 20.705
     }
   },
   "public_desktop": {
     "label": "real public page, desktop Chrome, 1440x900 CSS, mouse and keyboard",
-    "url": "http://127.0.0.1:64213/?world=flowering-orchard",
+    "url": "http://127.0.0.1:61674/?world=flowering-orchard",
     "viewport": [
       1440,
       900
@@ -3299,7 +3300,7 @@
           1440,
           900
         ],
-        "bytes": 358536,
+        "bytes": 382104,
         "source": "page screenshot",
         "note": "Public page at load, before any input"
       },
@@ -3309,7 +3310,7 @@
           1440,
           900
         ],
-        "bytes": 351034,
+        "bytes": 384305,
         "source": "page screenshot",
         "note": "After real key holds W 900 ms and E 500 ms"
       },
@@ -3319,7 +3320,7 @@
           1440,
           900
         ],
-        "bytes": 155962,
+        "bytes": 156853,
         "source": "page screenshot",
         "note": "Compare dialog opened with the mouse"
       },
@@ -3329,7 +3330,7 @@
           1440,
           900
         ],
-        "bytes": 179189,
+        "bytes": 180024,
         "source": "page screenshot",
         "note": "Original inspector opened with the mouse"
       },
@@ -3339,7 +3340,7 @@
           1440,
           900
         ],
-        "bytes": 358641,
+        "bytes": 382025,
         "source": "page screenshot",
         "note": "After clicking Reset"
       }
@@ -3359,7 +3360,7 @@
       "title": "The Flowering Orchard"
     },
     "difference_from_initial": {
-      "walked": 28.36,
+      "walked": 29.65,
       "reset": 0.02
     },
     "has_touch_class_after_mouse_use": false
@@ -3370,7 +3371,7 @@
       "real_device": false,
       "method": "Desktop chrome with Playwright device emulation: 390x844 CSS viewport, DPR 3, touch, mobile user agent (Pixel 7 string). Touch via CDP Input.dispatchTouchEvent."
     },
-    "url": "http://127.0.0.1:64213/?world=flowering-orchard",
+    "url": "http://127.0.0.1:61674/?world=flowering-orchard",
     "shots": {
       "initial": {
         "file": "mobile-emulated-initial.jpg",
@@ -3378,7 +3379,7 @@
           1170,
           2532
         ],
-        "bytes": 481953,
+        "bytes": 525721,
         "source": "page screenshot",
         "note": "Public page at load, before any input"
       },
@@ -3388,7 +3389,7 @@
           1170,
           2532
         ],
-        "bytes": 544233,
+        "bytes": 552325,
         "source": "page screenshot",
         "note": "After holding the touch pad at [0.034, -0.849] of travel for 539 ms"
       },
@@ -3398,7 +3399,7 @@
           1170,
           2532
         ],
-        "bytes": 415595,
+        "bytes": 447269,
         "source": "page screenshot",
         "note": "After a one-finger touch drag of (-140, +0) CSS px on the stage"
       },
@@ -3408,7 +3409,7 @@
           1170,
           2532
         ],
-        "bytes": 371713,
+        "bytes": 552041,
         "source": "page screenshot",
         "note": "Pad held with one finger while a second finger drags the opposite way"
       },
@@ -3418,7 +3419,7 @@
           1170,
           2532
         ],
-        "bytes": 478359,
+        "bytes": 478157,
         "source": "page screenshot",
         "note": "Compare dialog opened by tapping Compare"
       },
@@ -3438,7 +3439,7 @@
           1170,
           2532
         ],
-        "bytes": 482478,
+        "bytes": 526136,
         "source": "page screenshot",
         "note": "After tapping Reset"
       }
@@ -3509,21 +3510,21 @@
     "touch_frames": {
       "label": "desktop Chrome touch emulation (CDP touch events), not a real device",
       "method": "passive touch listeners + requestAnimationFrame; only intervals with a contact down at both ends",
-      "frames_total": 605,
-      "sample_count": 332,
-      "active_seconds": 10.05,
-      "mean_fps": 33.0,
-      "mean_ms": 30.27,
-      "p50_ms": 33.3,
-      "p95_ms": 50.0
+      "frames_total": 457,
+      "sample_count": 209,
+      "active_seconds": 3.48,
+      "mean_fps": 60.0,
+      "mean_ms": 16.67,
+      "p50_ms": 16.7,
+      "p95_ms": 16.7
     },
     "two_touch_proof": {
       "method": "passive touch + pointer listeners in the page; every animation frame stamped with the number of live contacts",
       "max_contacts_whole_run": 2,
       "pointerdowns_whole_run": 9,
       "window": "together",
-      "frames_in_window": 95,
-      "frames_with_two_contacts": 91,
+      "frames_in_window": 67,
+      "frames_with_two_contacts": 65,
       "max_contacts_in_window": 2,
       "distinct_pointer_ids": [
         4,
@@ -3539,17 +3540,18 @@
       "genuine_two_touch": true
     },
     "difference_from_initial": {
-      "joystick": 24.73,
-      "drag": 21.62,
-      "together": 21.51,
-      "reset": 0.08
+      "joystick": 22.62,
+      "drag": 24.89,
+      "together": 27.16,
+      "reset": 0.09
     },
     "difference_note": "Mean absolute grey difference (0-255) against the initial screenshot; raw numbers, not a pass/fail threshold.",
     "video": {
       "file": "mobile.mp4",
-      "start_s": 4.34,
-      "duration_s": 18.7,
-      "bytes": 1818298,
+      "start_s": 2.3,
+      "duration_s": 7.83,
+      "encoded_s": 7.8,
+      "bytes": 1079342,
       "codec": "h264 (libx264 crf 27), no audio",
       "source": "Playwright screencast recording (about 25 fps); use capture.json for frame timings",
       "frame_check": {
@@ -3566,20 +3568,20 @@
         "rejected": false,
         "status": "ok",
         "times_s": [
-          1.49,
-          4.11,
-          6.72,
-          9.34,
-          11.96,
-          14.57,
-          17.19
+          0.62,
+          1.72,
+          2.81,
+          3.9,
+          4.99,
+          6.08,
+          7.18
         ]
       }
     }
   },
   "mobile_readings": {
     "label": "phone emulation on the diagnostic page; camera read after each real touch gesture",
-    "url": "http://127.0.0.1:64213/?world=flowering-orchard&review=1&joystick=1",
+    "url": "http://127.0.0.1:61674/?world=flowering-orchard&review=1&joystick=1",
     "stage_box_css": {
       "x": 0,
       "y": 0,
@@ -3603,8 +3605,8 @@
       "max_contacts_whole_run": 2,
       "pointerdowns_whole_run": 4,
       "window": "together",
-      "frames_in_window": 100,
-      "frames_with_two_contacts": 96,
+      "frames_in_window": 101,
+      "frames_with_two_contacts": 97,
       "max_contacts_in_window": 2,
       "distinct_pointer_ids": [
         4,
@@ -3639,7 +3641,7 @@
         "position": [
           0.0675,
           1.55,
-          -1.6856
+          -1.6855
         ],
         "yaw": 0,
         "pitch": -1.23,
@@ -3655,7 +3657,7 @@
         "position": [
           0.0675,
           1.55,
-          -1.6856
+          -1.6855
         ],
         "yaw": -50.4,
         "pitch": -1.23,
@@ -3669,9 +3671,9 @@
       },
       "together": {
         "position": [
-          0.0233,
+          0.0286,
           1.55,
-          -4.7484
+          -4.7851
         ],
         "yaw": -0.0,
         "pitch": -1.23,
@@ -3687,12 +3689,12 @@
     "effects": {
       "joystick_moved_m": 1.687,
       "drag_turned_deg": 50.4,
-      "together_moved_m": 3.063,
+      "together_moved_m": 3.1,
       "together_turned_deg": 50.4
     },
     "status": "done"
   },
-  "finished": "2026-12-11T08:45:38+00:00",
+  "finished": "2026-12-12T08:06:01+00:00",
   "status": "complete",
   "browser_errors": [],
   "failures": [],
@@ -3724,5 +3726,5 @@
     "to-the-rake-and-trunk-view.jpg",
     "walks.mp4"
   ],
-  "total_output_bytes": 22370674
+  "total_output_bytes": 12566321
 }

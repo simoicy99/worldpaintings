@@ -2,7 +2,7 @@
   "worlds": [
     {
       "id": "flowering-orchard",
-      "revision": "03f0dbd5c9e0e042c36345e9043e2714085ee46d",
+      "revision": "7583c66e5cc37b32b43a1c526e3abe9baa8f04fe",
       "status": "passed",
       "sky_mode": "outdoor",
       "issues": [],
@@ -45,8 +45,8 @@
           "yaw": 0,
           "pitch": -1.23,
           "viewport": [
-            806,
-            1100
+            703,
+            960
           ],
           "inspected": true,
           "passed": true,
@@ -63,8 +63,8 @@
           "yaw": 90,
           "pitch": -1.23,
           "viewport": [
-            806,
-            1100
+            703,
+            960
           ],
           "inspected": true,
           "passed": true,
@@ -81,8 +81,8 @@
           "yaw": -90,
           "pitch": -1.23,
           "viewport": [
-            806,
-            1100
+            703,
+            960
           ],
           "inspected": true,
           "passed": true,
@@ -99,8 +99,8 @@
           "yaw": 180,
           "pitch": -1.23,
           "viewport": [
-            806,
-            1100
+            703,
+            960
           ],
           "inspected": true,
           "passed": true,
@@ -117,12 +117,12 @@
           "yaw": 0,
           "pitch": 62,
           "viewport": [
-            806,
-            1100
+            703,
+            960
           ],
           "inspected": true,
           "passed": true,
-          "observation": "The pale sky is broken by small strokes of slightly warmer and cooler grey-green."
+          "observation": "Fine cream and gray strokes cross the open sky above the orchard. The dark twigs and leaves stay on the crowns below the open area."
         },
         {
           "view": "zenith",
@@ -135,12 +135,12 @@
           "yaw": 0,
           "pitch": 84,
           "viewport": [
-            806,
-            1100
+            703,
+            960
           ],
           "inspected": true,
           "passed": true,
-          "observation": "Overhead the visible changes are small and soft, like thin patches of cloud against the light ground of the canvas."
+          "observation": "Turning straight upward reveals irregular diagonal strokes and small changes in tone across the pale spring sky."
         }
       ],
       "routes": [
@@ -153,14 +153,14 @@
             0
           ],
           "end": [
-            -0.193,
+            -0.1877,
             1.55,
-            -5.5111
+            -5.4281
           ],
           "file": "capture/route-1-to-the-rake-and-trunk.jpg",
           "inspected": true,
           "passed": true,
-          "observation": "Walking beneath the low branch brings the crook of the trunk and the angled length of the rake close together. The flowering branches and their alternating light and dark brush marks occupy most of the view."
+          "observation": "Beyond the rake, the dark boughs of the near tree pass in front of smaller, lighter trees. Blossom remains visible from the side of the trunk."
         },
         {
           "purpose": "Behind the painter: turn round and walk the cart lane between the arching lane trees and up the earth-bank ramp. From the bank top (eye 3.3 m) look back over the grove toward the flowering tree.",
@@ -171,14 +171,14 @@
             0
           ],
           "end": [
-            -0.1695,
-            3.2997,
-            15.3816
+            -0.173,
+            3.3027,
+            15.2023
           ],
           "file": "capture/route-2-rear-lane-to-the-bank.jpg",
           "inspected": true,
           "passed": true,
-          "observation": "I followed the twin wheel ruts up to the bank and turned. The ruts drawn out in front of me separate two flowering trees, and the high viewpoint opens onto the row beyond."
+          "observation": "From the bank the two orchard rows and their shadows lead back down the grassy lane. The lighter backdrop continues above the distant trees."
         }
       ],
       "checks": {
@@ -188,7 +188,7 @@
         },
         "sky": {
           "passed": true,
-          "note": "The pale sky is broken by small strokes of slightly warmer and cooler grey-green. Overhead the visible changes are small and soft, like thin patches of cloud against the light ground of the canvas."
+          "note": "Fine cream and gray strokes cross the open sky above the orchard. The dark twigs and leaves stay on the crowns below the open area. Turning straight upward reveals irregular diagonal strokes and small changes in tone across the pale spring sky."
         },
         "surroundings": {
           "passed": true,
@@ -200,11 +200,11 @@
         },
         "runtime": {
           "passed": true,
-          "note": "Finite geometry: 81 geometries (112 drawable, 41 materials), no invalid or non-finite transforms, 1062 standable samples within 8 m, start standable. route-1-to-the-rake-and-trunk ended 0.09 m from its target after 5.51 m (path 5.62 m), route-2-rear-lane-to-the-bank ended 0.09 m from its target after 15.38 m (path 15.39 m). Frame rate on the walks: 60 fps; 60 fps; long frames [1, 1]. No browser errors and no capture failures; 91 of 95 frames in the together window held two touch contacts (pointer ids [4, 5], touch)."
+          "note": "Finite geometry: 80 geometries (111 drawable, 41 materials), no invalid or non-finite transforms, 1062 standable samples within 8 m, start standable. route-1-to-the-rake-and-trunk ended 0.17 m from its target after 5.43 m (path 5.45 m), route-2-rear-lane-to-the-bank ended 0.10 m from its target after 15.20 m (path 15.21 m). Frame rate on the walks: 60 fps; 60 fps; long frames [0, 0]. No browser errors and no capture failures; 65 of 67 frames in the together window held two touch contacts (pointer ids [4, 5], touch)."
         },
         "mobile": {
           "passed": true,
-          "note": "The upright painting fills the portrait frame. The nearby branch makes the change in position visible when walking, and looking sideways opens the lane between trees. The recorded touches changed the view (mean grey difference from the initial shot: joystick 24.73, drag 21.62, together 21.51, reset 0.08), and 91 of 95 frames in the together window held two touch contacts (pointer ids [4, 5], touch).",
+          "note": "In the upright phone view the controls stay clear of the center of the painting. The recorded joystick gesture moves the camera and the drag turns the view. The recorded touches changed the view (mean grey difference from the initial shot: joystick 22.62, drag 24.89, together 27.16, reset 0.09), and 65 of 67 frames in the together window held two touch contacts (pointer ids [4, 5], touch).",
           "file": "capture/mobile-emulated-initial.jpg",
           "viewport": [
             390,
@@ -213,7 +213,7 @@
         },
         "lighting": {
           "passed": true,
-          "note": "Pale blossom catches light against the dark limbs in the first view. Beside the trunk, small ochre and cream flecks rise out of the deep reddish bark, while the lawn beyond stays lighter.",
+          "note": "At the opening the pale blossoms and lit grass stand apart from the darker boughs. Farther along the lane the same cool light reaches the sides of the branches.",
           "file": "capture/dir-front.jpg",
           "moved_file": "capture/route-1-to-the-rake-and-trunk.jpg"
         }

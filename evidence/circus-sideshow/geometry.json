@@ -11,10 +11,10 @@
     "fov": 22,
     "aspect": 1.5121512151215122
   },
-  "geometry_count": 664,
-  "drawable_count": 2640,
+  "geometry_count": 669,
+  "drawable_count": 1482,
   "instanced_objects": 0,
-  "materials": 202,
+  "materials": 219,
   "invalid": [],
   "walkable_0_5m_samples_within_8m": 831,
   "sampled_ground_range": [
@@ -42,6 +42,16 @@
       ],
       "in_scene": true,
       "parent": "band-rail"
+    },
+    {
+      "id": "seller",
+      "world": [
+        6.31,
+        1.447,
+        -4.859999999999999
+      ],
+      "in_scene": true,
+      "parent": "ticket-seller"
     },
     {
       "id": "cone",
@@ -74,5 +84,5 @@
       "parent": "spectator-bowler"
     }
   ],
-  "checked_at": "2026-12-11T08:50:53.670361+00:00"
+  "checked_at": "2026-12-12T07:44:16.079941+00:00"
 }

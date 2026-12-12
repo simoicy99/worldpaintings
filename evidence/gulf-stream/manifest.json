@@ -2,7 +2,7 @@
   "worlds": [
     {
       "id": "gulf-stream",
-      "revision": "60125dc0c4fb860e518ee2bf74b6f73862ea91b8",
+      "revision": "7583c66e5cc37b32b43a1c526e3abe9baa8f04fe",
       "status": "passed",
       "sky_mode": "outdoor",
       "issues": [],
@@ -15,21 +15,21 @@
       },
       "hero_features": [
         {
-          "feature": "Disabled skiff",
-          "source_basis": "The gunwale tilts out of a green trough, with timber and cane visible inside.",
-          "implementation": "The player can walk alongside it, then board and look down into the hold.",
+          "feature": "Sailor in the broken boat",
+          "source_basis": "The figure lies across the tilted hull amid loose rigging.",
+          "implementation": "The survivor’s head, neck, arms and legs belong to a continuous posed figure that remains recognizable in profile.",
           "passed": true
         },
         {
-          "feature": "Figure on deck",
-          "source_basis": "A man braces himself towards the stern of the little vessel.",
-          "implementation": "He is a separate figure visible above the sheer, and the stern route shows his profile.",
+          "feature": "Gunwales and deck",
+          "source_basis": "The boards and broken mast lay out the direction of the boat among the waves.",
+          "implementation": "A solid hull with ribs and two gunwales surrounds the figure and remains open when seen from above.",
           "passed": true
         },
         {
-          "feature": "Sharks and rough water",
-          "source_basis": "Dorsal fins cut the near water under the band of whitecaps.",
-          "implementation": "A side approach passes the fins at the edge of the boarding platform, with open water behind them.",
+          "feature": "Breaking swells",
+          "source_basis": "Long, pale-crested breakers bracket the boat.",
+          "implementation": "Foam and rising water meet the hull at different heights on its two sides. The visitor follows a crest to see the boat from beyond the painting.",
           "passed": true
         }
       ],
@@ -45,12 +45,12 @@
           "yaw": 0,
           "pitch": -10.096,
           "viewport": [
-            1100,
-            658
+            960,
+            574
           ],
           "inspected": true,
           "passed": true,
-          "observation": "The small wooden hull tilts against a line of white breakers. The man and broken spars are framed by dark shark fins in the trough and the distant twist of cloud."
+          "observation": "The broken boat carries the reclining sailor between deep blue-green rollers. A distant waterspout and pale foam bracket the tilted hull."
         },
         {
           "view": "left",
@@ -63,12 +63,12 @@
           "yaw": 90,
           "pitch": -10.096,
           "viewport": [
-            1100,
-            658
+            960,
+            574
           ],
           "inspected": true,
           "passed": true,
-          "observation": "A long grey-brown sky rests over a deep green sea. Angled surface ridges and dark troughs carry the swell away from the boat."
+          "observation": "White lips of foam follow the peaks of the teal water. Gray-brown cloud sits above the horizon."
         },
         {
           "view": "right",
@@ -81,12 +81,12 @@
           "yaw": -90,
           "pitch": -10.096,
           "viewport": [
-            1100,
-            658
+            960,
+            574
           ],
           "inspected": true,
           "passed": true,
-          "observation": "A raised line of lighter breakers cuts across the horizon. The water between them and the viewer is green-blue."
+          "observation": "A broad curling breaker crosses in front of a darker horizon. The cloud breaks into short, warmer passages above it."
         },
         {
           "view": "back",
@@ -99,12 +99,12 @@
           "yaw": 180,
           "pitch": -10.096,
           "viewport": [
-            1100,
-            658
+            960,
+            574
           ],
           "inspected": true,
           "passed": true,
-          "observation": "Beyond the edge of the landing, the white crests form a broken line across the distance."
+          "observation": "The open water continues away from the boat, with two differently lit wave crests visible in front of the distant band."
         },
         {
           "view": "up",
@@ -117,12 +117,12 @@
           "yaw": 0,
           "pitch": 62,
           "viewport": [
-            1100,
-            658
+            960,
+            574
           ],
           "inspected": true,
           "passed": true,
-          "observation": "Banks of warm grey cloud hang over the water. Their edge grows paler towards the horizon."
+          "observation": "Broken gray-brown and ochre cloud masses close over the teal sea. The light on the undersides of the clouds changes around the horizon."
         },
         {
           "view": "zenith",
@@ -135,12 +135,12 @@
           "yaw": 0,
           "pitch": 84,
           "viewport": [
-            1100,
-            658
+            960,
+            574
           ],
           "inspected": true,
           "passed": true,
-          "observation": "The cloud cover is broad and softly mottled overhead, with quiet areas between its darker masses."
+          "observation": "Broken gray-brown and ochre cloud masses close over the teal sea. The light on the undersides of the clouds changes around the horizon."
         }
       ],
       "routes": [
@@ -153,14 +153,14 @@
             0
           ],
           "end": [
-            -1.2914,
-            2.1888,
-            -11.1752
+            -1.333,
+            2.1688,
+            -11.1406
           ],
           "file": "capture/route-1.jpg",
           "inspected": true,
           "passed": true,
-          "observation": "The boarding route brings the gunwale below eye level. Looking aft reveals the visible interior, timber edges, cane, and the seated figure from out on the deck."
+          "observation": "The swell path takes the visitor alongside the open hull. Boards and ribs converge toward the seated man, with the foam moving below the gunwale as the camera advances."
         },
         {
           "purpose": "Cross the spar bridge out of the frame to the right, past the rolling shark's raised tail, onto the pad lashed against the starboard quarter, and look over the green transom at the reclining man's face.",
@@ -171,40 +171,40 @@
             0
           ],
           "end": [
-            2.9151,
+            2.9245,
             2.1,
-            -8.2397
+            -8.2209
           ],
           "file": "capture/route-2.jpg",
           "inspected": true,
           "passed": true,
-          "observation": "From alongside the hull, the man’s near shoulder, jaw and short hair appear in profile against the green water. The rail crosses in front of his torso and a shark fin breaks the surface farther out to the left."
+          "observation": "From the starboard side his head and shoulders read in profile against moving bands of water. The arm stays connected to the torso when the visitor steps sideways."
         }
       ],
       "checks": {
         "composition": {
           "passed": true,
-          "note": "The small wooden hull tilts against a line of white breakers. The man and broken spars are framed by dark shark fins in the trough and the distant twist of cloud. Measured landmarks project within 0.00005 of the museum image (worst: bow)."
+          "note": "The broken boat carries the reclining sailor between deep blue-green rollers. A distant waterspout and pale foam bracket the tilted hull. Measured landmarks project within 0.00005 of the museum image (worst: bow)."
         },
         "sky": {
           "passed": true,
-          "note": "Banks of warm grey cloud hang over the water. Their edge grows paler towards the horizon. The cloud cover is broad and softly mottled overhead, with quiet areas between its darker masses."
+          "note": "Broken gray-brown and ochre cloud masses close over the teal sea. The light on the undersides of the clouds changes around the horizon. Broken gray-brown and ochre cloud masses close over the teal sea. The light on the undersides of the clouds changes around the horizon."
         },
         "surroundings": {
           "passed": true,
-          "note": "A long grey-brown sky rests over a deep green sea. Angled surface ridges and dark troughs carry the swell away from the boat. A raised line of lighter breakers cuts across the horizon. The water between them and the viewer is green-blue. Beyond the edge of the landing, the white crests form a broken line across the distance."
+          "note": "White lips of foam follow the peaks of the teal water. Gray-brown cloud sits above the horizon. A broad curling breaker crosses in front of a darker horizon. The cloud breaks into short, warmer passages above it. The open water continues away from the boat, with two differently lit wave crests visible in front of the distant band."
         },
         "hero_detail": {
           "passed": true,
-          "note": "Disabled skiff: The gunwale tilts out of a green trough, with timber and cane visible inside. The player can walk alongside it, then board and look down into the hold. Figure on deck: A man braces himself towards the stern of the little vessel. He is a separate figure visible above the sheer, and the stern route shows his profile. Sharks and rough water: Dorsal fins cut the near water under the band of whitecaps. A side approach passes the fins at the edge of the boarding platform, with open water behind them."
+          "note": "Sailor in the broken boat: The figure lies across the tilted hull amid loose rigging. The survivor’s head, neck, arms and legs belong to a continuous posed figure that remains recognizable in profile. Gunwales and deck: The boards and broken mast lay out the direction of the boat among the waves. A solid hull with ribs and two gunwales surrounds the figure and remains open when seen from above. Breaking swells: Long, pale-crested breakers bracket the boat. Foam and rising water meet the hull at different heights on its two sides. The visitor follows a crest to see the boat from beyond the painting."
         },
         "runtime": {
           "passed": true,
-          "note": "Finite geometry: 323 geometries (323 drawable, 20 materials), no invalid or non-finite transforms, 66 standable samples within 8 m, start standable. route-1 ended 0.13 m from its target after 11.25 m (path 16.16 m), route-2 ended 0.13 m from its target after 8.74 m (path 10.12 m). Frame rate on the walks: 60 fps; 60 fps; long frames [0, 0]. No browser errors and no capture failures; 124 of 128 frames in the together window held two touch contacts (pointer ids [4, 5], touch)."
+          "note": "Finite geometry: 149 geometries (149 drawable, 16 materials), no invalid or non-finite transforms, 66 standable samples within 8 m, start standable. route-1 ended 0.08 m from its target after 11.22 m (path 16.11 m), route-2 ended 0.15 m from its target after 8.73 m (path 10.08 m). Frame rate on the walks: 60 fps; 60 fps; long frames [0, 0]. No browser errors and no capture failures; 100 of 102 frames in the together window held two touch contacts (pointer ids [4, 5], touch)."
         },
         "mobile": {
           "passed": true,
-          "note": "The portrait opening fits the small hull under the sky. Walking and turning brings the rope and boarding planks into the foreground. Original, comparison and reset all complete. The recorded touches changed the view (mean grey difference from the initial shot: joystick 15.15, drag 22.86, together 16.25, reset 0.10), and 124 of 128 frames in the together window held two touch contacts (pointer ids [4, 5], touch).",
+          "note": "In the upright phone view the controls stay clear of the center of the painting. The recorded joystick gesture moves the camera and the drag turns the view. The recorded touches changed the view (mean grey difference from the initial shot: joystick 10.35, drag 17.54, together 14.27, reset 0.12), and 100 of 102 frames in the together window held two touch contacts (pointer ids [4, 5], touch).",
           "file": "capture/mobile-emulated-initial.jpg",
           "viewport": [
             390,
@@ -213,7 +213,7 @@
         },
         "lighting": {
           "passed": true,
-          "note": "Pale foam and a sunlit strip on the gunnel stand out against the dark teal water. From the boarding planks the timber on the near side is bright while the man’s torso and inside of the hold remain shaded.",
+          "note": "The breaking crest and gunwale catch the light at the opening. Close to the boat the face and top of the shoulder brighten above the darker side of the hull.",
           "file": "capture/dir-front.jpg",
           "moved_file": "capture/route-1.jpg"
         }

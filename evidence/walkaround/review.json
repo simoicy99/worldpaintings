@@ -1,0 +1,1207 @@
+{
+  "version": 1,
+  "method": "Each of the 45 paintings was opened in Chrome. Both recorded routes were followed with the walking keys before a sidestep and jump. The matched sky views use the same camera angles, including a second position reached on foot. The counter and stage films show ordinary keyboard and mouse movement. The phone image is from touch emulation. Each revised-world comparison includes the museum image and the current opening in the painting’s aspect ratio. The study pages also carry the date and revision of their full acceptance captures. Eighteen skies use newly measured patches of open paint from the museum images and their directional studies. Their textures were finished locally.",
+  "worlds": [
+    {
+      "id": "paris",
+      "status": "reviewed",
+      "observation": "The curb, lamppost and overlapping umbrellas separate as you cross the street. The light stays diffuse above the roofs.",
+      "routes": [
+        {
+          "id": "route-1-wedge",
+          "metres": 44.928,
+          "endpointErrorMetres": 0.566,
+          "sideTravelMetres": 1.037,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        },
+        {
+          "id": "route-2-pair",
+          "metres": 7.258,
+          "endpointErrorMetres": 0.037,
+          "sideTravelMetres": 1.037,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        }
+      ],
+      "skyViews": 8,
+      "skyMovedMetres": 41.925
+    },
+    {
+      "id": "bedroom",
+      "status": "reviewed",
+      "observation": "The bedposts and two chairs keep distinct profiles from the aisle. Turning toward the door shows the foot of the bed.",
+      "routes": [
+        {
+          "id": "route-1-washstand",
+          "metres": 4.061,
+          "endpointErrorMetres": 0.042,
+          "sideTravelMetres": 0.13,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        },
+        {
+          "id": "route-2-bedpost",
+          "metres": 3.024,
+          "endpointErrorMetres": 0.03,
+          "sideTravelMetres": 0.35,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        }
+      ],
+      "skyViews": 8,
+      "skyMovedMetres": 3.008
+    },
+    {
+      "id": "vermeer",
+      "status": "reviewed",
+      "observation": "The pitcher and window occupy different planes as you pass the table. The carpet still reads as a heavy cloth from beside the sitter.",
+      "routes": [
+        {
+          "id": "route-1-basin",
+          "metres": 3.931,
+          "endpointErrorMetres": 0.038,
+          "sideTravelMetres": 0.304,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        },
+        {
+          "id": "route-2-entrance",
+          "metres": 3.888,
+          "endpointErrorMetres": 0.022,
+          "sideTravelMetres": 1.037,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        }
+      ],
+      "skyViews": 8,
+      "skyMovedMetres": 2.796
+    },
+    {
+      "id": "hiroshige",
+      "status": "repaired",
+      "observation": "From the deck the walkers have umbrella ribs, shafts and a hand beneath each canopy. The slant of the rain continues across the river.",
+      "routes": [
+        {
+          "id": "route-1-deck",
+          "metres": 29.03,
+          "endpointErrorMetres": 0.01,
+          "sideTravelMetres": 1.037,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        },
+        {
+          "id": "route-2-landing",
+          "metres": 46.958,
+          "endpointErrorMetres": 0.533,
+          "sideTravelMetres": 1.037,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        }
+      ],
+      "skyViews": 8,
+      "skyMovedMetres": 11.981,
+      "comparison": "hiroshige.jpg"
+    },
+    {
+      "id": "giverny",
+      "status": "repaired",
+      "observation": "The near bank and bridge give two different views through the willow foliage. Cool daylight shows through gaps between the boughs.",
+      "routes": [
+        {
+          "id": "route-1-east-bank",
+          "metres": 18.446,
+          "endpointErrorMetres": 0.031,
+          "sideTravelMetres": 1.037,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        },
+        {
+          "id": "route-2-deck",
+          "metres": 24.451,
+          "endpointErrorMetres": 0.145,
+          "sideTravelMetres": 1.037,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        }
+      ],
+      "skyViews": 8,
+      "skyMovedMetres": 12.441,
+      "comparison": "giverny.jpg"
+    },
+    {
+      "id": "moonwatchers",
+      "status": "repaired",
+      "observation": "The oblique path now passes a sloping rock face with irregular edges. The two watchers remain visible through a gap between the trees.",
+      "routes": [
+        {
+          "id": "route-1",
+          "metres": 3.413,
+          "endpointErrorMetres": 0.007,
+          "sideTravelMetres": 1.037,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        },
+        {
+          "id": "route-2",
+          "metres": 9.763,
+          "endpointErrorMetres": 0.008,
+          "sideTravelMetres": 1.037,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        }
+      ],
+      "skyViews": 8,
+      "skyMovedMetres": 3.337,
+      "comparison": "moonwatchers.jpg"
+    },
+    {
+      "id": "grande-jatte",
+      "status": "repaired",
+      "observation": "The upright trunks move against a pale, stippled daytime sky when you walk up the bank. The river stays visible between them.",
+      "routes": [
+        {
+          "id": "route-1-central-tree",
+          "metres": 10.066,
+          "endpointErrorMetres": 0.008,
+          "sideTravelMetres": 1.037,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        },
+        {
+          "id": "route-2-jetty",
+          "metres": 6.782,
+          "endpointErrorMetres": 0.018,
+          "sideTravelMetres": 0.753,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        }
+      ],
+      "skyViews": 8,
+      "skyMovedMetres": 8.814,
+      "comparison": "grande-jatte.jpg"
+    },
+    {
+      "id": "wheat-cypresses",
+      "status": "repaired",
+      "observation": "The sky carries blue and cream paint around the field. Looking back from the stubble shows the cypress as a silhouette against it.",
+      "routes": [
+        {
+          "id": "route-1",
+          "metres": 7.43,
+          "endpointErrorMetres": 0.001,
+          "sideTravelMetres": 1.037,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        },
+        {
+          "id": "route-2",
+          "metres": 13.349,
+          "endpointErrorMetres": 0.005,
+          "sideTravelMetres": 1.037,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        }
+      ],
+      "skyViews": 8,
+      "skyMovedMetres": 7.123,
+      "comparison": "wheat-cypresses.jpg"
+    },
+    {
+      "id": "trouville",
+      "status": "repaired",
+      "observation": "There is a coherent run of sand past the wagon and horse. From the inland steps the shore and the low bank separate in depth.",
+      "routes": [
+        {
+          "id": "route-1",
+          "metres": 12.874,
+          "endpointErrorMetres": 0.019,
+          "sideTravelMetres": 1.037,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        },
+        {
+          "id": "route-2",
+          "metres": 14.429,
+          "endpointErrorMetres": 0.009,
+          "sideTravelMetres": 1.037,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        }
+      ],
+      "skyViews": 8,
+      "skyMovedMetres": 12.327,
+      "comparison": "trouville.jpg"
+    },
+    {
+      "id": "oxbow",
+      "status": "repaired",
+      "observation": "The ridge continues to the flank of the overlook. The river valley stays below the far hills as you descend from the shoulder.",
+      "routes": [
+        {
+          "id": "route-1",
+          "metres": 10.627,
+          "endpointErrorMetres": 0.003,
+          "sideTravelMetres": 1.037,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        },
+        {
+          "id": "route-2",
+          "metres": 13.478,
+          "endpointErrorMetres": 0.006,
+          "sideTravelMetres": 1.037,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        }
+      ],
+      "skyViews": 8,
+      "skyMovedMetres": 10.451,
+      "comparison": "oxbow.jpg"
+    },
+    {
+      "id": "landers-peak",
+      "status": "repaired",
+      "observation": "The lodge poles hold their shape from the trail. Small warm clouds break up the blue above the lake. From the side the distant snowy ridge remains more uniform than Bierstadt’s mountains.",
+      "routes": [
+        {
+          "id": "route-1",
+          "metres": 22.464,
+          "endpointErrorMetres": 0.004,
+          "sideTravelMetres": 1.037,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        },
+        {
+          "id": "route-2",
+          "metres": 13.262,
+          "endpointErrorMetres": 0.017,
+          "sideTravelMetres": 1.037,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        }
+      ],
+      "skyViews": 8,
+      "skyMovedMetres": 22.253,
+      "comparison": "landers-peak.jpg"
+    },
+    {
+      "id": "andes",
+      "status": "repaired",
+      "observation": "The canopy over the path breaks into smaller clusters with daylight between them. The waterfall remains visible beyond the near rocks.",
+      "routes": [
+        {
+          "id": "route-1",
+          "metres": 20.088,
+          "endpointErrorMetres": 0.007,
+          "sideTravelMetres": 1.037,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        },
+        {
+          "id": "route-2",
+          "metres": 11.491,
+          "endpointErrorMetres": 0.019,
+          "sideTravelMetres": 1.037,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        }
+      ],
+      "skyViews": 8,
+      "skyMovedMetres": 20.056,
+      "comparison": "andes.jpg"
+    },
+    {
+      "id": "snap-the-whip",
+      "status": "repaired",
+      "observation": "The schoolhouse and children stay on distinct planes when you cross the field. Looking back reveals the painted cloud field beyond them.",
+      "routes": [
+        {
+          "id": "route-1-handclasp",
+          "metres": 3.542,
+          "endpointErrorMetres": 0.018,
+          "sideTravelMetres": 1.037,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        },
+        {
+          "id": "route-2-oak-bar-way",
+          "metres": 12.528,
+          "endpointErrorMetres": 0.0,
+          "sideTravelMetres": 1.037,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        }
+      ],
+      "skyViews": 8,
+      "skyMovedMetres": 3.287,
+      "comparison": "snap-the-whip.jpg"
+    },
+    {
+      "id": "dance-class",
+      "status": "repaired",
+      "observation": "The raised arm and tutu can be followed around the dancer's shoulder. The other pupils occupy separate places on the rehearsal floor.",
+      "routes": [
+        {
+          "id": "route-1-to-the-mirror",
+          "metres": 4.882,
+          "endpointErrorMetres": 0.017,
+          "sideTravelMetres": 1.037,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        },
+        {
+          "id": "route-2-up-the-tribune",
+          "metres": 13.392,
+          "endpointErrorMetres": 0.013,
+          "sideTravelMetres": 1.037,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        }
+      ],
+      "skyViews": 8,
+      "skyMovedMetres": 4.517,
+      "comparison": "dance-class.jpg"
+    },
+    {
+      "id": "winter-boulevard",
+      "status": "repaired",
+      "observation": "Winter light stays over the distant street as you move along the balcony. Turning through the French doors brings the interior ceiling into view.",
+      "routes": [
+        {
+          "id": "route-1",
+          "metres": 10.498,
+          "endpointErrorMetres": 0.008,
+          "sideTravelMetres": 1.037,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        },
+        {
+          "id": "route-2",
+          "metres": 11.534,
+          "endpointErrorMetres": 0.014,
+          "sideTravelMetres": 0.259,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        }
+      ],
+      "skyViews": 8,
+      "skyMovedMetres": 9.381,
+      "comparison": "winter-boulevard.jpg"
+    },
+    {
+      "id": "campo-angelo",
+      "status": "repaired",
+      "observation": "From the steps the campanile, well and façades keep separate silhouettes. The green-blue sky stays clear of roof and chimney shapes, including directly overhead.",
+      "routes": [
+        {
+          "id": "route-1",
+          "metres": 31.104,
+          "endpointErrorMetres": 0.017,
+          "sideTravelMetres": 1.037,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        },
+        {
+          "id": "route-2",
+          "metres": 17.237,
+          "endpointErrorMetres": 0.021,
+          "sideTravelMetres": 0.781,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        }
+      ],
+      "skyViews": 8,
+      "skyMovedMetres": 30.927,
+      "comparison": "campo-angelo.jpg"
+    },
+    {
+      "id": "salisbury",
+      "status": "repaired",
+      "observation": "The blue-gray clouds break irregularly above the trees. From across the stream the cathedral stays grounded, but a distant treetop can still show a flat cut.",
+      "routes": [
+        {
+          "id": "route-1",
+          "metres": 15.682,
+          "endpointErrorMetres": 0.012,
+          "sideTravelMetres": 1.037,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        },
+        {
+          "id": "route-2",
+          "metres": 15.811,
+          "endpointErrorMetres": 0.007,
+          "sideTravelMetres": 1.037,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        }
+      ],
+      "skyViews": 8,
+      "skyMovedMetres": 15.634,
+      "comparison": "salisbury.jpg"
+    },
+    {
+      "id": "lion-repast",
+      "status": "repaired",
+      "observation": "The jungle leaves show green pigment on their reverse faces. Turning up reveals sky through gaps in the canopy above the lion.",
+      "routes": [
+        {
+          "id": "route-1",
+          "metres": 5.314,
+          "endpointErrorMetres": 0.01,
+          "sideTravelMetres": 1.037,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        },
+        {
+          "id": "route-2",
+          "metres": 9.029,
+          "endpointErrorMetres": 0.019,
+          "sideTravelMetres": 0.673,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        }
+      ],
+      "skyViews": 8,
+      "skyMovedMetres": 5.081,
+      "comparison": "lion-repast.jpg"
+    },
+    {
+      "id": "sainte-victoire",
+      "status": "repaired",
+      "observation": "The near pine branches and distant mountains shift at different speeds. The hillside continues around the side of the viewpoint.",
+      "routes": [
+        {
+          "id": "route-1-down-to-the-pine",
+          "metres": 13.219,
+          "endpointErrorMetres": 0.009,
+          "sideTravelMetres": 1.037,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        },
+        {
+          "id": "route-2-up-to-the-belvedere",
+          "metres": 14.99,
+          "endpointErrorMetres": 0.017,
+          "sideTravelMetres": 1.037,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        }
+      ],
+      "skyViews": 8,
+      "skyMovedMetres": 13.166,
+      "comparison": "sainte-victoire.jpg"
+    },
+    {
+      "id": "dutch-arbor",
+      "status": "repaired",
+      "observation": "The nearest seated figure keeps a head, shoulders and a coat when seen from the reverse. The arbor remains much darker than the clearing.",
+      "routes": [
+        {
+          "id": "route-1-threshold",
+          "metres": 2.981,
+          "endpointErrorMetres": 0.009,
+          "sideTravelMetres": 1.037,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        },
+        {
+          "id": "route-2-green-walk",
+          "metres": 10.455,
+          "endpointErrorMetres": 0.019,
+          "sideTravelMetres": 1.037,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        }
+      ],
+      "skyViews": 8,
+      "skyMovedMetres": 2.943,
+      "comparison": "dutch-arbor.jpg"
+    },
+    {
+      "id": "calves",
+      "status": "repaired",
+      "observation": "The pastoral sky now has its own quiet palette. The cattle remain coarser at close range, especially around the backs and hooves.",
+      "routes": [
+        {
+          "id": "route-1-among-the-calves",
+          "metres": 2.894,
+          "endpointErrorMetres": 0.02,
+          "sideTravelMetres": 1.037,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        },
+        {
+          "id": "route-2-behind-the-mother",
+          "metres": 12.917,
+          "endpointErrorMetres": 0.005,
+          "sideTravelMetres": 0.835,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        }
+      ],
+      "skyViews": 8,
+      "skyMovedMetres": 2.88,
+      "comparison": "calves.jpg"
+    },
+    {
+      "id": "seashore",
+      "status": "repaired",
+      "observation": "From the side of the chair the sitter has a profile, bonnet and sleeves. The garden foliage breaks up the background behind her.",
+      "routes": [
+        {
+          "id": "route-1-portrait-at-the-knee",
+          "metres": 2.074,
+          "endpointErrorMetres": 0.017,
+          "sideTravelMetres": 1.037,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        },
+        {
+          "id": "route-2-round-the-chair-to-the-terrace-edge",
+          "metres": 6.178,
+          "endpointErrorMetres": 0.0,
+          "sideTravelMetres": 0.75,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        }
+      ],
+      "skyViews": 8,
+      "skyMovedMetres": 1.967,
+      "comparison": "seashore.jpg"
+    },
+    {
+      "id": "knitting",
+      "status": "repaired",
+      "observation": "The chair, skirt and knitting arms separate when you walk behind the sitter. Above the garden, the lavender and cream sky picks up the nearby brushwork.",
+      "routes": [
+        {
+          "id": "route-1",
+          "metres": 2.203,
+          "endpointErrorMetres": 0.011,
+          "sideTravelMetres": 1.037,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        },
+        {
+          "id": "route-2",
+          "metres": 7.992,
+          "endpointErrorMetres": 0.017,
+          "sideTravelMetres": 1.037,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        }
+      ],
+      "skyViews": 8,
+      "skyMovedMetres": 2.168,
+      "comparison": "knitting.jpg"
+    },
+    {
+      "id": "childs-bath",
+      "status": "repaired",
+      "observation": "From beside the pitcher the child’s legs, the adult’s sleeves and the basin are easier to distinguish. The textile pattern still stretches over some folds.",
+      "routes": [
+        {
+          "id": "route-1-pitcher-side",
+          "metres": 2.117,
+          "endpointErrorMetres": 0.019,
+          "sideTravelMetres": 1.037,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        },
+        {
+          "id": "route-2-hall-doorway",
+          "metres": 3.024,
+          "endpointErrorMetres": 0.01,
+          "sideTravelMetres": 1.037,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        }
+      ],
+      "skyViews": 8,
+      "skyMovedMetres": 1.93,
+      "comparison": "childs-bath.jpg"
+    },
+    {
+      "id": "villeneuve-bridge",
+      "status": "repaired",
+      "observation": "The towers and cables separate when you step onto the bridge. Blue sky and pale cloud show through the gaps in the ironwork.",
+      "routes": [
+        {
+          "id": "route-1-strand",
+          "metres": 17.021,
+          "endpointErrorMetres": 0.021,
+          "sideTravelMetres": 0.216,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        },
+        {
+          "id": "route-2-bridge-head",
+          "metres": 27.13,
+          "endpointErrorMetres": 0.016,
+          "sideTravelMetres": 1.037,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        }
+      ],
+      "skyViews": 8,
+      "skyMovedMetres": 16.966,
+      "comparison": "villeneuve-bridge.jpg"
+    },
+    {
+      "id": "harvesters",
+      "status": "repaired",
+      "observation": "The wheat and pear tree stand in front of the distant fields. Looking from the other side no longer confines the landscape to the width of the opening.",
+      "routes": [
+        {
+          "id": "route-1",
+          "metres": 3.629,
+          "endpointErrorMetres": 0.009,
+          "sideTravelMetres": 1.037,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        },
+        {
+          "id": "route-2",
+          "metres": 12.01,
+          "endpointErrorMetres": 0.009,
+          "sideTravelMetres": 0.434,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        }
+      ],
+      "skyViews": 8,
+      "skyMovedMetres": 3.626,
+      "comparison": "harvesters.jpg"
+    },
+    {
+      "id": "toledo",
+      "status": "repaired",
+      "observation": "The silver and teal storm continues around the lookout. From the side of the track, the city hillside still ends in a straight edge against the open terrain.",
+      "routes": [
+        {
+          "id": "route-1-down-the-spur",
+          "metres": 7.344,
+          "endpointErrorMetres": 0.006,
+          "sideTravelMetres": 1.037,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        },
+        {
+          "id": "route-2-up-to-the-lookout",
+          "metres": 13.738,
+          "endpointErrorMetres": 0.018,
+          "sideTravelMetres": 1.037,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        }
+      ],
+      "skyViews": 8,
+      "skyMovedMetres": 7.333,
+      "comparison": "toledo.jpg"
+    },
+    {
+      "id": "delaware-crossing",
+      "status": "repaired",
+      "observation": "The changing viewpoint along the boat separates the oars and gunwales against the winter sky. The ice and crew still simplify at close range.",
+      "routes": [
+        {
+          "id": "route-1",
+          "metres": 8.467,
+          "endpointErrorMetres": 0.008,
+          "sideTravelMetres": 0.362,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        },
+        {
+          "id": "route-2",
+          "metres": 21.384,
+          "endpointErrorMetres": 0.006,
+          "sideTravelMetres": 0.288,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        }
+      ],
+      "skyViews": 8,
+      "skyMovedMetres": 8.428,
+      "comparison": "delaware-crossing.jpg"
+    },
+    {
+      "id": "socrates",
+      "status": "reviewed",
+      "observation": "The cup lies between the attendant and Socrates. From the side aisle the raised finger and the reaching hand remain distinct.",
+      "routes": [
+        {
+          "id": "route-1-to-the-cup",
+          "metres": 4.795,
+          "endpointErrorMetres": 0.016,
+          "sideTravelMetres": 1.037,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        },
+        {
+          "id": "route-2-through-the-prison-door",
+          "metres": 12.398,
+          "endpointErrorMetres": 0.017,
+          "sideTravelMetres": 1.037,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        }
+      ],
+      "skyViews": 8,
+      "skyMovedMetres": 4.726
+    },
+    {
+      "id": "madame-x",
+      "status": "reviewed",
+      "observation": "Walking around the table separates the sitter's profile, shoulder and dress from the dark wall.",
+      "routes": [
+        {
+          "id": "route-1-gueridon",
+          "metres": 3.499,
+          "endpointErrorMetres": 0.011,
+          "sideTravelMetres": 1.037,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        },
+        {
+          "id": "route-2-behind-sitter",
+          "metres": 6.782,
+          "endpointErrorMetres": 0.014,
+          "sideTravelMetres": 1.037,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        }
+      ],
+      "skyViews": 8,
+      "skyMovedMetres": 3.493
+    },
+    {
+      "id": "card-players",
+      "status": "reviewed",
+      "observation": "At the edge of the table each player’s hands hold their own cards. Circling to the blue coat reveals its shoulders and back.",
+      "routes": [
+        {
+          "id": "route-1-to-the-cards",
+          "metres": 2.117,
+          "endpointErrorMetres": 0.02,
+          "sideTravelMetres": 1.037,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        },
+        {
+          "id": "route-2-behind-the-blue-coat",
+          "metres": 4.579,
+          "endpointErrorMetres": 0.004,
+          "sideTravelMetres": 1.037,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        }
+      ],
+      "skyViews": 8,
+      "skyMovedMetres": 2.034
+    },
+    {
+      "id": "horse-fair",
+      "status": "repaired",
+      "observation": "Up close the horses have modeled muzzles and necks beneath the riders. The crowd still reads more clearly from the painter’s distance.",
+      "routes": [
+        {
+          "id": "route-1",
+          "metres": 7.906,
+          "endpointErrorMetres": 0.0,
+          "sideTravelMetres": 1.037,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        },
+        {
+          "id": "route-2",
+          "metres": 13.651,
+          "endpointErrorMetres": 0.004,
+          "sideTravelMetres": 0.8,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        }
+      ],
+      "skyViews": 8,
+      "skyMovedMetres": 7.904,
+      "comparison": "horse-fair.jpg"
+    },
+    {
+      "id": "circus-sideshow",
+      "status": "repaired",
+      "observation": "From the counter you can follow the paper ticket to the seller’s fingers and see her face in profile. A separate stair leads onto the stage above the audience.",
+      "routes": [
+        {
+          "id": "route-1-ticket-window",
+          "metres": 5.486,
+          "endpointErrorMetres": 0.013,
+          "sideTravelMetres": 0.141,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        },
+        {
+          "id": "route-2-over-the-crowd",
+          "metres": 10.066,
+          "endpointErrorMetres": 0.013,
+          "sideTravelMetres": 1.037,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        }
+      ],
+      "skyViews": 8,
+      "skyMovedMetres": 5.01,
+      "comparison": "circus-sideshow.jpg"
+    },
+    {
+      "id": "oude-kerk",
+      "status": "repaired",
+      "observation": "The choir screen has visible openings from behind. Through them you can still see the paving and the church columns.",
+      "routes": [
+        {
+          "id": "route-1-to-the-boys",
+          "metres": 5.486,
+          "endpointErrorMetres": 0.016,
+          "sideTravelMetres": 0.958,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        },
+        {
+          "id": "route-2-through-the-arcade",
+          "metres": 14.947,
+          "endpointErrorMetres": 0.01,
+          "sideTravelMetres": 1.037,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        }
+      ],
+      "skyViews": 8,
+      "skyMovedMetres": 5.074,
+      "comparison": "oude-kerk.jpg"
+    },
+    {
+      "id": "island-dead",
+      "status": "repaired",
+      "observation": "The cypresses have uneven edges against the dark sky. The cliffs and their reflection separate when seen from the end of the mole.",
+      "routes": [
+        {
+          "id": "route-1-out-along-the-mole",
+          "metres": 6.912,
+          "endpointErrorMetres": 0.012,
+          "sideTravelMetres": 0.619,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        },
+        {
+          "id": "route-2-up-to-the-cypress-lookout",
+          "metres": 13.133,
+          "endpointErrorMetres": 0.019,
+          "sideTravelMetres": 1.037,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        }
+      ],
+      "skyViews": 8,
+      "skyMovedMetres": 6.912,
+      "comparison": "island-dead.jpg"
+    },
+    {
+      "id": "basket-apples",
+      "status": "repaired",
+      "observation": "The biscuits have a baked surface and rounded corners. From the side, the stack still looks too open compared with Cézanne’s compact pile.",
+      "routes": [
+        {
+          "id": "route-1-down-the-right-ramp-to-the-biscuits",
+          "metres": 8.208,
+          "endpointErrorMetres": 0.017,
+          "sideTravelMetres": 1.037,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        },
+        {
+          "id": "route-2-behind-the-basket",
+          "metres": 11.275,
+          "endpointErrorMetres": 0.009,
+          "sideTravelMetres": 1.037,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        }
+      ],
+      "skyViews": 8,
+      "skyMovedMetres": 5.801,
+      "comparison": "basket-apples.jpg"
+    },
+    {
+      "id": "song-lark",
+      "status": "repaired",
+      "observation": "The ochre field continues past the figure, with a warm band of evening light above the far ground.",
+      "routes": [
+        {
+          "id": "route-1",
+          "metres": 2.938,
+          "endpointErrorMetres": 0.006,
+          "sideTravelMetres": 1.037,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        },
+        {
+          "id": "route-2",
+          "metres": 7.733,
+          "endpointErrorMetres": 0.019,
+          "sideTravelMetres": 1.037,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        }
+      ],
+      "skyViews": 8,
+      "skyMovedMetres": 2.937,
+      "comparison": "song-lark.jpg"
+    },
+    {
+      "id": "eight-bridges",
+      "status": "repaired",
+      "observation": "Walking past the elbow of the bridge exposes the joints in the boards and the folds in the iris leaves. Some leaves remain oversized up close.",
+      "routes": [
+        {
+          "id": "route-1-onto-the-elbow",
+          "metres": 9.029,
+          "endpointErrorMetres": 0.007,
+          "sideTravelMetres": 0.956,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        },
+        {
+          "id": "route-2-up-the-diagonal-and-back",
+          "metres": 13.435,
+          "endpointErrorMetres": 0.021,
+          "sideTravelMetres": 1.037,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        }
+      ],
+      "skyViews": 8,
+      "skyMovedMetres": 6.904,
+      "comparison": "eight-bridges.jpg"
+    },
+    {
+      "id": "gulf-stream",
+      "status": "repaired",
+      "observation": "The sailor has a continuous body inside the hull. Walking around the bow separates the hull, the sailor and the swash at the gunwale.",
+      "routes": [
+        {
+          "id": "route-1",
+          "metres": 16.33,
+          "endpointErrorMetres": 0.012,
+          "sideTravelMetres": 0.893,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        },
+        {
+          "id": "route-2",
+          "metres": 10.282,
+          "endpointErrorMetres": 0.02,
+          "sideTravelMetres": 1.037,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        }
+      ],
+      "skyViews": 8,
+      "skyMovedMetres": 11.194,
+      "comparison": "gulf-stream.jpg"
+    },
+    {
+      "id": "improvisation-30",
+      "status": "repaired",
+      "observation": "The black arcs and colored forms continue overhead as a painted space. Their crossings shift as you walk around the wheel.",
+      "routes": [
+        {
+          "id": "route-1",
+          "metres": 11.578,
+          "endpointErrorMetres": 0.009,
+          "sideTravelMetres": 1.037,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        },
+        {
+          "id": "route-2",
+          "metres": 17.496,
+          "endpointErrorMetres": 0.013,
+          "sideTravelMetres": 0.781,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        }
+      ],
+      "skyViews": 8,
+      "skyMovedMetres": 10.509,
+      "comparison": "improvisation-30.jpg"
+    },
+    {
+      "id": "moulin-rouge",
+      "status": "repaired",
+      "observation": "From behind the rail, the patrons have heads, sleeves and coat backs that remain attached as you pass the table.",
+      "routes": [
+        {
+          "id": "route-1",
+          "metres": 1.685,
+          "endpointErrorMetres": 0.014,
+          "sideTravelMetres": 1.037,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        },
+        {
+          "id": "route-2",
+          "metres": 6.912,
+          "endpointErrorMetres": 0.009,
+          "sideTravelMetres": 1.037,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        }
+      ],
+      "skyViews": 8,
+      "skyMovedMetres": 1.676,
+      "comparison": "moulin-rouge.jpg"
+    },
+    {
+      "id": "flowering-orchard",
+      "status": "repaired",
+      "observation": "Fine diagonal brushstrokes continue over the orchard as you turn. The leaves stay with the trees when you look up from the lane.",
+      "routes": [
+        {
+          "id": "route-1-to-the-rake-and-trunk",
+          "metres": 5.616,
+          "endpointErrorMetres": 0.001,
+          "sideTravelMetres": 1.037,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        },
+        {
+          "id": "route-2-rear-lane-to-the-bank",
+          "metres": 15.293,
+          "endpointErrorMetres": 0.014,
+          "sideTravelMetres": 1.037,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        }
+      ],
+      "skyViews": 8,
+      "skyMovedMetres": 5.603,
+      "comparison": "flowering-orchard.jpg"
+    },
+    {
+      "id": "vanitas",
+      "status": "repaired",
+      "observation": "The rear of the skull now forms one continuous cranium where the previous view showed an overlapping second lobe.",
+      "routes": [
+        {
+          "id": "route-1-into-the-roemer",
+          "metres": 2.938,
+          "endpointErrorMetres": 0.011,
+          "sideTravelMetres": 1.037,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        },
+        {
+          "id": "route-2-behind-the-skull",
+          "metres": 8.165,
+          "endpointErrorMetres": 0.012,
+          "sideTravelMetres": 0.967,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        }
+      ],
+      "skyViews": 8,
+      "skyMovedMetres": 2.917,
+      "comparison": "vanitas.jpg"
+    },
+    {
+      "id": "prayer-mosque",
+      "status": "repaired",
+      "observation": "The pigeons have small heads, folded wings and feet when seen from the aisle. The tiled floor remains visible between them.",
+      "routes": [
+        {
+          "id": "route-1",
+          "metres": 6.998,
+          "endpointErrorMetres": 0.002,
+          "sideTravelMetres": 0.873,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        },
+        {
+          "id": "route-2",
+          "metres": 8.986,
+          "endpointErrorMetres": 0.02,
+          "sideTravelMetres": 0.91,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        }
+      ],
+      "skyViews": 8,
+      "skyMovedMetres": 6.87,
+      "comparison": "prayer-mosque.jpg"
+    },
+    {
+      "id": "govardhan",
+      "status": "repaired",
+      "observation": "Under the mountain, its mass reads in colored rock courses. Nearer cows and figures stand out against the darker shelter.",
+      "routes": [
+        {
+          "id": "route-1",
+          "metres": 4.968,
+          "endpointErrorMetres": 0.008,
+          "sideTravelMetres": 1.037,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        },
+        {
+          "id": "route-2",
+          "metres": 6.739,
+          "endpointErrorMetres": 0.002,
+          "sideTravelMetres": 1.037,
+          "jumpApexMetres": 0.599,
+          "landed": true
+        }
+      ],
+      "skyViews": 8,
+      "skyMovedMetres": 4.917,
+      "comparison": "govardhan.jpg"
+    }
+  ],
+  "skySheets": [
+    {
+      "file": "sky-1.jpg",
+      "label": "Seurat by night and by day"
+    },
+    {
+      "file": "sky-2.jpg",
+      "label": "Clouds above water and mountains"
+    },
+    {
+      "file": "sky-3.jpg",
+      "label": "Overcast streets and open fields"
+    },
+    {
+      "file": "sky-4.jpg",
+      "label": "Canopies and painted space"
+    }
+  ],
+  "verifiedAt": "2026-12-12T08:07:21.488248+00:00",
+  "sourceRevision": "7583c66e5cc37b32b43a1c526e3abe9baa8f04fe",
+  "baselineRevision": "914b91bd8929425004121322a6903ecee76a9f48",
+  "sourceOfSeller": "Reconstructed off-frame box office suggested by the queue at right. Source: https://www.metmuseum.org/art/collection/search/437654",
+  "films": {
+    "counter": 10.1952,
+    "stage": 10.4545
+  },
+  "skySampling": {
+    "finishes": 18,
+    "recipe": "https://github.com/simoicy99/worldpaintings/blob/7583c66e5cc37b32b43a1c526e3abe9baa8f04fe/references/sky-finishes.json"
+  },
+  "lightingEvidenceTest": {
+    "scene": "circus-sideshow",
+    "completeRecord": "passed",
+    "upstreamAloneWithoutLighting": "passed",
+    "projectCheckWithoutLighting": "rejected",
+    "projectCheckWithReusedView": "rejected"
+  }
+}

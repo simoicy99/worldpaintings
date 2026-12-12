@@ -3,7 +3,7 @@
   "worlds": [
     {
       "id": "gulf-stream",
-      "revision": "60125dc",
+      "revision": "7583c66",
       "status": "needs-work",
       "sky_mode": "outdoor",
       "issues": [
@@ -32,8 +32,8 @@
           "yaw": 0,
           "pitch": -10.096,
           "viewport": [
-            1100,
-            658
+            960,
+            574
           ],
           "inspected": false,
           "passed": null,
@@ -50,8 +50,8 @@
           "yaw": 90,
           "pitch": -10.096,
           "viewport": [
-            1100,
-            658
+            960,
+            574
           ],
           "inspected": false,
           "passed": null,
@@ -68,8 +68,8 @@
           "yaw": -90,
           "pitch": -10.096,
           "viewport": [
-            1100,
-            658
+            960,
+            574
           ],
           "inspected": false,
           "passed": null,
@@ -86,8 +86,8 @@
           "yaw": 180,
           "pitch": -10.096,
           "viewport": [
-            1100,
-            658
+            960,
+            574
           ],
           "inspected": false,
           "passed": null,
@@ -104,8 +104,8 @@
           "yaw": 0,
           "pitch": 62,
           "viewport": [
-            1100,
-            658
+            960,
+            574
           ],
           "inspected": false,
           "passed": null,
@@ -122,8 +122,8 @@
           "yaw": 0,
           "pitch": 84,
           "viewport": [
-            1100,
-            658
+            960,
+            574
           ],
           "inspected": false,
           "passed": null,
@@ -140,9 +140,9 @@
             0
           ],
           "end": [
-            -1.2914,
-            2.1888,
-            -11.1752
+            -1.333,
+            2.1688,
+            -11.1406
           ],
           "file": "capture/route-1.jpg",
           "inspected": false,
@@ -158,9 +158,9 @@
             0
           ],
           "end": [
-            2.9151,
+            2.9245,
             2.1,
-            -8.2397
+            -8.2209
           ],
           "file": "capture/route-2.jpg",
           "inspected": false,

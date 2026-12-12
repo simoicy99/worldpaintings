@@ -3,7 +3,7 @@
   "worlds": [
     {
       "id": "flowering-orchard",
-      "revision": "03f0dbd",
+      "revision": "7583c66",
       "status": "needs-work",
       "sky_mode": "outdoor",
       "issues": [
@@ -32,8 +32,8 @@
           "yaw": 0,
           "pitch": -1.23,
           "viewport": [
-            806,
-            1100
+            703,
+            960
           ],
           "inspected": false,
           "passed": null,
@@ -50,8 +50,8 @@
           "yaw": 90,
           "pitch": -1.23,
           "viewport": [
-            806,
-            1100
+            703,
+            960
           ],
           "inspected": false,
           "passed": null,
@@ -68,8 +68,8 @@
           "yaw": -90,
           "pitch": -1.23,
           "viewport": [
-            806,
-            1100
+            703,
+            960
           ],
           "inspected": false,
           "passed": null,
@@ -86,8 +86,8 @@
           "yaw": 180,
           "pitch": -1.23,
           "viewport": [
-            806,
-            1100
+            703,
+            960
           ],
           "inspected": false,
           "passed": null,
@@ -104,8 +104,8 @@
           "yaw": 0,
           "pitch": 62,
           "viewport": [
-            806,
-            1100
+            703,
+            960
           ],
           "inspected": false,
           "passed": null,
@@ -122,8 +122,8 @@
           "yaw": 0,
           "pitch": 84,
           "viewport": [
-            806,
-            1100
+            703,
+            960
           ],
           "inspected": false,
           "passed": null,
@@ -140,9 +140,9 @@
             0
           ],
           "end": [
-            -0.193,
+            -0.1877,
             1.55,
-            -5.5111
+            -5.4281
           ],
           "file": "capture/route-1-to-the-rake-and-trunk.jpg",
           "inspected": false,
@@ -158,9 +158,9 @@
             0
           ],
           "end": [
-            -0.1695,
-            3.2997,
-            15.3816
+            -0.173,
+            3.3027,
+            15.2023
           ],
           "file": "capture/route-2-rear-lane-to-the-bank.jpg",
           "inspected": false,
