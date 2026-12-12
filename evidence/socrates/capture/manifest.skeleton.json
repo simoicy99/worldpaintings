@@ -3,7 +3,7 @@
   "worlds": [
     {
       "id": "socrates",
-      "revision": "d2a081c",
+      "revision": "1058c0d",
       "status": "needs-work",
       "sky_mode": "interior",
       "issues": [
@@ -122,9 +122,9 @@
             0
           ],
           "end": [
-            0.3115,
+            0.311,
             1.55,
-            -4.5957
+            -4.5636
           ],
           "file": "capture/route-1-to-the-cup.jpg",
           "inspected": false,
@@ -140,9 +140,9 @@
             0
           ],
           "end": [
-            -3.0214,
+            -3.0196,
             1.55,
-            -10.8684
+            -10.859
           ],
           "file": "capture/route-2-through-the-prison-door.jpg",
           "inspected": false,

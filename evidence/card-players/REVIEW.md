@@ -1,21 +1,21 @@
 # The Card Players
 
-Approach Cézanne’s table for the little pale cards and clay pipe, then pass the blue coat to see how closely the seated players and standing observer share the room. [Enter the world](https://simoicy99.github.io/worldpaintings/?world=card-players) · [Original and render](https://simoicy99.github.io/worldpaintings/review/card-players/compare-front.jpg).
+The close walk ends over the cards and the players’ hands. A second walk goes behind the blue coat, where the seated men overlap in a different order and the left player’s face and shirt remain visible. [Enter the world](https://simoicy99.github.io/worldpaintings/?world=card-players) · [Original and render](https://simoicy99.github.io/worldpaintings/review/card-players/compare-front.jpg).
 
 **Source:** Paul Cézanne, 1890–92. The Metropolitan Museum of Art, 61.101.1. Public domain. Open Access. [Museum record](https://www.metmuseum.org/art/collection/search/435868).
 
 ## Two recorded walks
 
-- Walk 1 (0.30–19.46 s of the walk video). At the table edge the blue-grey drawer and loose pipe sit below a ring of hands and sleeves. The central player’s fan of cards changes angle against the hands opposite. The endpoint was 2.05 m from the start, 0.00 m from the centre of its target region. [Play this walk](https://simoicy99.github.io/worldpaintings/review/card-players/walks.mp4#t=0.30,19.46) · [Endpoint](capture/route-1-to-the-cards.jpg).
-- Walk 2 (19.46–44.39 s of the walk video). After going behind the blue coat the black and brown hats overlap in a different order. The middle player’s shoulder stands in front of the opposite player and the observer. The endpoint was 4.49 m from the start, 0.16 m from the centre of its target region. [Play this walk](https://simoicy99.github.io/worldpaintings/review/card-players/walks.mp4#t=19.46,44.39) · [Endpoint](capture/route-2-behind-the-blue-coat.jpg).
+- Walk 1 (0.30–3.52 s of the walk video). At the table the player's fists wrap around the raised fan of cards. Face-up pips, a small court card and the white pipe lie at different positions across the tabletop, between four sleeves. The endpoint was 1.97 m from the start, 0.09 m from the centre of its target region. [Play this walk](https://simoicy99.github.io/worldpaintings/review/card-players/walks.mp4#t=0.30,3.52) · [Endpoint](capture/route-1-to-the-cards.jpg).
+- Walk 2 (3.52–8.16 s of the walk video). Behind the blue coat its shoulder and hat move across the view. Past them I could still see the left player’s face, his turned lapels and the light shirt between them, with the centre player’s cheek in profile. The endpoint was 4.21 m from the start, 0.14 m from the centre of its target region. [Play this walk](https://simoicy99.github.io/worldpaintings/review/card-players/walks.mp4#t=3.52,8.16) · [Endpoint](capture/route-2-behind-the-blue-coat.jpg).
 
-Both walks come from one continuous recording that starts at 5.09 s; the times above already subtract that start. Each walk begins at reset and uses the public keyboard and look controls. [Watch both walks](https://simoicy99.github.io/worldpaintings/review/card-players/walks.mp4).
+Both walks come from one continuous recording that starts at 4.11 s; the times above already subtract that start. Each walk begins at reset and uses the public keyboard and look controls. [Watch both walks](https://simoicy99.github.io/worldpaintings/review/card-players/walks.mp4).
 
 ## Phone and lighting
 
-The opening fits the portrait screen with the floor underneath. The joystick moves towards the elbows, and the look gesture, comparison, source image and reset complete. The recorded touches changed the view (mean grey difference from the initial shot: joystick 26.16, drag 31.32, together 25.24, reset 0.16), and 151 of 160 frames in the together window held two touch contacts (pointer ids [4, 5], touch). The phone test used Chrome touch emulation at 390 × 844 CSS pixels (emulated, not a real device). [Phone recording](https://simoicy99.github.io/worldpaintings/review/card-players/mobile.mp4).
+The touch pad, drag and jump worked from the table-side view. The front players filled the portrait screen while the original remained available for comparison. The recorded touches changed the view (mean grey difference from the initial shot: joystick 28.91, drag 23.72, together 30.31, reset 0.16), and 64 of 66 frames in the together window held two touch contacts (pointer ids [4, 5], touch). The phone test used Chrome touch emulation at 390 × 844 CSS pixels (emulated, not a real device). [Phone recording](https://simoicy99.github.io/worldpaintings/review/card-players/mobile.mp4).
 
-The table and pale coat are considerably lighter than the blue coat and black hats. At the near edge, the lit tabletop still separates the dark pipe stem and hands. [Fixed view (front)](capture/dir-front.jpg) · [After walking (walk 1)](capture/route-1-to-the-cards.jpg).
+The pale tabletop carries the strongest broad light in the opening. At the near edge, the cards and left cuff stay lighter than the centre player’s felt hat and the underside of the blue sleeve. [Fixed view (front)](capture/dir-front.jpg) · [After walking (walk 1)](capture/route-1-to-the-cards.jpg).
 
 ## Camera alignment
 
@@ -23,8 +23,8 @@ The table and pale coat are considerably lighter than the blue coat and black ha
 
 | Landmark | Error |
 | --- | ---: |
-| pipe | 0.00004 |
-| left-hat | 0.00005 |
+| pipe | 0.00003 |
+| left-hat | 0.00006 |
 | center-hat | 0.00006 |
 | cards | 0.00003 |
 | drawer | 0.00005 |
@@ -33,6 +33,6 @@ Largest error: 0.00006.
 
 ## Largest remaining difference
 
-The hands and sleeves keep the painted colours at close range, but the inferred cheeks and hat profiles are rounder and less individual than the four men Cézanne painted.
+The centre bowler is taller and rounder than Cézanne’s. His broken brushstrokes in the sleeves, fingers and coat backs also simplify into larger passages of colour when seen from across the table.
 
 [Direction studies, exact crop and overhead plan](../../references/card-players) · [Capture data](capture/capture.json) · [Signed-off observations](manifest.json) · [Museum record](https://www.metmuseum.org/art/collection/search/435868).

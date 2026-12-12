@@ -1,7 +1,7 @@
 {
   "tool": "tools/capture/capture.py",
   "warning": "Raw capture record. Nothing here is a visual judgment; inspect every image and video.",
-  "started": "2026-12-11T08:33:51+00:00",
+  "started": "2026-12-12T00:02:54+00:00",
   "world": "card-players",
   "sky_mode": "interior",
   "plan_file": "tools/capture/card-players.json",
@@ -28,20 +28,20 @@
     "aspect_error_vs_painting": -0.00051
   },
   "served": {
-    "dist": "dist",
-    "url": "http://127.0.0.1:63026/",
+    "dist": "/private/tmp/painting-worlds-figures/accepted-dist",
+    "url": "http://127.0.0.1:60540/",
     "mode": "local-dist",
-    "index_sha256": "a4edd674775ab83d253f7addc00aeeaac4067648500d9a06ae0ba6c71def3b63",
+    "index_sha256": "243e870b58386e1bdffbf97c0c24f756fa8a8e7a4cc984f8ce889ad2fb362cbd",
     "note": "Local uncompressed static server (no gzip/brotli); GitHub Pages compresses text."
   },
   "urls": {
-    "public": "http://127.0.0.1:63026/?world=card-players",
-    "diagnostic": "http://127.0.0.1:63026/?world=card-players&review=1"
+    "public": "http://127.0.0.1:60540/?world=card-players",
+    "diagnostic": "http://127.0.0.1:60540/?world=card-players&review=1"
   },
   "git": {
-    "head": "03f0dbd5c9e0e042c36345e9043e2714085ee46d",
+    "head": "1058c0d99d545bf631dd0d771434db2ef239a350",
     "dirty_paths": 0,
-    "describe": "03f0dbd"
+    "describe": "1058c0d"
   },
   "environment": {
     "browser": "chrome",
@@ -64,198 +64,222 @@
   },
   "cold_load": {
     "context": "fresh browser context (empty cache), desktop diagnostic page at the painting aspect",
-    "ready_seconds_wall": 4.72,
-    "viewer_load_ms": 4189,
+    "ready_seconds_wall": 3.74,
+    "viewer_load_ms": 3637,
     "resource_timing_same_origin": {
-      "count": 23,
-      "transfer_bytes": 2454428,
+      "count": 26,
+      "transfer_bytes": 3031483,
       "navigation": {
         "transferSize": 15800,
         "encodedBodySize": 15500,
-        "domContentLoadedMs": 103,
-        "loadMs": 206
+        "domContentLoadedMs": 24,
+        "loadMs": 31
       },
       "resources": [
         {
-          "name": "http://127.0.0.1:63026/fonts/baskervville-latin-400.woff2",
+          "name": "http://127.0.0.1:60540/fonts/baskervville-latin-400.woff2",
           "type": "link",
           "transferSize": 19052,
           "encodedBodySize": 18752,
           "decodedBodySize": 18752,
-          "durationMs": 23
+          "durationMs": 6
         },
         {
-          "name": "http://127.0.0.1:63026/assets/index-jrRvrunV.js",
-          "type": "script",
-          "transferSize": 68448,
-          "encodedBodySize": 68148,
-          "decodedBodySize": 68148,
-          "durationMs": 28
-        },
-        {
-          "name": "http://127.0.0.1:63026/assets/index-CF-MxAAx.css",
+          "name": "http://127.0.0.1:60540/assets/index-CF-MxAAx.css",
           "type": "link",
           "transferSize": 30143,
           "encodedBodySize": 29843,
           "decodedBodySize": 29843,
-          "durationMs": 20
+          "durationMs": 5
         },
         {
-          "name": "http://127.0.0.1:63026/fonts/instrument-sans-latin-600.woff2",
-          "type": "css",
-          "transferSize": 18088,
-          "encodedBodySize": 17788,
-          "decodedBodySize": 17788,
-          "durationMs": 44
-        },
-        {
-          "name": "http://127.0.0.1:63026/fonts/instrument-sans-latin-400.woff2",
-          "type": "css",
-          "transferSize": 17552,
-          "encodedBodySize": 17252,
-          "decodedBodySize": 17252,
-          "durationMs": 68
-        },
-        {
-          "name": "http://127.0.0.1:63026/fonts/baskervville-italic-latin-400.woff2",
-          "type": "css",
-          "transferSize": 20188,
-          "encodedBodySize": 19888,
-          "decodedBodySize": 19888,
-          "durationMs": 85
-        },
-        {
-          "name": "http://127.0.0.1:63026/fonts/instrument-sans-latin-500.woff2",
-          "type": "css",
-          "transferSize": 17972,
-          "encodedBodySize": 17672,
-          "decodedBodySize": 17672,
-          "durationMs": 94
-        },
-        {
-          "name": "http://127.0.0.1:63026/assets/viewer--wt_d2mT.js",
+          "name": "http://127.0.0.1:60540/assets/index-DAxt17aj.js",
           "type": "script",
-          "transferSize": 373155,
-          "encodedBodySize": 372855,
-          "decodedBodySize": 372855,
-          "durationMs": 70
+          "transferSize": 69546,
+          "encodedBodySize": 69246,
+          "decodedBodySize": 69246,
+          "durationMs": 6
         },
         {
-          "name": "http://127.0.0.1:63026/assets/three.core-XGGSrQM6.js",
+          "name": "http://127.0.0.1:60540/assets/viewer-DEGCwGoj.js",
           "type": "script",
-          "transferSize": 248712,
-          "encodedBodySize": 248412,
-          "decodedBodySize": 248412,
-          "durationMs": 85
+          "transferSize": 373410,
+          "encodedBodySize": 373110,
+          "decodedBodySize": 373110,
+          "durationMs": 2
         },
         {
-          "name": "http://127.0.0.1:63026/art/paris/thumb.webp",
+          "name": "http://127.0.0.1:60540/assets/three.core-iJ5s3d8z.js",
+          "type": "script",
+          "transferSize": 248721,
+          "encodedBodySize": 248421,
+          "decodedBodySize": 248421,
+          "durationMs": 2
+        },
+        {
+          "name": "http://127.0.0.1:60540/art/paris/thumb.webp",
           "type": "img",
           "transferSize": 58860,
           "encodedBodySize": 58560,
           "decodedBodySize": 58560,
-          "durationMs": 61
+          "durationMs": 2
         },
         {
-          "name": "http://127.0.0.1:63026/art/bedroom/thumb.webp",
+          "name": "http://127.0.0.1:60540/art/bedroom/thumb.webp",
           "type": "img",
           "transferSize": 97490,
           "encodedBodySize": 97190,
           "decodedBodySize": 97190,
-          "durationMs": 68
+          "durationMs": 3
         },
         {
-          "name": "http://127.0.0.1:63026/art/vermeer/thumb.webp",
+          "name": "http://127.0.0.1:60540/art/vermeer/thumb.webp",
           "type": "img",
           "transferSize": 61006,
           "encodedBodySize": 60706,
           "decodedBodySize": 60706,
-          "durationMs": 86
+          "durationMs": 4
         },
         {
-          "name": "http://127.0.0.1:63026/art/card-players/original.jpg",
-          "type": "img",
-          "transferSize": 863997,
-          "encodedBodySize": 863697,
-          "decodedBodySize": 863697,
-          "durationMs": 103
-        },
-        {
-          "name": "http://127.0.0.1:63026/art/card-players/thumb.webp",
-          "type": "img",
-          "transferSize": 57620,
-          "encodedBodySize": 57320,
-          "decodedBodySize": 57320,
-          "durationMs": 101
-        },
-        {
-          "name": "http://127.0.0.1:63026/assets/review-CEorfTRw.js",
+          "name": "http://127.0.0.1:60540/assets/review-CEorfTRw.js",
           "type": "script",
           "transferSize": 813,
           "encodedBodySize": 513,
           "decodedBodySize": 513,
-          "durationMs": 82
+          "durationMs": 4
         },
         {
-          "name": "http://127.0.0.1:63026/assets/card-players-BsR3VrAm.js",
+          "name": "http://127.0.0.1:60540/art/card-players/thumb.webp",
+          "type": "img",
+          "transferSize": 57620,
+          "encodedBodySize": 57320,
+          "decodedBodySize": 57320,
+          "durationMs": 5
+        },
+        {
+          "name": "http://127.0.0.1:60540/art/card-players/original.jpg",
+          "type": "img",
+          "transferSize": 863997,
+          "encodedBodySize": 863697,
+          "decodedBodySize": 863697,
+          "durationMs": 6
+        },
+        {
+          "name": "http://127.0.0.1:60540/assets/card-players-Dwv6FbYg.js",
           "type": "script",
-          "transferSize": 55801,
-          "encodedBodySize": 55501,
-          "decodedBodySize": 55501,
-          "durationMs": 17
+          "transferSize": 85551,
+          "encodedBodySize": 85251,
+          "decodedBodySize": 85251,
+          "durationMs": 2
         },
         {
-          "name": "http://127.0.0.1:63026/assets/atelier-BHXr27Ex.js",
+          "name": "http://127.0.0.1:60540/assets/atelier-iflZsllS.js",
           "type": "script",
-          "transferSize": 93154,
-          "encodedBodySize": 92854,
-          "decodedBodySize": 92854,
-          "durationMs": 20
+          "transferSize": 93159,
+          "encodedBodySize": 92859,
+          "decodedBodySize": 92859,
+          "durationMs": 1
         },
         {
-          "name": "http://127.0.0.1:63026/favicon.svg",
+          "name": "http://127.0.0.1:60540/assets/portrait-D8fZnRda.js",
+          "type": "script",
+          "transferSize": 10160,
+          "encodedBodySize": 9860,
+          "decodedBodySize": 9860,
+          "durationMs": 1
+        },
+        {
+          "name": "http://127.0.0.1:60540/favicon.svg",
           "type": "other",
           "transferSize": 649,
           "encodedBodySize": 349,
           "decodedBodySize": 349,
-          "durationMs": 17
+          "durationMs": 1
         },
         {
-          "name": "http://127.0.0.1:63026/art/card-players/left.webp",
-          "type": "img",
-          "transferSize": 69046,
-          "encodedBodySize": 68746,
-          "decodedBodySize": 68746,
-          "durationMs": 9
-        },
-        {
-          "name": "http://127.0.0.1:63026/art/card-players/right.webp",
-          "type": "img",
-          "transferSize": 80052,
-          "encodedBodySize": 79752,
-          "decodedBodySize": 79752,
-          "durationMs": 27
-        },
-        {
-          "name": "http://127.0.0.1:63026/art/card-players/back.webp",
-          "type": "img",
-          "transferSize": 106778,
-          "encodedBodySize": 106478,
-          "decodedBodySize": 106478,
-          "durationMs": 34
-        },
-        {
-          "name": "http://127.0.0.1:63026/art/card-players/right.webp",
+          "name": "http://127.0.0.1:60540/art/card-players/right.webp",
           "type": "img",
           "transferSize": 80052,
           "encodedBodySize": 79752,
           "decodedBodySize": 79752,
           "durationMs": 2
+        },
+        {
+          "name": "http://127.0.0.1:60540/art/card-players/left.webp",
+          "type": "img",
+          "transferSize": 69046,
+          "encodedBodySize": 68746,
+          "decodedBodySize": 68746,
+          "durationMs": 2
+        },
+        {
+          "name": "http://127.0.0.1:60540/art/card-players/back.webp",
+          "type": "img",
+          "transferSize": 106778,
+          "encodedBodySize": 106478,
+          "decodedBodySize": 106478,
+          "durationMs": 3
+        },
+        {
+          "name": "http://127.0.0.1:60540/art/portrait/card-players/heads.json",
+          "type": "fetch",
+          "transferSize": 22028,
+          "encodedBodySize": 21728,
+          "decodedBodySize": 21728,
+          "durationMs": 1
+        },
+        {
+          "name": "http://127.0.0.1:60540/art/portrait/card-players/heads.bin",
+          "type": "fetch",
+          "transferSize": 250160,
+          "encodedBodySize": 249860,
+          "decodedBodySize": 249860,
+          "durationMs": 2
+        },
+        {
+          "name": "http://127.0.0.1:60540/art/portrait/card-players/left-player.webp",
+          "type": "fetch",
+          "transferSize": 91608,
+          "encodedBodySize": 91308,
+          "decodedBodySize": 91308,
+          "durationMs": 2
+        },
+        {
+          "name": "http://127.0.0.1:60540/art/portrait/card-players/right-player.webp",
+          "type": "fetch",
+          "transferSize": 84268,
+          "encodedBodySize": 83968,
+          "decodedBodySize": 83968,
+          "durationMs": 1
+        },
+        {
+          "name": "http://127.0.0.1:60540/art/portrait/card-players/center-player.webp",
+          "type": "fetch",
+          "transferSize": 78010,
+          "encodedBodySize": 77710,
+          "decodedBodySize": 77710,
+          "durationMs": 1
+        },
+        {
+          "name": "http://127.0.0.1:60540/art/portrait/card-players/observer.webp",
+          "type": "fetch",
+          "transferSize": 83504,
+          "encodedBodySize": 83204,
+          "decodedBodySize": 83204,
+          "durationMs": 1
+        },
+        {
+          "name": "http://127.0.0.1:60540/art/card-players/right.webp",
+          "type": "img",
+          "transferSize": 80052,
+          "encodedBodySize": 79752,
+          "decodedBodySize": 79752,
+          "durationMs": 1
         }
       ]
     },
     "cross_origin_requests": [],
-    "server_bytes_total": 2447528,
+    "server_bytes_total": 3023683,
     "server_requests": [
       {
         "path": "/?world=card-players&review=1",
@@ -263,39 +287,19 @@
         "bytes": 15500
       },
       {
-        "path": "/fonts/baskervville-latin-400.woff2",
-        "status": 200,
-        "bytes": 18752
-      },
-      {
         "path": "/assets/index-CF-MxAAx.css",
         "status": 200,
         "bytes": 29843
       },
       {
-        "path": "/assets/index-jrRvrunV.js",
+        "path": "/assets/index-DAxt17aj.js",
         "status": 200,
-        "bytes": 68148
+        "bytes": 69246
       },
       {
-        "path": "/fonts/instrument-sans-latin-600.woff2",
+        "path": "/fonts/baskervville-latin-400.woff2",
         "status": 200,
-        "bytes": 17788
-      },
-      {
-        "path": "/fonts/instrument-sans-latin-400.woff2",
-        "status": 200,
-        "bytes": 17252
-      },
-      {
-        "path": "/fonts/baskervville-italic-latin-400.woff2",
-        "status": 200,
-        "bytes": 19888
-      },
-      {
-        "path": "/fonts/instrument-sans-latin-500.woff2",
-        "status": 200,
-        "bytes": 17672
+        "bytes": 18752
       },
       {
         "path": "/art/paris/thumb.webp",
@@ -303,29 +307,29 @@
         "bytes": 58560
       },
       {
-        "path": "/art/bedroom/thumb.webp",
+        "path": "/assets/viewer-DEGCwGoj.js",
         "status": 200,
-        "bytes": 97190
+        "bytes": 373110
       },
       {
-        "path": "/assets/viewer--wt_d2mT.js",
+        "path": "/assets/three.core-iJ5s3d8z.js",
         "status": 200,
-        "bytes": 372855
-      },
-      {
-        "path": "/assets/review-CEorfTRw.js",
-        "status": 200,
-        "bytes": 513
-      },
-      {
-        "path": "/assets/three.core-XGGSrQM6.js",
-        "status": 200,
-        "bytes": 248412
+        "bytes": 248421
       },
       {
         "path": "/art/vermeer/thumb.webp",
         "status": 200,
         "bytes": 60706
+      },
+      {
+        "path": "/art/bedroom/thumb.webp",
+        "status": 200,
+        "bytes": 97190
+      },
+      {
+        "path": "/assets/review-CEorfTRw.js",
+        "status": 200,
+        "bytes": 513
       },
       {
         "path": "/art/card-players/thumb.webp",
@@ -338,14 +342,19 @@
         "bytes": 863697
       },
       {
-        "path": "/assets/card-players-BsR3VrAm.js",
+        "path": "/assets/atelier-iflZsllS.js",
         "status": 200,
-        "bytes": 55501
+        "bytes": 92859
       },
       {
-        "path": "/assets/atelier-BHXr27Ex.js",
+        "path": "/assets/portrait-D8fZnRda.js",
         "status": 200,
-        "bytes": 92854
+        "bytes": 9860
+      },
+      {
+        "path": "/assets/card-players-Dwv6FbYg.js",
+        "status": 200,
+        "bytes": 85251
       },
       {
         "path": "/favicon.svg",
@@ -366,6 +375,36 @@
         "path": "/art/card-players/back.webp",
         "status": 200,
         "bytes": 106478
+      },
+      {
+        "path": "/art/portrait/card-players/heads.json",
+        "status": 200,
+        "bytes": 21728
+      },
+      {
+        "path": "/art/portrait/card-players/heads.bin",
+        "status": 200,
+        "bytes": 249860
+      },
+      {
+        "path": "/art/portrait/card-players/center-player.webp",
+        "status": 200,
+        "bytes": 77710
+      },
+      {
+        "path": "/art/portrait/card-players/right-player.webp",
+        "status": 200,
+        "bytes": 83968
+      },
+      {
+        "path": "/art/portrait/card-players/observer.webp",
+        "status": 200,
+        "bytes": 83204
+      },
+      {
+        "path": "/art/portrait/card-players/left-player.webp",
+        "status": 200,
+        "bytes": 91308
       },
       {
         "path": "/art/card-players/right.webp",
@@ -570,17 +609,17 @@
       {
         "name": "pipe",
         "world": [
-          -0.3063,
-          1.5916,
-          -4.1419
+          -0.3075,
+          1.5733,
+          -4.1548
         ],
         "uv": [
           0.3726,
-          0.1074
+          0.1172
         ],
         "frameUv": [
           0.3726,
-          0.1072
+          0.117
         ],
         "inFront": true,
         "onCanvas": true
@@ -588,17 +627,17 @@
       {
         "name": "left-hat",
         "world": [
-          -0.392,
-          1.2948,
-          -3.2259
+          -0.391,
+          1.2689,
+          -3.2129
         ],
         "uv": [
           0.294,
-          0.3065
+          0.3246
         ],
         "frameUv": [
           0.294,
-          0.3064
+          0.3245
         ],
         "inFront": true,
         "onCanvas": true
@@ -606,9 +645,9 @@
       {
         "name": "center-hat",
         "world": [
-          0.0728,
-          1.2168,
-          -3.6969
+          0.0737,
+          1.2124,
+          -3.7418
         ],
         "uv": [
           0.5333,
@@ -624,9 +663,9 @@
       {
         "name": "cards",
         "world": [
-          0.0564,
-          0.7446,
-          -3.3238
+          0.0566,
+          0.7418,
+          -3.335
         ],
         "uv": [
           0.528,
@@ -659,25 +698,25 @@
       }
     ],
     "renderer": {
-      "drawCalls": 472,
-      "trianglesDrawn": 260292,
-      "geometries": 299,
-      "textures": 14,
-      "programs": 8
+      "drawCalls": 347,
+      "trianglesDrawn": 952156,
+      "geometries": 237,
+      "textures": 20,
+      "programs": 10
     },
     "scene": {
-      "objects": 366,
-      "meshes": 338,
+      "objects": 308,
+      "meshes": 276,
       "instancedMeshes": 0,
-      "triangles": 147444,
-      "materials": 144,
-      "textures": 6,
+      "triangles": 493502,
+      "materials": 96,
+      "textures": 11,
       "lights": {
         "HemisphereLight": 1,
         "DirectionalLight": 1
       },
       "shadowCastingLights": 1,
-      "shadowCastingMeshes": 276,
+      "shadowCastingMeshes": 213,
       "fog": null,
       "background": "#8ea2a6",
       "bounds": {
@@ -694,24 +733,24 @@
       }
     },
     "frames": {
-      "frames": 66,
-      "sampleSize": 65,
+      "frames": 50,
+      "sampleSize": 49,
       "fps": 60,
       "intervalMs": {
         "mean": 16.67,
         "p50": 16.7,
         "p95": 16.7,
-        "max": 16.7
+        "max": 16.8
       },
       "renderCpuMs": {
-        "mean": 2.99,
-        "p50": 2.9,
-        "p95": 3.8,
-        "max": 6
+        "mean": 0.64,
+        "p50": 0.6,
+        "p95": 1.3,
+        "max": 1.8
       },
       "longFrames": 0
     },
-    "loadMs": 4189
+    "loadMs": 3637
   },
   "directions": {
     "front": {
@@ -720,7 +759,7 @@
         1100,
         868
       ],
-      "bytes": 210311,
+      "bytes": 199785,
       "source": "webgl canvas",
       "overlays_in_image": false,
       "aspect_error_vs_painting": -0.00051,
@@ -749,11 +788,11 @@
         868
       ],
       "renderer": {
-        "drawCalls": 472,
-        "trianglesDrawn": 260292,
-        "geometries": 299,
-        "textures": 14,
-        "programs": 8
+        "drawCalls": 347,
+        "trianglesDrawn": 952156,
+        "geometries": 237,
+        "textures": 20,
+        "programs": 10
       },
       "reading": {
         "status": "ready",
@@ -802,17 +841,17 @@
           {
             "name": "pipe",
             "world": [
-              -0.3063,
-              1.5916,
-              -4.1419
+              -0.3075,
+              1.5733,
+              -4.1548
             ],
             "uv": [
               0.3726,
-              0.1074
+              0.1172
             ],
             "frameUv": [
               0.3726,
-              0.1072
+              0.117
             ],
             "inFront": true,
             "onCanvas": true
@@ -820,17 +859,17 @@
           {
             "name": "left-hat",
             "world": [
-              -0.392,
-              1.2948,
-              -3.2259
+              -0.391,
+              1.2689,
+              -3.2129
             ],
             "uv": [
               0.294,
-              0.3065
+              0.3246
             ],
             "frameUv": [
               0.294,
-              0.3064
+              0.3245
             ],
             "inFront": true,
             "onCanvas": true
@@ -838,9 +877,9 @@
           {
             "name": "center-hat",
             "world": [
-              0.0728,
-              1.2168,
-              -3.6969
+              0.0737,
+              1.2124,
+              -3.7418
             ],
             "uv": [
               0.5333,
@@ -856,9 +895,9 @@
           {
             "name": "cards",
             "world": [
-              0.0564,
-              0.7446,
-              -3.3238
+              0.0566,
+              0.7418,
+              -3.335
             ],
             "uv": [
               0.528,
@@ -891,25 +930,25 @@
           }
         ],
         "renderer": {
-          "drawCalls": 472,
-          "trianglesDrawn": 260292,
-          "geometries": 299,
-          "textures": 14,
-          "programs": 8
+          "drawCalls": 347,
+          "trianglesDrawn": 952156,
+          "geometries": 237,
+          "textures": 20,
+          "programs": 10
         },
         "scene": {
-          "objects": 366,
-          "meshes": 338,
+          "objects": 308,
+          "meshes": 276,
           "instancedMeshes": 0,
-          "triangles": 147444,
-          "materials": 144,
-          "textures": 6,
+          "triangles": 493502,
+          "materials": 96,
+          "textures": 11,
           "lights": {
             "HemisphereLight": 1,
             "DirectionalLight": 1
           },
           "shadowCastingLights": 1,
-          "shadowCastingMeshes": 276,
+          "shadowCastingMeshes": 213,
           "fog": null,
           "background": "#8ea2a6",
           "bounds": {
@@ -926,8 +965,8 @@
           }
         },
         "frames": {
-          "frames": 85,
-          "sampleSize": 84,
+          "frames": 68,
+          "sampleSize": 67,
           "fps": 60,
           "intervalMs": {
             "mean": 16.67,
@@ -936,14 +975,14 @@
             "max": 16.8
           },
           "renderCpuMs": {
-            "mean": 2.95,
-            "p50": 2.8,
-            "p95": 3.8,
-            "max": 6
+            "mean": 0.82,
+            "p50": 0.6,
+            "p95": 1.8,
+            "max": 1.9
           },
           "longFrames": 0
         },
-        "loadMs": 4189
+        "loadMs": 3637
       }
     },
     "left": {
@@ -952,7 +991,7 @@
         1100,
         868
       ],
-      "bytes": 78879,
+      "bytes": 78887,
       "source": "webgl canvas",
       "overlays_in_image": false,
       "aspect_error_vs_painting": -0.00051,
@@ -981,11 +1020,11 @@
         868
       ],
       "renderer": {
-        "drawCalls": 302,
-        "trianglesDrawn": 147882,
-        "geometries": 304,
-        "textures": 14,
-        "programs": 8
+        "drawCalls": 239,
+        "trianglesDrawn": 493688,
+        "geometries": 242,
+        "textures": 20,
+        "programs": 10
       },
       "reading": {
         "status": "ready",
@@ -1034,17 +1073,17 @@
           {
             "name": "pipe",
             "world": [
-              -0.3063,
-              1.5916,
-              -4.1419
+              -0.3075,
+              1.5733,
+              -4.1548
             ],
             "uv": [
-              23.9457,
-              0.0288
+              23.676,
+              0.1618
             ],
             "frameUv": [
-              23.9457,
-              0.0286
+              23.676,
+              0.1616
             ],
             "inFront": true,
             "onCanvas": false
@@ -1052,17 +1091,17 @@
           {
             "name": "left-hat",
             "world": [
-              -0.392,
-              1.2948,
-              -3.2259
+              -0.391,
+              1.2689,
+              -3.2129
             ],
             "uv": [
-              13.0294,
-              1.5397
+              12.8763,
+              1.6568
             ],
             "frameUv": [
-              13.0294,
-              1.5403
+              12.8763,
+              1.6574
             ],
             "inFront": true,
             "onCanvas": false
@@ -1070,17 +1109,17 @@
           {
             "name": "center-hat",
             "world": [
-              0.0728,
-              1.2168,
-              -3.6969
+              0.0737,
+              1.2124,
+              -3.7418
             ],
             "uv": [
-              -850.1956,
-              -107.5049
+              -850.1187,
+              -107.4952
             ],
             "frameUv": [
-              -850.1956,
-              -107.5597
+              -850.1187,
+              -107.5501
             ],
             "inFront": false,
             "onCanvas": false
@@ -1088,17 +1127,17 @@
           {
             "name": "cards",
             "world": [
-              0.0564,
-              0.7446,
-              -3.3238
+              0.0566,
+              0.7418,
+              -3.335
             ],
             "uv": [
-              61.4709,
+              61.471,
               19.8456
             ],
             "frameUv": [
-              61.4709,
-              19.8554
+              61.471,
+              19.8555
             ],
             "inFront": true,
             "onCanvas": false
@@ -1111,37 +1150,37 @@
               -2.994
             ],
             "uv": [
-              32.7967,
+              32.7966,
               13.3648
             ],
             "frameUv": [
-              32.7967,
-              13.3714
+              32.7966,
+              13.3713
             ],
             "inFront": true,
             "onCanvas": false
           }
         ],
         "renderer": {
-          "drawCalls": 302,
-          "trianglesDrawn": 147882,
-          "geometries": 304,
-          "textures": 14,
-          "programs": 8
+          "drawCalls": 239,
+          "trianglesDrawn": 493688,
+          "geometries": 242,
+          "textures": 20,
+          "programs": 10
         },
         "scene": {
-          "objects": 366,
-          "meshes": 338,
+          "objects": 308,
+          "meshes": 276,
           "instancedMeshes": 0,
-          "triangles": 147444,
-          "materials": 144,
-          "textures": 6,
+          "triangles": 493502,
+          "materials": 96,
+          "textures": 11,
           "lights": {
             "HemisphereLight": 1,
             "DirectionalLight": 1
           },
           "shadowCastingLights": 1,
-          "shadowCastingMeshes": 276,
+          "shadowCastingMeshes": 213,
           "fog": null,
           "background": "#8ea2a6",
           "bounds": {
@@ -1158,24 +1197,24 @@
           }
         },
         "frames": {
-          "frames": 115,
-          "sampleSize": 114,
-          "fps": 57.5,
+          "frames": 91,
+          "sampleSize": 90,
+          "fps": 59.3,
           "intervalMs": {
-            "mean": 17.4,
+            "mean": 16.85,
             "p50": 16.7,
-            "p95": 16.8,
-            "max": 100
+            "p95": 16.7,
+            "max": 33.3
           },
           "renderCpuMs": {
-            "mean": 2.69,
-            "p50": 2.7,
-            "p95": 3.6,
-            "max": 6
+            "mean": 0.74,
+            "p50": 0.6,
+            "p95": 1.8,
+            "max": 1.9
           },
-          "longFrames": 1
+          "longFrames": 0
         },
-        "loadMs": 4189
+        "loadMs": 3637
       }
     },
     "right": {
@@ -1184,7 +1223,7 @@
         1100,
         868
       ],
-      "bytes": 97432,
+      "bytes": 95658,
       "source": "webgl canvas",
       "overlays_in_image": false,
       "aspect_error_vs_painting": -0.00051,
@@ -1213,11 +1252,11 @@
         868
       ],
       "renderer": {
-        "drawCalls": 314,
-        "trianglesDrawn": 148038,
-        "geometries": 311,
-        "textures": 15,
-        "programs": 8
+        "drawCalls": 251,
+        "trianglesDrawn": 493844,
+        "geometries": 249,
+        "textures": 21,
+        "programs": 10
       },
       "reading": {
         "status": "ready",
@@ -1266,17 +1305,17 @@
           {
             "name": "pipe",
             "world": [
-              -0.3063,
-              1.5916,
-              -4.1419
+              -0.3075,
+              1.5733,
+              -4.1548
             ],
             "uv": [
-              23.6275,
-              0.1972
+              23.8586,
+              0.0651
             ],
             "frameUv": [
-              23.6275,
-              0.1971
+              23.8586,
+              0.0648
             ],
             "inFront": false,
             "onCanvas": false
@@ -1284,17 +1323,17 @@
           {
             "name": "left-hat",
             "world": [
-              -0.392,
-              1.2948,
-              -3.2259
+              -0.391,
+              1.2689,
+              -3.2129
             ],
             "uv": [
-              16.8033,
-              -1.7421
+              17.0123,
+              -1.9454
             ],
             "frameUv": [
-              16.8033,
-              -1.7433
+              17.0123,
+              -1.9466
             ],
             "inFront": false,
             "onCanvas": false
@@ -1302,16 +1341,16 @@
           {
             "name": "center-hat",
             "world": [
-              0.0728,
-              1.2168,
-              -3.6969
+              0.0737,
+              1.2124,
+              -3.7418
             ],
             "uv": [
-              -45.5636,
+              -45.5633,
               5.9409
             ],
             "frameUv": [
-              -45.5636,
+              -45.5633,
               5.9437
             ],
             "inFront": true,
@@ -1320,16 +1359,16 @@
           {
             "name": "cards",
             "world": [
-              0.0564,
-              0.7446,
-              -3.3238
+              0.0566,
+              0.7418,
+              -3.335
             ],
             "uv": [
-              -27.1794,
+              -27.1793,
               9.0715
             ],
             "frameUv": [
-              -27.1794,
+              -27.1793,
               9.0758
             ],
             "inFront": true,
@@ -1343,11 +1382,11 @@
               -2.994
             ],
             "uv": [
-              -27.5634,
-              11.6279
+              -27.5636,
+              11.628
             ],
             "frameUv": [
-              -27.5634,
+              -27.5636,
               11.6336
             ],
             "inFront": true,
@@ -1355,25 +1394,25 @@
           }
         ],
         "renderer": {
-          "drawCalls": 314,
-          "trianglesDrawn": 148038,
-          "geometries": 311,
-          "textures": 15,
-          "programs": 8
+          "drawCalls": 251,
+          "trianglesDrawn": 493844,
+          "geometries": 249,
+          "textures": 21,
+          "programs": 10
         },
         "scene": {
-          "objects": 366,
-          "meshes": 338,
+          "objects": 308,
+          "meshes": 276,
           "instancedMeshes": 0,
-          "triangles": 147444,
-          "materials": 144,
-          "textures": 6,
+          "triangles": 493502,
+          "materials": 96,
+          "textures": 11,
           "lights": {
             "HemisphereLight": 1,
             "DirectionalLight": 1
           },
           "shadowCastingLights": 1,
-          "shadowCastingMeshes": 276,
+          "shadowCastingMeshes": 213,
           "fog": null,
           "background": "#8ea2a6",
           "bounds": {
@@ -1390,24 +1429,24 @@
           }
         },
         "frames": {
-          "frames": 142,
-          "sampleSize": 141,
-          "fps": 56.8,
+          "frames": 113,
+          "sampleSize": 112,
+          "fps": 59.5,
           "intervalMs": {
-            "mean": 17.61,
+            "mean": 16.82,
             "p50": 16.7,
             "p95": 16.7,
-            "max": 100
+            "max": 33.3
           },
           "renderCpuMs": {
-            "mean": 2.51,
-            "p50": 2.6,
-            "p95": 3.5,
-            "max": 6
+            "mean": 0.74,
+            "p50": 0.6,
+            "p95": 1.8,
+            "max": 2
           },
-          "longFrames": 2
+          "longFrames": 0
         },
-        "loadMs": 4189
+        "loadMs": 3637
       }
     },
     "back": {
@@ -1416,7 +1455,7 @@
         1100,
         868
       ],
-      "bytes": 73920,
+      "bytes": 72512,
       "source": "webgl canvas",
       "overlays_in_image": false,
       "aspect_error_vs_painting": -0.00051,
@@ -1445,11 +1484,11 @@
         868
       ],
       "renderer": {
-        "drawCalls": 330,
-        "trianglesDrawn": 152396,
-        "geometries": 322,
-        "textures": 15,
-        "programs": 8
+        "drawCalls": 267,
+        "trianglesDrawn": 498202,
+        "geometries": 260,
+        "textures": 21,
+        "programs": 10
       },
       "reading": {
         "status": "ready",
@@ -1498,17 +1537,17 @@
           {
             "name": "pipe",
             "world": [
-              -0.3063,
-              1.5916,
-              -4.1419
+              -0.3075,
+              1.5733,
+              -4.1548
             ],
             "uv": [
-              0.3727,
-              0.1198
+              0.3725,
+              0.11
             ],
             "frameUv": [
-              0.3727,
-              0.1196
+              0.3725,
+              0.1098
             ],
             "inFront": false,
             "onCanvas": false
@@ -1516,17 +1555,17 @@
           {
             "name": "left-hat",
             "world": [
-              -0.392,
-              1.2948,
-              -3.2259
+              -0.391,
+              1.2689,
+              -3.2129
             ],
             "uv": [
-              0.2874,
-              -0.0856
+              0.2867,
+              -0.1049
             ],
             "frameUv": [
-              0.2874,
-              -0.0859
+              0.2867,
+              -0.1052
             ],
             "inFront": false,
             "onCanvas": false
@@ -1534,9 +1573,9 @@
           {
             "name": "center-hat",
             "world": [
-              0.0728,
-              1.2168,
-              -3.6969
+              0.0737,
+              1.2124,
+              -3.7418
             ],
             "uv": [
               0.5345,
@@ -1552,9 +1591,9 @@
           {
             "name": "cards",
             "world": [
-              0.0564,
-              0.7446,
-              -3.3238
+              0.0566,
+              0.7418,
+              -3.335
             ],
             "uv": [
               0.5306,
@@ -1587,25 +1626,25 @@
           }
         ],
         "renderer": {
-          "drawCalls": 330,
-          "trianglesDrawn": 152396,
-          "geometries": 322,
-          "textures": 15,
-          "programs": 8
+          "drawCalls": 267,
+          "trianglesDrawn": 498202,
+          "geometries": 260,
+          "textures": 21,
+          "programs": 10
         },
         "scene": {
-          "objects": 366,
-          "meshes": 338,
+          "objects": 308,
+          "meshes": 276,
           "instancedMeshes": 0,
-          "triangles": 147444,
-          "materials": 144,
-          "textures": 6,
+          "triangles": 493502,
+          "materials": 96,
+          "textures": 11,
           "lights": {
             "HemisphereLight": 1,
             "DirectionalLight": 1
           },
           "shadowCastingLights": 1,
-          "shadowCastingMeshes": 276,
+          "shadowCastingMeshes": 213,
           "fog": null,
           "background": "#8ea2a6",
           "bounds": {
@@ -1622,24 +1661,24 @@
           }
         },
         "frames": {
-          "frames": 168,
-          "sampleSize": 167,
-          "fps": 56.6,
+          "frames": 135,
+          "sampleSize": 134,
+          "fps": 59.1,
           "intervalMs": {
-            "mean": 17.66,
+            "mean": 16.91,
             "p50": 16.7,
             "p95": 16.7,
-            "max": 100
+            "max": 33.3
           },
           "renderCpuMs": {
-            "mean": 2.41,
-            "p50": 2.5,
-            "p95": 3.4,
-            "max": 6
+            "mean": 0.73,
+            "p50": 0.6,
+            "p95": 1.8,
+            "max": 2
           },
-          "longFrames": 2
+          "longFrames": 0
         },
-        "loadMs": 4189
+        "loadMs": 3637
       }
     },
     "up": {
@@ -1648,7 +1687,7 @@
         1100,
         868
       ],
-      "bytes": 41567,
+      "bytes": 41132,
       "source": "webgl canvas",
       "overlays_in_image": false,
       "aspect_error_vs_painting": -0.00051,
@@ -1677,11 +1716,11 @@
         868
       ],
       "renderer": {
-        "drawCalls": 297,
-        "trianglesDrawn": 147034,
-        "geometries": 322,
-        "textures": 15,
-        "programs": 8
+        "drawCalls": 234,
+        "trianglesDrawn": 492840,
+        "geometries": 260,
+        "textures": 21,
+        "programs": 10
       },
       "reading": {
         "status": "ready",
@@ -1730,17 +1769,17 @@
           {
             "name": "pipe",
             "world": [
-              -0.3063,
-              1.5916,
-              -4.1419
+              -0.3075,
+              1.5733,
+              -4.1548
             ],
             "uv": [
-              0.2345,
-              4.5117
+              0.2321,
+              4.5547
             ],
             "frameUv": [
-              0.2345,
-              4.5137
+              0.2321,
+              4.5568
             ],
             "inFront": true,
             "onCanvas": false
@@ -1748,17 +1787,17 @@
           {
             "name": "left-hat",
             "world": [
-              -0.392,
-              1.2948,
-              -3.2259
+              -0.391,
+              1.2689,
+              -3.2129
             ],
             "uv": [
-              -0.0261,
-              5.572
+              -0.0371,
+              5.6926
             ],
             "frameUv": [
-              -0.0261,
-              5.5746
+              -0.0371,
+              5.6952
             ],
             "inFront": true,
             "onCanvas": false
@@ -1766,9 +1805,9 @@
           {
             "name": "center-hat",
             "world": [
-              0.0728,
-              1.2168,
-              -3.6969
+              0.0737,
+              1.2124,
+              -3.7418
             ],
             "uv": [
               0.5872,
@@ -1784,9 +1823,9 @@
           {
             "name": "cards",
             "world": [
-              0.0564,
-              0.7446,
-              -3.3238
+              0.0566,
+              0.7418,
+              -3.335
             ],
             "uv": [
               0.6163,
@@ -1819,25 +1858,25 @@
           }
         ],
         "renderer": {
-          "drawCalls": 297,
-          "trianglesDrawn": 147034,
-          "geometries": 322,
-          "textures": 15,
-          "programs": 8
+          "drawCalls": 234,
+          "trianglesDrawn": 492840,
+          "geometries": 260,
+          "textures": 21,
+          "programs": 10
         },
         "scene": {
-          "objects": 366,
-          "meshes": 338,
+          "objects": 308,
+          "meshes": 276,
           "instancedMeshes": 0,
-          "triangles": 147444,
-          "materials": 144,
-          "textures": 6,
+          "triangles": 493502,
+          "materials": 96,
+          "textures": 11,
           "lights": {
             "HemisphereLight": 1,
             "DirectionalLight": 1
           },
           "shadowCastingLights": 1,
-          "shadowCastingMeshes": 276,
+          "shadowCastingMeshes": 213,
           "fog": null,
           "background": "#8ea2a6",
           "bounds": {
@@ -1854,24 +1893,24 @@
           }
         },
         "frames": {
-          "frames": 193,
-          "sampleSize": 192,
-          "fps": 56.5,
+          "frames": 157,
+          "sampleSize": 156,
+          "fps": 59.2,
           "intervalMs": {
-            "mean": 17.71,
+            "mean": 16.88,
             "p50": 16.7,
             "p95": 16.7,
-            "max": 100
+            "max": 33.3
           },
           "renderCpuMs": {
-            "mean": 2.32,
-            "p50": 2.4,
-            "p95": 3.4,
-            "max": 6
+            "mean": 0.76,
+            "p50": 0.6,
+            "p95": 1.8,
+            "max": 2
           },
-          "longFrames": 2
+          "longFrames": 0
         },
-        "loadMs": 4189
+        "loadMs": 3637
       }
     }
   },
@@ -1919,75 +1958,75 @@
       {
         "id": "pipe",
         "world": [
-          -0.3063,
-          1.5916,
-          -4.1419
+          -0.3075,
+          1.5733,
+          -4.1548
         ],
         "viewer_uv": [
           0.3726,
-          0.1074
+          0.1172
         ],
         "viewer_frame_uv": [
           0.3726,
-          0.1072
+          0.117
         ],
         "in_front": true,
         "on_canvas": true,
         "source_uv": [
           0.372619,
-          0.10717
+          0.116981
         ],
         "source_pixel": [
           626,
-          142
+          155
         ],
-        "frame_error_uv": 4e-05,
-        "frame_error_painting_px": 0.1,
+        "frame_error_uv": 3e-05,
+        "frame_error_painting_px": 0.0,
         "upstream_canvas_uv": [
           0.37261,
-          0.10739
+          0.11717
         ],
-        "upstream_vs_viewer_uv": 1e-05
+        "upstream_vs_viewer_uv": 3e-05
       },
       {
         "id": "left-hat",
         "world": [
-          -0.392,
-          1.2948,
-          -3.2259
+          -0.391,
+          1.2689,
+          -3.2129
         ],
         "viewer_uv": [
           0.294,
-          0.3065
+          0.3246
         ],
         "viewer_frame_uv": [
           0.294,
-          0.3064
+          0.3245
         ],
         "in_front": true,
         "on_canvas": true,
         "source_uv": [
           0.294048,
-          0.306415
+          0.324528
         ],
         "source_pixel": [
           494,
-          406
+          430
         ],
-        "frame_error_uv": 5e-05,
+        "frame_error_uv": 6e-05,
         "frame_error_painting_px": 0.1,
         "upstream_canvas_uv": [
           0.29405,
-          0.30654
+          0.3246
         ],
-        "upstream_vs_viewer_uv": 7e-05
+        "upstream_vs_viewer_uv": 5e-05
       },
       {
         "id": "center-hat",
         "world": [
-          0.0728,
-          1.2168,
-          -3.6969
+          0.0737,
+          1.2124,
+          -3.7418
         ],
         "viewer_uv": [
           0.5333,
@@ -2011,16 +2050,16 @@
         "frame_error_painting_px": 0.1,
         "upstream_canvas_uv": [
           0.53332,
-          0.32763
+          0.32762
         ],
         "upstream_vs_viewer_uv": 3e-05
       },
       {
         "id": "cards",
         "world": [
-          0.0564,
-          0.7446,
-          -3.3238
+          0.0566,
+          0.7418,
+          -3.335
         ],
         "viewer_uv": [
           0.528,
@@ -2043,10 +2082,10 @@
         "frame_error_uv": 3e-05,
         "frame_error_painting_px": 0.0,
         "upstream_canvas_uv": [
-          0.52795,
-          0.64672
+          0.52796,
+          0.64671
         ],
-        "upstream_vs_viewer_uv": 5e-05
+        "upstream_vs_viewer_uv": 4e-05
       },
       {
         "id": "drawer",
@@ -2086,25 +2125,25 @@
     "note": "frame_error compares frameUv (start.aspect frame) with the measured painting uv. Numbers only; composition is judged by looking at compare-front.jpg."
   },
   "frames_directions_viewer": {
-    "frames": 201,
-    "sampleSize": 200,
-    "fps": 56.3,
+    "frames": 163,
+    "sampleSize": 162,
+    "fps": 59.3,
     "intervalMs": {
-      "mean": 17.75,
+      "mean": 16.87,
       "p50": 16.7,
-      "p95": 16.8,
-      "max": 100
+      "p95": 16.7,
+      "max": 33.3
     },
     "renderCpuMs": {
-      "mean": 2.3,
-      "p50": 2.4,
-      "p95": 3.4,
-      "max": 6
+      "mean": 0.75,
+      "p50": 0.6,
+      "p95": 1.8,
+      "max": 2
     },
-    "longFrames": 2
+    "longFrames": 0
   },
   "compare_front": {
-    "file": "/private/tmp/painting-worlds-45/releases/03f0dbd5c9/captures/card-players/capture/compare-front.jpg",
+    "file": "/private/tmp/painting-worlds-figures/accepted/card-players/capture/compare-front.jpg",
     "size": [
       2257,
       934
@@ -2115,9 +2154,10 @@
   },
   "walk_video": {
     "file": "walks.mp4",
-    "start_s": 5.09,
-    "duration_s": 44.89,
-    "bytes": 2858838,
+    "start_s": 4.11,
+    "duration_s": 8.66,
+    "encoded_s": 8.68,
+    "bytes": 1030324,
     "codec": "h264 (libx264 crf 27), no audio",
     "source": "Playwright screencast recording (about 25 fps); use capture.json for frame timings",
     "frame_check": {
@@ -2134,13 +2174,13 @@
       "rejected": false,
       "status": "ok",
       "times_s": [
-        3.59,
-        9.87,
-        16.16,
-        22.44,
-        28.72,
-        35.01,
-        41.29
+        0.69,
+        1.91,
+        3.12,
+        4.34,
+        5.56,
+        6.77,
+        7.99
       ]
     }
   },
@@ -2201,18 +2241,18 @@
             1100,
             868
           ],
-          "bytes": 156009,
+          "bytes": 157598,
           "source": "webgl canvas",
           "overlays_in_image": false,
           "aspect_error_vs_painting": -0.00051,
           "pose": {
             "position": [
-              -0.0998,
+              -0.1173,
               1.58,
-              -2.0512
+              -1.9632
             ],
-            "yaw": -6.733,
-            "pitch": -32.693,
+            "yaw": -7.029,
+            "pitch": -30.956,
             "fov": 26.213,
             "eyeHeight": 1.58,
             "ground": {
@@ -2224,17 +2264,17 @@
             {
               "name": "pipe",
               "world": [
-                -0.3063,
-                1.5916,
-                -4.1419
+                -0.3075,
+                1.5733,
+                -4.1548
               ],
               "uv": [
-                0.0567,
-                -0.8956
+                0.0812,
+                -0.779
               ],
               "frameUv": [
-                0.0567,
-                -0.8963
+                0.0812,
+                -0.7797
               ],
               "inFront": true,
               "onCanvas": false
@@ -2242,17 +2282,17 @@
             {
               "name": "left-hat",
               "world": [
-                -0.392,
-                1.2948,
-                -3.2259
+                -0.391,
+                1.2689,
+                -3.2129
               ],
               "uv": [
-                -0.155,
-                -0.221
+                -0.1021,
+                -0.1361
               ],
               "frameUv": [
-                -0.155,
-                -0.2213
+                -0.1021,
+                -0.1364
               ],
               "inFront": true,
               "onCanvas": false
@@ -2260,17 +2300,17 @@
             {
               "name": "center-hat",
               "world": [
-                0.0728,
-                1.2168,
-                -3.6969
+                0.0737,
+                1.2124,
+                -3.7418
               ],
               "uv": [
-                0.4771,
-                -0.2949
+                0.4724,
+                -0.2538
               ],
               "frameUv": [
-                0.4771,
-                -0.2953
+                0.4724,
+                -0.2542
               ],
               "inFront": true,
               "onCanvas": false
@@ -2278,17 +2318,17 @@
             {
               "name": "cards",
               "world": [
-                0.0564,
-                0.7446,
-                -3.3238
+                0.0566,
+                0.7418,
+                -3.335
               ],
               "uv": [
-                0.5066,
-                0.5147
+                0.505,
+                0.5101
               ],
               "frameUv": [
-                0.5066,
-                0.5147
+                0.505,
+                0.5101
               ],
               "inFront": true,
               "onCanvas": true
@@ -2301,12 +2341,12 @@
                 -2.994
               ],
               "uv": [
-                0.5007,
-                0.9739
+                0.5028,
+                0.9411
               ],
               "frameUv": [
-                0.5007,
-                0.9742
+                0.5028,
+                0.9413
               ],
               "inFront": true,
               "onCanvas": true
@@ -2319,9 +2359,9 @@
           "step": 0,
           "what": "walk to (-0.35, -1.2) by W holds and stage-drag turns",
           "position": [
-            -0.3023,
+            -0.3024,
             1.58,
-            -1.0365
+            -1.0368
           ],
           "yaw": 16.26,
           "pitch": -10.2,
@@ -2331,7 +2371,7 @@
           "ratio": null,
           "obstructed": false,
           "path_m": 1.08,
-          "w_holds": 1,
+          "w_holds": 2,
           "overshoots": 0,
           "turn_drags": 1,
           "drag_px": 72.3
@@ -2340,33 +2380,33 @@
           "step": 1,
           "what": "walk to (-0.1, -2.05) by W holds and stage-drag turns",
           "position": [
-            -0.0998,
+            -0.1173,
             1.58,
-            -2.0512
+            -1.9632
           ],
-          "yaw": -11.288,
+          "yaw": -11.297,
           "pitch": -10.2,
           "can_stand": true,
-          "moved_m": 1.035,
+          "moved_m": 0.945,
           "expected_m": null,
           "ratio": null,
           "obstructed": false,
-          "path_m": 1.035,
+          "path_m": 0.945,
           "w_holds": 2,
           "overshoots": 0,
           "turn_drags": 1,
-          "drag_px": 122.4
+          "drag_px": 122.5
         },
         {
           "step": 2,
           "what": "face (0.05, 0.76, -3.32) by mouse drag",
           "position": [
-            -0.0998,
+            -0.1173,
             1.58,
-            -2.0512
+            -1.9632
           ],
-          "yaw": -6.733,
-          "pitch": -32.693,
+          "yaw": -7.029,
+          "pitch": -30.956,
           "can_stand": true,
           "moved_m": 0.0,
           "expected_m": null,
@@ -2375,15 +2415,15 @@
         }
       ],
       "obstructions": [],
-      "walk_seconds_wall": 17.13,
+      "walk_seconds_wall": 2.43,
       "end_pose": {
         "position": [
-          -0.0998,
+          -0.1173,
           1.58,
-          -2.0512
+          -1.9632
         ],
-        "yaw": -6.733,
-        "pitch": -32.693,
+        "yaw": -7.029,
+        "pitch": -30.956,
         "fov": 26.213,
         "eyeHeight": 1.58,
         "ground": {
@@ -2391,36 +2431,36 @@
           "canStand": true
         }
       },
-      "straight_line_m": 2.054,
-      "path_length_m": 2.115,
+      "straight_line_m": 1.967,
+      "path_length_m": 2.025,
       "frames_raf": {
-        "frames": 1024,
+        "frames": 145,
         "mean_ms": 16.78,
         "fps": 59.6,
         "p50_ms": 16.7,
         "p95_ms": 16.7,
         "p99_ms": 16.8,
-        "max_ms": 83.2,
-        "over_50ms": 2,
+        "max_ms": 33.3,
+        "over_50ms": 0,
         "over_100ms": 0
       },
       "frames_viewer": {
-        "frames": 1220,
-        "sampleSize": 240,
-        "fps": 58.3,
+        "frames": 233,
+        "sampleSize": 232,
+        "fps": 59.7,
         "intervalMs": {
-          "mean": 17.15,
+          "mean": 16.74,
           "p50": 16.7,
-          "p95": 16.8,
-          "max": 83.2
+          "p95": 16.7,
+          "max": 33.3
         },
         "renderCpuMs": {
-          "mean": 2.09,
-          "p50": 2,
-          "p95": 2.6,
-          "max": 5.5
+          "mean": 0.55,
+          "p50": 0.5,
+          "p95": 0.7,
+          "max": 1.4
         },
-        "longFrames": 2
+        "longFrames": 0
       },
       "endpoint": {
         "file": "route-1-to-the-cards.jpg",
@@ -2428,7 +2468,7 @@
           1100,
           868
         ],
-        "bytes": 156009,
+        "bytes": 157598,
         "source": "webgl canvas",
         "overlays_in_image": false,
         "aspect_error_vs_painting": -0.00051
@@ -2437,17 +2477,17 @@
         {
           "name": "pipe",
           "world": [
-            -0.3063,
-            1.5916,
-            -4.1419
+            -0.3075,
+            1.5733,
+            -4.1548
           ],
           "uv": [
-            0.0567,
-            -0.8956
+            0.0812,
+            -0.779
           ],
           "frameUv": [
-            0.0567,
-            -0.8963
+            0.0812,
+            -0.7797
           ],
           "inFront": true,
           "onCanvas": false
@@ -2455,17 +2495,17 @@
         {
           "name": "left-hat",
           "world": [
-            -0.392,
-            1.2948,
-            -3.2259
+            -0.391,
+            1.2689,
+            -3.2129
           ],
           "uv": [
-            -0.155,
-            -0.221
+            -0.1021,
+            -0.1361
           ],
           "frameUv": [
-            -0.155,
-            -0.2213
+            -0.1021,
+            -0.1364
           ],
           "inFront": true,
           "onCanvas": false
@@ -2473,17 +2513,17 @@
         {
           "name": "center-hat",
           "world": [
-            0.0728,
-            1.2168,
-            -3.6969
+            0.0737,
+            1.2124,
+            -3.7418
           ],
           "uv": [
-            0.4771,
-            -0.2949
+            0.4724,
+            -0.2538
           ],
           "frameUv": [
-            0.4771,
-            -0.2953
+            0.4724,
+            -0.2542
           ],
           "inFront": true,
           "onCanvas": false
@@ -2491,17 +2531,17 @@
         {
           "name": "cards",
           "world": [
-            0.0564,
-            0.7446,
-            -3.3238
+            0.0566,
+            0.7418,
+            -3.335
           ],
           "uv": [
-            0.5066,
-            0.5147
+            0.505,
+            0.5101
           ],
           "frameUv": [
-            0.5066,
-            0.5147
+            0.505,
+            0.5101
           ],
           "inFront": true,
           "onCanvas": true
@@ -2514,12 +2554,12 @@
             -2.994
           ],
           "uv": [
-            0.5007,
-            0.9739
+            0.5028,
+            0.9411
           ],
           "frameUv": [
-            0.5007,
-            0.9742
+            0.5028,
+            0.9413
           ],
           "inFront": true,
           "onCanvas": true
@@ -2532,15 +2572,15 @@
         ],
         "radius": 0.6,
         "measured_xz": [
-          -0.0998,
-          -2.0512
+          -0.1173,
+          -1.9632
         ],
-        "distance_m": 0.001,
+        "distance_m": 0.089,
         "inside": true
       },
       "video_window_s": [
-        5.39,
-        24.55
+        4.41,
+        7.63
       ]
     },
     {
@@ -2605,18 +2645,18 @@
             1100,
             868
           ],
-          "bytes": 114409,
+          "bytes": 101315,
           "source": "webgl canvas",
           "overlays_in_image": false,
           "aspect_error_vs_painting": -0.00051,
           "pose": {
             "position": [
-              1.6972,
+              1.6991,
               1.58,
-              -4.1592
+              -3.8573
             ],
-            "yaw": 105.642,
-            "pitch": -15.624,
+            "yaw": 97.334,
+            "pitch": -16.054,
             "fov": 26.213,
             "eyeHeight": 1.58,
             "ground": {
@@ -2628,17 +2668,17 @@
             {
               "name": "pipe",
               "world": [
-                -0.3063,
-                1.5916,
-                -4.1419
+                -0.3075,
+                1.5733,
+                -4.1548
               ],
               "uv": [
-                0.9771,
-                -0.1145
+                0.9974,
+                -0.11
               ],
               "frameUv": [
-                0.9771,
-                -0.1148
+                0.9974,
+                -0.1103
               ],
               "inFront": true,
               "onCanvas": false
@@ -2646,17 +2686,17 @@
             {
               "name": "left-hat",
               "world": [
-                -0.392,
-                1.2948,
-                -3.2259
+                -0.391,
+                1.2689,
+                -3.2129
               ],
               "uv": [
-                0.2481,
-                0.1812
+                0.2075,
+                0.2043
               ],
               "frameUv": [
-                0.2481,
-                0.1811
+                0.2075,
+                0.2042
               ],
               "inFront": true,
               "onCanvas": true
@@ -2664,17 +2704,17 @@
             {
               "name": "center-hat",
               "world": [
-                0.0728,
-                1.2168,
-                -3.6969
+                0.0737,
+                1.2124,
+                -3.7418
               ],
               "uv": [
-                0.4929,
-                0.3692
+                0.5945,
+                0.3754
               ],
               "frameUv": [
-                0.4929,
-                0.3691
+                0.5945,
+                0.3753
               ],
               "inFront": true,
               "onCanvas": true
@@ -2682,17 +2722,17 @@
             {
               "name": "cards",
               "world": [
-                0.0564,
-                0.7446,
-                -3.3238
+                0.0566,
+                0.7418,
+                -3.335
               ],
               "uv": [
-                0.1875,
-                0.8482
+                0.2192,
+                0.8883
               ],
               "frameUv": [
-                0.1875,
-                0.8483
+                0.2192,
+                0.8885
               ],
               "inFront": true,
               "onCanvas": true
@@ -2705,12 +2745,12 @@
                 -2.994
               ],
               "uv": [
-                -0.0331,
-                0.9018
+                -0.0491,
+                0.96
               ],
               "frameUv": [
-                -0.0331,
-                0.902
+                -0.0491,
+                0.9602
               ],
               "inFront": true,
               "onCanvas": false
@@ -2723,18 +2763,18 @@
           "step": 0,
           "what": "walk to (1.3, -1.4) by W holds and stage-drag turns",
           "position": [
-            1.2554,
+            1.1942,
             1.58,
-            -1.3519
+            -1.2861
           ],
           "yaw": -42.879,
           "pitch": -10.2,
           "can_stand": true,
-          "moved_m": 1.845,
+          "moved_m": 1.755,
           "expected_m": null,
           "ratio": null,
           "obstructed": false,
-          "path_m": 1.845,
+          "path_m": 1.755,
           "w_holds": 2,
           "overshoots": 0,
           "turn_drags": 1,
@@ -2744,54 +2784,54 @@
           "step": 1,
           "what": "walk to (1.75, -2.9) by W holds and stage-drag turns",
           "position": [
-            1.721,
+            1.6923,
             1.58,
-            -2.8092
+            -2.7325
           ],
-          "yaw": 162.29,
+          "yaw": -19.003,
           "pitch": -10.2,
           "can_stand": true,
           "moved_m": 1.53,
           "expected_m": null,
           "ratio": null,
           "obstructed": false,
-          "path_m": 2.79,
-          "w_holds": 4,
-          "overshoots": 1,
-          "turn_drags": 2,
-          "drag_px": 911.8
+          "path_m": 1.53,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 106.1
         },
         {
           "step": 2,
           "what": "walk to (1.7, -4) by W holds and stage-drag turns",
           "position": [
-            1.6972,
+            1.6991,
             1.58,
-            -4.1592
+            -3.8573
           ],
-          "yaw": 1.011,
+          "yaw": -0.348,
           "pitch": -10.2,
           "can_stand": true,
-          "moved_m": 1.35,
+          "moved_m": 1.125,
           "expected_m": null,
           "ratio": null,
           "obstructed": false,
-          "path_m": 1.35,
+          "path_m": 1.125,
           "w_holds": 2,
           "overshoots": 0,
           "turn_drags": 1,
-          "drag_px": 716.8
+          "drag_px": 82.9
         },
         {
           "step": 3,
           "what": "face (-0.3, 1, -3.6) by mouse drag",
           "position": [
-            1.6972,
+            1.6991,
             1.58,
-            -4.1592
+            -3.8573
           ],
-          "yaw": 105.642,
-          "pitch": -15.624,
+          "yaw": 97.334,
+          "pitch": -16.054,
           "can_stand": true,
           "moved_m": 0.0,
           "expected_m": null,
@@ -2800,15 +2840,15 @@
         }
       ],
       "obstructions": [],
-      "walk_seconds_wall": 23.62,
+      "walk_seconds_wall": 3.87,
       "end_pose": {
         "position": [
-          1.6972,
+          1.6991,
           1.58,
-          -4.1592
+          -3.8573
         ],
-        "yaw": 105.642,
-        "pitch": -15.624,
+        "yaw": 97.334,
+        "pitch": -16.054,
         "fov": 26.213,
         "eyeHeight": 1.58,
         "ground": {
@@ -2816,36 +2856,36 @@
           "canStand": true
         }
       },
-      "straight_line_m": 4.492,
-      "path_length_m": 5.985,
+      "straight_line_m": 4.215,
+      "path_length_m": 4.41,
       "frames_raf": {
-        "frames": 1416,
-        "mean_ms": 16.7,
-        "fps": 59.9,
+        "frames": 232,
+        "mean_ms": 16.67,
+        "fps": 60.0,
         "p50_ms": 16.7,
         "p95_ms": 16.7,
         "p99_ms": 16.8,
-        "max_ms": 66.7,
-        "over_50ms": 1,
+        "max_ms": 16.8,
+        "over_50ms": 0,
         "over_100ms": 0
       },
       "frames_viewer": {
-        "frames": 2701,
+        "frames": 512,
         "sampleSize": 240,
-        "fps": 59.3,
+        "fps": 60,
         "intervalMs": {
-          "mean": 16.87,
+          "mean": 16.67,
           "p50": 16.7,
-          "p95": 16.8,
-          "max": 66.7
+          "p95": 16.7,
+          "max": 16.8
         },
         "renderCpuMs": {
-          "mean": 1.99,
-          "p50": 1.9,
-          "p95": 2.9,
-          "max": 3.3
+          "mean": 0.46,
+          "p50": 0.4,
+          "p95": 0.6,
+          "max": 1.4
         },
-        "longFrames": 1
+        "longFrames": 0
       },
       "endpoint": {
         "file": "route-2-behind-the-blue-coat.jpg",
@@ -2853,7 +2893,7 @@
           1100,
           868
         ],
-        "bytes": 114409,
+        "bytes": 101315,
         "source": "webgl canvas",
         "overlays_in_image": false,
         "aspect_error_vs_painting": -0.00051
@@ -2862,17 +2902,17 @@
         {
           "name": "pipe",
           "world": [
-            -0.3063,
-            1.5916,
-            -4.1419
+            -0.3075,
+            1.5733,
+            -4.1548
           ],
           "uv": [
-            0.9771,
-            -0.1145
+            0.9974,
+            -0.11
           ],
           "frameUv": [
-            0.9771,
-            -0.1148
+            0.9974,
+            -0.1103
           ],
           "inFront": true,
           "onCanvas": false
@@ -2880,17 +2920,17 @@
         {
           "name": "left-hat",
           "world": [
-            -0.392,
-            1.2948,
-            -3.2259
+            -0.391,
+            1.2689,
+            -3.2129
           ],
           "uv": [
-            0.2481,
-            0.1812
+            0.2075,
+            0.2043
           ],
           "frameUv": [
-            0.2481,
-            0.1811
+            0.2075,
+            0.2042
           ],
           "inFront": true,
           "onCanvas": true
@@ -2898,17 +2938,17 @@
         {
           "name": "center-hat",
           "world": [
-            0.0728,
-            1.2168,
-            -3.6969
+            0.0737,
+            1.2124,
+            -3.7418
           ],
           "uv": [
-            0.4929,
-            0.3692
+            0.5945,
+            0.3754
           ],
           "frameUv": [
-            0.4929,
-            0.3691
+            0.5945,
+            0.3753
           ],
           "inFront": true,
           "onCanvas": true
@@ -2916,17 +2956,17 @@
         {
           "name": "cards",
           "world": [
-            0.0564,
-            0.7446,
-            -3.3238
+            0.0566,
+            0.7418,
+            -3.335
           ],
           "uv": [
-            0.1875,
-            0.8482
+            0.2192,
+            0.8883
           ],
           "frameUv": [
-            0.1875,
-            0.8483
+            0.2192,
+            0.8885
           ],
           "inFront": true,
           "onCanvas": true
@@ -2939,12 +2979,12 @@
             -2.994
           ],
           "uv": [
-            -0.0331,
-            0.9018
+            -0.0491,
+            0.96
           ],
           "frameUv": [
-            -0.0331,
-            0.902
+            -0.0491,
+            0.9602
           ],
           "inFront": true,
           "onCanvas": false
@@ -2957,15 +2997,15 @@
         ],
         "radius": 0.6,
         "measured_xz": [
-          1.6972,
-          -4.1592
+          1.6991,
+          -3.8573
         ],
-        "distance_m": 0.159,
+        "distance_m": 0.143,
         "inside": true
       },
       "video_window_s": [
-        24.55,
-        49.48
+        7.63,
+        12.27
       ]
     }
   ],
@@ -2974,12 +3014,12 @@
     "min_endpoint_separation_m": 0.3,
     "floors_note": "defaults are the upstream validator floors (0.3 m); small rooms are not asked for more",
     "endpoint_gap_m": {
-      "route-1-to-the-cards/route-2-behind-the-blue-coat": 2.77
+      "route-1-to-the-cards/route-2-behind-the-blue-coat": 2.624
     }
   },
   "public_desktop": {
     "label": "real public page, desktop Chrome, 1440x900 CSS, mouse and keyboard",
-    "url": "http://127.0.0.1:63026/?world=card-players",
+    "url": "http://127.0.0.1:60540/?world=card-players",
     "viewport": [
       1440,
       900
@@ -2991,7 +3031,7 @@
           1440,
           900
         ],
-        "bytes": 212516,
+        "bytes": 198680,
         "source": "page screenshot",
         "note": "Public page at load, before any input"
       },
@@ -3001,7 +3041,7 @@
           1440,
           900
         ],
-        "bytes": 133098,
+        "bytes": 127670,
         "source": "page screenshot",
         "note": "After real key holds W 900 ms and E 500 ms"
       },
@@ -3011,7 +3051,7 @@
           1440,
           900
         ],
-        "bytes": 146283,
+        "bytes": 143892,
         "source": "page screenshot",
         "note": "Compare dialog opened with the mouse"
       },
@@ -3021,7 +3061,7 @@
           1440,
           900
         ],
-        "bytes": 157880,
+        "bytes": 157416,
         "source": "page screenshot",
         "note": "Original inspector opened with the mouse"
       },
@@ -3031,7 +3071,7 @@
           1440,
           900
         ],
-        "bytes": 212638,
+        "bytes": 198755,
         "source": "page screenshot",
         "note": "After clicking Reset"
       }
@@ -3051,8 +3091,8 @@
       "title": "The Card Players"
     },
     "difference_from_initial": {
-      "walked": 33.75,
-      "reset": 0.04
+      "walked": 31.67,
+      "reset": 0.03
     },
     "has_touch_class_after_mouse_use": false
   },
@@ -3062,7 +3102,7 @@
       "real_device": false,
       "method": "Desktop chrome with Playwright device emulation: 390x844 CSS viewport, DPR 3, touch, mobile user agent (Pixel 7 string). Touch via CDP Input.dispatchTouchEvent."
     },
-    "url": "http://127.0.0.1:63026/?world=card-players",
+    "url": "http://127.0.0.1:60540/?world=card-players",
     "shots": {
       "initial": {
         "file": "mobile-emulated-initial.jpg",
@@ -3070,7 +3110,7 @@
           1170,
           2532
         ],
-        "bytes": 280258,
+        "bytes": 272643,
         "source": "page screenshot",
         "note": "Public page at load, before any input"
       },
@@ -3080,7 +3120,7 @@
           1170,
           2532
         ],
-        "bytes": 257277,
+        "bytes": 265379,
         "source": "page screenshot",
         "note": "After holding the touch pad at [-0.238, -0.816] of travel for 500 ms"
       },
@@ -3090,7 +3130,7 @@
           1170,
           2532
         ],
-        "bytes": 259135,
+        "bytes": 223742,
         "source": "page screenshot",
         "note": "After a one-finger touch drag of (-140, +0) CSS px on the stage"
       },
@@ -3100,7 +3140,7 @@
           1170,
           2532
         ],
-        "bytes": 140042,
+        "bytes": 201065,
         "source": "page screenshot",
         "note": "Pad held with one finger while a second finger drags the opposite way"
       },
@@ -3110,7 +3150,7 @@
           1170,
           2532
         ],
-        "bytes": 203545,
+        "bytes": 202855,
         "source": "page screenshot",
         "note": "Compare dialog opened by tapping Compare"
       },
@@ -3120,7 +3160,7 @@
           1170,
           2532
         ],
-        "bytes": 284254,
+        "bytes": 284335,
         "source": "page screenshot",
         "note": "Original inspector opened by tapping the original thumbnail"
       },
@@ -3130,7 +3170,7 @@
           1170,
           2532
         ],
-        "bytes": 280638,
+        "bytes": 273068,
         "source": "page screenshot",
         "note": "After tapping Reset"
       }
@@ -3201,21 +3241,21 @@
     "touch_frames": {
       "label": "desktop Chrome touch emulation (CDP touch events), not a real device",
       "method": "passive touch listeners + requestAnimationFrame; only intervals with a contact down at both ends",
-      "frames_total": 755,
-      "sample_count": 423,
-      "active_seconds": 11.92,
-      "mean_fps": 35.5,
-      "mean_ms": 28.17,
-      "p50_ms": 33.3,
-      "p95_ms": 33.5
+      "frames_total": 439,
+      "sample_count": 206,
+      "active_seconds": 3.43,
+      "mean_fps": 60.0,
+      "mean_ms": 16.67,
+      "p50_ms": 16.7,
+      "p95_ms": 16.7
     },
     "two_touch_proof": {
       "method": "passive touch + pointer listeners in the page; every animation frame stamped with the number of live contacts",
       "max_contacts_whole_run": 2,
       "pointerdowns_whole_run": 9,
       "window": "together",
-      "frames_in_window": 160,
-      "frames_with_two_contacts": 151,
+      "frames_in_window": 66,
+      "frames_with_two_contacts": 64,
       "max_contacts_in_window": 2,
       "distinct_pointer_ids": [
         4,
@@ -3231,17 +3271,18 @@
       "genuine_two_touch": true
     },
     "difference_from_initial": {
-      "joystick": 26.16,
-      "drag": 31.32,
-      "together": 25.24,
+      "joystick": 28.91,
+      "drag": 23.72,
+      "together": 30.31,
       "reset": 0.16
     },
     "difference_note": "Mean absolute grey difference (0-255) against the initial screenshot; raw numbers, not a pass/fail threshold.",
     "video": {
       "file": "mobile.mp4",
-      "start_s": 7.67,
-      "duration_s": 21.43,
-      "bytes": 785381,
+      "start_s": 4.31,
+      "duration_s": 7.53,
+      "encoded_s": 7.56,
+      "bytes": 396544,
       "codec": "h264 (libx264 crf 27), no audio",
       "source": "Playwright screencast recording (about 25 fps); use capture.json for frame timings",
       "frame_check": {
@@ -3258,20 +3299,20 @@
         "rejected": false,
         "status": "ok",
         "times_s": [
-          1.72,
-          4.72,
-          7.72,
-          10.72,
-          13.72,
-          16.72,
-          19.72
+          0.6,
+          1.66,
+          2.72,
+          3.78,
+          4.84,
+          5.9,
+          6.96
         ]
       }
     }
   },
   "mobile_readings": {
     "label": "phone emulation on the diagnostic page; camera read after each real touch gesture",
-    "url": "http://127.0.0.1:63026/?world=card-players&review=1&joystick=1",
+    "url": "http://127.0.0.1:60540/?world=card-players&review=1&joystick=1",
     "stage_box_css": {
       "x": 0,
       "y": 0,
@@ -3295,8 +3336,8 @@
       "max_contacts_whole_run": 2,
       "pointerdowns_whole_run": 4,
       "window": "together",
-      "frames_in_window": 153,
-      "frames_with_two_contacts": 147,
+      "frames_in_window": 66,
+      "frames_with_two_contacts": 64,
       "max_contacts_in_window": 2,
       "distinct_pointer_ids": [
         4,
@@ -3329,9 +3370,9 @@
       },
       "joystick": {
         "position": [
-          -0.5865,
+          -0.4104,
           1.58,
-          -2.0108
+          -1.4072
         ],
         "yaw": 0,
         "pitch": -10.2,
@@ -3345,9 +3386,9 @@
       },
       "drag": {
         "position": [
-          -0.5865,
+          -0.4104,
           1.58,
-          -2.0108
+          -1.4072
         ],
         "yaw": -50.4,
         "pitch": -10.2,
@@ -3361,9 +3402,9 @@
       },
       "together": {
         "position": [
-          -2.1319,
+          -1.088,
           1.58,
-          -4.0555
+          -2.8478
         ],
         "yaw": -0.0,
         "pitch": -10.2,
@@ -3377,14 +3418,14 @@
       }
     },
     "effects": {
-      "joystick_moved_m": 2.095,
+      "joystick_moved_m": 1.466,
       "drag_turned_deg": 50.4,
-      "together_moved_m": 2.563,
+      "together_moved_m": 1.592,
       "together_turned_deg": 50.4
     },
     "status": "done"
   },
-  "finished": "2026-12-11T08:40:50+00:00",
+  "finished": "2026-12-12T00:03:48+00:00",
   "status": "complete",
   "browser_errors": [],
   "failures": [],
@@ -3415,5 +3456,5 @@
     "to-the-cards-view.jpg",
     "walks.mp4"
   ],
-  "total_output_bytes": 7666469
+  "total_output_bytes": 5388672
 }

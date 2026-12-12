@@ -1,7 +1,7 @@
 {
   "tool": "tools/capture/capture.py",
   "warning": "Raw capture record. Nothing here is a visual judgment; inspect every image and video.",
-  "started": "2026-12-11T08:16:36+00:00",
+  "started": "2026-12-12T00:00:18+00:00",
   "world": "socrates",
   "sky_mode": "interior",
   "plan_file": "tools/capture/socrates.json",
@@ -28,20 +28,20 @@
     "aspect_error_vs_painting": 3e-05
   },
   "served": {
-    "dist": "dist",
-    "url": "http://127.0.0.1:59932/",
+    "dist": "/private/tmp/painting-worlds-figures/accepted-dist",
+    "url": "http://127.0.0.1:59468/",
     "mode": "local-dist",
-    "index_sha256": "3684fac9e04bec8bf28fdfb39875f1ecf027da533cfc7901ee333b5669b2cec5",
+    "index_sha256": "243e870b58386e1bdffbf97c0c24f756fa8a8e7a4cc984f8ce889ad2fb362cbd",
     "note": "Local uncompressed static server (no gzip/brotli); GitHub Pages compresses text."
   },
   "urls": {
-    "public": "http://127.0.0.1:59932/?world=socrates",
-    "diagnostic": "http://127.0.0.1:59932/?world=socrates&review=1"
+    "public": "http://127.0.0.1:59468/?world=socrates",
+    "diagnostic": "http://127.0.0.1:59468/?world=socrates&review=1"
   },
   "git": {
-    "head": "d2a081c9f54e46fc5a06ce80ce24b24c66478e71",
+    "head": "1058c0d99d545bf631dd0d771434db2ef239a350",
     "dirty_paths": 0,
-    "describe": "d2a081c"
+    "describe": "1058c0d"
   },
   "environment": {
     "browser": "chrome",
@@ -64,200 +64,288 @@
   },
   "cold_load": {
     "context": "fresh browser context (empty cache), desktop diagnostic page at the painting aspect",
-    "ready_seconds_wall": 3.32,
-    "viewer_load_ms": 2594,
+    "ready_seconds_wall": 2.43,
+    "viewer_load_ms": 2241,
     "resource_timing_same_origin": {
-      "count": 22,
-      "transfer_bytes": 1772114,
+      "count": 33,
+      "transfer_bytes": 3006501,
       "navigation": {
-        "transferSize": 8511,
-        "encodedBodySize": 8211,
-        "domContentLoadedMs": 227,
-        "loadMs": 468
+        "transferSize": 15800,
+        "encodedBodySize": 15500,
+        "domContentLoadedMs": 69,
+        "loadMs": 111
       },
       "resources": [
         {
-          "name": "http://127.0.0.1:59932/fonts/baskervville-latin-400.woff2",
+          "name": "http://127.0.0.1:59468/fonts/baskervville-latin-400.woff2",
           "type": "link",
           "transferSize": 19052,
           "encodedBodySize": 18752,
           "decodedBodySize": 18752,
-          "durationMs": 35
+          "durationMs": 10
         },
         {
-          "name": "http://127.0.0.1:59932/assets/index-YzDfVC29.css",
+          "name": "http://127.0.0.1:59468/assets/index-CF-MxAAx.css",
           "type": "link",
-          "transferSize": 19691,
-          "encodedBodySize": 19391,
-          "decodedBodySize": 19391,
-          "durationMs": 33
+          "transferSize": 30143,
+          "encodedBodySize": 29843,
+          "decodedBodySize": 29843,
+          "durationMs": 8
         },
         {
-          "name": "http://127.0.0.1:59932/assets/index-MNrYEEBj.js",
+          "name": "http://127.0.0.1:59468/assets/index-DAxt17aj.js",
           "type": "script",
-          "transferSize": 56062,
-          "encodedBodySize": 55762,
-          "decodedBodySize": 55762,
-          "durationMs": 66
+          "transferSize": 69546,
+          "encodedBodySize": 69246,
+          "decodedBodySize": 69246,
+          "durationMs": 13
         },
         {
-          "name": "http://127.0.0.1:59932/fonts/instrument-sans-latin-600.woff2",
-          "type": "css",
-          "transferSize": 18088,
-          "encodedBodySize": 17788,
-          "decodedBodySize": 17788,
-          "durationMs": 212
-        },
-        {
-          "name": "http://127.0.0.1:59932/fonts/instrument-sans-latin-400.woff2",
+          "name": "http://127.0.0.1:59468/fonts/instrument-sans-latin-400.woff2",
           "type": "css",
           "transferSize": 17552,
           "encodedBodySize": 17252,
           "decodedBodySize": 17252,
-          "durationMs": 210
+          "durationMs": 12
         },
         {
-          "name": "http://127.0.0.1:59932/fonts/baskervville-italic-latin-400.woff2",
+          "name": "http://127.0.0.1:59468/fonts/baskervville-italic-latin-400.woff2",
           "type": "css",
           "transferSize": 20188,
           "encodedBodySize": 19888,
           "decodedBodySize": 19888,
-          "durationMs": 269
+          "durationMs": 13
         },
         {
-          "name": "http://127.0.0.1:59932/assets/viewer-BBdTuRhw.js",
+          "name": "http://127.0.0.1:59468/fonts/instrument-sans-latin-600.woff2",
+          "type": "css",
+          "transferSize": 18088,
+          "encodedBodySize": 17788,
+          "decodedBodySize": 17788,
+          "durationMs": 16
+        },
+        {
+          "name": "http://127.0.0.1:59468/fonts/instrument-sans-latin-500.woff2",
+          "type": "css",
+          "transferSize": 17972,
+          "encodedBodySize": 17672,
+          "decodedBodySize": 17672,
+          "durationMs": 16
+        },
+        {
+          "name": "http://127.0.0.1:59468/assets/viewer-DEGCwGoj.js",
           "type": "script",
-          "transferSize": 373155,
-          "encodedBodySize": 372855,
-          "decodedBodySize": 372855,
-          "durationMs": 198
+          "transferSize": 373410,
+          "encodedBodySize": 373110,
+          "decodedBodySize": 373110,
+          "durationMs": 5
         },
         {
-          "name": "http://127.0.0.1:59932/assets/three.core-XGGSrQM6.js",
+          "name": "http://127.0.0.1:59468/assets/three.core-iJ5s3d8z.js",
           "type": "script",
-          "transferSize": 248712,
-          "encodedBodySize": 248412,
-          "decodedBodySize": 248412,
-          "durationMs": 174
+          "transferSize": 248721,
+          "encodedBodySize": 248421,
+          "decodedBodySize": 248421,
+          "durationMs": 9
         },
         {
-          "name": "http://127.0.0.1:59932/art/paris/thumb.webp",
+          "name": "http://127.0.0.1:59468/art/paris/thumb.webp",
           "type": "img",
           "transferSize": 58860,
           "encodedBodySize": 58560,
           "decodedBodySize": 58560,
-          "durationMs": 165
+          "durationMs": 12
         },
         {
-          "name": "http://127.0.0.1:59932/art/bedroom/thumb.webp",
+          "name": "http://127.0.0.1:59468/art/bedroom/thumb.webp",
           "type": "img",
           "transferSize": 97490,
           "encodedBodySize": 97190,
           "decodedBodySize": 97190,
-          "durationMs": 197
+          "durationMs": 13
         },
         {
-          "name": "http://127.0.0.1:59932/art/vermeer/thumb.webp",
+          "name": "http://127.0.0.1:59468/art/vermeer/thumb.webp",
           "type": "img",
           "transferSize": 61006,
           "encodedBodySize": 60706,
           "decodedBodySize": 60706,
-          "durationMs": 209
+          "durationMs": 16
         },
         {
-          "name": "http://127.0.0.1:59932/art/socrates/original.jpg",
+          "name": "http://127.0.0.1:59468/art/socrates/original.jpg",
           "type": "img",
           "transferSize": 401950,
           "encodedBodySize": 401650,
           "decodedBodySize": 401650,
-          "durationMs": 225
+          "durationMs": 19
         },
         {
-          "name": "http://127.0.0.1:59932/art/socrates/thumb.webp",
+          "name": "http://127.0.0.1:59468/art/socrates/thumb.webp",
           "type": "img",
           "transferSize": 24128,
           "encodedBodySize": 23828,
           "decodedBodySize": 23828,
-          "durationMs": 221
+          "durationMs": 31
         },
         {
-          "name": "http://127.0.0.1:59932/assets/review-CEorfTRw.js",
+          "name": "http://127.0.0.1:59468/assets/review-CEorfTRw.js",
           "type": "script",
           "transferSize": 813,
           "encodedBodySize": 513,
           "decodedBodySize": 513,
-          "durationMs": 205
+          "durationMs": 17
         },
         {
-          "name": "http://127.0.0.1:59932/assets/socrates-CA2x7Jir.js",
+          "name": "http://127.0.0.1:59468/assets/socrates-CK8VRUOT.js",
           "type": "script",
-          "transferSize": 41587,
-          "encodedBodySize": 41287,
-          "decodedBodySize": 41287,
-          "durationMs": 32
+          "transferSize": 106577,
+          "encodedBodySize": 106277,
+          "decodedBodySize": 106277,
+          "durationMs": 2
         },
         {
-          "name": "http://127.0.0.1:59932/assets/atelier-BHXr27Ex.js",
+          "name": "http://127.0.0.1:59468/assets/atelier-iflZsllS.js",
           "type": "script",
-          "transferSize": 93154,
-          "encodedBodySize": 92854,
-          "decodedBodySize": 92854,
-          "durationMs": 45
+          "transferSize": 93159,
+          "encodedBodySize": 92859,
+          "decodedBodySize": 92859,
+          "durationMs": 4
         },
         {
-          "name": "http://127.0.0.1:59932/favicon.svg",
+          "name": "http://127.0.0.1:59468/assets/portrait-D8fZnRda.js",
+          "type": "script",
+          "transferSize": 10160,
+          "encodedBodySize": 9860,
+          "decodedBodySize": 9860,
+          "durationMs": 6
+        },
+        {
+          "name": "http://127.0.0.1:59468/favicon.svg",
           "type": "other",
           "transferSize": 649,
           "encodedBodySize": 349,
           "decodedBodySize": 349,
-          "durationMs": 46
+          "durationMs": 2
         },
         {
-          "name": "http://127.0.0.1:59932/art/socrates/left.webp",
-          "type": "img",
-          "transferSize": 18802,
-          "encodedBodySize": 18502,
-          "decodedBodySize": 18502,
-          "durationMs": 51
-        },
-        {
-          "name": "http://127.0.0.1:59932/art/socrates/surround.webp",
+          "name": "http://127.0.0.1:59468/art/socrates/surround.webp",
           "type": "img",
           "transferSize": 132306,
           "encodedBodySize": 132006,
           "decodedBodySize": 132006,
-          "durationMs": 59
+          "durationMs": 2
         },
         {
-          "name": "http://127.0.0.1:59932/art/socrates/right.webp",
+          "name": "http://127.0.0.1:59468/art/socrates/left.webp",
+          "type": "img",
+          "transferSize": 18802,
+          "encodedBodySize": 18502,
+          "decodedBodySize": 18502,
+          "durationMs": 6
+        },
+        {
+          "name": "http://127.0.0.1:59468/art/socrates/right.webp",
           "type": "img",
           "transferSize": 24914,
           "encodedBodySize": 24614,
           "decodedBodySize": 24614,
-          "durationMs": 63
+          "durationMs": 3
         },
         {
-          "name": "http://127.0.0.1:59932/art/socrates/back.webp",
+          "name": "http://127.0.0.1:59468/art/socrates/back.webp",
           "type": "img",
           "transferSize": 35444,
           "encodedBodySize": 35144,
           "decodedBodySize": 35144,
-          "durationMs": 75
+          "durationMs": 5
+        },
+        {
+          "name": "http://127.0.0.1:59468/art/socrates/figure-body.json",
+          "type": "fetch",
+          "transferSize": 9205,
+          "encodedBodySize": 8905,
+          "decodedBodySize": 8905,
+          "durationMs": 1
+        },
+        {
+          "name": "http://127.0.0.1:59468/art/socrates/figure-body.bin",
+          "type": "fetch",
+          "transferSize": 348156,
+          "encodedBodySize": 347856,
+          "decodedBodySize": 347856,
+          "durationMs": 4
+        },
+        {
+          "name": "http://127.0.0.1:59468/art/portrait/heads.json",
+          "type": "fetch",
+          "transferSize": 21384,
+          "encodedBodySize": 21084,
+          "decodedBodySize": 21084,
+          "durationMs": 2
+        },
+        {
+          "name": "http://127.0.0.1:59468/art/portrait/heads.bin",
+          "type": "fetch",
+          "transferSize": 250160,
+          "encodedBodySize": 249860,
+          "decodedBodySize": 249860,
+          "durationMs": 3
+        },
+        {
+          "name": "http://127.0.0.1:59468/art/socrates/figure-cloth.webp",
+          "type": "img",
+          "transferSize": 186300,
+          "encodedBodySize": 186000,
+          "decodedBodySize": 186000,
+          "durationMs": 4
+        },
+        {
+          "name": "http://127.0.0.1:59468/art/portrait/socrates.webp",
+          "type": "fetch",
+          "transferSize": 77490,
+          "encodedBodySize": 77190,
+          "decodedBodySize": 77190,
+          "durationMs": 1
+        },
+        {
+          "name": "http://127.0.0.1:59468/art/portrait/youth.webp",
+          "type": "fetch",
+          "transferSize": 70328,
+          "encodedBodySize": 70028,
+          "decodedBodySize": 70028,
+          "durationMs": 2
+        },
+        {
+          "name": "http://127.0.0.1:59468/art/portrait/crito.webp",
+          "type": "fetch",
+          "transferSize": 74214,
+          "encodedBodySize": 73914,
+          "decodedBodySize": 73914,
+          "durationMs": 3
+        },
+        {
+          "name": "http://127.0.0.1:59468/art/portrait/plato.webp",
+          "type": "fetch",
+          "transferSize": 72534,
+          "encodedBodySize": 72234,
+          "decodedBodySize": 72234,
+          "durationMs": 3
         }
       ]
     },
     "cross_origin_requests": [],
-    "server_bytes_total": 1765514,
+    "server_bytes_total": 2996601,
     "server_requests": [
       {
         "path": "/?world=socrates&review=1",
         "status": 200,
-        "bytes": 8211
+        "bytes": 15500
       },
       {
-        "path": "/assets/index-YzDfVC29.css",
+        "path": "/assets/index-CF-MxAAx.css",
         "status": 200,
-        "bytes": 19391
+        "bytes": 29843
       },
       {
         "path": "/fonts/baskervville-latin-400.woff2",
@@ -265,9 +353,9 @@
         "bytes": 18752
       },
       {
-        "path": "/assets/index-MNrYEEBj.js",
+        "path": "/assets/index-DAxt17aj.js",
         "status": 200,
-        "bytes": 55762
+        "bytes": 69246
       },
       {
         "path": "/fonts/instrument-sans-latin-400.woff2",
@@ -275,14 +363,29 @@
         "bytes": 17252
       },
       {
+        "path": "/fonts/baskervville-italic-latin-400.woff2",
+        "status": 200,
+        "bytes": 19888
+      },
+      {
         "path": "/fonts/instrument-sans-latin-600.woff2",
         "status": 200,
         "bytes": 17788
       },
       {
-        "path": "/fonts/baskervville-italic-latin-400.woff2",
+        "path": "/fonts/instrument-sans-latin-500.woff2",
         "status": 200,
-        "bytes": 19888
+        "bytes": 17672
+      },
+      {
+        "path": "/assets/viewer-DEGCwGoj.js",
+        "status": 200,
+        "bytes": 373110
+      },
+      {
+        "path": "/assets/three.core-iJ5s3d8z.js",
+        "status": 200,
+        "bytes": 248421
       },
       {
         "path": "/art/paris/thumb.webp",
@@ -290,24 +393,9 @@
         "bytes": 58560
       },
       {
-        "path": "/assets/three.core-XGGSrQM6.js",
-        "status": 200,
-        "bytes": 248412
-      },
-      {
         "path": "/art/bedroom/thumb.webp",
         "status": 200,
         "bytes": 97190
-      },
-      {
-        "path": "/assets/viewer-BBdTuRhw.js",
-        "status": 200,
-        "bytes": 372855
-      },
-      {
-        "path": "/assets/review-CEorfTRw.js",
-        "status": 200,
-        "bytes": 513
       },
       {
         "path": "/art/vermeer/thumb.webp",
@@ -315,9 +403,9 @@
         "bytes": 60706
       },
       {
-        "path": "/art/socrates/thumb.webp",
+        "path": "/assets/review-CEorfTRw.js",
         "status": 200,
-        "bytes": 23828
+        "bytes": 513
       },
       {
         "path": "/art/socrates/original.jpg",
@@ -325,24 +413,29 @@
         "bytes": 401650
       },
       {
-        "path": "/assets/socrates-CA2x7Jir.js",
+        "path": "/art/socrates/thumb.webp",
         "status": 200,
-        "bytes": 41287
+        "bytes": 23828
       },
       {
-        "path": "/assets/atelier-BHXr27Ex.js",
+        "path": "/assets/socrates-CK8VRUOT.js",
         "status": 200,
-        "bytes": 92854
+        "bytes": 106277
+      },
+      {
+        "path": "/assets/atelier-iflZsllS.js",
+        "status": 200,
+        "bytes": 92859
+      },
+      {
+        "path": "/assets/portrait-D8fZnRda.js",
+        "status": 200,
+        "bytes": 9860
       },
       {
         "path": "/favicon.svg",
         "status": 200,
         "bytes": 349
-      },
-      {
-        "path": "/art/socrates/left.webp",
-        "status": 200,
-        "bytes": 18502
       },
       {
         "path": "/art/socrates/surround.webp",
@@ -358,6 +451,56 @@
         "path": "/art/socrates/back.webp",
         "status": 200,
         "bytes": 35144
+      },
+      {
+        "path": "/art/socrates/left.webp",
+        "status": 200,
+        "bytes": 18502
+      },
+      {
+        "path": "/art/socrates/figure-body.json",
+        "status": 200,
+        "bytes": 8905
+      },
+      {
+        "path": "/art/portrait/heads.bin",
+        "status": 200,
+        "bytes": 249860
+      },
+      {
+        "path": "/art/portrait/heads.json",
+        "status": 200,
+        "bytes": 21084
+      },
+      {
+        "path": "/art/socrates/figure-cloth.webp",
+        "status": 200,
+        "bytes": 186000
+      },
+      {
+        "path": "/art/socrates/figure-body.bin",
+        "status": 200,
+        "bytes": 347856
+      },
+      {
+        "path": "/art/portrait/socrates.webp",
+        "status": 200,
+        "bytes": 77190
+      },
+      {
+        "path": "/art/portrait/youth.webp",
+        "status": 200,
+        "bytes": 70028
+      },
+      {
+        "path": "/art/portrait/plato.webp",
+        "status": 200,
+        "bytes": 72234
+      },
+      {
+        "path": "/art/portrait/crito.webp",
+        "status": 200,
+        "bytes": 73914
       }
     ]
   },
@@ -557,17 +700,17 @@
       {
         "name": "finger",
         "world": [
-          0.9729,
-          1.9222,
-          -5.95
+          1.0041,
+          1.9807,
+          -6.0491
         ],
         "uv": [
-          0.6905,
-          0.3104
+          0.6934,
+          0.2952
         ],
         "frameUv": [
-          0.6905,
-          0.3104
+          0.6935,
+          0.2952
         ],
         "inFront": true,
         "onCanvas": true
@@ -575,17 +718,17 @@
       {
         "name": "cup",
         "world": [
-          0.1296,
-          1.4613,
-          -5.88
+          0.1301,
+          1.4489,
+          -5.9002
         ],
         "uv": [
           0.5256,
-          0.4463
+          0.4499
         ],
         "frameUv": [
           0.5256,
-          0.4463
+          0.4499
         ],
         "inFront": true,
         "onCanvas": true
@@ -593,9 +736,9 @@
       {
         "name": "plato",
         "world": [
-          -1.2017,
-          1.299,
-          -6.16
+          -1.2201,
+          1.2952,
+          -6.254
         ],
         "uv": [
           0.2738,
@@ -611,9 +754,9 @@
       {
         "name": "bed",
         "world": [
-          0.5869,
-          0.8248,
-          -5.81
+          0.5951,
+          0.8146,
+          -5.8917
         ],
         "uv": [
           0.6167,
@@ -629,16 +772,16 @@
       {
         "name": "arch",
         "world": [
-          -1.7476,
-          2.9707,
-          -10.4
+          -1.1074,
+          2.6627,
+          -8.1452
         ],
         "uv": [
-          0.3036,
+          0.3411,
           0.1798
         ],
         "frameUv": [
-          0.3036,
+          0.3411,
           0.1798
         ],
         "inFront": true,
@@ -646,25 +789,25 @@
       }
     ],
     "renderer": {
-      "drawCalls": 892,
-      "trianglesDrawn": 264978,
-      "geometries": 90,
-      "textures": 11,
-      "programs": 17
+      "drawCalls": 268,
+      "trianglesDrawn": 917184,
+      "geometries": 126,
+      "textures": 16,
+      "programs": 20
     },
     "scene": {
-      "objects": 544,
-      "meshes": 496,
+      "objects": 242,
+      "meshes": 191,
       "instancedMeshes": 1,
-      "triangles": 147340,
-      "materials": 104,
-      "textures": 7,
+      "triangles": 483435,
+      "materials": 109,
+      "textures": 11,
       "lights": {
         "HemisphereLight": 1,
         "DirectionalLight": 1
       },
       "shadowCastingLights": 1,
-      "shadowCastingMeshes": 440,
+      "shadowCastingMeshes": 124,
       "fog": null,
       "background": "#3a332a",
       "bounds": {
@@ -681,8 +824,8 @@
       }
     },
     "frames": {
-      "frames": 54,
-      "sampleSize": 53,
+      "frames": 50,
+      "sampleSize": 49,
       "fps": 60,
       "intervalMs": {
         "mean": 16.67,
@@ -691,14 +834,14 @@
         "max": 16.8
       },
       "renderCpuMs": {
-        "mean": 3.73,
-        "p50": 3.4,
-        "p95": 4.6,
-        "max": 14.8
+        "mean": 1.15,
+        "p50": 0.9,
+        "p95": 1.8,
+        "max": 8
       },
       "longFrames": 0
     },
-    "loadMs": 2594
+    "loadMs": 2241
   },
   "directions": {
     "front": {
@@ -707,7 +850,7 @@
         1100,
         732
       ],
-      "bytes": 101565,
+      "bytes": 98688,
       "source": "webgl canvas",
       "overlays_in_image": false,
       "aspect_error_vs_painting": 3e-05,
@@ -736,11 +879,11 @@
         732
       ],
       "renderer": {
-        "drawCalls": 892,
-        "trianglesDrawn": 264978,
-        "geometries": 90,
-        "textures": 11,
-        "programs": 17
+        "drawCalls": 268,
+        "trianglesDrawn": 917184,
+        "geometries": 126,
+        "textures": 16,
+        "programs": 20
       },
       "reading": {
         "status": "ready",
@@ -789,17 +932,17 @@
           {
             "name": "finger",
             "world": [
-              0.9729,
-              1.9222,
-              -5.95
+              1.0041,
+              1.9807,
+              -6.0491
             ],
             "uv": [
-              0.6905,
-              0.3104
+              0.6934,
+              0.2952
             ],
             "frameUv": [
-              0.6905,
-              0.3104
+              0.6935,
+              0.2952
             ],
             "inFront": true,
             "onCanvas": true
@@ -807,17 +950,17 @@
           {
             "name": "cup",
             "world": [
-              0.1296,
-              1.4613,
-              -5.88
+              0.1301,
+              1.4489,
+              -5.9002
             ],
             "uv": [
               0.5256,
-              0.4463
+              0.4499
             ],
             "frameUv": [
               0.5256,
-              0.4463
+              0.4499
             ],
             "inFront": true,
             "onCanvas": true
@@ -825,9 +968,9 @@
           {
             "name": "plato",
             "world": [
-              -1.2017,
-              1.299,
-              -6.16
+              -1.2201,
+              1.2952,
+              -6.254
             ],
             "uv": [
               0.2738,
@@ -843,9 +986,9 @@
           {
             "name": "bed",
             "world": [
-              0.5869,
-              0.8248,
-              -5.81
+              0.5951,
+              0.8146,
+              -5.8917
             ],
             "uv": [
               0.6167,
@@ -861,16 +1004,16 @@
           {
             "name": "arch",
             "world": [
-              -1.7476,
-              2.9707,
-              -10.4
+              -1.1074,
+              2.6627,
+              -8.1452
             ],
             "uv": [
-              0.3036,
+              0.3411,
               0.1798
             ],
             "frameUv": [
-              0.3036,
+              0.3411,
               0.1798
             ],
             "inFront": true,
@@ -878,25 +1021,25 @@
           }
         ],
         "renderer": {
-          "drawCalls": 892,
-          "trianglesDrawn": 264978,
-          "geometries": 90,
-          "textures": 11,
-          "programs": 17
+          "drawCalls": 268,
+          "trianglesDrawn": 917184,
+          "geometries": 126,
+          "textures": 16,
+          "programs": 20
         },
         "scene": {
-          "objects": 544,
-          "meshes": 496,
+          "objects": 242,
+          "meshes": 191,
           "instancedMeshes": 1,
-          "triangles": 147340,
-          "materials": 104,
-          "textures": 7,
+          "triangles": 483435,
+          "materials": 109,
+          "textures": 11,
           "lights": {
             "HemisphereLight": 1,
             "DirectionalLight": 1
           },
           "shadowCastingLights": 1,
-          "shadowCastingMeshes": 440,
+          "shadowCastingMeshes": 124,
           "fog": null,
           "background": "#3a332a",
           "bounds": {
@@ -913,8 +1056,8 @@
           }
         },
         "frames": {
-          "frames": 75,
-          "sampleSize": 74,
+          "frames": 68,
+          "sampleSize": 67,
           "fps": 60,
           "intervalMs": {
             "mean": 16.67,
@@ -923,14 +1066,14 @@
             "max": 16.8
           },
           "renderCpuMs": {
-            "mean": 3.61,
-            "p50": 3.3,
-            "p95": 4.5,
-            "max": 14.8
+            "mean": 1.1,
+            "p50": 0.9,
+            "p95": 1.7,
+            "max": 8
           },
           "longFrames": 0
         },
-        "loadMs": 2594
+        "loadMs": 2241
       }
     },
     "left": {
@@ -968,11 +1111,11 @@
         732
       ],
       "renderer": {
-        "drawCalls": 457,
-        "trianglesDrawn": 145659,
-        "geometries": 93,
-        "textures": 11,
-        "programs": 17
+        "drawCalls": 141,
+        "trianglesDrawn": 469208,
+        "geometries": 129,
+        "textures": 16,
+        "programs": 20
       },
       "reading": {
         "status": "ready",
@@ -1021,17 +1164,17 @@
           {
             "name": "finger",
             "world": [
-              0.9729,
-              1.9222,
-              -5.95
+              1.0041,
+              1.9807,
+              -6.0491
             ],
             "uv": [
-              -6.4817,
-              1.077
+              -6.3627,
+              1.1551
             ],
             "frameUv": [
-              -6.4819,
-              1.077
+              -6.3629,
+              1.1551
             ],
             "inFront": false,
             "onCanvas": false
@@ -1039,17 +1182,17 @@
           {
             "name": "cup",
             "world": [
-              0.1296,
-              1.4613,
-              -5.88
+              0.1301,
+              1.4489,
+              -5.9002
             ],
             "uv": [
-              -53.8879,
-              -0.8138
+              -54.1233,
+              -0.9877
             ],
             "frameUv": [
-              -53.8897,
-              -0.8138
+              -54.1251,
+              -0.9877
             ],
             "inFront": false,
             "onCanvas": false
@@ -1057,9 +1200,9 @@
           {
             "name": "plato",
             "world": [
-              -1.2017,
-              1.299,
-              -6.16
+              -1.2201,
+              1.2952,
+              -6.254
             ],
             "uv": [
               6.3977,
@@ -1075,9 +1218,9 @@
           {
             "name": "bed",
             "world": [
-              0.5869,
-              0.8248,
-              -5.81
+              0.5951,
+              0.8146,
+              -5.8917
             ],
             "uv": [
               -11.6908,
@@ -1093,42 +1236,42 @@
           {
             "name": "arch",
             "world": [
-              -1.7476,
-              2.9707,
-              -10.4
+              -1.1074,
+              2.6627,
+              -8.1452
             ],
             "uv": [
-              7.6803,
-              -1.0556
+              9.4565,
+              -1.4206
             ],
             "frameUv": [
-              7.6806,
-              -1.0556
+              9.4568,
+              -1.4206
             ],
             "inFront": true,
             "onCanvas": false
           }
         ],
         "renderer": {
-          "drawCalls": 457,
-          "trianglesDrawn": 145659,
-          "geometries": 93,
-          "textures": 11,
-          "programs": 17
+          "drawCalls": 141,
+          "trianglesDrawn": 469208,
+          "geometries": 129,
+          "textures": 16,
+          "programs": 20
         },
         "scene": {
-          "objects": 544,
-          "meshes": 496,
+          "objects": 242,
+          "meshes": 191,
           "instancedMeshes": 1,
-          "triangles": 147340,
-          "materials": 104,
-          "textures": 7,
+          "triangles": 483435,
+          "materials": 109,
+          "textures": 11,
           "lights": {
             "HemisphereLight": 1,
             "DirectionalLight": 1
           },
           "shadowCastingLights": 1,
-          "shadowCastingMeshes": 440,
+          "shadowCastingMeshes": 124,
           "fog": null,
           "background": "#3a332a",
           "bounds": {
@@ -1145,24 +1288,24 @@
           }
         },
         "frames": {
-          "frames": 104,
-          "sampleSize": 103,
-          "fps": 58.9,
+          "frames": 93,
+          "sampleSize": 92,
+          "fps": 60,
           "intervalMs": {
-            "mean": 16.99,
+            "mean": 16.67,
             "p50": 16.7,
-            "p95": 16.7,
-            "max": 50
+            "p95": 16.8,
+            "max": 16.8
           },
           "renderCpuMs": {
-            "mean": 3.2,
-            "p50": 3.2,
-            "p95": 4.4,
-            "max": 14.8
+            "mean": 1.04,
+            "p50": 0.9,
+            "p95": 1.7,
+            "max": 8
           },
           "longFrames": 0
         },
-        "loadMs": 2594
+        "loadMs": 2241
       }
     },
     "right": {
@@ -1200,11 +1343,11 @@
         732
       ],
       "renderer": {
-        "drawCalls": 460,
-        "trianglesDrawn": 145719,
-        "geometries": 97,
-        "textures": 11,
-        "programs": 17
+        "drawCalls": 144,
+        "trianglesDrawn": 469268,
+        "geometries": 133,
+        "textures": 16,
+        "programs": 20
       },
       "reading": {
         "status": "ready",
@@ -1253,17 +1396,17 @@
           {
             "name": "finger",
             "world": [
-              0.9729,
-              1.9222,
-              -5.95
+              1.0041,
+              1.9807,
+              -6.0491
             ],
             "uv": [
-              -6.7312,
-              -0.2605
+              -6.6383,
+              -0.3446
             ],
             "frameUv": [
-              -6.7314,
-              -0.2605
+              -6.6385,
+              -0.3446
             ],
             "inFront": true,
             "onCanvas": false
@@ -1271,17 +1414,17 @@
           {
             "name": "cup",
             "world": [
-              0.1296,
-              1.4613,
-              -5.88
+              0.1301,
+              1.4489,
+              -5.9002
             ],
             "uv": [
-              -50.5783,
-              1.5787
+              -50.3633,
+              1.7308
             ],
             "frameUv": [
-              -50.58,
-              1.5787
+              -50.3649,
+              1.7308
             ],
             "inFront": true,
             "onCanvas": false
@@ -1289,9 +1432,9 @@
           {
             "name": "plato",
             "world": [
-              -1.2017,
-              1.299,
-              -6.16
+              -1.2201,
+              1.2952,
+              -6.254
             ],
             "uv": [
               6.5119,
@@ -1307,9 +1450,9 @@
           {
             "name": "bed",
             "world": [
-              0.5869,
-              0.8248,
-              -5.81
+              0.5951,
+              0.8146,
+              -5.8917
             ],
             "uv": [
               -10.3826,
@@ -1325,42 +1468,42 @@
           {
             "name": "arch",
             "world": [
-              -1.7476,
-              2.9707,
-              -10.4
+              -1.1074,
+              2.6627,
+              -8.1452
             ],
             "uv": [
-              7.1639,
-              1.7895
+              8.667,
+              2.0984
             ],
             "frameUv": [
-              7.1642,
-              1.7895
+              8.6673,
+              2.0984
             ],
             "inFront": false,
             "onCanvas": false
           }
         ],
         "renderer": {
-          "drawCalls": 460,
-          "trianglesDrawn": 145719,
-          "geometries": 97,
-          "textures": 11,
-          "programs": 17
+          "drawCalls": 144,
+          "trianglesDrawn": 469268,
+          "geometries": 133,
+          "textures": 16,
+          "programs": 20
         },
         "scene": {
-          "objects": 544,
-          "meshes": 496,
+          "objects": 242,
+          "meshes": 191,
           "instancedMeshes": 1,
-          "triangles": 147340,
-          "materials": 104,
-          "textures": 7,
+          "triangles": 483435,
+          "materials": 109,
+          "textures": 11,
           "lights": {
             "HemisphereLight": 1,
             "DirectionalLight": 1
           },
           "shadowCastingLights": 1,
-          "shadowCastingMeshes": 440,
+          "shadowCastingMeshes": 124,
           "fog": null,
           "background": "#3a332a",
           "bounds": {
@@ -1377,24 +1520,24 @@
           }
         },
         "frames": {
-          "frames": 140,
-          "sampleSize": 139,
-          "fps": 59.1,
+          "frames": 115,
+          "sampleSize": 114,
+          "fps": 60,
           "intervalMs": {
-            "mean": 16.91,
+            "mean": 16.67,
             "p50": 16.7,
             "p95": 16.8,
-            "max": 50
+            "max": 16.8
           },
           "renderCpuMs": {
-            "mean": 2.81,
-            "p50": 3,
-            "p95": 4.3,
-            "max": 14.8
+            "mean": 0.97,
+            "p50": 0.9,
+            "p95": 1.6,
+            "max": 8
           },
           "longFrames": 0
         },
-        "loadMs": 2594
+        "loadMs": 2241
       }
     },
     "back": {
@@ -1432,11 +1575,11 @@
         732
       ],
       "renderer": {
-        "drawCalls": 473,
-        "trianglesDrawn": 148091,
-        "geometries": 104,
-        "textures": 12,
-        "programs": 17
+        "drawCalls": 157,
+        "trianglesDrawn": 471640,
+        "geometries": 140,
+        "textures": 17,
+        "programs": 20
       },
       "reading": {
         "status": "ready",
@@ -1485,17 +1628,17 @@
           {
             "name": "finger",
             "world": [
-              0.9729,
-              1.9222,
-              -5.95
+              1.0041,
+              1.9807,
+              -6.0491
             ],
             "uv": [
-              0.6894,
-              0.529
+              0.6922,
+              0.544
             ],
             "frameUv": [
-              0.6894,
-              0.529
+              0.6922,
+              0.544
             ],
             "inFront": false,
             "onCanvas": false
@@ -1503,17 +1646,17 @@
           {
             "name": "cup",
             "world": [
-              0.1296,
-              1.4613,
-              -5.88
+              0.1301,
+              1.4489,
+              -5.9002
             ],
             "uv": [
               0.5256,
-              0.3936
+              0.39
             ],
             "frameUv": [
               0.5256,
-              0.3936
+              0.39
             ],
             "inFront": false,
             "onCanvas": false
@@ -1521,9 +1664,9 @@
           {
             "name": "plato",
             "world": [
-              -1.2017,
-              1.299,
-              -6.16
+              -1.2201,
+              1.2952,
+              -6.254
             ],
             "uv": [
               0.273,
@@ -1539,9 +1682,9 @@
           {
             "name": "bed",
             "world": [
-              0.5869,
-              0.8248,
-              -5.81
+              0.5951,
+              0.8146,
+              -5.8917
             ],
             "uv": [
               0.618,
@@ -1557,16 +1700,16 @@
           {
             "name": "arch",
             "world": [
-              -1.7476,
-              2.9707,
-              -10.4
+              -1.1074,
+              2.6627,
+              -8.1452
             ],
             "uv": [
-              0.306,
+              0.3431,
               0.6572
             ],
             "frameUv": [
-              0.306,
+              0.3431,
               0.6572
             ],
             "inFront": false,
@@ -1574,25 +1717,25 @@
           }
         ],
         "renderer": {
-          "drawCalls": 473,
-          "trianglesDrawn": 148091,
-          "geometries": 104,
-          "textures": 12,
-          "programs": 17
+          "drawCalls": 157,
+          "trianglesDrawn": 471640,
+          "geometries": 140,
+          "textures": 17,
+          "programs": 20
         },
         "scene": {
-          "objects": 544,
-          "meshes": 496,
+          "objects": 242,
+          "meshes": 191,
           "instancedMeshes": 1,
-          "triangles": 147340,
-          "materials": 104,
-          "textures": 7,
+          "triangles": 483435,
+          "materials": 109,
+          "textures": 11,
           "lights": {
             "HemisphereLight": 1,
             "DirectionalLight": 1
           },
           "shadowCastingLights": 1,
-          "shadowCastingMeshes": 440,
+          "shadowCastingMeshes": 124,
           "fog": null,
           "background": "#3a332a",
           "bounds": {
@@ -1609,24 +1752,24 @@
           }
         },
         "frames": {
-          "frames": 167,
-          "sampleSize": 166,
-          "fps": 59.3,
+          "frames": 136,
+          "sampleSize": 135,
+          "fps": 60,
           "intervalMs": {
-            "mean": 16.87,
+            "mean": 16.67,
             "p50": 16.7,
-            "p95": 16.7,
-            "max": 50
+            "p95": 16.8,
+            "max": 16.8
           },
           "renderCpuMs": {
-            "mean": 2.63,
-            "p50": 2.4,
-            "p95": 4.2,
-            "max": 14.8
+            "mean": 0.93,
+            "p50": 0.8,
+            "p95": 1.6,
+            "max": 8
           },
           "longFrames": 0
         },
-        "loadMs": 2594
+        "loadMs": 2241
       }
     },
     "up": {
@@ -1664,11 +1807,11 @@
         732
       ],
       "renderer": {
-        "drawCalls": 455,
-        "trianglesDrawn": 145508,
-        "geometries": 104,
-        "textures": 12,
-        "programs": 17
+        "drawCalls": 139,
+        "trianglesDrawn": 469057,
+        "geometries": 140,
+        "textures": 17,
+        "programs": 20
       },
       "reading": {
         "status": "ready",
@@ -1717,17 +1860,17 @@
           {
             "name": "finger",
             "world": [
-              0.9729,
-              1.9222,
-              -5.95
+              1.0041,
+              1.9807,
+              -6.0491
             ],
             "uv": [
-              0.8616,
-              3.3366
+              0.8618,
+              3.2826
             ],
             "frameUv": [
-              0.8616,
-              3.3366
+              0.8618,
+              3.2826
             ],
             "inFront": true,
             "onCanvas": false
@@ -1735,17 +1878,17 @@
           {
             "name": "cup",
             "world": [
-              0.1296,
-              1.4613,
-              -5.88
+              0.1301,
+              1.4489,
+              -5.9002
             ],
             "uv": [
-              0.5561,
-              3.9022
+              0.5563,
+              3.9195
             ],
             "frameUv": [
-              0.5561,
-              3.9022
+              0.5563,
+              3.9195
             ],
             "inFront": true,
             "onCanvas": false
@@ -1753,9 +1896,9 @@
           {
             "name": "plato",
             "world": [
-              -1.2017,
-              1.299,
-              -6.16
+              -1.2201,
+              1.2952,
+              -6.254
             ],
             "uv": [
               -0.0222,
@@ -1771,9 +1914,9 @@
           {
             "name": "bed",
             "world": [
-              0.5869,
-              0.8248,
-              -5.81
+              0.5951,
+              0.8146,
+              -5.8917
             ],
             "uv": [
               0.8262,
@@ -1789,16 +1932,16 @@
           {
             "name": "arch",
             "world": [
-              -1.7476,
-              2.9707,
-              -10.4
+              -1.1074,
+              2.6627,
+              -8.1452
             ],
             "uv": [
-              0.1696,
+              0.2326,
               2.9196
             ],
             "frameUv": [
-              0.1696,
+              0.2326,
               2.9196
             ],
             "inFront": true,
@@ -1806,25 +1949,25 @@
           }
         ],
         "renderer": {
-          "drawCalls": 455,
-          "trianglesDrawn": 145508,
-          "geometries": 104,
-          "textures": 12,
-          "programs": 17
+          "drawCalls": 139,
+          "trianglesDrawn": 469057,
+          "geometries": 140,
+          "textures": 17,
+          "programs": 20
         },
         "scene": {
-          "objects": 544,
-          "meshes": 496,
+          "objects": 242,
+          "meshes": 191,
           "instancedMeshes": 1,
-          "triangles": 147340,
-          "materials": 104,
-          "textures": 7,
+          "triangles": 483435,
+          "materials": 109,
+          "textures": 11,
           "lights": {
             "HemisphereLight": 1,
             "DirectionalLight": 1
           },
           "shadowCastingLights": 1,
-          "shadowCastingMeshes": 440,
+          "shadowCastingMeshes": 124,
           "fog": null,
           "background": "#3a332a",
           "bounds": {
@@ -1841,24 +1984,24 @@
           }
         },
         "frames": {
-          "frames": 191,
-          "sampleSize": 190,
-          "fps": 59.4,
+          "frames": 157,
+          "sampleSize": 156,
+          "fps": 60,
           "intervalMs": {
-            "mean": 16.84,
+            "mean": 16.67,
             "p50": 16.7,
-            "p95": 16.7,
-            "max": 50
+            "p95": 16.8,
+            "max": 16.8
           },
           "renderCpuMs": {
-            "mean": 2.51,
-            "p50": 1.9,
-            "p95": 4.1,
-            "max": 14.8
+            "mean": 0.9,
+            "p50": 0.8,
+            "p95": 1.6,
+            "max": 8
           },
           "longFrames": 0
         },
-        "loadMs": 2594
+        "loadMs": 2241
       }
     }
   },
@@ -1906,75 +2049,75 @@
       {
         "id": "finger",
         "world": [
-          0.9729,
-          1.9222,
-          -5.95
+          1.0041,
+          1.9807,
+          -6.0491
         ],
         "viewer_uv": [
-          0.6905,
-          0.3104
+          0.6934,
+          0.2952
         ],
         "viewer_frame_uv": [
-          0.6905,
-          0.3104
+          0.6935,
+          0.2952
         ],
         "in_front": true,
         "on_canvas": true,
         "source_uv": [
-          0.690476,
-          0.310376
+          0.693452,
+          0.29517
         ],
         "source_pixel": [
-          1160,
-          347
+          1165,
+          330
         ],
-        "frame_error_uv": 3e-05,
-        "frame_error_painting_px": 0.0,
+        "frame_error_uv": 6e-05,
+        "frame_error_painting_px": 0.1,
         "upstream_canvas_uv": [
-          0.69048,
-          0.31037
+          0.69345,
+          0.29517
         ],
-        "upstream_vs_viewer_uv": 3e-05
+        "upstream_vs_viewer_uv": 6e-05
       },
       {
         "id": "cup",
         "world": [
-          0.1296,
-          1.4613,
-          -5.88
+          0.1301,
+          1.4489,
+          -5.9002
         ],
         "viewer_uv": [
           0.5256,
-          0.4463
+          0.4499
         ],
         "viewer_frame_uv": [
           0.5256,
-          0.4463
+          0.4499
         ],
         "in_front": true,
         "on_canvas": true,
         "source_uv": [
           0.525595,
-          0.446333
+          0.449911
         ],
         "source_pixel": [
           883,
-          499
+          503
         ],
-        "frame_error_uv": 3e-05,
+        "frame_error_uv": 1e-05,
         "frame_error_painting_px": 0.0,
         "upstream_canvas_uv": [
-          0.52558,
-          0.44634
+          0.52559,
+          0.44991
         ],
-        "upstream_vs_viewer_uv": 4e-05
+        "upstream_vs_viewer_uv": 1e-05
       },
       {
         "id": "plato",
         "world": [
-          -1.2017,
-          1.299,
-          -6.16
+          -1.2201,
+          1.2952,
+          -6.254
         ],
         "viewer_uv": [
           0.2738,
@@ -1997,17 +2140,17 @@
         "frame_error_uv": 5e-05,
         "frame_error_painting_px": 0.1,
         "upstream_canvas_uv": [
-          0.27382,
-          0.49106
+          0.2738,
+          0.49105
         ],
-        "upstream_vs_viewer_uv": 4e-05
+        "upstream_vs_viewer_uv": 5e-05
       },
       {
         "id": "bed",
         "world": [
-          0.5869,
-          0.8248,
-          -5.81
+          0.5951,
+          0.8146,
+          -5.8917
         ],
         "viewer_uv": [
           0.6167,
@@ -2030,7 +2173,7 @@
         "frame_error_uv": 6e-05,
         "frame_error_painting_px": 0.1,
         "upstream_canvas_uv": [
-          0.61667,
+          0.61666,
           0.63686
         ],
         "upstream_vs_viewer_uv": 7e-05
@@ -2038,33 +2181,33 @@
       {
         "id": "arch",
         "world": [
-          -1.7476,
-          2.9707,
-          -10.4
+          -1.1074,
+          2.6627,
+          -8.1452
         ],
         "viewer_uv": [
-          0.3036,
+          0.3411,
           0.1798
         ],
         "viewer_frame_uv": [
-          0.3036,
+          0.3411,
           0.1798
         ],
         "in_front": true,
         "on_canvas": true,
         "source_uv": [
-          0.303571,
+          0.341071,
           0.179785
         ],
         "source_pixel": [
-          510,
+          573,
           201
         ],
         "frame_error_uv": 3e-05,
         "frame_error_painting_px": 0.1,
         "upstream_canvas_uv": [
-          0.30357,
-          0.17979
+          0.34108,
+          0.17978
         ],
         "upstream_vs_viewer_uv": 3e-05
       }
@@ -2073,25 +2216,25 @@
     "note": "frame_error compares frameUv (start.aspect frame) with the measured painting uv. Numbers only; composition is judged by looking at compare-front.jpg."
   },
   "frames_directions_viewer": {
-    "frames": 205,
-    "sampleSize": 204,
-    "fps": 59.4,
+    "frames": 162,
+    "sampleSize": 161,
+    "fps": 60,
     "intervalMs": {
-      "mean": 16.83,
+      "mean": 16.67,
       "p50": 16.7,
-      "p95": 16.7,
-      "max": 50
+      "p95": 16.8,
+      "max": 16.8
     },
     "renderCpuMs": {
-      "mean": 2.48,
-      "p50": 1.9,
-      "p95": 4.1,
-      "max": 14.8
+      "mean": 0.89,
+      "p50": 0.8,
+      "p95": 1.5,
+      "max": 8
     },
     "longFrames": 0
   },
   "compare_front": {
-    "file": "/private/tmp/painting-worlds-45/releases/d2a081c9f5/captures/socrates/capture/compare-front.jpg",
+    "file": "/private/tmp/painting-worlds-figures/accepted/socrates/capture/compare-front.jpg",
     "size": [
       2256,
       798
@@ -2102,9 +2245,10 @@
   },
   "walk_video": {
     "file": "walks.mp4",
-    "start_s": 2.9,
-    "duration_s": 37.64,
-    "bytes": 1516130,
+    "start_s": 2.85,
+    "duration_s": 13.83,
+    "encoded_s": 13.8,
+    "bytes": 824818,
     "codec": "h264 (libx264 crf 27), no audio",
     "source": "Playwright screencast recording (about 25 fps); use capture.json for frame timings",
     "frame_check": {
@@ -2121,13 +2265,13 @@
       "rejected": false,
       "status": "ok",
       "times_s": [
-        3.01,
-        8.27,
-        13.54,
-        18.8,
-        24.06,
-        29.33,
-        34.59
+        1.1,
+        3.04,
+        4.97,
+        6.9,
+        8.83,
+        10.76,
+        12.7
       ]
     }
   },
@@ -2188,18 +2332,18 @@
             1100,
             732
           ],
-          "bytes": 70868,
+          "bytes": 73826,
           "source": "webgl canvas",
           "overlays_in_image": false,
           "aspect_error_vs_painting": 3e-05,
           "pose": {
             "position": [
-              0.3115,
+              0.311,
               1.55,
-              -4.5957
+              -4.5636
             ],
-            "yaw": 8.043,
-            "pitch": -3.969,
+            "yaw": 7.829,
+            "pitch": -3.875,
             "fov": 32,
             "eyeHeight": 1.55,
             "ground": {
@@ -2211,17 +2355,17 @@
             {
               "name": "finger",
               "world": [
-                0.9729,
-                1.9222,
-                -5.95
+                1.0041,
+                1.9807,
+                -6.0491
               ],
               "uv": [
-                1.3033,
-                -0.1544
+                1.2669,
+                -0.1778
               ],
               "frameUv": [
-                1.3033,
-                -0.1544
+                1.267,
+                -0.1778
               ],
               "inFront": true,
               "onCanvas": false
@@ -2229,17 +2373,17 @@
             {
               "name": "cup",
               "world": [
-                0.1296,
-                1.4613,
-                -5.88
+                0.1301,
+                1.4489,
+                -5.9002
               ],
               "uv": [
-                0.4997,
-                0.4982
+                0.5024,
+                0.5125
               ],
               "frameUv": [
-                0.4997,
-                0.4982
+                0.5024,
+                0.5125
               ],
               "inFront": true,
               "onCanvas": true
@@ -2247,17 +2391,17 @@
             {
               "name": "plato",
               "world": [
-                -1.2017,
-                1.299,
-                -6.16
+                -1.2201,
+                1.2952,
+                -6.254
               ],
               "uv": [
-                -0.337,
-                0.6263
+                -0.2873,
+                0.6167
               ],
               "frameUv": [
-                -0.337,
-                0.6263
+                -0.2873,
+                0.6167
               ],
               "inFront": true,
               "onCanvas": false
@@ -2265,17 +2409,17 @@
             {
               "name": "bed",
               "world": [
-                0.5869,
-                0.8248,
-                -5.81
+                0.5951,
+                0.8146,
+                -5.8917
               ],
               "uv": [
-                0.924,
-                1.4255
+                0.9053,
+                1.3527
               ],
               "frameUv": [
-                0.924,
-                1.4255
+                0.9053,
+                1.3527
               ],
               "inFront": true,
               "onCanvas": false
@@ -2283,17 +2427,17 @@
             {
               "name": "arch",
               "world": [
-                -1.7476,
-                2.9707,
-                -10.4
+                -1.1074,
+                2.6627,
+                -8.1452
               ],
               "uv": [
-                0.2597,
-                -0.0403
+                0.209,
+                -0.1498
               ],
               "frameUv": [
-                0.2597,
-                -0.0403
+                0.209,
+                -0.1498
               ],
               "inFront": true,
               "onCanvas": false
@@ -2306,18 +2450,18 @@
           "step": 0,
           "what": "walk to (0.55, -2.2) by W holds and stage-drag turns",
           "position": [
-            0.5676,
+            0.5129,
             1.55,
-            -2.2702
+            -2.0518
           ],
           "yaw": -14.036,
           "pitch": -2.627,
           "can_stand": true,
-          "moved_m": 2.34,
+          "moved_m": 2.115,
           "expected_m": null,
           "ratio": null,
           "obstructed": false,
-          "path_m": 2.34,
+          "path_m": 2.115,
           "w_holds": 2,
           "overshoots": 0,
           "turn_drags": 1,
@@ -2327,33 +2471,33 @@
           "step": 1,
           "what": "walk to (0.3, -4.7) by W holds and stage-drag turns",
           "position": [
-            0.3115,
+            0.311,
             1.55,
-            -4.5957
+            -4.5636
           ],
-          "yaw": 6.285,
+          "yaw": 4.596,
           "pitch": -2.627,
           "can_stand": true,
-          "moved_m": 2.34,
+          "moved_m": 2.52,
           "expected_m": null,
           "ratio": null,
           "obstructed": false,
-          "path_m": 2.34,
+          "path_m": 2.52,
           "w_holds": 2,
           "overshoots": 0,
           "turn_drags": 1,
-          "drag_px": 90.3
+          "drag_px": 82.8
         },
         {
           "step": 2,
           "what": "face (0.13, 1.46, -5.88) by mouse drag",
           "position": [
-            0.3115,
+            0.311,
             1.55,
-            -4.5957
+            -4.5636
           ],
-          "yaw": 8.043,
-          "pitch": -3.969,
+          "yaw": 7.829,
+          "pitch": -3.875,
           "can_stand": true,
           "moved_m": 0.0,
           "expected_m": null,
@@ -2362,15 +2506,15 @@
         }
       ],
       "obstructions": [],
-      "walk_seconds_wall": 7.3,
+      "walk_seconds_wall": 3.48,
       "end_pose": {
         "position": [
-          0.3115,
+          0.311,
           1.55,
-          -4.5957
+          -4.5636
         ],
-        "yaw": 8.043,
-        "pitch": -3.969,
+        "yaw": 7.829,
+        "pitch": -3.875,
         "fov": 32,
         "eyeHeight": 1.55,
         "ground": {
@@ -2378,34 +2522,34 @@
           "canStand": true
         }
       },
-      "straight_line_m": 4.606,
-      "path_length_m": 4.68,
+      "straight_line_m": 4.574,
+      "path_length_m": 4.635,
       "frames_raf": {
-        "frames": 439,
-        "mean_ms": 16.67,
-        "fps": 60.0,
+        "frames": 207,
+        "mean_ms": 16.75,
+        "fps": 59.7,
         "p50_ms": 16.7,
         "p95_ms": 16.8,
         "p99_ms": 16.8,
-        "max_ms": 16.8,
+        "max_ms": 33.4,
         "over_50ms": 0,
         "over_100ms": 0
       },
       "frames_viewer": {
-        "frames": 540,
+        "frames": 299,
         "sampleSize": 240,
-        "fps": 60,
+        "fps": 59.7,
         "intervalMs": {
-          "mean": 16.67,
+          "mean": 16.74,
           "p50": 16.7,
           "p95": 16.8,
-          "max": 16.8
+          "max": 33.4
         },
         "renderCpuMs": {
-          "mean": 2.2,
-          "p50": 2.3,
-          "p95": 3.5,
-          "max": 4.4
+          "mean": 0.94,
+          "p50": 0.9,
+          "p95": 1.6,
+          "max": 1.8
         },
         "longFrames": 0
       },
@@ -2415,7 +2559,7 @@
           1100,
           732
         ],
-        "bytes": 70868,
+        "bytes": 73826,
         "source": "webgl canvas",
         "overlays_in_image": false,
         "aspect_error_vs_painting": 3e-05
@@ -2424,17 +2568,17 @@
         {
           "name": "finger",
           "world": [
-            0.9729,
-            1.9222,
-            -5.95
+            1.0041,
+            1.9807,
+            -6.0491
           ],
           "uv": [
-            1.3033,
-            -0.1544
+            1.2669,
+            -0.1778
           ],
           "frameUv": [
-            1.3033,
-            -0.1544
+            1.267,
+            -0.1778
           ],
           "inFront": true,
           "onCanvas": false
@@ -2442,17 +2586,17 @@
         {
           "name": "cup",
           "world": [
-            0.1296,
-            1.4613,
-            -5.88
+            0.1301,
+            1.4489,
+            -5.9002
           ],
           "uv": [
-            0.4997,
-            0.4982
+            0.5024,
+            0.5125
           ],
           "frameUv": [
-            0.4997,
-            0.4982
+            0.5024,
+            0.5125
           ],
           "inFront": true,
           "onCanvas": true
@@ -2460,17 +2604,17 @@
         {
           "name": "plato",
           "world": [
-            -1.2017,
-            1.299,
-            -6.16
+            -1.2201,
+            1.2952,
+            -6.254
           ],
           "uv": [
-            -0.337,
-            0.6263
+            -0.2873,
+            0.6167
           ],
           "frameUv": [
-            -0.337,
-            0.6263
+            -0.2873,
+            0.6167
           ],
           "inFront": true,
           "onCanvas": false
@@ -2478,17 +2622,17 @@
         {
           "name": "bed",
           "world": [
-            0.5869,
-            0.8248,
-            -5.81
+            0.5951,
+            0.8146,
+            -5.8917
           ],
           "uv": [
-            0.924,
-            1.4255
+            0.9053,
+            1.3527
           ],
           "frameUv": [
-            0.924,
-            1.4255
+            0.9053,
+            1.3527
           ],
           "inFront": true,
           "onCanvas": false
@@ -2496,17 +2640,17 @@
         {
           "name": "arch",
           "world": [
-            -1.7476,
-            2.9707,
-            -10.4
+            -1.1074,
+            2.6627,
+            -8.1452
           ],
           "uv": [
-            0.2597,
-            -0.0403
+            0.209,
+            -0.1498
           ],
           "frameUv": [
-            0.2597,
-            -0.0403
+            0.209,
+            -0.1498
           ],
           "inFront": true,
           "onCanvas": false
@@ -2519,15 +2663,15 @@
         ],
         "radius": 0.6,
         "measured_xz": [
-          0.3115,
-          -4.5957
+          0.311,
+          -4.5636
         ],
-        "distance_m": 0.105,
+        "distance_m": 0.137,
         "inside": true
       },
       "video_window_s": [
-        3.2,
-        11.62
+        3.15,
+        7.45
       ]
     },
     {
@@ -2604,18 +2748,18 @@
             1100,
             732
           ],
-          "bytes": 63756,
+          "bytes": 67124,
           "source": "webgl canvas",
           "overlays_in_image": false,
           "aspect_error_vs_painting": 3e-05,
           "pose": {
             "position": [
-              -3.0214,
+              -3.0196,
               1.55,
-              -10.8684
+              -10.859
             ],
-            "yaw": -156.52,
-            "pitch": 1.653,
+            "yaw": -156.496,
+            "pitch": 1.656,
             "fov": 32,
             "eyeHeight": 1.55,
             "ground": {
@@ -2627,17 +2771,17 @@
             {
               "name": "finger",
               "world": [
-                0.9729,
-                1.9222,
-                -5.95
+                1.0041,
+                1.9807,
+                -6.0491
               ],
               "uv": [
-                0.1765,
-                0.4441
+                0.1588,
+                0.4257
               ],
               "frameUv": [
-                0.1765,
-                0.4441
+                0.1588,
+                0.4257
               ],
               "inFront": true,
               "onCanvas": true
@@ -2645,17 +2789,17 @@
             {
               "name": "cup",
               "world": [
-                0.1296,
-                1.4613,
-                -5.88
+                0.1301,
+                1.4489,
+                -5.9002
               ],
               "uv": [
-                0.3202,
-                0.5769
+                0.3177,
+                0.5808
               ],
               "frameUv": [
-                0.3202,
-                0.5769
+                0.3177,
+                0.5808
               ],
               "inFront": true,
               "onCanvas": true
@@ -2663,17 +2807,17 @@
             {
               "name": "plato",
               "world": [
-                -1.2017,
-                1.299,
-                -6.16
+                -1.2201,
+                1.2952,
+                -6.254
               ],
               "uv": [
-                0.5477,
-                0.6373
+                0.5438,
+                0.6405
               ],
               "frameUv": [
-                0.5477,
-                0.6373
+                0.5438,
+                0.6405
               ],
               "inFront": true,
               "onCanvas": true
@@ -2681,17 +2825,17 @@
             {
               "name": "bed",
               "world": [
-                0.5869,
-                0.8248,
-                -5.81
+                0.5951,
+                0.8146,
+                -5.8917
               ],
               "uv": [
-                0.252,
-                0.7593
+                0.2409,
+                0.7652
               ],
               "frameUv": [
-                0.252,
-                0.7593
+                0.2409,
+                0.7652
               ],
               "inFront": true,
               "onCanvas": true
@@ -2699,17 +2843,17 @@
             {
               "name": "arch",
               "world": [
-                -1.7476,
-                2.9707,
-                -10.4
+                -1.1074,
+                2.6627,
+                -8.1452
               ],
               "uv": [
-                -0.665,
-                -1.9845
+                0.2627,
+                -0.041
               ],
               "frameUv": [
-                -0.665,
-                -1.9845
+                0.2627,
+                -0.041
               ],
               "inFront": true,
               "onCanvas": false
@@ -2722,18 +2866,18 @@
           "step": 0,
           "what": "walk to (-3.15, -4.2) by W holds and stage-drag turns",
           "position": [
-            -3.159,
+            -3.0778,
             1.55,
-            -4.212
+            -4.1038
           ],
           "yaw": 36.87,
           "pitch": -2.627,
           "can_stand": true,
-          "moved_m": 5.265,
+          "moved_m": 5.13,
           "expected_m": null,
           "ratio": null,
           "obstructed": false,
-          "path_m": 5.265,
+          "path_m": 5.13,
           "w_holds": 2,
           "overshoots": 0,
           "turn_drags": 1,
@@ -2743,74 +2887,74 @@
           "step": 1,
           "what": "walk to (-2.95, -7) by W holds and stage-drag turns",
           "position": [
-            -2.9626,
+            -2.9548,
             1.55,
-            -6.8602
+            -6.8913
           ],
-          "yaw": -5.152,
+          "yaw": -2.527,
           "pitch": -2.627,
           "can_stand": true,
-          "moved_m": 2.655,
+          "moved_m": 2.79,
           "expected_m": null,
           "ratio": null,
           "obstructed": false,
-          "path_m": 3.555,
-          "w_holds": 4,
-          "overshoots": 2,
-          "turn_drags": 3,
-          "drag_px": 1779.0
+          "path_m": 2.79,
+          "w_holds": 2,
+          "overshoots": 0,
+          "turn_drags": 1,
+          "drag_px": 175.1
         },
         {
           "step": 2,
           "what": "walk to (-2.45, -7.3) by W holds and stage-drag turns",
           "position": [
-            -2.5187,
+            -2.5351,
             1.55,
-            -7.241
+            -7.231
           ],
-          "yaw": -49.371,
+          "yaw": -51.005,
           "pitch": -2.627,
           "can_stand": true,
-          "moved_m": 0.585,
+          "moved_m": 0.54,
           "expected_m": null,
           "ratio": null,
           "obstructed": false,
-          "path_m": 0.585,
+          "path_m": 0.54,
           "w_holds": 1,
           "overshoots": 0,
           "turn_drags": 1,
-          "drag_px": 196.5
+          "drag_px": 215.5
         },
         {
           "step": 3,
           "what": "walk to (-2.45, -8.4) by W holds and stage-drag turns",
           "position": [
-            -2.4575,
+            -2.46,
             1.55,
-            -8.2741
+            -8.2638
           ],
-          "yaw": -3.392,
+          "yaw": -4.164,
           "pitch": -2.627,
           "can_stand": true,
-          "moved_m": 1.035,
+          "moved_m": 1.036,
           "expected_m": null,
           "ratio": null,
           "obstructed": false,
-          "path_m": 1.035,
+          "path_m": 1.036,
           "w_holds": 2,
           "overshoots": 0,
           "turn_drags": 1,
-          "drag_px": 204.3
+          "drag_px": 208.2
         },
         {
           "step": 4,
           "what": "walk to (-3.05, -11) by W holds and stage-drag turns",
           "position": [
-            -3.0214,
+            -3.0196,
             1.55,
-            -10.8684
+            -10.859
           ],
-          "yaw": 12.263,
+          "yaw": 12.168,
           "pitch": -2.627,
           "can_stand": true,
           "moved_m": 2.655,
@@ -2821,18 +2965,18 @@
           "w_holds": 2,
           "overshoots": 0,
           "turn_drags": 1,
-          "drag_px": 69.6
+          "drag_px": 72.6
         },
         {
           "step": 5,
           "what": "face (-0.95, 1.7, -6.1) by mouse drag",
           "position": [
-            -3.0214,
+            -3.0196,
             1.55,
-            -10.8684
+            -10.859
           ],
-          "yaw": -156.52,
-          "pitch": 1.653,
+          "yaw": -156.496,
+          "pitch": 1.656,
           "can_stand": true,
           "moved_m": 0.0,
           "expected_m": null,
@@ -2841,15 +2985,15 @@
         }
       ],
       "obstructions": [],
-      "walk_seconds_wall": 26.84,
+      "walk_seconds_wall": 7.91,
       "end_pose": {
         "position": [
-          -3.0214,
+          -3.0196,
           1.55,
-          -10.8684
+          -10.859
         ],
-        "yaw": -156.52,
-        "pitch": 1.653,
+        "yaw": -156.496,
+        "pitch": 1.656,
         "fov": 32,
         "eyeHeight": 1.55,
         "ground": {
@@ -2857,34 +3001,34 @@
           "canStand": true
         }
       },
-      "straight_line_m": 11.281,
-      "path_length_m": 13.095,
+      "straight_line_m": 11.271,
+      "path_length_m": 12.151,
       "frames_raf": {
-        "frames": 1616,
-        "mean_ms": 16.68,
-        "fps": 60.0,
+        "frames": 473,
+        "mean_ms": 16.7,
+        "fps": 59.9,
         "p50_ms": 16.7,
         "p95_ms": 16.8,
         "p99_ms": 16.8,
-        "max_ms": 33.3,
+        "max_ms": 33.4,
         "over_50ms": 0,
         "over_100ms": 0
       },
       "frames_viewer": {
-        "frames": 2246,
+        "frames": 821,
         "sampleSize": 240,
         "fps": 59.7,
         "intervalMs": {
           "mean": 16.74,
           "p50": 16.7,
-          "p95": 16.8,
-          "max": 33.3
+          "p95": 16.7,
+          "max": 33.4
         },
         "renderCpuMs": {
-          "mean": 2.35,
-          "p50": 2.6,
-          "p95": 3.6,
-          "max": 4
+          "mean": 0.77,
+          "p50": 0.7,
+          "p95": 1.4,
+          "max": 10.5
         },
         "longFrames": 0
       },
@@ -2894,7 +3038,7 @@
           1100,
           732
         ],
-        "bytes": 63756,
+        "bytes": 67124,
         "source": "webgl canvas",
         "overlays_in_image": false,
         "aspect_error_vs_painting": 3e-05
@@ -2903,17 +3047,17 @@
         {
           "name": "finger",
           "world": [
-            0.9729,
-            1.9222,
-            -5.95
+            1.0041,
+            1.9807,
+            -6.0491
           ],
           "uv": [
-            0.1765,
-            0.4441
+            0.1588,
+            0.4257
           ],
           "frameUv": [
-            0.1765,
-            0.4441
+            0.1588,
+            0.4257
           ],
           "inFront": true,
           "onCanvas": true
@@ -2921,17 +3065,17 @@
         {
           "name": "cup",
           "world": [
-            0.1296,
-            1.4613,
-            -5.88
+            0.1301,
+            1.4489,
+            -5.9002
           ],
           "uv": [
-            0.3202,
-            0.5769
+            0.3177,
+            0.5808
           ],
           "frameUv": [
-            0.3202,
-            0.5769
+            0.3177,
+            0.5808
           ],
           "inFront": true,
           "onCanvas": true
@@ -2939,17 +3083,17 @@
         {
           "name": "plato",
           "world": [
-            -1.2017,
-            1.299,
-            -6.16
+            -1.2201,
+            1.2952,
+            -6.254
           ],
           "uv": [
-            0.5477,
-            0.6373
+            0.5438,
+            0.6405
           ],
           "frameUv": [
-            0.5477,
-            0.6373
+            0.5438,
+            0.6405
           ],
           "inFront": true,
           "onCanvas": true
@@ -2957,17 +3101,17 @@
         {
           "name": "bed",
           "world": [
-            0.5869,
-            0.8248,
-            -5.81
+            0.5951,
+            0.8146,
+            -5.8917
           ],
           "uv": [
-            0.252,
-            0.7593
+            0.2409,
+            0.7652
           ],
           "frameUv": [
-            0.252,
-            0.7593
+            0.2409,
+            0.7652
           ],
           "inFront": true,
           "onCanvas": true
@@ -2975,17 +3119,17 @@
         {
           "name": "arch",
           "world": [
-            -1.7476,
-            2.9707,
-            -10.4
+            -1.1074,
+            2.6627,
+            -8.1452
           ],
           "uv": [
-            -0.665,
-            -1.9845
+            0.2627,
+            -0.041
           ],
           "frameUv": [
-            -0.665,
-            -1.9845
+            0.2627,
+            -0.041
           ],
           "inFront": true,
           "onCanvas": false
@@ -2998,15 +3142,15 @@
         ],
         "radius": 0.6,
         "measured_xz": [
-          -3.0214,
-          -10.8684
+          -3.0196,
+          -10.859
         ],
-        "distance_m": 0.135,
+        "distance_m": 0.144,
         "inside": true
       },
       "video_window_s": [
-        11.62,
-        40.04
+        7.45,
+        16.18
       ]
     }
   ],
@@ -3015,12 +3159,12 @@
     "min_endpoint_separation_m": 0.3,
     "floors_note": "defaults are the upstream validator floors (0.3 m); small rooms are not asked for more",
     "endpoint_gap_m": {
-      "route-1-to-the-cup/route-2-through-the-prison-door": 7.103
+      "route-1-to-the-cup/route-2-through-the-prison-door": 7.122
     }
   },
   "public_desktop": {
     "label": "real public page, desktop Chrome, 1440x900 CSS, mouse and keyboard",
-    "url": "http://127.0.0.1:59932/?world=socrates",
+    "url": "http://127.0.0.1:59468/?world=socrates",
     "viewport": [
       1440,
       900
@@ -3032,7 +3176,7 @@
           1440,
           900
         ],
-        "bytes": 128384,
+        "bytes": 122284,
         "source": "page screenshot",
         "note": "Public page at load, before any input"
       },
@@ -3042,7 +3186,7 @@
           1440,
           900
         ],
-        "bytes": 82787,
+        "bytes": 84579,
         "source": "page screenshot",
         "note": "After real key holds W 900 ms and E 500 ms"
       },
@@ -3052,7 +3196,7 @@
           1440,
           900
         ],
-        "bytes": 109742,
+        "bytes": 109803,
         "source": "page screenshot",
         "note": "Compare dialog opened with the mouse"
       },
@@ -3062,7 +3206,7 @@
           1440,
           900
         ],
-        "bytes": 121401,
+        "bytes": 121617,
         "source": "page screenshot",
         "note": "Original inspector opened with the mouse"
       },
@@ -3072,7 +3216,7 @@
           1440,
           900
         ],
-        "bytes": 128570,
+        "bytes": 122427,
         "source": "page screenshot",
         "note": "After clicking Reset"
       }
@@ -3092,7 +3236,7 @@
       "title": "The Death of Socrates"
     },
     "difference_from_initial": {
-      "walked": 20.93,
+      "walked": 20.0,
       "reset": 0.04
     },
     "has_touch_class_after_mouse_use": false
@@ -3103,7 +3247,7 @@
       "real_device": false,
       "method": "Desktop chrome with Playwright device emulation: 390x844 CSS viewport, DPR 3, touch, mobile user agent (Pixel 7 string). Touch via CDP Input.dispatchTouchEvent."
     },
-    "url": "http://127.0.0.1:59932/?world=socrates",
+    "url": "http://127.0.0.1:59468/?world=socrates",
     "shots": {
       "initial": {
         "file": "mobile-emulated-initial.jpg",
@@ -3111,7 +3255,7 @@
           1170,
           2532
         ],
-        "bytes": 162718,
+        "bytes": 162418,
         "source": "page screenshot",
         "note": "Public page at load, before any input"
       },
@@ -3121,7 +3265,7 @@
           1170,
           2532
         ],
-        "bytes": 185749,
+        "bytes": 179346,
         "source": "page screenshot",
         "note": "After holding the touch pad at [0.206, -0.825] of travel for 500 ms"
       },
@@ -3131,7 +3275,7 @@
           1170,
           2532
         ],
-        "bytes": 135929,
+        "bytes": 134448,
         "source": "page screenshot",
         "note": "After a one-finger touch drag of (-140, +0) CSS px on the stage"
       },
@@ -3141,7 +3285,7 @@
           1170,
           2532
         ],
-        "bytes": 197554,
+        "bytes": 197238,
         "source": "page screenshot",
         "note": "Pad held with one finger while a second finger drags the opposite way"
       },
@@ -3151,7 +3295,7 @@
           1170,
           2532
         ],
-        "bytes": 135423,
+        "bytes": 136107,
         "source": "page screenshot",
         "note": "Compare dialog opened by tapping Compare"
       },
@@ -3161,7 +3305,7 @@
           1170,
           2532
         ],
-        "bytes": 194054,
+        "bytes": 194091,
         "source": "page screenshot",
         "note": "Original inspector opened by tapping the original thumbnail"
       },
@@ -3171,7 +3315,7 @@
           1170,
           2532
         ],
-        "bytes": 162901,
+        "bytes": 162525,
         "source": "page screenshot",
         "note": "After tapping Reset"
       }
@@ -3242,9 +3386,9 @@
     "touch_frames": {
       "label": "desktop Chrome touch emulation (CDP touch events), not a real device",
       "method": "passive touch listeners + requestAnimationFrame; only intervals with a contact down at both ends",
-      "frames_total": 926,
-      "sample_count": 378,
-      "active_seconds": 6.3,
+      "frames_total": 439,
+      "sample_count": 206,
+      "active_seconds": 3.43,
       "mean_fps": 60.0,
       "mean_ms": 16.67,
       "p50_ms": 16.7,
@@ -3255,8 +3399,8 @@
       "max_contacts_whole_run": 2,
       "pointerdowns_whole_run": 9,
       "window": "together",
-      "frames_in_window": 119,
-      "frames_with_two_contacts": 112,
+      "frames_in_window": 66,
+      "frames_with_two_contacts": 64,
       "max_contacts_in_window": 2,
       "distinct_pointer_ids": [
         4,
@@ -3272,17 +3416,18 @@
       "genuine_two_touch": true
     },
     "difference_from_initial": {
-      "joystick": 10.56,
-      "drag": 11.34,
-      "together": 20.47,
+      "joystick": 9.21,
+      "drag": 11.18,
+      "together": 15.36,
       "reset": 0.17
     },
     "difference_note": "Mean absolute grey difference (0-255) against the initial screenshot; raw numbers, not a pass/fail threshold.",
     "video": {
       "file": "mobile.mp4",
-      "start_s": 4.16,
-      "duration_s": 16.39,
-      "bytes": 349050,
+      "start_s": 2.9,
+      "duration_s": 7.56,
+      "encoded_s": 7.52,
+      "bytes": 217959,
       "codec": "h264 (libx264 crf 27), no audio",
       "source": "Playwright screencast recording (about 25 fps); use capture.json for frame timings",
       "frame_check": {
@@ -3299,20 +3444,20 @@
         "rejected": false,
         "status": "ok",
         "times_s": [
-          1.31,
-          3.61,
-          5.9,
-          8.2,
-          10.5,
-          12.79,
-          15.09
+          0.6,
+          1.65,
+          2.71,
+          3.76,
+          4.81,
+          5.87,
+          6.92
         ]
       }
     }
   },
   "mobile_readings": {
     "label": "phone emulation on the diagnostic page; camera read after each real touch gesture",
-    "url": "http://127.0.0.1:59932/?world=socrates&review=1&joystick=1",
+    "url": "http://127.0.0.1:59468/?world=socrates&review=1&joystick=1",
     "stage_box_css": {
       "x": 0,
       "y": 0,
@@ -3336,8 +3481,8 @@
       "max_contacts_whole_run": 2,
       "pointerdowns_whole_run": 4,
       "window": "together",
-      "frames_in_window": 226,
-      "frames_with_two_contacts": 213,
+      "frames_in_window": 134,
+      "frames_with_two_contacts": 128,
       "max_contacts_in_window": 2,
       "distinct_pointer_ids": [
         4,
@@ -3370,9 +3515,9 @@
       },
       "joystick": {
         "position": [
-          0.4858,
+          0.4266,
           1.55,
-          -1.9457
+          -1.7084
         ],
         "yaw": 0,
         "pitch": -2.627,
@@ -3386,9 +3531,9 @@
       },
       "drag": {
         "position": [
-          0.4858,
+          0.4266,
           1.55,
-          -1.9457
+          -1.7084
         ],
         "yaw": -50.4,
         "pitch": -2.627,
@@ -3402,9 +3547,9 @@
       },
       "together": {
         "position": [
-          1.0914,
+          1.1987,
           1.55,
-          -4.9357
+          -4.9056
         ],
         "yaw": -0.0,
         "pitch": -2.627,
@@ -3418,14 +3563,14 @@
       }
     },
     "effects": {
-      "joystick_moved_m": 2.005,
+      "joystick_moved_m": 1.761,
       "drag_turned_deg": 50.4,
-      "together_moved_m": 3.051,
+      "together_moved_m": 3.289,
       "together_turned_deg": 50.4
     },
     "status": "done"
   },
-  "finished": "2026-12-11T08:21:32+00:00",
+  "finished": "2026-12-12T00:01:15+00:00",
   "status": "complete",
   "browser_errors": [],
   "failures": [],
@@ -3456,5 +3601,5 @@
     "to-the-cup-view.jpg",
     "walks.mp4"
   ],
-  "total_output_bytes": 4336329
+  "total_output_bytes": 3503381
 }

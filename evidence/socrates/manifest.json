@@ -2,7 +2,7 @@
   "worlds": [
     {
       "id": "socrates",
-      "revision": "d2a081c9f54e46fc5a06ce80ce24b24c66478e71",
+      "revision": "1058c0d99d545bf631dd0d771434db2ef239a350",
       "status": "passed",
       "sky_mode": "interior",
       "issues": [],
@@ -16,20 +16,20 @@
       "hero_features": [
         {
           "feature": "Cup and hands",
-          "source_basis": "The small cup occupies the gap between the red-clad attendant and Socrates’ outstretched hand.",
-          "implementation": "The forward path brings the two hands and bowl into a single close view and reveals the gap above the rim.",
+          "source_basis": "The attendant offers a small copper cup while Socrates reaches over it.",
+          "implementation": "The bowl, stem and fingers separate in depth as the viewer crosses the bed. From the cup endpoint the supporting fingertips are visible below the rim.",
           "passed": true
         },
         {
-          "feature": "Prison door",
-          "source_basis": "The dark rounded entrance frames the group at the far left of the painting.",
-          "implementation": "The visitor can pass through the left arch and look back at the group in profile, with the barred window and stone bench beyond them.",
+          "feature": "Raised hand",
+          "source_basis": "The raised index finger breaks the dark field above Socrates’ shoulder.",
+          "implementation": "The hand and wrist have a continuous outline from the right aisle and a lit edge against the plaster. The marked finger ray reaches the physical body.",
           "passed": true
         },
         {
-          "feature": "Stone bed and seated figures",
-          "source_basis": "The white bedclothes and narrow bed carry the centre of the group above the grey floor.",
-          "implementation": "The bed, stone seat and people separate as the visitor passes along the passage.",
+          "feature": "Plato and the prison arch",
+          "source_basis": "The pale seated figure occupies the left side in front of a dark arched passage.",
+          "implementation": "The passage opens behind the figure, and a visitor can look back at his head, robe and the barred window from the far side of the jamb.",
           "passed": true
         }
       ],
@@ -50,7 +50,7 @@
           ],
           "inspected": true,
           "passed": true,
-          "observation": "The red-robed attendant offers the cup to the seated Socrates. His pale torso and raised finger stand out above the muted red and blue robes on the bed’s far side."
+          "observation": "The lamp divides the red-clad attendant from Socrates in white. The copper cup hangs between their hands. The arch, bed and seated Crito hold their places around them. Socrates’ jaw is squarer and the mourners on the right form a more upright cluster than in David’s painting."
         },
         {
           "view": "left",
@@ -68,7 +68,7 @@
           ],
           "inspected": true,
           "passed": true,
-          "observation": "The deeper side corridor recedes through a series of dark round arches. A small patch of amber light falls across its floor."
+          "observation": "Three steps lead into nested round arches. A narrow strip of warm light catches the stone floor in the passage."
         },
         {
           "view": "right",
@@ -86,7 +86,7 @@
           ],
           "inspected": true,
           "passed": true,
-          "observation": "A pier rises from the squared stone base of the wall. The mortar courses remain visible in the low raking light."
+          "observation": "The edge of a projecting pier separates two runs of brown masonry. The block courses and the ledge at their base continue along the wall."
         },
         {
           "view": "back",
@@ -104,7 +104,7 @@
           ],
           "inspected": true,
           "passed": true,
-          "observation": "A high barred opening admits daylight above the stone bench. The sill and the bench project into the room."
+          "observation": "Light enters through the barred opening high in the wall. Beneath it are a long bench and pale cloth laid across the stone."
         },
         {
           "view": "up",
@@ -122,7 +122,7 @@
           ],
           "inspected": true,
           "passed": true,
-          "observation": "The warm underside of a ceiling beam runs above large, darker courses of stone. There is enough light to see the courses continue out of the frame."
+          "observation": "A broad crossbeam cuts across the ceiling. Joints between the stone slabs are visible above the room."
         }
       ],
       "routes": [
@@ -135,14 +135,14 @@
             0
           ],
           "end": [
-            0.3115,
+            0.311,
             1.55,
-            -4.5957
+            -4.5636
           ],
           "file": "capture/route-1-to-the-cup.jpg",
           "inspected": true,
           "passed": true,
-          "observation": "The attendant’s thumb and bowl of the cup come forward, with space between its rim and Socrates’ fingers. The lamp and the wall stay further back."
+          "observation": "At arm’s reach the boy’s fingertips hold the stem below the bowl. Socrates’ other fingertips bend above the rim with visible air between hand and metal. The cup crosses the lamp shaft as I approach."
         },
         {
           "purpose": "Behind and beside the group: go along the left of the cell past Plato's feet, slip behind his back through the prison door and 3.5 m up the skewed passage, then turn and look back out through the vault's rib arch: Plato in quarter profile on his bench, the man leaning at the door and the boy beyond, and the cell with its barred window behind them.",
@@ -153,40 +153,40 @@
             0
           ],
           "end": [
-            -3.0214,
+            -3.0196,
             1.55,
-            -10.8684
+            -10.859
           ],
           "file": "capture/route-2-through-the-prison-door.jpg",
           "inspected": true,
           "passed": true,
-          "observation": "From inside the prison passage I could look back beside Plato’s bowed grey head, past the upraised arms at the doorway, to the light from the high barred window across the cell."
+          "observation": "Inside the left doorway a stone jamb passes across the figures. Turning back reveals the blue sleeves and the back of the seated Plato, with the barred window visible across the cell."
         }
       ],
       "checks": {
         "composition": {
           "passed": true,
-          "note": "The red-robed attendant offers the cup to the seated Socrates. His pale torso and raised finger stand out above the muted red and blue robes on the bed’s far side. Measured landmarks project within 0.00006 of the museum image (worst: bed)."
+          "note": "The lamp divides the red-clad attendant from Socrates in white. The copper cup hangs between their hands. The arch, bed and seated Crito hold their places around them. Socrates’ jaw is squarer and the mourners on the right form a more upright cluster than in David’s painting. Measured landmarks project within 0.00006 of the museum image (worst: bed)."
         },
         "sky": {
           "passed": true,
-          "note": "The warm underside of a ceiling beam runs above large, darker courses of stone. There is enough light to see the courses continue out of the frame."
+          "note": "A broad crossbeam cuts across the ceiling. Joints between the stone slabs are visible above the room."
         },
         "surroundings": {
           "passed": true,
-          "note": "The deeper side corridor recedes through a series of dark round arches. A small patch of amber light falls across its floor. A pier rises from the squared stone base of the wall. The mortar courses remain visible in the low raking light. A high barred opening admits daylight above the stone bench. The sill and the bench project into the room."
+          "note": "Three steps lead into nested round arches. A narrow strip of warm light catches the stone floor in the passage. The edge of a projecting pier separates two runs of brown masonry. The block courses and the ledge at their base continue along the wall. Light enters through the barred opening high in the wall. Beneath it are a long bench and pale cloth laid across the stone."
         },
         "hero_detail": {
           "passed": true,
-          "note": "Cup and hands: The small cup occupies the gap between the red-clad attendant and Socrates’ outstretched hand. The forward path brings the two hands and bowl into a single close view and reveals the gap above the rim. Prison door: The dark rounded entrance frames the group at the far left of the painting. The visitor can pass through the left arch and look back at the group in profile, with the barred window and stone bench beyond them. Stone bed and seated figures: The white bedclothes and narrow bed carry the centre of the group above the grey floor. The bed, stone seat and people separate as the visitor passes along the passage."
+          "note": "Cup and hands: The attendant offers a small copper cup while Socrates reaches over it. The bowl, stem and fingers separate in depth as the viewer crosses the bed. From the cup endpoint the supporting fingertips are visible below the rim. Raised hand: The raised index finger breaks the dark field above Socrates’ shoulder. The hand and wrist have a continuous outline from the right aisle and a lit edge against the plaster. The marked finger ray reaches the physical body. Plato and the prison arch: The pale seated figure occupies the left side in front of a dark arched passage. The passage opens behind the figure, and a visitor can look back at his head, robe and the barred window from the far side of the jamb."
         },
         "runtime": {
           "passed": true,
-          "note": "Finite geometry: 110 geometries (496 drawable, 104 materials), no invalid or non-finite transforms, 404 standable samples within 8 m, start standable. route-1-to-the-cup ended 0.10 m from its target after 4.61 m (path 4.68 m), route-2-through-the-prison-door ended 0.14 m from its target after 11.28 m (path 13.10 m). Frame rate on the walks: 60 fps; 60 fps; long frames [0, 0]. No browser errors and no capture failures; 112 of 119 frames in the together window held two touch contacts (pointer ids [4, 5], touch)."
+          "note": "Finite geometry: 156 geometries (191 drawable, 109 materials), no invalid or non-finite transforms, 404 standable samples within 8 m, start standable. route-1-to-the-cup ended 0.14 m from its target after 4.57 m (path 4.63 m), route-2-through-the-prison-door ended 0.14 m from its target after 11.27 m (path 12.15 m). Frame rate on the walks: 60 fps; 60 fps; long frames [0, 0]. No browser errors and no capture failures; 64 of 66 frames in the together window held two touch contacts (pointer ids [4, 5], touch)."
         },
         "mobile": {
           "passed": true,
-          "note": "The horizontal group fits below the dark ceiling in portrait. Turning brings in the projecting pier and moving while turning approaches the bed. Compare, Original and Reset all opened in the touch run. The recorded touches changed the view (mean grey difference from the initial shot: joystick 10.56, drag 11.34, together 20.47, reset 0.17), and 112 of 119 frames in the together window held two touch contacts (pointer ids [4, 5], touch).",
+          "note": "The portrait opening includes the group, bed and side walls. The touch pad moved me toward the bed, a drag turned the camera, and the jump button lifted me above the standing view before I landed. The recorded touches changed the view (mean grey difference from the initial shot: joystick 9.21, drag 11.18, together 15.36, reset 0.17), and 64 of 66 frames in the together window held two touch contacts (pointer ids [4, 5], touch).",
           "file": "capture/mobile-emulated-initial.jpg",
           "viewport": [
             390,
@@ -195,7 +195,7 @@
         },
         "lighting": {
           "passed": true,
-          "note": "The light picks out the torso and bare shoulder in the crowded opening. At the cup it catches the reaching forearm and rim, with the attendant’s face turned into much deeper shadow.",
+          "note": "At the opening a warm light crosses Socrates’ chest and white linen against the dark wall. At the cup the same light picks out his forearm and the copper rim. The hand supporting the stem remains in softer shade.",
           "file": "capture/dir-front.jpg",
           "moved_file": "capture/route-1-to-the-cup.jpg"
         }
