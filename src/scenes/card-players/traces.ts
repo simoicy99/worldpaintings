@@ -1,5 +1,8 @@
 import type { UV } from './paint';
 
+/** outline measured in pixels of the 1680 x 1325 crop */
+const PX = (pts: Array<[number, number]>): UV[] => pts.map(([x, y]) => [x / 1680, y / 1325]);
+
 /**
  * Contours traced by hand on the Met crop (1680 × 1325), normalised u, v with the origin at the
  * top left. Each is the visible paint of one form, a little generous at its edge; parts another form
@@ -36,6 +39,13 @@ export const LEFT_ARM: UV[] = [
   [0.228, 0.641], [0.205, 0.614], [0.189, 0.580], [0.172, 0.540], [0.163, 0.508], [0.163, 0.474],
 ];
 
+/**
+ * The painted hands, each on its own (measured at 300-400% on the crop). A built hand carries the
+ * canvas only inside these; whatever else lies under them takes its own paint.
+ */
+export const LEFT_HAND_NEAR = PX([[637, 838], [665, 818], [695, 810], [720, 813], [742, 823], [762, 840], [772, 860], [766, 873], [752, 888], [738, 902], [700, 907], [662, 904], [638, 900], [630, 870]]);
+export const LEFT_HAND_FAR = PX([[680, 772], [700, 768], [720, 772], [735, 785], [737, 800], [728, 812], [700, 814], [684, 806], [678, 790]]);
+
 /* ---------------------------------------------------------------- middle player, cream jacket */
 
 export const CENTER_HAT: UV[] = [
@@ -62,6 +72,11 @@ export const CENTER_ARMS: UV[] = [
   [0.635, 0.520], [0.662, 0.500], [0.676, 0.515], [0.668, 0.545], [0.645, 0.572], [0.615, 0.595], [0.585, 0.612],
   [0.545, 0.619], [0.500, 0.615], [0.460, 0.609], [0.425, 0.601], [0.392, 0.593], [0.375, 0.576],
 ];
+
+/** the two fists, and the backs of the cards standing up between them */
+export const CENTER_FIST_RIGHT = PX([[800, 748], [825, 741], [848, 751], [866, 766], [869, 795], [866, 816], [855, 826], [822, 829], [792, 822], [781, 800], [786, 772]]);
+export const CENTER_FIST_LEFT = PX([[866, 752], [900, 739], [926, 733], [946, 744], [957, 772], [954, 801], [941, 816], [900, 822], [870, 816], [864, 790]]);
+export const CENTER_CARDS = PX([[842, 724], [868, 719], [896, 721], [903, 735], [900, 752], [870, 756], [845, 752]]);
 
 /* ---------------------------------------------------------------- right player, blue coat */
 
@@ -91,6 +106,9 @@ export const RIGHT_ARM: UV[] = [
   [0.700, 0.746], [0.665, 0.733], [0.630, 0.713], [0.600, 0.693], [0.578, 0.676], [0.562, 0.660],
 ];
 
+/** his left hand out of the great sleeve, fingers curled down onto the top */
+export const RIGHT_HAND = PX([[945, 816], [975, 813], [1007, 815], [1034, 816], [1022, 842], [1006, 863], [995, 881], [975, 886], [963, 870], [955, 850], [948, 831]]);
+
 /* ---------------------------------------------------------------- standing observer */
 
 export const OBS_HAT: UV[] = [
@@ -104,11 +122,17 @@ export const OBS_HEAD: UV[] = [
 ];
 
 export const OBS_BODY: UV[] = [
-  [0.298, 0.112], [0.312, 0.124], [0.335, 0.131], [0.356, 0.120], [0.372, 0.123], [0.396, 0.135], [0.418, 0.155],
-  [0.431, 0.186], [0.437, 0.230], [0.440, 0.280], [0.441, 0.330], [0.438, 0.390], [0.435, 0.450], [0.428, 0.510],
+  [0.298, 0.112], [0.312, 0.124], [0.335, 0.131], [0.356, 0.120], [0.372, 0.123], [0.413, 0.135], [0.4327, 0.155],
+  [0.4387, 0.186], [0.4435, 0.230], [0.4458, 0.280], [0.4464, 0.330], [0.4452, 0.390], [0.438, 0.450], [0.428, 0.510],
   [0.400, 0.550], [0.330, 0.550], [0.272, 0.500], [0.246, 0.420], [0.236, 0.330], [0.236, 0.250], [0.240, 0.186],
   [0.252, 0.156], [0.272, 0.139], [0.291, 0.128],
 ];
+
+/** the short clay pipe from his mouth: stem from the mouth corner, the bowl standing at its end */
+/** the one hand the folded arms show: fingers of his right hand round the left upper arm */
+export const OBS_HAND = PX([[640, 322], [658, 319], [668, 334], [665, 356], [653, 368], [641, 356]]);
+
+export const OBS_PIPE = PX([[595, 135], [612, 142], [630, 149], [639, 140], [644, 133], [660, 132], [665, 140], [663, 158], [650, 164], [634, 163], [612, 155], [594, 147]]);
 
 /* ---------------------------------------------------------------- room */
 
@@ -122,6 +146,30 @@ export const TABLE_PAINT: UV[] = [
   [0.627, 0.80], [0.627, 0.95], [0.598, 0.95], [0.598, 0.80], [0.385, 0.80], [0.385, 0.93], [0.355, 0.93],
   [0.355, 0.80], [0.322, 0.80], [0.322, 1.0], [0.276, 1.0], [0.276, 0.742], [0.243, 0.737],
 ];
+
+/** the top between the arms (the arms, hands and fists claim nearer and keep their own parts) */
+export const TABLE_TOP = PX([[418, 933], [470, 880], [560, 828], [700, 836], [1000, 832], [1100, 880], [1196, 946], [800, 942]]);
+
+/** the painted group lying on the top: cards, paper, pipe */
+export const TABLE_THINGS = PX([[772, 840], [830, 836], [920, 842], [925, 880], [940, 905], [940, 945], [880, 948], [830, 950], [770, 948], [760, 885]]);
+
+/**
+ * The table's two ends where the players' broad outlines overlap it (claimed nearer than the men):
+ * the left end of the top with the front left leg, and the right end below the blue sleeve's edge.
+ */
+export const TABLE_LEFT_END = PX([[408, 928], [540, 926], [540, 1000], [534, 1325], [468, 1325], [466, 982], [408, 976]]);
+/** the far left leg below the painted apron shadow, down to the floor */
+export const TABLE_BACK_LEG = PX([[598, 1228], [646, 1228], [646, 1325], [598, 1325]]);
+export const TABLE_RIGHT_END = PX([[940, 898], [1040, 898], [1090, 924], [1140, 950], [1196, 974], [1198, 1002], [940, 1002]]);
+
+/** the legs the painter saw: the left player's below his coat and his far shin past the table leg */
+export const LEFT_LEGS = PX([[330, 1080], [470, 1080], [470, 1325], [330, 1325]]);
+export const LEFT_SHIN = PX([[546, 1076], [602, 1076], [600, 1325], [548, 1325]]);
+/** the middle player's shins, slanting in from his spread knees to his boots (an inverted V) */
+export const CENTER_SHIN_R = PX([[646, 1076], [722, 1076], [748, 1140], [790, 1230], [822, 1325], [744, 1325], [706, 1230], [668, 1150]]);
+export const CENTER_SHIN_L = PX([[958, 1076], [1014, 1076], [1000, 1150], [966, 1240], [946, 1325], [874, 1325], [902, 1236], [936, 1150]]);
+/** the right player's far shin, a dark column just inside the table's front right leg */
+export const RIGHT_SHIN = PX([[1042, 1076], [1090, 1076], [1090, 1325], [1046, 1325]]);
 
 /** left player's chair, near side, painted strokes (u, v) */
 export const CHAIR_POST: UV[] = [[0.020, 0.553], [0.048, 0.590], [0.078, 0.660], [0.090, 0.780], [0.097, 1.0]];

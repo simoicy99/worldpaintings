@@ -3,6 +3,7 @@ import { artistIndex, artPath, external, matches, parseWorldId, worldEntry, worl
 import { STUDIO_ID_PATTERN, studioStore, type StudioWorldRecord } from './studio/storage';
 import type { StudioUi } from './studio/ui';
 import type { Viewer, ViewerStatus } from './viewer';
+import { namedView, parseViewName } from './views';
 import { hasScene, loadWorldFactory, MissingSceneError } from './world';
 
 // The gallery must stay free of three.js: ./viewer and ./review are imported
@@ -64,7 +65,8 @@ history.scrollRestoration = 'manual';
 
 type Route =
   | { kind: 'gallery' }
-  | { kind: 'world'; id: WorldId }
+  /** `view` is a named entry view of that world (src/views.ts), never an arbitrary pose. */
+  | { kind: 'world'; id: WorldId; view?: string }
   /** The create page; `query` is the last search submitted there. */
   | { kind: 'create'; query: string }
   /** A world made in the studio and kept in this browser. */
@@ -113,7 +115,10 @@ function parseStudioId(value: string): string | null {
  * Gallery at the root. ?world=<id> opens a world (or, for a work whose world
  * is not built, its original full window). ?create=1 (with &q=<query>) is the
  * create page and ?studio=<id> a world made there; a studio id this browser
- * cannot parse opens the create page. The legacy #paris link and ?review=1
+ * cannot parse opens the create page. ?view=<name> beside a world picks one of
+ * that world's few named entry views; any other name is ignored. A world beats
+ * ?studio and ?create when they are combined, and ?view means nothing without
+ * a world. The legacy #paris link and ?review=1
  * without a world both open Paris.
  */
 function readRoute(): Route {
@@ -121,7 +126,9 @@ function readRoute(): Route {
   const world = search.get('world');
   if (world !== null) {
     const id = parseWorldId(world);
-    return id ? { kind: 'world', id } : { kind: 'gallery' };
+    if (!id) return { kind: 'gallery' };
+    const view = parseViewName(id, search.get('view'));
+    return view ? { kind: 'world', id, view } : { kind: 'world', id };
   }
   const studio = search.get('studio');
   if (studio !== null) {
@@ -140,9 +147,10 @@ function readRoute(): Route {
 function urlFor(route: Route): string {
   const url = new URL(location.href);
   url.hash = '';
-  for (const key of ['world', 'studio', 'create', 'q']) url.searchParams.delete(key);
+  for (const key of ['world', 'view', 'studio', 'create', 'q']) url.searchParams.delete(key);
   if (route.kind === 'world') {
     url.searchParams.set('world', route.id);
+    if (route.view) url.searchParams.set('view', route.view);
   } else if (route.kind === 'studio') {
     url.searchParams.set('studio', route.id);
   } else {
@@ -187,10 +195,16 @@ let current: StageSubject | null = null;
 let lastLeft: StageSubject | { kind: 'create' } | null = null;
 /** Increments on every route change and retry; stale async work checks it. */
 let routeToken = 0;
+/**
+ * The named entry view the current world was asked to open at, until that world
+ * is ready (or the visitor leaves). It belongs to one world, so another world
+ * never inherits it, and a later Retry after a walk does not reuse it.
+ */
+let entryView: { world: WorldId; name: string } | null = null;
 
 function render(route: Route, extra: RenderExtra = {}): void {
   activeRoute = route;
-  if (route.kind === 'world') showWorld(route.id);
+  if (route.kind === 'world') showWorld(route.id, route.view);
   else if (route.kind === 'studio') showStudio(route.id);
   else if (route.kind === 'create') showCreate(route, extra);
   else showGallery();
@@ -613,7 +627,11 @@ async function startWorld(id: WorldId): Promise<void> {
   }
   if (token !== routeToken || current?.kind !== 'world' || current.id !== id) return;
   active.controls.setEnabled(true);
-  await active.load(() => loadWorldFactory(id));
+  // Only this world's own named view, looked up in src/views.ts; the viewer
+  // checks it against the built world and otherwise opens at the start pose.
+  const view = entryView?.world === id ? namedView(id, entryView.name) : null;
+  await active.load(() => loadWorldFactory(id), view);
+  if (token === routeToken && active.currentStatus === 'ready') entryView = null;
 }
 
 let sourceHidden = sessionStorage.getItem('pw-source-hidden') === '1';
@@ -684,6 +702,7 @@ function releaseStageImage(): void {
 function leaveStage(): void {
   routeToken += 1;
   current = null;
+  entryView = null;
   closeDialogs();
   if (viewer) {
     viewer.controls.setEnabled(false);
@@ -698,6 +717,7 @@ function leaveStage(): void {
 function enterStage(subject: StageSubject): void {
   leaveCreate();
   current = subject;
+  if (subject.kind !== 'world') entryView = null;
   lastLeft = subject;
   closeDialogs();
   root.classList.add('in-world');
@@ -707,11 +727,12 @@ function enterStage(subject: StageSubject): void {
   worldKind.hidden = subject.kind !== 'studio';
 }
 
-function showWorld(id: WorldId): void {
+function showWorld(id: WorldId, view?: string): void {
   const entry = worldEntry(id);
   const changed = current?.kind !== 'world' || current.id !== id;
   if (changed) releaseStageImage();
   enterStage({ kind: 'world', id });
+  entryView = view ? { world: id, name: view } : null;
   document.title = `${entry.title}, ${entry.artist} | Painting Worlds`;
 
   if (changed || !poster.getAttribute('src')) {
@@ -1056,7 +1077,12 @@ compareDialog.addEventListener('close', () => compareWorld.replaceChildren());
     (route.kind === 'studio' && params.get('studio') !== route.id) ||
     (route.kind === 'create' && (params.has('studio') || params.has('review') || (params.get('q') ?? '') !== route.query));
   const missingStudio = route.kind === 'create' && params.has('studio');
-  if (location.hash === '#paris' || loose || (route.kind === 'gallery' && (params.has('world') || params.has('studio') || params.has('create')))) {
+  // A ?view the address cannot keep (no world, another world's name, an unknown
+  // name or an untidy one), or a view link that also carries ?studio or ?create.
+  const strayView =
+    (params.has('view') && (route.kind !== 'world' || params.get('view') !== route.view)) ||
+    (route.kind === 'world' && route.view !== undefined && (params.has('studio') || params.has('create')));
+  if (location.hash === '#paris' || loose || strayView || (route.kind === 'gallery' && (params.has('world') || params.has('studio') || params.has('create')))) {
     history.replaceState(stateFor(route), '', canonical);
   } else {
     history.replaceState({ ...historyState(), ...stateFor(route) }, '');

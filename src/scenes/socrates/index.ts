@@ -34,10 +34,10 @@ export const createWorld = makeAtelier({
   roomHalfWidth: 6.2,
   bounded,
   cast: CAST,
-  build(a) {
+  async build(a) {
     const paint = new Paint(a);
     const room = buildRoom(a, paint);
     const furniture = buildFurniture(a, paint);
-    buildFigures(a, room, furniture);
+    await buildFigures(a, room, furniture);
   },
 });

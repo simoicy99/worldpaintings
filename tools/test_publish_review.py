@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import importlib.util
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -70,6 +71,49 @@ class IndexLinks(unittest.TestCase):
         page = pr.render_index([plan], None)
         self.assertIn('paris/walks.mp4#t=0.30,21.13"', page)
         self.assertIn('paris/walks.mp4#t=21.13,27.92"', page)
+
+
+class FigureReview(unittest.TestCase):
+    """--figure-review with synthetic temporary evidence (no repository files)."""
+    JPEG = b'\xff\xd8\xff\xe0' + b'x' * 16 + b'\xff\xd9'
+    MP4 = b'\x00\x00\x00\x18ftypisom' + b'\x00' * 8 + b'moov' + b'mdat'
+
+    def fixture(self, root: Path):
+        d = root / 'evidence' / pr.FIGURE_DIR
+        d.mkdir(parents=True)
+        for name in pr.FIGURE_FILES:
+            data = (self.JPEG if name.endswith('.jpg') else self.MP4 if name.endswith('.mp4')
+                    else b'{}' if name.endswith('.json') else b'<!doctype html>')
+            (d / name).write_bytes(data)
+        return root / 'evidence', d
+
+    def test_exports_every_declared_file(self):
+        with tempfile.TemporaryDirectory() as t:
+            ev, _ = self.fixture(Path(t))
+            errors = []
+            copies = pr.plan_figure_review(ev, errors)
+            self.assertEqual(errors, [])
+            self.assertEqual([n for _, n in copies], list(pr.FIGURE_FILES))
+            self.assertEqual(len(pr.FIGURE_FILES), 16)
+            self.assertEqual(pr.atomic_write(Path(t) / 'out' / pr.FIGURE_DIR / 'phone-check.jpg', src=copies[0][0]), 'written')
+
+    def test_missing_or_empty_fails_clearly(self):
+        with tempfile.TemporaryDirectory() as t:
+            ev, d = self.fixture(Path(t))
+            (d / 'geometry-comparisons.jpg').unlink()
+            (d / 'socrates-aisle.mp4').write_bytes(b'')
+            errors = []
+            pr.plan_figure_review(ev, errors)
+            self.assertEqual(len(errors), 2)
+            self.assertIn('geometry-comparisons.jpg', errors[0])
+            self.assertIn('socrates-aisle.mp4', errors[1])
+
+    def test_index_link_is_opt_in(self):
+        plan = {'id': 'paris', 'ref': {'title': 'T', 'artist': 'A', 'date': '', 'museum': '', 'record': '', 'rights': ''},
+                'walks': [], 'anchor': False, 'revision': 'abcdef012', 'emulated': True, 'phone': 'p'}
+        self.assertNotIn('figure-reconstruction', pr.render_index([plan], None))
+        page = pr.render_index([plan], None, True)
+        self.assertEqual(page.count('figure-reconstruction/index.html'), 1)
 
 
 if __name__ == '__main__':

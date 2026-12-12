@@ -35,7 +35,7 @@ export const TABLE = {
   apron: 0.1,
   leg: 0.075,
   /** painted leg columns at the front (x) */
-  legFront: [-0.396, 0.279] as const,
+  legFront: [-0.408, 0.279] as const,
   /** back legs, a little inside: Cezanne narrows the far side */
   legBack: [-0.35, 0.235] as const,
 } as const;

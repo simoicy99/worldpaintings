@@ -1,0 +1,62 @@
+// Named entry views: a few surveyed places a visitor can be sent to by link,
+// such as ?world=socrates&view=right-aisle. Runtime code here must stay free of
+// three.js, because the gallery entry (main.ts) reads it before any world opens.
+
+import type { WalkableWorld } from './world';
+
+/** A previously walked public viewing pose. Metres and degrees, as in WalkableWorld.start. */
+export interface NamedView {
+  position: readonly [number, number, number];
+  yaw: number;
+  pitch: number;
+}
+
+/**
+ * Only these (world, name) pairs exist. Each is the pose a real keyboard and
+ * pointer walk from Reset ended on in the public site's survey, copied as
+ * recorded. A name is looked up here and nowhere else: nothing from the
+ * address is ever turned into a coordinate.
+ */
+const NAMED_VIEWS: Readonly<Record<string, Readonly<Record<string, NamedView>>>> = {
+  socrates: { 'right-aisle': { position: [3.896, 1.55, -5.9184], yaw: 83.732, pitch: 1.005 } },
+  'card-players': { 'blue-coat': { position: [1.6999, 1.58, -4.0036], yaw: 103.826, pitch: -13.966 } },
+  'madame-x': { profile: { position: [1.2484, 1.6, -4.4387], yaw: 94.899, pitch: 4.491 } },
+};
+
+/** The view `name` of world `worldId`, or null for any other pair (including inherited keys such as `constructor`). */
+export function namedView(worldId: string, name: string | null): NamedView | null {
+  if (name === null || !Object.hasOwn(NAMED_VIEWS, worldId)) return null;
+  const views = NAMED_VIEWS[worldId];
+  return views && Object.hasOwn(views, name) ? (views[name] ?? null) : null;
+}
+
+/** The view named by a link for this world, tidied (trimmed, lower case), or null if there is no such view. */
+export function parseViewName(worldId: string, value: string | null): string | null {
+  if (value === null) return null;
+  const name = value.trim().toLowerCase();
+  return namedView(worldId, name) ? name : null;
+}
+
+/** How far the recorded eye height may differ from the scene's present one (metres). */
+const EYE_TOLERANCE = 0.05;
+
+/**
+ * Whether the loaded world still offers this place: the spot can be stood on,
+ * the ground there is a number, and the eye sits at the world's own eye height
+ * above it. A scene that has changed since the survey fails this and the
+ * visitor gets the ordinary opening.
+ */
+export function viewIsStandable(
+  view: NamedView,
+  world: Pick<WalkableWorld, 'canStand' | 'groundY'>,
+  eyeHeight: number,
+): boolean {
+  const [x, y, z] = view.position;
+  try {
+    if (world.canStand(x, z) !== true) return false;
+    const ground = world.groundY(x, z);
+    return Number.isFinite(ground) && Math.abs(y - (ground + eyeHeight)) <= EYE_TOLERANCE;
+  } catch {
+    return false;
+  }
+}

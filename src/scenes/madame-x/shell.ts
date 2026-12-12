@@ -228,7 +228,7 @@ export function buildBackdrop(a: AtelierContext, paint: Painting, outlines: Read
         // outward normal of a counter-clockwise ring in image (y down) coordinates
         const nx = (by - ay) / len;
         const ny = -(bx - ax) / len;
-        for (const off of [14, 22]) {
+        for (const off of HALO_SAMPLES) {
           const sx = x + nx * off;
           const sy = y + ny * off;
           if (inAny(sx, sy)) continue;
@@ -311,8 +311,14 @@ function inside(r: ReadonlyArray<P2>, x: number, y: number): boolean {
   return c;
 }
 
+/**
+ * The membrane carries his wall wherever his id map says he saw wall (paint.ts: six pixels clear
+ * of any traced object), so only the contour and that thin margin are its own paint: coloured from
+ * his wall just beyond the margin, so the two meet without a step (no light outline round her).
+ */
 const RIM_SOLID = 6;
 const RIM_OUT = 18;
+const HALO_SAMPLES = [14, 22] as const;
 
 function segDist(r: ReadonlyArray<P2>, x: number, y: number): number {
   let best = Infinity;

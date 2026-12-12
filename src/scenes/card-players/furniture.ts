@@ -2,7 +2,8 @@ import * as THREE from 'three';
 import type { AtelierContext } from '../../atelier';
 import { merge, type Paint } from './paint';
 import { CENTER_PLAYER, RIGHT_PLAYER, SIDEBOARD, TABLE, ROOM } from './plan';
-import { CHAIR_FRONT_LEG, CHAIR_POST, CHAIR_RUNGS, TABLE_PAINT, WALL_PIPES } from './traces';
+import { cardAtlas, cardGeometry, type CardFace } from './cards';
+import { CHAIR_FRONT_LEG, CHAIR_POST, CHAIR_RUNGS, TABLE_BACK_LEG, TABLE_LEFT_END, TABLE_PAINT, TABLE_RIGHT_END, TABLE_THINGS, TABLE_TOP, WALL_PIPES } from './traces';
 
 const WOOD = '#8a5a32';
 const WOOD_DARK = '#5a3a24';
@@ -24,8 +25,15 @@ export function buildTable(a: AtelierContext, P: Paint): Furniture {
   const cz = (T.front + T.back) / 2;
   const w = T.x1 - T.x0;
   const d = T.front - T.back;
-  // top: a thick scrubbed board with a slight bevel at the front
-  P.box('card-table:top', [cx, T.top - T.slab / 2, cz], [w, T.slab, d], paint, g);
+  // Top: a thick scrubbed board. It is painted like the room's surfaces: the canvas where the
+  // painter saw bare top; where a man's arm, a hand or the cards lay on it in the picture, the top
+  // as Cézanne painted it round them, filled in (never the arm, never flat grey); and off the
+  // canvas, his own pale touch sampled from the bare front of the top.
+  const touch = P.splat([[0.28, 0.695, 0.44, 0.712], [0.58, 0.7, 0.69, 0.716]], { seed: 41, size: 512 });
+  const topMat = P.surface({ tex: touch.tex, mean: touch.mean, au: new THREE.Vector3(1 / 0.7, 0, 0), av: new THREE.Vector3(0, 0, 1 / 0.7), lit: 0.8 });
+  const topGeo = new THREE.BoxGeometry(w, T.slab, d, Math.round(w / 0.12), 1, Math.round(d / 0.12));
+  topGeo.translate(cx, T.top - T.slab / 2, cz);
+  P.mesh('card-table:top', topGeo, topMat, g, { object: false });
   const ap = T.top - T.slab;
   const apronY = ap - T.apron / 2;
   const legW = T.leg;
@@ -75,39 +83,48 @@ export function buildTable(a: AtelierContext, P: Paint): Furniture {
   P.mesh('card-table:knob', kg, P.object('#d7dad6'), g);
   a.erase(TABLE_PAINT);
   P.claim(5, TABLE_PAINT, 3.5);
+  // the top itself: what the arms and hands leave of it (their nearer claims win)
+  P.claim(5, TABLE_TOP, 3.5);
+  // its two ends, where the men's broad outlines overlap them: nearer than the men
+  P.claim(5, TABLE_LEFT_END, 3.3);
+  P.claim(5, TABLE_RIGHT_END, 3.3);
+  P.claim(5, TABLE_BACK_LEG, 3.7);
 
-  /* ----- on the top: the spread of cards, folded tobacco paper, a white clay pipe ----- */
+  /* ----- on the top: the cards, folded tobacco paper, a white clay pipe ----- */
+  // Laid where Cézanne put them (measured on the crop): a pale card by the left player's fingers,
+  // the court card with its red, blue and yellow in the middle, a second pale card below it, the
+  // grey folded paper and the pipe. The cards carry their own painted faces (they read from any
+  // side of the table); the table top under the painted group takes its own paint, not theirs.
   const topY = T.top;
-  const card = P.object('#e9e4d6', 0.85, 5);
-  const cards: THREE.BufferGeometry[] = [];
-  const cc = P.onPlaneY(0.523, 0.649, topY + 0.002);
-  for (let i = 0; i < 5; i++) {
-    const cg = new THREE.BoxGeometry(0.058, 0.0018, 0.088);
-    cg.rotateY(-0.5 + i * 0.22);
-    cg.translate(cc.x - 0.05 + i * 0.026, topY + 0.001 + i * 0.0009, cc.z + (i % 2) * 0.006);
-    cards.push(cg);
-  }
-  // the two face-down cards in front of the left player's hand
-  const c2 = P.onPlaneY(0.478, 0.641, topY + 0.002);
-  for (let i = 0; i < 2; i++) {
-    const cg = new THREE.BoxGeometry(0.058, 0.0018, 0.088);
-    cg.rotateY(0.3 + i * 0.15);
-    cg.translate(c2.x + i * 0.02, topY + 0.001 + i * 0.001, c2.z);
-    cards.push(cg);
-  }
-  const cardsMesh = P.mesh('card-table:cards', merge(cards), card, g);
-  const paper = P.onPlaneY(0.476, 0.69, topY);
-  const pg = new THREE.BoxGeometry(0.075, 0.012, 0.12, 2, 1, 2);
+  P.claim(8, TABLE_THINGS, 3.45);
+  const deck = P.object('#ffffff', 0.85, 0);
+  deck.map = cardAtlas();
+  const lay = (face: CardFace, px: number, py: number, rot: number, lift: number): THREE.BufferGeometry => {
+    const c = P.onPlaneY(px / 1680, py / 1325, topY);
+    const cg = cardGeometry(face);
+    cg.rotateY(rot);
+    cg.translate(c.x, topY + 0.00045 + lift, c.z);
+    return cg;
+  };
+  const cardsMesh = P.mesh(
+    'card-table:cards',
+    merge([lay('court', 878, 861, Math.PI / 2 - 0.08, 0.0009), lay('hearts', 870, 858, Math.PI / 2 + 0.12, 0), lay('clubs', 806, 854, 0.35, 0), lay('diamonds', 833, 886, Math.PI / 2 - 0.25, 0)]),
+    deck,
+    g,
+    { paint: 0 },
+  );
+  const paper = P.onPlaneY(802 / 1680, 914 / 1325, topY);
+  const pg = new THREE.BoxGeometry(0.075, 0.012, 0.11, 2, 1, 2);
   const pp = pg.getAttribute('position') as THREE.BufferAttribute;
   for (let i = 0; i < pp.count; i++) if (pp.getY(i) > 0 && pp.getX(i) > 0.01) pp.setY(i, pp.getY(i) + 0.006); // folded edge
   pg.rotateY(0.55);
   pg.translate(paper.x, topY + 0.006, paper.z);
-  P.mesh('card-table:tobacco-paper', pg, P.object('#4c4d50', 0.8), g);
+  P.mesh('card-table:tobacco-paper', pg, P.object('#5a5c60', 0.8), g);
   // clay pipe lying on its side, bowl toward the painter at the table edge
-  const stemEnd = P.onPlaneY(0.5, 0.676, topY + 0.008);
-  const bowlC = P.onPlaneY(0.545, 0.697, topY + 0.02);
+  const stemEnd = P.onPlaneY(860 / 1680, 899 / 1325, topY + 0.007);
+  const bowlC = P.onPlaneY(913 / 1680, 922 / 1325, topY + 0.019);
   const clay = P.object('#ebe6d8', 0.85);
-  P.limb('card-table:pipe-stem', stemEnd, bowlC, 0.006, 0.0065, clay, g, 8);
+  P.limb('card-table:pipe-stem', stemEnd, bowlC, 0.0055, 0.0062, clay, g, 8);
   const bowl = new THREE.LatheGeometry(
     [new THREE.Vector2(0.001, 0), new THREE.Vector2(0.012, 0.004), new THREE.Vector2(0.017, 0.022), new THREE.Vector2(0.018, 0.04), new THREE.Vector2(0.012, 0.04), new THREE.Vector2(0.011, 0.012)],
     14,
@@ -115,12 +132,6 @@ export function buildTable(a: AtelierContext, P: Paint): Furniture {
   bowl.rotateX(Math.PI / 2 - 0.2);
   bowl.translate(bowlC.x, topY + 0.019, bowlC.z + 0.004);
   P.mesh('card-table:pipe-bowl', bowl, clay, g);
-  // shallow coins of light where cards were played earlier: a second spread by the right hand
-  const c3 = P.onPlaneY(0.585, 0.66, topY + 0.002);
-  const cg3 = new THREE.BoxGeometry(0.058, 0.0018, 0.088);
-  cg3.rotateY(-0.2);
-  cg3.translate(c3.x, topY + 0.001, c3.z);
-  P.mesh('card-table:dealt', cg3, card, g);
   return { drawer, cards: cardsMesh, table: g };
 }
 

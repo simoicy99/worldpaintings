@@ -2,6 +2,7 @@ import { makeAtelier } from '../../atelier';
 import { Painting } from './paint';
 import { CAM, ROOM, SHADOW, SITTER } from './plan';
 import { buildSitter } from './sitter';
+import { buildEdges } from './edges';
 import { buildBackdrop, buildShell } from './shell';
 import { buildStudio } from './studio';
 import { buildTable, stampTableNear } from './table';
@@ -31,7 +32,7 @@ export const createWorld = makeAtelier({
   ceiling: ROOM.ceiling,
   roomHalfWidth: ROOM.halfWidth,
   cast: SHADOW,
-  build(a) {
+  async build(a) {
     const paint = new Painting(a);
     const ids = {
       drum: paint.id(),
@@ -56,7 +57,14 @@ export const createWorld = makeAtelier({
     paint.stamp(ids.fan, FAN);
     stampTableNear(paint, ids, 'front');
 
-    const sitter = buildSitter(a, paint, ids);
+    const sitter = await buildSitter(a, paint, ids);
+    // the world's release takes its root off the scene (and so does a failed build): the shared
+    // portrait's textures and geometry go with it
+    const release = (): void => {
+      a.scene.removeEventListener('removed', release);
+      sitter.dispose();
+    };
+    a.scene.addEventListener('removed', release);
     // her skirt and the pooled train are not walked on
     a.rectBlock(-0.2, -SITTER.depth - 0.36, 0.34, -SITTER.depth + 0.22);
     let x0 = Infinity;
@@ -73,6 +81,7 @@ export const createWorld = makeAtelier({
 
     buildStudio(a);
     buildShell(a, paint);
+    buildEdges(a, paint);
     buildBackdrop(a, paint, [...[BODY, RIGHT_ARM, LEFT_ARM, FAN, TRAIN, TABLETOP, FRONT_LEG, BACK_LEG, RING].map(uvs), ...table.hulls]);
   },
 });

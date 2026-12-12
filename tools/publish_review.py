@@ -7,6 +7,12 @@ writes <out>/<id>/... and finally <out>/index.html. Standard library only.
 
     python3 tools/publish_review.py --out dist/review paris giverny
     python3 tools/publish_review.py --out dist/review --all --expect 25
+    python3 tools/publish_review.py --out dist/review --all --expect 45 --figure-review
+
+--figure-review is opt-in. It also exports the checked-in figure review
+(evidence/figure-reconstruction/) to <out>/figure-reconstruction/ and links it
+once from the index. Every declared file must exist and be non-empty, or
+nothing is written.
 
 Nothing is ever deleted. Source evidence is never written. No network, no git.
 """
@@ -308,6 +314,33 @@ def plan_world(evidence: Path, refs: Path, world: str) -> dict:
     }
 
 
+FIGURE_DIR = "figure-reconstruction"
+FIGURE_FILES = (
+    "index.html",
+    *(f"{w}-{k}.jpg" for w in ("socrates", "card-players", "madame-x") for k in ("before", "after")),
+    "opening-comparisons.jpg", "geometry-comparisons.jpg", "phone-check.jpg",
+    "socrates-aisle.mp4", "socrates-passage.mp4",
+    "verification.json",
+    "gallery-walks-01-15.jpg", "gallery-walks-16-30.jpg", "gallery-walks-31-45.jpg",
+)
+
+
+def plan_figure_review(evidence: Path, errors: list) -> list:
+    """(source, name) for every declared figure-review file; problems go to errors."""
+    root = evidence / FIGURE_DIR
+    copies = []
+    for name in FIGURE_FILES:
+        try:
+            src = safe_file(root, name, f"figure review {name}")
+            check_media(src, f"figure review {name}")
+            if name.endswith(".json"):
+                load_json(src)
+            copies.append((src, name))
+        except Fail as ex:
+            errors.append(str(ex))
+    return copies
+
+
 def discover(evidence: Path) -> list[str]:
     ids = []
     for d in sorted(evidence.iterdir()):
@@ -391,7 +424,7 @@ footer{padding-bottom:2rem;color:var(--mute);font-size:.9rem}
 """
 
 
-def render_index(plans: list[dict], report: str | None) -> str:
+def render_index(plans: list[dict], report: str | None, figure: bool = False) -> str:
     rows = []
     for p in plans:
         i, r = p["id"], p["ref"]
@@ -415,6 +448,8 @@ def render_index(plans: list[dict], report: str | None) -> str:
 <td data-label="Reference"><ul><li>{src_link}</li>{rights}</ul></td>
 </tr>""")
     rep = f' <a href="{e(report)}">Jump report</a>.' if report else ""
+    fig = (f' <a href="{FIGURE_DIR}/index.html">Walking around the figures</a>, old and revised views '
+           'of three worlds, with a survey of the gallery.') if figure else ""
     revs = ", ".join(sorted({p["revision"][:8] for p in plans}))
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
@@ -422,7 +457,7 @@ def render_index(plans: list[dict], report: str | None) -> str:
 <title>Painting worlds: review index</title>
 <style>{CSS}</style></head><body>
 <header><h1>Painting worlds: review index</h1>
-<p>Each row opens the playable world, shows the painting beside its render, plays the two recorded walks and a phone film.{rep}</p>
+<p>Each row opens the playable world, shows the painting beside its render, plays the two recorded walks and a phone film.{rep}{fig}</p>
 <p class="mute">Phone films are Chrome device emulation on a desktop (touch input, phone screen size), not a real phone. Reference images are the museums’ own public images, linked from each row.</p></header>
 <main><table><caption>{len(plans)} works, in review order</caption>
 <thead><tr><th scope="col">Work</th><th scope="col">Walk in</th><th scope="col">Original and render</th><th scope="col">Two walks</th><th scope="col">Phone film</th><th scope="col">Reference</th></tr></thead>
@@ -445,6 +480,8 @@ def main(argv=None) -> int:
     ap.add_argument("--evidence", default=str(REPO / "evidence"), help="evidence root (read only)")
     ap.add_argument("--references", default=str(REPO / "references"))
     ap.add_argument("--jump-report", help="one verified report (.jpg/.png/.webp/.json) to copy and link")
+    ap.add_argument("--figure-review", action="store_true",
+                    help="also export evidence/figure-reconstruction/ and link it from the index (fails if any file is missing or empty)")
     a = ap.parse_args(argv)
 
     evidence, refs = Path(a.evidence).resolve(), Path(a.references).resolve()
@@ -476,6 +513,11 @@ def main(argv=None) -> int:
             errors.append(str(ex))
         except Exception as ex:  # unexpected record shape: still loud, never skipped
             errors.append(f"{w}: unreadable evidence ({type(ex).__name__}: {ex})")
+    figure = []
+    if a.figure_review:
+        if FIGURE_DIR in ids:
+            errors.append(f"world id {FIGURE_DIR!r} collides with the figure review folder")
+        figure = plan_figure_review(evidence, errors)
     report = None
     if a.jump_report:
         rp = Path(a.jump_report).resolve()
@@ -500,7 +542,10 @@ def main(argv=None) -> int:
         report_href = "jump-report" + report.suffix.lower()
         counts[atomic_write(out / report_href, src=report)] += 1
 
-    page = render_index(plans, report_href)
+    for src, name in figure:
+        counts[atomic_write(out / FIGURE_DIR / name, src=src)] += 1
+
+    page = render_index(plans, report_href, bool(figure))
     # every link in the index must resolve to a copied file (or the playable world)
     for href in re.findall(r'href="([^"]+)"', page):
         if href.startswith(("https://", "../?world=")):
@@ -509,7 +554,8 @@ def main(argv=None) -> int:
             print(f"index link has no file: {href}", file=sys.stderr)
             return 1
     counts[atomic_write(out / "index.html", data=page.encode("utf-8"))] += 1
-    print(f"published {len(plans)} worlds to {out}: {counts['written']} files written, {counts['same']} unchanged")
+    extra = f" and the figure review ({len(figure)} files)" if figure else ""
+    print(f"published {len(plans)} worlds{extra} to {out}: {counts['written']} files written, {counts['same']} unchanged")
     return 0
 
 

@@ -18,30 +18,30 @@
     "sha256": "c5a9b79b8441e2166429ca17ca0cda2a69a522c9f5f74984a187e1d3bf002f06",
     "url": "https://images.metmuseum.org/CRDImages/ep/original/DP231550.jpg"
   },
-  "coordinates": "Origin at upper left of the saved crop. The five landmarks were marked on the museum image before building.",
+  "coordinates": "Origin at upper left of the saved crop. Five landmarks were marked on the museum image before building, except those listed in \"remeasured\", which were remeasured on the original crop in a later 300% close-up review (not before the build); their first-pass values remain in Git history.",
   "anchors": [
     {
       "id": "pipe",
-      "description": "Short pipe from the standing observer’s mouth",
+      "description": "Pale clay stem of the standing man’s pipe",
       "pixel": [
         626,
-        142
+        155
       ],
       "uv": [
         0.372619,
-        0.10717
+        0.116981
       ]
     },
     {
       "id": "left-hat",
-      "description": "Chestnut brim of the left player",
+      "description": "Dark forward brim of the left player’s hat",
       "pixel": [
         494,
-        406
+        430
       ],
       "uv": [
         0.294048,
-        0.306415
+        0.324528
       ]
     },
     {
@@ -80,5 +80,9 @@
         0.781887
       ]
     }
+  ],
+  "remeasured": [
+    "left-hat",
+    "pipe"
   ]
 }

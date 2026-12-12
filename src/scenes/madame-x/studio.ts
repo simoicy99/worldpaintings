@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import type { AtelierContext } from '../../atelier';
-import { BENCH, DOOR, EASEL, ROOM, SCREEN, STOOL, TABORET, WINDOW } from './plan';
+import { BENCH, DOOR, EASEL, ROOM, SCREEN, SRC, STOOL, TABORET, WINDOW } from './plan';
 
 const WOOD = '#4d3828';
 const WOOD_DARK = '#2f2219';
@@ -85,15 +85,26 @@ function floorboards(a: AtelierContext): void {
   const pos: number[] = [];
   const col: number[] = [];
   const hw = ROOM.halfWidth;
+  // the seams arrive gradually past the canvas's edge, where his floor is carried on into the room
+  // (edges.ts), instead of starting as a ruled line beside it
+  const A = SRC.w / SRC.h;
+  const v3 = new THREE.Vector3();
+  const reach = (x: number, z: number): number => {
+    const q = a.project(v3.set(x, 0, z));
+    if (!q) return 1;
+    const d = Math.hypot(Math.max(-q.u, q.u - 1, 0) * A, Math.max(-q.v, q.v - 1, 0));
+    const t = Math.min(1, Math.max(0, (d - 0.06) / 0.34));
+    return t * t * (3 - 2 * t);
+  };
   const quad = (x0: number, z0: number, x1: number, z1: number, c: number, y: number) => {
     const b = pos.length / 3;
     pos.push(x0, y, z0, x1, y, z0, x1, y, z1, x0, y, z1);
-    for (let k = 0; k < 4; k++) col.push(c, c * 0.84, c * 0.66, 1);
+    for (const [x, z] of [[x0, z0], [x1, z0], [x1, z1], [x0, z1]]) col.push(c, c * 0.84, c * 0.66, reach(x, z));
     return b;
   };
   const idx: number[] = [];
   const board = 0.15;
-  const seg = 0.25;
+  const seg = 0.12;
   let n = 0;
   for (let x = -hw + board; x < hw - 0.02; x += board) {
     n++;

@@ -14,7 +14,11 @@ export interface TableIds {
 }
 
 const GILT_R = TABLE.r + 0.003;
-const BAND = { y0: 0.736, y1: 0.758 } as const;
+/**
+ * The gilt band is the top's whole edge, as he painted it: at the frame's left edge it is a thin
+ * bright rim (about 10 px, 12 mm) directly under the mahogany surface, with no wooden edge above it
+ */
+const BAND = { y0: 0.763, y1: 0.7745 } as const;
 
 /**
  * The gueridon: a round mahogany top with a gilt band, three slender gilt-bronze legs (caryatid
@@ -40,9 +44,9 @@ export function buildTable(a: AtelierContext, paint: Painting, ids: TableIds): {
   };
 
   /* ----- top: mahogany slab, gilt band, shallow apron ----- */
-  const topMat = paint.material(ids.top, { fill: mahogany, shade: [0.6, 0.5, 1.08] });
-  const giltTop = paint.material(ids.top, { fill: gilt, shade: [0.62, 0.55, 1.12] });
-  const top = put('madame-x:tabletop', new THREE.CylinderGeometry(TABLE.r, TABLE.r, TABLE.top - BAND.y1, 144, 1), topMat, (TABLE.top + BAND.y1) / 2);
+  const topMat = paint.material(ids.top, { fill: mahogany, shade: [0.6, 0.5, 1.08], facing: [0.03, 0.1] });
+  const giltTop = paint.material(ids.top, { fill: gilt, shade: [0.62, 0.55, 1.12], facing: [0.06, 0.18] });
+  const top = put('madame-x:tabletop', new THREE.CylinderGeometry(TABLE.r, TABLE.r, TABLE.top - BAND.y0, 144, 1), topMat, (TABLE.top + BAND.y0) / 2);
   put('madame-x:table-band', new THREE.CylinderGeometry(GILT_R, GILT_R - 0.004, BAND.y1 - BAND.y0, 144, 2), giltTop, (BAND.y0 + BAND.y1) / 2).castShadow = false;
   const apron = put('madame-x:table-apron', new THREE.CylinderGeometry(0.36, 0.37, 0.03, 96, 1), topMat, BAND.y0 - 0.015);
   // the top's own shadow would fall on the floor the painter saw between the legs: it casts none
@@ -62,7 +66,7 @@ export function buildTable(a: AtelierContext, paint: Painting, ids: TableIds): {
       floorY: 0.0,
       fill: () => gilt,
     });
-    const m = new THREE.Mesh(c.geometry, paint.material(id, { shade: [0.62, 0.6, 1.15] }));
+    const m = new THREE.Mesh(c.geometry, paint.material(id, { shade: [0.62, 0.6, 1.15], facing: [0.1, 0.25] }));
     m.name = name;
     m.castShadow = true;
     g.add(m);
@@ -74,12 +78,12 @@ export function buildTable(a: AtelierContext, paint: Painting, ids: TableIds): {
   thirdLeg(g, paint.material(0, { fill: gilt, shade: [0.6, 0.62, 1.15] }), TABLE.third[0], TABLE.third[1]);
 
   /* ----- ring stretcher and drum ----- */
-  const ring = put('madame-x:ring-stretcher', new THREE.TorusGeometry(TABLE.ring.r, 0.011, 12, 200), paint.material(ids.ring, { fill: gilt }), TABLE.ring.y);
+  const ring = put('madame-x:ring-stretcher', new THREE.TorusGeometry(TABLE.ring.r, 0.011, 12, 200), paint.material(ids.ring, { fill: gilt, facing: [0.05, 0.15] }), TABLE.ring.y);
   ring.rotation.x = Math.PI / 2;
-  put('madame-x:drum-side', new THREE.CylinderGeometry(TABLE.drum.r, TABLE.drum.r + 0.01, TABLE.drum.h, 120, 1, true), paint.material(ids.drum, { fill: drumFill }), TABLE.drum.h / 2);
-  const cap = put('madame-x:drum-top', new THREE.CircleGeometry(TABLE.drum.r, 96), paint.material(ids.drum, { fill: mahogany, tint: '#b49a88' }), TABLE.drum.h);
+  put('madame-x:drum-side', new THREE.CylinderGeometry(TABLE.drum.r, TABLE.drum.r + 0.01, TABLE.drum.h, 120, 1, true), paint.material(ids.drum, { fill: drumFill, facing: [0.1, 0.25] }), TABLE.drum.h / 2);
+  const cap = put('madame-x:drum-top', new THREE.CircleGeometry(TABLE.drum.r, 96), paint.material(ids.drum, { fill: mahogany, tint: '#b49a88', facing: [0.03, 0.1] }), TABLE.drum.h);
   cap.rotation.x = -Math.PI / 2;
-  const lip = put('madame-x:drum-lip', new THREE.TorusGeometry(TABLE.drum.r, 0.007, 8, 160), paint.material(ids.drum, { fill: gilt }), TABLE.drum.h);
+  const lip = put('madame-x:drum-lip', new THREE.TorusGeometry(TABLE.drum.r, 0.007, 8, 160), paint.material(ids.drum, { fill: gilt, facing: [0.05, 0.15] }), TABLE.drum.h);
   lip.rotation.x = Math.PI / 2;
 
   /* ----- what the painter saw of it ----- */

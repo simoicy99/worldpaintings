@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Walking around the figures | Painting Worlds</title>
+<meta name="description" content="Old and revised views of the figures in three Painting Worlds, each with a link to the live saved view.">
+<meta name="theme-color" content="#f3ede1">
+<style>
+@font-face{font-family:'Baskervville';font-style:normal;font-weight:400;font-display:swap;src:url('../../fonts/baskervville-latin-400.woff2') format('woff2')}
+@font-face{font-family:'Baskervville';font-style:italic;font-weight:400;font-display:swap;src:url('../../fonts/baskervville-italic-latin-400.woff2') format('woff2')}
+@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400;font-display:swap;src:url('../../fonts/instrument-sans-latin-400.woff2') format('woff2')}
+@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:600;font-display:swap;src:url('../../fonts/instrument-sans-latin-600.woff2') format('woff2')}
+:root{
+  --paper:#f3ede1;--paper-2:#e9e1d0;--ink:#23221f;--ink-soft:#46433c;--ink-mute:#6b665b;--rule:#cdc3ae;--oxblood:#6c1d26;--oxblood-deep:#4f141b;
+  --serif:'Baskervville','Baskerville','Libre Baskerville','Baskerville Old Face','Georgia','Times New Roman',serif;
+  --sans:'Instrument Sans',system-ui,-apple-system,'Segoe UI','Helvetica Neue','Arial',sans-serif;
+  --margin:clamp(1rem,3.2vw,3rem);
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:1.0625rem;line-height:1.55;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.skip-link{position:absolute;left:var(--margin);top:0;transform:translateY(-120%);background:var(--ink);color:var(--paper);padding:.6rem 1rem;font-family:var(--sans);font-size:.9rem;z-index:2}
+.skip-link:focus{transform:none}
+header,main,footer{max-width:72rem;margin:0 auto;padding-left:var(--margin);padding-right:var(--margin)}
+header{padding-top:clamp(1.5rem,4vw,3rem);padding-bottom:1.25rem;border-bottom:1px solid var(--rule)}
+h1,h2,h3{font-weight:400;line-height:1.15;margin:0}
+h1{font-size:clamp(2rem,5vw,3.25rem);letter-spacing:-.01em}
+h2{font-size:clamp(1.5rem,3.4vw,2.1rem)}
+h3{font-family:var(--sans);font-weight:600;font-size:.8125rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
+p{margin:.55rem 0;max-width:46rem}
+.lede{font-size:1.15rem;color:var(--ink-soft);margin-top:.75rem}
+.mute{color:var(--ink-mute);font-size:.95rem}
+a{color:var(--oxblood);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{color:var(--oxblood-deep)}
+a:focus-visible,video:focus-visible{outline:3px solid var(--oxblood);outline-offset:3px}
+.records{list-style:none;margin:1rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem .75rem;font-family:var(--sans);font-size:.9rem}
+.records a,.actions a{display:inline-flex;align-items:center;min-height:44px;padding:0 1rem;border:1px solid var(--rule);background:var(--paper-2);color:var(--ink);text-decoration:none;font-family:var(--sans);font-size:.9rem;font-weight:600}
+.records a:hover,.actions a:hover{border-color:var(--oxblood);color:var(--oxblood)}
+.actions a.primary{background:var(--oxblood);border-color:var(--oxblood);color:var(--paper)}
+.actions a.primary:hover{background:var(--oxblood-deep);border-color:var(--oxblood-deep);color:var(--paper)}
+section{padding:clamp(1.5rem,4vw,2.75rem) 0;border-bottom:1px solid var(--rule)}
+.actions{display:flex;flex-wrap:wrap;gap:.5rem .75rem;margin:1rem 0}
+.question{font-size:1.125rem;max-width:46rem}
+.question strong{font-family:var(--sans);font-weight:600;font-size:.8125rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);display:block;margin-bottom:.15rem}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:var(--margin);margin:1.25rem 0 0}
+.pair figure{margin:0;min-width:0}
+.pair figcaption{margin:0 0 .4rem}
+.pair img{display:block;width:100%;height:auto;aspect-ratio:1092/657;background:var(--paper-2);border:1px solid var(--rule)}
+.size{font-family:var(--sans);font-weight:400;letter-spacing:0;text-transform:none;color:var(--ink-mute)}
+.walks{margin-top:1.75rem}
+.films{display:grid;grid-template-columns:1fr 1fr;gap:var(--margin);margin-top:.5rem}
+.films figure{margin:0;min-width:0}
+.films figcaption{font-size:.95rem;margin:.35rem 0 0}
+video{display:block;width:100%;height:auto;background:var(--ink)}
+footer{padding-top:1.25rem;padding-bottom:2.5rem}
+@media (max-width:46rem){
+  .pair,.films{grid-template-columns:1fr}
+  .actions a{flex:1 1 100%;justify-content:center;text-align:center}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to the three figures</a>
+
+<header>
+  <h1>Walking around the figures</h1>
+  <p class="lede">Three worlds where the painted figures were rebuilt. Each section below links to the live saved view and to the artist's own starting view, and shows the old and revised captures side by side.</p>
+  <p class="mute">The saved views are places reached on the public site by walking from Reset with the keyboard and pointer. Opening one starts you there, and Reset or R still returns to the artist's view.</p>
+  <nav aria-label="Records for this page">
+    <ul class="records">
+      <li><a href="opening-comparisons.jpg">Source and opening contact sheet</a></li>
+      <li><a href="geometry-comparisons.jpg">Figure geometry with paint switched off</a></li>
+      <li><a href="phone-check.jpg">Phone check</a></li>
+      <li><a href="verification.json">verification.json</a></li>
+    </ul>
+  </nav>
+  <p class="mute">The geometry plate holds old and revised browser renders at the same angle with a normal material, so color shows surface direction.</p>
+</header>
+
+<main id="main">
+
+<section aria-labelledby="socrates">
+  <h2 id="socrates">The Death of Socrates</h2>
+  <p class="mute">Jacques Louis David</p>
+  <p class="question"><strong>The question</strong>At 84 degrees, is the face recognisable, and can one see the boy supporting the cup while Socrates reaches, separate from the raised finger?</p>
+  <p class="actions">
+    <a class="primary" href="../../?world=socrates&amp;view=right-aisle">Open the live saved view (right aisle)</a>
+    <a href="../../?world=socrates">Start from the artist's view</a>
+    <a href="https://www.metmuseum.org/art/collection/search/436105" rel="noopener">The original at full size, The Met</a>
+  </p>
+  <div class="pair">
+    <figure>
+      <figcaption><h3>Old <span class="size">1092 × 657</span></h3></figcaption>
+      <a href="socrates-before.jpg"><img src="socrates-before.jpg" width="1092" height="657" loading="lazy" decoding="async" alt="The Death of Socrates at the right aisle view, old capture"></a>
+    </figure>
+    <figure>
+      <figcaption><h3>Revised <span class="size">1092 × 657</span></h3></figcaption>
+      <a href="socrates-after.jpg"><img src="socrates-after.jpg" width="1092" height="657" loading="lazy" decoding="async" alt="The Death of Socrates at the right aisle view, revised capture"></a>
+    </figure>
+  </div>
+  <div class="walks">
+    <h3>Recorded walks</h3>
+    <div class="films">
+      <figure>
+        <video controls playsinline preload="metadata" aria-label="Socrates, walk along the aisle">
+          <source src="socrates-aisle.mp4" type="video/mp4">
+          <a href="socrates-aisle.mp4">Open socrates-aisle.mp4</a>
+        </video>
+        <figcaption>The aisle walk</figcaption>
+      </figure>
+      <figure>
+        <video controls playsinline preload="metadata" aria-label="Socrates, walk through the passage">
+          <source src="socrates-passage.mp4" type="video/mp4">
+          <a href="socrates-passage.mp4">Open socrates-passage.mp4</a>
+        </video>
+        <figcaption>The passage walk</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="card-players">
+  <h2 id="card-players">The Card Players</h2>
+  <p class="mute">Paul Cézanne</p>
+  <p class="question"><strong>The question</strong>Are there four men, with three seated and one standing, and are their hats and hands at the table?</p>
+  <p class="actions">
+    <a class="primary" href="../../?world=card-players&amp;view=blue-coat">Open the live saved view (blue coat)</a>
+    <a href="../../?world=card-players">Start from the artist's view</a>
+    <a href="https://www.metmuseum.org/art/collection/search/435868" rel="noopener">The original at full size, The Met</a>
+  </p>
+  <div class="pair">
+    <figure>
+      <figcaption><h3>Old <span class="size">1092 × 657</span></h3></figcaption>
+      <a href="card-players-before.jpg"><img src="card-players-before.jpg" width="1092" height="657" loading="lazy" decoding="async" alt="The Card Players at the blue coat view, old capture"></a>
+    </figure>
+    <figure>
+      <figcaption><h3>Revised <span class="size">1092 × 657</span></h3></figcaption>
+      <a href="card-players-after.jpg"><img src="card-players-after.jpg" width="1092" height="657" loading="lazy" decoding="async" alt="The Card Players at the blue coat view, revised capture"></a>
+    </figure>
+  </div>
+</section>
+
+<section aria-labelledby="madame-x">
+  <h2 id="madame-x">Madame X</h2>
+  <p class="mute">John Singer Sargent</p>
+  <p class="question"><strong>The question</strong>Does the sitter's turned face meet her neck?</p>
+  <p class="actions">
+    <a class="primary" href="../../?world=madame-x&amp;view=profile">Open the live saved view (profile)</a>
+    <a href="../../?world=madame-x">Start from the artist's view</a>
+    <a href="https://www.metmuseum.org/art/collection/search/12127" rel="noopener">The original at full size, The Met</a>
+  </p>
+  <div class="pair">
+    <figure>
+      <figcaption><h3>Old <span class="size">1092 × 657</span></h3></figcaption>
+      <a href="madame-x-before.jpg"><img src="madame-x-before.jpg" width="1092" height="657" loading="lazy" decoding="async" alt="Madame X at the profile view, old capture"></a>
+    </figure>
+    <figure>
+      <figcaption><h3>Revised <span class="size">1092 × 657</span></h3></figcaption>
+      <a href="madame-x-after.jpg"><img src="madame-x-after.jpg" width="1092" height="657" loading="lazy" decoding="async" alt="Madame X at the profile view, revised capture"></a>
+    </figure>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p class="mute survey">Gallery survey. All 45 works were visually screened using both saved route endpoints in the old build, and the three on this page received a close-up rebuild. The featureless ticket seller in <a href="../../?world=circus-sideshow">Circus Sideshow</a> is a concrete remaining older example. Old evidence plates for works <a href="gallery-walks-01-15.jpg">1 to 15</a>, <a href="gallery-walks-16-30.jpg">16 to 30</a> and <a href="gallery-walks-31-45.jpg">31 to 45</a>.</p>
+  <p class="mute">Each pair is two captures of the same saved view, one from the old build and one from the revised build. How they were captured and checked is recorded in <a href="verification.json">verification.json</a>. <a href="../../">Back to the gallery</a></p>
+</footer>
+</body>
+</html>

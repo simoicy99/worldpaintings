@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import type { AtelierContext } from '../../atelier';
-import { DOOR, FAR_Z, ROOM, SIDE_DOOR, SKEW, WALL_Z, WINDOW } from './camera';
+import { DOOR, FAR_Z, ROOM, SIDE_DOOR, SKEW, WALL_T, WALL_Z, WINDOW } from './camera';
 import { mesh, type Paint } from './paint';
 
 type P2 = [number, number];
@@ -122,7 +122,10 @@ export function buildRoom(a: AtelierContext, paint: Paint): Room {
     }
     return new THREE.Vector3(xi + SKEW * (z - WALL_Z), yi, z);
   };
-  sweep('prison:passage-vault', prof.length, (i) => at(i, WALL_Z), (i) => at(i, FAR_Z - 0.06), darkMat, passage, 10);
+  // the wall's own thickness first: the reveal round the opening, lit on its right side where
+  // the painter shows the stone's bevel; then the vault on to the far arch
+  sweep('prison:arch-reveal', prof.length, (i) => at(i, WALL_Z), (i) => at(i, WALL_Z - WALL_T), darkMat, passage, 3);
+  sweep('prison:passage-vault', prof.length, (i) => at(i, WALL_Z - WALL_T), (i) => at(i, FAR_Z - 0.06), darkMat, passage, 10);
   // two transverse ribs, as the corridor of the left study recedes in arches
   for (const [k, z] of [[0, -10.4], [1, -13.1]] as const) {
     const ring = (zz: number, inset: number) => (i: number) => at(i, zz, inset);

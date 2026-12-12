@@ -23,6 +23,11 @@ export interface CarveSpec {
   front(u: number, v: number): number;
   back(u: number, v: number): number;
   round(u: number, v: number): number;
+  /**
+   * rounds over at least this fraction of the row's own half width (its deepest inscribed point),
+   * so a broad form (a back, a skirt) is an elliptic section rather than a slab with rounded rims
+   */
+  rowRound?: number;
   floorY?: number;
   /** fill index (FILL_ORDER) for a point of the front (back = false) or back sheet */
   fill(u: number, v: number, back: boolean): number;
@@ -117,6 +122,31 @@ export function carve(a: AtelierContext, s: CarveSpec): Carved {
     }
   }
   const n = xs.length;
+  // the deepest inscribed distance of each row (source pixels), smoothed over neighbouring rows
+  const rowHalf: number[] = new Array(row).fill(0);
+  for (let i = nb; i < n; i++) {
+    const r = Math.min(row - 1, Math.max(0, Math.round((ys[i] - minY - rowH * 0.5) / rowH)));
+    rowHalf[r] = Math.max(rowHalf[r], edgeDistance(boundary, xs[i], ys[i]));
+  }
+  const rowSm = rowHalf.map((_, r) => {
+    let acc = 0;
+    let w = 0;
+    for (let k = -3; k <= 3; k++) {
+      const q = rowHalf[r + k];
+      if (q === undefined || q <= 0) continue;
+      const g = Math.exp(-(k * k) / 4);
+      acc += q * g;
+      w += g;
+    }
+    return w > 0 ? acc / w : s.cell;
+  });
+  const halfAt = (y: number): number => {
+    const f = (y - minY - rowH * 0.5) / rowH;
+    const r0 = Math.min(row - 1, Math.max(0, Math.floor(f)));
+    const r1 = Math.min(row - 1, r0 + 1);
+    const t = Math.min(1, Math.max(0, f - r0));
+    return (rowSm[r0] ?? s.cell) * (1 - t) + (rowSm[r1] ?? s.cell) * t;
+  };
   // keep the triangles inside the contour, all wound the same way in the image
   const tris = delaunay(xs, ys)
     .filter((t) => inside(ring, (xs[t[0]] + xs[t[1]] + xs[t[2]]) / 3, (ys[t[0]] + ys[t[1]] + ys[t[2]]) / 3))
@@ -129,7 +159,7 @@ export function carve(a: AtelierContext, s: CarveSpec): Carved {
     const v = y / SRC.h;
     const m = s.mid(u, v);
     const g = s.floorY === undefined ? Infinity : depthAtHeight(a, x, y, s.floorY);
-    const R = Math.max(1e-3, s.round(u, v));
+    const R = Math.max(1e-3, s.round(u, v), s.rowRound ? s.rowRound * halfAt(y) * metresPerPx(m) : 0);
     const t = Math.min(1, (dist * metresPerPx(m)) / R);
     const p = Math.sqrt(Math.max(0, 1 - (1 - t) * (1 - t)));
     const f = Math.min(m - s.front(u, v) * p, g);

@@ -7,6 +7,7 @@ You can also **Create a world** from a painting you name or a picture of your ow
 - Play the gallery: <https://simoicy99.github.io/worldpaintings/>
 - Create a world: <https://simoicy99.github.io/worldpaintings/?create=1>
 - Review index with comparisons, walk films and phone checks: <https://simoicy99.github.io/worldpaintings/review/>
+- Walking around the figures, old and revised views of three worlds: <https://simoicy99.github.io/worldpaintings/review/figure-reconstruction/>
 
 ## The 45 worlds
 
@@ -163,6 +164,7 @@ for w in $worlds; do python3 tools/validate.py "evidence/$w/manifest.json" --req
 
 # Build the review index; fails unless exactly 45 worlds pass
 python3 tools/publish_review.py --out dist/review --all --expect 45
+python3 tools/publish_review.py --out dist/review --all --expect 45 --figure-review   # also exports evidence/figure-reconstruction/ and links it (fails if any declared file is missing or empty)
 ```
 
 ### The earlier 25-world run

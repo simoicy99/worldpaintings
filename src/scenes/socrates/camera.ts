@@ -35,8 +35,13 @@ export const WALL_T = 0.6;
 export const FAR_Z = -15;
 /** skew of the passage: x shift per metre of depth (toward -x as z falls) */
 export const SKEW = 0.198;
-/** prison door: jambs on the wall plane, springing and crown heights */
-export const DOOR = { x0: -2.895, x1: -0.911, spring: 2.5, crown: 3.25 };
+/**
+ * prison door: jambs on the wall plane, springing and crown heights. The right jamb and its
+ * arch follow the painted edge where the lit reveal meets the wall face (traced row by row on
+ * the original: x -0.88 at the foot, 2.58 m at x -0.95, 3.18 m at x -1.46); the left jamb lies
+ * in shadow and keeps its first measure.
+ */
+export const DOOR = { x0: -2.895, x1: -0.88, spring: 2.16, crown: 3.28 };
 
 /** the room the painter stands in */
 export const ROOM = { x0: -4.8, x1: 4.8, back: WALL_Z, front: 4.8, ceiling: 4.45 };

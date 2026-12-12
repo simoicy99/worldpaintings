@@ -46,6 +46,36 @@ export const BODY: PX[] = [
   [348, 369], [340, 360], [337, 348], [325, 332], [315, 308], [310, 283], [312, 258], [322, 226], [340, 203],
 ];
 
+const at = (p: PX): number => BODY.findIndex(([x, y]) => x === p[0] && y === p[1]);
+/** under the chin, where the jaw meets the throat */
+const THROAT = at([440, 390]);
+/** the back of the neck below the nape curl */
+const NAPE = at([362, 385]);
+
+/**
+ * The body without the head: the throat, shoulders, bodice and skirt, with the neck rising inside
+ * the head behind the jaw (the top is hidden by whichever head is set on it).
+ */
+export const BODY_NECK: PX[] = [
+  ...BODY.slice(THROAT, NAPE + 1),
+  [368, 362], [386, 346], [412, 341], [431, 352], [440, 372],
+];
+
+/**
+ * The head above the jaw and the nape: chignon, crown, profile and chin, closed under the jaw so it
+ * overlaps the top of BODY_NECK. The crescent pin's bump is left to the modelled crescent.
+ */
+export const HEAD: PX[] = [
+  ...BODY.slice(NAPE + 1),
+  ...BODY.slice(0, 5),
+  [424, 216], [432, 214], [441, 215],
+  ...BODY.slice(at([447, 226]), THROAT + 1),
+  [428, 375], [405, 364], [380, 368], [362, 385],
+];
+
+/** the crescent pin in the hair above the brow (source pixels) */
+export const CRESCENT: PX = [434, 206];
+
 /** swept auburn hair (fill region inside BODY) */
 export const HAIR: PX[] = [
   [357, 195], [387, 194], [424, 216], [447, 226], [463, 243], [445, 250], [428, 262], [418, 280], [405, 290],
@@ -119,8 +149,10 @@ export const RING: PX[] = [
 
 /** source rectangles of each material's own paint (x0, y0, x1, y1), sampled for unseen sides */
 export const FILLS = {
-  skin: [240, 560, 282, 700],
-  hair: [318, 236, 372, 312],
+  // the lit powdered skin of her chest between the straps
+  skin: [325, 448, 392, 525],
+  // the coiled hair behind the ear, dark with auburn lights (the shading adds their sheen)
+  hair: [330, 228, 400, 300],
   velvet: [330, 600, 420, 690],
   satin: [420, 1060, 560, 1260],
   mahogany: [30, 925, 220, 990],
@@ -133,10 +165,10 @@ export type FillName = keyof typeof FILLS;
 export const FILL_ORDER: FillName[] = ['skin', 'hair', 'velvet', 'satin', 'mahogany', 'gilt', 'drum', 'wall', 'floor'];
 export const fillIndex = (n: FillName): number => FILL_ORDER.indexOf(n);
 
-/** the five measured landmarks (anchors.json), source pixels */
+/** the five measured landmarks (anchors.json, profile and strap as remeasured), source pixels */
 export const ANCHORS = {
-  profile: [479, 317] as PX,
-  strap: [486, 458] as PX,
+  profile: [499, 331] as PX,
+  strap: [499, 458] as PX,
   hand: [593, 929] as PX,
   table: [145, 1020] as PX,
   hem: [550, 1522] as PX,

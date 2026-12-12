@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { Controls, JUMP_APEX_METRES, JUMP_GRAVITY, KEY_PITCH_RADIANS_PER_S, KEY_TURN_RADIANS_PER_S, WALK_SPEED } from './controls';
 import { FrameTimer, disposeSceneGraph, summariseScene, type FrameSummary, type SceneSummary } from './diagnostics';
+import { viewIsStandable, type NamedView } from './views';
 import { assertWalkableWorld, type WalkableWorld, type WorldFactory } from './world';
 
 export type ViewerStatus = 'idle' | 'loading' | 'ready' | 'error';
@@ -181,8 +182,12 @@ export class Viewer {
   /**
    * Builds a world into a fresh scene. Safe to call again (retry/re-enter):
    * an earlier load still in flight is discarded and cleaned up when it lands.
+   * `entry` is an optional named place to open at instead of the start pose. It
+   * is used only if this world can stand there and the ground agrees; otherwise
+   * (and for every later reset) the visitor is at the start pose. The page
+   * passes it here and nowhere else: it is not part of the review API.
    */
-  async load(getFactory: () => Promise<WorldFactory>): Promise<void> {
+  async load(getFactory: () => Promise<WorldFactory>, entry: NamedView | null = null): Promise<void> {
     const token = ++this.loadToken;
     this.unloadWorld();
     this.loadStarted = performance.now();
@@ -211,6 +216,7 @@ export class Viewer {
       this.jumps = 0;
       this.lastHeadroom = null;
       this.reset();
+      if (entry && viewIsStandable(entry, world, this.eyeHeight)) this.enter(entry);
       // Compile shaders before revealing so the first movement does not stutter.
       await this.renderer.compileAsync(scene, this.camera);
       if (stale()) return; // unloadWorld() already released this scene
@@ -257,6 +263,17 @@ export class Viewer {
     this.position.set(x, y, z);
     this.yaw = world.start.yaw * DEG;
     this.pitch = THREE.MathUtils.clamp(world.start.pitch * DEG, -PITCH_LIMIT, PITCH_LIMIT);
+    this.controls.consumeLook();
+    this.applyCamera();
+    this.renderNow();
+  }
+
+  /** Places the visitor at a checked named view; reset() still returns to the start pose. */
+  private enter(view: NamedView): void {
+    const [x, y, z] = view.position;
+    this.position.set(x, y, z);
+    this.yaw = view.yaw * DEG;
+    this.pitch = THREE.MathUtils.clamp(view.pitch * DEG, -PITCH_LIMIT, PITCH_LIMIT);
     this.controls.consumeLook();
     this.applyCamera();
     this.renderNow();

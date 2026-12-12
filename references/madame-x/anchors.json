@@ -18,29 +18,29 @@
     "sha256": "af84e4257b9ec096dde638d25f8a70845dd14aa67a215d021d253ea6c0416058",
     "url": "https://images.metmuseum.org/CRDImages/ad/original/DP-29006-001.jpg"
   },
-  "coordinates": "Origin at upper left of the saved crop. The five landmarks were marked on the museum image before building.",
+  "coordinates": "Origin at upper left of the saved crop. Five landmarks were marked on the museum image before building, except those listed in \"remeasured\", which were remeasured on the original crop in a later 300% close-up review (not before the build); their first-pass values remain in Git history.",
   "anchors": [
     {
       "id": "profile",
-      "description": "Tipped nose in the sitter’s right-facing profile",
+      "description": "Just inside the highlight at the tip of the sitter’s nose in profile",
       "pixel": [
-        479,
-        317
+        499,
+        331
       ],
       "uv": [
-        0.55633,
-        0.192121
+        0.579559,
+        0.200606
       ]
     },
     {
       "id": "strap",
-      "description": "Right shoulder strap",
+      "description": "Jewelled strap over the sitter’s right shoulder",
       "pixel": [
-        486,
+        499,
         458
       ],
       "uv": [
-        0.56446,
+        0.579559,
         0.277576
       ]
     },
@@ -80,5 +80,9 @@
         0.922424
       ]
     }
+  ],
+  "remeasured": [
+    "profile",
+    "strap"
   ]
 }

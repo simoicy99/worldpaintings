@@ -2,10 +2,16 @@ import * as THREE from 'three';
 import type { AtelierContext } from '../../atelier';
 import { delaunay } from '../../atelier/relief';
 import { carve, depthAtHeight, lin, type Carved } from './carve';
+import { buildFanHand, FIST_EDGE, LEFT_FOREARM, THUMB_TIP } from './fan-hand';
+import { buildRightHand, RIGHT_FOREARM } from './hand';
+import { buildFrontStraps } from './jewels';
+import { buildCrescent, buildSculptedHead, headFrame, loadPortraitHead } from './head';
+import { bindLandmark, type BoundLandmark } from './landmarks';
 import type { Painting } from './paint';
 import { SITTER, SRC } from './plan';
+import { joinThroat } from './throat';
 import {
-  ANCHORS, BODY, FAN, fillIndex, HAIR, insidePx, LEFT_ARM, RIGHT_ARM, SKIN, TRAIN, type PX,
+  ANCHORS, BODY, BODY_NECK, FAN, fillIndex, insidePx, LEFT_ARM, RIGHT_ARM, SKIN, TRAIN, type PX,
 } from './traces';
 
 /** source pixels erased round each traced contour (the carved forms match the contours exactly) */
@@ -31,42 +37,57 @@ export interface Sitter {
   rightArm: Carved;
   /** world x/z footprint of the train on the floor */
   trainFoot: [number, number][];
+  /** the measured landmarks as bound on her installed surfaces */
+  landmarks: BoundLandmark[];
+  /** releases what the sitter holds outside the scene graph (the shared portrait's assets) */
+  dispose(): void;
 }
 
 /* half thickness toward / away from the painter, by image row (v), metres */
+// the neck tapers inside the head above the jaw (v < 0.236), so no collar shows round it
 const FRONT: ReadonlyArray<readonly [number, number]> = [
-  [0.115, 0.05], [0.14, 0.075], [0.2, 0.08], [0.23, 0.07], [0.245, 0.05], [0.265, 0.07], [0.3, 0.1], [0.35, 0.12],
+  [0.2, 0.026], [0.215, 0.034], [0.236, 0.05], [0.25, 0.053], [0.265, 0.07], [0.3, 0.1], [0.35, 0.12],
   [0.4, 0.1], [0.43, 0.085], [0.48, 0.12], [0.56, 0.15], [0.7, 0.17], [0.85, 0.19], [0.95, 0.2],
 ];
 const BACK: ReadonlyArray<readonly [number, number]> = [
-  [0.115, 0.05], [0.14, 0.075], [0.2, 0.08], [0.23, 0.07], [0.245, 0.055], [0.265, 0.08], [0.3, 0.1], [0.35, 0.1],
+  [0.2, 0.026], [0.215, 0.034], [0.236, 0.052], [0.25, 0.057], [0.265, 0.08], [0.3, 0.1], [0.35, 0.1],
   [0.43, 0.09], [0.48, 0.14], [0.56, 0.2], [0.7, 0.27], [0.85, 0.31], [0.95, 0.33],
 ];
 const ROUND: ReadonlyArray<readonly [number, number]> = [
-  [0.115, 0.06], [0.235, 0.07], [0.245, 0.035], [0.27, 0.07], [0.43, 0.08], [0.6, 0.12], [0.95, 0.14],
+  [0.2, 0.03], [0.236, 0.05], [0.245, 0.05], [0.27, 0.07], [0.43, 0.08], [0.6, 0.12], [0.95, 0.14],
 ];
 
-/** head: an ellipse in the image thins the forehead, chin, nose and the top of the chignon */
-function headFactor(u: number, v: number): number {
-  if (v > 0.245) return 1;
-  const x = u * SRC.w;
-  const y = v * SRC.h;
-  const e = Math.sqrt(Math.max(0.25, 1 - ((x - 400) / 115) ** 2 - ((y - 290) / 110) ** 2));
-  return 1 + (e - 1) * (1 - smooth(0.232, 0.245, v));
+/** half depth of her right arm by image row: upper arm, forearm, wrist */
+const RIGHT_ARM_DEPTH: ReadonlyArray<readonly [number, number]> = [[0.3, 0.036], [0.42, 0.031], [0.48, 0.026], [0.515, 0.021]];
+
+/** half depth of her left arm by image row: upper arm, forearm, wrist (the hand is fan-hand.ts) */
+const LEFT_ARM_DEPTH: ReadonlyArray<readonly [number, number]> = [[0.3, 0.034], [0.42, 0.03], [0.5, 0.024], [0.53, 0.022], [0.555, 0.026], [0.6, 0.026]];
+
+/** metres across the sitter's mid-plane from image u (0 on her spine) */
+const across = (u: number): number => (u - 0.5) * 1.119 - SITTER.x;
+
+/**
+ * The satin's hanging folds, metres of depth: from the gathered hip down they open into long
+ * troughs and ridges, deepest toward the hem and round the back where the train is drawn off.
+ */
+function skirtFolds(u: number, v: number): number {
+  const A = 0.032 * smooth(0.5, 0.82, v);
+  if (A <= 0) return 0;
+  const x = across(u) + 0.035 * Math.sin(v * 7.5);
+  return A * (0.55 * Math.sin(x * 57 + 0.8 + v * 4) + 0.3 * Math.sin(x * 97 + 2.1 - v * 6) + 0.15 * Math.sin(x * 151 + v * 11));
 }
 
-export function buildSitter(a: AtelierContext, paint: Painting, ids: SitterIds): Sitter {
+export async function buildSitter(a: AtelierContext, paint: Painting, ids: SitterIds): Promise<Sitter> {
   const group = a.group('madame-x:sitter');
   const D = SITTER.depth;
   const skin = fillIndex('skin');
-  const hair = fillIndex('hair');
   const velvet = fillIndex('velvet');
   const satin = fillIndex('satin');
 
-  /* ----- body: chignon, profile, throat, shoulders, bodice, skirt to the floor ----- */
+  /* ----- body: throat and long neck, shoulders, bodice and skirt to the floor ----- */
   const body = carve(a, {
     name: 'madame-x:body',
-    outline: BODY,
+    outline: BODY_NECK,
     cell: 5,
     mid: (u, v) => {
       // the skirt's right side flares back into the train
@@ -74,143 +95,147 @@ export function buildSitter(a: AtelierContext, paint: Painting, ids: SitterIds):
       const y = v * SRC.h;
       return D + 0.28 * smooth(615, 662, x) * smooth(1270, 1420, y);
     },
-    front: (u, v) => lin(v, FRONT) * headFactor(u, v),
+    front: (u, v) => lin(v, FRONT) + 0.35 * skirtFolds(u, v),
     back: (u, v) => {
       // shoulder blades either side of the spine's groove, down the bare back to the bodice
-      const x = (u - 0.5) * 1.119 - SITTER.x;
+      const x = across(u);
       const blades = smooth(0.26, 0.29, v) * (1 - smooth(0.36, 0.42, v));
-      const relief = blades * (0.014 * (Math.exp(-(((x - 0.07) / 0.045) ** 2)) + Math.exp(-(((x + 0.07) / 0.045) ** 2))) - 0.012 * Math.exp(-((x / 0.018) ** 2)));
-      return lin(v, BACK) * headFactor(u, v) + relief;
+      const spine = smooth(0.25, 0.27, v) * (1 - smooth(0.44, 0.48, v));
+      const relief =
+        blades * 0.015 * (Math.exp(-(((x - 0.072) / 0.045) ** 2)) + Math.exp(-(((x + 0.072) / 0.045) ** 2))) -
+        spine * 0.011 * Math.exp(-((x / 0.016) ** 2));
+      return lin(v, BACK) + relief + skirtFolds(u + 0.013, v);
     },
     round: (_u, v) => lin(v, ROUND),
+    rowRound: 0.9,
     floorY: 0.004,
     fill: (u, v) => {
       const x = u * SRC.w;
       const y = v * SRC.h;
-      if (insidePx(HAIR, x, y)) return hair;
       if (insidePx(SKIN, x, y)) return skin;
       return y < 790 ? velvet : satin;
     },
   });
-  addMesh(group, 'madame-x:body', body.geometry, paint.material(ids.body, { folds: 1.02, shade: [0.5, 0.55, 1.02], tint: '#e6d6cc', backNeck: -(D + 0.03) }));
+  const bodyMesh = addMesh(group, 'madame-x:body', body.geometry, paint.material(ids.body, { backNeck: -(D + 0.03), facing: [0.12, 0.3], inset: 2 }));
 
-  /* ----- right arm: from the shoulder back and down to the hand on the tabletop ----- */
+  /* ----- her head: the shared portrait renderer, or the sculpted head on the painted profile ----- */
+  const frame = headFrame(a);
+  const portrait = await loadPortraitHead(a, group);
+  const sculpted = portrait ? null : await buildSculptedHead(a, paint, ids.body, group);
+  const headObject: THREE.Object3D | null = portrait?.object ?? sculpted?.mesh ?? null;
+  if (!portrait?.hasCrescent) buildCrescent(a, group, frame.facing);
+  // the shared head on Sargent's nose ray, one neck from the clavicles into it (the torso's own neck
+  // stub cut away) and the head's paint in the torso's skin light; the sculpted head keeps the stub
+  const throat = portrait ? joinThroat(a, portrait.object, bodyMesh, skin, group) : null;
+
+  /* ----- right arm: from the shoulder back and down to the wrist, and her hand on the tabletop ----- */
+  const rightMid = (v: number): number => lin(v, [[0.27, D], [0.35, D + 0.01], [0.42, D + 0.04], [0.47, D + 0.08], [0.52, D + 0.13], [0.56, D + 0.17]]);
   const rightArm = carve(a, {
     name: 'madame-x:right-arm',
-    outline: RIGHT_ARM,
+    outline: RIGHT_FOREARM,
     cell: 4,
-    mid: (_u, v) => lin(v, [[0.27, D], [0.35, D + 0.01], [0.42, D + 0.04], [0.47, D + 0.08], [0.52, D + 0.13], [0.56, D + 0.17]]),
-    front: () => 0.036,
-    back: () => 0.036,
-    round: () => 0.036,
+    mid: (_u, v) => rightMid(v),
+    // the arm slims from the shoulder to a wrist about four centimetres deep, where the hand begins
+    front: (_u, v) => lin(v, RIGHT_ARM_DEPTH),
+    back: (_u, v) => lin(v, RIGHT_ARM_DEPTH),
+    round: (_u, v) => lin(v, RIGHT_ARM_DEPTH),
     floorY: 0.779,
     fill: () => skin,
   });
-  addMesh(group, 'madame-x:right-arm', rightArm.geometry, paint.material(ids.rightArm, { shade: [0.5, 0.55, 1.02], tint: '#dcc6b8' }));
+  addMesh(group, 'madame-x:right-arm', rightArm.geometry, paint.material(ids.rightArm, { facing: [0.12, 0.3], inset: 2 }));
+  const hand = buildRightHand(a, paint, ids.rightArm, skin, rightMid, group);
+  const seated = Object.entries(hand.seat).map(([k, v]) => `${k} ${(v * 1000).toFixed(1)}`).join(', ');
+  console.info(`madame-x: right hand pads above the tabletop (mm): ${seated}`);
 
-  /* ----- left arm: hanging forward of the hip to the hand gathering the satin ----- */
+  /* ----- left arm: hanging forward of the hip to the wrist; the hand (fan-hand.ts) holds the fan and satin ----- */
+  const leftMid = (v: number): number => lin(v, [[0.27, D], [0.35, D - 0.02], [0.42, D - 0.06], [0.5, D - 0.12], [0.56, D - 0.17], [0.6, D - 0.18]]);
   const leftArm = carve(a, {
     name: 'madame-x:left-arm',
-    outline: LEFT_ARM,
+    outline: LEFT_FOREARM,
     cell: 4,
-    mid: (_u, v) => lin(v, [[0.27, D], [0.35, D - 0.02], [0.42, D - 0.06], [0.5, D - 0.12], [0.56, D - 0.17], [0.6, D - 0.18]]),
-    front: () => 0.034,
-    back: () => 0.034,
-    round: () => 0.034,
+    mid: (_u, v) => leftMid(v),
+    // slimmer down the forearm to the wrist, where the modelled hand's loft runs on inside it
+    front: (_u, v) => lin(v, LEFT_ARM_DEPTH),
+    back: (_u, v) => lin(v, LEFT_ARM_DEPTH),
+    round: (_u, v) => lin(v, LEFT_ARM_DEPTH),
     fill: () => skin,
   });
-  addMesh(group, 'madame-x:left-arm', leftArm.geometry, paint.material(ids.leftArm, { shade: [0.5, 0.55, 1.02], tint: '#dcc6b8' }));
+  addMesh(group, 'madame-x:left-arm', leftArm.geometry, paint.material(ids.leftArm, { facing: [0.12, 0.3], inset: 2 }));
 
-  /* ----- closed fan ----- */
-  const fan = carve(a, {
-    name: 'madame-x:fan',
-    outline: FAN,
-    cell: 3,
-    mid: () => D - 0.21,
-    front: () => 0.01,
-    back: () => 0.012,
-    round: () => 0.012,
-    fill: () => velvet,
-  });
-  addMesh(group, 'madame-x:fan', fan.geometry, paint.material(ids.fan));
+  /* ----- her left hand closed on the fan and a gather of the satin ----- */
+  // the painted thumb tip left of the traced arm and the fist's edge inside the traced fan are the
+  // hand's own (stamped over the gown and the fan)
+  paint.stamp(ids.leftArm, THUMB_TIP);
+  paint.stamp(ids.leftArm, FIST_EDGE);
+  const leftHand = buildFanHand(a, paint, { leftArm: ids.leftArm, fan: ids.fan, body: ids.body }, { skin, velvet, satin }, leftMid, body.front, group);
 
   /* ----- train: a draped heightfield on the floor, its visible edge traced, continued under the skirt ----- */
   const trainFoot = trainFootprint(a);
-  addMesh(group, 'madame-x:train', trainGeometry(trainFoot), paint.material(ids.train, { fill: satin, folds: 0.4, shade: [0.5, 0.55, 1.02] }));
+  addMesh(group, 'madame-x:train', trainGeometry(trainFoot), paint.material(ids.train, { fill: satin }));
 
-  /* ----- seen only from behind and the sides: chignon coils, her left ear, strap chains ----- */
-  const hairMat = paint.material(0, { fill: hair, shade: [0.62, 0.6, 1.1] });
-  const skinMat = paint.material(0, { fill: skin, shade: [0.5, 0.55, 1.02], tint: '#dcc6b8' });
-  const sphere = new THREE.SphereGeometry(1, 24, 16);
-  const coil = (x: number, y: number, r: [number, number, number], sink: number, tilt: number): void => {
-    const p = body.back(x, y);
-    const dir = p.clone().sub(a.eye).normalize();
-    const m = new THREE.Mesh(sphere, hairMat);
-    m.name = 'madame-x:chignon-coil';
-    m.position.copy(p).addScaledVector(dir, -sink);
-    m.scale.set(...r);
-    m.rotation.set(0.2, 0.3, tilt);
-    m.castShadow = true;
-    group.add(m);
-  };
-  // the swept-up knot behind the crown and the twists above the nape
-  coil(372, 228, [0.026, 0.022, 0.04], 0.012, 0.5);
-  coil(346, 252, [0.024, 0.03, 0.045], 0.014, -0.3);
-  coil(338, 290, [0.022, 0.03, 0.042], 0.016, 0.2);
-  coil(352, 326, [0.02, 0.022, 0.036], 0.014, -0.6);
-  coil(395, 222, [0.022, 0.016, 0.03], 0.012, 0.9);
-  // her left ear, on the far side of the head
-  {
-    const p = body.back(407, 312);
-    const dir = p.clone().sub(a.eye).normalize();
-    const ear = new THREE.Mesh(sphere, skinMat);
-    ear.name = 'madame-x:left-ear';
-    ear.position.copy(p).addScaledVector(dir, -0.002);
-    ear.scale.set(0.012, 0.026, 0.01);
-    ear.rotation.z = 0.25;
-    group.add(ear);
-  }
-  // the far side of her face: brow, eye and lips where the painted ones sit on the near side
-  const feature = (x: number, y: number, r: [number, number, number], color: string, name: string, rz = 0): void => {
-    const p = body.back(x, y);
-    const dir = p.clone().sub(a.eye).normalize();
-    const m = a.ellipsoid(name, [0, 0, 0], r, color, group);
-    m.position.copy(p).addScaledVector(dir, -0.0015);
-    m.rotation.z = rz;
-  };
-  feature(468, 288, [0.012, 0.0022, 0.004], '#2a1c16', 'madame-x:far-brow', -0.15);
-  feature(470, 299, [0.006, 0.0028, 0.004], '#3a2a25', 'madame-x:far-eye');
-  feature(483, 349, [0.0055, 0.0045, 0.004], '#a8574d', 'madame-x:far-lips');
-  // jewelled straps continue over each shoulder and down the bare back
-  const beadMat = a.material('#d6cbad');
-  beadMat.metalness = 0.35;
-  beadMat.roughness = 0.45;
-  const bead = new THREE.SphereGeometry(1, 10, 8);
-  const chain = (from: PX, to: PX, count: number): void => {
+  /* ----- the jewelled straps: from the painted strap over each shoulder and down the bare back ----- */
+  const jewelMat = a.material('#e2d8bd');
+  jewelMat.metalness = 0.45;
+  jewelMat.roughness = 0.3;
+  jewelMat.emissive = new THREE.Color('#2a261d');
+  const jewel = new THREE.IcosahedronGeometry(1, 0);
+  const chain = (from: PX, x1: number, name: string): void => {
+    // from the shoulder's rim to the bodice's low back line (the back neckline of paint.ts)
+    const pts: THREE.Vector3[] = [];
+    for (let y = from[1]; y < from[1] + 240; y += 3) {
+      const x = from[0] + ((x1 - from[0]) * (y - from[1])) / 120;
+      const p = body.back(x, y);
+      pts.push(p);
+      if (p.y < 1.31 - 0.07 * Math.exp(-(((p.x - 0.03) / 0.07) ** 2)) - 0.004) break;
+    }
+    const curve = new THREE.CatmullRomCurve3(pts);
+    const count = Math.max(8, Math.round(curve.getLength() / 0.0062));
+    const axis = new THREE.Vector3();
     for (let i = 0; i <= count; i++) {
-      const t = i / count;
-      const p = body.back(from[0] + (to[0] - from[0]) * t, from[1] + (to[1] - from[1]) * t);
-      const dir = p.clone().sub(a.eye).normalize();
-      const m = new THREE.Mesh(bead, beadMat);
-      m.name = 'madame-x:strap-bead';
-      m.position.copy(p).addScaledVector(dir, 0.003);
-      m.scale.setScalar(i % 3 === 1 ? 0.0055 : 0.0042);
+      const p = curve.getPointAt(i / count);
+      // lift each stone off the skin, away from her body's axis
+      const out = axis.set(p.x - SITTER.x, 0, p.z + D).normalize();
+      const m = new THREE.Mesh(jewel, jewelMat);
+      m.name = name;
+      m.position.copy(p).addScaledVector(out, 0.0022);
+      m.scale.setScalar(i % 2 ? 0.0026 : 0.0037);
+      m.rotation.set(i * 0.7, i * 1.3, 0);
       group.add(m);
     }
   };
-  chain([502, 446], [494, 566], 26);
-  chain([304, 452], [300, 566], 24);
+  chain([500, 437], 494, 'madame-x:strap-left');
+  chain([306, 448], 302, 'madame-x:strap-right');
+  // and over the front of each shoulder down to the bodice, on the painted line of stones
+  const backFirst = (from: PX): THREE.Vector3 => {
+    const p = body.back(from[0], from[1]).clone();
+    return p.addScaledVector(new THREE.Vector3(p.x - SITTER.x, 0, p.z + D).normalize(), 0.0022);
+  };
+  const straps = buildFrontStraps(a, paint, ids.body, bodyMesh, [backFirst([500, 437]), backFirst([306, 448])], group);
 
   /* ----- landmarks on the actual surfaces the painter saw ----- */
-  a.mark('profile', group, body.front(...ANCHORS.profile));
-  a.mark('strap', group, body.front(...ANCHORS.strap));
-  a.mark('hand', group, leftArm.front(...ANCHORS.hand));
-  a.mark('hem', group, body.front(...ANCHORS.hem));
+  // each on the surface actually installed through its measured pixel (the head that is in place,
+  // shared or sculpted; the front strap's stones; the hand; the hem)
+  const landmarks = [
+    headObject ? bindLandmark(a, 'profile', ANCHORS.profile, [headObject], group) : null,
+    // the measured jewel is a stone of the strap over her left shoulder, standing off the skin
+    bindLandmark(a, 'strap', ANCHORS.strap, [straps.left], group),
+    // the measured hand pixel lies on the back of the modelled hand, at the ring finger's knuckle
+    bindLandmark(a, 'hand', ANCHORS.hand, leftHand.skin, group),
+    bindLandmark(a, 'hem', ANCHORS.hem, [bodyMesh], group),
+  ];
 
   /* ----- seen-by-the-painter and erased from the plate ----- */
-  for (const o of [BODY, RIGHT_ARM, LEFT_ARM, FAN, TRAIN]) a.erase(o.map(([x, y]) => [x / SRC.w, y / SRC.h]), ERASE_PAD);
+  for (const o of [BODY, RIGHT_ARM, LEFT_ARM, THUMB_TIP, FAN, TRAIN]) a.erase(o.map(([x, y]) => [x / SRC.w, y / SRC.h]), ERASE_PAD);
 
-  return { group, body, leftArm, rightArm, trainFoot };
+  let released = false;
+  const dispose = (): void => {
+    if (released) return;
+    released = true;
+    throat?.dispose();
+    portrait?.dispose();
+    sculpted?.dispose();
+  };
+  return { group, body, leftArm, rightArm, trainFoot, landmarks: landmarks.filter((l): l is BoundLandmark => !!l), dispose };
 }
 
 function addMesh(group: THREE.Group, name: string, g: THREE.BufferGeometry, m: THREE.Material): THREE.Mesh {

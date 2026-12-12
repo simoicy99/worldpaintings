@@ -18,30 +18,30 @@
     "sha256": "d66da28b04dac5a1bf2f6e051f27c28f0b0679f7c3c7afa2a6fefcafa1a4aac7",
     "url": "https://images.metmuseum.org/CRDImages/ep/original/DP-13139-001.jpg"
   },
-  "coordinates": "Origin at upper left of the saved crop. The five landmarks were marked on the museum image before building.",
+  "coordinates": "Origin at upper left of the saved crop. Five landmarks were marked on the museum image before building, except those listed in \"remeasured\", which were remeasured on the original crop in a later 300% close-up review (not before the build); their first-pass values remain in Git history.",
   "anchors": [
     {
       "id": "finger",
-      "description": "Socrates’ raised index finger",
+      "description": "Skin just inside the tip of Socrates’ raised index finger",
       "pixel": [
-        1160,
-        347
+        1165,
+        330
       ],
       "uv": [
-        0.690476,
-        0.310376
+        0.693452,
+        0.29517
       ]
     },
     {
       "id": "cup",
-      "description": "Dark rim of the drinking cup",
+      "description": "Lit-to-dark lip of the goblet, at its centre",
       "pixel": [
         883,
-        499
+        503
       ],
       "uv": [
         0.525595,
-        0.446333
+        0.449911
       ]
     },
     {
@@ -70,15 +70,20 @@
     },
     {
       "id": "arch",
-      "description": "Stone edge on the curved prison opening",
+      "description": "Inside bevel of the stone at the prison arch opening",
       "pixel": [
-        510,
+        573,
         201
       ],
       "uv": [
-        0.303571,
+        0.341071,
         0.179785
       ]
     }
+  ],
+  "remeasured": [
+    "arch",
+    "cup",
+    "finger"
   ]
 }

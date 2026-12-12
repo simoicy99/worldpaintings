@@ -29,17 +29,8 @@ const MAP_W = 1100;
 interface Registered {
   mesh: THREE.Mesh;
   object: boolean;
-}
-
-interface SlabRecord {
-  geo: THREE.BufferGeometry;
-  /** per vertex: source (u, v), front forward depth, 1 for the front sheet */
-  uv: Float32Array;
-  front: Float32Array;
-  isFront: Uint8Array;
-  base: THREE.Color;
-  back: number;
-  box: [number, number, number, number];
+  /** owner id for meshes whose material is shared or foreign (read by finish before the material) */
+  owner?: number;
 }
 
 interface Claim {
@@ -85,6 +76,7 @@ uniform sampler2D uOrig;
 uniform sampler2D uOcc;
 uniform sampler2D uPlate;
 uniform float uOccOn;
+uniform float uDebugOwn;
 uniform vec3 uEye;
 uniform vec2 uPitch;
 uniform vec2 uTan;
@@ -97,6 +89,9 @@ uniform vec3 uSubV;
 uniform vec3 uSubTint;
 uniform float uSubLit;
 uniform float uOwnLit;
+uniform float uFig;
+uniform float uStrokeScale;
+uniform vec2 uFace;
 varying float vPaint;
 varying vec3 vCW;
 varying vec3 vCN;
@@ -114,19 +109,37 @@ float cpNoise(vec3 p) {
     mix(mix(cpHash(i + vec3(0, 0, 1)), cpHash(i + vec3(1, 0, 1)), f.x), mix(cpHash(i + vec3(0, 1, 1)), cpHash(i + vec3(1, 1, 1)), f.x), f.y),
     f.z);
 }
-// Cezanne's constructive stroke: short parallel slanted hatching, in patches of a few tones
-vec3 cpStroke(vec3 p, vec3 n) {
+// Cezanne's constructive stroke: short parallel slanted hatching laid in patches. On the figures
+// each patch also turns its local colour a little toward one of his constants (cobalt, ochre,
+// umber, a green-grey), keeping its value, so cloth and skin read as modulated colour rather than
+// as a shaded plastic tone.
+vec3 cpStroke(vec3 p, vec3 n, vec3 base) {
   vec3 a = abs(n);
   vec2 q = a.y > max(a.x, a.z) ? p.xz : (a.x > a.z ? p.zy : p.xy);
-  vec2 r = vec2(q.x * 0.82 + q.y * 0.57, -q.x * 0.57 + q.y * 0.82) * 24.0;
-  vec2 cell = floor(r * vec2(0.16, 0.45));
-  float patchN = cpNoise(vec3(cell, 1.7));
-  float s = cpNoise(vec3(r.x * 0.35, r.y * 2.6, patchN * 9.0));
+  vec2 r = vec2(q.x * 0.82 + q.y * 0.57, -q.x * 0.57 + q.y * 0.82) * uStrokeScale;
+  // irregular patches: warped noise stepped softly into a few planes of colour
+  vec2 w = r * vec2(0.16, 0.42);
+  w += 0.7 * vec2(cpNoise(vec3(w * 0.6, 3.1)), cpNoise(vec3(w * 0.6, 8.4)));
+  float pn = cpNoise(vec3(w, 1.7)) * 4.0;
+  float plane = floor(pn) + smoothstep(0.82, 1.0, fract(pn));
+  float pv = plane / 4.0;
+  // within a plane, the parallel hatching of the brush
+  float s = cpNoise(vec3(r.x * 0.35, r.y * 2.6, floor(pn) * 3.7));
   float big = cpNoise(p * 3.1);
-  float l = 1.0 + (s - 0.5) * 0.2 + (big - 0.5) * 0.22 + (patchN - 0.5) * 0.16;
-  // each patch leans a little warm or cool, as his facets do
-  float h = cpNoise(vec3(cell * 1.7, 4.2)) - 0.5;
-  return vec3(l) * vec3(1.0 + h * 0.12, 1.0, 1.0 - h * 0.14);
+  float l = 1.0 + (s - 0.5) * 0.16 + (big - 0.5) * 0.16 + (pv - 0.4) * mix(0.16, 0.12, uFig);
+  float h = cpNoise(vec3(w * 0.9, 4.2)) - 0.5;
+  vec3 c = base * vec3(l) * vec3(1.0 + h * 0.1, 1.0, 1.0 - h * 0.12);
+  if (uFig > 0.5) {
+    float lum = max(dot(c, vec3(0.299, 0.587, 0.114)), 1e-4);
+    float pick = fract(floor(pn) * 0.618 + cpNoise(vec3(w * 0.35, 5.0)) * 0.9);
+    vec3 tint = pick < 0.34 ? vec3(0.16, 0.27, 0.62)   // cobalt
+              : pick < 0.6 ? vec3(0.66, 0.46, 0.18)    // yellow ochre
+              : pick < 0.8 ? vec3(0.42, 0.22, 0.12)    // burnt umber
+              : vec3(0.33, 0.42, 0.36);                // green earth
+    tint *= lum / max(dot(tint, vec3(0.299, 0.587, 0.114)), 1e-4);
+    c = mix(c, tint, (0.08 + 0.12 * s) * uFig);
+  }
+  return c;
 }
 `;
 
@@ -135,45 +148,66 @@ float cpPaint = 0.0;
 vec3 cpOrig = vec3(0.0);
 float cpHole = 0.0;
 float cpNear = 0.0;
+vec3 cpWhy = vec3(0.0);
 vec3 cpPlate = vec3(0.0);
+vec3 cpEdge = vec3(0.0);
 vec3 cpC;
 {
   vec3 d = vCW - uEye;
   cpC = vec3(d.x, d.y * uPitch.x + d.z * uPitch.y, d.y * uPitch.y - d.z * uPitch.x);
 }
 vec3 cpToEye = normalize(uEye - vCW);
-float cpCos = dot(normalize(cameraPosition - vCW), cpToEye);
-// 0 at the painter's eye, 1 once well off his line of sight
-float cpOff = smoothstep(0.003, 0.04, 1.0 - cpCos);
-float cpOffOcc = smoothstep(0.0004, 0.005, 1.0 - cpCos);
+// The paint a fragment shows is fixed on the surface: it never depends on where the walker
+// stands. A fragment carries the canvas only where the painter saw it (his depth map), where the
+// traced part it belongs to was painted (owner map), and where it faced him well enough not to
+// stretch his touch (normal confidence); everything else is its own paint. From the painter's eye
+// the opening is therefore exactly as faithful as the forms are fitted, and no more.
 if (cpC.z > 0.05) {
   vec2 cpUv = vec2(0.5 + cpC.x / (cpC.z * uTan.x) * 0.5, 0.5 - cpC.y / (cpC.z * uTan.y) * 0.5);
   float edge = min(min(cpUv.x, 1.0 - cpUv.x), min(cpUv.y, 1.0 - cpUv.y));
-  float inF = smoothstep(0.0, 0.002, edge);
-  // surfaces just outside the frame continue the plate's tone, fading to their own paint
-  cpNear = 1.0 - smoothstep(0.0, 0.16, -edge);
-  vec2 cl = clamp(cpUv, 0.002, 0.998);
-  if (uSurface > 0.5) cpPlate = texture2D(uPlate, vec2(cl.x, 1.0 - cl.y)).rgb;
+  // The room's surfaces (walls, floor, curtain, the bare top) let the canvas go over its last strip
+  // inside the edge, and past the edge keep the painting's local colour, the plate softened and
+  // sampled from a safe margin inside the frame rim, under their own touch; it fades into the
+  // surface's own paint and the room's light over a wide band, so the canvas rectangle never shows
+  // as a cut. Figures and furniture keep a sharp frame: they are modelled all round.
+  float inF = uSurface > 0.5 ? smoothstep(0.0, 0.045, edge) : smoothstep(0.0, 0.002, edge);
+  cpNear = 1.0 - smoothstep(0.0, 0.3, -edge);
+  // sampled clear of the canvas's own darker rim, and broad: the wall's, floor's or curtain's local
+  // colour at that height, not the stroke or the frame shadow at the very edge
+  vec2 cl = clamp(cpUv, 0.035, 0.965);
+  if (uSurface > 0.5) {
+    cpPlate = texture2D(uPlate, vec2(clamp(cpUv.x, 0.002, 0.998), 1.0 - clamp(cpUv.y, 0.002, 0.998))).rgb;
+    cpEdge = textureLod(uPlate, vec2(cl.x, 1.0 - cl.y), 5.0).rgb;
+  }
   if (inF > 0.0) {
     vec4 occ = texture2D(uOcc, cpUv);
-    float hidden = uOccOn * (1.0 - step(cpC.z, occ.r + 0.025 + 0.006 * cpC.z));
+    float hidden = uOccOn * (1.0 - step(cpC.z, occ.r + 0.012 + 0.004 * cpC.z));
+    // the room's surfaces where the painter saw a man or an object take the plate, never the man
     if (uSurface > 0.5) hidden = max(hidden, uOccOn * occ.g);
     cpOrig = texture2D(uOrig, vec2(cpUv.x, 1.0 - cpUv.y)).rgb;
     vec3 fn = normalize(cross(dFdx(vCW), dFdy(vCW)));
     fn *= dot(fn, vCN) < 0.0 ? -1.0 : 1.0;
-    float face = smoothstep(0.1, 0.38, dot(fn, cpToEye));
+    // smooth shading normal where the mesh has one: no facet steps in the hand-over
+    fn = normalize(mix(fn, vCN, 0.75));
+    float face = smoothstep(uFace.x, uFace.y, dot(fn, cpToEye));
     float own = (uOwner > 0.5 && abs(occ.b - uOwner) > 0.5) ? 0.0 : 1.0;
-    cpPaint = inF * vPaint * (1.0 - hidden * cpOffOcc) * mix(1.0, face * own, cpOff);
+    cpPaint = inF * vPaint * (1.0 - hidden) * face * own;
+    cpWhy = vec3(face, own, 1.0 - hidden);
     cpHole = inF * hidden;
   }
 }
-vec3 cpOwn = diffuseColor.rgb * cpStroke(vCW, vCN);
+cpPaint *= 1.0 - min(uDebugOwn, 1.0);
+vec3 cpOwn = cpStroke(vCW, vCN, diffuseColor.rgb);
 if (uSurface > 0.5) {
   vec2 s = vec2(dot(vCW, uSubU), dot(vCW, uSubV));
-  vec3 sub = texture2D(uSub, fract(s)).rgb;
+  // the substitutes repeat by wrapping, not fract(): no mip seam where the touch tiles
+  vec3 sub = texture2D(uSub, s).rgb;
   vec3 detail = clamp(sub / max(uSubMean, vec3(0.02)), 0.4, 1.8);
   vec3 onPlate = cpPlate * detail;
-  vec3 off = mix(sub * uSubTint, onPlate, cpNear * 0.85);
+  // next to the canvas the surface's own touch is quieted (no tile grout or plaster mottle as a
+  // pattern the canvas lacks), rising to its full strength across the band
+  vec3 quiet = mix(detail, vec3(1.0), 0.6 * cpNear);
+  vec3 off = mix(sub * uSubTint, cpEdge * quiet, cpNear);
   cpOwn = mix(off, onPlate, max(cpHole, 0.0)) * diffuseColor.rgb;
 }
 diffuseColor.rgb = mix(cpOwn, cpOrig, cpPaint);
@@ -182,18 +216,46 @@ diffuseColor.rgb = mix(cpOwn, cpOrig, cpPaint);
 const FRAG_OUT = /* glsl */ `
 {
   // the canvas already holds Cezanne's light: keep painted fragments as painted
-  float keep = uSurface > 0.5 ? uSubLit * (1.0 - 0.85 * cpHole) : uOwnLit;
+  // (the room's surfaces near the canvas keep its flat light too, handing over to the room's light
+  // across the same band as their colour)
+  float keep = uSurface > 0.5 ? uSubLit * (1.0 - 0.85 * max(cpHole, cpNear)) : uOwnLit;
   vec3 cpFlat = diffuseColor.rgb * 0.92;
   outgoingLight = mix(cpFlat, outgoingLight, keep);
   outgoingLight = mix(outgoingLight, cpOrig, cpPaint * 0.94);
+  // review: why a fragment does or does not carry the canvas (r face, g owner, b seen)
+  if (uDebugOwn > 1.5) outgoingLight = cpWhy;
 }
 `;
+
+/** options of a figure material */
+export interface ObjectOpts {
+  /** modulate the own paint with Cézanne's cobalt / ochre / umber patches */
+  fig?: boolean;
+  /** stroke frequency (patches per metre scale; 24 for walls and furniture) */
+  stroke?: number;
+  /** dot(normal, toward the painter) range over which his paint gives way off-axis */
+  face?: [number, number];
+}
+
+/** a sculpted figure mesh waiting for its colours (they need the painter's depth and owner maps) */
+interface SculptRecord {
+  mesh: THREE.Mesh;
+  owner: number;
+  region: Uint8Array;
+  ao: Float32Array;
+  weights: Array<Map<number, number>>;
+  colors: Map<number, THREE.Color>;
+  /** regions that never take the canvas (hidden linings, the far side of the head) */
+  blind: Set<number>;
+  /** false: the canvas is never projected onto this form (hands): it takes only its measured colour */
+  project: boolean;
+}
 
 export class Paint {
   readonly a: AtelierContext;
   private readonly shared: Record<string, THREE.IUniform>;
   private readonly registered: Registered[] = [];
-  private readonly slabs: SlabRecord[] = [];
+  private readonly sculpts: SculptRecord[] = [];
   private readonly claims: Claim[] = [];
   private readonly px: Uint8ClampedArray;
   private readonly pw: number;
@@ -226,11 +288,14 @@ export class Paint {
       uOcc: { value: occTex },
       uPlate: { value: a.original },
       uOccOn: { value: 0 },
+      uDebugOwn: { value: 0 },
       uEye: { value: a.eye.clone() },
       uPitch: { value: new THREE.Vector2(this.cosP, this.sinP) },
       uTan: { value: new THREE.Vector2(this.tanH, this.tanV) },
     };
     this.img = a.original.image as HTMLImageElement;
+    // review hook: the private harness can switch the canvas off to judge the forms alone
+    a.scene.userData.cpShared = this.shared;
     // a small copy of the canvas for sampling colours on the CPU
     this.pw = 560;
     this.ph = Math.round(560 / a.size.aspect);
@@ -401,19 +466,17 @@ export class Paint {
   /* ------------------------------------------------------------ materials */
 
   /** object paint: the canvas where the painter saw it, `color` (own paint, lit) elsewhere */
-  object(color: string | THREE.Color, ownLit = 0.8, owner = 0): THREE.MeshStandardMaterial {
-    return this.make(new THREE.Color(color), null, ownLit, owner);
+  object(color: string | THREE.Color, ownLit = 0.8, owner = 0, o: ObjectOpts = {}): THREE.MeshStandardMaterial {
+    return this.make(new THREE.Color(color), null, ownLit, owner, o);
   }
 
   /** surface paint: the canvas where the painter saw bare surface, the plate behind objects, own texture off the canvas */
   surface(s: Surface, color = '#ffffff'): THREE.MeshStandardMaterial {
-    return this.make(new THREE.Color(color), s, 0.8, 0);
+    return this.make(new THREE.Color(color), s, 0.8, 0, {});
   }
 
-  private make(color: THREE.Color, s: Surface | null, ownLit: number, owner: number): THREE.MeshStandardMaterial {
-    const m = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.93, metalness: 0, vertexColors: true });
-    m.userData.cpBase = color.clone();
-    const local: Record<string, THREE.IUniform> = {
+  private localUniforms(s: Surface | null, ownLit: number, owner: number, o: ObjectOpts): Record<string, THREE.IUniform> {
+    return {
       uSurface: { value: s ? 1 : 0 },
       uOwner: { value: owner },
       uSub: { value: s?.tex ?? this.a.original },
@@ -423,7 +486,17 @@ export class Paint {
       uSubTint: { value: new THREE.Color(s?.tint ?? '#ffffff') },
       uSubLit: { value: s?.lit ?? 0.55 },
       uOwnLit: { value: ownLit },
+      uFig: { value: o.fig ? 1 : 0 },
+      uStrokeScale: { value: o.stroke ?? 24 },
+      uFace: { value: new THREE.Vector2(...(o.face ?? [0.1, 0.38])) },
     };
+  }
+
+  private make(color: THREE.Color, s: Surface | null, ownLit: number, owner: number, o: ObjectOpts): THREE.MeshStandardMaterial {
+    const m = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.93, metalness: 0, vertexColors: true });
+    m.userData.cpBase = color.clone();
+    m.userData.cpOwner = owner;
+    const local = this.localUniforms(s, ownLit, owner, o);
     m.onBeforeCompile = (shader) => {
       Object.assign(shader.uniforms, this.shared, local);
       shader.vertexShader = shader.vertexShader
@@ -436,6 +509,20 @@ export class Paint {
     };
     m.customProgramCacheKey = () => 'card-players-paint';
     return m;
+  }
+
+  /**
+   * Registers meshes this scene did not make (the shared portrait heads) as occluders in the
+   * painter's depth and owner maps, so nothing behind a head takes the face. Their materials are
+   * left untouched: the portraits carry their own authored, baked texture from every viewpoint.
+   */
+  adopt(root: THREE.Object3D, owner: number): void {
+    root.updateMatrixWorld(true);
+    root.traverse((o) => {
+      const mesh = o as THREE.Mesh;
+      if (!mesh.isMesh) return;
+      this.registered.push({ mesh, object: true, owner });
+    });
   }
 
   /** a traced contour belongs to `owner` (1..250) at forward depth `depth` (nearest wins) */
@@ -521,154 +608,27 @@ export class Paint {
     return this.mesh(name, g, mat, parent);
   }
 
-  /* ------------------------------------------------------------ traced solids */
+  /* ------------------------------------------------------------ sculpted figures */
 
   /**
-   * A traced form made solid. The outline (canvas u, v) lies on a free depth field along the
-   * painter's rays; the front sheet bulges toward the painter, the back away from him, rounded to
-   * `round` metres from the contour, so the silhouette from his eye is exactly the traced one while
-   * the form has its own body from every other side. `depth` may vary across the form.
+   * A sculpted body (see sculpt.ts). Its own colours are decided in finish(): every vertex the
+   * painter saw on this figure takes the canvas there, the rest take the cloth's colour as Cézanne
+   * mixed it (the mean of the cloth's seen paint, leaning to the authored local colour) and soften
+   * into the seen paint across the turn of the form.
    */
-  slab(
+  sculpt(
     name: string,
-    o: {
-      outline: UV[];
-      depth: number | ((u: number, v: number) => number);
-      thick: number | ((u: number, v: number) => number);
-      front?: number;
-      round?: number;
-      cell?: number;
-      folds?: number;
-      color: string;
-      owner?: number;
-      /** paint of the back relative to the seen front (0..1) */
-      back?: number;
-      ownLit?: number;
-    },
+    m: { geo: THREE.BufferGeometry; region: Uint8Array; weights: Array<Map<number, number>>; ao: Float32Array },
+    o: { owner: number; colors: Record<number, string>; blind?: number[]; project?: boolean; ownLit?: number; stroke?: number; face?: [number, number] },
     parent: THREE.Object3D,
   ): THREE.Mesh {
-    const depthF = typeof o.depth === 'number' ? (() => o.depth as number) : o.depth;
-    const thickF = typeof o.thick === 'number' ? (() => o.thick as number) : o.thick;
-    const f = o.front ?? 0.5;
-    const round = o.round ?? 0.1;
-    const aspect = this.a.size.aspect;
-    const cu = o.cell ?? 0.006;
-    const cv = cu * aspect;
-    const ring = o.outline;
-    let u0 = Infinity;
-    let v0 = Infinity;
-    let u1 = -Infinity;
-    let v1 = -Infinity;
-    for (const [u, v] of ring) {
-      u0 = Math.min(u0, u);
-      u1 = Math.max(u1, u);
-      v0 = Math.min(v0, v);
-      v1 = Math.max(v1, v);
-    }
-    const verts: UV[] = [];
-    const key = new Map<string, number>();
-    const vid = (p: UV): number => {
-      const k = `${Math.round(p[0] * 2e6)},${Math.round(p[1] * 2e6)}`;
-      let i = key.get(k);
-      if (i === undefined) {
-        i = verts.length;
-        verts.push([p[0], p[1]]);
-        key.set(k, i);
-      }
-      return i;
-    };
-    const tris: Array<[number, number, number]> = [];
-    const nx = Math.max(1, Math.ceil((u1 - u0) / cu));
-    const ny = Math.max(1, Math.ceil((v1 - v0) / cv));
-    for (let j = 0; j < ny; j++) {
-      for (let i = 0; i < nx; i++) {
-        const x0 = u0 + i * cu;
-        const y0 = v0 + j * cv;
-        const poly = clipCell(ring, x0, y0, x0 + cu, y0 + cv);
-        if (poly.length < 3 || Math.abs(area2(poly)) < 1e-12) continue;
-        const ids = poly.map(vid);
-        const t = THREE.ShapeUtils.triangulateShape(
-          poly.map(([u, v]) => new THREE.Vector2(u, -v)),
-          [],
-        );
-        for (const [a, b, c] of t) {
-          const A = poly[a];
-          const B = poly[b];
-          const C = poly[c];
-          // counter-clockwise on the canvas seen from the painter (v down)
-          const s = (B[0] - A[0]) * (-C[1] + A[1]) - (-B[1] + A[1]) * (C[0] - A[0]);
-          if (Math.abs(s) < 1e-14) continue;
-          tris.push(s > 0 ? [ids[a], ids[b], ids[c]] : [ids[a], ids[c], ids[b]]);
-        }
-      }
-    }
-    const n = verts.length;
-    const rim = new Uint8Array(n);
-    const prof = new Float32Array(n);
-    for (let i = 0; i < n; i++) {
-      const [u, v] = verts[i];
-      const d = depthF(u, v);
-      const sx = 2 * this.tanH * d;
-      const sy = 2 * this.tanV * d;
-      const dist = edgeDist(ring, u, v, sx, sy);
-      if (dist < 1e-5) {
-        rim[i] = 1;
-        prof[i] = 0;
-        continue;
-      }
-      const t = Math.min(1, dist / round);
-      let p = Math.sqrt(1 - (1 - t) * (1 - t));
-      if (o.folds) p *= 1 + o.folds * (0.6 * Math.sin(u * 61 + 2.3 * Math.sin(v * 23)) + 0.4 * Math.sin(v * 37 - u * 17));
-      prof[i] = p;
-    }
-    // vertex layout: all front vertices, then back vertices for non-rim ones
-    const backOf = new Int32Array(n).fill(-1);
-    let nb = n;
-    for (let i = 0; i < n; i++) if (!rim[i]) backOf[i] = nb++;
-    const pos = new Float32Array(nb * 3);
-    const paint = new Float32Array(nb);
-    const uvA = new Float32Array(nb * 2);
-    const frontD = new Float32Array(nb);
-    const isFront = new Uint8Array(nb);
-    for (let i = 0; i < n; i++) {
-      const [u, v] = verts[i];
-      const d = depthF(u, v);
-      const th = thickF(u, v);
-      const df = d - th * f * prof[i];
-      const pf = this.a.pixel(u, v, df);
-      pos.set([pf.x, pf.y, pf.z], i * 3);
-      paint[i] = 1;
-      uvA.set([u, v], i * 2);
-      frontD[i] = df;
-      isFront[i] = 1;
-      const k = backOf[i];
-      if (k >= 0) {
-        const pb = this.a.pixel(u, v, d + th * (1 - f) * prof[i]);
-        pos.set([pb.x, pb.y, pb.z], k * 3);
-        paint[k] = 0;
-        uvA.set([u, v], k * 2);
-        frontD[k] = df;
-        isFront[k] = 0;
-      }
-    }
-    const index: number[] = [];
-    const bi = (i: number) => (backOf[i] >= 0 ? backOf[i] : i);
-    for (const [a, b, c] of tris) {
-      index.push(a, b, c);
-      index.push(bi(a), bi(c), bi(b));
-    }
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    geo.setAttribute('aPaint', new THREE.BufferAttribute(paint, 1));
-    geo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(nb * 3).fill(1), 3));
-    geo.setIndex(index);
-    geo.computeVertexNormals();
-    geo.computeBoundingSphere();
-    const mat = this.object(o.color, o.ownLit ?? 0.75, o.owner ?? 0);
-    const mesh = this.mesh(name, geo, mat, parent);
-    this.slabs.push({ geo, uv: uvA, front: frontD, isFront, base: new THREE.Color(o.color), back: o.back ?? 0.78, box: [u0, v0, u1, v1] });
-    if (o.owner) this.claim(o.owner, ring, Math.min(depthF((u0 + u1) / 2, (v0 + v1) / 2), depthF(u0, v0), depthF(u1, v1)));
-    this.a.erase(ring);
+    const n = m.geo.getAttribute('position').count;
+    m.geo.setAttribute('color', new THREE.Float32BufferAttribute(new Float32Array(n * 3).fill(0.5), 3));
+    const mat = this.object('#ffffff', o.ownLit ?? 0.72, o.owner, { fig: true, stroke: o.stroke ?? 62, face: o.face ?? [0.3, 0.62] });
+    const mesh = this.mesh(name, m.geo, mat, parent);
+    const colors = new Map<number, THREE.Color>();
+    for (const [k, c] of Object.entries(o.colors)) colors.set(Number(k), new THREE.Color(c));
+    this.sculpts.push({ mesh, owner: o.owner, region: m.region, ao: m.ao, weights: m.weights, colors, blind: new Set(o.blind ?? []), project: o.project ?? true });
     return mesh;
   }
 
@@ -676,9 +636,7 @@ export class Paint {
 
   /**
    * Rasterises every painted mesh from the painter's eye, builds the owner map from the claimed
-   * contours and the inpainted plate, and gives traced solids their own colours: the canvas where
-   * their front was seen, their seen paint carried across where a nearer form hid them, a darker
-   * turn of the same paint on the back.
+   * contours and the inpainted plate, and gives the sculpted figures their own colours.
    */
   finish(): void {
     this.a.scene.updateMatrixWorld(true);
@@ -686,6 +644,8 @@ export class Paint {
     const H = this.mh;
     const depth = new Float32Array(W * H).fill(1e4);
     const obj = new Uint8Array(W * H);
+    // which part's surface the painter sees at each pixel (its owner id; 0 for the room)
+    const who = new Uint8Array(W * H);
     const v = new THREE.Vector3();
     const P: number[] = [];
     for (const r of this.registered) {
@@ -705,23 +665,40 @@ export class Paint {
       const idx = g.getIndex();
       const count = idx ? idx.count : pos.count;
       const ob = r.object ? 1 : 0;
+      const mats = Array.isArray(r.mesh.material) ? r.mesh.material : [r.mesh.material];
+      const id = r.owner ?? (mats[0]?.userData.cpOwner as number | undefined) ?? 0;
       for (let t = 0; t + 2 < count; t += 3) {
         const i0 = idx ? idx.getX(t) : t;
         const i1 = idx ? idx.getX(t + 1) : t + 1;
         const i2 = idx ? idx.getX(t + 2) : t + 2;
-        rasterTri(P, i0, i1, i2, W, H, depth, obj, ob);
+        rasterTri(P, i0, i1, i2, W, H, depth, obj, ob, who, id);
       }
     }
-    const rimMask = dilate(obj, W, H, 1);
     // owners: claimed contours, farthest first so the nearest wins
     const owner = new Uint8Array(W * H);
     for (const c of this.claims.slice().sort((p, q) => q.depth - p.depth)) fillPolygon(owner, W, H, c.outline, c.owner);
+    // where the canvas shows a man, the room's surfaces have nothing of their own to show off-axis:
+    // they take the plate there whether or not the built figure covers every painted pixel
+    const fig = new Uint8Array(W * H);
+    for (let i = 0; i < W * H; i++) {
+      const o = owner[i] % 10; // bodies 1-4, their hats 11-14 and heads 21-24
+      // the painted cards, paper and pipe on the top (8) too: bare surfaces never carry them
+      fig[i] = (owner[i] && owner[i] !== 5 && owner[i] !== 6 && o >= 1 && o <= 4) || owner[i] === 8 ? 1 : 0;
+    }
+    const figRim = dilate(fig, W, H, 8);
+    const rimMask = dilate(obj, W, H, 1);
+    for (let i = 0; i < W * H; i++) rimMask[i] = rimMask[i] | figRim[i];
+    // A part carries the canvas only well inside its painted outline: a band along every border
+    // between two parts belongs to neither, so the few painted pixels of a jacket, a face or the wall
+    // beside a hat (or across a lapel) can never be stretched over it when it is seen from the side.
+    // Hats, faces, hands and held things, small and seen all round, keep a wider band.
+    const inner = innerOwners(owner, W, H);
     const tex = this.shared.uOcc.value as THREE.DataTexture;
     const data = tex.image.data as Float32Array;
     for (let i = 0; i < W * H; i++) {
       data[i * 4] = depth[i];
       data[i * 4 + 1] = rimMask[i];
-      data[i * 4 + 2] = owner[i];
+      data[i * 4 + 2] = inner[i];
       data[i * 4 + 3] = obj[i];
     }
     tex.needsUpdate = true;
@@ -730,6 +707,8 @@ export class Paint {
 
     // the plate: the canvas with every built object lifted out and filled from around it
     const hole = dilate(obj, W, H, 3);
+    // generous: Cezanne's dark contour strokes run just outside the traced forms
+    const figHole = dilate(fig, W, H, 9);
     const src = this.pixels(W, H);
     const rgb = new Float32Array(W * H * 3);
     const known = new Uint8Array(W * H);
@@ -737,7 +716,7 @@ export class Paint {
       rgb[i * 3] = src[i * 4];
       rgb[i * 3 + 1] = src[i * 4 + 1];
       rgb[i * 3 + 2] = src[i * 4 + 2];
-      known[i] = hole[i] ? 0 : 1;
+      known[i] = hole[i] || figHole[i] ? 0 : 1;
     }
     pushPull(rgb, known, W, H);
     const pc = document.createElement('canvas');
@@ -759,80 +738,203 @@ export class Paint {
       this.shared.uPlate.value = plate;
     }
 
-    // colours of the traced solids
-    for (const s of this.slabs) this.colourSlab(s, depth);
+    for (const s of this.sculpts) this.colourSculpt(s, depth, inner);
+    // review hook: the painter's maps, for checking ownership and fit against the canvas
+    this.a.scene.userData.cpMaps = { owner, inner, depth, who, W, H };
   }
 
-  private colourSlab(s: SlabRecord, depth: Float32Array): void {
+  /**
+   * Own colours of a sculpted figure. A vertex the painter saw, on this man and facing him, takes
+   * the canvas there; each cloth's unseen remainder takes that cloth's colour (its seen paint's mean
+   * leaning to the authored local colour), and the two are relaxed into each other across the mesh
+   * so the turn from painted front to own back is a gradual one.
+   */
+  private colourSculpt(s: SculptRecord, depth: Float32Array, owner: Uint8Array): void {
     const W = this.mw;
     const H = this.mh;
-    const n = s.isFront.length;
-    const col = s.geo.getAttribute('color') as THREE.BufferAttribute;
+    const geo = s.mesh.geometry;
+    const pos = geo.getAttribute('position') as THREE.BufferAttribute;
+    const nor = geo.getAttribute('normal') as THREE.BufferAttribute;
+    const col = geo.getAttribute('color') as THREE.BufferAttribute;
+    const n = pos.count;
+    const m = s.mesh.matrixWorld;
+    const nm = new THREE.Matrix3().getNormalMatrix(m);
+    const p = new THREE.Vector3();
+    const q = new THREE.Vector3();
     const seen = new Uint8Array(n);
-    const cache: THREE.Color[] = new Array(n);
-    // a coarse grid over the form's box: seen colours averaged, then pushed into the hidden cells
-    const G = 40;
-    const [u0, v0, u1, v1] = s.box;
-    const gi = (u: number, vv: number) => {
-      const x = Math.min(G - 1, Math.max(0, Math.floor(((u - u0) / Math.max(1e-6, u1 - u0)) * G)));
-      const y = Math.min(G - 1, Math.max(0, Math.floor(((vv - v0) / Math.max(1e-6, v1 - v0)) * G)));
-      return y * G + x;
-    };
-    const grid = new Float32Array(G * G * 3);
-    const gk = new Float32Array(G * G);
+    const rgb = new Float32Array(n * 3);
+    const sums = new Map<number, [number, number, number, number]>();
     for (let i = 0; i < n; i++) {
-      const u = s.uv[i * 2];
-      const vv = s.uv[i * 2 + 1];
-      if (u < 0 || u > 1 || vv < 0 || vv > 1) continue;
-      const p = this.a.pixel(u, vv, s.front[i]);
-      const cz = this.cam(p)[2];
-      const mx = Math.min(W - 1, Math.max(0, Math.floor(u * W)));
-      const my = Math.min(H - 1, Math.max(0, Math.floor(vv * H)));
+      if (s.blind.has(s.region[i])) continue;
+      p.fromBufferAttribute(pos, i).applyMatrix4(m);
+      q.fromBufferAttribute(nor, i).applyMatrix3(nm).normalize();
+      const toEye = this.a.eye.clone().sub(p).normalize();
+      // only where the painter saw the form face-on: a grazing sample would smear along the side
+      if (q.dot(toEye) < 0.38) continue;
+      const [cx, cy, cz] = this.cam(p);
+      if (cz < 0.05) continue;
+      const u = 0.5 + cx / (cz * this.tanH) / 2;
+      const vv = 0.5 - cy / (cz * this.tanV) / 2;
+      if (u < 0.002 || u > 0.998 || vv < 0.002 || vv > 0.998) continue;
+      const mx = Math.floor(u * W);
+      const my = Math.floor(vv * H);
+      if (owner[my * W + mx] !== s.owner) continue;
       let near = 1e4;
       for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
         const xx = Math.min(W - 1, Math.max(0, mx + dx));
         const yy = Math.min(H - 1, Math.max(0, my + dy));
         near = Math.min(near, depth[yy * W + xx]);
       }
-      if (near > cz - 0.03) {
-        seen[i] = 1;
-        const c = this.sample(u, vv, 3);
-        cache[i] = c;
-        if (s.isFront[i]) {
-          const k = gi(u, vv);
-          grid[k * 3] += c.r;
-          grid[k * 3 + 1] += c.g;
-          grid[k * 3 + 2] += c.b;
-          gk[k] += 1;
+      if (near < cz - 0.02) continue;
+      const c = this.sample(u, vv, 2);
+      // a form that takes no projection learns only its local colour, from its clean flesh: the dark
+      // contour strokes and the neighbouring sleeve inside a hand's outline are left out
+      if (!s.project) {
+        const lum = 0.299 * c.r + 0.587 * c.g + 0.114 * c.b;
+        if (lum < 0.22 || lum > 0.92 || c.b > c.r) continue;
+      }
+      seen[i] = 1;
+      rgb.set([c.r, c.g, c.b], i * 3);
+      const r = s.region[i];
+      const acc = sums.get(r) ?? [0, 0, 0, 0];
+      acc[0] += c.r;
+      acc[1] += c.g;
+      acc[2] += c.b;
+      acc[3] += 1;
+      sums.set(r, acc);
+    }
+    // where the GPU may lay the canvas on this form: only well inside what the painter saw of it
+    // (one ring in from any unseen neighbour, never on a blind region), the weight then relaxed over a
+    // few rings so the hand-over from his touch to the cloth's own colour is a feathered seam, not
+    // the ragged step of the depth and owner maps
+    const idx0 = geo.getIndex();
+    const nbs: number[][] = Array.from({ length: n }, () => []);
+    if (idx0) {
+      for (let t = 0; t + 2 < idx0.count; t += 3) {
+        const a0 = idx0.getX(t);
+        const b0 = idx0.getX(t + 1);
+        const c0 = idx0.getX(t + 2);
+        nbs[a0].push(b0, c0);
+        nbs[b0].push(a0, c0);
+        nbs[c0].push(a0, b0);
+      }
+    }
+    const wgt = new Float32Array(n);
+    if (s.project) {
+      for (let i = 0; i < n; i++) {
+        if (!seen[i]) continue;
+        let inner = 1;
+        for (const j of nbs[i]) if (!seen[j]) inner = 0;
+        wgt[i] = inner;
+      }
+      const tw = new Float32Array(n);
+      for (let it = 0; it < 4; it++) {
+        tw.set(wgt);
+        for (let i = 0; i < n; i++) {
+          if (!nbs[i].length) continue;
+          let acc = 0;
+          for (const j of nbs[i]) acc += tw[j];
+          wgt[i] = Math.min(tw[i], 0.5 * tw[i] + 0.5 * (acc / nbs[i].length));
+        }
+      }
+      for (let i = 0; i < n; i++) if (s.blind.has(s.region[i])) wgt[i] = 0;
+    }
+    const aPaint = geo.getAttribute('aPaint') as THREE.BufferAttribute;
+    for (let i = 0; i < n; i++) aPaint.setX(i, wgt[i]);
+    aPaint.needsUpdate = true;
+    // each cloth's own colour
+    const own = new Map<number, THREE.Color>();
+    for (const [r, base] of s.colors) {
+      const acc = sums.get(r);
+      const c = base.clone();
+      if (acc && acc[3] > 24) c.lerp(new THREE.Color(acc[0] / acc[3], acc[1] / acc[3], acc[2] / acc[3]), 0.5);
+      own.set(r, c);
+    }
+    const grey = new THREE.Color(0.4, 0.4, 0.4);
+    // a form without projection keeps only a soft memory of his touch: each sample half its cloth's
+    // own colour, then relaxed with the rest of the form below, so his warm light and cool turn
+    // survive on the flesh but no stroke, contour or neighbouring sleeve does
+    if (!s.project) {
+      for (let i = 0; i < n; i++) {
+        if (!seen[i]) continue;
+        const c = own.get(s.region[i]) ?? grey;
+        rgb[i * 3] = 0.5 * rgb[i * 3] + 0.5 * c.r;
+        rgb[i * 3 + 1] = 0.5 * rgb[i * 3 + 1] + 0.5 * c.g;
+        rgb[i * 3 + 2] = 0.5 * rgb[i * 3 + 2] + 0.5 * c.b;
+      }
+    }
+    const fixed = s.project ? seen : new Uint8Array(n);
+    for (let i = 0; i < n; i++) {
+      if (seen[i]) continue;
+      // blend the colours of the cloths meeting at this vertex (a cuff into a hand, a lapel into a coat)
+      let r = 0;
+      let g = 0;
+      let b = 0;
+      for (const [reg, w] of s.weights[i]) {
+        const c = own.get(reg) ?? grey;
+        r += c.r * w;
+        g += c.g * w;
+        b += c.b * w;
+      }
+      rgb.set([r, g, b], i * 3);
+    }
+    // relax the unseen into the seen across the mesh (seen paint stays as sampled)
+    const idx = geo.getIndex();
+    if (idx) {
+      const nb: number[][] = Array.from({ length: n }, () => []);
+      for (let t = 0; t + 2 < idx.count; t += 3) {
+        const a = idx.getX(t);
+        const b = idx.getX(t + 1);
+        const c = idx.getX(t + 2);
+        nb[a].push(b, c);
+        nb[b].push(a, c);
+        nb[c].push(a, b);
+      }
+      const tmp = new Float32Array(n * 3);
+      for (let it = 0; it < (s.project ? 6 : 10); it++) {
+        tmp.set(rgb);
+        for (let i = 0; i < n; i++) {
+          if (fixed[i] || !nb[i].length) continue;
+          // only within one cloth: a sleeve does not soak up the hand's paint
+          let r = 0;
+          let g = 0;
+          let b = 0;
+          let k = 0;
+          for (const j of nb[i]) {
+            if (s.region[j] !== s.region[i]) continue;
+            r += tmp[j * 3];
+            g += tmp[j * 3 + 1];
+            b += tmp[j * 3 + 2];
+            k++;
+          }
+          if (!k) continue;
+          rgb[i * 3] = (tmp[i * 3] + r / k) / 2;
+          rgb[i * 3 + 1] = (tmp[i * 3 + 1] + g / k) / 2;
+          rgb[i * 3 + 2] = (tmp[i * 3 + 2] + b / k) / 2;
         }
       }
     }
-    const filled = new Float32Array(G * G * 3);
-    const known = new Uint8Array(G * G);
-    let anyKnown = false;
-    for (let k = 0; k < G * G; k++) {
-      if (gk[k] > 0) {
-        filled[k * 3] = grid[k * 3] / gk[k];
-        filled[k * 3 + 1] = grid[k * 3 + 1] / gk[k];
-        filled[k * 3 + 2] = grid[k * 3 + 2] / gk[k];
-        known[k] = 1;
-        anyKnown = true;
-      }
-    }
-    if (anyKnown) pushPull(filled, known, G, G);
+    const warm = new THREE.Color('#b0452c');
     for (let i = 0; i < n; i++) {
-      const u = s.uv[i * 2];
-      const vv = s.uv[i * 2 + 1];
-      let c: THREE.Color;
-      if (seen[i]) c = cache[i].clone();
-      else if (anyKnown) {
-        const k = gi(u, vv);
-        c = new THREE.Color(filled[k * 3], filled[k * 3 + 1], filled[k * 3 + 2]).lerp(s.base, 0.25);
-      } else c = s.base.clone();
-      // Cezanne's light is already in the samples; lift them a little so room light does not darken them twice
-      c.multiplyScalar(1.12);
-      if (!s.isFront[i]) c.lerp(s.base, 0.3).multiplyScalar(s.back);
-      col.setXYZ(i, c.r, c.g, c.b);
+      // Cezanne's light is already in the seen samples; lift them a little so room light does not
+      // darken them twice. The unseen take the creases' shadow, cooled, from the form's own field.
+      const ao = s.ao[i] ?? 1;
+      if (fixed[i]) {
+        col.setXYZ(i, rgb[i * 3] * 1.1, rgb[i * 3 + 1] * 1.1, rgb[i * 3 + 2] * 1.1);
+        continue;
+      }
+      const k = 0.55 + 0.45 * ao;
+      let r = rgb[i * 3] * k;
+      let g = rgb[i * 3 + 1] * k;
+      let b = rgb[i * 3 + 2] * (k + (1 - k) * 0.35);
+      // skin flushes red over the knuckles and ridges and cools in the creases
+      if (s.region[i] === 7) {
+        const flush = Math.max(0, ao - 0.85) * 2.2;
+        r += (warm.r - r) * flush * 0.35;
+        g += (warm.g - g) * flush * 0.35;
+        b += (warm.b - b) * flush * 0.35;
+      }
+      col.setXYZ(i, r, g, b);
     }
     col.needsUpdate = true;
   }
@@ -857,15 +959,20 @@ export function hash3(x: number, y: number, z: number): number {
 export function merge(parts: THREE.BufferGeometry[]): THREE.BufferGeometry {
   const pos: number[] = [];
   const nor: number[] = [];
+  const uv: number[] = [];
   const index: number[] = [];
+  // texture coordinates survive only if every part has them (the painted cards carry their faces)
+  const withUv = parts.every((g) => !!g.getAttribute('uv'));
   let base = 0;
   for (const g of parts) {
     const p = g.getAttribute('position');
     const nn = g.getAttribute('normal');
+    const tt = g.getAttribute('uv');
     for (let i = 0; i < p.count; i++) {
       pos.push(p.getX(i), p.getY(i), p.getZ(i));
       if (nn) nor.push(nn.getX(i), nn.getY(i), nn.getZ(i));
       else nor.push(0, 1, 0);
+      if (withUv) uv.push(tt.getX(i), tt.getY(i));
     }
     const idx = g.getIndex();
     if (idx) for (let i = 0; i < idx.count; i++) index.push(base + idx.getX(i));
@@ -876,6 +983,7 @@ export function merge(parts: THREE.BufferGeometry[]): THREE.BufferGeometry {
   const out = new THREE.BufferGeometry();
   out.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   out.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+  if (withUv) out.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
   out.setIndex(index);
   out.computeBoundingSphere();
   return out;
@@ -883,61 +991,8 @@ export function merge(parts: THREE.BufferGeometry[]): THREE.BufferGeometry {
 
 type P2 = [number, number];
 
-function area2(p: P2[]): number {
-  let s = 0;
-  for (let i = 0, j = p.length - 1; i < p.length; j = i++) s += p[j][0] * p[i][1] - p[i][0] * p[j][1];
-  return s / 2;
-}
-
-/** Sutherland-Hodgman clip of a closed ring to an axis-aligned cell */
-function clipCell(poly: ReadonlyArray<P2>, x0: number, y0: number, x1: number, y1: number): P2[] {
-  const cut = (pts: P2[], axis: 0 | 1, bound: number, keepLess: boolean): P2[] => {
-    const out: P2[] = [];
-    for (let i = 0; i < pts.length; i++) {
-      const p = pts[i];
-      const q = pts[(i + 1) % pts.length];
-      const pin = keepLess ? p[axis] <= bound : p[axis] >= bound;
-      const qin = keepLess ? q[axis] <= bound : q[axis] >= bound;
-      if (pin) out.push(p);
-      if (pin !== qin) {
-        const t = (bound - p[axis]) / (q[axis] - p[axis]);
-        const r: P2 = [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
-        r[axis] = bound;
-        out.push(r);
-      }
-    }
-    return out;
-  };
-  let p = cut(poly as P2[], 0, x0, false);
-  if (p.length) p = cut(p, 0, x1, true);
-  if (p.length) p = cut(p, 1, y0, false);
-  if (p.length) p = cut(p, 1, y1, true);
-  return p;
-}
-
-/** distance (metres, given metres per unit u and v) from (u, v) to the ring */
-function edgeDist(ring: ReadonlyArray<P2>, u: number, v: number, sx: number, sy: number): number {
-  let best = Infinity;
-  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-    const ax = ring[j][0] * sx;
-    const ay = ring[j][1] * sy;
-    const bx = ring[i][0] * sx;
-    const by = ring[i][1] * sy;
-    const px = u * sx;
-    const py = v * sy;
-    const dx = bx - ax;
-    const dy = by - ay;
-    const l2 = dx * dx + dy * dy;
-    const t = l2 > 0 ? Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / l2)) : 0;
-    const ex = ax + dx * t - px;
-    const ey = ay + dy * t - py;
-    best = Math.min(best, ex * ex + ey * ey);
-  }
-  return Math.sqrt(best);
-}
-
 /** z-buffer one projected triangle (perspective-correct depth) */
-function rasterTri(P: number[], i0: number, i1: number, i2: number, W: number, H: number, depth: Float32Array, obj: Uint8Array, ob: number): void {
+function rasterTri(P: number[], i0: number, i1: number, i2: number, W: number, H: number, depth: Float32Array, obj: Uint8Array, ob: number, who: Uint8Array, id: number): void {
   const x0 = P[i0 * 3];
   const y0 = P[i0 * 3 + 1];
   const z0 = P[i0 * 3 + 2];
@@ -971,12 +1026,67 @@ function rasterTri(P: number[], i0: number, i1: number, i2: number, W: number, H
       if (z < depth[k]) {
         depth[k] = z;
         obj[k] = ob;
+        who[k] = id;
       }
     }
   }
 }
 
 /** square dilation of a 0/1 mask */
+/** no part owns this pixel (it lies on a border between two painted parts) */
+const NO_OWNER = 255;
+
+/**
+ * The owner map with every border band handed to nobody: a pixel keeps its owner only if all pixels
+ * within r of it have the same owner: r 2 for bodies, 3 for faces, hands and held things, 5 for
+ * hats (their painted outlines are Cézanne's dark contour strokes, which belong to his view only).
+ * The table (5) and the curtain (6) are broad flat surfaces and keep their borders.
+ */
+function innerOwners(owner: Uint8Array, W: number, H: number): Uint8Array {
+  const uniform = (R: number): Uint8Array => {
+    // separable min and max of the owner ids over a (2R+1) square
+    const mnX = new Uint8Array(W * H);
+    const mxX = new Uint8Array(W * H);
+    for (let y = 0; y < H; y++) {
+      for (let x = 0; x < W; x++) {
+        let mn = 255;
+        let mx = 0;
+        for (let d = -R; d <= R; d++) {
+          const v = owner[y * W + Math.min(W - 1, Math.max(0, x + d))];
+          if (v < mn) mn = v;
+          if (v > mx) mx = v;
+        }
+        mnX[y * W + x] = mn;
+        mxX[y * W + x] = mx;
+      }
+    }
+    const out = new Uint8Array(W * H);
+    for (let y = 0; y < H; y++) {
+      for (let x = 0; x < W; x++) {
+        let mn = 255;
+        let mx = 0;
+        for (let d = -R; d <= R; d++) {
+          const k = Math.min(H - 1, Math.max(0, y + d)) * W + x;
+          if (mnX[k] < mn) mn = mnX[k];
+          if (mxX[k] > mx) mx = mxX[k];
+        }
+        out[y * W + x] = mn === mx ? 1 : 0;
+      }
+    }
+    return out;
+  };
+  const u2 = uniform(2);
+  const u3 = uniform(3);
+  const u5 = uniform(5);
+  const out = new Uint8Array(W * H);
+  for (let i = 0; i < W * H; i++) {
+    const o = owner[i];
+    const keep = o >= 11 && o <= 14 ? u5[i] : o >= 10 ? u3[i] : u2[i];
+    out[i] = o === 0 || o === 5 || o === 6 || keep ? o : NO_OWNER;
+  }
+  return out;
+}
+
 function dilate(m: Uint8Array, W: number, H: number, r: number): Uint8Array {
   const tmp = new Uint8Array(W * H);
   for (let y = 0; y < H; y++) {

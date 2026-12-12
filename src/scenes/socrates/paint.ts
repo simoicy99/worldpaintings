@@ -202,34 +202,51 @@ export class Paint {
           if (sReady > 0.5 && sC.z > 0.05) {
             vec2 sUv = vec2(0.5 + sC.x / (sC.z * sTan.x) * 0.5, 0.5 - sC.y / (sC.z * sTan.y) * 0.5);
             float sE = min(min(sUv.x, 1.0 - sUv.x), min(sUv.y, 1.0 - sUv.y));
-            vec2 sT = vec2(clamp(sUv.x, 0.004, 0.996), 1.0 - clamp(sUv.y, 0.004, 0.996));
+            // sampled from a safe interior margin: the source's outermost pixels are its frame rim
+            vec2 sT = vec2(clamp(sUv.x, 0.012, 0.988), 1.0 - clamp(sUv.y, 0.012, 0.988));
             // the painting's local colour, carried a little way past the canvas edge
             vec3 sLow = textureLod(sPlate, sT, 5.0).rgb;
             float sNear = smoothstep(-0.12, 0.0, sE);
             sCol = mix(sBase, sLow, 0.75 * sNear);
-            if (sE > 0.0) {
-              // soft coverage of the nearer figures: nine taps of the id map, so its steps do not show
-              vec2 sTx = 1.0 / vec2(textureSize(sId, 0));
-              float sHid = 0.0;
-              for (int i = -1; i <= 1; i++) {
-                for (int j = -1; j <= 1; j++) {
-                  float sId0 = texture2D(sId, sT + vec2(float(i), float(j)) * sTx).r * 255.0;
-                  sHid += sSrc > 0.5 ? step(0.5, sId0) * step(sId0, sRankT + 0.5) : step(0.5, sId0);
+            // the painter's own light does not stop at the canvas edge: past it the plate's edge stone,
+            // softened and given the modelled courses and slabs, keeps its tone and fades into the room's
+            // lit stone over a wide band, so the canvas rectangle never shows as a step
+            float sEw = smoothstep(-0.2, 0.0, sE);
+            float sFace = smoothstep(0.02, 0.1, dot(sN, normalize(sEye - vSW)));
+            vec3 sFill = textureLod(sPlate, sT, 2.5).rgb * mix(1.0, sPat / 0.9, 0.55);
+            if (sSrc > 0.5) {
+              if (sE > 0.0) {
+                // soft coverage of the nearer figures: nine taps of the id map, so its steps do not show
+                vec2 sTx = 1.0 / vec2(textureSize(sId, 0));
+                float sHid = 0.0;
+                for (int i = -1; i <= 1; i++) {
+                  for (int j = -1; j <= 1; j++) {
+                    float sId0 = texture2D(sId, sT + vec2(float(i), float(j)) * sTx).r * 255.0;
+                    sHid += step(0.5, sId0) * step(sId0, sRankT + 0.5);
+                  }
                 }
-              }
-              sHid = smoothstep(0.1, 0.9, sHid / 9.0);
-              float sFace = smoothstep(0.02, 0.1, dot(sN, normalize(sEye - vSW)));
-              if (sSrc > 0.5) {
+                sHid = smoothstep(0.1, 0.9, sHid / 9.0);
                 sW = smoothstep(0.0, 0.015, sE) * sFace * (1.0 - sHid);
                 sPaintC = texture2D(sOrig, sT).rgb;
-              } else {
-                // behind a figure the wall and floor keep the painter's light: the cleaned plate's
-                // own (inpainted) stone, softened and given the modelled joints, so walking round a
-                // figure uncovers stone of the same value instead of a darker figure-shaped patch
-                vec3 sFill = textureLod(sPlate, sT, 2.5).rgb * mix(1.0, sPat / 0.9, 0.55);
-                sW = smoothstep(0.0, 0.015, sE) * sFace;
-                sPaintC = mix(texture2D(sPlate, sT).rgb, sFill, sHid);
               }
+            } else {
+              // behind a figure the wall and floor keep the painter's light: the cleaned plate's
+              // own (inpainted) stone, softened and given the modelled joints, so walking round a
+              // figure uncovers stone of the same value instead of a darker figure-shaped patch;
+              // the same fill carries the edge strip and everything past the canvas
+              float sHid = 1.0 - smoothstep(0.0, 0.03, sE);
+              if (sE > 0.0) {
+                vec2 sTx = 1.0 / vec2(textureSize(sId, 0));
+                float sCov = 0.0;
+                for (int i = -1; i <= 1; i++) {
+                  for (int j = -1; j <= 1; j++) {
+                    sCov += step(0.5, texture2D(sId, sT + vec2(float(i), float(j)) * sTx).r * 255.0);
+                  }
+                }
+                sHid = max(sHid, smoothstep(0.1, 0.9, sCov / 9.0));
+              }
+              sW = sEw * sFace;
+              sPaintC = mix(texture2D(sPlate, sT).rgb, sFill, sHid);
             }
           }
           diffuseColor.rgb = mix(sCol * sPat, sPaintC, sW);`,

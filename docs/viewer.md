@@ -17,6 +17,7 @@ Three.js + TypeScript + Vite. `npm run dev` · `npm run typecheck` · `npm run b
 | `src/world.ts` | `WalkableWorld` contract; code-split scene registry |
 | `src/viewer.ts` | renderer, camera, walking, jumping, collision, loop, load/unload |
 | `src/controls.ts` | keyboard, drag look, touch joystick, Jump button (all rates, including the jump, are defined here) |
+| `src/views.ts` | the three named entry views and the check that a world can stand there |
 | `src/review.ts` | `window.__paintingReview` (only with `?review=1`) |
 | `src/diagnostics.ts` | frame timer, scene summary, GPU cleanup |
 
@@ -31,9 +32,12 @@ Three.js + TypeScript + Vite. `npm run dev` · `npm run typecheck` · `npm run b
 | `?review=1` | Paris in review mode (backwards compatible) |
 | `?review=1&world=<id>` | That world in review mode |
 | `?world=<unknown>` | Gallery; the address is rewritten to `./` |
+| `?world=socrates&view=right-aisle`, `?world=card-players&view=blue-coat`, `?world=madame-x&view=profile` | That world opened at a named, previously walked viewing place instead of the painter's start. These three are the only named views, each bound to its own world (`src/views.ts`). The pose is copied from a recorded walk, and the viewer opens there only if the built world can stand at it and its ground and eye height still agree; otherwise it opens at the ordinary start. An unknown name, another world's name, or `view` without a world is dropped and the address is rewritten. A world beats `?studio` and `?create` when combined |
 | `?create=1` | The create page |
 | `?create=1&q=<title>` | The create page with that title searched on arrival (the query is trimmed and cut to 200 characters; submitting the form rewrites `q` in place) |
 | `?studio=<id>` (`s-` plus ten lower-case letters or digits) | A world created in this browser. A well-formed id this browser does not have opens the create page with a notice; a malformed id opens the create page |
+
+**Named views.** A named view only decides where a visitor stands when the world opens. Walking, jumping and touch carry on from there. **Reset** and **R** still return to the painter's start pose, and **Compare** still shows the start pose and puts the visitor back where they were. The name is not kept after the world is ready, so Back, Forward and the gallery never carry it to another world, and a Gallery card link has no `view`. There is no teleport in `window.__paintingReview`. `node tools/test_named_views.mjs` checks the lookup and the standing test without a browser.
 
 Entering a world from the gallery pushes a history entry, so browser Back returns to the gallery at the same scroll position with focus on the work just left. Forward re-enters. The on-screen **Gallery** button and **Esc** do the same as Back. On a deep link they push the gallery instead. Other parameters (`joystick`, `dpr`) are kept across routes. The gallery route drops `review`. Entering a created world from the create page pushes a history entry too, and Back returns to the create page with focus on that world.
 
