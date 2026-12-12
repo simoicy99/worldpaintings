@@ -91,7 +91,7 @@ export function buildFrontStraps(
       g.rotateY(i * 1.3);
       const p = curve.getPointAt(i / count);
       g.translate(p.x, p.y, p.z);
-      parts.push(g.toNonIndexed());
+      parts.push(g);
     }
     for (const g of parts) {
       for (const k of Object.keys(g.attributes)) if (k !== 'position' && k !== 'normal') g.deleteAttribute(k);
