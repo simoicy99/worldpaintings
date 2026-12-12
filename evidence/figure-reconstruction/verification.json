@@ -1,7 +1,7 @@
 {
   "title": "Walking around the figures",
-  "verifiedAtUTC": "2026-12-12T00:09:17.130594+00:00",
-  "verificationEnvironment": "Production build before publication",
+  "verifiedAtUTC": "2026-12-12T00:21:34.696742+00:00",
+  "verificationEnvironment": "Published GitHub Pages",
   "sourceRevision": "e42b1a64033495d0e67e1507881b7099a4f3071b",
   "sourceTree": "https://github.com/simoicy99/worldpaintings/tree/e42b1a64033495d0e67e1507881b7099a4f3071b",
   "previousRevision": "40a119474fb38ae4eb24d75139a58859f504b92e",
@@ -623,14 +623,14 @@
       },
       "phone": {
         "chrome": {
-          "joystickDisplacementMetres": 0.5934,
+          "joystickDisplacementMetres": 0.5931,
           "dragYawDegrees": 8.64,
           "jumpApexMetres": 0.6,
           "landed": true,
           "passed": true
         },
         "webkit": {
-          "jumpApexMetres": 0.5998,
+          "jumpApexMetres": 0.6,
           "landed": true,
           "passed": true
         }
@@ -1197,11 +1197,11 @@
       "world": "socrates",
       "portraitAssets": [
         [
-          "heads.json",
+          "heads.bin",
           200
         ],
         [
-          "heads.bin",
+          "heads.json",
           200
         ],
         [
@@ -1235,19 +1235,19 @@
           200
         ],
         [
-          "card-players/left-player.webp",
-          200
-        ],
-        [
-          "card-players/center-player.webp",
-          200
-        ],
-        [
           "card-players/right-player.webp",
           200
         ],
         [
+          "card-players/left-player.webp",
+          200
+        ],
+        [
           "card-players/observer.webp",
+          200
+        ],
+        [
+          "card-players/center-player.webp",
           200
         ]
       ],
@@ -1257,11 +1257,11 @@
       "world": "madame-x",
       "portraitAssets": [
         [
-          "madame-x/heads.json",
+          "madame-x/heads.bin",
           200
         ],
         [
-          "madame-x/heads.bin",
+          "madame-x/heads.json",
           200
         ],
         [
@@ -1332,6 +1332,74 @@
     "billingStatus": "CLI-reported model usage for this repair, summed once per session. The account invoice and image-generation price were unavailable.",
     "imageGenerationCost": null,
     "hostedModelCallsWhilePlayingTheseScenes": 0
+  },
+  "publishedSiteCheck": {
+    "site": "https://simoicy99.github.io/worldpaintings/",
+    "keyboardAndTouchJumpWorldCount": 45,
+    "jumpReport": "../jump-report.json",
+    "visualReviewPage": {
+      "url": "https://simoicy99.github.io/worldpaintings/review/figure-reconstruction/",
+      "images": {
+        "socrates-before.jpg": [
+          1092,
+          657
+        ],
+        "socrates-after.jpg": [
+          1092,
+          657
+        ],
+        "card-players-before.jpg": [
+          1092,
+          657
+        ],
+        "card-players-after.jpg": [
+          1092,
+          657
+        ],
+        "madame-x-before.jpg": [
+          1092,
+          657
+        ],
+        "madame-x-after.jpg": [
+          1092,
+          657
+        ]
+      },
+      "video": {
+        "socrates-aisle.mp4": {
+          "duration": 10.125,
+          "url": "https://simoicy99.github.io/worldpaintings/review/figure-reconstruction/socrates-aisle.mp4",
+          "size": [
+            1092,
+            658
+          ],
+          "decodedSeconds": [
+            1.541667,
+            7.5
+          ],
+          "decodedFrameChangeRGB": 18.431
+        },
+        "socrates-passage.mp4": {
+          "duration": 15.458333,
+          "url": "https://simoicy99.github.io/worldpaintings/review/figure-reconstruction/socrates-passage.mp4",
+          "size": [
+            1092,
+            658
+          ],
+          "decodedSeconds": [
+            2.333333,
+            11.458333
+          ],
+          "decodedFrameChangeRGB": 13.957
+        }
+      },
+      "errors": [],
+      "phonePage": {
+        "viewport": 390,
+        "document": 390
+      }
+    },
+    "creatorSmokeTest": "passed"
   },
   "missingPortraitNegativeControl": {
     "method": "Return 404 for the on-demand portrait packs in an isolated browser context; run the identical acceptance code while the ordinary graceful fallbacks are visible.",
