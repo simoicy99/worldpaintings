@@ -6,10 +6,10 @@ Walk up to the handoff and the two gestures separate. The attendant supports the
 
 ## Two recorded walks
 
-- Walk 1 (0.30–4.60 s of the walk video). At arm’s reach the boy’s fingertips hold the stem below the bowl. Socrates’ other fingertips bend above the rim with visible air between hand and metal. The cup crosses the lamp shaft as I approach. The endpoint was 4.57 m from the start, 0.14 m from the centre of its target region. [Play this walk](https://simoicy99.github.io/worldpaintings/review/socrates/walks.mp4#t=0.30,4.60) · [Endpoint](capture/route-1-to-the-cup.jpg).
-- Walk 2 (4.60–13.33 s of the walk video). Inside the left doorway a stone jamb passes across the figures. Turning back reveals the blue sleeves and the back of the seated Plato, with the barred window visible across the cell. The endpoint was 11.27 m from the start, 0.14 m from the centre of its target region. [Play this walk](https://simoicy99.github.io/worldpaintings/review/socrates/walks.mp4#t=4.60,13.33) · [Endpoint](capture/route-2-through-the-prison-door.jpg).
+- Walk 1 (0.30–4.44 s of the walk video). At arm’s reach the boy’s fingertips hold the stem below the bowl. Socrates’ other fingertips bend above the rim with visible air between hand and metal. The cup crosses the lamp shaft as I approach. The endpoint was 4.57 m from the start, 0.14 m from the centre of its target region. [Play this walk](https://simoicy99.github.io/worldpaintings/review/socrates/walks.mp4#t=0.30,4.44) · [Endpoint](capture/route-1-to-the-cup.jpg).
+- Walk 2 (4.44–12.81 s of the walk video). Inside the left doorway a stone jamb passes across the figures. Turning back reveals the blue sleeves and the back of the seated Plato, with the barred window visible across the cell. The endpoint was 11.24 m from the start, 0.17 m from the centre of its target region. [Play this walk](https://simoicy99.github.io/worldpaintings/review/socrates/walks.mp4#t=4.44,12.81) · [Endpoint](capture/route-2-through-the-prison-door.jpg).
 
-Both walks come from one continuous recording that starts at 2.85 s; the times above already subtract that start. Each walk begins at reset and uses the public keyboard and look controls. [Watch both walks](https://simoicy99.github.io/worldpaintings/review/socrates/walks.mp4).
+Both walks come from one continuous recording that starts at 1.91 s; the times above already subtract that start. Each walk begins at reset and uses the public keyboard and look controls. [Watch both walks](https://simoicy99.github.io/worldpaintings/review/socrates/walks.mp4).
 
 ## Phone and lighting
 

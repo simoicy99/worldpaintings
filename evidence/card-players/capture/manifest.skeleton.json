@@ -3,7 +3,7 @@
   "worlds": [
     {
       "id": "card-players",
-      "revision": "1058c0d",
+      "revision": "e42b1a6",
       "status": "needs-work",
       "sky_mode": "interior",
       "issues": [
@@ -140,9 +140,9 @@
             0
           ],
           "end": [
-            1.6991,
+            1.6994,
             1.58,
-            -3.8573
+            -3.9024
           ],
           "file": "capture/route-2-behind-the-blue-coat.jpg",
           "inspected": false,

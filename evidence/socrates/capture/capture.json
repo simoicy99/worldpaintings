@@ -1,7 +1,7 @@
 {
   "tool": "tools/capture/capture.py",
   "warning": "Raw capture record. Nothing here is a visual judgment; inspect every image and video.",
-  "started": "2026-12-12T00:00:18+00:00",
+  "started": "2026-12-12T00:07:12+00:00",
   "world": "socrates",
   "sky_mode": "interior",
   "plan_file": "tools/capture/socrates.json",
@@ -29,19 +29,19 @@
   },
   "served": {
     "dist": "/private/tmp/painting-worlds-figures/accepted-dist",
-    "url": "http://127.0.0.1:59468/",
+    "url": "http://127.0.0.1:60780/",
     "mode": "local-dist",
-    "index_sha256": "243e870b58386e1bdffbf97c0c24f756fa8a8e7a4cc984f8ce889ad2fb362cbd",
+    "index_sha256": "0a0a89ac1c1238608814b77f29a26d77d389ee70a7ac39074f1c24562f61f087",
     "note": "Local uncompressed static server (no gzip/brotli); GitHub Pages compresses text."
   },
   "urls": {
-    "public": "http://127.0.0.1:59468/?world=socrates",
-    "diagnostic": "http://127.0.0.1:59468/?world=socrates&review=1"
+    "public": "http://127.0.0.1:60780/?world=socrates",
+    "diagnostic": "http://127.0.0.1:60780/?world=socrates&review=1"
   },
   "git": {
-    "head": "1058c0d99d545bf631dd0d771434db2ef239a350",
+    "head": "e42b1a64033495d0e67e1507881b7099a4f3071b",
     "dirty_paths": 0,
-    "describe": "1058c0d"
+    "describe": "e42b1a6"
   },
   "environment": {
     "browser": "chrome",
@@ -64,140 +64,124 @@
   },
   "cold_load": {
     "context": "fresh browser context (empty cache), desktop diagnostic page at the painting aspect",
-    "ready_seconds_wall": 2.43,
-    "viewer_load_ms": 2241,
+    "ready_seconds_wall": 1.69,
+    "viewer_load_ms": 1557,
     "resource_timing_same_origin": {
-      "count": 33,
-      "transfer_bytes": 3006501,
+      "count": 29,
+      "transfer_bytes": 2932701,
       "navigation": {
         "transferSize": 15800,
         "encodedBodySize": 15500,
-        "domContentLoadedMs": 69,
-        "loadMs": 111
+        "domContentLoadedMs": 43,
+        "loadMs": 50
       },
       "resources": [
         {
-          "name": "http://127.0.0.1:59468/fonts/baskervville-latin-400.woff2",
+          "name": "http://127.0.0.1:60780/fonts/baskervville-latin-400.woff2",
           "type": "link",
           "transferSize": 19052,
           "encodedBodySize": 18752,
           "decodedBodySize": 18752,
-          "durationMs": 10
+          "durationMs": 7
         },
         {
-          "name": "http://127.0.0.1:59468/assets/index-CF-MxAAx.css",
+          "name": "http://127.0.0.1:60780/assets/index-CF-MxAAx.css",
           "type": "link",
           "transferSize": 30143,
           "encodedBodySize": 29843,
           "decodedBodySize": 29843,
-          "durationMs": 8
+          "durationMs": 6
         },
         {
-          "name": "http://127.0.0.1:59468/assets/index-DAxt17aj.js",
+          "name": "http://127.0.0.1:60780/assets/index-Di8JpbmE.js",
           "type": "script",
           "transferSize": 69546,
           "encodedBodySize": 69246,
           "decodedBodySize": 69246,
-          "durationMs": 13
+          "durationMs": 6
         },
         {
-          "name": "http://127.0.0.1:59468/fonts/instrument-sans-latin-400.woff2",
-          "type": "css",
-          "transferSize": 17552,
-          "encodedBodySize": 17252,
-          "decodedBodySize": 17252,
-          "durationMs": 12
-        },
-        {
-          "name": "http://127.0.0.1:59468/fonts/baskervville-italic-latin-400.woff2",
-          "type": "css",
-          "transferSize": 20188,
-          "encodedBodySize": 19888,
-          "decodedBodySize": 19888,
-          "durationMs": 13
-        },
-        {
-          "name": "http://127.0.0.1:59468/fonts/instrument-sans-latin-600.woff2",
-          "type": "css",
-          "transferSize": 18088,
-          "encodedBodySize": 17788,
-          "decodedBodySize": 17788,
-          "durationMs": 16
-        },
-        {
-          "name": "http://127.0.0.1:59468/fonts/instrument-sans-latin-500.woff2",
-          "type": "css",
-          "transferSize": 17972,
-          "encodedBodySize": 17672,
-          "decodedBodySize": 17672,
-          "durationMs": 16
-        },
-        {
-          "name": "http://127.0.0.1:59468/assets/viewer-DEGCwGoj.js",
+          "name": "http://127.0.0.1:60780/assets/viewer-Bn1SBj1z.js",
           "type": "script",
           "transferSize": 373410,
           "encodedBodySize": 373110,
           "decodedBodySize": 373110,
-          "durationMs": 5
+          "durationMs": 3
         },
         {
-          "name": "http://127.0.0.1:59468/assets/three.core-iJ5s3d8z.js",
+          "name": "http://127.0.0.1:60780/assets/three.core-iJ5s3d8z.js",
           "type": "script",
           "transferSize": 248721,
           "encodedBodySize": 248421,
           "decodedBodySize": 248421,
-          "durationMs": 9
+          "durationMs": 4
         },
         {
-          "name": "http://127.0.0.1:59468/art/paris/thumb.webp",
+          "name": "http://127.0.0.1:60780/art/paris/thumb.webp",
           "type": "img",
           "transferSize": 58860,
           "encodedBodySize": 58560,
           "decodedBodySize": 58560,
-          "durationMs": 12
+          "durationMs": 3
         },
         {
-          "name": "http://127.0.0.1:59468/art/bedroom/thumb.webp",
-          "type": "img",
-          "transferSize": 97490,
-          "encodedBodySize": 97190,
-          "decodedBodySize": 97190,
-          "durationMs": 13
-        },
-        {
-          "name": "http://127.0.0.1:59468/art/vermeer/thumb.webp",
+          "name": "http://127.0.0.1:60780/art/vermeer/thumb.webp",
           "type": "img",
           "transferSize": 61006,
           "encodedBodySize": 60706,
           "decodedBodySize": 60706,
-          "durationMs": 16
+          "durationMs": 4
         },
         {
-          "name": "http://127.0.0.1:59468/art/socrates/original.jpg",
+          "name": "http://127.0.0.1:60780/art/bedroom/thumb.webp",
+          "type": "img",
+          "transferSize": 97490,
+          "encodedBodySize": 97190,
+          "decodedBodySize": 97190,
+          "durationMs": 5
+        },
+        {
+          "name": "http://127.0.0.1:60780/art/socrates/original.jpg",
           "type": "img",
           "transferSize": 401950,
           "encodedBodySize": 401650,
           "decodedBodySize": 401650,
-          "durationMs": 19
+          "durationMs": 7
         },
         {
-          "name": "http://127.0.0.1:59468/art/socrates/thumb.webp",
+          "name": "http://127.0.0.1:60780/art/socrates/thumb.webp",
           "type": "img",
           "transferSize": 24128,
           "encodedBodySize": 23828,
           "decodedBodySize": 23828,
-          "durationMs": 31
+          "durationMs": 6
         },
         {
-          "name": "http://127.0.0.1:59468/assets/review-CEorfTRw.js",
+          "name": "http://127.0.0.1:60780/assets/review-CEorfTRw.js",
           "type": "script",
           "transferSize": 813,
           "encodedBodySize": 513,
           "decodedBodySize": 513,
-          "durationMs": 17
+          "durationMs": 6
         },
         {
-          "name": "http://127.0.0.1:59468/assets/socrates-CK8VRUOT.js",
+          "name": "http://127.0.0.1:60780/assets/portrait-D8fZnRda.js",
+          "type": "script",
+          "transferSize": 10160,
+          "encodedBodySize": 9860,
+          "decodedBodySize": 9860,
+          "durationMs": 2
+        },
+        {
+          "name": "http://127.0.0.1:60780/assets/atelier-iflZsllS.js",
+          "type": "script",
+          "transferSize": 93159,
+          "encodedBodySize": 92859,
+          "decodedBodySize": 92859,
+          "durationMs": 2
+        },
+        {
+          "name": "http://127.0.0.1:60780/assets/socrates-CK8VRUOT.js",
           "type": "script",
           "transferSize": 106577,
           "encodedBodySize": 106277,
@@ -205,142 +189,131 @@
           "durationMs": 2
         },
         {
-          "name": "http://127.0.0.1:59468/assets/atelier-iflZsllS.js",
-          "type": "script",
-          "transferSize": 93159,
-          "encodedBodySize": 92859,
-          "decodedBodySize": 92859,
-          "durationMs": 4
-        },
-        {
-          "name": "http://127.0.0.1:59468/assets/portrait-D8fZnRda.js",
-          "type": "script",
-          "transferSize": 10160,
-          "encodedBodySize": 9860,
-          "decodedBodySize": 9860,
-          "durationMs": 6
-        },
-        {
-          "name": "http://127.0.0.1:59468/favicon.svg",
+          "name": "http://127.0.0.1:60780/favicon.svg",
           "type": "other",
           "transferSize": 649,
           "encodedBodySize": 349,
           "decodedBodySize": 349,
-          "durationMs": 2
+          "durationMs": 1
         },
         {
-          "name": "http://127.0.0.1:59468/art/socrates/surround.webp",
-          "type": "img",
-          "transferSize": 132306,
-          "encodedBodySize": 132006,
-          "decodedBodySize": 132006,
-          "durationMs": 2
-        },
-        {
-          "name": "http://127.0.0.1:59468/art/socrates/left.webp",
-          "type": "img",
-          "transferSize": 18802,
-          "encodedBodySize": 18502,
-          "decodedBodySize": 18502,
-          "durationMs": 6
-        },
-        {
-          "name": "http://127.0.0.1:59468/art/socrates/right.webp",
+          "name": "http://127.0.0.1:60780/art/socrates/right.webp",
           "type": "img",
           "transferSize": 24914,
           "encodedBodySize": 24614,
           "decodedBodySize": 24614,
+          "durationMs": 2
+        },
+        {
+          "name": "http://127.0.0.1:60780/art/socrates/left.webp",
+          "type": "img",
+          "transferSize": 18802,
+          "encodedBodySize": 18502,
+          "decodedBodySize": 18502,
+          "durationMs": 2
+        },
+        {
+          "name": "http://127.0.0.1:60780/art/socrates/surround.webp",
+          "type": "img",
+          "transferSize": 132306,
+          "encodedBodySize": 132006,
+          "decodedBodySize": 132006,
           "durationMs": 3
         },
         {
-          "name": "http://127.0.0.1:59468/art/socrates/back.webp",
+          "name": "http://127.0.0.1:60780/art/socrates/back.webp",
           "type": "img",
           "transferSize": 35444,
           "encodedBodySize": 35144,
           "decodedBodySize": 35144,
-          "durationMs": 5
+          "durationMs": 3
         },
         {
-          "name": "http://127.0.0.1:59468/art/socrates/figure-body.json",
+          "name": "http://127.0.0.1:60780/art/socrates/figure-body.json",
           "type": "fetch",
           "transferSize": 9205,
           "encodedBodySize": 8905,
           "decodedBodySize": 8905,
-          "durationMs": 1
+          "durationMs": 4
         },
         {
-          "name": "http://127.0.0.1:59468/art/socrates/figure-body.bin",
+          "name": "http://127.0.0.1:60780/art/socrates/figure-body.bin",
           "type": "fetch",
           "transferSize": 348156,
           "encodedBodySize": 347856,
           "decodedBodySize": 347856,
-          "durationMs": 4
+          "durationMs": 5
         },
         {
-          "name": "http://127.0.0.1:59468/art/portrait/heads.json",
+          "name": "http://127.0.0.1:60780/art/portrait/heads.json",
           "type": "fetch",
           "transferSize": 21384,
           "encodedBodySize": 21084,
           "decodedBodySize": 21084,
-          "durationMs": 2
+          "durationMs": 4
         },
         {
-          "name": "http://127.0.0.1:59468/art/portrait/heads.bin",
+          "name": "http://127.0.0.1:60780/art/portrait/heads.bin",
           "type": "fetch",
           "transferSize": 250160,
           "encodedBodySize": 249860,
           "decodedBodySize": 249860,
-          "durationMs": 3
+          "durationMs": 5
         },
         {
-          "name": "http://127.0.0.1:59468/art/socrates/figure-cloth.webp",
+          "name": "http://127.0.0.1:60780/art/socrates/figure-cloth.webp",
           "type": "img",
           "transferSize": 186300,
           "encodedBodySize": 186000,
           "decodedBodySize": 186000,
-          "durationMs": 4
+          "durationMs": 5
         },
         {
-          "name": "http://127.0.0.1:59468/art/portrait/socrates.webp",
+          "name": "http://127.0.0.1:60780/art/portrait/socrates.webp",
           "type": "fetch",
           "transferSize": 77490,
           "encodedBodySize": 77190,
           "decodedBodySize": 77190,
-          "durationMs": 1
+          "durationMs": 2
         },
         {
-          "name": "http://127.0.0.1:59468/art/portrait/youth.webp",
+          "name": "http://127.0.0.1:60780/art/portrait/plato.webp",
+          "type": "fetch",
+          "transferSize": 72534,
+          "encodedBodySize": 72234,
+          "decodedBodySize": 72234,
+          "durationMs": 2
+        },
+        {
+          "name": "http://127.0.0.1:60780/art/portrait/crito.webp",
+          "type": "fetch",
+          "transferSize": 74214,
+          "encodedBodySize": 73914,
+          "decodedBodySize": 73914,
+          "durationMs": 2
+        },
+        {
+          "name": "http://127.0.0.1:60780/art/portrait/youth.webp",
           "type": "fetch",
           "transferSize": 70328,
           "encodedBodySize": 70028,
           "decodedBodySize": 70028,
           "durationMs": 2
-        },
-        {
-          "name": "http://127.0.0.1:59468/art/portrait/crito.webp",
-          "type": "fetch",
-          "transferSize": 74214,
-          "encodedBodySize": 73914,
-          "decodedBodySize": 73914,
-          "durationMs": 3
-        },
-        {
-          "name": "http://127.0.0.1:59468/art/portrait/plato.webp",
-          "type": "fetch",
-          "transferSize": 72534,
-          "encodedBodySize": 72234,
-          "decodedBodySize": 72234,
-          "durationMs": 3
         }
       ]
     },
     "cross_origin_requests": [],
-    "server_bytes_total": 2996601,
+    "server_bytes_total": 2924001,
     "server_requests": [
       {
         "path": "/?world=socrates&review=1",
         "status": 200,
         "bytes": 15500
+      },
+      {
+        "path": "/assets/index-Di8JpbmE.js",
+        "status": 200,
+        "bytes": 69246
       },
       {
         "path": "/assets/index-CF-MxAAx.css",
@@ -353,39 +326,9 @@
         "bytes": 18752
       },
       {
-        "path": "/assets/index-DAxt17aj.js",
-        "status": 200,
-        "bytes": 69246
-      },
-      {
-        "path": "/fonts/instrument-sans-latin-400.woff2",
-        "status": 200,
-        "bytes": 17252
-      },
-      {
-        "path": "/fonts/baskervville-italic-latin-400.woff2",
-        "status": 200,
-        "bytes": 19888
-      },
-      {
-        "path": "/fonts/instrument-sans-latin-600.woff2",
-        "status": 200,
-        "bytes": 17788
-      },
-      {
-        "path": "/fonts/instrument-sans-latin-500.woff2",
-        "status": 200,
-        "bytes": 17672
-      },
-      {
-        "path": "/assets/viewer-DEGCwGoj.js",
+        "path": "/assets/viewer-Bn1SBj1z.js",
         "status": 200,
         "bytes": 373110
-      },
-      {
-        "path": "/assets/three.core-iJ5s3d8z.js",
-        "status": 200,
-        "bytes": 248421
       },
       {
         "path": "/art/paris/thumb.webp",
@@ -393,14 +336,19 @@
         "bytes": 58560
       },
       {
-        "path": "/art/bedroom/thumb.webp",
+        "path": "/assets/three.core-iJ5s3d8z.js",
         "status": 200,
-        "bytes": 97190
+        "bytes": 248421
       },
       {
         "path": "/art/vermeer/thumb.webp",
         "status": 200,
         "bytes": 60706
+      },
+      {
+        "path": "/art/bedroom/thumb.webp",
+        "status": 200,
+        "bytes": 97190
       },
       {
         "path": "/assets/review-CEorfTRw.js",
@@ -418,14 +366,14 @@
         "bytes": 23828
       },
       {
-        "path": "/assets/socrates-CK8VRUOT.js",
-        "status": 200,
-        "bytes": 106277
-      },
-      {
         "path": "/assets/atelier-iflZsllS.js",
         "status": 200,
         "bytes": 92859
+      },
+      {
+        "path": "/assets/socrates-CK8VRUOT.js",
+        "status": 200,
+        "bytes": 106277
       },
       {
         "path": "/assets/portrait-D8fZnRda.js",
@@ -438,19 +386,9 @@
         "bytes": 349
       },
       {
-        "path": "/art/socrates/surround.webp",
-        "status": 200,
-        "bytes": 132006
-      },
-      {
         "path": "/art/socrates/right.webp",
         "status": 200,
         "bytes": 24614
-      },
-      {
-        "path": "/art/socrates/back.webp",
-        "status": 200,
-        "bytes": 35144
       },
       {
         "path": "/art/socrates/left.webp",
@@ -458,14 +396,19 @@
         "bytes": 18502
       },
       {
+        "path": "/art/socrates/surround.webp",
+        "status": 200,
+        "bytes": 132006
+      },
+      {
+        "path": "/art/socrates/back.webp",
+        "status": 200,
+        "bytes": 35144
+      },
+      {
         "path": "/art/socrates/figure-body.json",
         "status": 200,
         "bytes": 8905
-      },
-      {
-        "path": "/art/portrait/heads.bin",
-        "status": 200,
-        "bytes": 249860
       },
       {
         "path": "/art/portrait/heads.json",
@@ -473,9 +416,9 @@
         "bytes": 21084
       },
       {
-        "path": "/art/socrates/figure-cloth.webp",
+        "path": "/art/portrait/heads.bin",
         "status": 200,
-        "bytes": 186000
+        "bytes": 249860
       },
       {
         "path": "/art/socrates/figure-body.bin",
@@ -483,14 +426,19 @@
         "bytes": 347856
       },
       {
+        "path": "/art/socrates/figure-cloth.webp",
+        "status": 200,
+        "bytes": 186000
+      },
+      {
+        "path": "/art/portrait/crito.webp",
+        "status": 200,
+        "bytes": 73914
+      },
+      {
         "path": "/art/portrait/socrates.webp",
         "status": 200,
         "bytes": 77190
-      },
-      {
-        "path": "/art/portrait/youth.webp",
-        "status": 200,
-        "bytes": 70028
       },
       {
         "path": "/art/portrait/plato.webp",
@@ -498,9 +446,9 @@
         "bytes": 72234
       },
       {
-        "path": "/art/portrait/crito.webp",
+        "path": "/art/portrait/youth.webp",
         "status": 200,
-        "bytes": 73914
+        "bytes": 70028
       }
     ]
   },
@@ -834,14 +782,14 @@
         "max": 16.8
       },
       "renderCpuMs": {
-        "mean": 1.15,
-        "p50": 0.9,
-        "p95": 1.8,
-        "max": 8
+        "mean": 0.74,
+        "p50": 0.7,
+        "p95": 1.1,
+        "max": 4.2
       },
       "longFrames": 0
     },
-    "loadMs": 2241
+    "loadMs": 1557
   },
   "directions": {
     "front": {
@@ -1066,14 +1014,14 @@
             "max": 16.8
           },
           "renderCpuMs": {
-            "mean": 1.1,
-            "p50": 0.9,
-            "p95": 1.7,
-            "max": 8
+            "mean": 0.7,
+            "p50": 0.6,
+            "p95": 1,
+            "max": 4.2
           },
           "longFrames": 0
         },
-        "loadMs": 2241
+        "loadMs": 1557
       }
     },
     "left": {
@@ -1288,24 +1236,24 @@
           }
         },
         "frames": {
-          "frames": 93,
-          "sampleSize": 92,
+          "frames": 90,
+          "sampleSize": 89,
           "fps": 60,
           "intervalMs": {
             "mean": 16.67,
             "p50": 16.7,
-            "p95": 16.8,
+            "p95": 16.7,
             "max": 16.8
           },
           "renderCpuMs": {
-            "mean": 1.04,
-            "p50": 0.9,
-            "p95": 1.7,
-            "max": 8
+            "mean": 0.65,
+            "p50": 0.6,
+            "p95": 1,
+            "max": 4.2
           },
           "longFrames": 0
         },
-        "loadMs": 2241
+        "loadMs": 1557
       }
     },
     "right": {
@@ -1520,24 +1468,24 @@
           }
         },
         "frames": {
-          "frames": 115,
-          "sampleSize": 114,
+          "frames": 110,
+          "sampleSize": 109,
           "fps": 60,
           "intervalMs": {
             "mean": 16.67,
             "p50": 16.7,
-            "p95": 16.8,
+            "p95": 16.7,
             "max": 16.8
           },
           "renderCpuMs": {
-            "mean": 0.97,
-            "p50": 0.9,
-            "p95": 1.6,
-            "max": 8
+            "mean": 0.59,
+            "p50": 0.6,
+            "p95": 0.9,
+            "max": 4.2
           },
           "longFrames": 0
         },
-        "loadMs": 2241
+        "loadMs": 1557
       }
     },
     "back": {
@@ -1752,24 +1700,24 @@
           }
         },
         "frames": {
-          "frames": 136,
-          "sampleSize": 135,
+          "frames": 130,
+          "sampleSize": 129,
           "fps": 60,
           "intervalMs": {
             "mean": 16.67,
             "p50": 16.7,
-            "p95": 16.8,
+            "p95": 16.7,
             "max": 16.8
           },
           "renderCpuMs": {
-            "mean": 0.93,
-            "p50": 0.8,
-            "p95": 1.6,
-            "max": 8
+            "mean": 0.56,
+            "p50": 0.5,
+            "p95": 0.8,
+            "max": 4.2
           },
           "longFrames": 0
         },
-        "loadMs": 2241
+        "loadMs": 1557
       }
     },
     "up": {
@@ -1984,24 +1932,24 @@
           }
         },
         "frames": {
-          "frames": 157,
-          "sampleSize": 156,
+          "frames": 150,
+          "sampleSize": 149,
           "fps": 60,
           "intervalMs": {
             "mean": 16.67,
             "p50": 16.7,
-            "p95": 16.8,
+            "p95": 16.7,
             "max": 16.8
           },
           "renderCpuMs": {
-            "mean": 0.9,
-            "p50": 0.8,
-            "p95": 1.6,
-            "max": 8
+            "mean": 0.58,
+            "p50": 0.5,
+            "p95": 1.1,
+            "max": 4.2
           },
           "longFrames": 0
         },
-        "loadMs": 2241
+        "loadMs": 1557
       }
     }
   },
@@ -2216,20 +2164,20 @@
     "note": "frame_error compares frameUv (start.aspect frame) with the measured painting uv. Numbers only; composition is judged by looking at compare-front.jpg."
   },
   "frames_directions_viewer": {
-    "frames": 162,
-    "sampleSize": 161,
+    "frames": 156,
+    "sampleSize": 155,
     "fps": 60,
     "intervalMs": {
       "mean": 16.67,
       "p50": 16.7,
-      "p95": 16.8,
+      "p95": 16.7,
       "max": 16.8
     },
     "renderCpuMs": {
-      "mean": 0.89,
-      "p50": 0.8,
-      "p95": 1.5,
-      "max": 8
+      "mean": 0.59,
+      "p50": 0.5,
+      "p95": 1.3,
+      "max": 4.2
     },
     "longFrames": 0
   },
@@ -2245,10 +2193,10 @@
   },
   "walk_video": {
     "file": "walks.mp4",
-    "start_s": 2.85,
-    "duration_s": 13.83,
-    "encoded_s": 13.8,
-    "bytes": 824818,
+    "start_s": 1.91,
+    "duration_s": 13.31,
+    "encoded_s": 13.32,
+    "bytes": 816010,
     "codec": "h264 (libx264 crf 27), no audio",
     "source": "Playwright screencast recording (about 25 fps); use capture.json for frame timings",
     "frame_check": {
@@ -2265,13 +2213,13 @@
       "rejected": false,
       "status": "ok",
       "times_s": [
-        1.1,
-        3.04,
-        4.97,
-        6.9,
-        8.83,
-        10.76,
-        12.7
+        1.07,
+        2.93,
+        4.8,
+        6.66,
+        8.52,
+        10.39,
+        12.25
       ]
     }
   },
@@ -2332,18 +2280,18 @@
             1100,
             732
           ],
-          "bytes": 73826,
+          "bytes": 73847,
           "source": "webgl canvas",
           "overlays_in_image": false,
           "aspect_error_vs_painting": 3e-05,
           "pose": {
             "position": [
-              0.311,
+              0.3119,
               1.55,
-              -4.5636
+              -4.5612
             ],
-            "yaw": 7.829,
-            "pitch": -3.875,
+            "yaw": 7.853,
+            "pitch": -3.867,
             "fov": 32,
             "eyeHeight": 1.55,
             "ground": {
@@ -2360,12 +2308,12 @@
                 -6.0491
               ],
               "uv": [
-                1.2669,
-                -0.1778
+                1.2657,
+                -0.1767
               ],
               "frameUv": [
-                1.267,
-                -0.1778
+                1.2657,
+                -0.1767
               ],
               "inFront": true,
               "onCanvas": false
@@ -2396,12 +2344,12 @@
                 -6.254
               ],
               "uv": [
-                -0.2873,
-                0.6167
+                -0.2859,
+                0.6166
               ],
               "frameUv": [
-                -0.2873,
-                0.6167
+                -0.286,
+                0.6166
               ],
               "inFront": true,
               "onCanvas": false
@@ -2414,12 +2362,12 @@
                 -5.8917
               ],
               "uv": [
-                0.9053,
-                1.3527
+                0.9046,
+                1.3514
               ],
               "frameUv": [
-                0.9053,
-                1.3527
+                0.9046,
+                1.3514
               ],
               "inFront": true,
               "onCanvas": false
@@ -2432,12 +2380,12 @@
                 -8.1452
               ],
               "uv": [
-                0.209,
-                -0.1498
+                0.2095,
+                -0.1491
               ],
               "frameUv": [
-                0.209,
-                -0.1498
+                0.2095,
+                -0.1491
               ],
               "inFront": true,
               "onCanvas": false
@@ -2450,18 +2398,18 @@
           "step": 0,
           "what": "walk to (0.55, -2.2) by W holds and stage-drag turns",
           "position": [
-            0.5129,
+            0.5239,
             1.55,
-            -2.0518
+            -2.0955
           ],
           "yaw": -14.036,
           "pitch": -2.627,
           "can_stand": true,
-          "moved_m": 2.115,
+          "moved_m": 2.16,
           "expected_m": null,
           "ratio": null,
           "obstructed": false,
-          "path_m": 2.115,
+          "path_m": 2.16,
           "w_holds": 2,
           "overshoots": 0,
           "turn_drags": 1,
@@ -2471,33 +2419,33 @@
           "step": 1,
           "what": "walk to (0.3, -4.7) by W holds and stage-drag turns",
           "position": [
-            0.311,
+            0.3119,
             1.55,
-            -4.5636
+            -4.5612
           ],
-          "yaw": 4.596,
+          "yaw": 4.913,
           "pitch": -2.627,
           "can_stand": true,
-          "moved_m": 2.52,
+          "moved_m": 2.475,
           "expected_m": null,
           "ratio": null,
           "obstructed": false,
-          "path_m": 2.52,
+          "path_m": 2.475,
           "w_holds": 2,
           "overshoots": 0,
           "turn_drags": 1,
-          "drag_px": 82.8
+          "drag_px": 84.2
         },
         {
           "step": 2,
           "what": "face (0.13, 1.46, -5.88) by mouse drag",
           "position": [
-            0.311,
+            0.3119,
             1.55,
-            -4.5636
+            -4.5612
           ],
-          "yaw": 7.829,
-          "pitch": -3.875,
+          "yaw": 7.853,
+          "pitch": -3.867,
           "can_stand": true,
           "moved_m": 0.0,
           "expected_m": null,
@@ -2506,15 +2454,15 @@
         }
       ],
       "obstructions": [],
-      "walk_seconds_wall": 3.48,
+      "walk_seconds_wall": 3.37,
       "end_pose": {
         "position": [
-          0.311,
+          0.3119,
           1.55,
-          -4.5636
+          -4.5612
         ],
-        "yaw": 7.829,
-        "pitch": -3.875,
+        "yaw": 7.853,
+        "pitch": -3.867,
         "fov": 32,
         "eyeHeight": 1.55,
         "ground": {
@@ -2522,34 +2470,34 @@
           "canStand": true
         }
       },
-      "straight_line_m": 4.574,
+      "straight_line_m": 4.572,
       "path_length_m": 4.635,
       "frames_raf": {
-        "frames": 207,
-        "mean_ms": 16.75,
-        "fps": 59.7,
+        "frames": 203,
+        "mean_ms": 16.67,
+        "fps": 60.0,
         "p50_ms": 16.7,
-        "p95_ms": 16.8,
+        "p95_ms": 16.7,
         "p99_ms": 16.8,
-        "max_ms": 33.4,
+        "max_ms": 16.8,
         "over_50ms": 0,
         "over_100ms": 0
       },
       "frames_viewer": {
-        "frames": 299,
+        "frames": 291,
         "sampleSize": 240,
-        "fps": 59.7,
+        "fps": 60,
         "intervalMs": {
-          "mean": 16.74,
+          "mean": 16.67,
           "p50": 16.7,
-          "p95": 16.8,
-          "max": 33.4
+          "p95": 16.7,
+          "max": 16.8
         },
         "renderCpuMs": {
-          "mean": 0.94,
-          "p50": 0.9,
-          "p95": 1.6,
-          "max": 1.8
+          "mean": 0.62,
+          "p50": 0.6,
+          "p95": 0.8,
+          "max": 1
         },
         "longFrames": 0
       },
@@ -2559,7 +2507,7 @@
           1100,
           732
         ],
-        "bytes": 73826,
+        "bytes": 73847,
         "source": "webgl canvas",
         "overlays_in_image": false,
         "aspect_error_vs_painting": 3e-05
@@ -2573,12 +2521,12 @@
             -6.0491
           ],
           "uv": [
-            1.2669,
-            -0.1778
+            1.2657,
+            -0.1767
           ],
           "frameUv": [
-            1.267,
-            -0.1778
+            1.2657,
+            -0.1767
           ],
           "inFront": true,
           "onCanvas": false
@@ -2609,12 +2557,12 @@
             -6.254
           ],
           "uv": [
-            -0.2873,
-            0.6167
+            -0.2859,
+            0.6166
           ],
           "frameUv": [
-            -0.2873,
-            0.6167
+            -0.286,
+            0.6166
           ],
           "inFront": true,
           "onCanvas": false
@@ -2627,12 +2575,12 @@
             -5.8917
           ],
           "uv": [
-            0.9053,
-            1.3527
+            0.9046,
+            1.3514
           ],
           "frameUv": [
-            0.9053,
-            1.3527
+            0.9046,
+            1.3514
           ],
           "inFront": true,
           "onCanvas": false
@@ -2645,12 +2593,12 @@
             -8.1452
           ],
           "uv": [
-            0.209,
-            -0.1498
+            0.2095,
+            -0.1491
           ],
           "frameUv": [
-            0.209,
-            -0.1498
+            0.2095,
+            -0.1491
           ],
           "inFront": true,
           "onCanvas": false
@@ -2663,15 +2611,15 @@
         ],
         "radius": 0.6,
         "measured_xz": [
-          0.311,
-          -4.5636
+          0.3119,
+          -4.5612
         ],
-        "distance_m": 0.137,
+        "distance_m": 0.139,
         "inside": true
       },
       "video_window_s": [
-        3.15,
-        7.45
+        2.21,
+        6.35
       ]
     },
     {
@@ -2748,18 +2696,18 @@
             1100,
             732
           ],
-          "bytes": 67124,
+          "bytes": 67348,
           "source": "webgl canvas",
           "overlays_in_image": false,
           "aspect_error_vs_painting": 3e-05,
           "pose": {
             "position": [
-              -3.0196,
+              -3.0137,
               1.55,
-              -10.859
+              -10.8329
             ],
-            "yaw": -156.496,
-            "pitch": 1.656,
+            "yaw": -156.441,
+            "pitch": 1.664,
             "fov": 32,
             "eyeHeight": 1.55,
             "ground": {
@@ -2776,12 +2724,12 @@
                 -6.0491
               ],
               "uv": [
-                0.1588,
-                0.4257
+                0.1576,
+                0.4254
               ],
               "frameUv": [
-                0.1588,
-                0.4257
+                0.1576,
+                0.4254
               ],
               "inFront": true,
               "onCanvas": true
@@ -2794,12 +2742,12 @@
                 -5.9002
               ],
               "uv": [
-                0.3177,
-                0.5808
+                0.317,
+                0.5812
               ],
               "frameUv": [
-                0.3177,
-                0.5808
+                0.317,
+                0.5812
               ],
               "inFront": true,
               "onCanvas": true
@@ -2812,12 +2760,12 @@
                 -6.254
               ],
               "uv": [
-                0.5438,
-                0.6405
+                0.544,
+                0.6413
               ],
               "frameUv": [
-                0.5438,
-                0.6405
+                0.544,
+                0.6413
               ],
               "inFront": true,
               "onCanvas": true
@@ -2830,12 +2778,12 @@
                 -5.8917
               ],
               "uv": [
-                0.2409,
-                0.7652
+                0.2399,
+                0.7663
               ],
               "frameUv": [
-                0.2409,
-                0.7652
+                0.2399,
+                0.7663
               ],
               "inFront": true,
               "onCanvas": true
@@ -2848,12 +2796,12 @@
                 -8.1452
               ],
               "uv": [
-                0.2627,
-                -0.041
+                0.2601,
+                -0.0454
               ],
               "frameUv": [
-                0.2627,
-                -0.041
+                0.2601,
+                -0.0454
               ],
               "inFront": true,
               "onCanvas": false
@@ -2866,9 +2814,9 @@
           "step": 0,
           "what": "walk to (-3.15, -4.2) by W holds and stage-drag turns",
           "position": [
-            -3.0778,
+            -3.078,
             1.55,
-            -4.1038
+            -4.104
           ],
           "yaw": 36.87,
           "pitch": -2.627,
@@ -2887,18 +2835,18 @@
           "step": 1,
           "what": "walk to (-2.95, -7) by W holds and stage-drag turns",
           "position": [
-            -2.9548,
+            -2.9568,
             1.55,
-            -6.8913
+            -6.8464
           ],
-          "yaw": -2.527,
+          "yaw": -2.531,
           "pitch": -2.627,
           "can_stand": true,
-          "moved_m": 2.79,
+          "moved_m": 2.745,
           "expected_m": null,
           "ratio": null,
           "obstructed": false,
-          "path_m": 2.79,
+          "path_m": 2.745,
           "w_holds": 2,
           "overshoots": 0,
           "turn_drags": 1,
@@ -2908,11 +2856,11 @@
           "step": 2,
           "what": "walk to (-2.45, -7.3) by W holds and stage-drag turns",
           "position": [
-            -2.5351,
+            -2.5544,
             1.55,
-            -7.231
+            -7.2065
           ],
-          "yaw": -51.005,
+          "yaw": -48.17,
           "pitch": -2.627,
           "can_stand": true,
           "moved_m": 0.54,
@@ -2923,60 +2871,60 @@
           "w_holds": 1,
           "overshoots": 0,
           "turn_drags": 1,
-          "drag_px": 215.5
+          "drag_px": 202.8
         },
         {
           "step": 3,
           "what": "walk to (-2.45, -8.4) by W holds and stage-drag turns",
           "position": [
-            -2.46,
+            -2.4603,
             1.55,
-            -8.2638
+            -8.2824
           ],
-          "yaw": -4.164,
+          "yaw": -5,
           "pitch": -2.627,
           "can_stand": true,
-          "moved_m": 1.036,
+          "moved_m": 1.08,
           "expected_m": null,
           "ratio": null,
           "obstructed": false,
-          "path_m": 1.036,
+          "path_m": 1.08,
           "w_holds": 2,
           "overshoots": 0,
           "turn_drags": 1,
-          "drag_px": 208.2
+          "drag_px": 191.9
         },
         {
           "step": 4,
           "what": "walk to (-3.05, -11) by W holds and stage-drag turns",
           "position": [
-            -3.0196,
+            -3.0137,
             1.55,
-            -10.859
+            -10.8329
           ],
-          "yaw": 12.168,
+          "yaw": 12.243,
           "pitch": -2.627,
           "can_stand": true,
-          "moved_m": 2.655,
+          "moved_m": 2.61,
           "expected_m": null,
           "ratio": null,
           "obstructed": false,
-          "path_m": 2.655,
+          "path_m": 2.61,
           "w_holds": 2,
           "overshoots": 0,
           "turn_drags": 1,
-          "drag_px": 72.6
+          "drag_px": 76.6
         },
         {
           "step": 5,
           "what": "face (-0.95, 1.7, -6.1) by mouse drag",
           "position": [
-            -3.0196,
+            -3.0137,
             1.55,
-            -10.859
+            -10.8329
           ],
-          "yaw": -156.496,
-          "pitch": 1.656,
+          "yaw": -156.441,
+          "pitch": 1.664,
           "can_stand": true,
           "moved_m": 0.0,
           "expected_m": null,
@@ -2985,15 +2933,15 @@
         }
       ],
       "obstructions": [],
-      "walk_seconds_wall": 7.91,
+      "walk_seconds_wall": 7.6,
       "end_pose": {
         "position": [
-          -3.0196,
+          -3.0137,
           1.55,
-          -10.859
+          -10.8329
         ],
-        "yaw": -156.496,
-        "pitch": 1.656,
+        "yaw": -156.441,
+        "pitch": 1.664,
         "fov": 32,
         "eyeHeight": 1.55,
         "ground": {
@@ -3001,34 +2949,34 @@
           "canStand": true
         }
       },
-      "straight_line_m": 11.271,
-      "path_length_m": 12.151,
+      "straight_line_m": 11.244,
+      "path_length_m": 12.105,
       "frames_raf": {
-        "frames": 473,
-        "mean_ms": 16.7,
-        "fps": 59.9,
+        "frames": 456,
+        "mean_ms": 16.67,
+        "fps": 60.0,
         "p50_ms": 16.7,
         "p95_ms": 16.8,
         "p99_ms": 16.8,
-        "max_ms": 33.4,
+        "max_ms": 16.8,
         "over_50ms": 0,
         "over_100ms": 0
       },
       "frames_viewer": {
-        "frames": 821,
+        "frames": 793,
         "sampleSize": 240,
-        "fps": 59.7,
+        "fps": 60,
         "intervalMs": {
-          "mean": 16.74,
+          "mean": 16.67,
           "p50": 16.7,
-          "p95": 16.7,
-          "max": 33.4
+          "p95": 16.8,
+          "max": 16.8
         },
         "renderCpuMs": {
-          "mean": 0.77,
-          "p50": 0.7,
-          "p95": 1.4,
-          "max": 10.5
+          "mean": 0.49,
+          "p50": 0.4,
+          "p95": 0.7,
+          "max": 10.1
         },
         "longFrames": 0
       },
@@ -3038,7 +2986,7 @@
           1100,
           732
         ],
-        "bytes": 67124,
+        "bytes": 67348,
         "source": "webgl canvas",
         "overlays_in_image": false,
         "aspect_error_vs_painting": 3e-05
@@ -3052,12 +3000,12 @@
             -6.0491
           ],
           "uv": [
-            0.1588,
-            0.4257
+            0.1576,
+            0.4254
           ],
           "frameUv": [
-            0.1588,
-            0.4257
+            0.1576,
+            0.4254
           ],
           "inFront": true,
           "onCanvas": true
@@ -3070,12 +3018,12 @@
             -5.9002
           ],
           "uv": [
-            0.3177,
-            0.5808
+            0.317,
+            0.5812
           ],
           "frameUv": [
-            0.3177,
-            0.5808
+            0.317,
+            0.5812
           ],
           "inFront": true,
           "onCanvas": true
@@ -3088,12 +3036,12 @@
             -6.254
           ],
           "uv": [
-            0.5438,
-            0.6405
+            0.544,
+            0.6413
           ],
           "frameUv": [
-            0.5438,
-            0.6405
+            0.544,
+            0.6413
           ],
           "inFront": true,
           "onCanvas": true
@@ -3106,12 +3054,12 @@
             -5.8917
           ],
           "uv": [
-            0.2409,
-            0.7652
+            0.2399,
+            0.7663
           ],
           "frameUv": [
-            0.2409,
-            0.7652
+            0.2399,
+            0.7663
           ],
           "inFront": true,
           "onCanvas": true
@@ -3124,12 +3072,12 @@
             -8.1452
           ],
           "uv": [
-            0.2627,
-            -0.041
+            0.2601,
+            -0.0454
           ],
           "frameUv": [
-            0.2627,
-            -0.041
+            0.2601,
+            -0.0454
           ],
           "inFront": true,
           "onCanvas": false
@@ -3142,15 +3090,15 @@
         ],
         "radius": 0.6,
         "measured_xz": [
-          -3.0196,
-          -10.859
+          -3.0137,
+          -10.8329
         ],
-        "distance_m": 0.144,
+        "distance_m": 0.171,
         "inside": true
       },
       "video_window_s": [
-        7.45,
-        16.18
+        6.35,
+        14.72
       ]
     }
   ],
@@ -3159,12 +3107,12 @@
     "min_endpoint_separation_m": 0.3,
     "floors_note": "defaults are the upstream validator floors (0.3 m); small rooms are not asked for more",
     "endpoint_gap_m": {
-      "route-1-to-the-cup/route-2-through-the-prison-door": 7.122
+      "route-1-to-the-cup/route-2-through-the-prison-door": 7.099
     }
   },
   "public_desktop": {
     "label": "real public page, desktop Chrome, 1440x900 CSS, mouse and keyboard",
-    "url": "http://127.0.0.1:59468/?world=socrates",
+    "url": "http://127.0.0.1:60780/?world=socrates",
     "viewport": [
       1440,
       900
@@ -3186,7 +3134,7 @@
           1440,
           900
         ],
-        "bytes": 84579,
+        "bytes": 84719,
         "source": "page screenshot",
         "note": "After real key holds W 900 ms and E 500 ms"
       },
@@ -3196,7 +3144,7 @@
           1440,
           900
         ],
-        "bytes": 109803,
+        "bytes": 109861,
         "source": "page screenshot",
         "note": "Compare dialog opened with the mouse"
       },
@@ -3206,7 +3154,7 @@
           1440,
           900
         ],
-        "bytes": 121617,
+        "bytes": 121574,
         "source": "page screenshot",
         "note": "Original inspector opened with the mouse"
       },
@@ -3247,7 +3195,7 @@
       "real_device": false,
       "method": "Desktop chrome with Playwright device emulation: 390x844 CSS viewport, DPR 3, touch, mobile user agent (Pixel 7 string). Touch via CDP Input.dispatchTouchEvent."
     },
-    "url": "http://127.0.0.1:59468/?world=socrates",
+    "url": "http://127.0.0.1:60780/?world=socrates",
     "shots": {
       "initial": {
         "file": "mobile-emulated-initial.jpg",
@@ -3265,7 +3213,7 @@
           1170,
           2532
         ],
-        "bytes": 179346,
+        "bytes": 179343,
         "source": "page screenshot",
         "note": "After holding the touch pad at [0.206, -0.825] of travel for 500 ms"
       },
@@ -3275,7 +3223,7 @@
           1170,
           2532
         ],
-        "bytes": 134448,
+        "bytes": 134451,
         "source": "page screenshot",
         "note": "After a one-finger touch drag of (-140, +0) CSS px on the stage"
       },
@@ -3285,7 +3233,7 @@
           1170,
           2532
         ],
-        "bytes": 197238,
+        "bytes": 197179,
         "source": "page screenshot",
         "note": "Pad held with one finger while a second finger drags the opposite way"
       },
@@ -3295,7 +3243,7 @@
           1170,
           2532
         ],
-        "bytes": 136107,
+        "bytes": 136079,
         "source": "page screenshot",
         "note": "Compare dialog opened by tapping Compare"
       },
@@ -3305,7 +3253,7 @@
           1170,
           2532
         ],
-        "bytes": 194091,
+        "bytes": 194054,
         "source": "page screenshot",
         "note": "Original inspector opened by tapping the original thumbnail"
       },
@@ -3386,7 +3334,7 @@
     "touch_frames": {
       "label": "desktop Chrome touch emulation (CDP touch events), not a real device",
       "method": "passive touch listeners + requestAnimationFrame; only intervals with a contact down at both ends",
-      "frames_total": 439,
+      "frames_total": 436,
       "sample_count": 206,
       "active_seconds": 3.43,
       "mean_fps": 60.0,
@@ -3424,10 +3372,10 @@
     "difference_note": "Mean absolute grey difference (0-255) against the initial screenshot; raw numbers, not a pass/fail threshold.",
     "video": {
       "file": "mobile.mp4",
-      "start_s": 2.9,
-      "duration_s": 7.56,
-      "encoded_s": 7.52,
-      "bytes": 217959,
+      "start_s": 2.06,
+      "duration_s": 7.48,
+      "encoded_s": 7.44,
+      "bytes": 218266,
       "codec": "h264 (libx264 crf 27), no audio",
       "source": "Playwright screencast recording (about 25 fps); use capture.json for frame timings",
       "frame_check": {
@@ -3445,19 +3393,19 @@
         "status": "ok",
         "times_s": [
           0.6,
-          1.65,
-          2.71,
-          3.76,
-          4.81,
-          5.87,
-          6.92
+          1.64,
+          2.68,
+          3.72,
+          4.76,
+          5.8,
+          6.84
         ]
       }
     }
   },
   "mobile_readings": {
     "label": "phone emulation on the diagnostic page; camera read after each real touch gesture",
-    "url": "http://127.0.0.1:59468/?world=socrates&review=1&joystick=1",
+    "url": "http://127.0.0.1:60780/?world=socrates&review=1&joystick=1",
     "stage_box_css": {
       "x": 0,
       "y": 0,
@@ -3481,8 +3429,8 @@
       "max_contacts_whole_run": 2,
       "pointerdowns_whole_run": 4,
       "window": "together",
-      "frames_in_window": 134,
-      "frames_with_two_contacts": 128,
+      "frames_in_window": 100,
+      "frames_with_two_contacts": 96,
       "max_contacts_in_window": 2,
       "distinct_pointer_ids": [
         4,
@@ -3515,9 +3463,9 @@
       },
       "joystick": {
         "position": [
-          0.4266,
+          0.3909,
           1.55,
-          -1.7084
+          -1.5655
         ],
         "yaw": 0,
         "pitch": -2.627,
@@ -3531,9 +3479,9 @@
       },
       "drag": {
         "position": [
-          0.4266,
+          0.3909,
           1.55,
-          -1.7084
+          -1.5655
         ],
         "yaw": -50.4,
         "pitch": -2.627,
@@ -3547,9 +3495,9 @@
       },
       "together": {
         "position": [
-          1.1987,
+          0.9701,
           1.55,
-          -4.9056
+          -4.5736
         ],
         "yaw": -0.0,
         "pitch": -2.627,
@@ -3563,14 +3511,14 @@
       }
     },
     "effects": {
-      "joystick_moved_m": 1.761,
+      "joystick_moved_m": 1.614,
       "drag_turned_deg": 50.4,
-      "together_moved_m": 3.289,
+      "together_moved_m": 3.063,
       "together_turned_deg": 50.4
     },
     "status": "done"
   },
-  "finished": "2026-12-12T00:01:15+00:00",
+  "finished": "2026-12-12T00:08:01+00:00",
   "status": "complete",
   "browser_errors": [],
   "failures": [],
@@ -3601,5 +3549,5 @@
     "to-the-cup-view.jpg",
     "walks.mp4"
   ],
-  "total_output_bytes": 3503381
+  "total_output_bytes": 3495415
 }

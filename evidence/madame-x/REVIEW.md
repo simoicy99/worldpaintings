@@ -1,21 +1,21 @@
 # Madame X (Virginie Amélie Avegno Gautreau)
 
-Walk past the small round table in Sargent’s studio and round Virginie Gautreau. Her turned face, the slope of her shoulder and the weight of the black satin establish the portrait at the entrance. [Enter the world](https://simoicy99.github.io/worldpaintings/?world=madame-x) · [Original and render](https://simoicy99.github.io/worldpaintings/review/madame-x/compare-front.jpg).
+From Sargent’s position the sitter turns to the right, one hand on the round table and the other gathering the dress with a folded fan. Walking around her reveals the face from the front and the two fine straps falling down her back. [Enter the world](https://simoicy99.github.io/worldpaintings/?world=madame-x) · [Original and render](https://simoicy99.github.io/worldpaintings/review/madame-x/compare-front.jpg).
 
 **Source:** John Singer Sargent, 1883–84. The Metropolitan Museum of Art, 16.53. Public domain. Open Access. [Museum record](https://www.metmuseum.org/art/collection/search/12127).
 
 ## Two recorded walks
 
-- Walk 1 (0.30–8.40 s of the walk video). Coming up to the table brings the back of her hand and the top of the guéridon together across a much larger part of the frame. Her wrist projects beyond the front of the black gown. The endpoint was 3.50 m from the start, 0.02 m from the centre of its target region. [Play this walk](https://simoicy99.github.io/worldpaintings/review/madame-x/walks.mp4#t=0.30,8.40) · [Endpoint](capture/route-1-gueridon.jpg).
-- Walk 2 (8.40–24.24 s of the walk video). Walking behind her reveals the low line across the back of the dress, her nape and the pinned-up hair, with her turned profile still visible on the left. The endpoint was 5.98 m from the start, 0.05 m from the centre of its target region. [Play this walk](https://simoicy99.github.io/worldpaintings/review/madame-x/walks.mp4#t=8.40,24.24) · [Endpoint](capture/route-2-behind-sitter.jpg).
+- Walk 1 (0.30–4.01 s of the walk video). At the guéridon I could see the wrist turn and the fingers rest separately on the polished tabletop. The far edge passes behind the arm as the black bodice enters from the right. The endpoint was 3.37 m from the start, 0.12 m from the centre of its target region. [Play this walk](https://simoicy99.github.io/worldpaintings/review/madame-x/walks.mp4#t=0.30,4.01) · [Endpoint](capture/route-1-gueridon.jpg).
+- Walk 2 (4.01–9.77 s of the walk video). Walking behind shows the chain straps descending on either side of her back. Her chin, ear and reddish knot form a continuous profile above one neck, and the neckline dips between the straps. The endpoint was 5.91 m from the start, 0.11 m from the centre of its target region. [Play this walk](https://simoicy99.github.io/worldpaintings/review/madame-x/walks.mp4#t=4.01,9.77) · [Endpoint](capture/route-2-behind-sitter.jpg).
 
-Both walks come from one continuous recording that starts at 10.22 s; the times above already subtract that start. Each walk begins at reset and uses the public keyboard and look controls. [Watch both walks](https://simoicy99.github.io/worldpaintings/review/madame-x/walks.mp4).
+Both walks come from one continuous recording that starts at 4.31 s; the times above already subtract that start. Each walk begins at reset and uses the public keyboard and look controls. [Watch both walks](https://simoicy99.github.io/worldpaintings/review/madame-x/walks.mp4).
 
 ## Phone and lighting
 
-Gautreau stays a single figure as the joystick passes the table. Turning reaches the door and window, and opening the split comparison shows the studio framing against Sargent’s portrait. The recorded touches changed the view (mean grey difference from the initial shot: joystick 16.66, drag 14.14, together 15.29, reset 0.16), and 161 of 172 frames in the together window held two touch contacts (pointer ids [4, 5], touch). The phone test used Chrome touch emulation at 390 × 844 CSS pixels (emulated, not a real device). [Phone recording](https://simoicy99.github.io/worldpaintings/review/madame-x/mobile.mp4).
+The full figure fits the portrait opening. A real touch drag sent her out of the frame to reveal the studio wall. Reset restored the opening, and the separate jump tap returned to the floor. The recorded touches changed the view (mean grey difference from the initial shot: joystick 20.96, drag 14.45, together 15.26, reset 0.16), and 64 of 66 frames in the together window held two touch contacts (pointer ids [4, 5], touch). The phone test used Chrome touch emulation at 390 × 844 CSS pixels (emulated, not a real device). [Phone recording](https://simoicy99.github.io/worldpaintings/review/madame-x/mobile.mp4).
 
-The bare chest and downward length of the right arm catch the light against black satin and brown plaster. At the near table the wrist retains a thin light edge, while the far side of the gown is dark. [Fixed view (front)](capture/dir-front.jpg) · [After walking (walk 1)](capture/route-1-gueridon.jpg).
+In the opening the high light runs from her cheek down the shoulder and bare arm. Beside the table a narrow highlight remains along the forearm and fingertips, while the tabletop and the satin beyond stay dark. [Fixed view (front)](capture/dir-front.jpg) · [After walking (walk 1)](capture/route-1-gueridon.jpg).
 
 ## Camera alignment
 
@@ -33,6 +33,6 @@ Largest error: 0.00005.
 
 ## Largest remaining difference
 
-The modeled back of the neck, hair and shoulder blades look smoother and more sculpted than Sargent’s varied paint on the face and satin.
+The hair knot still sits lower and looks redder than Sargent’s dark auburn. The table’s lower ring shows too clearly and a light, finely jagged edge is visible on the pale forearm against the wall at close range.
 
 [Direction studies, exact crop and overhead plan](../../references/madame-x) · [Capture data](capture/capture.json) · [Signed-off observations](manifest.json) · [Museum record](https://www.metmuseum.org/art/collection/search/12127).

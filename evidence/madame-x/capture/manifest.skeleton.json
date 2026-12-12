@@ -3,7 +3,7 @@
   "worlds": [
     {
       "id": "madame-x",
-      "revision": "bc6dd58",
+      "revision": "e42b1a6",
       "status": "needs-work",
       "sky_mode": "interior",
       "issues": [
@@ -122,9 +122,9 @@
             0
           ],
           "end": [
-            -0.9549,
+            -0.9648,
             1.6,
-            -3.372
+            -3.2287
           ],
           "file": "capture/route-1-gueridon.jpg",
           "inspected": false,
@@ -140,9 +140,9 @@
             0
           ],
           "end": [
-            0.3061,
+            0.4437,
             1.6,
-            -5.9744
+            -5.8932
           ],
           "file": "capture/route-2-behind-sitter.jpg",
           "inspected": false,

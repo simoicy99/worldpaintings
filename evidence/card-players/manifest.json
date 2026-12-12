@@ -2,7 +2,7 @@
   "worlds": [
     {
       "id": "card-players",
-      "revision": "1058c0d99d545bf631dd0d771434db2ef239a350",
+      "revision": "e42b1a64033495d0e67e1507881b7099a4f3071b",
       "status": "passed",
       "sky_mode": "interior",
       "issues": [],
@@ -153,9 +153,9 @@
             0
           ],
           "end": [
-            1.6991,
+            1.6994,
             1.58,
-            -3.8573
+            -3.9024
           ],
           "file": "capture/route-2-behind-the-blue-coat.jpg",
           "inspected": true,
@@ -182,11 +182,11 @@
         },
         "runtime": {
           "passed": true,
-          "note": "Finite geometry: 275 geometries (276 drawable, 96 materials), no invalid or non-finite transforms, 87 standable samples within 8 m, start standable. route-1-to-the-cards ended 0.09 m from its target after 1.97 m (path 2.02 m), route-2-behind-the-blue-coat ended 0.14 m from its target after 4.21 m (path 4.41 m). Frame rate on the walks: 60 fps; 60 fps; long frames [0, 0]. No browser errors and no capture failures; 64 of 66 frames in the together window held two touch contacts (pointer ids [4, 5], touch)."
+          "note": "Finite geometry: 275 geometries (276 drawable, 96 materials), no invalid or non-finite transforms, 87 standable samples within 8 m, start standable. route-1-to-the-cards ended 0.09 m from its target after 1.97 m (path 2.02 m), route-2-behind-the-blue-coat ended 0.10 m from its target after 4.26 m (path 4.46 m). Frame rate on the walks: 60 fps; 60 fps; long frames [0, 0]. No browser errors and no capture failures; 64 of 66 frames in the together window held two touch contacts (pointer ids [4, 5], touch)."
         },
         "mobile": {
           "passed": true,
-          "note": "The touch pad, drag and jump worked from the table-side view. The front players filled the portrait screen while the original remained available for comparison. The recorded touches changed the view (mean grey difference from the initial shot: joystick 28.91, drag 23.72, together 30.31, reset 0.16), and 64 of 66 frames in the together window held two touch contacts (pointer ids [4, 5], touch).",
+          "note": "The touch pad, drag and jump worked from the table-side view. The front players filled the portrait screen while the original remained available for comparison. The recorded touches changed the view (mean grey difference from the initial shot: joystick 28.92, drag 23.72, together 30.31, reset 0.16), and 64 of 66 frames in the together window held two touch contacts (pointer ids [4, 5], touch).",
           "file": "capture/mobile-emulated-initial.jpg",
           "viewport": [
             390,

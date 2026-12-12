@@ -2,7 +2,7 @@
   "worlds": [
     {
       "id": "madame-x",
-      "revision": "bc6dd58fed5dc36e5b65e3406e9b7965e8733463",
+      "revision": "e42b1a64033495d0e67e1507881b7099a4f3071b",
       "status": "passed",
       "sky_mode": "interior",
       "issues": [],
@@ -15,21 +15,21 @@
       },
       "hero_features": [
         {
-          "feature": "Profile and chignon",
-          "source_basis": "Her light profile, auburn hair and asymmetric neckline give the figure her turn.",
-          "implementation": "The visitor can pass the sitter and see the hair and bare back from the far side.",
+          "feature": "Turned portrait",
+          "source_basis": "Sargent gives the sitter a sharp profile, powdered complexion, lifted hair and a small crescent pin.",
+          "implementation": "A fitted head, hair knot and separate crescent turn continuously from profile to full face as the visitor walks around the sitter.",
           "passed": true
         },
         {
-          "feature": "Guéridon and hand",
-          "source_basis": "The braced hand rests on a reddish tabletop that enters at the left edge.",
-          "implementation": "The table has a real rim, legs and stretcher, with space for the walker to approach the hand.",
+          "feature": "Straps and bare shoulders",
+          "source_basis": "Two fine jewelled straps join the black bodice to the shoulders.",
+          "implementation": "The front shoulder jewel lies on a three-dimensional strap. The rear chains separate against the pale back as the sitter and studio window cross in the view.",
           "passed": true
         },
         {
-          "feature": "Black satin train",
-          "source_basis": "The black gown and low train gather into wide shadows around her feet.",
-          "implementation": "The hem occupies the floor and changes outline when viewed from behind the sitter.",
+          "feature": "Hands, fan and table",
+          "source_basis": "One hand leans on the circular table while the lowered hand gathers black cloth beside the fan.",
+          "implementation": "The resting fingertips sit on the tabletop. Walking in on the other side reveals the back of the fitted left hand and bent fingers around the fan handle.",
           "passed": true
         }
       ],
@@ -50,7 +50,7 @@
           ],
           "inspected": true,
           "passed": true,
-          "observation": "Her pale profile turns right above an almost black heart-shaped bodice. The extended bare arm reaches across to the reddish round tabletop at the left. The train falls onto the dark boards."
+          "observation": "The powdered cheek and long pale arm stand out against the umber studio. A narrow golden strap crosses the shoulder and the fan lies diagonally against black satin. The model’s reddish knot and the table’s lower ring are more prominent than in Sargent’s canvas."
         },
         {
           "view": "left",
@@ -68,7 +68,7 @@
           ],
           "inspected": true,
           "passed": true,
-          "observation": "Low against the brown plaster, a stool carries a small stack of pale folded cloth. It comes into view as you turn away from the table."
+          "observation": "A small stack of pale blocks on a stand comes into view at the base of the brown side wall."
         },
         {
           "view": "right",
@@ -86,7 +86,7 @@
           ],
           "inspected": true,
           "passed": true,
-          "observation": "A dark panelled door fills the tall view. One round brass knob picks up the studio light."
+          "observation": "A closed dark door occupies the view. Its small round brass knob is the one bright point."
         },
         {
           "view": "back",
@@ -104,7 +104,7 @@
           ],
           "inspected": true,
           "passed": true,
-          "observation": "The pale studio window rises over a bench and a folded cloth. Horizontal and vertical woodwork enclose the light on the back wall."
+          "observation": "A tall bright window and the edge of its shade rise above a low bench with stacked pale boxes."
         },
         {
           "view": "up",
@@ -122,7 +122,7 @@
           ],
           "inspected": true,
           "passed": true,
-          "observation": "The ceiling is warm and dark. Its quiet tone keeps the brightest light on the sitter at the opening."
+          "observation": "The ceiling is a broad brown surface with very subtle mottling and little contrast."
         }
       ],
       "routes": [
@@ -135,14 +135,14 @@
             0
           ],
           "end": [
-            -0.9549,
+            -0.9648,
             1.6,
-            -3.372
+            -3.2287
           ],
           "file": "capture/route-1-gueridon.jpg",
           "inspected": true,
           "passed": true,
-          "observation": "Coming up to the table brings the back of her hand and the top of the guéridon together across a much larger part of the frame. Her wrist projects beyond the front of the black gown."
+          "observation": "At the guéridon I could see the wrist turn and the fingers rest separately on the polished tabletop. The far edge passes behind the arm as the black bodice enters from the right."
         },
         {
           "purpose": "Go round her left side, past the end of the train, and turn behind her to the back wall: her bare back with the strap chains, the chignon and far profile, the back of the gown and the train on the boards, the table from behind, and the studio reverse beyond her (easel, taboret, bench and window) (about 6.8 m).",
@@ -153,40 +153,40 @@
             0
           ],
           "end": [
-            0.3061,
+            0.4437,
             1.6,
-            -5.9744
+            -5.8932
           ],
           "file": "capture/route-2-behind-sitter.jpg",
           "inspected": true,
           "passed": true,
-          "observation": "Walking behind her reveals the low line across the back of the dress, her nape and the pinned-up hair, with her turned profile still visible on the left."
+          "observation": "Walking behind shows the chain straps descending on either side of her back. Her chin, ear and reddish knot form a continuous profile above one neck, and the neckline dips between the straps."
         }
       ],
       "checks": {
         "composition": {
           "passed": true,
-          "note": "Her pale profile turns right above an almost black heart-shaped bodice. The extended bare arm reaches across to the reddish round tabletop at the left. The train falls onto the dark boards. Measured landmarks project within 0.00005 of the museum image (worst: strap)."
+          "note": "The powdered cheek and long pale arm stand out against the umber studio. A narrow golden strap crosses the shoulder and the fan lies diagonally against black satin. The model’s reddish knot and the table’s lower ring are more prominent than in Sargent’s canvas. Measured landmarks project within 0.00005 of the museum image (worst: strap)."
         },
         "sky": {
           "passed": true,
-          "note": "The ceiling is warm and dark. Its quiet tone keeps the brightest light on the sitter at the opening."
+          "note": "The ceiling is a broad brown surface with very subtle mottling and little contrast."
         },
         "surroundings": {
           "passed": true,
-          "note": "Low against the brown plaster, a stool carries a small stack of pale folded cloth. It comes into view as you turn away from the table. A dark panelled door fills the tall view. One round brass knob picks up the studio light. The pale studio window rises over a bench and a folded cloth. Horizontal and vertical woodwork enclose the light on the back wall."
+          "note": "A small stack of pale blocks on a stand comes into view at the base of the brown side wall. A closed dark door occupies the view. Its small round brass knob is the one bright point. A tall bright window and the edge of its shade rise above a low bench with stacked pale boxes."
         },
         "hero_detail": {
           "passed": true,
-          "note": "Profile and chignon: Her light profile, auburn hair and asymmetric neckline give the figure her turn. The visitor can pass the sitter and see the hair and bare back from the far side. Guéridon and hand: The braced hand rests on a reddish tabletop that enters at the left edge. The table has a real rim, legs and stretcher, with space for the walker to approach the hand. Black satin train: The black gown and low train gather into wide shadows around her feet. The hem occupies the floor and changes outline when viewed from behind the sitter."
+          "note": "Turned portrait: Sargent gives the sitter a sharp profile, powdered complexion, lifted hair and a small crescent pin. A fitted head, hair knot and separate crescent turn continuously from profile to full face as the visitor walks around the sitter. Straps and bare shoulders: Two fine jewelled straps join the black bodice to the shoulders. The front shoulder jewel lies on a three-dimensional strap. The rear chains separate against the pale back as the sitter and studio window cross in the view. Hands, fan and table: One hand leans on the circular table while the lowered hand gathers black cloth beside the fan. The resting fingertips sit on the tabletop. Walking in on the other side reveals the back of the fitted left hand and bent fingers around the fan handle."
         },
         "runtime": {
           "passed": true,
-          "note": "Finite geometry: 68 geometries (243 drawable, 74 materials), no invalid or non-finite transforms, 228 standable samples within 8 m, start standable. route-1-gueridon ended 0.02 m from its target after 3.50 m (path 3.51 m), route-2-behind-sitter ended 0.05 m from its target after 5.98 m (path 6.75 m). Frame rate on the walks: 60 fps; 60 fps; long frames [0, 0]. No browser errors and no capture failures; 161 of 172 frames in the together window held two touch contacts (pointer ids [4, 5], touch)."
+          "note": "Finite geometry: 105 geometries (284 drawable, 82 materials), no invalid or non-finite transforms, 228 standable samples within 8 m, start standable. route-1-gueridon ended 0.12 m from its target after 3.37 m (path 3.38 m), route-2-behind-sitter ended 0.11 m from its target after 5.91 m (path 6.57 m). Frame rate on the walks: 60 fps; 60 fps; long frames [0, 0]. No browser errors and no capture failures; 64 of 66 frames in the together window held two touch contacts (pointer ids [4, 5], touch)."
         },
         "mobile": {
           "passed": true,
-          "note": "Gautreau stays a single figure as the joystick passes the table. Turning reaches the door and window, and opening the split comparison shows the studio framing against Sargent’s portrait. The recorded touches changed the view (mean grey difference from the initial shot: joystick 16.66, drag 14.14, together 15.29, reset 0.16), and 161 of 172 frames in the together window held two touch contacts (pointer ids [4, 5], touch).",
+          "note": "The full figure fits the portrait opening. A real touch drag sent her out of the frame to reveal the studio wall. Reset restored the opening, and the separate jump tap returned to the floor. The recorded touches changed the view (mean grey difference from the initial shot: joystick 20.96, drag 14.45, together 15.26, reset 0.16), and 64 of 66 frames in the together window held two touch contacts (pointer ids [4, 5], touch).",
           "file": "capture/mobile-emulated-initial.jpg",
           "viewport": [
             390,
@@ -195,7 +195,7 @@
         },
         "lighting": {
           "passed": true,
-          "note": "The bare chest and downward length of the right arm catch the light against black satin and brown plaster. At the near table the wrist retains a thin light edge, while the far side of the gown is dark.",
+          "note": "In the opening the high light runs from her cheek down the shoulder and bare arm. Beside the table a narrow highlight remains along the forearm and fingertips, while the tabletop and the satin beyond stay dark.",
           "file": "capture/dir-front.jpg",
           "moved_file": "capture/route-1-gueridon.jpg"
         }

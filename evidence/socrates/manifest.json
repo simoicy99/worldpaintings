@@ -2,7 +2,7 @@
   "worlds": [
     {
       "id": "socrates",
-      "revision": "1058c0d99d545bf631dd0d771434db2ef239a350",
+      "revision": "e42b1a64033495d0e67e1507881b7099a4f3071b",
       "status": "passed",
       "sky_mode": "interior",
       "issues": [],
@@ -135,9 +135,9 @@
             0
           ],
           "end": [
-            0.311,
+            0.3119,
             1.55,
-            -4.5636
+            -4.5612
           ],
           "file": "capture/route-1-to-the-cup.jpg",
           "inspected": true,
@@ -153,9 +153,9 @@
             0
           ],
           "end": [
-            -3.0196,
+            -3.0137,
             1.55,
-            -10.859
+            -10.8329
           ],
           "file": "capture/route-2-through-the-prison-door.jpg",
           "inspected": true,
@@ -182,7 +182,7 @@
         },
         "runtime": {
           "passed": true,
-          "note": "Finite geometry: 156 geometries (191 drawable, 109 materials), no invalid or non-finite transforms, 404 standable samples within 8 m, start standable. route-1-to-the-cup ended 0.14 m from its target after 4.57 m (path 4.63 m), route-2-through-the-prison-door ended 0.14 m from its target after 11.27 m (path 12.15 m). Frame rate on the walks: 60 fps; 60 fps; long frames [0, 0]. No browser errors and no capture failures; 64 of 66 frames in the together window held two touch contacts (pointer ids [4, 5], touch)."
+          "note": "Finite geometry: 156 geometries (191 drawable, 109 materials), no invalid or non-finite transforms, 404 standable samples within 8 m, start standable. route-1-to-the-cup ended 0.14 m from its target after 4.57 m (path 4.63 m), route-2-through-the-prison-door ended 0.17 m from its target after 11.24 m (path 12.11 m). Frame rate on the walks: 60 fps; 60 fps; long frames [0, 0]. No browser errors and no capture failures; 64 of 66 frames in the together window held two touch contacts (pointer ids [4, 5], touch)."
         },
         "mobile": {
           "passed": true,
