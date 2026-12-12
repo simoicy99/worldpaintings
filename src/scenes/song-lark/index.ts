@@ -3,6 +3,7 @@ import { buildField, fieldBounded, fieldHeight } from './field';
 import { buildCountry } from './country';
 import { buildMargin } from './margin';
 import { BODY_DEPTH, buildReaper } from './reaper';
+import { buildGroundVeil, buildSky } from './horizon';
 
 /**
  * Jules Breton, The Song of the Lark (1884), The Art Institute of Chicago 1894.1033.
@@ -36,6 +37,10 @@ function build(a: AtelierContext): void {
   buildField(a, inFigure);
   buildMargin(a);
   buildCountry(a);
+  // the canvas's own dawn and plough carried past its frame (horizon.ts)
+  const frame = { fov: 34, pitch: -5.4, horizon: 0.352 };
+  buildSky(a, frame);
+  buildGroundVeil(a, frame, 320, 28);
 }
 
 export const createWorld = makeAtelier({

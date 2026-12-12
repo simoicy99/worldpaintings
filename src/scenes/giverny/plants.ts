@@ -2,9 +2,11 @@ import * as THREE from 'three';
 import { Sampler, paintedAt, type Textures } from './assets';
 import { inFrame, toPixel } from './calib';
 import { DAB_CELLS, dabAtlas } from './brushcards';
+import { buildCanopy, type TrunkTop } from './canopy';
 import type { Blob, Dab } from './garden';
 import { C, Mesher, clamp, lerp, mixC, mulC, noise, rng, smooth, type RGB } from './geo';
 import { BOUNDS, BRIDGE, IMG_H, IMG_W, PATHS, POND, SHRUBS, SKY_GAPS, TREES, canStand, deckY, pathDist, pondDist, terrainY } from './layout';
+import { buildSky } from './sky';
 
 type Kind = 'reed' | 'grass' | 'iris';
 interface Clump { kind: Kind; x: number; y: number; z: number; s: number; yaw: number; c: RGB }
@@ -227,6 +229,7 @@ export function buildPlanting(tex: Textures, plate: Sampler, paintMat: THREE.Mat
     const lit = 0.75 + 0.45 * Math.max(0, Math.cos((a - 0.3) * 6.283));
     return mulC(n > 0.62 ? mixC(BARK, MOSS, 0.8) : n < 0.3 ? mixC(BARK, LILAC, 0.6) : BARK, lit);
   };
+  const tops: TrunkTop[] = [];
   TREES.forEach((tr, ti) => {
     const y0 = terrainY(tr.x, tr.z) - 0.3;
     const lx = (r() - 0.5) * 1.2, lz = (r() - 0.5) * 1.2;
@@ -234,6 +237,7 @@ export function buildPlanting(tex: Textures, plate: Sampler, paintMat: THREE.Mat
     const pts: THREE.Vector3[] = [], rad: number[] = [];
     for (let i = 0; i <= 9; i += 1) { pts.push(spine(i / 9)); rad.push(tr.r * (i === 0 ? 1.45 : lerp(1.05, 0.42, i / 9))); }
     t.tube(pts, rad, 8, bark(ti * 7.3));
+    tops.push({ tree: tr, base: pts[0].clone(), top: spine(0.92) });
     const limbs = tr.kind === 'willow' ? 6 : 5;
     for (let l = 0; l < limbs; l += 1) {
       const a = (l / limbs) * 6.283 + r();
@@ -267,34 +271,32 @@ export function buildPlanting(tex: Textures, plate: Sampler, paintMat: THREE.Mat
   const strandGeos = [cell(0.004, 0.02, 0.246, 1, 1, 1, true), cell(0.254, 0.02, 0.496, 1, 1, 1, true)];
   const cardMat = new THREE.MeshBasicMaterial({ map: tex.leaves, alphaTest: 0.5, side: THREE.DoubleSide });
   interface Card { p: THREE.Vector3; q: THREE.Quaternion; s: THREE.Vector3; c: RGB }
-  const cards: Card[][] = [[], [], [], []];
   const strands: Card[][] = [[], []];
   const inGap = (x: number, z: number, size = 0): boolean => SKY_GAPS.some((g) => Math.hypot(x - g.x, z - g.z) < g.r + size * 0.42);
-  const leaf = (x: number, y: number, z: number, size: number, tiltMax: number): void => {
-    if (inGap(x, z, size)) return;
-    const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 2 + (r() - 0.5) * 2 * tiltMax, r() * 6.283, (r() - 0.5) * 2 * tiltMax, 'YXZ'));
-    // sunlit crowns are yellow-green, the underside of the canopy cooler and darker
-    const lit = (y > 10 ? 0.12 : clamp((y - 5.6) / 4, 0, 1) * 0.5) + noise(x * 0.4 + 9, z * 0.4) * 0.6;
-    const k = lerp(0.6, 1.3, clamp(lit, 0, 1));
-    cards[Math.floor(r() * 4) % 4].push({ p: new THREE.Vector3(x, y, z), q, s: new THREE.Vector3(size, size, 1), c: [k * 1.08, k * 1.05, k * (0.8 + 0.25 * (1 - lit))] });
+  // The roof of leaves is built as boughs and clumps in canopy.ts, from its own seed. The uniform
+  // sheet of cards that stood here drew from r: its draws are replayed (four per placement, four
+  // more per card outside the sky gaps) so every later strand, shrub and bloom keeps its place.
+  const replay = (x: number, z: number, size: number): void => {
+    if (!inGap(x, z, size)) for (let k = 0; k < 4; k += 1) r();
   };
   TREES.forEach((tr) => {
     const R = tr.kind === 'willow' ? 5.2 : 4.6;
     const n = tr.kind === 'willow' ? 190 : 180;
     for (let i = 0; i < n; i += 1) {
       const a = r() * 6.283, d = R * Math.sqrt(r());
-      const f = 1 - (d / R) * (d / R);
-      const y = lerp(tr.crown - 0.2 - (1 - f) * 0.9, tr.top - (1 - f) * 2.2, r());
-      leaf(tr.x + Math.cos(a) * d, y, tr.z + Math.sin(a) * d, lerp(2.6, 4.0, r()), 0.5);
+      r();
+      replay(tr.x + Math.cos(a) * d, tr.z + Math.sin(a) * d, lerp(2.6, 4.0, r()));
     }
   });
-  // fill between crowns, leaving the intended opening over the water and a few chance gaps
   for (let x = -23; x <= 23; x += 1.55) {
     for (let z = -28; z <= 20; z += 1.55) {
       if (noise(x * 0.19 + 31, z * 0.19 + 17) > 0.83) continue;
-      leaf(x + (r() - 0.5) * 1.6, lerp(7.4, 9.4, r()), z + (r() - 0.5) * 1.6, lerp(3.6, 5.0, r()), 0.35);
-      // a higher, shadier layer closes the roof behind the first
-      leaf(x + (r() - 0.5) * 1.6, lerp(10.2, 12.0, r()), z + (r() - 0.5) * 1.6, lerp(4.6, 6.2, r()), 0.25);
+      for (const [s0, s1] of [[3.6, 5.0], [4.6, 6.2]]) {
+        const px = x + (r() - 0.5) * 1.6;
+        r();
+        const pz = z + (r() - 0.5) * 1.6;
+        replay(px, pz, lerp(s0, s1, r()));
+      }
     }
   }
   const strand = (x: number, z: number, top: number, bottom: number, w: number): void => {
@@ -473,9 +475,7 @@ export function buildPlanting(tex: Textures, plate: Sampler, paintMat: THREE.Mat
     group.add(mesh);
   });
 
-  cards.forEach((l, i) => fill(l, cardGeos[i], 'canopy-cards-' + i));
   strands.forEach((l, i) => fill(l, strandGeos[i], 'willow-strands-' + i));
-  counts.canopyCards = cards.reduce((a, l) => a + l.length, 0);
   counts.willowStrands = strands.reduce((a, l) => a + l.length, 0);
   counts.leafMasses = bush.reduce((a, l) => a + l.length, 0);
   counts.blooms = dabs.length;
@@ -537,21 +537,13 @@ export function buildPlanting(tex: Textures, plate: Sampler, paintMat: THREE.Mat
   ring.name = 'far-trees';
   group.add(ring);
 
-  const skyGeo = new THREE.SphereGeometry(90, 28, 14);
-  const sp = skyGeo.getAttribute('position') as THREE.BufferAttribute;
-  const sc = new Float32Array(sp.count * 3);
-  const ZEN = C(0.9, 0.93, 0.86), HOR = C(0.96, 0.94, 0.8), MIST = C(0.93, 0.9, 0.88);
-  for (let i = 0; i < sp.count; i += 1) {
-    const hgt = clamp(sp.getY(i) / 90, 0, 1);
-    const n = noise(sp.getX(i) * 0.06 + 4, sp.getZ(i) * 0.06 + 8);
-    sc.set(mixC(mixC(HOR, ZEN, smooth(hgt * 1.2)), MIST, n * 0.5), i * 3);
-  }
-  skyGeo.setAttribute('color', new THREE.BufferAttribute(sc, 3));
-  const skyMat = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, fog: false, depthWrite: false });
-  const sky = new THREE.Mesh(skyGeo, skyMat);
-  sky.name = 'sky';
-  sky.renderOrder = -1;
+  const sky = buildSky();
   group.add(sky);
 
-  return { group, materials: [bladeMat, dabMat, cardMat, hedgeMat, ringMat, skyMat], iris: irisAnchor.clone(), counts };
+  // ---- the roof: boughs from every tree, leaves gathered in clumps along them ----------------
+  const canopy = buildCanopy(tex, paintMat, tops);
+  group.add(canopy.group);
+  Object.assign(counts, canopy.counts);
+
+  return { group, materials: [bladeMat, dabMat, cardMat, hedgeMat, ringMat, sky.material as THREE.Material, ...canopy.materials], iris: irisAnchor.clone(), counts };
 }

@@ -1,9 +1,10 @@
 import { makeAtelier } from '../../atelier';
+import * as THREE_DBG from 'three'; // DEBUG-REMOVE
 import { SCREEN_SEGMENTS, WALL_LINES, buildFabric, type PierPaint } from './architecture';
 import { BACK, CEILING, EYE, FOV, HALF_W, P1, PITCH, R1, RANGE, SCREEN, hitCylinder, type P2 } from './calib';
 import { BOY_L, BOY_R, DOG, HATCH, MAN_A, MAN_B, SMALL_DOG, buildFigures, buildPennant } from './figures';
 import { CHANDELIER_L, CHANDELIER_R, GEAR_ERASE, buildChandeliers, buildFloor, buildGear } from './furnish';
-import { Paints, SUN, inside } from './paint';
+import { Paints, SUN, inside, near } from './paint';
 
 /**
  * Emanuel de Witte, Interior of the Oude Kerk, Delft (probably 1650), The Metropolitan Museum of Art.
@@ -39,11 +40,15 @@ const PAINTED: Record<string, PierPaint> = {
     lean: 1,
     flare: 1,
     hidden: (() => {
-      // strictly inside the traced figures: the reliefs cover exactly these at the opening
-      return (u: number, v: number) => inside(BOY_L, u, v) || inside(BOY_R, u, v) || inside(HATCH, u, v);
+      // the traced figures, the boys' grown a little: a coarse face straddling their contour must not carry
+      // their dark painted edge onto the stone (at the opening the reliefs cover nearly all of the margin)
+      const boyL = near(BOY_L, 0.01);
+      const boyR = near(BOY_R, 0.01);
+      return (u: number, v: number) => boyL(u, v) || boyR(u, v) || inside(HATCH, u, v);
     })(),
-    // behind the hatchment the shaft is uniform: clone it from just below; behind the boys, the shaded plinth stone
-    clone: (u: number, v: number) => (v < 0.45 ? [0, 0.15] : null),
+    // behind the hatchment the shaft is uniform: clone it from just below;
+    // behind the boys, the plinth stage just above them (its block joints run on); the course below, its dark patch
+    clone: (u: number, v: number) => (v < 0.45 ? [0, 0.15] : v < 0.875 ? [0, -0.125] : null),
   },
   // P2 stands far off the axis: its painter-true shaft leans 3-4° outward (see the inventory)
   p2: { outline: P2_OUT, edges: [0.828, 0.962], plinth: [0.823, 0.975, 0.76], lean: 1, flare: 1, hidden: (u: number, v: number) => inside(DOG, u, v) },
@@ -91,6 +96,7 @@ export const createWorld = makeAtelier({
   // daylight from the tall windows behind and to the left, high
   cast: [SUN.x, SUN.y, SUN.z],
   build(a) {
+    (window as any).__dbg = { root: a.scene, THREE: THREE_DBG }; // DEBUG-REMOVE
     const paints = new Paints(a);
 
     // the principal piers, chandeliers and gear are modelled: take them out of the distant paint
@@ -101,11 +107,14 @@ export const createWorld = makeAtelier({
     for (const o of GEAR_ERASE) a.erase(o, 3);
 
     buildFloor(a, paints);
+    // solid surfaces never take plate paint where the plate is inpainting (something stood in front)
+    // (a wide margin: the plate's inpainting smears the piers' lit edges a little outside their contours)
+    paints.setHidden([P1_OUT, P2_OUT, MAN_A, MAN_B, SMALL_DOG, DOG], 0.012);
     // what stood in front of the plate-painted architecture (its plate there is inpainting)
     const behind = (u: number, v: number) =>
       [P1_OUT, P2_OUT, MAN_A, MAN_B, SMALL_DOG, DOG].some((o) => inside(o, u, v));
     const fabric = buildFabric(a, paints, PAINTED, BACK, behind);
-    const fig = buildFigures(a);
+    const fig = buildFigures(a, paints);
     buildPennant(a, CEILING);
     buildChandeliers(a);
     buildGear(a, paints);

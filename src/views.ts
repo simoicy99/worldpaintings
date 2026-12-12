@@ -3,6 +3,7 @@
 // three.js, because the gallery entry (main.ts) reads it before any world opens.
 
 import type { WalkableWorld } from './world';
+import WALKED from './views-walkaround.json' with { type: 'json' };
 
 /** A previously walked public viewing pose. Metres and degrees, as in WalkableWorld.start. */
 export interface NamedView {
@@ -11,17 +12,25 @@ export interface NamedView {
   pitch: number;
 }
 
-/**
- * Only these (world, name) pairs exist. Each is the pose a real keyboard and
- * pointer walk from Reset ended on in the public site's survey, copied as
- * recorded. A name is looked up here and nowhere else: nothing from the
- * address is ever turned into a coordinate.
- */
-const NAMED_VIEWS: Readonly<Record<string, Readonly<Record<string, NamedView>>>> = {
+type ViewTable = Readonly<Record<string, Readonly<Record<string, NamedView>>>>;
+
+/** Views from the first public survey, copied as recorded. */
+const SURVEYED: ViewTable = {
   socrates: { 'right-aisle': { position: [3.896, 1.55, -5.9184], yaw: 83.732, pitch: 1.005 } },
   'card-players': { 'blue-coat': { position: [1.6999, 1.58, -4.0036], yaw: 103.826, pitch: -13.966 } },
   'madame-x': { profile: { position: [1.2484, 1.6, -4.4387], yaw: 94.899, pitch: 4.491 } },
 };
+
+/**
+ * Only these (world, name) pairs exist: the surveyed views above and those in
+ * views-walkaround.json ('walkaround' for every world, and two more at the
+ * circus sideshow), each measured at the end of a real keyboard walk. A name is
+ * looked up here and nowhere else: nothing from the address is ever turned into
+ * a coordinate.
+ */
+const NAMED_VIEWS: ViewTable = Object.fromEntries(
+  Object.entries(WALKED as unknown as ViewTable).map(([world, views]) => [world, { ...views, ...SURVEYED[world] }]),
+);
 
 /** The view `name` of world `worldId`, or null for any other pair (including inherited keys such as `constructor`). */
 export function namedView(worldId: string, name: string | null): NamedView | null {

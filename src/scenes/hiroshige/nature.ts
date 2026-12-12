@@ -92,10 +92,41 @@ export function buildRiver(mats: Mats, textures: THREE.Texture[]): THREE.Group {
   for (const [w0, w1] of [[-700, RAMP.wTop1 - 0.05], [RAMP.wTop0 + 0.05, -DECK_HALF - 0.3], [DECK_HALF + 0.3, 700]]) {
     b.box(-0.2, BANK_Y + 0.14, (w0 + w1) / 2, 0.28, 0.28, w1 - w0, PAL.timber);
   }
-  // Atake shore: a low earth bank; only the bridgehead is built up to deck level
+  // the Edo quay meets the river: a wet dark course at the waterline cut by one light key line of
+  // ripple, rubble at its foot, and mooring piles standing off the wall (none at the bridge or ramp)
+  const r = rng(515);
+  for (let w = -260; w < 260; w += 9 + r() * 7) {
+    const w1 = Math.min(260, w + 7 + r() * 8);
+    b.quad(V(0.012, -0.3, w), V(0.012, -0.3, w1), V(0.012, 0.42 + r() * 0.18, w1), V(0.012, 0.38 + r() * 0.18, w), mix(PAL.stoneDark, PAL.waterBlue, 0.35), false);
+    b.poly([V(0.03, 0.05, w + r() * 1.5), V(0.03, 0.05, w1 - r() * 1.5)]);
+  }
+  const clear = (w: number): boolean => Math.abs(w) > DECK_HALF + 2.5 && !(w < RAMP.wTop0 + 1 && w > RAMP.wEnd - 1);
+  for (let w = -150; w < 150; w += 5.5 + r() * 4) {
+    if (!clear(w)) continue;
+    const s = 0.5 + r() * 0.5;
+    const top = 0.9 + r() * 1.3;
+    b.rod(V(s, -1.0, w), V(s + (r() - 0.5) * 0.12, top, w + (r() - 0.5) * 0.12), 0.11, 0.09, mix(PAL.timberWet, PAL.timberDark, r()), 7);
+    b.poly([V(s - 0.12, 0.1, w), V(s + 0.12, 0.1, w)]);
+  }
+  for (let w = -200; w < 200; w += 1.1 + r() * 1.6) {
+    if (!clear(w)) continue;
+    b.ball(V(0.2 + r() * 0.35, 0.02, w), 0.28 + r() * 0.2, 0.16 + r() * 0.12, 0.3 + r() * 0.25, mix(PAL.stoneDark, PAL.stone, r() * 0.6), 1, 0.6);
+  }
+  // Atake shore: a low earth bank sloping into the water, fringed with reeds and a dark wet edge;
+  // only the bridgehead is built up to deck level
   const far = mix(PAL.bankMid, PAL.bankLight, 0.5);
   b.quad(V(L, FAR_GROUND_Y, -700), V(L + 520, FAR_GROUND_Y, -700), V(L + 520, FAR_GROUND_Y, 700), V(L, FAR_GROUND_Y, 700), far);
-  b.quad(V(L, -1.2, -700), V(L, -1.2, 700), V(L, FAR_GROUND_Y, 700), V(L, FAR_GROUND_Y, -700), PAL.bankMid);
+  b.quad(V(L - 3.2, -0.6, -700), V(L - 3.2, -0.6, 700), V(L, FAR_GROUND_Y, 700), V(L, FAR_GROUND_Y, -700), mix(PAL.bankMid, PAL.bankDark, 0.35));
+  b.quad(V(L - 3.4, -0.4, -700), V(L - 3.4, -0.4, 700), V(L - 2.55, 0.25, 700), V(L - 2.55, 0.25, -700), mix(PAL.bankDark, PAL.waterBlue, 0.3), false);
+  for (let w = -320; w < 320; w += 0.9 + r() * 2.4) {
+    if (Math.abs(w) < 6) continue;
+    const s0 = L - 1.6 + r() * 1.4;
+    const y0 = FAR_GROUND_Y * (1 - (L - s0) / 3.2) - 0.05;
+    for (let k = 0; k < 3; k += 1) {
+      const h = 0.5 + r() * 0.9;
+      b.poly([V(s0, y0, w + k * 0.12), V(s0 - 0.12 - r() * 0.25, y0 + h, w + k * 0.12 + (r() - 0.5) * 0.2)]);
+    }
+  }
   b.box(L + 4.5, BANK_Y / 2 - 0.6, 0, 9, BANK_Y + 1.2, 10.4, PAL.stone);
   b.box(L + 4.5, BANK_Y - 0.02, 0, 9, 0.04, 10.4, PAL.earth, 0, false);
   for (let y = 0.7; y < BANK_Y; y += 0.7) b.poly([V(L - 0.004, y, -5.2), V(L - 0.004, y, 5.2)]);

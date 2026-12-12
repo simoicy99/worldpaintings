@@ -344,12 +344,91 @@ export interface Built {
   at(u: number, v: number): THREE.Vector3;
 }
 
+/** Soft paint for a modelled closed volume (see Studio.soft). */
+export interface SoftOptions {
+  /** which material a point of the volume is (index into `fills`) */
+  label: (x: number, y: number, z: number) => number;
+  /** each material's paint where no painted neighbour is near: the mean of its canvas rectangle */
+  fills: Fill[];
+  /** the canvas is laid only where the painter's ray lands inside these traced contours */
+  inside?: (u: number, v: number) => boolean;
+  /** whether the canvas at (u, v) is a fair sample of material `label`, to be carried round the form */
+  source?: (label: number, u: number, v: number) => boolean;
+  /** canvas rectangle whose strokes texture the unseen paint, the metres one copy spans, and how strongly */
+  brush: { rect: Rect; size: number; strength: number };
+  /** darkest shade on faces turned from the light (0..1) */
+  shade?: number;
+  cast?: boolean;
+  /** how far (metres) painted colour is carried round a form */
+  reach?: number;
+}
+
 interface Item {
   mesh: THREE.Mesh;
   geo: THREE.BufferGeometry;
   fill: Fill;
   o: MeshOptions;
   seed: number;
+  soft?: SoftOptions;
+}
+
+const smoothstep = (a: number, b: number, x: number): number => {
+  const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
+  return t * t * (3 - 2 * t);
+};
+
+const toLinear = (c: number): number => (c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4));
+
+/**
+ * Canvas where the painter saw the surface, the neighbouring painted colour
+ * carried round where he did not, blended by the per-vertex weight in
+ * `paint.a`; the carried colour is textured by the luminance of a patch of
+ * the canvas's own strokes, laid triplanar in world space.
+ */
+function softMaterial(map: THREE.Texture, brush: SoftOptions['brush'], invMean: number): THREE.MeshBasicMaterial {
+  const m = new THREE.MeshBasicMaterial({ map, side: THREE.FrontSide, toneMapped: false });
+  m.name = 'seashore:soft-paint';
+  const [r0, r1, r2, r3] = brush.rect;
+  m.onBeforeCompile = (sh) => {
+    sh.uniforms.uRect = { value: new THREE.Vector4(r0, r1, r2, r3) };
+    sh.uniforms.uSize = { value: brush.size };
+    sh.uniforms.uStrength = { value: brush.strength };
+    sh.uniforms.uInvMean = { value: invMean };
+    sh.vertexShader = sh.vertexShader
+      .replace('#include <common>', '#include <common>\nattribute vec4 paint;\nvarying vec4 vPaint;\nvarying vec3 vWPos;\nvarying vec3 vWNrm;')
+      .replace(
+        '#include <begin_vertex>',
+        '#include <begin_vertex>\nvPaint = paint;\nvWPos = (modelMatrix * vec4(position, 1.0)).xyz;\nvWNrm = normalize(mat3(modelMatrix) * normal);',
+      );
+    sh.fragmentShader = sh.fragmentShader
+      .replace(
+        '#include <map_pars_fragment>',
+        `#include <map_pars_fragment>
+varying vec4 vPaint;
+varying vec3 vWPos;
+varying vec3 vWNrm;
+uniform vec4 uRect;
+uniform float uSize;
+uniform float uStrength;
+uniform float uInvMean;
+float brushAt(vec2 st) {
+  vec2 f = abs(fract(st / uSize * 0.5) * 2.0 - 1.0);
+  vec2 uv = mix(uRect.xy, uRect.zw, f);
+  return dot(texture2D(map, vec2(uv.x, 1.0 - uv.y)).rgb, vec3(0.2126, 0.7152, 0.0722)) * uInvMean;
+}`,
+      )
+      .replace(
+        '#include <map_fragment>',
+        `vec3 canvasPaint = texture2D(map, vMapUv).rgb;
+vec3 an = pow(abs(normalize(vWNrm)), vec3(4.0));
+an /= (an.x + an.y + an.z + 1e-5);
+float stroke = an.x * brushAt(vWPos.zy + vec2(0.37, 0.11)) + an.y * brushAt(vWPos.xz + vec2(0.13, 0.61)) + an.z * brushAt(vWPos.xy);
+vec3 carried = vPaint.rgb * clamp(mix(1.0, stroke, uStrength), 0.55, 1.45);
+diffuseColor.rgb = mix(carried, canvasPaint, vPaint.a);`,
+      );
+  };
+  m.customProgramCacheKey = () => `seashore-soft:${brush.rect.join(',')}:${brush.size}:${brush.strength}:${invMean.toFixed(4)}`;
+  return m;
 }
 
 type P2 = [number, number];
@@ -448,6 +527,245 @@ export class Studio {
     for (let i = 0; i < name.length; i++) seed = (seed * 31 + name.charCodeAt(i)) % 9973;
     this.items.push({ mesh, geo, fill, o, seed });
     return mesh;
+  }
+
+  private pixels: { data: Uint8ClampedArray; w: number; h: number } | null = null;
+
+  /** Linear RGB of the canvas around (u, v), averaged over about 1/150 of its width. */
+  canvasAt(u: number, v: number, out: V3 = [0, 0, 0]): V3 {
+    if (!this.pixels) {
+      const img = this.a.original.image as CanvasImageSource & { width: number; height: number };
+      const w = 360;
+      const h = Math.max(1, Math.round(w / this.a.size.aspect));
+      const c = document.createElement('canvas');
+      c.width = w;
+      c.height = h;
+      const g = c.getContext('2d', { willReadFrequently: true });
+      if (g) g.drawImage(img, 0, 0, w, h);
+      this.pixels = { data: g ? g.getImageData(0, 0, w, h).data : new Uint8ClampedArray(w * h * 4).fill(128), w, h };
+    }
+    const { data, w, h } = this.pixels;
+    const x = Math.min(w - 1, Math.max(0, Math.round(u * w - 0.5)));
+    const y = Math.min(h - 1, Math.max(0, Math.round(v * h - 0.5)));
+    let r = 0;
+    let g = 0;
+    let b = 0;
+    let n = 0;
+    for (let dy = -1; dy <= 1; dy++) {
+      for (let dx = -1; dx <= 1; dx++) {
+        const xx = Math.min(w - 1, Math.max(0, x + dx));
+        const yy = Math.min(h - 1, Math.max(0, y + dy));
+        const k = (yy * w + xx) * 4;
+        r += toLinear(data[k] / 255);
+        g += toLinear(data[k + 1] / 255);
+        b += toLinear(data[k + 2] / 255);
+        n++;
+      }
+    }
+    out[0] = r / n;
+    out[1] = g / n;
+    out[2] = b / n;
+    return out;
+  }
+
+  /** Mean linear colour of a canvas rectangle. */
+  rectMean(rect: Rect): V3 {
+    const acc: V3 = [0, 0, 0];
+    const c: V3 = [0, 0, 0];
+    let n = 0;
+    for (let j = 0; j <= 8; j++) {
+      for (let i = 0; i <= 8; i++) {
+        this.canvasAt(rect[0] + ((rect[2] - rect[0]) * i) / 8, rect[1] + ((rect[3] - rect[1]) * j) / 8, c);
+        acc[0] += c[0];
+        acc[1] += c[1];
+        acc[2] += c[2];
+        n++;
+      }
+    }
+    return [acc[0] / n, acc[1] / n, acc[2] / n];
+  }
+
+  /**
+   * A modelled closed volume (an indexed mesh in the parent's coordinates).
+   * Where the painter saw it, it carries the canvas; elsewhere the colour
+   * painted on the same material nearby is carried round the form, shaded by
+   * the key light and textured with the canvas's own strokes. The two meet in
+   * a soft band, never at a seam.
+   */
+  soft(name: string, geo: THREE.BufferGeometry, parent: THREE.Object3D, o: SoftOptions): THREE.Mesh {
+    const lum = (c: V3) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+    const invMean = 1 / Math.max(0.02, lum(this.rectMean(o.brush.rect)));
+    const mesh = new THREE.Mesh(geo, softMaterial(this.a.original, o.brush, invMean));
+    mesh.name = name;
+    mesh.castShadow = o.cast ?? true;
+    parent.add(mesh);
+    this.items.push({ mesh, geo, fill: o.fills[0], o: {}, seed: 0, soft: o });
+    return mesh;
+  }
+
+  /** Paint of a soft volume: canvas weight, carried colour and canvas coordinates per vertex. */
+  private paintSoft(item: Item, visible: (u: number, v: number, z: number) => boolean): void {
+    const o = item.soft as SoftOptions;
+    const geo = item.geo;
+    if (!geo.getAttribute('normal')) geo.computeVertexNormals();
+    const pa = geo.getAttribute('position') as THREE.BufferAttribute;
+    const na = geo.getAttribute('normal') as THREE.BufferAttribute;
+    const index = geo.index;
+    const n = pa.count;
+    const m = item.mesh.matrixWorld;
+    const nm = new THREE.Matrix3().getNormalMatrix(m);
+    const eye = this.a.eye;
+    const P = new Float32Array(n * 3);
+    const N = new Float32Array(n * 3);
+    const uv = new Float32Array(n * 2);
+    const w0 = new Float32Array(n);
+    const lab = new Int32Array(n);
+    const seenCol = new Float32Array(n * 3);
+    const v = new THREE.Vector3();
+    const c: V3 = [0, 0, 0];
+    for (let i = 0; i < n; i++) {
+      v.fromBufferAttribute(pa, i).applyMatrix4(m);
+      P.set([v.x, v.y, v.z], i * 3);
+      const q = this.a.project(v);
+      const z = q ? this.camZ(v) : -1;
+      lab[i] = o.label(v.x, v.y, v.z);
+      const ex = eye.x - v.x;
+      const ey = eye.y - v.y;
+      const ez = eye.z - v.z;
+      const el = Math.hypot(ex, ey, ez) || 1;
+      v.fromBufferAttribute(na, i).applyMatrix3(nm).normalize();
+      N.set([v.x, v.y, v.z], i * 3);
+      if (!q) {
+        uv[i * 2] = 0.5;
+        uv[i * 2 + 1] = 0.5;
+        continue;
+      }
+      uv[i * 2] = Math.min(0.998, Math.max(0.002, q.u));
+      uv[i * 2 + 1] = 1 - Math.min(0.998, Math.max(0.002, q.v));
+      const facing = (v.x * ex + v.y * ey + v.z * ez) / el;
+      if (z > 0.05 && facing > 0 && (!o.inside || o.inside(q.u, q.v))) {
+        // visibility averaged over a few depth-image pixels, so its edge is soft
+        let vis = 0;
+        for (const [du, dv] of [[0, 0], [0.002, 0], [-0.002, 0], [0, 0.002], [0, -0.002]]) vis += visible(q.u + du, q.v + dv, z) ? 0.2 : 0;
+        w0[i] = smoothstep(0.16, 0.5, facing) * smoothstep(0.3, 0.9, vis);
+        this.canvasAt(q.u, q.v, c);
+        seenCol.set(c, i * 3);
+      }
+    }
+    // neighbours, for a soft band between canvas and carried paint
+    const nb: number[][] = Array.from({ length: n }, () => []);
+    if (index) {
+      for (let t = 0; t < index.count; t += 3) {
+        const a0 = index.getX(t);
+        const a1 = index.getX(t + 1);
+        const a2 = index.getX(t + 2);
+        nb[a0].push(a1, a2);
+        nb[a1].push(a0, a2);
+        nb[a2].push(a0, a1);
+      }
+    }
+    let w = w0.slice();
+    for (let it = 0; it < 6; it++) {
+      const next = new Float32Array(n);
+      for (let i = 0; i < n; i++) {
+        let s = w[i];
+        for (const j of nb[i]) s += w[j];
+        next[i] = s / (1 + nb[i].length);
+      }
+      w = next;
+    }
+    // seen colours by material in a hash of cells half the carrying reach, a dozen samples kept per cell
+    const reach = o.reach ?? 0.14;
+    const cell = reach / 2;
+    const hk = (a: number, b: number, c: number) => ((a + 4096) * 8192 + (b + 4096)) * 8192 + (c + 4096);
+    const grids = new Map<number, Map<number, number[]>>();
+    for (let i = 0; i < n; i++) {
+      if (w0[i] < 0.5) continue;
+      if (o.source && !o.source(lab[i], uv[i * 2], 1 - uv[i * 2 + 1])) continue;
+      let g = grids.get(lab[i]);
+      if (!g) grids.set(lab[i], (g = new Map()));
+      const k = hk(Math.floor(P[i * 3] / cell), Math.floor(P[i * 3 + 1] / cell), Math.floor(P[i * 3 + 2] / cell));
+      let list = g.get(k);
+      if (!list) g.set(k, (list = []));
+      // reservoir of 12 per cell
+      if (list.length < 12) list.push(i);
+      else {
+        const r = Math.floor(((i * 2654435761) >>> 0) / 4294967296 * (list.length + 1));
+        if (r < 12) list[r] = i;
+      }
+    }
+    const lo = o.shade ?? 0.62;
+    const L = this.light;
+    const shadeOf = (i: number) => lo + (1 - lo) * Math.min(1, Math.max(0, 0.5 + 0.5 * (N[i * 3] * L.x + N[i * 3 + 1] * L.y + N[i * 3 + 2] * L.z)));
+    const paint = new Float32Array(n * 4);
+    const fallback = o.fills.map((f) => {
+      const mean = this.rectMean(f.rect);
+      const t = f.tint ?? [1, 1, 1];
+      return [mean[0] * t[0], mean[1] * t[1], mean[2] * t[2]] as V3;
+    });
+    for (let i = 0; i < n; i++) {
+      const x = P[i * 3];
+      const y = P[i * 3 + 1];
+      const zz = P[i * 3 + 2];
+      const g = grids.get(lab[i]);
+      let r = 0;
+      let gg = 0;
+      let b = 0;
+      let sw = 0;
+      let srcShade = 0;
+      if (g) {
+        const cx = Math.floor(x / cell);
+        const cy = Math.floor(y / cell);
+        const cz = Math.floor(zz / cell);
+        for (let dx = -2; dx <= 2; dx++) {
+          for (let dy = -2; dy <= 2; dy++) {
+            for (let dz = -2; dz <= 2; dz++) {
+              const list = g.get(hk(cx + dx, cy + dy, cz + dz));
+              if (!list) continue;
+              for (const j of list) {
+                const d = Math.hypot(P[j * 3] - x, P[j * 3 + 1] - y, P[j * 3 + 2] - zz);
+                if (d > reach) continue;
+                const k = 1 / (d + 0.012) ** 2;
+                r += seenCol[j * 3] * k;
+                gg += seenCol[j * 3 + 1] * k;
+                b += seenCol[j * 3 + 2] * k;
+                srcShade += shadeOf(j) * k;
+                sw += k;
+              }
+            }
+          }
+        }
+      }
+      let col: V3;
+      let ratio = 1;
+      if (sw > 0) {
+        col = [r / sw, gg / sw, b / sw];
+        ratio = shadeOf(i) / (srcShade / sw);
+      } else {
+        // far from anything painted on this material: its own clean paint from the canvas
+        col = fallback[Math.min(fallback.length - 1, Math.max(0, lab[i]))];
+        ratio = shadeOf(i) / 0.92;
+      }
+      ratio = Math.min(1.1, Math.max(0.68, ratio));
+      // shadows lean to blue, as painted
+      const cool = (1 - Math.min(1, ratio)) * 0.18;
+      paint[i * 4] = col[0] * ratio;
+      paint[i * 4 + 1] = col[1] * ratio;
+      paint[i * 4 + 2] = Math.min(1, col[2] * ratio + cool * 0.25);
+      paint[i * 4 + 3] = w[i];
+    }
+    const local = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) local.set([pa.getX(i), pa.getY(i), pa.getZ(i)], i * 3);
+    const out = new THREE.BufferGeometry();
+    out.setAttribute('position', new THREE.BufferAttribute(local, 3));
+    out.setAttribute('normal', na.clone());
+    out.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+    out.setAttribute('paint', new THREE.BufferAttribute(paint, 4));
+    if (index) out.setIndex(index.clone());
+    out.computeBoundingBox();
+    out.computeBoundingSphere();
+    geo.dispose();
+    item.mesh.geometry = out;
   }
 
   /** Removes the image of a modelled rod from the distant paint. */
@@ -795,6 +1113,10 @@ export class Studio {
     const gn = new THREE.Vector3();
     const c = new THREE.Vector3();
     for (const r of ready) {
+      if (r.item.soft) {
+        this.paintSoft(r.item, visible);
+        continue;
+      }
       const { item, p, nrm, uv, z } = r;
       const count = z.length;
       const outUv = new Float32Array(count * 2);

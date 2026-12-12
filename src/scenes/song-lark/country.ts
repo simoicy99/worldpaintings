@@ -15,6 +15,8 @@ const C = (h: string) => new THREE.Color(h);
 const DEG = Math.PI / 180;
 /** clear of the frame's half width (13.3 degrees) */
 const FRAME = 15.5;
+/** the hedgerow itself runs on to just inside the frame's edge, where the sky dome hands the canvas over */
+const HEDGE_FRAME = 12.4;
 const RING = 285;
 
 /** world point at azimuth `az` degrees (0 ahead, positive to the right) and distance `r` */
@@ -47,7 +49,7 @@ function hedgerow(a: AtelierContext, s: Sculpt, leaves: Sculpt): void {
   const h = (t: number) => 1.4 + 1.8 * low(t * 3) + 0.6 * mid(t * 9);
   for (let az = -180; az < 180; az += step) {
     const az1 = az + step;
-    if (Math.abs(az) < FRAME || Math.abs(az1) < FRAME) continue;
+    if (Math.abs(az) < HEDGE_FRAME || Math.abs(az1) < HEDGE_FRAME) continue;
     // a gap now and then where a lane or a field gate opens
     const open = mid(az * 2.1) < 0.08;
     const [x0, z0] = at(az, rad(az));
@@ -76,7 +78,7 @@ function hedgerow(a: AtelierContext, s: Sculpt, leaves: Sculpt): void {
   const field = C('#4a4438');
   for (let az = -180; az < 180; az += 2) {
     const az1 = az + 2;
-    if (Math.abs(az) < FRAME || Math.abs(az1) < FRAME) continue;
+    if (Math.abs(az) < HEDGE_FRAME || Math.abs(az1) < HEDGE_FRAME) continue;
     const rows = Math.min(Math.abs(az), Math.abs(az1)) < 50 ? [190, 215, 240, 262, 280] : [70, 95, 125, 160, 190, 215, 240, 262, 280];
     rows.push(RING - 1);
     for (let k = 0; k + 1 < rows.length; k++) {

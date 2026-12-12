@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { AtelierContext } from '../../atelier';
 import { BRASS, IRON, type Studio } from './booth';
 import { frameMap, gasShade, tube, type V3 } from './paint';
+import { dressMaterial, type CrowdVariant } from './crowd';
 import { D, STAGE } from './plan';
 import { BAND, BOY, CANE, CLOWN, CROWD, RINGMASTER, SLIDE, TROMBONIST, type FigureTrace, type UV } from './traces';
 
@@ -101,8 +102,28 @@ export function person(s: Studio, name: string, x: number, z: number, groundY: n
   const skin = o.skin ?? '#a87c68';
   const boot = '#3a2c34';
   const hash = hashName(name);
+  // the baked MakeHuman figure, when its asset loaded (bowing and cut-off figures keep the jointed kit)
+  const crowd = s.crowd && !o.bow && cut === undefined ? s.crowd : null;
+  if (crowd) {
+    const variant: CrowdVariant = o.skirt ? 'woman' : o.arms === 'back' ? 'man-back' : 'man';
+    const mat = dressMaterial(crowd, {
+      coat: coatC,
+      legs: o.skirt ? coatC : trousers,
+      skin,
+      hair: o.hair ?? (o.skirt ? '#3a2420' : '#2e221e'),
+      moustache: !o.skirt && hash > 0.45,
+    });
+    const body = new THREE.Mesh(crowd.body[variant], mat);
+    body.name = `${name}:figure`;
+    // shoulders sized to the painted silhouette (the baked man is 0.2 h across at the shoulder)
+    body.scale.set(h * w * (o.skirt ? 1.05 : 1.0), h, h);
+    body.castShadow = true;
+    body.receiveShadow = true;
+    g.add(body);
+    if (o.arms === 'cane') a.limb(`${name}:cane`, [0.13 * w * h, 0.42 * h, 0.06 * h], [0.2 * w * h, 0.0, 0.1 * h], 0.01, 0.008, '#5a4434', g);
+  }
   // legs: thigh, knee, shin and laced boots with heel and toe cap (hidden under a skirt)
-  if (!o.skirt) {
+  if (!o.skirt && !crowd) {
     for (const sx of [-1, 1]) {
       const hipY = Math.min(0.5 * h, cut ?? 1e9);
       const kneeY = Math.min(0.27 * h, hipY);
@@ -133,17 +154,20 @@ export function person(s: Studio, name: string, x: number, z: number, groundY: n
   const u = new THREE.Group();
   u.position.y = -pivot;
   up.add(u);
-  const body = garment(
-    coat.map(([r, y]) => [r * w, y] as [number, number]),
-    h,
-    cut,
-    s.mat(coatC),
-  );
+  const body = crowd
+    ? null
+    : garment(
+        coat.map(([r, y]) => [r * w, y] as [number, number]),
+        h,
+        cut,
+        s.mat(coatC),
+      );
   if (body) {
     body.name = `${name}:coat`;
     (o.skirt ? g : u).add(body);
   }
   if (cut === undefined) {
+   if (!crowd) {
     E(`${name}:shoulders`, [0, 0.8 * h, 0], [0.2 * w, 0.07, 0.12], coatC, u);
     // arms: upper arm, elbow, forearm, cuff and hand
     const arm = (side: number, elbow: V3, hand: V3) => {
@@ -170,6 +194,7 @@ export function person(s: Studio, name: string, x: number, z: number, groundY: n
     }
     a.limb(`${name}:neck`, [0, 0.83 * h, 0], [0, 0.88 * h, 0], 0.05, 0.045, skin, u);
     E(`${name}:collar`, [0, 0.835 * h, 0], [0.075, 0.025, 0.07], gas('#c8bcb0', 0.1), u);
+   }
     // head and hat in their own group, scaled about the neck
     const k = o.headScale ?? 1;
     const hg = new THREE.Group();
@@ -178,6 +203,14 @@ export function person(s: Studio, name: string, x: number, z: number, groundY: n
     hg.position.set(0, 0.88 * h * (1 - k), 0);
     u.add(hg);
     const hy = 0.93 * h;
+    if (crowd) {
+      const head = new THREE.Mesh(crowd.head[o.skirt ? 'woman' : 'man'], (g.getObjectByName(`${name}:figure`) as THREE.Mesh).material);
+      head.name = `${name}:head`;
+      head.scale.setScalar(h);
+      head.castShadow = true;
+      head.receiveShadow = true;
+      hg.add(head);
+    } else {
     E(`${name}:head`, [0, hy, 0], [0.08, 0.1, 0.09], skin, hg);
     // the face (toward -Z): jaw, brow, nose, eyes, ears, and a moustache on some of the men
     E(`${name}:jaw`, [0, hy - 0.045, -0.028], [0.06, 0.05, 0.06], skin, hg);
@@ -190,6 +223,7 @@ export function person(s: Studio, name: string, x: number, z: number, groundY: n
     if (!o.skirt && hash > 0.45) E(`${name}:moustache`, [0, hy - 0.03, -0.088], [0.035, 0.011, 0.014], o.hair ?? '#2e221e', hg);
     E(`${name}:hair`, [0, hy + 0.02, 0.025], [0.084, 0.09, 0.085], o.hair ?? '#2e221e', hg);
     if (o.skirt) E(`${name}:chignon`, [0, hy + 0.01, 0.09], [0.055, 0.05, 0.045], o.hair ?? '#3a2420', hg);
+    }
     const hc = gas(o.hatColor ?? '#1d1a28', 0.18);
     const ht = hy + 0.075;
     switch (o.hat ?? 'none') {

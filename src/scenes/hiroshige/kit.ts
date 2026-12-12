@@ -79,11 +79,19 @@ export function disposeKitCache(): void {
 export class Batch {
   private pos: number[] = [];
   private colr: number[] = [];
+  private nrm: number[] = []; // outward normals, kept so a figure can carry an inverted-hull key line
   private uv: number[] = [];
   private idx: number[] = [];
   private line: number[] = [];
   private m = new THREE.Matrix4();
   private q = new THREE.Quaternion();
+
+  get empty(): boolean {
+    return this.pos.length === 0;
+  }
+  get hasLines(): boolean {
+    return this.line.length > 0;
+  }
 
   /** Adds any geometry transformed by `matrix`. shade 0 disables form shading. */
   add(geo: THREE.BufferGeometry, matrix: THREE.Matrix4, color: number, shade = 1): void {
@@ -96,10 +104,11 @@ export class Batch {
       tmpP.fromBufferAttribute(p, i).applyMatrix4(matrix);
       this.pos.push(tmpP.x, tmpP.y, tmpP.z);
       let f = 1;
-      if (n && shade > 0) {
+      if (n) {
         tmpN.fromBufferAttribute(n, i).applyMatrix3(nm).normalize();
-        f = 1 - shade * 0.2 * (1 - Math.max(0, tmpN.dot(LIGHT))) - (tmpN.y < -0.5 ? 0.1 * shade : 0);
-      }
+        this.nrm.push(tmpN.x, tmpN.y, tmpN.z);
+        if (shade > 0) f = 1 - shade * 0.2 * (1 - Math.max(0, tmpN.dot(LIGHT))) - (tmpN.y < -0.5 ? 0.1 * shade : 0);
+      } else this.nrm.push(0, 1, 0);
       this.colr.push(col.r * f, col.g * f, col.b * f);
       this.uv.push((tmpP.x * 0.83 + tmpP.z * 0.56) * 0.22, (tmpP.y * 0.9 + tmpP.z * 0.31 - tmpP.x * 0.2) * 0.22);
     }
@@ -157,12 +166,28 @@ export class Batch {
     col.setHex(color);
     for (const v of [a, b, c, d]) {
       this.pos.push(v.x, v.y, v.z);
+      this.nrm.push(tmpN.x, tmpN.y, tmpN.z);
       this.colr.push(col.r * f, col.g * f, col.b * f);
       this.uv.push((v.x * 0.83 + v.z * 0.56) * 0.22, (v.y * 0.9 + v.z * 0.31 - v.x * 0.2) * 0.22);
     }
     this.idx.push(base, base + 1, base + 2, base, base + 2, base + 3);
     if (outline) this.poly([a, b, c, d, a]);
   }
+  /**
+   * Indexed triangles with a colour and an outward normal per vertex. Colours are taken as given
+   * (the caller bakes its own bokashi), so cloth can grade smoothly instead of breaking into facets.
+   */
+  raw(points: THREE.Vector3[], colors: THREE.Color[], normals: THREE.Vector3[], index: number[]): void {
+    const base = this.pos.length / 3;
+    points.forEach((v, i) => {
+      this.pos.push(v.x, v.y, v.z);
+      this.nrm.push(normals[i].x, normals[i].y, normals[i].z);
+      this.colr.push(colors[i].r, colors[i].g, colors[i].b);
+      this.uv.push((v.x * 0.83 + v.z * 0.56) * 0.22, (v.y * 0.9 + v.z * 0.31 - v.x * 0.2) * 0.22);
+    });
+    for (const i of index) this.idx.push(base + i);
+  }
+
   /** Key line through the points. */
   poly(pts: THREE.Vector3[]): void {
     for (let i = 0; i + 1 < pts.length; i += 1) this.line.push(pts[i].x, pts[i].y, pts[i].z, pts[i + 1].x, pts[i + 1].y, pts[i + 1].z);
@@ -171,6 +196,7 @@ export class Batch {
   mesh(material: THREE.Material, name: string): THREE.Mesh {
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(this.pos, 3));
+    g.setAttribute('normal', new THREE.Float32BufferAttribute(this.nrm, 3));
     g.setAttribute('color', new THREE.Float32BufferAttribute(this.colr, 3));
     g.setAttribute('uv', new THREE.Float32BufferAttribute(this.uv, 2));
     g.setIndex(this.idx);

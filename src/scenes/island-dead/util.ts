@@ -291,56 +291,6 @@ export function rockGeometry(r: RockSpec): THREE.BufferGeometry {
   return g;
 }
 
-/**
- * Italian cypress as a closed column of foliage: rounded at its foot, broadest a third of the way
- * up and drawing in to a point, lumpy with clumps; warmer on the side the low light reaches.
- */
-export function cypressGeometry(height: number, radius: number, seed: number, light: THREE.Vector3): THREE.BufferGeometry {
-  const rings = 44;
-  const segs = 18;
-  const pos: number[] = [];
-  const col: number[] = [];
-  const idx: number[] = [];
-  const dark = new THREE.Color('#121309');
-  const mid = new THREE.Color('#1f2213');
-  const warm = new THREE.Color('#3b3219');
-  const c = new THREE.Color();
-  const lean = (seeded(seed * 7 + 3)() - 0.5) * 0.04;
-  for (let i = 0; i <= rings; i++) {
-    const t = i / rings;
-    const foot = Math.sin(Math.min(1, t / 0.14) * Math.PI * 0.5) ** 0.7;
-    const body = Math.pow(1 - Math.max(0, (t - 0.32) / 0.68), 0.95);
-    const r0 = radius * foot * body;
-    const y = t * height;
-    for (let j = 0; j < segs; j++) {
-      const a = (j / segs) * Math.PI * 2;
-      const ca = Math.cos(a);
-      const sa = Math.sin(a);
-      const lump = 0.72 + 0.5 * vnoise(ca * 1.6 + seed, y * 0.9, sa * 1.6 - seed) + 0.12 * vnoise(ca * 5 + seed, y * 3.1, sa * 5);
-      const r = i === 0 || i === rings ? 0 : r0 * lump;
-      pos.push(ca * r + lean * y, y, sa * r);
-      const facing = Math.max(0, ca * light.x + sa * light.z);
-      c.copy(dark).lerp(mid, vnoise(ca * 3 + seed, y * 1.7, sa * 3)).lerp(warm, facing * 0.55 * lump * smooth(0.05, 0.4, t));
-      col.push(c.r, c.g, c.b);
-    }
-  }
-  for (let i = 0; i < rings; i++) {
-    for (let j = 0; j < segs; j++) {
-      const a = i * segs + j;
-      const b = i * segs + ((j + 1) % segs);
-      const a1 = a + segs;
-      const b1 = b + segs;
-      idx.push(a, a1, b, b, a1, b1);
-    }
-  }
-  const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-  g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
-  g.setIndex(idx);
-  g.computeVertexNormals();
-  return g;
-}
-
 /** First material found below a relief group (the volume's own painted material). */
 export function materialOf(g: THREE.Object3D): THREE.Material | null {
   let found: THREE.Material | null = null;

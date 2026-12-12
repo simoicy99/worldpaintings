@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { AtelierContext } from '../../atelier';
 import { KRISHNA_ROCK, PADS, STAIR, ss } from './ground';
 import { FACE_PALETTE, GROUND_PALETTE, Mass, pick, rand, ROCK, UNDER_PALETTE, type Cover, type V3 } from './rock';
+import { buildVault, strataColor, vaultColor } from './vault';
 
 /**
  * Govardhan as one rigid, horseshoe-shaped mass held up by Krishna:
@@ -43,14 +44,20 @@ export function roofUnder(x: number, z: number): number {
 export function buildMountain(a: AtelierContext, faceCovers: Cover[]): MountainParts {
   const group = a.group('govardhan:mountain');
 
-  /* ----- roof over the painter: grotto underside, thick body, scalloped dome ----- */
-  const under = new Mass(a, 'roof:underside', 101, []);
+  /* ----- roof over the painter: one painted scalloped underside, thick body, scalloped dome ----- */
+  const under = new Mass(a, 'roof:rim-lips', 101, []);
   const body = new Mass(a, 'roof:body', 202, [], 0.25, 2);
   const dome = new Mass(a, 'roof:dome', 303, [], 0.25, 2);
   // the three studies paint the same canopy on the far wall, its edge at ~19° above the
   // painter's horizontal: the modelled roof keeps its lowest edge on that line, so from the
   // shelter its rim runs straight on into the painted canopy (one canopy, not two slabs)
   for (const m of [under, body, dome]) m.floor = ROOF_EDGE;
+  const ey = a.eye.y;
+  const cone = (x: number, z: number) => ey + Math.tan(ROOF_EDGE) * Math.hypot(x, z) + 0.02;
+  // the vault's base: the designed roof, or just above the canopy line where that is higher
+  const base = (x: number, z: number) => Math.max(roofUnder(x, z), cone(x, z) + 0.74);
+  // the underside: continuous courses of scalloped lobes, painted per pixel (vault.ts)
+  buildVault(a, group, base, cone);
   const r = rand(7);
   for (let gx = -10.4; gx <= 10.4; gx += 1.55) {
     for (let gz = -6.6; gz <= 8.2; gz += 1.5) {
@@ -58,23 +65,24 @@ export function buildMountain(a: AtelierContext, faceCovers: Cover[]): MountainP
       const z = gz + (r() - 0.5) * 0.7;
       const e = roofE(x, z);
       if (e > 1.02) continue;
-      const y = roofUnder(x, z);
-      const rx = 1.0 + r() * 0.55;
-      const ry = 0.62 + r() * 0.4;
-      // hanging tiers: lower lobes into the vault, pale and multicoloured as in the studies
-      under.add({ c: [x, y + ry * 0.7, z], r: [rx * 1.15, ry, 1.05 + r() * 0.55], yaw: r() * 6.28, tilt: (r() - 0.5) * 1.6, color: pick(r, UNDER_PALETTE), shelf: 0.1 });
+      const y = base(x, z);
+      // (the old free-hanging lobes are now the painted vault; keep the stream as it was)
+      for (let k = 0; k < 5; k++) r();
+      pick(r, UNDER_PALETTE);
       body.add({ c: [x + (r() - 0.5) * 0.6, y + 1.7 + r() * 0.5, z + (r() - 0.5) * 0.6], r: [1.6 + r() * 0.5, 1.1 + r() * 0.4, 1.6 + r() * 0.5], yaw: r() * 6.28, color: pick(r, FACE_PALETTE), shelf: 0.3 });
       const top = y + 3.0 + 2.2 * Math.max(0, 1 - e * e);
       dome.add({ c: [x, top, z], r: [1.7 + r() * 0.6, 1.0 + r() * 0.5, 1.7 + r() * 0.6], yaw: r() * 6.28, tilt: (r() - 0.5) * 0.3, color: pick(r, FACE_PALETTE), shelf: 0.5 });
     }
   }
-  // the rim: lips hanging below the edge all round (the scallops seen against the open rain)
+  // the rim: lips hanging below the edge all round (the scallops seen against the open rain),
+  // each in the pigment of the vault's outermost course above it, so the courses run on into them
   for (let t = 0; t < Math.PI * 2; t += 0.085) {
     const x = ROOF.cx + Math.sin(t) * ROOF.ax * 0.97;
     const z = ROOF.cz + Math.cos(t) * ROOF.az * 0.97;
     const y = roofUnder(x, z);
     const s = 0.7 + r() * 0.5;
-    under.add({ c: [x, y + 0.15, z], r: [s * 1.1, s * 0.75, s], yaw: t + (r() - 0.5) * 0.6, tilt: 0.25, color: pick(r, UNDER_PALETTE), shelf: 0.05 });
+    pick(r, UNDER_PALETTE);
+    under.add({ c: [x, y + 0.15, z], r: [s * 1.1, s * 0.75, s], yaw: t + (r() - 0.5) * 0.6, tilt: 0.25, color: vaultColor(x * 0.96, z * 0.96), shelf: 0.05 });
     body.add({ c: [x * 1.02, y + 1.4, z * 1.02], r: [s * 1.6, s * 1.3, s * 1.5], yaw: t, color: pick(r, FACE_PALETTE), shelf: 0.25 });
   }
 
@@ -96,7 +104,14 @@ export function buildMountain(a: AtelierContext, faceCovers: Cover[]): MountainP
         const p = path[i].map((v, j) => v + (path[i + 1][j] - v) * t) as V3;
         const x = side * p[0];
         // the arm's own grotto underside (walked under on the first route) and its bulk above
-        arms.add({ c: [x + side * (r() - 0.3) * 0.8, p[1] + r() * 0.4, p[2] + (r() - 0.5) * 0.6], r: [1.4 + r() * 0.6, 1.0 + r() * 0.3, 1.4 + r() * 0.5], yaw: r() * 6.28, tilt: (r() - 0.5) * 0.4, color: pick(r, UNDER_PALETTE), shelf: 0.2 });
+        {
+          const c: V3 = [x + side * (r() - 0.3) * 0.8, p[1] + r() * 0.4, p[2] + (r() - 0.5) * 0.6];
+          const rr: V3 = [1.4 + r() * 0.6, 1.0 + r() * 0.3, 1.4 + r() * 0.5];
+          const yaw = r() * 6.28;
+          const tilt = (r() - 0.5) * 0.4;
+          pick(r, UNDER_PALETTE);
+          arms.add({ c, r: rr, yaw, tilt, color: strataColor(c[0], c[1], c[2]), shelf: 0.2 });
+        }
         arms.add({ c: [x + side * (0.9 + r() * 0.8), p[1] + 1.8 + r() * 0.8, p[2] + (r() - 0.5)], r: [1.9 + r() * 0.6, 1.4 + r() * 0.4, 1.8 + r() * 0.5], yaw: r() * 6.28, color: pick(r, FACE_PALETTE), shelf: 0.4 });
         arms.add({ c: [x + side * (2.2 + r()), p[1] + 3.2 + r(), p[2] + (r() - 0.5)], r: [1.8 + r() * 0.6, 1.1 + r() * 0.4, 1.8], yaw: r() * 6.28, color: pick(r, FACE_PALETTE), shelf: 0.5 });
       }
@@ -144,11 +159,13 @@ export function buildMountain(a: AtelierContext, faceCovers: Cover[]): MountainP
   const faceUnder = new Mass(a, 'face:underside', 606, faceCovers, 0.2);
   // (staggered rows, close enough that no slot between them opens onto the far wall)
   let row = 0;
+  // (the stream still draws its old pick, so the lobes keep their places)
+  const band = (x: number, y: number, z: number) => (pick(r, UNDER_PALETTE), strataColor(x, y * 1.6, z));
   for (let d = 9.75; d <= 17; d += 0.7, row++) {
     const lift = 1.6 + (4.05 - 1.6) * (d / 9.4);
     for (let x = -4.6 + (row % 2) * 0.4; x <= 5.4; x += 0.8) {
       const ry = 0.5 + r() * 0.3;
-      faceUnder.add({ c: [x + (r() - 0.5) * 0.3, lift + 0.15 + ry * 0.75, -d + (r() - 0.5) * 0.3], r: [0.85 + r() * 0.4, ry, 0.8 + r() * 0.3], yaw: r() * 6.28, tilt: (r() - 0.5) * 1.0, color: pick(r, UNDER_PALETTE), shelf: 0.1 });
+      faceUnder.add({ c: [x + (r() - 0.5) * 0.3, lift + 0.15 + ry * 0.75, -d + (r() - 0.5) * 0.3], r: [0.85 + r() * 0.4, ry, 0.8 + r() * 0.3], yaw: r() * 6.28, tilt: (r() - 0.5) * 1.0, color: band(x, lift, -d), shelf: 0.1 });
     }
   }
 

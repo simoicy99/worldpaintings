@@ -1,7 +1,9 @@
 import * as THREE from 'three';
 import { makeAtelier, type AtelierContext } from '../../atelier';
 import { bounded, CLIFF, height, LOOKOUT, LOOKOUT_Y, rim, STEPS, stairPoint, STAIR_A, STAIR_B, TREAD } from './ground';
+import { barkMaterial, barkRelief } from './bark';
 import * as T from './trace';
+import { buildValleySurround } from './valley';
 import { fern, hemlock, join, leafCloud, limb, mass, noise3, oak, sequence, shrub, slab, stone, type TreeParts } from './wood';
 
 /**
@@ -78,7 +80,7 @@ function inPoly(o: T.Outline, u: number, v: number): boolean {
   return c;
 }
 
-function build(a: AtelierContext): void {
+async function build(a: AtelierContext): Promise<void> {
   const paint = a.material('#ffffff');
   paint.vertexColors = true;
   paint.roughness = 1;
@@ -106,6 +108,28 @@ function build(a: AtelierContext): void {
   const addTree = (name: string, t: TreeParts, parent: THREE.Object3D) => {
     add(`${name}:wood`, t.wood, parent);
     if (t.leaves.length) add(`${name}:leaves`, t.leaves, parent, twoSided);
+  };
+  // the returning sun (spec.cast), for the moss on the shaded side of the bark
+  const SUN = V(0.6, 0.72, 0.34);
+  const barkWood = barkMaterial(a.material('#ffffff'), SUN);
+  barkWood.vertexColors = true;
+  barkWood.roughness = 1;
+  /** the long direction of a painted outline laid at its depth (principal axis, world space) */
+  const grain = (outline: T.Outline, depth: number): THREE.Vector3 => {
+    const pts = outline.map(([u, v]) => a.pixel(u, v, depth));
+    const m = pts.reduce((s, p) => s.add(p), V(0, 0, 0)).multiplyScalar(1 / pts.length);
+    let xx = 0;
+    let xy = 0;
+    let yy = 0;
+    for (const p of pts) {
+      const dx = p.x - m.x;
+      const dy = p.y - m.y;
+      xx += dx * dx;
+      xy += dx * dy;
+      yy += dy * dy;
+    }
+    const ang = 0.5 * Math.atan2(2 * xy, xx - yy);
+    return V(Math.cos(ang), Math.sin(ang), 0);
   };
   const at = (u: number, v: number, depth: number): P3 => {
     const p = a.pixel(u, v, depth);
@@ -224,13 +248,15 @@ function build(a: AtelierContext): void {
 
   /* ------------------------------------------------------------------ the valley to the right of the canvas */
 
+  let fieldsTone: THREE.Color | null = null;
+  let fieldsMaterial: THREE.MeshBasicMaterial | null = null;
   {
     // Past the right edge the valley goes on: harvest fields, pasture, hedgerows and the river
     // winding away downstream, laid on the valley floor and fading into the painted distance.
     const half = Math.atan(Math.tan((FOV * Math.PI) / 360) * a.size.aspect);
     const az0 = half + 0.055;
     const az1 = 2.55;
-    const r0 = 170;
+    const r0 = 120;
     const r1 = 1500;
     const na = 110;
     const nr = 46;
@@ -346,6 +372,22 @@ function build(a: AtelierContext): void {
       g2.fillStyle = haze;
       g2.fillRect(0, 0, cw, ch);
     }
+    if (g2) {
+      // mean of the fields near the hand-over (the first few hundred metres past the surround), linear
+      const x0 = Math.round(mx(250));
+      const z0 = Math.round(mz(-700));
+      const dd = g2.getImageData(x0, z0, Math.round(mx(700)) - x0, Math.round(mz(-250)) - z0).data;
+      let r = 0;
+      let gg = 0;
+      let b = 0;
+      const n = dd.length / 4;
+      for (let i = 0; i < dd.length; i += 4) {
+        r += dd[i];
+        gg += dd[i + 1];
+        b += dd[i + 2];
+      }
+      fieldsTone = new THREE.Color().setRGB(r / n / 255, gg / n / 255, b / n / 255, THREE.SRGBColorSpace);
+    }
     const map = new THREE.CanvasTexture(canvas);
     map.colorSpace = THREE.SRGBColorSpace;
     map.anisotropy = 8;
@@ -361,7 +403,8 @@ function build(a: AtelierContext): void {
         const z = -r * Math.cos(az);
         pos.push(x, a.ground(x, z) + 1 + r * 0.004, z);
         uvs.push((x - X0) / (X1 - X0), 1 - (z - Z0) / (Z1 - Z0));
-        const alpha = ss(az0, az0 + 0.3, az) * (1 - ss(az1 - 0.35, az1, az)) * ss(r0, r0 + 90, r) * (1 - ss(1000, r1, r));
+        // full under the surround's hand-over (valley.ts), so no blurred ground shows between them
+        const alpha = ss(az0 - 0.035, az0 + 0.09, az) * (1 - ss(az1 - 0.35, az1, az)) * ss(r0, r0 + 70, r) * (1 - ss(1000, r1, r));
         col.push(1, 1, 1, alpha);
       }
     }
@@ -377,12 +420,29 @@ function build(a: AtelierContext): void {
     g.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
     g.setIndex(idx);
     g.computeBoundingSphere();
-    const fieldsMaterial = new THREE.MeshBasicMaterial({ map, vertexColors: true, transparent: true, depthWrite: false, fog: false, toneMapped: false, side: THREE.DoubleSide });
+    fieldsMaterial = new THREE.MeshBasicMaterial({ map, vertexColors: true, transparent: true, depthWrite: false, fog: false, toneMapped: false, side: THREE.DoubleSide });
     fieldsMaterial.addEventListener('dispose', () => map.dispose());
     const fields = new THREE.Mesh(g, fieldsMaterial);
     fields.name = 'valley-fields';
     fields.renderOrder = 1;
     a.scene.add(fields);
+  }
+
+  // the surround's own valley, laid on the valley floor right of the canvas and handing over to the fields above
+  const valley = await buildValleySurround(a, {
+    fov: FOV,
+    pitch: PITCH,
+    horizon: 0.54,
+    az0: Math.atan(Math.tan((FOV * Math.PI) / 360) * a.size.aspect) - 0.05,
+    az1: 0.95,
+    r0: 45,
+    // out to the rim, where the terrain meets the far wall on the painted horizon
+    r1: 1780,
+  });
+  // the painted fields beyond take the surround's own light at the hand-over
+  if (valley?.margin && fieldsTone) {
+    const k = new THREE.Color(valley.margin.r / Math.max(0.01, fieldsTone.r), valley.margin.g / Math.max(0.01, fieldsTone.g), valley.margin.b / Math.max(0.01, fieldsTone.b));
+    fieldsMaterial?.color.setRGB(Math.min(1.25, Math.max(0.45, k.r)), Math.min(1.25, Math.max(0.45, k.g)), Math.min(1.25, Math.max(0.45, k.b)));
   }
 
   /* ------------------------------------------------------------------ the storm tree */
@@ -407,6 +467,11 @@ function build(a: AtelierContext): void {
       foliage('spray-low', T.sprayLow, D.sprayLow, 0.16),
     ];
     tree.add(trunk, leader, bent, cross, crown, ...sprays);
+    // their closed sides and backs wear Cole's bark rather than one mean colour
+    barkRelief(trunk, grain(T.trunk, D.trunk), SUN);
+    barkRelief(leader, grain(T.leader, D.leader), SUN);
+    barkRelief(bent, grain(T.bent, D.bent), SUN);
+    barkRelief(cross, grain(T.crossLimb, D.cross), SUN, 0.7);
 
     const wood: THREE.BufferGeometry[] = [];
     const leaves: THREE.BufferGeometry[] = [];
@@ -475,7 +540,7 @@ function build(a: AtelierContext): void {
         if (!seen(V(p.x + 0.35, p.y, p.z), 0)) leaves.push(leafCloud(p, V(0.34, 0.26, 0.4), 170, 600 + i * 7 + leaves.length, LEAF, 0.034, LEAF_WARM));
       }
     });
-    add('storm-tree:hidden-wood', wood, tree);
+    add('storm-tree:hidden-wood', wood, tree, barkWood);
     add('storm-tree:leaf-sprays', leaves, tree, twoSided);
   }
 
@@ -491,10 +556,12 @@ function build(a: AtelierContext): void {
       [[0.322, 0.81, 14.6], [0.324, 0.775, 14.75], [0.327, 0.748, 14.9]],
     ];
     shards.forEach((s, i) => parts.push(limb(s.map((q) => px(q)), 0.045, 0.004, { bark: TORN, gnarl: 0.3, radial: 4, seed: 80 + i })));
-    add('stump:far-side', parts, stump);
+    add('stump:far-side', parts, stump, barkWood);
+    barkRelief(stump, grain(T.stump, D.stump), SUN);
 
     // its top hangs split from the butt, clear of the ground at the far end
-    relief({ name: 'fallen-top', outline: T.fallen, depth: D.fallen, thickness: 0.3, color: '#6a4a2a', shape: 'rounded', base: false });
+    const fallen = relief({ name: 'fallen-top', outline: T.fallen, depth: D.fallen, thickness: 0.3, color: '#6a4a2a', shape: 'rounded', base: false });
+    barkRelief(fallen, grain(T.fallen, D.fallen), SUN, 0.75);
 
     const boulder = relief({ name: 'boulder', outline: T.boulder, depth: D.boulder, thickness: 0.8, color: '#4b473c', shape: 'hard' });
     add(

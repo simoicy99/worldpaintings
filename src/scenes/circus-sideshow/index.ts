@@ -5,6 +5,8 @@ import { buildBooth, type Studio } from './booth';
 import { buildCrowdBeyond, buildFigures } from './figures';
 import { buildAvenue, buildPromenade, buildTrees } from './grounds';
 import { cleanedCanvas, haloTexture, Paint } from './paint';
+import { loadSeller, type SellerAsset } from './seller';
+import { loadCrowd, type CrowdAsset } from './crowd';
 import { bounded, D, EYE, FOV, height, HORIZON, PITCH } from './plan';
 import { BAND, BOUGHS, BOY, CLOWN, CROWD, FLAMES, flameOutline, GLOBE_R, GLOBES, RINGMASTER, TROMBONIST, TRUNK, type UV } from './traces';
 
@@ -66,7 +68,7 @@ function holes(a: AtelierContext): UV[][] {
   return out;
 }
 
-function build(a: AtelierContext): void {
+function build(a: AtelierContext, seller: SellerAsset | null, crowd: CrowdAsset | null): void {
   const wallTex = cleanedCanvas(a, holes(a), HORIZON);
   const halo = haloTexture();
   const mats = new Map<string, THREE.MeshStandardMaterial>();
@@ -86,8 +88,10 @@ function build(a: AtelierContext): void {
       return m;
     },
     lights: [],
+    seller,
+    crowd,
   };
-  a.scene.userData.circusTextures = [wallTex, halo];
+  a.scene.userData.circusTextures = [wallTex, halo, ...(seller?.pigment ? [seller.pigment] : [])];
 
   buildBooth(s);
   buildFigures(s);
@@ -110,7 +114,7 @@ function build(a: AtelierContext): void {
   void D;
 }
 
-const atelier = makeAtelier({
+const spec = (seller: SellerAsset | null, crowd: CrowdAsset | null) => makeAtelier({
   id: 'circus-sideshow',
   eye: EYE,
   fov: FOV,
@@ -125,7 +129,7 @@ const atelier = makeAtelier({
   bounded,
   // the key stands for the massed gas jets above the stage front: high, ahead of the painter
   cast: [0.12, 0.9, -0.42],
-  build,
+  build: (a) => build(a, seller, crowd),
 });
 
 /**
@@ -133,7 +137,8 @@ const atelier = makeAtelier({
  * warm key, so modelled sides and backs sit in the painting's own night.
  */
 export const createWorld: WorldFactory = async (scene) => {
-  const world = await atelier(scene);
+  const [seller, crowd] = await Promise.all([loadSeller(), loadCrowd()]);
+  const world = await spec(seller, crowd)(scene);
   const root = scene.getObjectByName('atelier:circus-sideshow');
   const fill = root?.getObjectByName('atelier:fill') as THREE.HemisphereLight | undefined;
   if (fill) {

@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import type { AtelierContext } from '../../atelier';
-import { crown, nearestUV, puff, type Wood } from './crown';
+import { crown, fringe, nearestUV, puff, type Wood } from './crown';
 import { BARK, limbOutline, type Hero } from './hero';
 import { Mesher, crownPaint, dabGeometry, eraseCells, instanced, painted, paintOf, seeded, twigGeometry, vnoise, type Dab, type Source } from './paint';
 import {
@@ -203,11 +203,16 @@ export function buildPaintedTrees(a: AtelierContext, src: Source, hero: Hero, fr
     ['middle-tree', midCrown, midMat, midCrownMesh],
     ['right-tree', rightCrown, rightMat, rightMesh],
   ];
+  // the left trees are cut by the frame's left edge, the right blossom tree by its right edge
+  const cut: Record<string, { left?: boolean; right?: boolean }> = { 'left-trees': { left: true }, 'right-tree': { right: true } };
   for (const [name, c, mat, m] of sets) {
     const extra: Dab[] = [];
     for (const cl of c.clusters) puff(extra, cl.p.clone().add(new THREE.Vector3(0, 0.05, -0.3)), 0.38, 10, c.palette.length ? c.palette : LEAF, rnd, 0.05, bloomSet);
-    instanced(`${name}:bloom`, dabGeo, mat, c.dabs.concat(extra), g);
-    instanced(`${name}:twigs`, twigGeo, mat, c.twigs, g);
+    const edge = cut[name]
+      ? fringe(a, c.clusters, { edges: cut[name], palette: c.palette.length ? c.palette : LEAF, bloom: bloomSet, twig, size: 0.05, rnd: seeded(name === 'left-trees' ? 4401 : 4402), seed: name === 'left-trees' ? 1.3 : 5.9 })
+      : { dabs: [], twigs: [] };
+    instanced(`${name}:bloom`, dabGeo, mat, c.dabs.concat(extra, edge.dabs), g);
+    instanced(`${name}:twigs`, twigGeo, mat, c.twigs.concat(edge.twigs), g);
     addMesh(g, `${name}:limbs`, m, mat);
   }
 

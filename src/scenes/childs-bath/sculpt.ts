@@ -73,6 +73,19 @@ export interface Piece {
   backFill?: Rect;
   /** vertical axis of a solid of revolution: unseen paint is fetched from the seen side */
   axis?: { x: number; z: number };
+  /**
+   * the far side's paint wrapped round a vertical axis (`n` mirrored copies of the fill once round,
+   * an even number so the wrap closes, `h` metres up one copy) instead of folded in image space: a
+   * back that turns away from the painter's rays keeps its stripes at their width from every side
+   */
+  wrap?: { x: number; z: number; n: number; h: number };
+  /**
+   * with `wrap`: a parallelogram of clean paint (origin, the edge laid round the axis, the edge laid
+   * upward) set along the painted stripes, so mirroring repeats them instead of folding them into chevrons
+   */
+  span?: { o: UV; a: UV; s: UV };
+  /** paint for the form past the canvas edge: slid back in along this direction (a stripe) instead of mirrored */
+  beyond?: UV;
   /** mesh cell in units of image width */
   cell?: number;
   backShade?: number;
@@ -146,6 +159,32 @@ export function ellipsoidExit(a: AtelierContext, u: number, v: number, c: [numbe
   const C = ox * ox + oy * oy + oz * oz - 1;
   const D = B * B - 4 * A * C;
   return D <= 0 ? null : (-B + Math.sqrt(D)) / (2 * A);
+}
+
+/**
+ * How far behind `from` the painter's ray through (u, v) leaves an ellipsoid, faded smoothly to 0
+ * as the ray passes outside it (no cliff at the ellipsoid's silhouette, so a back sheet resting on
+ * it stays a continuous surface from every side).
+ */
+export function ellipsoidBehind(a: AtelierContext, u: number, v: number, c: [number, number, number], r: [number, number, number], from: number): number {
+  const e = a.eye;
+  const d = a.pixel(u, v, 1).sub(e);
+  const ox = (e.x - c[0]) / r[0];
+  const oy = (e.y - c[1]) / r[1];
+  const oz = (e.z - c[2]) / r[2];
+  const dx = d.x / r[0];
+  const dy = d.y / r[1];
+  const dz = d.z / r[2];
+  const A = dx * dx + dy * dy + dz * dz;
+  const B = 2 * (ox * dx + oy * dy + oz * dz);
+  const C = ox * ox + oy * oy + oz * oz - 1;
+  const D = B * B - 4 * A * C;
+  // depth of the ray's nearest pass to the centre, and how deep inside it passes (1 at the centre, < 0 outside)
+  const tc = -B / (2 * A);
+  const inner = D / (4 * A);
+  const exit = tc + Math.sqrt(Math.max(0, D)) / (2 * A);
+  const w = smooth(-0.35, 0.3, inner);
+  return w * Math.max(0, exit - from);
 }
 
 type P2 = [number, number];
@@ -332,8 +371,15 @@ export class Sculptor {
       pos[i * 3] = w.x;
       pos[i * 3 + 1] = w.y;
       pos[i * 3 + 2] = w.z;
-      const fu = frame(u);
-      const fv = frame(v);
+      let fu = frame(u);
+      let fv = frame(v);
+      const by = piece.beyond;
+      if (by && (u > 0.996 || u < 0.004)) {
+        // continue the painted stripe the form was cut through, from just inside the edge
+        const t = (u > 0.996 ? u - 0.996 : u - 0.004) / by[0];
+        fu = Math.min(0.996, Math.max(0.004, u - t * by[0]));
+        fv = frame(v - t * by[1]);
+      }
       uv[i * 2] = fu;
       uv[i * 2 + 1] = 1 - fv;
       col[i * 3] = col[i * 3 + 1] = col[i * 3 + 2] = 1;
@@ -356,10 +402,26 @@ export class Sculptor {
       const q = b - f > 0.004 ? bySymmetry(w, 180) : null;
       if (q) [bu, bv] = q;
       else if (b - f > 0.004) {
-        // the unseen side: the form's own clean paint, folded in image space so it stays steady along each ray
         const r = piece.backFill ?? piece.fill;
-        bu = fold(u, r[0], r[2]);
-        bv = fold(v, r[1], r[3]);
+        const wr = piece.wrap;
+        if (wr) {
+          // the unseen side: the form's own clean paint laid round its axis at true scale
+          const turns = Math.atan2(w.x - wr.x, w.z - wr.z) / (2 * Math.PI);
+          const sp = piece.span;
+          if (sp) {
+            const ta = tri(turns * wr.n);
+            const ts = tri(w.y / wr.h);
+            bu = sp.o[0] + ta * sp.a[0] + ts * sp.s[0];
+            bv = sp.o[1] + ta * sp.a[1] + ts * sp.s[1];
+          } else {
+            bu = fold(r[0] + turns * wr.n * (r[2] - r[0]), r[0], r[2]);
+            bv = fold(r[1] + (w.y / wr.h) * (r[3] - r[1]), r[1], r[3]);
+          }
+        } else {
+          // the unseen side: the form's own clean paint, folded in image space so it stays steady along each ray
+          bu = fold(u, r[0], r[2]);
+          bv = fold(v, r[1], r[3]);
+        }
       }
       uv[(n + i) * 2] = bu;
       uv[(n + i) * 2 + 1] = 1 - bv;

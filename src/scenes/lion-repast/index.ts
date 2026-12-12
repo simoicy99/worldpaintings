@@ -21,6 +21,7 @@ import {
   type Keep,
   type V3,
 } from './flora';
+import { leafMaterial, paintLeafRelief } from './leaf';
 import { buildLion, paintSeen } from './lion';
 import * as T from './traces';
 
@@ -114,10 +115,8 @@ function inside(poly: T.Outline, u: number, v: number): boolean {
 }
 
 function build(a: AtelierContext): void {
-  const paint = a.material('#ffffff');
-  paint.vertexColors = true;
-  paint.roughness = 1;
-  paint.side = THREE.DoubleSide;
+  // the modelled jungle: vertex colours, banana leaves with painted ribs and undersides (leaf.ts)
+  const paint = leafMaterial(a);
 
   const px = (u: number, v: number, depth: number): V3 => a.pixel(u, v, depth);
   const onGround = (x: number, z: number, lift = 0): V3 => V(x, a.ground(x, z) + lift, z);
@@ -411,6 +410,7 @@ function build(a: AtelierContext): void {
   T.leavesLeft.forEach((outline, i) => {
     const g = relief({ name: `left-leaf:${i + 1}`, outline, depth: D.leavesLeft[i], thickness: 0.1, color: i === 3 ? '#3d4728' : '#12332a', shape: 'rounded', base: false });
     leftTree.add(g);
+    paintLeafRelief(a, g, outline, D.leavesLeft[i], T.stemsLeft.map((t) => t[0]));
   });
   const yellowLeft = T.yellowLeft.map((outline, i) =>
     relief({ name: `yellow-left:${i + 1}`, outline, depth: D.yellowLeft[i], thickness: 0.4, color: '#946614', shape: 'rounded', base: false }),
@@ -490,6 +490,7 @@ function build(a: AtelierContext): void {
     const olive = i === 1 || i === 3;
     const g = relief({ name: `right-leaf:${i + 1}`, outline, depth: D.leavesRight[i], thickness: 0.1, color: olive ? '#474a2a' : '#12332a', shape: 'rounded', base: false });
     rightTree.add(g);
+    paintLeafRelief(a, g, outline, D.leavesRight[i], T.stemsRight.map((t) => t[0]));
   });
   const yellowRight = T.yellowRight.map((outline, i) =>
     relief({ name: `yellow-right:${i + 1}`, outline, depth: D.yellowRight[i], thickness: 0.4, color: '#946614', shape: 'rounded', base: false }),

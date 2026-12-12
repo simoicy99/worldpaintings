@@ -1,8 +1,12 @@
 import * as THREE from 'three';
 import { makeAtelier, type AtelierContext, type AtelierSpec } from '../../atelier';
 import { buildHorseBody, HORSE_DEPTH } from './horse';
-import { buildShore } from './shore';
+import { buildBeach, shoreZ, type Mirrored } from './shore';
+import { fbm, vnoise } from './sculpt';
 import * as T from './traces';
+import { buildSky } from './sky';
+import { repaint } from './repaint';
+import { buildAttendant, buildSeatedWoman, buildDogFigure, buildFisherman, buildMan, buildWoman } from './figures';
 
 /**
  * Eugène Boudin, On the Beach at Trouville (1863).
@@ -223,6 +227,82 @@ function wheel(a: AtelierContext, parent: THREE.Object3D, x: number, z: number, 
 }
 
 /**
+ * Weathered painted boarding, brushed once onto a canvas: blue-grey boards with
+ * seams, dragged lights, rain streaks and a salt-bleached, sand-stained foot.
+ */
+function boarding(a: AtelierContext, base: string, seed: number): THREE.MeshStandardMaterial {
+  const c = document.createElement('canvas');
+  c.width = c.height = 512;
+  const g = c.getContext('2d')!;
+  const rnd = seeded(seed);
+  g.fillStyle = base;
+  g.fillRect(0, 0, 512, 512);
+  const tones = ['#7b847e', '#4a514c', '#68736f', '#8d9186', '#596260', '#6f6d60'];
+  const dab = (x: number, y: number, w: number, h: number, color: string, alpha: number) => {
+    g.globalAlpha = alpha;
+    g.fillStyle = color;
+    g.beginPath();
+    g.ellipse(x, y, w, h, (rnd() - 0.5) * 0.12, 0, Math.PI * 2);
+    g.fill();
+  };
+  for (let i = 0; i < 700; i++) dab(rnd() * 512, rnd() * 512, 3 + rnd() * 9, 14 + rnd() * 60, tones[i % tones.length], 0.1 + rnd() * 0.22);
+  for (let x = 6; x < 512; x += 52 + rnd() * 16) {
+    g.globalAlpha = 0.5;
+    g.fillStyle = '#2f3531';
+    g.fillRect(x, 0, 2.5, 512);
+    g.globalAlpha = 0.3;
+    g.fillStyle = '#9aa096';
+    g.fillRect(x + 4, 0, 2, 512);
+  }
+  for (let i = 0; i < 260; i++) dab(rnd() * 512, 512 - rnd() * rnd() * 120, 4 + rnd() * 16, 2 + rnd() * 7, i % 3 ? '#77694d' : '#b5b3a0', 0.18);
+  for (let i = 0; i < 90; i++) dab(rnd() * 512, rnd() * 512, 1 + rnd() * 2, 2 + rnd() * 3, '#c3c3b2', 0.45);
+  g.globalAlpha = 1;
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 8;
+  const m = a.material('#ffffff');
+  m.map = tex;
+  m.roughness = 1;
+  m.addEventListener('dispose', () => tex.dispose());
+  return m;
+}
+
+/**
+ * Gives every face turned to the painter his own paint and every other face the
+ * boarding, so the machine is a painted thing from all round and no picture is
+ * stretched across a side he never saw.
+ */
+function dressCabin(g: THREE.Object3D, paint: THREE.Material, boards: THREE.Material, eye: THREE.Vector3): void {
+  g.updateWorldMatrix(true, true);
+  const p = new THREE.Vector3();
+  const n = new THREE.Vector3();
+  const nm = new THREE.Matrix3();
+  g.traverse((o) => {
+    const m = o as THREE.Mesh;
+    if (!m.isMesh || m.material !== paint) return;
+    const geo = m.geometry;
+    const pos = geo.getAttribute('position');
+    const nor = geo.getAttribute('normal');
+    if (!geo.getAttribute('uv')) {
+      const uv = new Float32Array(pos.count * 2);
+      for (let i = 0; i < pos.count; i++) uv.set([(pos.getX(i) + pos.getZ(i)) / 2.2, pos.getY(i) / 2.2], i * 2);
+      geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+    }
+    nm.getNormalMatrix(m.matrixWorld);
+    const groups = geo.groups.length ? geo.groups.map((q) => ({ ...q })) : Array.from({ length: pos.count / 3 }, (_, i) => ({ start: i * 3, count: 3 }));
+    geo.clearGroups();
+    for (const q of groups) {
+      const i = geo.index ? geo.index.getX(q.start) : q.start;
+      n.fromBufferAttribute(nor, i).applyMatrix3(nm).normalize();
+      p.fromBufferAttribute(pos, i).applyMatrix4(m.matrixWorld);
+      geo.addGroup(q.start, q.count, n.dot(p.subVectors(eye, p).normalize()) > 0.25 ? 0 : 1);
+    }
+    m.material = [paint, boards];
+    m.userData.paint = true;
+  });
+}
+
+/**
  * A hollow bathing machine in its own frame: x along the body from the shore
  * end (0) to the sea door (L), z from the near side (0) to the far side (-W).
  */
@@ -267,6 +347,11 @@ function buildCabin(a: AtelierContext, g: THREE.Group, wallMat: THREE.Material):
   paintedMesh(`${g.name}:shore gable`, triangle([0, yEave, 0], [0, yRidge, -W / 2], [0, yEave, -W]), wallMat, g);
   paintedMesh(`${g.name}:sea gable`, triangle([L, yEave, 0], [L, yEave, -W], [L, yRidge, -W / 2]), wallMat, g);
   a.limb('ridge cap', [-ov, yRidge + 0.015, -W / 2], [L + ov, yRidge + 0.015, -W / 2], 0.028, 0.028, '#3d423b', g);
+
+  // corner posts and rails nailed over the boarding, and the iron latch
+  for (const x of [0, L]) for (const z of [0, -W]) a.box('corner post', [x, yMid, z], [0.07, WALL + 0.02, 0.07], '#454d48', g);
+  for (const z of [0.008, -W - 0.008]) for (const y of [FLOOR + 0.05, yEave - 0.04]) a.box('wall rail', [L / 2, y, z], [L, 0.08, 0.025], '#4b534e', g);
+  a.box('latch', [L * 0.5, FLOOR + 0.92, -W - 0.025], [0.05, 0.2, 0.02], '#23211d', g);
 
   // floor, bench, peg rail and towel inside
   a.box('floor', [L / 2, FLOOR - 0.03, -W / 2], [L, 0.06, W], '#4b4237', g);
@@ -319,6 +404,7 @@ interface Look {
 
 /** A seated visitor on a ladder-back chair, facing local -Z. */
 function sitter(a: AtelierContext, name: string, x: number, z: number, yaw: number, k: Look): THREE.Group {
+  const rnd = seeded(Math.round(x * 131 + z * 977) >>> 0);
   const g = a.group(name);
   g.position.set(x, a.ground(x, z), z);
   g.rotation.y = yaw;
@@ -341,23 +427,15 @@ function sitter(a: AtelierContext, name: string, x: number, z: number, yaw: numb
     a.limb('top hat', [0, 1.26, 0.01], [0, 1.43, 0.01], 0.082, 0.088, k.hat, body);
     a.ellipsoid('hat brim', [0, 1.265, 0.01], [0.135, 0.014, 0.145], k.hat, body);
     a.ellipsoid('beard', [0, 1.1, -0.06], [0.06, 0.06, 0.05], '#3a2f26', body);
+    a.limb('neck', [0, 1.0, 0.02], [0, 1.1, 0.01], 0.045, 0.04, skin, body);
+    a.ellipsoid('head', [0, 1.165, 0], [0.082, 0.1, 0.09], skin, body);
+    for (const sx of [-1, 1]) {
+      a.limb('upper arm', [sx * 0.19, 0.96, 0.03], [sx * 0.21, 0.7, 0.0], 0.05, 0.042, k.top, body);
+      a.limb('forearm', [sx * 0.21, 0.7, 0.0], [sx * 0.09, 0.62, -0.22], 0.04, 0.032, k.top, body);
+      a.ellipsoid('hand', [sx * 0.08, 0.625, -0.24], [0.035, 0.025, 0.04], skin, body);
+    }
   } else {
-    a.limb('skirt', [0, 0.02, -0.2], [0, 0.56, -0.02], 0.5, 0.21, k.dress, body);
-    a.ellipsoid('lap', [0, 0.56, -0.12], [0.24, 0.09, 0.25], k.dress, body);
-    a.limb('bodice', [0, 0.54, 0.04], [0, 0.96, 0.02], 0.12, 0.15, k.top, body);
-    a.ellipsoid('shawl', [0, 0.95, 0.03], [0.21, 0.1, 0.14], k.shawl ?? k.top, body);
-    a.limb('shawl fall', [0, 0.95, 0.1], [0, 0.58, 0.17], 0.17, 0.2, k.shawl ?? k.top, body);
-    a.ellipsoid('hair', [0, 1.16, 0.05], [0.09, 0.09, 0.09], '#3a2c22', body);
-    a.ellipsoid('bonnet', [0, 1.215, 0.035], [0.115, 0.075, 0.14], k.hat, body);
-    a.ellipsoid('bonnet brim', [0, 1.21, -0.075], [0.14, 0.02, 0.09], k.hat, body);
-    a.limb('bonnet ribbon', [0, 1.16, 0.14], [0.03, 0.9, 0.19], 0.02, 0.01, k.dress, body);
-  }
-  a.limb('neck', [0, 1.0, 0.02], [0, 1.1, 0.01], 0.045, 0.04, skin, body);
-  a.ellipsoid('head', [0, 1.165, 0], [0.082, 0.1, 0.09], skin, body);
-  for (const sx of [-1, 1]) {
-    a.limb('upper arm', [sx * 0.19, 0.96, 0.03], [sx * 0.21, 0.7, 0.0], 0.05, 0.042, k.shawl ?? k.top, body);
-    a.limb('forearm', [sx * 0.21, 0.7, 0.0], [sx * 0.09, 0.62, -0.22], 0.04, 0.032, k.top, body);
-    a.ellipsoid('hand', [sx * 0.08, 0.625, -0.24], [0.035, 0.025, 0.04], skin, body);
+    buildSeatedWoman(a, body, k, rnd);
   }
   a.block(x, z, 0.32);
   return g;
@@ -373,6 +451,7 @@ function buildBathingMachine(a: AtelierContext): THREE.Group {
   const paint = paintOf(a, 'bathing-machine', T.CART, 20.6, '#4d5147');
   a.erase(T.CART_UNDER);
   buildCabin(a, g, paint);
+  dressCabin(g, paint, boarding(a, '#5f6863', 1824), a.eye);
   paintToward(g, a.eye);
   g.updateWorldMatrix(true, false);
   const ridge = g.localToWorld(new THREE.Vector3(0, CABIN.FLOOR + CABIN.WALL + CABIN.ROOF, -CABIN.W / 2));
@@ -385,90 +464,106 @@ function buildBathingMachine(a: AtelierContext): THREE.Group {
   return g;
 }
 
-function buildHorse(a: AtelierContext, cart: THREE.Group): void {
+function buildHorse(a: AtelierContext, cart: THREE.Group): { hooves: THREE.Vector3[] } {
   const HD = HORSE_DEPTH;
-  // the traced silhouette cleans the horse out of the background and lends its paint to the sculpted body
-  const paint = paintOf(a, 'horse', T.HORSE, HD, '#160f0b');
+  // the traced silhouettes clean horse and rider out of the background; their slabs stay hidden
+  paintOf(a, 'horse', T.HORSE, HD, '#160f0b');
+  paintOf(a, 'rider', T.RIDER, HD - 0.08, '#27323d');
   a.erase(T.HORSE_FORELEGS);
   a.erase(T.HORSE_HINDLEGS);
-  const built = buildHorseBody(a, paint);
+  const built = buildHorseBody(a);
   const horse = built.group;
-
-  // rider in blue, astride
-  const rider = a.relief({ name: 'rider', outline: T.RIDER, depth: HD - 0.08, thickness: 0.38, color: '#27323d', shape: 'rounded', base: false });
-  horse.add(rider);
-  for (const d of [HD - 0.3, HD + 0.3]) {
-    a.limb('rider:leg', arr(a.pixel(0.563, 0.695, d)), arr(a.pixel(0.5665, 0.752, d)), 0.062, 0.045, '#1f2428', rider);
-    a.ellipsoid('rider:boot', arr(a.pixel(0.5655, 0.757, d)), [0.09, 0.04, 0.045], '#15100d', rider);
-  }
-  for (const sgn of [1, -1]) {
-    a.limb('rider:rein', arr(a.pixel(0.548, 0.676, HD - sgn * 0.2)), arr(a.pixel(0.4895, 0.7165, HD - sgn * 0.075)), 0.008, 0.008, '#17120f', horse);
-  }
   // the measured point sits on the rider's back, mounted on the horse
   a.mark('horse', horse, a.pixel(0.566071, 0.654877, HD - 0.2));
 
-  // shafts: from the shore end of the cabin along both flanks to the collar, with tugs and traces
+  // the draught: shafts from the splinter bar on the machine's shore end, past both flanks to
+  // the collar; a tug over the saddle carries them and two traces take the pull
   cart.updateWorldMatrix(true, false);
-  [-0.28, -CABIN.W + 0.28].forEach((z, i) => {
-    const butt = cart.localToWorld(new THREE.Vector3(-0.05, CABIN.FLOOR - 0.06, z));
+  const yBar = CABIN.FLOOR - 0.08;
+  const butts = [-0.22, -CABIN.W + 0.22].map((z) => cart.localToWorld(new THREE.Vector3(-0.3, yBar, z)));
+  const sole = [-0.28, -CABIN.W + 0.28].map((z) => cart.localToWorld(new THREE.Vector3(-0.12, CABIN.FLOOR - 0.11, z)));
+  a.limb('splinter bar', arr(butts[0]), arr(butts[1]), 0.045, 0.045, '#2a1e17', horse);
+  for (const i of [0, 1]) {
+    a.limb('bar iron', arr(sole[i]), arr(butts[i]), 0.035, 0.035, '#1c1612', horse);
+    const sgn = i === 0 ? 1 : -1;
     const hip = built.hip[i];
     const tip = built.tip[i];
-    a.limb('shaft', arr(butt), arr(hip), 0.03, 0.026, '#2a1e17', horse);
-    a.limb('shaft', arr(hip), arr(tip), 0.026, 0.02, '#2a1e17', horse);
-    a.ellipsoid('shaft tip', arr(tip), [0.035, 0.03, 0.03], '#4a3a20', horse);
-    const sgn = i === 0 ? 1 : -1;
-    a.limb('tug strap', arr(tip), arr(a.pixel(0.531, 0.672, HD - sgn * 0.2)), 0.012, 0.012, '#120e0b', horse);
-    a.limb('back strap', [(hip.x + tip.x) / 2, hip.y, hip.z], arr(a.pixel(0.566, 0.676, HD - sgn * 0.24)), 0.012, 0.012, '#120e0b', horse);
-  });
+    a.limb('shaft', arr(butts[i]), arr(hip), 0.042, 0.036, '#33241a', horse);
+    a.limb('shaft', arr(hip), arr(tip), 0.036, 0.028, '#33241a', horse);
+    a.ellipsoid('shaft tip', arr(tip), [0.045, 0.038, 0.038], '#5d4a26', horse);
+    const saddle = a.pixel(0.556, 0.6625, HD - sgn * 0.17);
+    const at = hip.clone().lerp(tip, (0.598 - 0.556) / (0.598 - 0.527));
+    a.limb('tug strap', arr(at), arr(saddle), 0.022, 0.022, '#120e0b', horse);
+    a.ellipsoid('tug loop', arr(at), [0.05, 0.065, 0.065], '#120e0b', horse);
+    a.limb('collar strap', arr(tip), arr(built.collar[i]), 0.02, 0.02, '#120e0b', horse);
+    a.limb('trace', arr(built.collar[i]), arr(at.clone().setY(at.y - 0.09)), 0.014, 0.014, '#120e0b', horse);
+    a.limb('trace', arr(at.clone().setY(at.y - 0.09)), arr(butts[i]), 0.014, 0.014, '#120e0b', horse);
+  }
   for (const u of [0.5, 0.545, 0.59]) {
     const c = onSand(a, u, 0.8, HD);
     a.block(c.x, c.z, 0.5);
   }
+  return { hooves: built.hooves };
 }
 
 function buildCouple(a: AtelierContext): void {
-  const man = a.relief({ name: 'man in dark coat', outline: T.MAN, depth: 10.2, thickness: 0.42, color: '#211b18', shape: 'rounded' });
-  a.limb('man:cane', arr(a.pixel(0.3395, 0.752, 10.04)), arr(onSand(a, 0.3408, 0.9, 10.04)), 0.012, 0.01, '#6b5433', man);
-
-  const woman = a.relief({ name: 'woman in crinoline', outline: T.WOMAN, depth: 11.8, thickness: 1.0, color: '#484d49', shape: 'cloth' });
-  for (const dz of [0.1, 0.22]) {
-    a.limb('woman:bonnet ribbon', arr(a.pixel(0.2975, 0.614, 11.8 + dz)), arr(a.pixel(0.2745, 0.631, 11.9 + dz)), 0.022, 0.008, '#a23a2c', woman);
+  // erase the painted pair; the solids take their places
+  for (const ring of [T.MAN, T.WOMAN, T.PARASOL]) a.erase(ring);
+  buildMan(a);
+  buildWoman(a);
+  for (const [u, d] of [[0.262, 11.8], [0.325, 10.2]]) {
+    const c = onSand(a, u, 0.85, d);
+    a.block(c.x, c.z, d > 11 ? 0.55 : 0.25);
   }
-
-  const parasol = a.relief({ name: 'parasol', outline: T.PARASOL, depth: 11.9, thickness: 0.3, color: '#6f6a58', shape: 'rounded', base: false });
-  woman.add(parasol);
-  const hub = a.pixel(0.2915, 0.592, 12.04);
-  for (const [u, v] of [T.PARASOL[0], T.PARASOL[2], T.PARASOL[5], T.PARASOL[7], T.PARASOL[9], T.PARASOL[11], T.PARASOL[13]]) {
-    a.limb('parasol:rib', arr(hub), arr(a.pixel(u, v, 11.93)), 0.006, 0.005, '#34302a', parasol);
-  }
-  a.limb('parasol:shaft', arr(hub), arr(a.pixel(0.3035, 0.662, 11.7)), 0.009, 0.009, '#3a2c20', parasol);
-  a.limb('parasol:finial', arr(a.pixel(0.2735, 0.569, 11.9)), arr(a.pixel(0.2715, 0.562, 11.86)), 0.01, 0.004, '#34302a', parasol);
-  a.mark('umbrella', parasol, a.pixel(0.295238, 0.575563, 11.8));
 }
 
 function buildDog(a: AtelierContext): void {
-  const D = 11.2;
-  const dog = a.relief({ name: 'dog', outline: T.DOG, depth: D, thickness: 0.26, color: '#1f1a17', shape: 'rounded', base: false });
-  [T.DOG_LEG_1, T.DOG_LEG_2, T.DOG_LEG_3, T.DOG_LEG_4].forEach((ring, i) => {
-    a.erase(ring, 3);
-    const d = i % 2 ? D + 0.08 : D - 0.08;
-    const [u0, v0] = mid(ring, 0, 1);
-    const [u1] = mid(ring, 2, 3);
-    const paw = onSand(a, u1, 0.885, d, 0.02);
-    a.limb(`dog:leg ${i + 1}`, arr(a.pixel(u0, v0 - 0.006, d)), arr(paw), 0.025, 0.018, '#1a1512', dog);
-    a.ellipsoid(`dog:paw ${i + 1}`, [paw.x - 0.015, paw.y, paw.z], [0.035, 0.02, 0.028], '#15110f', dog);
-  });
-  a.mark('dog', dog, a.pixel(0.420238, 0.80493, D - 0.07));
-  const c = onSand(a, 0.435, 0.88, D);
+  for (const ring of [T.DOG, T.DOG_LEG_1, T.DOG_LEG_2, T.DOG_LEG_3, T.DOG_LEG_4]) a.erase(ring);
+  buildDogFigure(a);
+  const c = onSand(a, 0.435, 0.88, 11.2);
   a.block(c.x, c.z, 0.3);
 }
 
 function buildCrowd(a: AtelierContext): void {
-  a.relief({ name: 'seated visitors, front row', outline: T.CROWD_FRONT, depth: 13.9, thickness: 0.9, color: '#3a3327', shape: 'cloth' });
-  a.relief({ name: 'woman in white', outline: T.WHITE_DRESS, depth: 14.6, thickness: 0.7, color: '#8e896a', shape: 'cloth' });
-  a.relief({ name: 'seated visitors, back row', outline: T.CROWD_BACK, depth: 16.2, thickness: 1.0, color: '#2b2823', shape: 'cloth' });
-  const dome = a.relief({ name: 'grey parasol', outline: T.GREY_PARASOL, depth: 15.8, thickness: 0.7, color: '#6d7168', shape: 'rounded', base: false });
-  a.limb('grey parasol:shaft', arr(a.pixel(0.2135, 0.668, 15.85)), arr(a.pixel(0.2165, 0.79, 15.7)), 0.012, 0.012, '#3a2c20', dome);
+  // the painted company as people on chairs, their backs to the painter, facing the sea
+  for (const ring of [T.CROWD_FRONT, T.CROWD_BACK, T.WHITE_DRESS, T.GREY_PARASOL]) a.erase(ring);
+  const rnd = seeded(1864);
+  const C = (dress: string, top: string, hat: string, shawl?: string, man?: boolean): Look => ({ dress, top, hat, shawl, man });
+  const black = C('#1d1a18', '#1c1a19', '#121011', undefined, true);
+  const white = C('#bcb7a2', '#cbc6b0', '#b7953f', '#d8d2bc');
+  const ochre = C('#8a6c34', '#514936', '#c2a552', '#a9822f');
+  const red = C('#2a2623', '#5a2a20', '#c2ab6c', '#b32d18');
+  const blue = C('#213447', '#2c5670', '#b59446', '#3f7690');
+  const grey = C('#5e5e55', '#6d6c62', '#24201c', '#4a4a44');
+  /** [u, forward depth, look] */
+  const rows: Array<[number, number, Look]> = [
+    [0.016, 14.0, black], [0.048, 13.6, grey], [0.078, 14.1, ochre], [0.11, 13.7, ochre], [0.14, 14.2, black], [0.171, 14.6, white], [0.196, 13.9, grey],
+    [0.028, 15.2, grey], [0.058, 15.5, black], [0.092, 15.1, blue], [0.119, 15.4, red], [0.15, 15.6, blue], [0.182, 15.9, ochre], [0.207, 15.3, white],
+    [0.012, 16.5, black], [0.044, 16.8, red], [0.074, 16.4, white], [0.104, 16.9, black], [0.135, 16.6, grey], [0.166, 16.9, ochre], [0.197, 16.7, black],
+  ];
+  rows.forEach(([u, depth, look], i) => {
+    const p = a.pixel(u, 0.75, depth);
+    // a loose huddle, turned to one another, heads at different heights
+    const who = sitter(a, `seated visitor ${i + 1}`, p.x + (rnd() - 0.5) * 0.3, p.z + (rnd() - 0.5) * 0.45, (rnd() - 0.5) * 1.5, look);
+    who.scale.set(0.95 + rnd() * 0.14, 0.86 + rnd() * 0.24, 0.95 + rnd() * 0.14);
+    if (i % 8 === 4) {
+      // a few hold their own parasols against the glare
+      const hue = i === 4 ? '#8b8671' : i === 12 ? '#3f423c' : '#a79c7c';
+      a.ellipsoid('parasol canopy', [0.14, 1.47, 0.08], [0.36, 0.1, 0.36], hue, who).rotation.z = -0.24;
+      a.limb('parasol stick', [0.08, 0.66, -0.2], [0.16, 1.5, 0.09], 0.01, 0.01, '#3a2c20', who);
+    }
+  });
+  // the pale parasol at the edge of the company
+  const hub = a.pixel(0.2133, 0.664, 15.8);
+  const silk = a.material('#77796c');
+  silk.side = THREE.DoubleSide;
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(0.46, 14, 5, 0, Math.PI * 2, 0, Math.PI * 0.36), silk);
+  dome.name = 'grey parasol';
+  dome.position.set(hub.x, hub.y - 0.33, hub.z);
+  dome.rotation.z = -0.18;
+  dome.castShadow = true;
+  a.scene.add(dome);
+  a.limb('grey parasol:shaft', [hub.x, hub.y + 0.1, hub.z], arr(onSand(a, 0.2165, 0.79, 15.7)), 0.012, 0.012, '#3a2c20');
 
   // the rows continue behind the painted ones, so the group has a far side to walk round
   const looks: Look[] = [
@@ -528,8 +623,10 @@ function buildCrowd(a: AtelierContext): void {
 }
 
 function buildWaders(a: AtelierContext): void {
-  a.relief({ name: 'fisherman in red', outline: T.FISHERMAN, depth: 17.3, thickness: 0.36, color: '#7a4a33', shape: 'rounded' });
-  a.relief({ name: 'girl behind the cart', outline: T.GIRL, depth: 21.3, thickness: 0.3, color: '#3d5560', shape: 'rounded' });
+  a.erase(T.FISHERMAN);
+  a.erase(T.GIRL);
+  buildFisherman(a);
+  buildAttendant(a);
 }
 
 function buildForeground(a: AtelierContext): void {
@@ -582,7 +679,7 @@ function buildForeground(a: AtelierContext): void {
   const centre = rim3.reduce((s, p) => s.add(p), new THREE.Vector3()).multiplyScalar(1 / rim3.length);
   const n = rim3.length;
   const rings = [1, 0.62, 0.28];
-  const lifts = [0.006, 0.05, 0.075];
+  const lifts = [0.02, 0.07, 0.1];
   const pos: number[] = [];
   const rnd = seeded(63);
   rings.forEach((s, r) => {
@@ -592,7 +689,7 @@ function buildForeground(a: AtelierContext): void {
       pos.push(x, a.ground(x, z) + lifts[r] * (r ? 0.6 + 0.8 * rnd() : 1), z);
     }
   });
-  pos.push(centre.x, a.ground(centre.x, centre.z) + 0.07, centre.z);
+  pos.push(centre.x, a.ground(centre.x, centre.z) + 0.095, centre.z);
   const idx: number[] = [];
   for (let r = 0; r + 1 < rings.length; r++) {
     for (let i = 0; i < n; i++) {
@@ -615,6 +712,83 @@ function buildForeground(a: AtelierContext): void {
   geo.setAttribute('aPaint', new THREE.BufferAttribute(new Float32Array(pos.length / 3).fill(1), 1));
   const cloth = paintedMesh('red cloth', geo, paint, a.scene);
   cloth.userData.paint = false;
+}
+
+/**
+ * The small company in the water, painted flat on the sea by the painter:
+ * here bathers' heads and shoulders, the rowing boat and the marker pole stand
+ * in it at their own distance.
+ */
+function buildBathers(a: AtelierContext): THREE.Vector3[] {
+  const g = a.group('bathers and rowing boat');
+  const wet: THREE.Vector3[] = [];
+  /** u, waterline v, head top v, coat */
+  const figures: Array<[number, number, number, string]> = [
+    [0.353, 0.748, 0.733, '#2a2824'],
+    [0.368, 0.744, 0.718, '#5d4027'],
+    [0.381, 0.749, 0.73, '#2f251e'],
+    [0.391, 0.743, 0.718, '#4a3524'],
+    [0.403, 0.742, 0.723, '#2c3b40'],
+    [0.413, 0.755, 0.721, '#634529'],
+    [0.886, 0.756, 0.736, '#3b2c20'],
+    [0.899, 0.757, 0.733, '#433022'],
+    [0.921, 0.754, 0.737, '#37291f'],
+    [0.931, 0.752, 0.741, '#2d231c'],
+  ];
+  figures.forEach(([u, v, top, coat], i) => {
+    const foot = a.fromGround(u, v);
+    const depth = -foot.z;
+    const h = Math.max(0.3, a.pixel(u, top, depth).y - foot.y);
+    a.ellipsoid('bather:shoulders', [foot.x, foot.y + h * 0.22, foot.z], [h * 0.42, h * 0.42, h * 0.3], coat, g);
+    a.ellipsoid('bather:head', [foot.x - h * 0.08, foot.y + h * 0.78, foot.z], [h * 0.17, h * 0.2, h * 0.17], i % 3 ? '#8a654a' : '#6d513b', g);
+    a.ellipsoid('bather:cap', [foot.x - h * 0.08, foot.y + h * 0.93, foot.z], [h * 0.18, h * 0.1, h * 0.18], i % 4 === 1 ? '#3d5d66' : '#2a231c', g);
+    wet.push(foot);
+  });
+  // the boat: a black clinker hull, sheer rising at the ends, and one rower
+  const bow = a.fromGround(0.466, 0.744);
+  const depth = -bow.z;
+  const stern = a.pixel(0.418, 0.741, depth);
+  const mid = bow.clone().lerp(stern, 0.5);
+  const half = bow.distanceTo(stern) / 2;
+  const y = a.ground(mid.x, mid.z);
+  a.ellipsoid('rowboat:hull', [mid.x, y + 0.16, mid.z], [half, 0.22, 0.55], '#242019', g);
+  a.limb('rowboat:gunwale', [stern.x, y + 0.34, mid.z], [mid.x, y + 0.3, mid.z + 0.55], 0.04, 0.04, '#4b4232', g);
+  a.limb('rowboat:gunwale', [mid.x, y + 0.3, mid.z + 0.55], [bow.x, y + 0.34, mid.z], 0.04, 0.04, '#4b4232', g);
+  const seat = a.pixel(0.4425, 0.73, depth);
+  a.ellipsoid('rower:body', [seat.x, y + 0.56, mid.z], [0.26, 0.32, 0.22], '#6a3a24', g);
+  a.ellipsoid('rower:head', [seat.x, y + 0.99, mid.z], [0.13, 0.15, 0.13], '#7d5a42', g);
+  for (const sz of [-1, 1]) a.limb('rowboat:oar', [seat.x, y + 0.45, mid.z + sz * 0.4], [seat.x + 0.9, y + 0.02, mid.z + sz * 1.6], 0.025, 0.025, '#5a4a32', g);
+  wet.push(mid);
+
+  a.erase([[0.877, 0.465], [0.895, 0.465], [0.896, 0.745], [0.882, 0.745]]);
+  const pole = a.fromGround(0.889, 0.75);
+  const head = a.pixel(0.8835, 0.47, -pole.z);
+  a.limb('marker pole', arr(pole), arr(head), 0.085, 0.05, '#77705c', g);
+  a.ellipsoid('marker pole:rag', [head.x - 0.2, head.y - 0.05, head.z], [0.24, 0.12, 0.04], '#8a6a4c', g);
+  a.block(pole.x, pole.z, 0.15);
+  return wet;
+}
+
+/** The shells beside the red cloth, and a scatter left along the tide lanes. */
+function buildShells(a: AtelierContext): void {
+  const g = a.group('shells');
+  const rnd = seeded(65);
+  const put = (x: number, z: number, r: number, color: string) => {
+    const m = a.ellipsoid('shell', [x, a.ground(x, z) + r * 0.22, z], [r, r * 0.3, r * 0.75], color, g);
+    m.rotation.y = rnd() * 6.28;
+  };
+  for (const [u, v] of [[0.49, 0.928], [0.516, 0.937], [0.528, 0.93]]) {
+    const p = a.fromGround(u, v);
+    put(p.x, p.z, 0.075, '#a39c84');
+    put(p.x + 0.03, p.z - 0.02, 0.045, '#5d5444');
+  }
+  for (let i = 0; i < 260; i++) {
+    const x = -9 + 19 * rnd();
+    const lane = [-3.4, -6.3, -9.6][i % 3];
+    const z = shoreZ(x) - (lane + 0.25 + (vnoise(x * 0.55, (i % 3) * 7.3) - 0.5) * 1.5 + (rnd() - 0.5) * 0.45) / 0.9;
+    if (z > -0.5 || fbm(x * 0.3, (i % 3) * 11) < 0.42) continue;
+    put(x, z, 0.014 + 0.028 * rnd() * rnd(), ['#a59d86', '#7a6c55', '#4a4133', '#8d7a5e'][i % 4]);
+  }
 }
 
 /* ------------------------------------------------------------------ beyond the frame */
@@ -657,7 +831,7 @@ function buildStrandRight(a: AtelierContext): void {
   g.position.set(16.5, a.ground(16.5, -2.5), -2.5);
   g.rotation.y = -24 * DEG;
   g.scale.setScalar(0.92);
-  buildCabin(a, g, a.material('#5c6258'));
+  buildCabin(a, g, boarding(a, '#667069', 1898));
   for (const z of [-0.28, -CABIN.W + 0.28]) a.limb('resting shaft', [-0.05, CABIN.FLOOR - 0.06, z], [-2.3, 0.05, z * 0.8 - 0.1], 0.032, 0.024, '#2c2018', g);
   g.updateWorldMatrix(true, false);
   for (const x of [0.35, 1.1, 1.85]) {
@@ -828,7 +1002,7 @@ const spec: AtelierSpec = {
   build(a) {
     wheelRim = null;
     const cart = buildBathingMachine(a);
-    buildHorse(a, cart);
+    const { hooves } = buildHorse(a, cart);
     buildCouple(a);
     buildDog(a);
     buildCrowd(a);
@@ -837,10 +1011,42 @@ const spec: AtelierSpec = {
     buildStrandLeft(a);
     buildStrandRight(a);
     buildDune(a);
-    // trodden sand from the stool toward the couple; it stays below the opening frame
+    const bathers = buildBathers(a);
+    buildShells(a);
+    // the company the painter saw takes his own paint again
+    const company = /^(man in dark coat|woman in crinoline|parasol|dog|fisherman in red|girl behind the cart|horse|seated visitor \d+)$/;
+    repaint(
+      a,
+      a.scene.children.filter((o) => company.test(o.name)),
+      FOV,
+      PITCH,
+    );
     bake(a.scene);
-    buildShore(a, 95, HORIZON);
-    a.path('trodden sand', [[0.2, -0.7], [1.0, -3.4], [1.5, -6.4]], 0.55, '#66563f');
+    const tanV = Math.tan((FOV * DEG) / 2);
+    const upright: T.Ring[] = [T.MAN, T.WOMAN, T.PARASOL, T.HORSE, T.RIDER, T.CART, T.GIRL, T.FISHERMAN, T.MAST, T.FLAG, T.TENT_ROOF, T.GREY_PARASOL, T.CROWD_BACK, [[0.877, 0.465], [0.895, 0.465], [0.896, 0.7], [0.882, 0.7]]];
+    buildSky(a, upright, [tanV * a.size.aspect, tanV], PITCH * DEG);
+
+    // what the wet sand mirrors, and who has pressed into it
+    const at = (u: number, v: number, depth: number) => a.pixel(u, v, depth);
+    const D = HORSE_DEPTH;
+    const fisher = onSand(a, 0.7895, 0.82, 17.3);
+    const girl = onSand(a, 0.745, 0.76, 21.3);
+    const mirrored: Mirrored[] = [
+      { centre: at(0.565, 0.71, D), radii: [0.85, 0.42, 0.34], color: '#2a1a10' },
+      { centre: at(0.508, 0.688, D), radii: [0.35, 0.55, 0.24], color: '#2a1a10' },
+      { centre: at(0.563, 0.64, D), radii: [0.28, 0.5, 0.28], color: '#232c33' },
+      ...hooves.map((h) => ({ centre: h.clone().setY(h.y + 0.45), radii: [0.1, 0.55, 0.1] as [number, number, number], color: '#1c130d' })),
+      { centre: at(0.79, 0.715, 17.3), radii: [0.3, 0.55, 0.25], color: '#4d2e1e' },
+      { centre: fisher.clone().setY(fisher.y + 0.45), radii: [0.2, 0.55, 0.2], color: '#201a16' },
+      { centre: girl.clone().setY(girl.y + 0.7), radii: [0.32, 0.75, 0.3], color: '#2b3d45' },
+      ...bathers.slice(-1).map((b) => ({ centre: b.clone().setY(b.y + 0.3), radii: [1.1, 0.3, 0.5] as [number, number, number], color: '#231f19' })),
+    ];
+    buildBeach(a, 95, {
+      cart,
+      cabin: CABIN,
+      mirrored,
+      contacts: [...hooves, fisher.clone(), fisher.clone().add(new THREE.Vector3(0.35, 0, 0.05)), girl],
+    });
   },
 };
 

@@ -5,6 +5,7 @@ import { buildBridge, buildCattle, buildFigures, buildFrontFence, buildGarden, b
 import { EYE, FOV, HORIZON, PITCH, height, shaping } from './terrain';
 import { buildSky } from './sky';
 import { makeTools } from './tools';
+import { paintLawn } from './lawn';
 import { buildLeaningElm, buildLeftWood, buildOak, buildRightElm, buildSmallTree, buildWillow } from './trees';
 
 /**
@@ -60,7 +61,9 @@ const atelier = makeAtelier(spec);
 export const createWorld: WorldFactory = async (scene) => {
   shaping.on = true;
   try {
-    return await atelier(scene);
+    const world = await atelier(scene);
+    paintLawn(scene);
+    return world;
   } finally {
     shaping.on = false;
   }

@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import type { AtelierContext } from '../../atelier';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
 /**
  * Sculpted zebu cattle and Braj villagers for the sides and the reverse, in the
@@ -149,6 +150,31 @@ export function zebu(a: AtelierContext, name: string, o: ZebuOptions, parent?: T
   const tailEnd: V3 = lie ? [-1.05, 0.12, 0.22] : [-0.82, 0.38, 0.03];
   f.l('tail', [-0.78, by + 0.18, 0], tailEnd, 0.035, 0.02, coat);
   f.e('switch', tailEnd, [0.05, 0.1, 0.05], dark);
+  // the face as the folio draws it: a dark almond eye in a pale rim, nostrils, the mouth's line
+  for (const sz of [1, -1]) {
+    a.ellipsoid(`eye-rim-${sz}`, [0.13, 0.045, sz * 0.092], [0.034, 0.024, 0.02], '#eee6d6', head).rotation.set(0, 0, -0.25);
+    a.ellipsoid(`eye-${sz}`, [0.142, 0.045, sz * 0.102], [0.022, 0.016, 0.014], '#1a1410', head).rotation.set(0, 0, -0.25);
+    a.ellipsoid(`ear-in-${sz}`, [0.0, 0.025, sz * 0.19], [0.075, 0.02, 0.03], '#c98d78', head).rotation.set(sz * 0.4, 0, 0);
+    a.ellipsoid(`nostril-${sz}`, [0.392, 0.0, sz * 0.035], [0.014, 0.02, 0.016], '#1a1410', head);
+  }
+  a.limb('mouth', [0.33, -0.065, 0.07], [0.33, -0.065, -0.07], 0.008, 0.008, '#2a1f18', head);
+  // painted horn bands and the poll between the horns
+  for (const sz of [1, -1]) a.limb(`horn-band-${sz}`, [-0.07, 0.2, sz * 0.12], [-0.085, 0.235, sz * 0.14], 0.03, 0.028, '#b0412e', head);
+  // the dark line of the spine and a paler belly, so the coat is painted round the whole body
+  f.l('spine', [-0.72, by + 0.33, 0], [0.32, by + 0.36, 0], 0.035, 0.05, shade);
+  f.e('belly', [-0.02, by - 0.24, 0], [0.55, 0.12, 0.24], new THREE.Color(coat).lerp(new THREE.Color('#f3eee2'), 0.35).getStyle());
+  if (!lie) {
+    // a collar of red cord with a brass bell at the dewlap
+    f.l('collar', [0.78, by + 0.33, 0.16], [0.84, by - 0.08, 0.12], 0.025, 0.025, '#a8322a');
+    f.l('collar-r', [0.78, by + 0.33, -0.16], [0.84, by - 0.08, -0.12], 0.025, 0.025, '#a8322a');
+    f.e('bell', [0.86, by - 0.17, 0], [0.055, 0.07, 0.055], '#c8a040');
+    // knees forward, hocks back, fetlocks above the hooves
+    for (const [x, z, fore] of [[0.48, 0.15, true], [0.48, -0.15, true], [-0.52, 0.15, false], [-0.52, -0.15, false]] as Array<[number, number, boolean]>) {
+      f.e(`joint-${x}-${z}`, [x + (fore ? 0.02 : -0.06), 0.46, z], [0.07, 0.075, 0.065], coat);
+      f.e(`fetlock-${x}-${z}`, [x + (fore ? 0.025 : 0.035), 0.13, z], [0.05, 0.05, 0.048], coat);
+    }
+  }
+  inkOutline(f.g);
   // walking clearance
   const c = Math.cos(o.yaw);
   const s = Math.sin(o.yaw);
@@ -400,6 +426,65 @@ export function villager(a: AtelierContext, name: string, o: PersonOptions, pare
     f.e(`hand-${s}`, ha, [0.045, 0.03, 0.028], skin);
   }
   if (o.staff) f.l('staff', [0.25, 0.0, -0.3], [0.2, 1.95, -0.28], 0.022, 0.018, '#6a4a2e');
+  inkOutline(f.g);
   a.block(o.at[0], o.at[1], 0.32 * (o.scale ?? 1));
   return f.g;
+}
+
+/**
+ * The folio's dark contour round a whole figure: every part merged into one hull, pushed out
+ * along its view-space normals by a fixed hair of ink and drawn back-faced, so each silhouette
+ * and overlapping limb carries a thin brown-black line from any side (one draw per figure).
+ */
+const INK = new THREE.ShaderMaterial({
+  name: 'govardhan-ink-hull',
+  uniforms: { color: { value: new THREE.Color('#24170f') }, w: { value: 0.0075 } },
+  side: THREE.BackSide,
+  vertexShader: /* glsl */ `
+    uniform float w;
+    void main() {
+      vec4 mv = modelViewMatrix * vec4(position, 1.0);
+      vec3 n = normalize(normalMatrix * normal);
+      // a constant hair near to, never thinner than about a pixel and a half far off
+      float px = 1.5 * (-mv.z) * 2.0 / (projectionMatrix[1][1] * 600.0);
+      mv.xyz += n * max(w, min(px, 0.03));
+      gl_Position = projectionMatrix * mv;
+    }`,
+  fragmentShader: /* glsl */ `
+    uniform vec3 color;
+    void main() {
+      gl_FragColor = vec4(color, 1.0);
+      #include <colorspace_fragment>
+    }`,
+});
+
+const LOW_SPHERE = new THREE.SphereGeometry(1, 12, 8);
+
+export function inkOutline(g: THREE.Group): void {
+  g.updateMatrixWorld(true);
+  const inv = new THREE.Matrix4().copy(g.matrixWorld).invert();
+  const parts: THREE.BufferGeometry[] = [];
+  g.traverse((o) => {
+    const m = o as THREE.Mesh;
+    if (!m.isMesh || m.name.endsWith(':contact') || m.material === SHADOW) return;
+    // the kit's fine unit sphere gives way to a coarse one: a contour needs no more
+    const src = (m.geometry as THREE.SphereGeometry).parameters?.widthSegments >= 20 ? LOW_SPHERE : m.geometry;
+    if (!src.getAttribute('normal')) return;
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', src.getAttribute('position').clone());
+    geo.setAttribute('normal', src.getAttribute('normal').clone());
+    if (src.index) geo.setIndex(src.index.clone());
+    else geo.setIndex([...Array(src.getAttribute('position').count).keys()]);
+    geo.applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv, m.matrixWorld));
+    parts.push(geo);
+  });
+  if (!parts.length) return;
+  const merged = mergeGeometries(parts, false);
+  for (const p of parts) p.dispose();
+  if (!merged) return;
+  const hull = new THREE.Mesh(merged, INK);
+  hull.name = `${g.name}:ink`;
+  hull.castShadow = false;
+  hull.receiveShadow = false;
+  g.add(hull);
 }

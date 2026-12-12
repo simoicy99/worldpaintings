@@ -46,13 +46,21 @@ export interface BladeOptions {
   bands?: THREE.Color;
   /** midrib colour */
   rib?: THREE.Color;
+  /**
+   * painted leaf: the blade carries its own leaf coordinates (along, across, 1) so the leaf
+   * material can lay the midrib and parallel vein strokes and paint the underside (see leafMaterial)
+   */
+  painted?: boolean;
 }
 
 const TMP = new THREE.Color();
+const NO_LEAF = [0, 0, 0] as const;
 
 export class Sculpt {
   readonly pos: number[] = [];
   readonly col: number[] = [];
+  /** per vertex: along the leaf (0 at the stalk, 1 at the tip), across (-1..1, 0 on the midrib), painted-leaf flag */
+  readonly leaf: number[] = [];
 
   get count(): number {
     return this.pos.length / 3;
@@ -61,26 +69,28 @@ export class Sculpt {
   rollback(count: number): void {
     this.pos.length = count * 3;
     this.col.length = count * 3;
+    this.leaf.length = count * 3;
   }
 
   vertex(i: number, out: V3): V3 {
     return out.set(this.pos[i * 3], this.pos[i * 3 + 1], this.pos[i * 3 + 2]);
   }
 
-  private push(p: V3, c: THREE.Color): void {
+  private push(p: V3, c: THREE.Color, l: readonly number[] = NO_LEAF): void {
     this.pos.push(p.x, p.y, p.z);
     this.col.push(c.r, c.g, c.b);
+    this.leaf.push(l[0], l[1], l[2]);
   }
 
-  tri(a: V3, b: V3, c: V3, ca: THREE.Color, cb = ca, cc = ca): void {
-    this.push(a, ca);
-    this.push(b, cb);
-    this.push(c, cc);
+  tri(a: V3, b: V3, c: V3, ca: THREE.Color, cb = ca, cc = ca, la?: readonly number[], lb?: readonly number[], lc?: readonly number[]): void {
+    this.push(a, ca, la);
+    this.push(b, cb, lb);
+    this.push(c, cc, lc);
   }
 
-  quad(a: V3, b: V3, c: V3, d: V3, ca: THREE.Color, cb = ca, cc = cb, cd = ca): void {
-    this.tri(a, b, c, ca, cb, cc);
-    this.tri(a, c, d, ca, cc, cd);
+  quad(a: V3, b: V3, c: V3, d: V3, ca: THREE.Color, cb = ca, cc = cb, cd = ca, l?: [readonly number[], readonly number[], readonly number[], readonly number[]]): void {
+    this.tri(a, b, c, ca, cb, cc, l?.[0], l?.[1], l?.[2]);
+    this.tri(a, c, d, ca, cc, cd, l?.[0], l?.[2], l?.[3]);
   }
 
   /** Round tapering limb through the points. */
@@ -129,6 +139,7 @@ export class Sculpt {
     const fold = o.fold ?? 0.18;
     const rows: [V3, V3, V3][] = [];
     const cols: [THREE.Color, THREE.Color][] = [];
+    const tees: number[] = [];
     let side = o.side ? o.side.clone().normalize() : null;
     for (let i = 0; i < n; i++) {
       const t = i / (n - 1);
@@ -153,14 +164,17 @@ export class Sculpt {
       if (o.bands && Math.floor(t * 9 + 0.5) % 2 === 1) edge.lerp(o.bands, 0.8);
       const mid = o.rib ? edge.clone().lerp(o.rib, 0.6) : edge.clone().multiplyScalar(0.82);
       cols.push([edge, mid]);
+      tees.push(t);
     }
+    const lf = o.painted ? 1 : 0;
+    const L = (i: number, across: number): readonly number[] => (lf ? [tees[i], across, lf] : NO_LEAF);
     for (let i = 0; i + 1 < n; i++) {
       const a = rows[i];
       const b = rows[i + 1];
       const ca = cols[i];
       const cb = cols[i + 1];
-      this.quad(a[0], a[1], b[1], b[0], ca[0], ca[1], cb[1], cb[0]);
-      this.quad(a[1], a[2], b[2], b[1], ca[1], ca[0], cb[0], cb[1]);
+      this.quad(a[0], a[1], b[1], b[0], ca[0], ca[1], cb[1], cb[0], [L(i, -1), L(i, 0), L(i + 1, 0), L(i + 1, -1)]);
+      this.quad(a[1], a[2], b[2], b[1], ca[1], ca[0], cb[0], cb[1], [L(i, 0), L(i, 1), L(i + 1, 1), L(i + 1, 0)]);
     }
   }
 
@@ -182,6 +196,7 @@ export class Sculpt {
       if (top) TMP.lerp(top, Math.max(0, Math.min(1, y * 0.5 + 0.5)));
       this.pos.push(p.x, p.y, p.z);
       this.col.push(TMP.r, TMP.g, TMP.b);
+      this.leaf.push(0, 0, 0);
     }
   }
 
@@ -189,6 +204,7 @@ export class Sculpt {
     let g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(this.pos, 3));
     g.setAttribute('color', new THREE.Float32BufferAttribute(this.col, 3));
+    g.setAttribute('aLeaf', new THREE.Float32BufferAttribute(this.leaf, 3));
     g = mergeVertices(g, 1e-4);
     g.computeVertexNormals();
     g.computeBoundingSphere();
@@ -305,7 +321,8 @@ export function bananaLeaf(s: Sculpt, from: V3, az: number, length: number, widt
   const pts = arcPoints(from, az, elev, length, droop, 8);
   const c0 = (olive ? PAL.olive : PAL.leafDark).clone().lerp(PAL.leaf, tint);
   const c1 = (olive ? PAL.olive : PAL.leaf).clone().lerp(PAL.leafLit, tint);
-  s.blade(pts, width, { profile: 'leaf', c0, c1, rib: PAL.leafLit, fold: 0.12 });
+  // a low-relief blade: folded on the midrib, its painted ribs and underside laid by the leaf material
+  s.blade(pts, width, { profile: 'leaf', c0, c1, rib: PAL.leafLit, fold: 0.2, painted: true });
 }
 
 /** Hanging bell flower: calyx at `top`, a skirt of drooping petals below, three flared sepals. */

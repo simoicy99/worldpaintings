@@ -384,37 +384,94 @@ export function buildFabric(a: AtelierContext, pt: Painter3): Fabric {
 /* ------------------------------------------------------------------ paving */
 
 /**
- * Flagstones over the whole hall floor, in staggered courses down the aisle. Inside the
- * painter's frame they fade out, leaving his painted floor (and its contact shadows) exact.
+ * Flagstones over the whole hall floor, in staggered courses down the aisle: each a slab with
+ * a worn, bevelled arris standing a few millimetres proud of dark grout. Inside the painter's
+ * frame they carry his painted floor from his eye; wherever that projection would be stretched
+ * for the walker (close to the feet, far from the painter) the lit stone itself shows, with the
+ * painted hue and the birds' contact shade (Painter3 'floor').
  */
-export function buildPaving(a: AtelierContext, pt: Painter3): void {
+export function buildPaving(a: AtelierContext, pt: Painter3): THREE.Mesh {
   const b = new Builder();
   const r = rand(808);
   const x0 = XS[0] + 0.5;
   const x1 = XS[XS.length - 1] - 0.5;
   const d1 = END_D;
+  const TOP = 0.011;
+  const ARRIS = 0.004;
+  const BEV = 0.014;
   let gd = DS[0] + 0.5;
   while (gd < d1) {
     const depth = 0.55 + r() * 0.35;
     let gx = x0 - r() * 0.6;
     while (gx < x1) {
       const w = 0.6 + r() * 0.55;
-      const a0 = Math.max(x0, gx) + 0.007;
-      const a1 = Math.min(x1, gx + w) - 0.007;
-      if (a1 - a0 > 0.05) {
-        const c = vary('#b39262', r(), 0.11);
-        if (r() < 0.12) c.multiplyScalar(0.86);
-        const p = (u: number, v: number) => wv(u, v, 0.006);
-        b.color(c).quad(p(a0, gd + 0.007), p(a1, gd + 0.007), p(a1, gd + depth - 0.007), p(a0, gd + depth - 0.007));
+      const a0 = Math.max(x0, gx) + 0.006;
+      const a1 = Math.min(x1, gx + w) - 0.006;
+      const b0 = gd + 0.006;
+      const b1 = gd + depth - 0.006;
+      if (a1 - a0 > 0.08) {
+        const base = vary('#b39262', r(), 0.11);
+        if (r() < 0.12) base.multiplyScalar(0.86);
+        const top = TOP + (r() - 0.5) * 0.003;
+        // a slight settle: each slab tilts a little
+        const tx = (r() - 0.5) * 0.004;
+        const tz = (r() - 0.5) * 0.004;
+        const hAt = (u: number, v: number) => top + tx * ((u - a0) / (a1 - a0) - 0.5) + tz * ((v - b0) / (b1 - b0) - 0.5);
+        const ia0 = a0 + BEV;
+        const ia1 = a1 - BEV;
+        const ib0 = b0 + BEV;
+        const ib1 = b1 - BEV;
+        // top face, 3 x 3, with worn patches in the colour
+        const N = 3;
+        const pts: THREE.Vector3[][] = [];
+        const cols: THREE.Color[][] = [];
+        for (let i = 0; i <= N; i++) {
+          pts.push([]);
+          cols.push([]);
+          for (let j = 0; j <= N; j++) {
+            const u = ia0 + ((ia1 - ia0) * i) / N;
+            const v = ib0 + ((ib1 - ib0) * j) / N;
+            pts[i].push(wv(u, v, hAt(u, v)));
+            cols[i].push(base.clone().multiplyScalar(0.92 + r() * 0.16));
+          }
+        }
+        for (let i = 0; i < N; i++) {
+          for (let j = 0; j < N; j++) {
+            const c = cols[i][j].clone().add(cols[i + 1][j]).add(cols[i][j + 1]).add(cols[i + 1][j + 1]).multiplyScalar(0.25);
+            b.color(c).quad(pts[i][j], pts[i + 1][j], pts[i + 1][j + 1], pts[i][j + 1]);
+          }
+        }
+        // bevelled arrises down to the joint, a shade darker with grime
+        const edge = base.clone().multiplyScalar(0.8);
+        const o = (u: number, v: number) => wv(u, v, ARRIS);
+        const t = (u: number, v: number) => wv(u, v, hAt(u, v));
+        b.color(edge)
+          .quad(o(a0, b0), o(a1, b0), t(ia1, ib0), t(ia0, ib0))
+          .quad(o(a1, b0), o(a1, b1), t(ia1, ib1), t(ia1, ib0))
+          .quad(o(a1, b1), o(a0, b1), t(ia0, ib1), t(ia1, ib1))
+          .quad(o(a0, b1), o(a0, b0), t(ia0, ib0), t(ia0, ib1));
       }
       gx += w;
     }
     gd += depth;
   }
+  // grout bed under the joints
+  const grout = vary('#5d4829', 0.5, 0);
+  for (let gx = x0; gx < x1; gx += 4) {
+    for (let g = DS[0] + 0.5; g < d1; g += 4) {
+      const u1 = Math.min(x1, gx + 4);
+      const v1 = Math.min(d1, g + 4);
+      b.color(grout).quad(wv(gx, g, 0.002), wv(u1, g, 0.002), wv(u1, v1, 0.002), wv(gx, v1, 0.002));
+    }
+  }
   // flip any face that came out pointing down
   for (let i = 0; i < b.nrm.length; i += 9) {
     if (b.nrm[i + 1] < 0) {
-      for (let k = 0; k < 3; k++) b.nrm[i + k * 3 + 1] = -b.nrm[i + k * 3 + 1];
+      for (let k = 0; k < 3; k++) {
+        b.nrm[i + k * 3] = -b.nrm[i + k * 3];
+        b.nrm[i + k * 3 + 1] = -b.nrm[i + k * 3 + 1];
+        b.nrm[i + k * 3 + 2] = -b.nrm[i + k * 3 + 2];
+      }
       // swap the 2nd and 3rd vertices to rewind
       for (const arr of [b.pos, b.col]) {
         for (let k = 0; k < 3; k++) {
@@ -425,9 +482,9 @@ export function buildPaving(a: AtelierContext, pt: Painter3): void {
       }
     }
   }
-  const m = pt.mesh('mosque:paving', b.build(), pt.mat('#b39262', 'outside', { vc: true, glow: 0.12 }), a.scene, false);
+  const m = pt.mesh('mosque:paving', b.build(), pt.mat('#b39262', 'floor', { vc: true, glow: 0.1 }), a.scene, false);
   m.castShadow = false;
-  m.renderOrder = 3;
+  return m;
 }
 
 /* ------------------------------------------------------------------ outer walls, mihrab, door, court */

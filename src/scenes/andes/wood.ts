@@ -10,6 +10,19 @@ import { mergeGeometries, mergeVertices } from 'three/examples/jsm/utils/BufferG
 
 export type P3 = [number, number, number];
 
+/** Pigment ramp for a leafage cluster, and how far it is veiled toward the haze (0 near .. ~0.6 far). */
+export interface Leafage {
+  light: THREE.Color;
+  mid: THREE.Color;
+  shade: THREE.Color;
+  /** golden impasto touches on the lit side */
+  accent: THREE.Color;
+  /** cool sky reflected in the shade */
+  cool: THREE.Color;
+  haze: THREE.Color;
+  mist: number;
+}
+
 export const V = (x: number, y: number, z: number): THREE.Vector3 => new THREE.Vector3(x, y, z);
 export const C = (hex: string): THREE.Color => new THREE.Color(hex);
 
@@ -294,6 +307,129 @@ export class Sculpt {
     g.dispose();
   }
 
+  /**
+   * Broken leafage cluster: many small painted leaf dabs (ragged cards) laid in a few flat, tilted
+   * sprays with lobed edges inside `radii` around `centre`, with sky between the layers and the
+   * sprays, so the silhouette breaks up and never closes into a ball. Each dab carries one stroke of colour chosen from the pigment ramp by its
+   * light (the key `sun`, the sky above), with occasional golden impasto touches on the lit side
+   * and cool reflected-sky touches in the shade, then veiled toward `pal.haze` by `pal.mist`
+   * (aerial perspective). Normals face out of the cluster so a crown is lit as one soft mass, not
+   * card by card. Cards carry their own normals and both windings: keep them in a Sculpt of their
+   * own, built with a single-sided material.
+   */
+  foliage(centre: THREE.Vector3, radii: P3, pal: Leafage, seed: number, sun: THREE.Vector3, density = 1): void {
+    const rnd = seeded(seed);
+    const mean = (radii[0] + radii[1] + radii[2]) / 3;
+    const dab = Math.min(1.25, Math.max(0.22, mean * 0.28));
+    const area = 4 * Math.PI * mean * mean;
+    const N = Math.min(210, Math.max(24, Math.round((density * area * 1.3) / (dab * dab))));
+    const pos: number[] = [];
+    const col: number[] = [];
+    const nor: number[] = [];
+    const idx: number[] = [];
+    const dir = new THREE.Vector3();
+    const n = new THREE.Vector3();
+    const cn = new THREE.Vector3();
+    const t1 = new THREE.Vector3();
+    const t2 = new THREE.Vector3();
+    const vn = new THREE.Vector3();
+    const p = new THREE.Vector3();
+    const q = new THREE.Vector3();
+    const c = new THREE.Color();
+    const tmp = new THREE.Color();
+    // the cluster is a few flat, tilted sprays (as a bough lays out its leaves to the light), each
+    // with a lobed, uneven edge, stacked loosely inside the radii with sky between the layers
+    const sprays: Array<{ c: THREE.Vector3; r: number; tilt: THREE.Vector3; w: number }> = [];
+    const nS = 4 + Math.floor(rnd() * 3);
+    let wsum = 0;
+    for (let k = 0; k < nS; k++) {
+      const zz = rnd() * 2 - 1;
+      const ph = rnd() * Math.PI * 2;
+      const rr = Math.sqrt(1 - zz * zz) * (0.25 + 0.5 * Math.sqrt(rnd()));
+      const off = V(rr * Math.cos(ph) * radii[0], (zz * 0.55 + 0.1) * radii[1], rr * Math.sin(ph) * radii[2]);
+      const w = 0.55 + 0.6 * rnd();
+      sprays.push({ c: off, r: w, tilt: V((rnd() - 0.5) * 0.7, 1, (rnd() - 0.5) * 0.7).normalize(), w: w * w });
+      wsum += w * w;
+    }
+    const so = seed * 0.37;
+    const e1 = new THREE.Vector3();
+    const e2 = new THREE.Vector3();
+    for (let i = 0; i < N; i++) {
+      // choose a spray by area
+      let pick = rnd() * wsum;
+      let sp = sprays[0];
+      for (const x of sprays) {
+        pick -= x.w;
+        sp = x;
+        if (pick <= 0) break;
+      }
+      // a point on the spray's disc (denser toward its middle), its edge lobed by noise
+      const ang = rnd() * Math.PI * 2;
+      const rad = Math.sqrt(rnd());
+      const edge = 0.7 + 0.45 * noise3(Math.cos(ang) * 1.6 + so + sp.c.x, Math.sin(ang) * 1.6 + sp.c.z, so);
+      if (rad > edge) continue;
+      e1.set(1, 0, 0).addScaledVector(sp.tilt, -sp.tilt.x).normalize();
+      e2.crossVectors(sp.tilt, e1);
+      const R = sp.r * 0.62;
+      dir.copy(sp.c)
+        .addScaledVector(e1, Math.cos(ang) * rad * R * radii[0])
+        .addScaledVector(e2, Math.sin(ang) * rad * R * radii[2])
+        .addScaledVector(sp.tilt, ((rnd() - 0.5) * 0.35 - 0.25 * rad * rad) * radii[1]);
+      p.copy(centre).add(dir);
+      // place in the cluster as a whole, for light and the lobes' relief
+      n.set(dir.x / radii[0], dir.y / radii[1], dir.z / radii[2]);
+      const lobe = Math.min(1, n.length());
+      if (n.lengthSq() < 1e-6) n.set(0, 1, 0);
+      n.normalize();
+      // the dab lies roughly in its spray, tipped and drooping by hand
+      cn.copy(sp.tilt).add(V((rnd() - 0.5) * 0.9, 0, (rnd() - 0.5) * 0.9)).addScaledVector(n, 0.35).normalize();
+      t1.set(rnd() - 0.5, (rnd() - 0.5) * 0.4 - 0.3, rnd() - 0.5).cross(cn);
+      if (t1.lengthSq() < 1e-6) t1.set(1, 0, 0).cross(cn);
+      t1.normalize();
+      t2.crossVectors(cn, t1);
+      const s = dab * (0.65 + 0.7 * rnd());
+      // light: key, sky above, the lobe's own relief and a little hand variation
+      let L = 0.4 + 0.3 * n.dot(sun) + 0.25 * n.y + (lobe - 0.5) * 0.45 + 0.18 * (1 - rad) * sp.tilt.y + (rnd() - 0.5) * 0.34;
+      L = Math.min(1, Math.max(0, L));
+      if (L < 0.5) c.copy(pal.shade).lerp(pal.mid, L * 2);
+      else c.copy(pal.mid).lerp(pal.light, (L - 0.5) * 2);
+      const r = rnd();
+      if (L > 0.58 && r < 0.09) c.lerp(pal.accent, 0.6);
+      else if (L < 0.42 && r < 0.12) c.lerp(pal.cool, 0.45);
+      c.lerp(pal.haze, pal.mist);
+      // out of the crown, lifted toward the sky: undersides take the sky's fill, not the ground's
+      vn.copy(n).multiplyScalar(0.62).addScaledVector(cn, 0.18).add(UP_HALF).normalize();
+      const base = pos.length / 3;
+      pos.push(p.x, p.y, p.z);
+      tmp.copy(c).multiplyScalar(0.86);
+      col.push(tmp.r, tmp.g, tmp.b);
+      nor.push(vn.x, vn.y, vn.z);
+      const M = 6;
+      const a0 = rnd() * Math.PI * 2;
+      for (let j = 0; j < M; j++) {
+        const ang = a0 + (j / M) * Math.PI * 2 + (rnd() - 0.5) * 0.5;
+        // a loaded round brush: an uneven, slightly notched oval, drawn out along t1 and cupped
+        const reach = (j % 2 ? 0.66 : 0.92) + 0.22 * rnd();
+        const ca = Math.cos(ang) * reach * s * 1.3;
+        const sa = Math.sin(ang) * reach * s * 0.82;
+        q.copy(p).addScaledVector(t1, ca).addScaledVector(t2, sa).addScaledVector(cn, s * (0.12 + (rnd() - 0.5) * 0.2));
+        pos.push(q.x, q.y, q.z);
+        const kk = 0.97 + 0.12 * rnd();
+        col.push(c.r * kk, c.g * kk, c.b * kk);
+        nor.push(vn.x, vn.y, vn.z);
+        // both windings, one outward normal: a dab is lit the same from either face (a double-sided
+        // material would flip the normal on its back face and blacken half the crown)
+        idx.push(base, base + 1 + j, base + 1 + ((j + 1) % M), base, base + 1 + ((j + 1) % M), base + 1 + j);
+      }
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+    g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+    g.setIndex(idx);
+    this.parts.push(g);
+  }
+
   get empty(): boolean {
     return this.parts.length === 0;
   }
@@ -305,7 +441,8 @@ export class Sculpt {
     for (const p of this.parts) p.dispose();
     this.parts.length = 0;
     if (!merged) return null;
-    merged.computeVertexNormals();
+    // foliage cards bring their own normals (out of the crown); everything else is smoothed here
+    if (!merged.getAttribute('normal')) merged.computeVertexNormals();
     merged.computeBoundingSphere();
     const mesh = new THREE.Mesh(merged, material);
     mesh.name = name;
@@ -317,4 +454,5 @@ export class Sculpt {
 }
 
 const UP = new THREE.Vector3(0, 1, 0);
+const UP_HALF = new THREE.Vector3(0, 0.42, 0);
 const WHITE = new THREE.Color(1, 1, 1);

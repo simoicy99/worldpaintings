@@ -39,9 +39,9 @@ export const createWorld = makeAtelier({
     S.finish();
 
     // the five measured points, each on the surface it names
-    a.mark('hat', sitter.parts.hat.mesh, sitter.parts.hat.at(0.440613, 0.2));
-    a.mark('eye', sitter.parts.face.mesh, sitter.parts.face.at(0.400766, 0.350909));
-    a.mark('hand', sitter.parts.nearHand.mesh, sitter.parts.nearHand.at(0.738697, 0.74));
+    a.mark('hat', sitter.parts.head.mesh, sitter.parts.head.at(0.440613, 0.2));
+    a.mark('eye', sitter.parts.head.mesh, sitter.parts.head.at(0.400766, 0.350909));
+    a.mark('hand', sitter.parts.lap.mesh, sitter.parts.lap.at(0.738697, 0.74));
     const bend = a.pixel(0.300383, 0.74303, 1);
     const onRail = S.onPlane(0.300383, 0.74303, chair.group.localToWorld(chair.parts.nearHoop.position.clone().setZ(0.2925 + 0.016)), chair.group.getWorldDirection(bend).clone());
     a.mark('chair-rail', chair.parts.nearHoop, onRail);

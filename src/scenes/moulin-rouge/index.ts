@@ -33,12 +33,12 @@ export const createWorld = makeAtelier({
   bounded,
   // globes overhead and a little behind the painter: the faces of the group lit from the front
   cast: [0.2, 1.0, 0.35],
-  build(a) {
+  async build(a) {
     buildFloor(a);
     buildRail(a);
     buildArchitecture(a);
     buildAisle(a);
     buildSurround(a);
-    buildPeople(a);
+    await buildPeople(a);
   },
 });

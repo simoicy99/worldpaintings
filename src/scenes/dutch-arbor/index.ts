@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { makeAtelier, type AtelierContext } from '../../atelier';
-import { ARCH_SPRAYS, COMPANION, JUG, MAN_BODY, MAN_FAR_LEG, MAN_NEAR_LEG, ROSES, VINE_LEAVES, WOMAN } from './traces';
+import { buildCompany } from './company';
+import { ARCH_SPRAYS, ROSES, VINE_LEAVES } from './traces';
 
 /**
  * Pieter de Hooch, A Woman and Two Men in an Arbor.
@@ -170,7 +171,7 @@ interface BlanketOptions {
   skip?: (u: number, v: number, p: THREE.Vector3) => boolean;
 }
 
-function build(a: AtelierContext): void {
+async function build(a: AtelierContext): Promise<void> {
   const R = rng(1657);
   const leaves: Leaf[] = [];
   const mats = new Map<string, THREE.MeshStandardMaterial>();
@@ -265,144 +266,8 @@ function build(a: AtelierContext): void {
   const vaultY = (x: number) => SPRING + RISE * Math.sqrt(Math.max(0, 1 - ((x - CX) / HW) ** 2));
   const tv = (th: number, x: number, extra = 0) => V(x, TSPRING + (TRISE + extra) * Math.sin(th), TCZ + (THW + extra) * Math.cos(th));
 
-  /* ================================================================ the company */
-  const WD = 3.8;
-  const woman = a.relief({ name: 'woman', outline: WOMAN, depth: WD, thickness: 0.36, color: '#8c6a55', shape: 'cloth' });
-  a.mark('bonnet', woman, a.pixel(0.425442, 0.306061, WD - 0.03));
-  {
-    // Her far side, sculpted behind the painted plane as one joined shell: linen hood, hair and
-    // nape, collar, jacket back, fur hem, folded skirt. Sections follow the traced body widths
-    // row by row (v, left u, right u, depth behind the plane, pigment, fold strength).
-    type Row = [number, number, number, number, string, number];
-    const LINEN = '#bdb6a0';
-    const HAIR = '#4a3626';
-    const SKIN = '#a8845f';
-    const RED = '#62231c';
-    const FUR = '#c2b99f';
-    const SKIRT = '#7d7055';
-    const rows: Row[] = [
-      [0.298, 0.412, 0.44, 0.05, LINEN, 0.3],
-      [0.31, 0.388, 0.458, 0.13, LINEN, 0.5],
-      [0.33, 0.373, 0.467, 0.18, LINEN, 0.6],
-      [0.355, 0.37, 0.469, 0.19, LINEN, 0.7],
-      [0.376, 0.378, 0.466, 0.165, LINEN, 0.9],
-      [0.386, 0.39, 0.46, 0.14, LINEN, 1],
-      [0.3875, 0.395, 0.457, 0.128, HAIR, 0.4],
-      [0.394, 0.402, 0.453, 0.115, HAIR, 0.4],
-      [0.3955, 0.404, 0.452, 0.108, SKIN, 0],
-      [0.403, 0.4, 0.455, 0.105, SKIN, 0],
-      [0.4045, 0.385, 0.462, 0.125, LINEN, 0.2],
-      [0.413, 0.36, 0.47, 0.16, LINEN, 0.2],
-      [0.4145, 0.352, 0.474, 0.175, RED, 0.15],
-      [0.432, 0.332, 0.486, 0.2, RED, 0.2],
-      [0.46, 0.322, 0.494, 0.215, RED, 0.25],
-      [0.5, 0.316, 0.5, 0.215, RED, 0.3],
-      [0.55, 0.312, 0.505, 0.205, RED, 0.45],
-      [0.6, 0.307, 0.512, 0.225, RED, 0.6],
-      [0.628, 0.302, 0.518, 0.24, RED, 0.7],
-      [0.6295, 0.3, 0.52, 0.25, FUR, 0.9],
-      [0.648, 0.299, 0.522, 0.255, FUR, 1],
-      [0.662, 0.303, 0.518, 0.24, FUR, 0.9],
-      [0.6635, 0.326, 0.502, 0.21, SKIRT, 0.5],
-      [0.7, 0.327, 0.505, 0.225, SKIRT, 0.8],
-      [0.76, 0.321, 0.513, 0.245, SKIRT, 1],
-      [0.83, 0.316, 0.524, 0.262, SKIRT, 1.15],
-      [0.88, 0.317, 0.53, 0.272, SKIRT, 1.25],
-      [0.898, 0.322, 0.528, 0.268, SKIRT, 1.25],
-    ];
-    const shell = new Soup();
-    const NT = 22;
-    const section = rows.map(([v, uL, uR, D, hex, fold]) => {
-      const xl = a.pixel(uL, v, WD).x;
-      const xr = a.pixel(uR, v, WD).x;
-      return { y: a.pixel(0.42, v, WD).y, xc: (xl + xr) / 2, hw: ((xr - xl) / 2) * 0.985, D: D * 1.2 + 0.09, c: new THREE.Color(hex), fold, cloth: hex === SKIRT ? 11 : hex === FUR ? 23 : hex === LINEN ? 6 : 8 };
-    });
-    shell.grid(
-      NT,
-      section.length - 1,
-      (u, v) => {
-        const r = section[Math.round(v * (section.length - 1))];
-        const t = u * 2 - 1;
-        const round = Math.pow(Math.max(0, 1 - Math.pow(Math.abs(t), 3)), 0.3);
-        const pleat = 1 + 0.07 * r.fold * Math.cos(t * r.cloth + r.y * 1.5) * (1 - t * t);
-        return V(r.xc + r.hw * t, r.y, -WD - r.D * round * pleat);
-      },
-      (u, v, p) => {
-        const r = section[Math.round(v * (section.length - 1))];
-        const t = u * 2 - 1;
-        const valley = 0.5 + 0.5 * Math.cos(t * r.cloth + r.y * 1.5);
-        const seam = r.c.r > r.c.g * 1.8 && Math.abs(t) < 0.05 ? 0.82 : 1;
-        const brush = 0.9 + 0.2 * noise(p.x * 23, p.y * 9, p.z * 23);
-        return r.c.clone().multiplyScalar((0.82 + 0.24 * valley * Math.min(1, r.fold + 0.3)) * seam * brush);
-      },
-    );
-    shell.mesh(a, 'woman:back', woman);
-    // lowered arm on her far side: full sleeve, bent at the elbow, fur cuff
-    const sh = V(-0.33, 1.3, -4.07);
-    const el = V(-0.385, 1.0, -4.1);
-    const cu = V(-0.365, 0.82, -4.08);
-    limb('woman:sleeve-upper', sh, el, 0.062, 0.058, RED, woman);
-    a.ellipsoid('woman:elbow', arr(el), [0.058, 0.06, 0.058], RED, woman);
-    limb('woman:sleeve-lower', el, cu, 0.058, 0.062, '#6a251e', woman);
-    a.ellipsoid('woman:fur-cuff', arr(cu), [0.066, 0.028, 0.066], FUR, woman);
-    // raised arm with the glass: short sleeve to the elbow, bare forearm
-    const s2 = a.pixel(0.486, 0.445, WD + 0.2);
-    const e2 = a.pixel(0.519, 0.522, WD + 0.16);
-    const h2 = a.pixel(0.534, 0.468, WD + 0.1);
-    limb('woman:raised-sleeve', s2, e2, 0.046, 0.04, RED, woman);
-    a.ellipsoid('woman:raised-elbow', arr(e2), [0.04, 0.04, 0.04], '#8a4a2a', woman);
-    limb('woman:forearm', e2, h2, 0.026, 0.022, SKIN, woman);
-    // heel of the standing shoe under the hem
-    a.ellipsoid('woman:heel', [-0.15, 0.035, -4.0], [0.04, 0.035, 0.07], '#4a3a26', woman);
-  }
-  const JD = 3.62;
-  const jug = a.relief({ name: 'jug', outline: JUG, depth: JD, thickness: 0.12, color: '#b9b3a2', shape: 'rounded', base: false });
-  woman.add(jug);
-  {
-    const h = own('jug:handle', new THREE.TorusGeometry(0.028, 0.006, 6, 14, Math.PI), '#a9a392', jug);
-    h.position.copy(a.pixel(0.438, 0.692, JD + 0.02));
-    h.rotation.set(0, Math.PI / 2, -Math.PI / 2);
-  }
-  a.mark('jug', jug, a.pixel(0.403534, 0.708485, JD - 0.04));
-
-  const MD = 3.85;
-  const man = a.relief({ name: 'man', outline: MAN_BODY, depth: MD, thickness: 0.42, color: '#5d4a33', shape: 'rounded', base: false });
-  a.mark('near-head', man, a.pixel(0.759717, 0.444242, MD - 0.07));
-  {
-    // his far side: hat, hair, collar, doublet and breeches
-    a.ellipsoid('man:hat-brim', [0.67, 1.3, -3.98], [0.14, 0.02, 0.13], '#1c1814', man);
-    a.ellipsoid('man:hat-crown', [0.68, 1.34, -3.98], [0.085, 0.05, 0.085], '#1c1814', man);
-    a.ellipsoid('man:hair', [0.7, 1.2, -3.99], [0.08, 0.1, 0.08], '#4a3420', man);
-    a.ellipsoid('man:collar', [0.7, 1.09, -4.0], [0.1, 0.022, 0.09], '#b8b2a0', man);
-    a.ellipsoid('man:doublet-back', [0.69, 0.88, -4.01], [0.13, 0.22, 0.1], '#6a5234', man);
-    a.ellipsoid('man:breeches-far', [0.5, 0.6, -4.0], [0.24, 0.11, 0.1], '#5d4a33', man);
-  }
-  const nearLeg = a.relief({ name: 'man:near-leg', outline: MAN_NEAR_LEG, depth: 3.6, thickness: 0.13, color: '#a8451f', shape: 'rounded' });
-  const farLeg = a.relief({ name: 'man:far-leg', outline: MAN_FAR_LEG, depth: 3.9, thickness: 0.12, color: '#6b5238', shape: 'rounded' });
-  man.add(nearLeg, farLeg);
-  a.mark('shoe', farLeg, a.pixel(0.566784, 0.893333, 3.9 - 0.03));
-  {
-    // clay pipe from his lips, bowl toward the companion; sword hanging from the hip
-    const p0 = a.pixel(0.733, 0.478, MD - 0.02);
-    const p1 = a.pixel(0.66, 0.512, MD + 0.03);
-    limb('man:pipe', p0, p1, 0.0035, 0.0035, '#d8d2c0', man);
-    a.ellipsoid('man:pipe-bowl', arr(p1.clone().add(V(-0.004, 0.012, 0))), [0.008, 0.014, 0.008], '#d8d2c0', man);
-    limb('man:sword', a.pixel(0.775, 0.725, 3.67), a.pixel(0.655, 0.905, 3.62), 0.009, 0.006, '#3a2f22', man);
-    a.erase([[0.73, 0.474], [0.736, 0.482], [0.662, 0.517], [0.656, 0.508]], 3);
-  }
-  const companion = a.relief({ name: 'companion', outline: COMPANION, depth: 5.15, thickness: 0.3, color: '#2a2620', shape: 'rounded', base: false });
-  {
-    // seated on the back bench: hips, thighs under the table, shins and shoes
-    a.ellipsoid('companion:hair', [0.56, 1.12, -5.25], [0.085, 0.1, 0.09], '#3a2c1c', companion);
-    a.ellipsoid('companion:collar', [0.56, 0.99, -5.26], [0.09, 0.02, 0.08], '#b8b2a0', companion);
-    a.ellipsoid('companion:coat', [0.56, 0.82, -5.27], [0.17, 0.2, 0.11], '#1e1b17', companion);
-    a.ellipsoid('companion:hips', [0.56, 0.6, -5.3], [0.2, 0.17, 0.2], '#25221c', companion);
-    for (const dx of [-0.1, 0.1]) {
-      limb('companion:thigh', V(0.56 + dx, 0.56, -5.28), V(0.56 + dx * 1.2, 0.5, -4.92), 0.075, 0.06, '#25221c', companion);
-      limb('companion:shin', V(0.56 + dx * 1.2, 0.5, -4.92), V(0.56 + dx * 1.3, 0.06, -4.86), 0.055, 0.04, '#3a3227', companion);
-      a.ellipsoid('companion:shoe', [0.56 + dx * 1.3, 0.04, -4.8], [0.045, 0.04, 0.11], '#4a3a26', companion);
-    }
-  }
+  /* ================================================================ the company (company.ts) */
+  const studio = await buildCompany(a);
 
   /* ---- ladder-back chair with rush seat (he sits in profile, facing left) ---- */
   const chair = a.group('chair');
@@ -933,6 +798,9 @@ function build(a: AtelierContext): void {
     mesh.frustumCulled = false;
     a.scene.add(mesh);
   }
+
+  // last: the figures' paint needs everything that can stand in front of them
+  studio.finish();
 }
 
 export const createWorld = makeAtelier({
@@ -942,6 +810,8 @@ export const createWorld = makeAtelier({
   pitch: -3.15,
   kind: 'outdoor',
   sky: ['#6d8192', '#c2c4b6', '#5e5a40'],
+  // one grey-blue Dutch sky over every direction, its clouds lit from the left like the panel's patch
+  continuity: { cloud: '#d2cdb9', shade: '#8a918c' },
   floor: ['#8a6a3c', '#5a4628'],
   horizon: 0.42,
   range: 12.5,

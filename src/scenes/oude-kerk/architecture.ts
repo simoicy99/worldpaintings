@@ -17,7 +17,7 @@ import {
   type P2,
   type PierSpec,
 } from './calib';
-import { DARK_STONE, PLASTER, PLINTH, SCREEN_WOOD, WALL, WOOD, near, paintMesh, type Paints, type Patch } from './paint';
+import { DARK_STONE, PLASTER, PLINTH, WALL, WOOD, near, paintMesh, solidMesh, type Paints, type Patch } from './paint';
 
 type V3 = [number, number, number];
 
@@ -452,62 +452,233 @@ function bayScreen(paints: Paints, parent: THREE.Group, t: number, s0: number, s
 
 /* ------------------------------------------------------------------ the choir screen and portal */
 
-export function buildChoirScreen(a: AtelierContext, paints: Paints, behind?: (u: number, v: number) => boolean): THREE.Group {
+/** box from its extents */
+function slab(x0: number, x1: number, y0: number, y1: number, z0: number, z1: number): THREE.BufferGeometry {
+  const g = new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0);
+  g.translate((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
+  return g;
+}
+
+/** a square member with chamfered arrises: vertical ('y') post or horizontal ('x') rail */
+function chamfered(c: V3, len: number, a: number, b: number, ch: number, axis: 'x' | 'y'): THREE.BufferGeometry {
+  const ha = a / 2;
+  const hb = b / 2;
+  const k = Math.min(ch, ha * 0.45, hb * 0.45);
+  const sh = new THREE.Shape([
+    new THREE.Vector2(-ha + k, -hb), new THREE.Vector2(ha - k, -hb), new THREE.Vector2(ha, -hb + k), new THREE.Vector2(ha, hb - k),
+    new THREE.Vector2(ha - k, hb), new THREE.Vector2(-ha + k, hb), new THREE.Vector2(-ha, hb - k), new THREE.Vector2(-ha, -hb + k),
+  ]);
+  const g = new THREE.ExtrudeGeometry(sh, { depth: len, bevelEnabled: false, curveSegments: 1 });
+  g.translate(0, 0, -len / 2);
+  g.rotateX(-Math.PI / 2); // extrusion along +y; shape x stays x, shape y becomes -z
+  if (axis === 'x') g.rotateZ(-Math.PI / 2); // along x; cross-section a now vertical
+  g.translate(...c);
+  return g;
+}
+
+/** smooth turned profile through (radius, height) knots */
+function turned(x: number, z: number, knots: Array<[number, number]>, segments = 28, samples = 64): THREE.BufferGeometry {
+  const curve = new THREE.SplineCurve(knots.map(([r, y]) => new THREE.Vector2(r, y)));
+  const pts = curve.getSpacedPoints(samples).map((p) => new THREE.Vector2(Math.max(0.001, p.x), p.y));
+  const g = new THREE.LatheGeometry(pts, segments);
+  g.translate(x, 0, z);
+  return g;
+}
+
+/** A turned baluster with square blocks at foot and head, standing y0..y1. */
+function turnedBaluster(x: number, z: number, y0: number, y1: number, R: number): THREE.BufferGeometry[] {
+  const blk = R * 2.1;
+  const foot = 0.1;
+  const head = 0.1;
+  const a = y0 + foot;
+  const b = y1 - head;
+  const h = b - a;
+  // fillet, torus, vase bulb, neck, collar, slim upper shaft, collar, fillet
+  const prof: Array<[number, number]> = [
+    [0.86, 0], [0.98, 0.03], [0.74, 0.07], [0.8, 0.12], [0.96, 0.2], [1.0, 0.28], [0.92, 0.37], [0.68, 0.46],
+    [0.46, 0.55], [0.42, 0.6], [0.62, 0.64], [0.64, 0.67], [0.44, 0.71], [0.38, 0.8], [0.44, 0.88], [0.66, 0.93],
+    [0.7, 0.96], [0.82, 1.0],
+  ];
+  return [
+    chamfered([x, y0 + foot / 2, z], foot, blk, blk, 0.012, 'y'),
+    turned(x, z, prof.map(([r, t]) => [r * R, a + t * h] as [number, number])),
+    chamfered([x, y1 - head / 2, z], head, blk, blk, 0.012, 'y'),
+  ];
+}
+
+/** turned column with base, swelling shaft, astragal, echinus (abacus added by the caller) */
+function column(x: number, z: number, y0: number, y1: number, R: number): THREE.BufferGeometry {
+  const h = y1 - y0;
+  const prof: Array<[number, number]> = [
+    [1.45, 0], [1.45, 0.025], [1.3, 0.05], [1.32, 0.07], [1.05, 0.09], [1.0, 0.11], [1.04, 0.35], [1.0, 0.6],
+    [0.9, 0.86], [0.92, 0.875], [1.02, 0.885], [0.92, 0.9], [0.9, 0.93], [1.1, 0.96], [1.28, 0.99], [1.28, 1.0],
+  ];
+  return turned(x, z, prof.map(([r, t]) => [r * R, y0 + t * h] as [number, number]), 32, 80);
+}
+
+/**
+ * The choir screen as joinery: a panelled dado on a plinth, its capping ledge, chamfered posts
+ * from the floor to the entablature at every bay, turned balusters standing on the ledge under a
+ * head rail tenoned into the posts, and the entablature resting on the post heads. The portal's
+ * columns stand on pedestals and carry its entablature and pediment. Every piece is solid wood:
+ * from the painter's eye it takes his paint, off his line of sight its own oak.
+ */
+export function buildChoirScreen(a: AtelierContext, paints: Paints): THREE.Group {
   const g = a.group('choir-screen');
   const z = SCREEN.z;
   const [x0, x1] = [SCREEN.x0, SCREEN.x1];
   const [d0, d1] = SCREEN.door;
   const [p0, p1] = SCREEN.portal;
-  const gs: THREE.BufferGeometry[] = [];
-  // dado panelling either side of the doorway
+  const wood: THREE.BufferGeometry[] = [];
+  const dark: THREE.BufferGeometry[] = [];
+  const LEDGE = 1.06;
+  const HEAD = 2.8;
+  const TOP = 2.97;
   for (const [s0, s1] of [
     [x0, d0 - 0.2],
     [d1 + 0.2, x1],
   ]) {
-    gs.push(boxAt([(s0 + s1) / 2, 0.5, z], [s1 - s0, 1.0, 0.14]));
-    gs.push(boxAt([(s0 + s1) / 2, 1.02, z], [s1 - s0, 0.06, 0.24]));
-    const nb = Math.round((s1 - s0) / 0.26);
-    for (let i = 0; i < nb; i++) gs.push(baluster(s0 + ((i + 0.5) * (s1 - s0)) / nb, z, 1.05, 2.97, 0.05));
+    const L = s1 - s0;
+    const n = Math.max(1, Math.round(L / 1.15));
+    const posts = Array.from({ length: n + 1 }, (_, i) => s0 + (L * i) / n);
+    // plinth on the paving and the dado's bottom and top rails
+    dark.push(slab(s0, s1, 0, 0.13, z - 0.11, z + 0.11));
+    wood.push(chamfered([(s0 + s1) / 2, 0.19, z], L, 0.12, 0.12, 0.012, 'x'));
+    wood.push(chamfered([(s0 + s1) / 2, 0.88, z], L, 0.12, 0.12, 0.012, 'x'));
+    // capping ledge with its bed moulding
+    wood.push(slab(s0, s1, 0.94, 1.0, z - 0.095, z + 0.095));
+    wood.push(chamfered([(s0 + s1) / 2, (1.0 + LEDGE) / 2, z], L + 0.04, LEDGE - 1.0, 0.27, 0.018, 'x'));
+    for (let i = 0; i < n; i++) {
+      const a0 = posts[i] + 0.08;
+      const a1 = posts[i + 1] - 0.08;
+      const mid = (a0 + a1) / 2;
+      // a muntin and two fielded panels in each bay, fields raised on both faces
+      wood.push(slab(mid - 0.045, mid + 0.045, 0.25, 0.82, z - 0.05, z + 0.05));
+      for (const [q0, q1] of [
+        [a0, mid - 0.045],
+        [mid + 0.045, a1],
+      ]) {
+        dark.push(slab(q0, q1, 0.25, 0.82, z - 0.02, z + 0.02));
+        for (const side of [-1, 1]) wood.push(chamfered([(q0 + q1) / 2, 0.535, z + side * 0.03], q1 - q0 - 0.1, 0.43, 0.025, 0.008, 'x'));
+      }
+      // head rail between the posts, balusters standing on the ledge into it
+      wood.push(chamfered([(posts[i] + posts[i + 1]) / 2, HEAD + 0.05, z], posts[i + 1] - posts[i], 0.1, 0.12, 0.014, 'x'));
+      const nb = Math.max(2, Math.round((a1 - a0) / 0.25));
+      for (let k = 0; k < nb; k++) wood.push(...turnedBaluster(a0 + ((k + 0.5) * (a1 - a0)) / nb, z, LEDGE, HEAD, 0.052));
+      // a rail along the foot of the balusters
+      wood.push(chamfered([(posts[i] + posts[i + 1]) / 2, LEDGE + 0.03, z], posts[i + 1] - posts[i], 0.06, 0.13, 0.01, 'x'));
+    }
+    // posts from the paving to the entablature, with base and capital blocks above the ledge
+    for (const s of posts) {
+      wood.push(chamfered([s, TOP / 2, z], TOP, 0.16, 0.16, 0.025, 'y'));
+      wood.push(chamfered([s, LEDGE + 0.09, z], 0.18, 0.21, 0.21, 0.025, 'y'));
+      wood.push(chamfered([s, TOP - 0.07, z], 0.14, 0.22, 0.22, 0.025, 'y'));
+      wood.push(chamfered([s, 1.85, z], 0.05, 0.19, 0.19, 0.015, 'y'));
+    }
   }
-  // entablature and cornice the whole length
-  gs.push(boxAt([(x0 + x1) / 2, 3.2, z], [x1 - x0, 0.46, 0.3]));
-  gs.push(boxAt([(x0 + x1) / 2, 3.49, z], [x1 - x0 + 0.1, 0.1, 0.42]));
-  // the portal: a deeper entablature, pediment, two turned columns on pedestals
+  // entablature the whole length, resting on the post heads: architrave, frieze, cornice
+  const W = x1 - x0 + 0.1;
+  const xm = (x0 + x1) / 2;
+  wood.push(chamfered([xm, TOP + 0.08, z], W, 0.16, 0.26, 0.02, 'x'));
+  dark.push(slab(x0 - 0.05, x1 + 0.05, TOP + 0.16, TOP + 0.4, z - 0.11, z + 0.11));
+  wood.push(chamfered([xm, TOP + 0.43, z], W + 0.08, 0.06, 0.32, 0.015, 'x'));
+  wood.push(chamfered([xm, TOP + 0.51, z], W + 0.14, 0.1, 0.42, 0.025, 'x'));
+
+  // the portal: pedestals, turned columns, a deeper entablature with pediment, urns and finial
   const zp = z + 0.25;
-  gs.push(boxAt([(p0 + p1) / 2, 3.2, zp], [p1 - p0, 0.48, 0.75]));
-  gs.push(boxAt([(p0 + p1) / 2, 3.5, zp], [p1 - p0 + 0.14, 0.1, 0.85]));
-  const tri = new THREE.Shape([new THREE.Vector2(p0 - 0.07, 3.55), new THREE.Vector2(p1 + 0.07, 3.55), new THREE.Vector2((p0 + p1) / 2, 4.68)]);
-  const ped = new THREE.ExtrudeGeometry(tri, { depth: 0.7, bevelEnabled: false });
-  ped.translate(0, 0, zp - 0.35);
-  gs.push(ped);
+  const zc = zp + 0.1;
+  const supports: number[] = [2.55, 4.35];
+  for (const cx of supports) {
+    dark.push(slab(cx - 0.2, cx + 0.2, 0, 0.12, zc - 0.2, zc + 0.2));
+    wood.push(chamfered([cx, 0.52, zc], 0.8, 0.34, 0.34, 0.03, 'y'));
+    wood.push(chamfered([cx, 0.96, zc], 0.08, 0.42, 0.42, 0.025, 'y'));
+    wood.push(column(cx, zc, 1.0, 2.86, 0.105));
+    wood.push(chamfered([cx, 2.91, zc], 0.1, 0.34, 0.34, 0.02, 'y'));
+  }
+  // square pilasters at the portal's outer corners carry its overhang
+  for (const px_ of [p0 + 0.12, p1 - 0.12]) {
+    dark.push(slab(px_ - 0.14, px_ + 0.14, 0, 0.12, zc - 0.14, zc + 0.14));
+    wood.push(chamfered([px_, 1.48, zc], 2.96, 0.2, 0.2, 0.03, 'y'));
+    wood.push(chamfered([px_, 2.9, zc], 0.12, 0.28, 0.28, 0.025, 'y'));
+    wood.push(chamfered([px_, 0.5, zc], 0.06, 0.26, 0.26, 0.02, 'y'));
+    // and a beam back to the screen's line
+    wood.push(slab(px_ - 0.07, px_ + 0.07, 2.84, 2.96, z, zc));
+  }
+  const pw = p1 - p0;
+  const pm = (p0 + p1) / 2;
+  wood.push(slab(p0 - 0.02, p1 + 0.02, 2.96, 3.14, zp - 0.36, zc + 0.15));
+  dark.push(slab(p0, p1, 3.14, 3.38, zp - 0.33, zc + 0.12));
+  wood.push(chamfered([pm, 3.43, (zp - 0.38 + zc + 0.2) / 2], pw + 0.1, 0.1, zc + 0.2 - zp + 0.38, 0.02, 'x'));
+  wood.push(chamfered([pm, 3.51, (zp - 0.42 + zc + 0.24) / 2], pw + 0.18, 0.07, zc + 0.24 - zp + 0.42, 0.02, 'x'));
+  const tri = new THREE.Shape([new THREE.Vector2(p0 - 0.02, 3.545), new THREE.Vector2(p1 + 0.02, 3.545), new THREE.Vector2(pm, 4.62)]);
+  const ped = new THREE.ExtrudeGeometry(tri, { depth: 0.66, bevelEnabled: false });
+  ped.translate(0, 0, zp - 0.33);
+  dark.push(ped);
   // raking cornices over the pediment
-  const apex = new THREE.Vector3((p0 + p1) / 2, 4.74, zp);
+  const apex = new THREE.Vector3(pm, 4.7, zp + 0.02);
   for (const ex of [p0 - 0.12, p1 + 0.12]) {
-    const e = new THREE.Vector3(ex, 3.56, zp);
-    const len = e.distanceTo(apex);
-    const bx = new THREE.BoxGeometry(len, 0.1, 0.86);
+    const e = new THREE.Vector3(ex, 3.53, zp + 0.02);
+    const len = e.distanceTo(apex) + 0.06;
+    const bx = chamfered([0, 0, 0], len, 0.11, 0.82, 0.025, 'x');
     bx.rotateZ(Math.atan2(apex.y - e.y, apex.x - e.x));
-    bx.translate((e.x + apex.x) / 2, (e.y + apex.y) / 2, zp);
-    gs.push(bx);
+    bx.translate((e.x + apex.x) / 2, (e.y + apex.y) / 2, zp + 0.02);
+    wood.push(bx);
   }
-  for (const cx of [2.55, 4.35]) {
-    gs.push(boxAt([cx, 0.48, zp + 0.1], [0.36, 0.96, 0.36]));
-    gs.push(boxAt([cx, 0.99, zp + 0.1], [0.42, 0.06, 0.42]));
-    gs.push(baluster(cx, zp + 0.1, 1.02, 2.96, 0.11));
+  // urns at the eaves and a finial on the apex, each on its own plinth block
+  for (const [ux, up] of [
+    [p0 + 0.1, 3.58],
+    [p1 - 0.1, 3.58],
+    [pm, 4.74],
+  ] as Array<[number, number]>) {
+    wood.push(chamfered([ux, up + 0.05, zp], 0.1, 0.2, 0.2, 0.02, 'y'));
+    wood.push(turned(ux, zp, [
+      [0.06, up + 0.1], [0.04, up + 0.13], [0.1, up + 0.2], [0.12, up + 0.27], [0.08, up + 0.34], [0.05, up + 0.38], [0.07, up + 0.42], [0.02, up + 0.52], [0.001, up + 0.56],
+    ], 20, 40));
   }
-  // urns at the eaves and a finial on the apex
-  for (const ux of [p0 + 0.1, p1 - 0.1, (p0 + p1) / 2]) {
-    const up = ux === (p0 + p1) / 2 ? 4.74 : 3.56;
-    gs.push(lathe([ux, zp], [
-      [0.07, up],
-      [0.12, up + 0.08],
-      [0.06, up + 0.2],
-      [0.1, up + 0.3],
-      [0.001, up + 0.46],
-    ], 12));
-  }
-  // where the men, the small dog or the piers stood in front, the plate holds only inpainting: own wood there
-  paintMesh(paints, subdivide(merge(gs), 0.35), { proj: 'plate', patch: SCREEN_WOOD, light: 0.95, hidden: behind, cover: SCREEN_WOOD, minFacing: 0.2 }, g, 'choir-screen');
+  const oak = '#5e4127';
+  solidMesh(paints, wood, { color: oak, grain: 'wood', light: 1.0 }, g, 'choir-screen:oak');
+  solidMesh(paints, dark, { color: '#3e2b1a', grain: 'wood', light: 0.95 }, g, 'choir-screen:panels');
+  for (const cx of supports) a.block(cx, zc, 0.24);
+  for (const px_ of [p0 + 0.12, p1 - 0.12]) a.block(px_, zc, 0.16);
+  return g;
+}
+
+/**
+ * What the painter saw through and over the screen, built so nobody walking up to it sees the
+ * distant plate through the gaps: the tall pier standing behind the portal, and the choir's
+ * plastered end wall with dark stalls along its foot.
+ */
+export function buildChoir(a: AtelierContext, paints: Paints): THREE.Group {
+  const g = a.group('choir');
+  const stone: THREE.BufferGeometry[] = [];
+  const stall: THREE.BufferGeometry[] = [];
+  // the pier behind the portal: painted edges u 0.712..0.768, its base ring at v 0.645, capital v 0.29..0.34 (22 m)
+  const pc: P2 = [4.0, -22.4];
+  const r = 0.46;
+  stone.push(octagon(pc, r + 0.14, 0, 1.9, Math.atan2(-pc[0], -pc[1])));
+  stone.push(turned(pc[0], pc[1], [
+    [r + 0.16, 1.9], [r + 0.2, 2.05], [r + 0.15, 2.3], [r + 0.08, 2.55], [r + 0.05, 2.8], [r, 2.9],
+  ], 40, 24));
+  stone.push(turned(pc[0], pc[1], [[r, 2.88], [r, 10.3]], 40, 2));
+  stone.push(turned(pc[0], pc[1], [
+    [r - 0.01, 10.28], [r + 0.06, 10.4], [r + 0.08, 10.7], [r + 0.18, 11.15], [r + 0.3, 11.45],
+  ], 40, 24));
+  stone.push(octagon(pc, r + 0.34, 11.45, 11.75, Math.atan2(-pc[0], -pc[1])));
+  // the choir's end wall: plaster above a dark stall back
+  const zw = -23.6;
+  const [wx0, wx1] = [-2.6, 9.4];
+  stone.push(slab(wx0, wx1, 2.3, 4.8, zw - 0.2, zw + 0.2));
+  stone.push(slab(wx0, wx1, 4.8, 4.9, zw - 0.2, zw + 0.28));
+  stall.push(slab(wx0, wx1, 0, 2.3, zw + 0.2, zw + 0.36));
+  stall.push(slab(wx0, wx1, 2.22, 2.32, zw + 0.2, zw + 0.5));
+  stall.push(slab(wx0, wx1, 0, 0.5, zw + 0.36, zw + 0.95));
+  stall.push(slab(wx0, wx1, 0.45, 0.52, zw + 0.36, zw + 1.0));
+  for (let x = wx0 + 0.3; x < wx1; x += 0.62) stall.push(slab(x - 0.03, x + 0.03, 0.52, 1.0, zw + 0.36, zw + 0.98));
+  for (let x = wx0 + 0.5; x < wx1 - 0.2; x += 1.24) stall.push(chamfered([x, 1.2, zw + 0.28], 2.2, 0.1, 0.12, 0.012, 'y'));
+  solidMesh(paints, stone, { color: '#bdb5a5', grain: 'stone', light: 0.95 }, g, 'choir:stone');
+  solidMesh(paints, stall, { color: '#4a3422', grain: 'wood', light: 0.95 }, g, 'choir:stalls');
+  a.block(pc[0], pc[1], r + 0.2);
+  WALL_LINES.push([[wx0, zw + 0.6], [wx1, zw + 0.6]]);
   return g;
 }
 
@@ -846,7 +1017,8 @@ export function buildFabric(
 
   aisleVault(a, paints);
   outerWall(a, paints);
-  const screen = buildChoirScreen(a, paints, behind);
+  const screen = buildChoirScreen(a, paints);
+  buildChoir(a, paints);
   const window = buildWindow(a, paints, back);
   const cp = ARCADE_C[4];
   const epitaph = buildEpitaph(a, facingAisle([cp.at[0] - AN[0] * (cp.r + 0.02), cp.at[1] - AN[1] * (cp.r + 0.02)]), piers[cp.id].group);

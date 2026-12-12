@@ -1,5 +1,6 @@
 import { makeAtelier, type AtelierSpec } from '../../atelier';
 import { buildCentralPine, buildFarmhouse, buildLeftPines, buildShrubs } from './front';
+import { buildHorizon } from './horizon';
 import { buildSurround } from './surround';
 import { EYE, FOV, PITCH, terrain, walkable } from './terrain';
 import { buildValley, buildViaduct } from './valley';
@@ -30,7 +31,7 @@ const spec: AtelierSpec = {
   height: terrain,
   bounded: walkable,
   cast: [-0.6, 0.72, 0.35],
-  build(a) {
+  async build(a) {
     buildValley(a);
     buildViaduct(a);
     buildFarmhouse(a);
@@ -38,6 +39,7 @@ const spec: AtelierSpec = {
     buildCentralPine(a);
     buildShrubs(a);
     buildSurround(a);
+    await buildHorizon(a, { horizon: 0.494, rim: 600, pitchDeg: PITCH, fovDeg: FOV });
   },
 };
 

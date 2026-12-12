@@ -3,6 +3,9 @@ import type { AtelierContext } from '../../atelier';
 import { fold, frameMap, Paint, type Mapping, type V3 } from './paint';
 import { D, PARAPET, PEDESTAL, STAGE, STAIR, WING, WING_STEP } from './plan';
 import { DOOR, FLAMES, flameOutline, GLOBE_R, GLOBES, PILASTERS, POSTER, RAIL_V } from './traces';
+import { pigment } from './divisionism';
+import { sellerMesh, type SellerAsset } from './seller';
+import type { CrowdAsset } from './crowd';
 
 /** Shared state of one build: painted meshes collect here and are made once at the end. */
 export interface Studio {
@@ -18,6 +21,10 @@ export interface Studio {
   mat(color: string): THREE.MeshStandardMaterial;
   /** additional light sources placed by the world, as [x, y, z, intensity] */
   lights: Array<[number, number, number, number]>;
+  /** the baked ticket seller, when her asset loaded */
+  seller?: SellerAsset | null;
+  /** the baked crowd bodies, when their asset loaded */
+  crowd?: CrowdAsset | null;
 }
 
 export const IRON = '#262230';
@@ -351,51 +358,40 @@ function buildWing(s: Studio, parent: THREE.Object3D, flameStep: number): void {
   parent.add(w);
   const { x0, x1, z0, z1, h } = WING;
   const fz = z1; // front face
-  a.box('wing:body', [(x0 + x1) / 2, h / 2, (z0 + z1) / 2 - 0.08], [x1 - x0, h, z1 - z0 - 0.16], '#5a3a4c', w);
+  // The wing is hollow where the ticket office is: a lit room 1.3 m deep behind an open window, so the
+  // seller sits in real space (her face is 0.2 m inside the opening, her hands pass out over the sill).
+  const fw = -4.66; // outer face of the front wall
+  const wt = 0.1; // wall thickness
+  const K = { x0: 5.5, x1: 6.95, z0: -6.15, top: 2.3 }; // the room
+  const O = { x0: 5.92, x1: 6.66, y0: 1.02, y1: 1.96 }; // the window opening
+  const wallC = '#5a3a4c';
+  a.box('wing:body-left', [(x0 + K.x0) / 2, h / 2, (z0 + fw - wt) / 2 - 0.0], [K.x0 - x0, h, fw - wt - z0], wallC, w);
+  a.box('wing:body-right', [(K.x1 + x1) / 2, h / 2, (z0 + fw - wt) / 2], [x1 - K.x1, h, fw - wt - z0], wallC, w);
+  a.box('wing:body-back', [(K.x0 + K.x1) / 2, h / 2, (z0 + K.z0) / 2], [K.x1 - K.x0, h, K.z0 - z0], wallC, w);
+  a.box('wing:body-over', [(K.x0 + K.x1) / 2, (K.top + h) / 2, (K.z0 + fw) / 2], [K.x1 - K.x0, h - K.top, fw - K.z0], wallC, w);
+  // front wall round the opening
+  const fz0 = fw - wt / 2;
+  a.box('wing:front-left', [(x0 + 0.02 + O.x0) / 2, h / 2, fz0], [O.x0 - x0 - 0.02, h, wt], wallC, w);
+  a.box('wing:front-right', [(O.x1 + x1) / 2, h / 2, fz0], [x1 - O.x1, h, wt], wallC, w);
+  a.box('wing:front-over', [(O.x0 + O.x1) / 2, (O.y1 + h) / 2, fz0], [O.x1 - O.x0, h - O.y1, wt], wallC, w);
+  a.box('wing:front-under', [(O.x0 + O.x1) / 2, O.y0 / 2, fz0], [O.x1 - O.x0, O.y0, wt], wallC, w);
   a.box('wing:cornice', [(x0 + x1) / 2, h - 0.12, fz - 0.05], [x1 - x0 + 0.24, 0.26, 0.3], '#2d2238', w);
   a.box('wing:cornice-side', [x0 - 0.06, h - 0.12, (z0 + z1) / 2], [0.3, 0.26, z1 - z0], '#2d2238', w);
   a.box('wing:roof', [(x0 + x1) / 2, h + 0.05, (z0 + z1) / 2], [x1 - x0 + 0.3, 0.1, z1 - z0 + 0.3], '#2a2034', w);
   a.box('wing:step', [(WING_STEP.x0 + WING_STEP.x1) / 2, WING_STEP.h / 2, (WING_STEP.z0 + WING_STEP.z1) / 2], [WING_STEP.x1 - WING_STEP.x0, WING_STEP.h, WING_STEP.z1 - WING_STEP.z0], '#4a3e4a', w);
-  // green door with panels and a brass knob
-  const dx0 = 5.05;
-  const dx1 = 5.85;
+  // green door with panels and a brass knob (the office's own door)
+  const dx0 = 5.02;
+  const dx1 = 5.74;
   const dTop = 2.4;
   a.box('wing:door-frame-l', [dx0 - 0.05, (WING_STEP.h + dTop) / 2, fz - 0.06], [0.1, dTop - WING_STEP.h, 0.12], '#3f5a32', w);
   a.box('wing:door-frame-r', [dx1 + 0.05, (WING_STEP.h + dTop) / 2, fz - 0.06], [0.1, dTop - WING_STEP.h, 0.12], '#3f5a32', w);
   a.box('wing:door-head', [(dx0 + dx1) / 2, dTop + 0.06, fz - 0.05], [dx1 - dx0 + 0.3, 0.14, 0.16], '#3f5a32', w);
   a.box('wing:door-leaf', [(dx0 + dx1) / 2, (WING_STEP.h + dTop) / 2, fz - 0.1], [dx1 - dx0, dTop - WING_STEP.h, 0.05], '#668a46', w);
-  for (const [px, py, ph] of [[0.22, 0.75, 0.75], [0.58, 0.75, 0.75], [0.22, 1.72, 0.95], [0.58, 1.72, 0.95]] as const) {
-    a.box('wing:door-panel', [dx0 + px, py, fz - 0.065], [0.3, ph, 0.03], '#7a9c56', w);
+  for (const [px, py, ph] of [[0.2, 0.75, 0.75], [0.52, 0.75, 0.75], [0.2, 1.72, 0.95], [0.52, 1.72, 0.95]] as const) {
+    a.box('wing:door-panel', [dx0 + px, py, fz - 0.065], [0.26, ph, 0.03], '#7a9c56', w);
   }
-  a.ellipsoid('wing:door-knob', [dx1 - 0.1, 1.15, fz - 0.03], [0.035, 0.035, 0.035], BRASS, w);
-  // ticket window: recessed opening, counter shelf, sign board in colour only, small lamp
-  a.box('wing:window-dark', [6.25, 1.42, fz - 0.12], [0.55, 0.78, 0.06], '#1a1222', w);
-  a.box('wing:window-frame-t', [6.25, 1.84, fz - 0.05], [0.66, 0.06, 0.1], '#2d2238', w);
-  a.box('wing:window-frame-l', [5.95, 1.42, fz - 0.05], [0.06, 0.84, 0.1], '#2d2238', w);
-  a.box('wing:window-frame-r', [6.55, 1.42, fz - 0.05], [0.06, 0.84, 0.1], '#2d2238', w);
-  a.box('wing:counter', [6.25, 1.0, fz + 0.1], [0.72, 0.05, 0.32], '#4a3640', w);
-  // the ticket seller leaning to the window, a roll of tickets and a coin dish on the counter
-  a.ellipsoid('wing:seller-body', [6.25, 1.24, fz - 0.06], [0.19, 0.22, 0.07], '#4a3050', w);
-  a.ellipsoid('wing:seller-collar', [6.25, 1.42, fz - 0.03], [0.08, 0.03, 0.05], '#d9c8b0', w);
-  a.ellipsoid('wing:seller-head', [6.25, 1.55, fz - 0.03], [0.075, 0.095, 0.075], '#b8846c', w);
-  a.ellipsoid('wing:seller-hair', [6.25, 1.6, fz - 0.06], [0.08, 0.075, 0.07], '#3a2420', w);
-  a.ellipsoid('wing:seller-bun', [6.25, 1.67, fz - 0.1], [0.05, 0.04, 0.04], '#3a2420', w);
-  for (const dx of [-0.11, 0.1]) {
-    a.limb('wing:seller-arm', [6.25 + dx * 1.6, 1.3, fz - 0.05], [6.25 + dx, 1.05, fz + 0.06], 0.035, 0.03, '#4a3050', w);
-    a.ellipsoid('wing:seller-hand', [6.25 + dx, 1.04, fz + 0.1], [0.035, 0.02, 0.045], '#b8846c', w);
-  }
-  a.limb('wing:ticket-roll', [6.47, 1.065, fz + 0.12], [6.47, 1.065, fz + 0.21], 0.04, 0.04, '#d9c39a', w);
-  a.box('wing:ticket-strip', [6.38, 1.028, fz + 0.2], [0.14, 0.004, 0.05], '#c86a60', w);
-  a.limb('wing:coin-dish', [6.04, 1.025, fz + 0.16], [6.04, 1.04, fz + 0.16], 0.06, 0.07, BRASS, w);
-  a.limb('wing:counter-bracket', [6.0, 0.8, fz], [6.0, 0.98, fz + 0.22], 0.015, 0.015, IRON, w);
-  a.limb('wing:counter-bracket', [6.5, 0.8, fz], [6.5, 0.98, fz + 0.22], 0.015, 0.015, IRON, w);
-  a.box('wing:sign', [6.25, 2.25, fz - 0.03], [0.8, 0.42, 0.05], '#d9b36a', w);
-  a.box('wing:sign-band', [6.25, 2.25, fz - 0.0], [0.62, 0.12, 0.02], '#b0503e', w);
-  const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.07, 14, 10), s.glow);
-  lamp.position.set(6.25, 1.95, fz + 0.12);
-  w.add(lamp);
-  a.limb('wing:lamp-arm', [6.25, 1.98, fz], [6.25, 1.98, fz + 0.1], 0.01, 0.01, IRON, w);
-  sprite(s, w, lamp.position, 0.6);
+  a.ellipsoid('wing:door-knob', [dx1 - 0.09, 1.15, fz - 0.03], [0.035, 0.035, 0.035], BRASS, w);
+  buildOffice(s, w, K, O, fw, wt);
   // dim side curtain: hanging folds under a valance with tassels
   for (let i = 0; i < 9; i++) {
     const x = 6.68 + i * 0.075;
@@ -453,4 +449,194 @@ function buildStair(s: Studio, parent: THREE.Object3D): void {
   // stage-edge rail from the stair head toward the boy, so the deck edge reads as an edge
   a.limb('stage:edge-rail', [4.4, STAGE.top + 0.9, -7.2], [4.85, STAGE.top + 0.9, -7.2], 0.02, 0.02, IRON, g);
   a.limb('stage:edge-post', [4.85, STAGE.top, -7.2], [4.85, STAGE.top + 0.92, -7.2], 0.025, 0.025, IRON, g);
+}
+
+/**
+ * The ticket office behind the wing's window: a shallow lit room with its back shelves, a gas bracket,
+ * the counter running through the opening (inner desk and outer sill), the window's joinery, a little
+ * striped awning, and the seller herself, placed from her baked landmarks so her resting forearm lies
+ * on the counter and her offered ticket passes out over the sill.
+ */
+function buildOffice(
+  s: Studio,
+  w: THREE.Group,
+  K: { x0: number; x1: number; z0: number; top: number },
+  O: { x0: number; x1: number; y0: number; y1: number },
+  fw: number,
+  wt: number,
+): void {
+  const a = s.a;
+  const mats = new Map<string, THREE.MeshStandardMaterial>();
+  const pg = (c: string, cell = 0.011, amt = 0.55) => {
+    const k = `${c}/${cell}/${amt}`;
+    let m = mats.get(k);
+    if (!m) mats.set(k, (m = pigment(c, cell, amt)));
+    return m;
+  };
+  const unit = new THREE.BoxGeometry(1, 1, 1);
+  const box = (name: string, c: V3, size: V3, color: string, cell?: number) => {
+    const m = new THREE.Mesh(unit, pg(color, cell));
+    m.name = name;
+    m.position.set(...c);
+    m.scale.set(...size);
+    m.castShadow = true;
+    m.receiveShadow = true;
+    w.add(m);
+    return m;
+  };
+  const cyl = (name: string, p0: V3, p1: V3, r0: number, r1: number, color: string, seg = 14) => {
+    const A = new THREE.Vector3(...p0);
+    const B = new THREE.Vector3(...p1);
+    const d = B.clone().sub(A);
+    const g = new THREE.CylinderGeometry(r1, r0, d.length(), seg);
+    g.translate(0, d.length() / 2, 0);
+    const m = new THREE.Mesh(g, pg(color, 0.008));
+    m.name = name;
+    m.position.copy(A);
+    m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize());
+    m.castShadow = true;
+    m.receiveShadow = true;
+    w.add(m);
+    return m;
+  };
+  const inner = fw - wt;
+  const cx = (O.x0 + O.x1) / 2;
+  const ow = O.x1 - O.x0;
+
+  /* ----- the room: back and side walls in worn distemper, floor, ceiling ----- */
+  box('office:back-wall', [(K.x0 + K.x1) / 2, K.top / 2, K.z0 + 0.03], [K.x1 - K.x0, K.top, 0.06], '#6a4a5c', 0.012);
+  box('office:side-left', [K.x0 + 0.03, K.top / 2, (K.z0 + inner) / 2], [0.06, K.top, inner - K.z0], '#5e4256', 0.012);
+  box('office:side-right', [K.x1 - 0.03, K.top / 2, (K.z0 + inner) / 2], [0.06, K.top, inner - K.z0], '#5e4256', 0.012);
+  box('office:ceiling', [(K.x0 + K.x1) / 2, K.top - 0.03, (K.z0 + inner) / 2], [K.x1 - K.x0, 0.06, inner - K.z0], '#3e2c40', 0.012);
+  box('office:floor', [(K.x0 + K.x1) / 2, 0.02, (K.z0 + inner) / 2], [K.x1 - K.x0, 0.04, inner - K.z0], '#3a2c30', 0.012);
+  // a dado rail and a striped paper above it on the back wall
+  box('office:dado', [(K.x0 + K.x1) / 2, 0.95, K.z0 + 0.07], [K.x1 - K.x0 - 0.12, 0.04, 0.03], '#3a2a30');
+  for (let x = K.x0 + 0.12; x < K.x1 - 0.08; x += 0.16) box('office:paper-stripe', [x, 1.62, K.z0 + 0.065], [0.05, 1.3, 0.008], '#7c5a5a', 0.01);
+  // shelves of ticket rolls and a price card on the back wall
+  for (const y of [1.55, 1.9]) {
+    box('office:shelf', [(K.x0 + K.x1) / 2, y, K.z0 + 0.16], [K.x1 - K.x0 - 0.14, 0.03, 0.22], '#4a3430');
+    for (let i = 0; i < 6; i++) {
+      const x = K.x0 + 0.22 + i * 0.2;
+      const col = ['#c8584a', '#d9c39a', '#7c9a5c', '#c8584a', '#d8a050', '#d9c39a'][(i + (y > 1.6 ? 2 : 0)) % 6];
+      cyl('office:roll', [x, y + 0.016, K.z0 + 0.18], [x, y + 0.09, K.z0 + 0.18], 0.045, 0.045, col);
+    }
+  }
+  box('office:price-card', [K.x0 + 0.42, 1.25, K.z0 + 0.075], [0.34, 0.42, 0.01], '#e4d4a8', 0.01);
+  box('office:price-band', [K.x0 + 0.42, 1.36, K.z0 + 0.082], [0.28, 0.06, 0.004], '#b0443a', 0.008);
+  for (let i = 0; i < 4; i++) box('office:price-line', [K.x0 + 0.42, 1.24 - i * 0.055, K.z0 + 0.082], [0.22 - (i % 2) * 0.06, 0.018, 0.004], '#4a3440', 0.006);
+  // the stool she sits on
+  const st: V3 = [cx + 0.02, 0, -5.2];
+  for (const [dx, dz] of [[-0.14, -0.12], [0.14, -0.12], [-0.14, 0.12], [0.14, 0.12]]) cyl('office:stool-leg', [st[0] + dx * 1.2, 0, st[2] + dz * 1.2], [st[0] + dx * 0.8, 0.7, st[2] + dz * 0.8], 0.018, 0.016, '#3a2a26', 8);
+  cyl('office:stool-seat', [st[0], 0.7, st[2]], [st[0], 0.74, st[2]], 0.19, 0.19, '#4a3028');
+
+  /* ----- the counter: one board through the opening, inner desk and outer sill ----- */
+  const cTop = O.y0;
+  box('office:counter', [cx, cTop - 0.025, (inner - 0.5 + fw + 0.32) / 2], [ow + 0.2, 0.05, fw + 0.32 - (inner - 0.5)], '#5a3e36', 0.01);
+  box('office:counter-nosing', [cx, cTop - 0.035, fw + 0.32], [ow + 0.24, 0.07, 0.04], '#4a322c', 0.012);
+  box('office:desk-apron', [cx, (cTop - 0.05) / 2, inner - 0.48], [ow + 0.2, cTop - 0.05, 0.03], '#3e2c2e', 0.012);
+  for (const dx of [-0.32, 0.32]) {
+    // turned console brackets under the outer sill
+    cyl('office:bracket', [cx + dx, 0.72, fw], [cx + dx, cTop - 0.06, fw + 0.27], 0.022, 0.016, '#3a2a30', 8);
+    a.ellipsoid('office:bracket-boss', [cx + dx, 0.72, fw + 0.01], [0.03, 0.03, 0.02], BRASS, w);
+  }
+  // on the sill: the ticket roll on its spindle, the coin dish with coins, a tray of loose tickets
+  const sillZ = fw + 0.17;
+  cyl('office:roll-spindle', [O.x1 - 0.12, cTop, sillZ - 0.05], [O.x1 - 0.12, cTop + 0.12, sillZ - 0.05], 0.006, 0.006, BRASS, 6);
+  cyl('office:ticket-roll', [O.x1 - 0.12, cTop + 0.005, sillZ - 0.05], [O.x1 - 0.12, cTop + 0.055, sillZ - 0.05], 0.05, 0.05, '#c8584a', 18);
+  cyl('office:roll-core', [O.x1 - 0.12, cTop + 0.055, sillZ - 0.05], [O.x1 - 0.12, cTop + 0.057, sillZ - 0.05], 0.02, 0.02, '#e0c8a0', 10);
+  const dish = new THREE.Mesh(
+    new THREE.LatheGeometry([new THREE.Vector2(0, 0), new THREE.Vector2(0.05, 0.0), new THREE.Vector2(0.075, 0.012), new THREE.Vector2(0.085, 0.022), new THREE.Vector2(0.08, 0.024)], 20),
+    new THREE.MeshStandardMaterial({ color: '#a8884a', metalness: 0.5, roughness: 0.45, side: THREE.DoubleSide }),
+  );
+  dish.position.set(O.x0 + 0.13, cTop + 0.001, sillZ - 0.02);
+  dish.name = 'office:coin-dish';
+  w.add(dish);
+  for (let i = 0; i < 5; i++) {
+    const coin = cyl('office:coin', [0, 0, 0], [0, 0.004, 0], 0.013, 0.013, i % 2 ? '#c8b070' : '#a8a8a0', 12);
+    coin.position.set(O.x0 + 0.11 + 0.035 * Math.cos(i * 2.4), cTop + 0.006 + i * 0.0015, sillZ - 0.02 + 0.03 * Math.sin(i * 2.4));
+  }
+  // a cash box and a few loose tickets on the inner desk
+  box('office:cash-box', [O.x0 + 0.12, cTop + 0.05, inner - 0.32], [0.2, 0.1, 0.16], '#3c3a52', 0.01);
+  for (let i = 0; i < 3; i++) {
+    const t = box('office:loose-ticket', [O.x1 - 0.2 + i * 0.03, cTop + 0.002 + i * 0.001, inner - 0.25 + i * 0.02], [0.06, 0.002, 0.035], i === 1 ? '#d9c39a' : '#c8584a', 0.006);
+    t.rotation.y = 0.3 * i - 0.2;
+  }
+
+  /* ----- window joinery: architrave, head moulding with keystone, colonnettes ----- */
+  const fr = '#2e2236';
+  box('window:stile-l', [O.x0 - 0.035, (O.y0 + O.y1) / 2, fw + 0.025], [0.07, O.y1 - O.y0 + 0.08, 0.05], fr);
+  box('window:stile-r', [O.x1 + 0.035, (O.y0 + O.y1) / 2, fw + 0.025], [0.07, O.y1 - O.y0 + 0.08, 0.05], fr);
+  box('window:head', [cx, O.y1 + 0.05, fw + 0.03], [ow + 0.22, 0.1, 0.06], fr);
+  box('window:head-cap', [cx, O.y1 + 0.11, fw + 0.05], [ow + 0.3, 0.03, 0.1], '#3e2e44');
+  box('window:keystone', [cx, O.y1 + 0.05, fw + 0.065], [0.08, 0.12, 0.02], '#b08850', 0.01);
+  for (const x of [O.x0 - 0.035, O.x1 + 0.035]) cyl('window:colonnette', [x, O.y0 + 0.02, fw + 0.06], [x, O.y1 - 0.02, fw + 0.06], 0.018, 0.016, '#4a3a52', 10);
+  // reveals (the opening's own sides) in a lighter, lamp-warmed tone
+  box('window:reveal-l', [O.x0 + 0.004, (O.y0 + O.y1) / 2, fw - wt / 2], [0.008, O.y1 - O.y0, wt], '#7a5a5e', 0.01);
+  box('window:reveal-r', [O.x1 - 0.004, (O.y0 + O.y1) / 2, fw - wt / 2], [0.008, O.y1 - O.y0, wt], '#7a5a5e', 0.01);
+  box('window:reveal-top', [cx, O.y1 - 0.004, fw - wt / 2], [ow, 0.008, wt], '#6a4a52', 0.01);
+
+  /* ----- striped awning with a scalloped valance over the window ----- */
+  const aw = { y: O.y1 + 0.34, out: 0.42, x0: O.x0 - 0.14, x1: O.x1 + 0.14 };
+  const stripes = 8;
+  for (let i = 0; i < stripes; i++) {
+    const x0 = aw.x0 + ((aw.x1 - aw.x0) * i) / stripes;
+    const x1 = aw.x0 + ((aw.x1 - aw.x0) * (i + 1)) / stripes;
+    const m = box('awning:stripe', [(x0 + x1) / 2, aw.y - 0.11, fw + aw.out / 2], [x1 - x0, 0.012, Math.hypot(aw.out, 0.22)], i % 2 ? '#d9c8a0' : '#a8443a', 0.012);
+    m.rotation.x = Math.atan2(0.22, aw.out);
+  }
+  const scal = new THREE.CircleGeometry(0.05, 10, Math.PI, Math.PI);
+  for (let i = 0; i < 9; i++) {
+    const x = aw.x0 + 0.05 + (i * (aw.x1 - aw.x0 - 0.1)) / 8;
+    const m = new THREE.Mesh(scal, pg(i % 2 ? '#a8443a' : '#d9c8a0', 0.01));
+    m.material.side = THREE.DoubleSide;
+    m.position.set(x, aw.y - 0.225, fw + aw.out + 0.002);
+    m.name = 'awning:scallop';
+    w.add(m);
+  }
+  box('awning:valance-rod', [(aw.x0 + aw.x1) / 2, aw.y - 0.222, fw + aw.out], [aw.x1 - aw.x0 + 0.04, 0.012, 0.012], '#2a2030');
+  for (const x of [aw.x0, aw.x1]) cyl('awning:stay', [x, aw.y + 0.05, fw], [x, aw.y - 0.22, fw + aw.out], 0.008, 0.008, IRON, 6);
+  // the painted sign board above (colour only)
+  box('wing:sign', [cx, aw.y + 0.34, fw + 0.03], [0.86, 0.4, 0.05], '#d9b36a', 0.012);
+  box('wing:sign-band', [cx, aw.y + 0.34, fw + 0.06], [0.66, 0.12, 0.02], '#b0503e', 0.015);
+
+  /* ----- light: a gas bracket inside (warm on her face), a lantern outside the left jamb ----- */
+  const inLamp = new THREE.Vector3(K.x0 + 0.16, 1.82, inner - 0.28);
+  cyl('office:gas-bracket', [K.x0 + 0.06, 1.74, inner - 0.28], [inLamp.x, inLamp.y - 0.06, inLamp.z], 0.01, 0.008, BRASS, 6);
+  const shade = new THREE.Mesh(new THREE.SphereGeometry(0.06, 16, 10), s.glow);
+  shade.position.copy(inLamp);
+  shade.name = 'office:lamp-globe';
+  w.add(shade);
+  sprite(s, w, inLamp, 0.45);
+  const pl = new THREE.PointLight('#ffb070', 2.2, 0, 2);
+  pl.position.copy(inLamp).add(new THREE.Vector3(0.08, 0, 0.12));
+  pl.name = 'office:gaslight';
+  w.add(pl);
+  const outLamp = new THREE.Vector3(O.x0 - 0.2, O.y1 + 0.12, fw + 0.24);
+  cyl('wing:lamp-arm', [O.x0 - 0.2, O.y1 + 0.12, fw], [outLamp.x, outLamp.y, outLamp.z - 0.06], 0.009, 0.009, IRON, 6);
+  const glob = new THREE.Mesh(new THREE.SphereGeometry(0.065, 14, 10), s.glow);
+  glob.position.copy(outLamp);
+  glob.name = 'wing:lamp';
+  w.add(glob);
+  cyl('wing:lamp-cap', [outLamp.x, outLamp.y + 0.05, outLamp.z], [outLamp.x, outLamp.y + 0.1, outLamp.z], 0.05, 0.01, '#2a2030', 10);
+  sprite(s, w, outLamp, 0.55);
+  const pl2 = new THREE.PointLight('#ffb469', 3.5, 0, 2);
+  pl2.position.copy(outLamp).add(new THREE.Vector3(0.1, -0.1, 0.2));
+  w.add(pl2);
+
+  /* ----- the seller ----- */
+  const asset = s.seller;
+  if (asset) {
+    const L = asset.landmarks as Record<string, number[] & number>;
+    const fingersLow = L.fingersLow as unknown as number;
+    const eye = [(L.eyeL[0] + L.eyeR[0]) / 2, (L.eyeL[1] + L.eyeR[1]) / 2, (L.eyeL[2] + L.eyeR[2]) / 2];
+    const mesh = sellerMesh(asset);
+    // fingertips of her resting hand on the counter; her eyes 0.2 m inside the window, centred in it
+    mesh.position.set(cx + 0.02 - eye[0], cTop + 0.003 - fingersLow, fw - wt - 0.1 - eye[2]);
+    w.add(mesh);
+    a.mark('seller', mesh, mesh.localToWorld(new THREE.Vector3(eye[0], eye[1], eye[2])));
+  } else {
+    // stand-in when the asset is missing: a dim figure at the counter
+    a.ellipsoid('wing:seller-body', [cx, 1.24, fw - 0.25], [0.19, 0.24, 0.12], '#4a2840', w);
+    a.ellipsoid('wing:seller-head', [cx, 1.55, fw - 0.25], [0.075, 0.095, 0.085], '#b8846c', w);
+  }
 }

@@ -442,6 +442,164 @@ float gPix;
 vec2 gWx;
 vec2 gWy;
 
+// ---------------------------------------------------------------------------------------------
+// Painted sky (src/atelier/sky.ts, baked by tools/sky/bake_skies.py from the painting's own open
+// sky): one surface by direction from the painter's eye, so it is fixed in the world, has no seam,
+// sector or corner and a regular zenith. Three layers:
+//  - colour: the world's measured horizon, upper-sky and zenith colours by elevation, with authored
+//    glows (a sunrise, gas light), calibrated toward the canvas's own sky along its top and side
+//    edges so the two meet in colour, relaxing with angular distance from the canvas;
+//  - weather: a tile quilted from the painting's (and its studies') genuine sky, laid on a cloud
+//    deck so its masses foreshorten into flat banks toward the horizon and pass through the zenith
+//    unchanged, at the canvas's own mark scale where the deck meets the canvas;
+//  - pigment (divisionist worlds): juxtaposed dots of the sky's measured palette at the measured
+//    dot size, constant in angle, drawn on cells of direction space (no pole, no seam).
+// Each view (the plate or surround and the three studies) keeps only its land: where the bake keyed
+// it as open sky, this one sky stands instead, so no view's own sky, hue or outline shows.
+uniform float uSkyOn;
+uniform sampler2D uSkyTile;
+uniform sampler2D uSkyKey;     // 2 x 3 cells: [canvas, left], [right, back], [surround, -]
+uniform sampler2D uSkyEdge;    // 32 x 3: the canvas's own sky along its top, left and right edges (a: confidence)
+uniform vec3 uSkyHz;
+uniform vec3 uSkyUp;
+uniform vec3 uSkyZen;
+uniform vec3 uSkyTileMean;
+uniform vec4 uSkyDeck;         // deck height, tile scale, cloud amount, horizon haze
+uniform vec2 uSkyRot;
+uniform float uSkySigma;       // angular reach of the canvas calibration (radians)
+uniform vec4 uSkyDot;          // cell (radians), amount, dot radius (cells), warm share inside a glow
+uniform vec4 uSkyPal[6];       // pigment offsets (sRGB units) and cumulative weight
+uniform vec3 uSkyWarm;
+uniform vec3 uGlowF[4];
+uniform vec3 uGlowE[4];
+uniform vec4 uGlowW[4];        // half width (az), half height (elev), amount
+uniform vec3 uGlowC[4];
+
+// screen derivatives of the eye direction, set once in main()
+vec3 gDx;
+vec3 gDy;
+
+vec3 skyField(vec3 d, float elev, out float glow) {
+  float e = max(elev, 0.0);
+  vec3 c = e < 0.5 ? mix(uSkyHz, uSkyUp, pow(e / 0.5, 0.85)) : mix(uSkyUp, uSkyZen, smoothstep(0.0, 1.0, (e - 0.5) / 1.0708));
+  glow = 0.0;
+  for (int i = 0; i < 4; i++) {
+    vec4 w = uGlowW[i];
+    if (w.z <= 0.0) continue;
+    vec3 f = uGlowF[i];
+    vec3 ea = uGlowE[i];
+    float ax = atan(dot(d, ea), dot(d, f)) / w.x;
+    float ay = (asin(clamp(dot(d, cross(ea, f)), -1.0, 1.0))) / w.y;
+    float g = exp(-ax * ax - ay * ay) * w.z;
+    c = mix(c, uGlowC[i], g);
+    glow = max(glow, g);
+  }
+  return c;
+}
+
+// the painter's ray through image point uv (top-left), in world directions
+vec3 skyCanvasDir(vec2 uv) {
+  vec3 c = vec3((2.0 * uv.x - 1.0) * uTan.x, (1.0 - 2.0 * uv.y) * uTan.y, 1.0);
+  return normalize(vec3(c.x, c.y * uPitch.x + c.z * uPitch.y, c.y * uPitch.y - c.z * uPitch.x));
+}
+
+// colour ratio that brings the sky to the canvas's own sky where it meets the canvas
+vec3 skyCalib(vec3 d) {
+  vec3 c = vec3(d.x, d.y * uPitch.x + d.z * uPitch.y, d.y * uPitch.y - d.z * uPitch.x);
+  if (c.z < 0.06) return vec3(1.0);
+  vec2 uv = atUV(c);
+  float ox = max(max(-uv.x, uv.x - 1.0), 0.0);
+  float oy = max(-uv.y, 0.0);
+  float dist = length(vec2(ox * 2.0 * uTan.x, oy * 2.0 * uTan.y));
+  if (dist > 3.0 * uSkySigma) return vec3(1.0);
+  vec2 uc = clamp(uv, 0.0, 1.0);
+  float st = uv.y;
+  float ss = min(uv.x, 1.0 - uv.x);
+  float wt = smoothstep(-0.04, 0.04, ss - st);
+  float side = uv.x < 0.5 ? 1.5 : 2.5;
+  vec4 top = texture(uSkyEdge, vec2(uc.x, 0.5 / 3.0));
+  vec4 sd = texture(uSkyEdge, vec2(uc.y, side / 3.0));
+  vec4 e = mix(sd, top, wt);
+  float w = e.a * exp(-(dist * dist) / (uSkySigma * uSkySigma));
+  if (w <= 0.002) return vec3(1.0);
+  vec2 ue = mix(vec2(uv.x < 0.5 ? 0.08 : 0.92, uc.y), vec2(uc.x, 0.09), wt);
+  vec3 de = skyCanvasDir(ue);
+  float g;
+  vec3 fe = skyField(de, asin(clamp(de.y, -1.0, 1.0)), g);
+  return mix(vec3(1.0), clamp(e.rgb / max(fe, vec3(1e-4)), vec3(0.3), vec3(3.0)), w);
+}
+
+// the quilted sky tile on a cloud deck overhead, as a colour ratio about its mean
+vec3 skyCloud(vec3 d, float elev) {
+  float y = max(d.y, 0.0) + uSkyDeck.x;
+  vec2 p = d.xz / y;
+  float up = d.y > 0.0 ? 1.0 : 0.0;
+  vec2 jx = (gDx.xz - p * gDx.y * up) / y;
+  vec2 jy = (gDy.xz - p * gDy.y * up) / y;
+  mat2 R = mat2(uSkyRot.x, uSkyRot.y, -uSkyRot.y, uSkyRot.x);
+  float K = uSkyDeck.y;
+  vec3 t = textureGrad(uSkyTile, R * p * K, R * jx * K, R * jy * K).rgb;
+  vec3 r = t / max(uSkyTileMean, vec3(1e-4));
+  float a = uSkyDeck.z * smoothstep(-0.004, 0.03 + 0.22 * uSkyDeck.w, elev);
+  return mix(vec3(1.0), r, a);
+}
+
+// divisionist pigment: the topmost of the dots that can reach this direction (8 cells of a jittered
+// grid in direction space), its colour an offset from the sky's measured palette, gas-lit warm dots
+// more frequent inside a glow; the optical mean stays the sky colour beneath
+vec3 skyDots(vec3 d, vec3 base, float glow) {
+  float cell = uSkyDot.x;
+  float fade = 1.0 - smoothstep(0.55, 1.2, gPix / cell);
+  if (fade <= 0.0 || uSkyDot.y <= 0.0) return base;
+  vec3 q = d / cell;
+  vec3 i0 = floor(q - 0.5);
+  float bz = -1.0;
+  float cov = 0.0;
+  float pick = 0.0;
+  for (int k = 0; k < 8; k++) {
+    vec3 cc = i0 + vec3(float(k & 1), float((k >> 1) & 1), float((k >> 2) & 1));
+    float h1 = atHash(cc);
+    float h2 = atHash(cc + 19.19);
+    float h3 = atHash(cc + 47.3);
+    float h4 = atHash(cc + 83.7);
+    vec3 ctr = cc + 0.5 + (vec3(h1, h2, h3) - 0.5) * 0.5;
+    vec3 v = q - ctr;
+    v -= d * dot(v, d);
+    float rad = uSkyDot.z * (0.78 + 0.44 * h4);
+    float r = length(v) / rad;
+    float aa = gPix / (cell * rad);
+    float cv = 1.0 - smoothstep(1.0 - 0.12 - aa, 1.0 + aa, r);
+    float z = fract(h1 * 13.7 + h4 * 3.1);
+    if (cv > 0.02 && z > bz) {
+      bz = z;
+      cov = cv;
+      pick = fract(h2 * 7.31 + h3 * 2.17);
+    }
+  }
+  vec3 off = uSkyPal[5].rgb;
+  for (int i = 5; i >= 0; i--) if (pick <= uSkyPal[i].w) off = uSkyPal[i].rgb;
+  if (fract(pick * 5.3 + 0.21) < glow * uSkyDot.w) off = uSkyWarm;
+  vec3 s = pow(max(base, vec3(0.0)), vec3(1.0 / 2.2)) + off * uSkyDot.y * cov * fade;
+  return pow(max(s, vec3(0.0)), vec3(2.2));
+}
+
+vec3 paintedSky(vec3 d, float elev) {
+  float glow;
+  vec3 c = skyField(d, elev, glow);
+  c *= skyCalib(d);
+  c *= skyCloud(d, elev);
+  return skyDots(d, c, glow);
+}
+
+// open sky of view slot (0 canvas, 1 left, 2 right, 3 back, 4 surround) at its image point uv
+float skyKey(float slot, vec2 uv) {
+  vec2 cellRC = slot < 0.5 ? vec2(0.0, 0.0) : slot < 1.5 ? vec2(0.0, 1.0) : slot < 2.5 ? vec2(1.0, 0.0) : slot < 3.5 ? vec2(1.0, 1.0) : vec2(2.0, 0.0);
+  const float e = 0.6 / 128.0;
+  vec2 q = clamp(uv, 0.0, 1.0) * (1.0 - 2.0 * e) + e;
+  return texture(uSkyKey, vec2((cellRC.y + q.x) / 2.0, 1.0 - (cellRC.x + q.y) / 3.0)).r;
+}
+
+
 vec3 lowFar() { return uKind > 1.5 ? uSkyL : mix(uSkyL, uGroundF, 0.4); }
 
 // image point (top-left uv) and forward component of direction d in a pinhole view with
@@ -514,7 +672,7 @@ vec3 skyOver(sampler2D tex, vec3 d, float s, float elev, vec3 sky, bool study, o
 // distance band is used: sky above, the horizon and a bounded strip below it; the band is
 // clamped below that strip so the study's near ground, rocks or figures never come in (that
 // region belongs to the terrain's world-space paint and the authored objects on it).
-vec3 viewPaint(sampler2D tex, vec3 d, float elev, float heading, float pitch, vec2 tn, float hz, float crop, bool study, vec3 sky) {
+vec3 viewPaint(sampler2D tex, vec3 d, float elev, float heading, float pitch, vec2 tn, float hz, float crop, bool study, vec3 sky, float slot) {
   vec3 p = viewUV(d, heading, pitch, tn);
   float lod = viewLod(tex, tn.x);
   float u = study ? clamp(tri(p.x), 0.003, 0.997) : INSET + (1.0 - 2.0 * INSET) * tri((p.x - INSET) / (1.0 - 2.0 * INSET));
@@ -525,6 +683,19 @@ vec3 viewPaint(sampler2D tex, vec3 d, float elev, float heading, float pitch, ve
     vec3 c = textureLod(tex, atTex(vec2(u, clamp(v, top, 1.0 - top))), lod).rgb;
     c = mix(c, sky, smoothstep(0.0, 0.3, top - v));
     return mix(c, lowFar(), smoothstep(0.0, 0.3, v - 1.0 + top));
+  }
+  if (uSkyOn > 0.5) {
+    // painted sky: the view contributes only its land; its open sky (as keyed by the bake), the
+    // rows over its top edge and anything behind its camera (no projective mirror) are the one sky
+    if (p.z < 0.05) return sky;
+    float jt = (atFbm(d * vec3(23.0, 9.0, 23.0) + 4.2) - 0.5) * 0.022;
+    float topOpen = 1.0 - smoothstep(top, top + (study ? 0.05 : 0.03), v + jt);
+    if (topOpen >= 1.0) return sky;
+    float lowS = min(hz + crop, 1.0 - top);
+    float vbS = min(v, lowS);
+    vec3 cS = textureLod(tex, atTex(vec2(u, vbS)), lod + 2.0 * smoothstep(lowS - 0.02, lowS + 0.1, v)).rgb;
+    float open = skyKey(slot, vec2(u, max(vbS, top)));
+    return mix(cS, sky, max(open, topOpen));
   }
   // the top rows of the plate (or surround) dissolve, along a brushy line, into a sky continuation
   // that holds only the low-frequency colour of its own top band (no copied rows) and relaxes upward
@@ -614,11 +785,11 @@ vec3 envLand(vec3 c, vec3 sky, vec2 open) {
 vec3 viewAt(float i, vec3 d, float elev, vec3 sky, float studyPitch) {
   vec2 tn = uTan * STUDY_K;
   if (abs(i) > 1.5) {
-    if (uHasSide.z > 0.5) return viewPaint(uSideB, d, elev, 3.14159265359, studyPitch, tn, uSideHz, CROP_LOW, true, sky);
+    if (uHasSide.z > 0.5) return viewPaint(uSideB, d, elev, 3.14159265359, studyPitch, tn, uSideHz, CROP_LOW, true, sky, 3.0);
   } else if (i > 0.5) {
-    if (uHasSide.y > 0.5) return viewPaint(uSideR, d, elev, 1.57079632679, studyPitch, tn, uSideHz, CROP_LOW, true, sky);
+    if (uHasSide.y > 0.5) return viewPaint(uSideR, d, elev, 1.57079632679, studyPitch, tn, uSideHz, CROP_LOW, true, sky, 2.0);
   } else if (i < -0.5) {
-    if (uHasSide.x > 0.5) return viewPaint(uSideL, d, elev, -1.57079632679, studyPitch, tn, uSideHz, CROP_LOW, true, sky);
+    if (uHasSide.x > 0.5) return viewPaint(uSideL, d, elev, -1.57079632679, studyPitch, tn, uSideHz, CROP_LOW, true, sky, 1.0);
   } else {
     if (uSurOn > 0.5) {
       // the registered surround is the front view, the canvas centred in it (same eye, same pitch)
@@ -626,12 +797,12 @@ vec3 viewAt(float i, vec3 d, float elev, vec3 sky, float studyPitch) {
       vec2 open = vec2(0.0);
       if (uEnvOn > 0.5) d = envSink(d, elev, atan(uTan.x / sz.x), open);
       if (open.x >= 1.0) return sky;
-      return envLand(viewPaint(uSur, d, elev, 0.0, uPitchRad, uTan / sz, uSurRect.y + uHorizon * sz.y, CROP_LOW * sz.y, false, sky), sky, open);
+      return envLand(viewPaint(uSur, d, elev, 0.0, uPitchRad, uTan / sz, uSurRect.y + uHorizon * sz.y, CROP_LOW * sz.y, false, sky, 4.0), sky, open);
     }
     vec2 open = vec2(0.0);
     if (uEnvOn > 0.5) d = envSink(d, elev, uHalfH, open);
     if (open.x >= 1.0) return sky;
-    return envLand(viewPaint(uPlate, d, elev, 0.0, uPitchRad, uTan, uHorizon, CROP_LOW, false, sky), sky, open);
+    return envLand(viewPaint(uPlate, d, elev, 0.0, uPitchRad, uTan, uHorizon, CROP_LOW, false, sky, 0.0), sky, open);
   }
   // no study for this direction: the sky over the far ground colour
   return mix(sky, lowFar(), smoothstep(uHorizonElev + 0.02, uHorizonElev - 0.06, elev));
@@ -642,7 +813,7 @@ vec3 viewAt(float i, vec3 d, float elev, vec3 sky, float studyPitch) {
 // a little past its edges by mirroring, and handed over halfway across the gap between two
 // views with a brush-scale dissolve, so turning through a corner never crosses a hard seam.
 vec3 farOut(vec3 d, float elev, float az) {
-  vec3 sky = uEnvOn > 0.5 ? envSky(d, elev) : skyGrad(d, elev);
+  vec3 sky = uSkyOn > 0.5 ? paintedSky(d, elev) : uEnvOn > 0.5 ? envSky(d, elev) : skyGrad(d, elev);
   float studyPitch = uKind > 1.5 ? uPitchRad : uHorizonElev - atan((1.0 - 2.0 * uSideHz) * uTan.y * STUDY_K);
   float hS = atan(uTan.x * STUDY_K);
   float q = 1.57079632679;
@@ -691,7 +862,7 @@ vec3 farOut(vec3 d, float elev, float az) {
   vec3 col = vec3(0.0);
   if (t < 0.999) col += viewAt(seg, d, elev, sky, studyPitch) * (1.0 - t);
   if (t > 0.001) col += viewAt(seg + 1.0, d, elev, sky, studyPitch) * t;
-  if (uEnvOn > 0.5 && uKind < 0.5) {
+  if (uEnvOn > 0.5 && uKind < 0.5 && uSkyOn < 0.5) {
     // above the canvas every view gives way to the one sky on a level, cloud-broken line, well
     // before any view's own top edge or corner can show (the canvas itself is laid over this)
     float e0 = uPitchRad + atan(uTan.y) + 0.035;
@@ -766,10 +937,11 @@ vec3 farField(vec3 d, vec3 c, float elev, float az) {
     float jt = (atFbm(d * vec3(31.0, 63.0, 31.0) + 1.3) - 0.5) * 0.024;
     // with a registered surround the trim clears slivers of frame and primed margins (the surround
     // carries on there, colour-matched); without one only the narrowest sliver is given up
-    vec2 trim = uSurOn > 0.5 ? vec2(0.03, 0.058) : vec2(0.006, 0.03);
+    vec2 trim = uSurOn > 0.5 ? vec2(0.03, 0.058) : uSkyOn > 0.5 ? vec2(0.012, 0.038) : vec2(0.006, 0.03);
     float w = smoothstep(trim.x, trim.y, e + jt) * step(0.0, e);
     // at the top the far function is the same plate dissolving into its sky continuation: let it lead
-    if (uSurOn < 0.5) w *= smoothstep(0.0, 0.045, uv.y + jt);
+    // (painted sky: clear of the sliver of frame many originals carry along their top edge)
+    if (uSurOn < 0.5) w *= uSkyOn > 0.5 ? smoothstep(0.014, 0.06, uv.y + jt) : smoothstep(0.0, 0.045, uv.y + jt);
     vec3 p = texture(uPlate, atTex(clamp(uv, 0.0, 1.0))).rgb;
     col = mix(col, p, w);
   }
@@ -854,7 +1026,10 @@ vec3 ground(vec3 c) {
 void main() {
   vec3 c = atCam(vW);
   vec3 col;
-  gPix = 0.7 * length(fwidth(normalize(vW - uEye)));
+  vec3 dEye = normalize(vW - uEye);
+  gDx = dFdx(dEye);
+  gDy = dFdy(dEye);
+  gPix = 0.7 * length(fwidth(dEye));
   gWx = dFdx(vW.xz);
   gWy = dFdy(vW.xz);
 #if ATELIER_ROLE == 0

@@ -1,15 +1,15 @@
 import * as THREE from 'three';
 import type { AtelierContext } from '../../atelier';
-import { bell, leg, pupil, SHOE, SKIN, TULLE } from './dancers';
+import { bell, leg, TULLE } from './dancers';
+import { buildCast } from './cast';
 import { Painted, WALL, fold, insideOutline } from './paint';
-import { COS, CX, CZ, MID, ROOM, SIN, TOP, toRoom, toWorld } from './plan';
+import { COS, CX, CZ, MID, SIN, TOP, toRoom } from './plan';
 import * as T from './traces';
 
 type V3 = [number, number, number];
 const arr = (p: THREE.Vector3): V3 => [p.x, p.y, p.z];
 
 const TULLE_SHADE = '#8f8f82';
-const HAIR_DARK = '#1c140d';
 
 /** Where the painter's ray through (u, v) meets the green wall (s = 0). */
 function onWall(a: AtelierContext, u: number, v: number): { p: THREE.Vector3; t: number } {
@@ -51,22 +51,47 @@ export function buildWallPieces(a: AtelierContext, room: THREE.Group): void {
   a.mark('mirror', rail, tl.p);
 
   const glass = new Painted();
+  /** lowest source row of the glass the painter saw past the heads in front of it */
+  const seenTo = (u: number): number => {
+    const uu = Math.min(0.528, Math.max(0.374, u));
+    const ramp = (x0: number, x1: number) => {
+      const k = Math.min(1, Math.max(0, (uu - x0) / (x1 - x0)));
+      return k * k * (3 - 2 * k);
+    };
+    return 0.21 + 0.058 * ramp(0.397, 0.409) + 0.032 * ramp(0.49, 0.51);
+  };
   glass.projected(
     a,
     84,
     84,
     (fx, fy) => local(0.03, top - f - fy * (top - bottom - 2 * f), tHi - f - fx * (tHi - tLo - 2 * f)),
     (u, v) => {
-      // keep the reflected window and pupils; fold away the heads that stood in front of the glass
-      const uu = Math.min(0.528, Math.max(0.374, u));
-      const ramp = (x0: number, x1: number) => {
-        const k = Math.min(1, Math.max(0, (uu - x0) / (x1 - x0)));
-        return k * k * (3 - 2 * k);
-      };
-      const vMax = 0.21 + 0.058 * ramp(0.397, 0.409) + 0.032 * ramp(0.49, 0.51);
-      let vv = v > vMax ? vMax - (v - vMax) : v;
-      vv = Math.max(0.102, vv);
-      return [uu, vv];
+      // keep the reflected window and pupils. Below what the heads hid, the window side carries its
+      // roofs a little lower and then the reflected green wall under the sill; the pupils' side
+      // carries a narrow band of their reflected tulle and legs, laid mirror to mirror at the painted
+      // scale. No reflected face or hand is copied a second time, and nothing is stretched.
+      const uu = u < 0.374 ? Math.min(0.39, 0.374 + (0.374 - u)) : Math.min(0.528, u);
+      const vMax = seenTo(u);
+      if (v <= vMax) return [uu, Math.max(0.102, v)];
+      if (uu < 0.436) {
+        // the window's panes go on down, reflected once about the cut (so the join has no seam), to a
+        // level sill at row 0.3; under it the reflected green wall
+        const sill = 0.3;
+        if (v < sill) return [uu, Math.max(0.112, vMax - 0.002 - (v - vMax))];
+        const tri = (x: number) => 1 - Math.abs(1 - (((x % 2) + 2) % 2));
+        return [0.115 + 0.11 * tri((uu - 0.36) / 0.05), 0.09 + 0.18 * tri((v - sill) / 0.09)];
+      }
+      const band = 0.036;
+      const q = (v - vMax) / band;
+      return [uu, vMax - 0.002 - band * (1 - Math.abs(1 - (((q % 2) + 2) % 2)))];
+    },
+    undefined,
+    // and darkens toward the reflected floor and dado behind the painter
+    (p) => {
+      const q = a.project(p);
+      if (!q) return [1, 1, 1];
+      const k = Math.min(1, Math.max(0, (q.v - seenTo(q.u)) / 0.1));
+      return [1 - 0.3 * k, 1 - 0.28 * k, 1 - 0.22 * k];
     },
   );
   glass.mesh(a, 'mirror:glass', a.scene);
@@ -191,57 +216,9 @@ export function buildStand(a: AtelierContext): void {
 export function buildFigures(a: AtelierContext, room: THREE.Group): void {
   const P = (u: number, v: number, d: number): V3 => arr(a.pixel(u, v, d));
 
-  /* ----- red-bow dancer reading at the stand ----- */
-  const dA = 2.28;
-  const body = a.relief({ name: 'dancer', outline: T.DANCER_BODY, depth: dA, thickness: 0.3, color: '#8a7455', shape: 'rounded' });
-  a.relief({ name: 'dancer:tutu', outline: T.DANCER_TUTU, depth: dA + 0.02, thickness: 0.86, color: TULLE_SHADE, shape: 'cloth', relief: 0.5 });
-  a.relief({ name: 'dancer:leg-mid', outline: T.DANCER_LEG_MID, depth: 2.22, thickness: 0.1, color: '#a37f66', shape: 'rounded', relief: 0.5, base: false });
-  a.relief({ name: 'dancer:leg-right', outline: T.DANCER_LEG_RIGHT, depth: 2.3, thickness: 0.1, color: '#a37f66', shape: 'rounded', relief: 0.5, base: false });
-  // chignon, the red bow and the pink flower as real knots in her hair
-  a.ellipsoid('dancer:chignon', P(0.35, 0.352, dA + 0.13), [0.075, 0.06, 0.07], HAIR_DARK, body);
-  const bow = new THREE.Group();
-  bow.name = 'dancer:red-bow';
-  body.add(bow);
-  a.ellipsoid('dancer:bow-loop', P(0.381, 0.363, dA + 0.02), [0.035, 0.03, 0.05], '#a02c16', bow);
-  a.ellipsoid('dancer:bow-loop', P(0.396, 0.366, dA + 0.05), [0.035, 0.032, 0.05], '#b2361c', bow);
-  a.ellipsoid('dancer:flower', P(0.334, 0.345, dA + 0.03), [0.025, 0.025, 0.04], '#c98a80', body);
-  a.mark('red-bow', bow, a.pixel(0.3879, 0.3624, dA - 0.09));
-  // under-layers of tulle and the back of her legs, hidden from the easel
-  bell(a, 'dancer:petticoat', body, P(0.4, 0.57, dA + 0.08), 0.1, 0.3, 0.33, '#9d9c8e', 2);
-  a.limb('dancer:sash-tail', P(0.4, 0.55, dA + 0.14), P(0.41, 0.62, dA + 0.3), 0.03, 0.045, '#bdbaa8', body);
-
-  /* ----- blonde pupil with the braid, her resting foot, and the tall brunette ----- */
-  const dF = 2.8;
-  const blonde = a.relief({ name: 'blonde', outline: T.BLONDE, depth: dF, thickness: 0.28, color: '#8c7350', shape: 'rounded' });
-  a.relief({ name: 'blonde:resting-leg', outline: T.RESTING_LEG, depth: 2.62, thickness: 0.1, color: '#a8826b', shape: 'rounded', relief: 0.5, base: false });
-  const fw = a.pixel(0.262, 0.5, dF + 0.04);
-  bell(a, 'blonde:tutu', blonde, [fw.x + 0.05, 1.02, fw.z], 0.1, 0.25, 0.42, TULLE, 5);
-  leg(a, 'blonde:leg', blonde, [fw.x + 0.1, 0.66, fw.z], [fw.x + 0.16, 0, fw.z - 0.06]);
-  const knee = a.pixel(0.274, 0.79, 2.62);
-  a.limb('blonde:thigh', [fw.x - 0.03, 0.66, fw.z], arr(knee), 0.066, 0.05, '#c4a088', blonde);
-  a.ellipsoid('blonde:chignon', P(0.245, 0.33, dF + 0.12), [0.07, 0.06, 0.065], '#6b5222', blonde);
-  a.limb('blonde:braid', P(0.207, 0.36, dF + 0.1), P(0.2, 0.45, dF + 0.13), 0.022, 0.014, '#6b5222', blonde);
-
-  const dG = 3.1;
-  const brunette = a.relief({ name: 'brunette', outline: T.BRUNETTE, depth: dG, thickness: 0.28, color: '#4a3524', shape: 'rounded' });
-  const gw = a.pixel(0.352, 0.35, dG + 0.05);
-  a.ellipsoid('brunette:bodice', [gw.x, 1.3, gw.z + 0.01], [0.13, 0.24, 0.095], '#bdb9a6', brunette);
-  bell(a, 'brunette:tutu', brunette, [gw.x, 1.12, gw.z], 0.1, 0.27, 0.46, TULLE, 9);
-  leg(a, 'brunette:leg', brunette, [gw.x - 0.07, 0.7, gw.z], [gw.x - 0.1, 0, gw.z - 0.02]);
-  leg(a, 'brunette:leg', brunette, [gw.x + 0.07, 0.7, gw.z], [gw.x + 0.09, 0, gw.z + 0.04]);
-  a.limb('brunette:hair', P(0.33, 0.26, dG + 0.13), P(0.325, 0.345, dG + 0.15), 0.07, 0.05, '#20160e', brunette);
-
-  /* ----- pupil seated on the piano, seen from behind ----- */
-  const dE = 3.7;
-  const seated = a.relief({ name: 'piano-pupil', outline: T.SEATED_PUPIL, depth: dE, thickness: 0.26, color: '#9a8468', shape: 'rounded', base: false });
+  /* ----- the class itself: solid, joined figures (cast.ts) ----- */
+  buildCast(a, room);
   a.erase(T.PIANO_PAINT);
-  const seat = a.pixel(0.055, 0.5, dE);
-  const [es, et] = toRoom(seat.x, seat.z);
-  // black skirt spread on the lid with her legs tucked under it, a shoe showing, the arm past the frame edge
-  a.ellipsoid('piano-pupil:skirt', [es - 0.04, 0.94, et - 0.14], [0.17, 0.065, 0.17], '#1b1a18', room);
-  a.limb('piano-pupil:shoe', [es - 0.12, 0.93, et - 0.3], [es - 0.2, 0.93, et - 0.36], 0.03, 0.02, SHOE, room);
-  a.limb('piano-pupil:arm', P(0.01, 0.42, dE - 0.02), P(-0.03, 0.47, dE - 0.16), 0.04, 0.03, SKIN, seated);
-  a.ellipsoid('piano-pupil:chignon', P(0.06, 0.335, dE + 0.1), [0.07, 0.06, 0.07], '#6a431f', seated);
 
   /* ----- double bass lying against the piano ----- */
   const bass = a.relief({ name: 'double-bass', outline: T.BASS_BODY, depth: 2.75, thickness: 0.26, color: '#5a2f15', shape: 'rounded', relief: 0.5 });
@@ -253,53 +230,11 @@ export function buildFigures(a: AtelierContext, room: THREE.Group): void {
   const scroll = a.pixel(0.268, 0.96, 2.2);
   a.block(scroll.x - 0.25, scroll.z - 0.25, 0.12);
 
-  /* ----- pupils under the mirror ----- */
-  const dHb = 6.5;
-  const dHf = 5.5;
-  const back = a.relief({ name: 'mirror-pupils', outline: T.GROUP_BACK, depth: dHb, thickness: 0.5, color: TULLE_SHADE, shape: 'cloth' });
-  const front = a.relief({ name: 'profile-dancer', outline: T.GROUP_FRONT, depth: dHf, thickness: 0.62, color: TULLE_SHADE, shape: 'cloth', relief: 0.45 });
-  for (const [u, seed] of [
-    [0.525, 3],
-    [0.468, 7],
-  ] as Array<[number, number]>) {
-    const w = a.pixel(u, 0.42, dHb + 0.12);
-    bell(a, 'mirror-pupils:tutu', back, [w.x, 1.0, w.z], 0.1, 0.3, 0.42, TULLE, seed);
-    leg(a, 'mirror-pupils:leg', back, [w.x - 0.07, 0.66, w.z], [w.x - 0.09, 0, w.z + 0.02]);
-    leg(a, 'mirror-pupils:leg', back, [w.x + 0.07, 0.66, w.z], [w.x + 0.1, 0, w.z - 0.05]);
-  }
-  a.ellipsoid('mirror-pupils:chignon', P(0.555, 0.31, dHb + 0.16), [0.07, 0.06, 0.07], HAIR_DARK, back);
-  a.limb('mirror-pupils:blue-sash', P(0.535, 0.4, dHb + 0.2), P(0.53, 0.45, dHb + 0.3), 0.04, 0.06, '#8fb0aa', back);
-  // the profile dancer's hidden leg, pink bow and chignon
-  const fwst = a.pixel(0.63, 0.43, dHf + 0.05);
-  leg(a, 'profile-dancer:leg', front, [fwst.x - 0.08, 0.62, fwst.z], [fwst.x - 0.14, 0, fwst.z - 0.1]);
-  a.ellipsoid('profile-dancer:bow', P(0.69, 0.395, dHf + 0.12), [0.1, 0.05, 0.06], '#c19a86', front);
-  a.ellipsoid('profile-dancer:chignon', P(0.65, 0.315, dHf + 0.1), [0.075, 0.07, 0.075], '#4a3018', front);
-
-  /* ----- ballet master, his cane, and the pupils behind him ----- */
-  const dM = 4.02;
-  const master = a.relief({ name: 'master', outline: T.MASTER, depth: dM, thickness: 0.34, color: '#5f5a49', shape: 'rounded' });
-  a.mark('master', master, a.pixel(0.9017, 0.3303, dM - 0.1));
+  /* ----- the master's cane ----- */
   const cane = a.relief({ name: 'cane', outline: T.CANE, depth: 3.92, thickness: 0.032, color: '#2e2216', shape: 'rounded', relief: 0.5, base: false });
   const tip = a.fromGround(0.837, 0.698);
   a.ellipsoid('cane:ferrule', [tip.x, 0.015, tip.z], [0.014, 0.018, 0.014], '#6a5a3a', cane);
   a.block(tip.x, tip.z, 0.03);
-  // red scarf ends down his back, coat tails and heels, hidden from the easel
-  a.limb('master:scarf', P(0.905, 0.37, dM + 0.15), P(0.9, 0.45, dM + 0.19), 0.05, 0.035, '#8c2a18', master);
-  a.limb('master:coat-tail', P(0.9, 0.44, dM + 0.12), P(0.9, 0.55, dM + 0.17), 0.15, 0.17, '#57523f', master);
-  for (const u of [0.876, 0.93]) {
-    const hf = a.fromGround(u, 0.685);
-    a.limb('master:trouser', [hf.x, 0.86, hf.z - 0.12], [hf.x, 0.08, hf.z - 0.12], 0.05, 0.045, '#4f4a3a', master);
-  }
-
-  const dK = 5.4;
-  const behind = a.relief({ name: 'pupils-behind-master', outline: T.BEHIND_MASTER, depth: dK, thickness: 0.5, color: TULLE_SHADE, shape: 'cloth' });
-  // the second pupil is cut by the frame: she is completed as a modelled figure just past the edge
-  const kw = a.pixel(1.055, 0.47, dK + 0.3);
-  const [cs, ct] = toRoom(kw.x, kw.z);
-  const cut = pupil(a, 'edge-pupil', room, 'stand', { hair: '#3a2414', sash: '#a8402a', seed: 11 });
-  cut.position.set(cs, 0, ct);
-  cut.rotation.y = -Math.PI / 2 + 0.5;
-  void behind;
 
   /* ----- tribune: thirteen pupils and mothers on three steps ----- */
   const pair = a.relief({ name: 'seated-pair', outline: T.SEATED_PAIR, depth: 8.3, thickness: 0.5, color: TULLE_SHADE, shape: 'cloth', relief: 0.3, base: false });
@@ -323,30 +258,6 @@ export function buildFigures(a: AtelierContext, room: THREE.Group): void {
   // seated pair: their laps and the hands behind
   const sw = a.pixel(0.765, 0.43, 8.52);
   a.ellipsoid('seated-pair:tulle', [sw.x, LOWSEAT + 0.12, sw.z], [0.5, 0.15, 0.2], TULLE, pair);
-
-  // one more pupil on the top row, past the frame edge
-  const extra = pupil(a, 'top-row-pupil', room, 'stand', { hair: '#3a2414', sash: '#a8402a', seed: 4 });
-  extra.position.set(3.0, TOP.y + 0.02, 0.75);
-  extra.rotation.y = 0.5;
-  // and a companion for the pair behind the master, turned toward him
-  const [ks, kt] = toRoom(kw.x + 0.75, kw.z - 0.25);
-  const friend = pupil(a, 'waiting-pupil', room, 'stand', { hair: '#5a3a1a', sash: '#8fb0aa', seed: 8 });
-  friend.position.set(ks, 0, kt);
-  friend.rotation.y = -Math.PI / 2 + 0.9;
-  const [fx, fz] = toWorld(ks, kt);
-  a.block(fx, fz, 0.28);
-
-  // pupil stretching at the window barre and the one tying her shoe by the door
-  const stretch = pupil(a, 'barre-pupil', room, 'barre', { hair: '#7a5a22', sash: '#c19a86', seed: 15 });
-  stretch.position.set(ROOM.W - 0.6, 0, 7.65);
-  stretch.rotation.y = Math.PI / 2;
-  const [bx, bz] = toWorld(ROOM.W - 0.62, 7.75);
-  a.block(bx, bz, 0.3);
-  const tying = pupil(a, 'bench-pupil', room, 'seated', { hair: '#2a1a10', sash: '#8fb0aa', seed: 21 });
-  tying.position.set(5.6, -0.06, ROOM.L - 0.34);
-  tying.rotation.y = Math.PI;
-  const [tx, tz] = toWorld(5.6, ROOM.L - 0.75);
-  a.block(tx, tz, 0.25);
 }
 
 const LOWSEAT = 0.47;

@@ -8,15 +8,19 @@ import { Mesher, type V3 } from './mesh';
  * rising, in two blues; some buds still furled.
  */
 
-const GREENS = ['#145a3c', '#1b6b46', '#217a50', '#2a8a5c', '#1d7048'].map((c) => new THREE.Color(c));
-const LEAF_TIP = new THREE.Color('#4a9a68');
-const LEAF_BASE = new THREE.Color('#2e5a3a');
-const FALL_DARK = new THREE.Color('#1a2552');
-const FALL_MID = new THREE.Color('#2a4596');
-const FALL_LIGHT = new THREE.Color('#4f72c2');
-const STANDARD = new THREE.Color('#2f4ea0');
-const BUD = new THREE.Color('#222a5e');
-const STALK = new THREE.Color('#2b6b45');
+/* Kōrin's malachite: a few flat tones, a darker underlayer and lighter top strokes (sampled from the screen) */
+const GREENS = ['#127a4c', '#1a8a56', '#20935c', '#168050', '#2a9a66', '#0f6c45'].map((c) => new THREE.Color(c));
+const LEAF_BASE = new THREE.Color('#0d5a3a');
+const LEAF_TIP = new THREE.Color('#3aa472');
+/* azurite / ultramarine: dark body, mid strokes, lighter modulation, pale signal on the falls */
+const FALL_DARK = new THREE.Color('#121c56');
+const FALL_MID = new THREE.Color('#1f3590');
+const FALL_LIGHT = new THREE.Color('#3a5cc0');
+const SIGNAL = new THREE.Color('#b9c6e6');
+const STANDARD = new THREE.Color('#2a47a8');
+const STANDARD_LIGHT = new THREE.Color('#4f74d0');
+const BUD = new THREE.Color('#18215e');
+const STALK = new THREE.Color('#1d7a4c');
 
 export interface PlantOptions {
   /** leaf length range (m) */
@@ -64,7 +68,9 @@ export function plant(m: Mesher, base: V3, o: PlantOptions, rnd: () => number, v
   const fanAz = rnd() * Math.PI;
   const fanDir: V3 = [Math.cos(fanAz), 0, Math.sin(fanAz)];
   const fanN: V3 = [-fanDir[2], 0, fanDir[0]];
-  const n = Math.round(o.leaves[0] + rnd() * (o.leaves[1] - o.leaves[0]));
+  const broad = (o.width ?? 1) >= 0.6;
+  // Kōrin's fans are fewer, broader swords than a meadow's: thin the count, widen the blade
+  const n = Math.max(2, Math.round((o.leaves[0] + rnd() * (o.leaves[1] - o.leaves[0])) * (broad ? 0.78 : 1)));
   let leaves = 0;
   let flowers = 0;
   const green = GREENS[Math.floor(rnd() * GREENS.length)];
@@ -72,7 +78,7 @@ export function plant(m: Mesher, base: V3, o: PlantOptions, rnd: () => number, v
     const spread = (i / Math.max(1, n - 1) - 0.5) * 2; // −1 … 1 across the fan
     const L = o.height[0] + (o.height[1] - o.height[0]) * (0.55 + 0.45 * (1 - Math.abs(spread)) * rnd() + 0.2 * rnd());
     const lean = spread * (0.12 + rnd() * 0.22) + (rnd() - 0.5) * 0.08;
-    const outLean = (rnd() - 0.5) * 0.18;
+    const outLean = (rnd() - 0.5) * 0.12;
     const droop = rnd() < o.droop;
     const dir = norm(add(add([0, 1, 0], fanDir, lean), fanN, outLean));
     const root = add(base, fanDir, spread * 0.03);
@@ -82,51 +88,70 @@ export function plant(m: Mesher, base: V3, o: PlantOptions, rnd: () => number, v
       const k = 0.35 + rnd() * 0.2;
       const bendTo = norm(add(add([0, -0.35, 0], fanDir, Math.sign(spread || 1) * 0.9), fanN, outLean * 2));
       const knee = add(root, dir, L * k);
-      const a = bez(root, add(root, dir, L * k * 0.5), knee, 4);
-      const b = bez(knee, add(knee, add(dir, bendTo), L * (1 - k) * 0.35), add(knee, bendTo, L * (1 - k)), 5);
+      const a = bez(root, add(root, dir, L * k * 0.5), knee, 3);
+      const b = bez(knee, add(knee, add(dir, bendTo), L * (1 - k) * 0.35), add(knee, bendTo, L * (1 - k)), 4);
       pts = [...a, ...b.slice(1)];
     } else {
       const tip = add(add(root, dir, L * 0.97), fanDir, lean * L * 0.25);
-      pts = bez(root, add(root, [0, 1, 0], L * 0.55), tip, 8);
+      pts = bez(root, add(root, [0, 1, 0], L * 0.55), tip, 6);
     }
-    const w0 = (0.022 + rnd() * 0.02) * (o.width ?? 1);
+    const grass = (o.width ?? 1) < 0.6;
+    const w0 = (grass ? 0.022 + rnd() * 0.02 : 0.032 + rnd() * 0.02) * (o.width ?? 1);
     const side: V3[] = [];
     const half: number[] = [];
     const nrm: V3[] = [];
     const cols: THREE.Color[] = [];
+    // each blade its own flat tone: a touch lighter or darker than the plant's
+    const tone = green.clone().lerp(rnd() < 0.5 ? LEAF_TIP : LEAF_BASE, rnd() * 0.35);
+    // the leaf twists a little about its midrib along its length (never edge-on everywhere)
+    const twist = (rnd() - 0.5) * 0.9;
     for (let j = 0; j < pts.length; j++) {
       const t = j / (pts.length - 1);
       const tan = norm(j + 1 < pts.length ? [pts[j + 1][0] - pts[j][0], pts[j + 1][1] - pts[j][1], pts[j + 1][2] - pts[j][2]] : [pts[j][0] - pts[j - 1][0], pts[j][1] - pts[j - 1][1], pts[j][2] - pts[j - 1][2]]);
-      const s = norm(crossV(tan, fanN));
+      const s0 = norm(crossV(tan, fanN));
+      const n0 = norm(crossV(s0, tan));
+      const a = twist * t;
+      const s = norm(add(s0, n0, Math.tan(a)));
       side.push(s);
       nrm.push(norm(crossV(s, tan)));
-      const taper = t < 0.08 ? 0.7 + t * 3.75 : 1;
-      const tip = Math.pow(Math.min(1, (1 - t) / 0.3), 0.8);
-      half.push(w0 * taper * tip);
-      cols.push(LEAF_BASE.clone().lerp(green, Math.min(1, t * 4)).lerp(LEAF_TIP, Math.max(0, t - 0.6) * 0.6));
+      // a sheathing base, a broad sword blade, then a long taper to a sharp point
+      const sheath = t < 0.1 ? 0.55 + t * 4.5 : 1;
+      const belly = 1 + 0.12 * Math.sin(Math.PI * Math.min(1, t / 0.7));
+      const tip = t < 0.58 ? 1 : Math.pow((1 - t) / 0.42, 0.85);
+      half.push(w0 * sheath * belly * tip);
+      cols.push(LEAF_BASE.clone().lerp(tone, Math.min(1, t * 5)).lerp(LEAF_TIP, Math.max(0, t - 0.7) * 0.35));
     }
     if (!edgesClear(pts, side, half, visible)) continue;
-    m.ribbon(pts, side, half, nrm, cols);
+    if (grass) m.ribbon(pts, side, half, nrm, cols);
+    else m.folded(pts, side, half, nrm, cols, 0.38, 0.78);
     leaves++;
   }
   // flower stalks
-  const stalks = rnd() < o.flower ? (rnd() < o.flower * 0.5 ? 2 : 1) : 0;
+  // the screen's beds carry their blooms in crowds: most fans hold one or two, many three
+  const stalks = rnd() < o.flower ? 1 + (rnd() < o.flower * 0.9 ? 1 : 0) + (rnd() < o.flower * 0.45 ? 1 : 0) : 0;
   for (let k = 0; k < stalks; k++) {
-    const Hs = o.height[0] + (o.height[1] - o.height[0]) * (0.7 + rnd() * 0.35);
+    // Kōrin crowns each fan with its blooms, among and just under the leaf tips; where a head would
+    // break out of the bed's painted outline (seen from the painter's eye) it is tried lower down
     const lean: V3 = [(rnd() - 0.5) * 0.16, 1, (rnd() - 0.5) * 0.16];
     const root = add(base, fanN, (rnd() - 0.5) * 0.05);
-    const top = add(root, norm(lean), Hs);
     const head = o.head ?? 1;
     const bud = rnd() < 0.18;
-    const probe: V3[] = [];
-    for (let q = 0; q <= 8; q++) probe.push(add(root, norm(lean), (Hs * q) / 8));
-    const ring: V3[] = [];
-    for (let q = 0; q < 8; q++) {
-      const a = (q / 8) * Math.PI * 2;
-      ring.push(add(top, [Math.cos(a) * 0.11 * head, -0.06 * head, Math.sin(a) * 0.11 * head]), add(top, [Math.cos(a) * 0.05 * head, 0.03 * head, Math.sin(a) * 0.05 * head]));
+    let Hs = o.height[1] * (0.8 + rnd() * 0.24);
+    let top: V3 | null = null;
+    for (let tryN = 0; tryN < 4 && !top; tryN++, Hs *= 0.87) {
+      if (Hs < o.height[0] * 0.6) break;
+      const t = add(root, norm(lean), Hs);
+      const probe: V3[] = [];
+      for (let q = 0; q <= 8; q++) probe.push(add(root, norm(lean), (Hs * q) / 8));
+      const ring: V3[] = [];
+      for (let q = 0; q < 8; q++) {
+        const a = (q / 8) * Math.PI * 2;
+        ring.push(add(t, [Math.cos(a) * 0.12 * head, -0.07 * head, Math.sin(a) * 0.12 * head]), add(t, [Math.cos(a) * 0.05 * head, 0.03 * head, Math.sin(a) * 0.05 * head]));
+      }
+      ring.push(add(t, [0, 0.11 * head, 0]), add(t, [0, -0.11 * head, 0]));
+      if (visibleAll(probe, visible) && ring.every((p) => visible(p))) top = t;
     }
-    ring.push(add(top, [0, 0.1 * head, 0]), add(top, [0, -0.1 * head, 0]));
-    if (!visibleAll(probe, visible) || !ring.every((p) => visible(p))) continue;
+    if (!top) continue;
     stalk(m, root, top);
     if (bud) budHead(m, top, head, rnd);
     else flowerHead(m, top, head, rnd);
@@ -180,38 +205,57 @@ function stalk(m: Mesher, root: V3, top: V3): void {
   );
 }
 
-/** a petal: spine from the heart outward, broad blade, slightly cupped by colour */
-function petal(m: Mesher, c: V3, out: V3, up: number, len: number, width: number, cBase: THREE.Color, cTip: THREE.Color, cEdge: THREE.Color): void {
-  const p1 = add(add(c, out, len * 0.45), [0, 1, 0], up > 0 ? len * 0.55 : len * 0.12);
-  const p2 = add(add(c, out, up > 0 ? len * 0.35 : len), [0, 1, 0], up > 0 ? len * 0.95 : -len * 0.6);
-  const pts = bez(c, p1, p2, 6);
+/**
+ * A petal: spine from the heart outward, folded along its midline so it has a
+ * real cup or crease from every side. Edge colours run along the rim, `mid`
+ * along the crease (where Kōrin lays his lighter blue and the pale signal).
+ */
+function petal(m: Mesher, c: V3, out: V3, fall: boolean, len: number, width: number, edge: THREE.Color[], mid: THREE.Color[], rnd: () => number): void {
+  const lift = (rnd() - 0.5) * 0.25;
+  const p1 = fall ? add(add(c, out, len * 0.42), [0, 1, 0], len * (0.32 + lift)) : add(add(c, out, len * 0.12), [0, 1, 0], len * 0.6);
+  const p2 = fall ? add(add(c, out, len * 1.05), [0, 1, 0], -len * (0.36 - lift)) : add(add(c, out, len * (0.3 + lift * 0.4)), [0, 1, 0], len * 0.96);
+  const pts = bez(c, p1, p2, 5);
   const sideDir = norm(crossV(out, [0, 1, 0]));
   const side: V3[] = [];
   const half: number[] = [];
   const nrm: V3[] = [];
   const cols: THREE.Color[] = [];
+  const mids: THREE.Color[] = [];
+  const at = (cs: THREE.Color[], t: number) => {
+    const f = t * (cs.length - 1);
+    const i = Math.min(cs.length - 2, Math.floor(f));
+    return cs[i].clone().lerp(cs[i + 1], f - i);
+  };
   for (let j = 0; j < pts.length; j++) {
     const t = j / (pts.length - 1);
     const tan = norm(j + 1 < pts.length ? [pts[j + 1][0] - pts[j][0], pts[j + 1][1] - pts[j][1], pts[j + 1][2] - pts[j][2]] : [pts[j][0] - pts[j - 1][0], pts[j][1] - pts[j - 1][1], pts[j][2] - pts[j - 1][2]]);
     side.push(sideDir);
     nrm.push(norm(crossV(sideDir, tan)));
-    // narrow claw, broad blade, rounded end
-    const w = t < 0.3 ? 0.25 + t * 1.8 : Math.sqrt(Math.max(0, 1 - Math.pow((t - 0.62) / 0.4, 2)));
-    half.push(width * Math.max(0.12, w));
-    cols.push(cBase.clone().lerp(cTip, t).lerp(cEdge, Math.max(0, t - 0.75) * 1.5));
+    // narrow claw, broad blade, rounded end (falls); a slim spoon (standards)
+    const w = fall ? (t < 0.28 ? 0.28 + t * 2.4 : Math.sqrt(Math.max(0, 1 - Math.pow((t - 0.64) / 0.42, 2)))) : Math.sin(Math.PI * Math.min(1, 0.12 + t * 0.92));
+    half.push(width * Math.max(0.1, w));
+    cols.push(at(edge, t));
+    mids.push(at(mid, t));
   }
-  m.ribbon(pts, side, half, nrm, cols);
+  m.folded(pts, side, half, nrm, cols, fall ? 0.3 : 0.45, 0.8, mids);
 }
 
+/** three broad falls hanging out and down, three narrow standards upright, in the screen's two blues */
 function flowerHead(m: Mesher, c: V3, s: number, rnd: () => number): void {
   const az = rnd() * Math.PI * 2;
   const tilt = 0.85 + rnd() * 0.3;
+  // some blooms are the deep azurite, some lighter ultramarine, as Kōrin modulates them
+  const dark = rnd();
+  const body = FALL_DARK.clone().lerp(FALL_MID, 0.35 + dark * 0.5);
+  const rim = FALL_DARK.clone().lerp(body, 0.4);
+  const light = FALL_LIGHT.clone().lerp(FALL_MID, rnd() * 0.4);
+  const pale = rnd() < 0.75;
   for (let k = 0; k < 3; k++) {
-    const a = az + (k * Math.PI * 2) / 3;
+    const a = az + (k * Math.PI * 2) / 3 + (rnd() - 0.5) * 0.3;
     const out: V3 = [Math.cos(a), 0, Math.sin(a)];
-    petal(m, c, out, -1, 0.085 * s * tilt, 0.034 * s, FALL_MID, FALL_LIGHT, FALL_DARK);
+    petal(m, c, out, true, 0.1 * s * tilt, 0.045 * s, [body, body, rim, rim], pale ? [light, SIGNAL, light, body] : [light, light, body, body], rnd);
     const b = a + Math.PI / 3;
-    petal(m, add(c, [0, 0.006, 0]), [Math.cos(b), 0, Math.sin(b)], 1, 0.06 * s, 0.017 * s, STANDARD, FALL_MID, FALL_DARK);
+    petal(m, add(c, [0, 0.008, 0]), [Math.cos(b), 0, Math.sin(b)], false, 0.075 * s, 0.022 * s, [STANDARD, body, rim], [STANDARD_LIGHT, STANDARD_LIGHT, STANDARD], rnd);
   }
 }
 

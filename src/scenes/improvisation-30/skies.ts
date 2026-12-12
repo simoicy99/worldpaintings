@@ -12,7 +12,7 @@ import type { Studio } from './studio';
  *    strokes straddle each edge ray, their soft brush ends blurring the seam into the side sky.
  * 2. Break the bilateral red/yellow sky. The side studies are read with a triangle-wave wrap, so
  *    the plate's own warm upper sky is mirrored left↔right past each edge. Broad lateral sweeps and
- *    a scatter of cloud notes, composed differently on the two sides (cool and busy to the left,
+ *    composed differently on the two sides (cool and busy to the left,
  *    warm-violet and sparse to the right), overlay that mirror so no twinned sky stands.
  *
  * Everything here carries only its own colour (paint 0 — not the projected plate), floats high in
@@ -54,19 +54,5 @@ export function buildSkies(s: Studio): void {
   sweep('sky:far-right0', [[1.2, 0.18, 54], [1.4, 0.26, 55], [1.58, 0.3, 56]], C.lilac, { r0: 2.6, r1: 1.4 });
   sweep('sky:far-right1', [[1.24, 0.36, 52], [1.46, 0.4, 53], [1.64, 0.42, 54]], C.lantern, { r0: 1.9, r1: 1.0 });
 
-  // --- cloud notes scattered asymmetrically across the upper sky, each a dab of its own colour ---
-  const dabs: Array<[number, number, number, number, string]> = [
-    // u, v, depth, radius, colour — placed high and clear of the pagoda back (u<0.26,v~0.14) and the mountain crest
-    [0.14, 0.06, 52, 1.5, '#8fa9c0'],
-    [0.7, 0.03, 53, 1.3, C.lilac],
-    [0.88, 0.1, 50, 1.1, C.pink],
-    [0.5, 0.015, 55, 1.2, C.turquoise],
-    [1.14, 0.12, 49, 1.0, C.magenta],
-    [-0.1, 0.16, 50, 1.2, C.green],
-  ];
-  dabs.forEach(([u, v, d, r, col], i) => {
-    const p = s.P(u, v, d);
-    // wide and thin: a flat flake of cloud, not a lozenge
-    s.ellipsoid(`sky:cloud${i}`, p, [r * 2.2, r * 0.7, r * 0.45], col, g, 0);
-  });
+  // The overhead itself (no cloud: an authored field of washes and strokes) is firmament.ts.
 }

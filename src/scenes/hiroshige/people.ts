@@ -1,7 +1,8 @@
 import * as THREE from 'three';
-import { Batch, PAL, cylGeo, mix } from './kit';
+import { Batch, PAL, cylGeo, mix, rng } from './kit';
 import { BANK_Y, DECK_FIGURES, HUT, LAND_FIGURES, POSTS, WATER_Y, addPost, deckY, hitY, toLocal, type DeckFigure } from './layout';
 import type { Mats } from './structures';
+import { buildPerson, hullMaterial, inkGroup, newInk, type InkMats, type PersonSpec } from './figures';
 
 const V = (x: number, y: number, z: number): THREE.Vector3 => new THREE.Vector3(x, y, z);
 
@@ -433,7 +434,20 @@ export function buildPeople(mats: Mats): People {
   const apex: Record<string, THREE.Object3D> = {};
   const contacts: Array<[number, number, number, number]> = [];
 
+  const inkMats: InkMats = {
+    solid: mats.solid,
+    key: mats.key,
+    hull: hullMaterial(),
+    drip: new THREE.LineBasicMaterial({ color: PAL.key, transparent: true, opacity: 0.5 }),
+  };
+  const wash = new THREE.LineBasicMaterial({ color: 0x55667e, transparent: true, opacity: 0.3 });
   DECK_FIGURES.forEach((f: DeckFigure) => {
+    if (WALKERS[f.id]) {
+      const w = deckWalkers(inkMats, wash, f, contacts);
+      group.add(w.group);
+      apex[f.id] = w.apexNode;
+      return;
+    }
     if (HEROES[f.id]) {
       const hero = heroFigure(mats, f, contacts);
       group.add(hero.group);
@@ -517,4 +531,145 @@ export function buildRaft(mats: Mats): { group: THREE.Group; head: THREE.Object3
   group.add(pb.mesh(mats.solid, 'raft:pole'));
   man.apexNode.name = 'landmark:raftsman';
   return { group, head: man.apexNode };
+}
+
+// ---- the walkers on the deck, jointed and dressed from the print (figures.ts) ----------------
+const KIMONO_A = { kind: 'kimono' as const, top: PAL.purple, topFold: INDIGO, under: PAL.red, underHem: 0.3, sash: 0x3e3a52, hem: 0.2, legs: PAL.skin, longSleeve: true };
+const KIMONO_B = { kind: 'kimono' as const, top: PAL.green, topFold: 0x4f6a55, sleeve: PAL.purple, under: PAL.red, underHem: 0.26, sash: 0x6b4f68, hem: 0.18, legs: PAL.skin, longSleeve: true };
+const BLACK_COAT = { kind: 'coat' as const, top: PAL.black, topFold: 0x2f2b2a, sash: 0x5d564e, hem: 0.12, legs: PAL.skin, loin: true };
+
+/**
+ * Each walker group as printed, heading in the group's frame (0 = toward Atake). The first person
+ * carries the measured apex (ferrule, hat crown or mat top); companions stand at body offsets from it.
+ */
+const WALKERS: Record<string, { heading: number; people: PersonSpec[] }> = {
+  // the taller woman: violet over red, parasol steep and high in both fists, right foot planted
+  parasol: {
+    heading: Math.PI + 0.1,
+    people: [{
+      lean: 0.42, hunch: 0.16, head: 0.22, turn: -0.15, crouch: 0.04, plant: 1, reach: 0.24, back: 0.2, lift: 0.05, feet: 'geta', hair: 'woman', dress: KIMONO_A,
+      umbrella: { apex: [0.44, 1.86, 0.02], tilt: 0.42, roll: -0.12, R: 0.5, depth: 0.34, ribs: 22, paper: PAL.parasol, length: 1.02, grips: { r: 0.6, l: 0.76 } },
+    }],
+  },
+  // her companion: green with violet sleeves, bowed lower, left foot forward, parasol dropped and
+  // canted against the gusts with one hand, the other clutching her sleeve to her chest
+  'parasol-b': {
+    heading: Math.PI + 0.34,
+    people: [{
+      lean: 0.6, hunch: 0.22, head: 0.3, turn: 0.2, crouch: 0.07, plant: -1, reach: 0.3, back: 0.24, lift: 0.09, feet: 'geta', hair: 'woman', dress: KIMONO_B,
+      hands: { l: [0.3, 1.02, 0.0] },
+      umbrella: { apex: [0.5, 1.6, 0.1], tilt: 0.66, roll: 0.3, R: 0.43, depth: 0.31, ribs: 18, paper: 0x5a5250, length: 0.96, grips: { r: 0.56 } },
+    }],
+  },
+  // the bare-legged man in a short black coat, hat tipped into the rain, one hand at its brim
+  kasa: {
+    heading: Math.PI - 0.1,
+    people: [{
+      lean: 0.58, hunch: 0.26, head: 0.18, crouch: 0.08, plant: 1, reach: 0.34, back: 0.3, lift: 0.1, feet: 'bare', hair: 'man', dress: BLACK_COAT,
+      kasa: { R: 0.3, rise: 0.15, col: PAL.straw, tip: 0.55 },
+      hands: { l: [0.46, 1.4, -0.12], r: [0.08, 0.86, 0.2] },
+    }],
+  },
+  // two men and a third behind them under one big oiled-paper umbrella, walking toward Atake
+  'umbrella-trio': {
+    heading: 0.08,
+    people: [
+      {
+        lean: 0.24, hunch: 0.12, head: 0.12, crouch: 0.05, plant: -1, reach: 0.3, back: 0.26, lift: 0.06, feet: 'bare', hair: 'man', dress: BLACK_COAT, z: 0.14,
+        umbrella: { apex: [0.1, 2.02, -0.26], tilt: 0.22, roll: -0.18, R: 0.66, depth: 0.25, ribs: 26, paper: 0xe2b24f, length: 1.12, grips: { r: 0.72 } },
+        hands: { l: [0.2, 0.92, -0.2] },
+      },
+      {
+        lean: 0.3, hunch: 0.16, head: 0.2, turn: 0.3, crouch: 0.06, plant: 1, reach: 0.28, back: 0.3, lift: 0.04, feet: 'bare', hair: 'man', x: 0.12, z: -0.38,
+        dress: { kind: 'kimono', top: PAL.celadon, topFold: 0x7f9a95, sash: 0x5a6a68, hem: 0.3, legs: PAL.skin, loin: true },
+        hands: { r: [0.3, 1.2, 0.12], l: [0.2, 0.95, -0.18] },
+      },
+      {
+        lean: 0.2, hunch: 0.1, head: 0.14, crouch: 0.03, plant: 1, reach: 0.2, back: 0.22, lift: 0.03, feet: 'bare', hair: 'man', x: -0.36, z: -0.1, k: 0.95,
+        dress: { kind: 'coat', top: 0x7d7f78, topFold: 0x5d6058, sash: 0x4c4a44, hem: 0.18, legs: PAL.skin, loin: true },
+        hands: { r: [0.22, 1.0, 0.16], l: [0.15, 0.9, -0.18] },
+      },
+    ],
+  },
+  // the runner bent double under a straw mat, violet loincloth, bare legs mid-stride
+  'straw-cape': {
+    heading: 0.05,
+    people: [{
+      lean: 0.88, hunch: 0.24, head: 0.12, crouch: 0.12, plant: 1, reach: 0.4, back: 0.38, lift: 0.2, feet: 'bare', hair: 'man',
+      dress: { kind: 'coat', top: PAL.purple, topFold: 0x6a5468, sash: 0x5a4458, hem: 0.06, legs: PAL.skin, loin: true },
+      mat: { W: 0.62, col: PAL.straw },
+    }],
+  },
+};
+
+/**
+ * Builds one walker group so the first person's apex lands on the print's measured ray, every foot
+ * on the cambered deck; companions keep their offsets. Rain is drawn round the whole group, front,
+ * back and sides, in the print's two pitches, ink and a few indigo-washed strokes.
+ */
+const RAIN_NEAR = new THREE.LineBasicMaterial({ color: PAL.key, transparent: true, opacity: 0.26 });
+
+function deckWalkers(m: InkMats, wash: THREE.Material, f: DeckFigure, contacts: Array<[number, number, number, number]>): Built {
+  const { heading, people } = WALKERS[f.id];
+  const lead = people[0];
+  const flat = (): number => 0;
+  const probe = buildPerson(newInk(), { ...lead, x: 0, z: 0, yaw: heading, k: 1 }, flat).apex;
+  const target = V(f.s, f.y + f.h, f.w);
+  let k = f.h / probe.y;
+  let base = V(0, 0, 0);
+  for (let i = 0; i < 10; i += 1) {
+    base = V(target.x - probe.x * k, 0, target.z - probe.z * k);
+    base.y = deckY(base.x);
+    k = (target.y - base.y) / probe.y;
+  }
+  const fwd = V(Math.cos(heading), 0, -Math.sin(heading));
+  const right = V(Math.sin(heading), 0, Math.cos(heading));
+  const ink = newInk();
+  const gy = (x: number): number => deckY(x);
+  let apexAt = target.clone();
+  people.forEach((p, i) => {
+    const at = base.clone().addScaledVector(fwd, (i ? p.x ?? 0 : 0) * k).addScaledVector(right, (i ? p.z ?? 0 : 0) * k);
+    const made = buildPerson(ink, { ...p, x: at.x, z: at.z, yaw: heading, k: k * (p.k ?? 1) }, gy);
+    if (i === 0) apexAt = made.apex;
+    contacts.push([at.x, deckY(at.x), at.z, 0.36 * k]);
+    for (const foot of made.feet) contacts.push([foot.x, foot.y, foot.z, 0.12 * k]);
+  });
+  // rain round the walkers: short sheaves at both pitches on every side, so it is with them from any view
+  const r = rng(Math.floor(f.s * 97 + f.w * 13) & 0xffff);
+  const colour: number[] = [];
+  const rain: number[] = [];
+  for (let i = 0; i < 34; i += 1) {
+    const a = r() * Math.PI * 2;
+    const d = (0.5 + Math.pow(r(), 0.6) * 1.4) * k;
+    const x = base.x + Math.cos(a) * d;
+    const z = base.z + Math.sin(a) * d;
+    const steep = r() < 0.5;
+    const t = Math.tan((steep ? 5.4 : 8.6) * (Math.PI / 180));
+    const y0 = deckY(x) + r() * 0.3;
+    const y1 = y0 + (0.7 + r() * 1.3) * k;
+    const seg = [x, y0, z, x + t * (y1 - y0), y1, z + t * (y1 - y0) * 0.18];
+    if (r() < 0.25) colour.push(...seg);
+    else rain.push(...seg);
+  }
+  const group = inkGroup(ink, m, 'figure:' + f.id);
+  {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(rain, 3));
+    const l = new THREE.LineSegments(g, RAIN_NEAR);
+    l.name = 'figure:' + f.id + ':rain';
+    group.add(l);
+  }
+  if (colour.length) {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(colour, 3));
+    const l = new THREE.LineSegments(g, wash);
+    l.name = 'figure:' + f.id + ':wash';
+    group.add(l);
+  }
+  const apexNode = new THREE.Object3D();
+  apexNode.name = 'apex:' + f.id;
+  apexNode.position.copy(apexAt);
+  group.add(apexNode);
+  if (!POSTS.some((q) => q[0] === base.x && q[1] === base.z)) addPost(base.x, base.z, 0.3);
+  return { group, apexNode };
 }

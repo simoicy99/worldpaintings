@@ -1,14 +1,15 @@
 import * as THREE from 'three';
 import type { AtelierContext } from '../../atelier';
-import { fbm, frames, ringPoint, Sculpt, skin, smoothstep, vnoise, type Station } from './sculpt';
+import { fbm, frames, ringPoint, Sculpt, smoothstep, vnoise, type Station } from './sculpt';
 
 /**
- * The harnessed horse, sculpted as closed lofts in the painter's calibrated
- * plane: barrel from breast to dock, neck and lowered head, four jointed legs
- * in different poses, tail, mane, ears, bridle and harness. The painter's side
- * of the body carries the original; everything else is a variegated bay coat.
+ * The harnessed horse and its rider, sculpted as closed lofts in the painter's
+ * calibrated plane: barrel from breast to dock, neck and lowered head, four
+ * jointed legs in different poses, tail, mane, ears, bridle, harness, and the
+ * rider astride. Nothing is projected onto them — Boudin's bay, rust lights
+ * and blue smock are brushed into the forms, so no second silhouette of a leg,
+ * strap or coat can slide across them as the walker moves.
  */
-
 export const HORSE_DEPTH = 17.5;
 
 type V3 = [number, number, number];
@@ -120,12 +121,19 @@ const BRASS = lin('#5d4a26');
 
 export interface HorseParts {
   group: THREE.Group;
-  /** attach points of the shafts at the flanks: near side, far side */
+  /** where each shaft passes the flank, and its end beside the collar: near side, far side */
   hip: [THREE.Vector3, THREE.Vector3];
   tip: [THREE.Vector3, THREE.Vector3];
+  /** collar and saddle points the straps are made fast to */
+  collar: [THREE.Vector3, THREE.Vector3];
+  /** the four hooves on the sand */
+  hooves: THREE.Vector3[];
 }
 
-export function buildHorseBody(a: AtelierContext, paint: THREE.Material): HorseParts {
+/** half the distance between the shafts, metres: clear of the barrel */
+const SHAFT_Z = 0.37;
+
+export function buildHorseBody(a: AtelierContext): HorseParts {
   const D = HORSE_DEPTH;
   const group = a.group('horse');
   const mPerV = a.pixel(0.55, 0.7, D).distanceTo(a.pixel(0.55, 0.701, D)) * 1000;
@@ -134,21 +142,23 @@ export function buildHorseBody(a: AtelierContext, paint: THREE.Material): HorseP
   const neck = NECK.map(station);
 
   const tmp = new THREE.Color();
-  /** Bay coat broken at about hand scale: darker saddle and points, redder patches on the barrel, fine brush noise. */
+  const LIGHT = lin('#7a4a26');
+  /** Bay coat in strokes that follow the hair: dark saddle and points, rust lights along the quarters and crest. */
   const coat = (p: THREE.Vector3): THREE.Color => {
-    const blotch = fbm(p.x * 2.3, p.y * 2.3, p.z * 2.3);
-    const patch = vnoise(p.x * 1.2 + 11, p.y * 1.2, p.z * 1.2 + 4);
-    tmp.copy(BAY).lerp(DARK, smoothstep(0.36, 0.62, blotch));
-    tmp.lerp(RED, 0.7 * smoothstep(0.5, 0.78, patch));
-    tmp.lerp(DARK, 0.5 * smoothstep(1.3, 1.6, p.y));
-    tmp.lerp(POINT, smoothstep(0.78, 0.5, p.y));
-    return tmp.multiplyScalar(0.72 + 0.56 * vnoise(p.x * 9, p.y * 9, p.z * 9)).clone();
+    const blotch = fbm(p.x * 2.6, p.y * 3.4, p.z * 2.6);
+    const dab = vnoise(p.x * 7 + p.y * 4, p.y * 15, p.z * 7);
+    tmp.copy(BAY).lerp(DARK, smoothstep(0.42, 0.68, blotch));
+    tmp.lerp(RED, 0.85 * smoothstep(0.45, 0.7, vnoise(p.x * 2 + 11, p.y * 3, p.z * 2 + 4)));
+    tmp.lerp(LIGHT, 0.6 * smoothstep(0.62, 0.85, dab) * smoothstep(0.9, 1.25, p.y));
+    tmp.lerp(POINT, smoothstep(0.74, 0.48, p.y));
+    return tmp.multiplyScalar(0.7 + 0.6 * vnoise(p.x * 13 + p.y * 9, p.y * 26, p.z * 13)).clone();
   };
   const flat = (c: THREE.Color) => () => c;
+  const hair = (p: THREE.Vector3): THREE.Color => tmp.copy(POINT).lerp(BAY, 0.8 * smoothstep(0.55, 0.85, vnoise(p.x * 22, p.y * 7, p.z * 22))).clone();
 
   const s = new Sculpt();
-  s.tube(body, 16, coat, { scale: 0.975 });
-  s.tube(neck, 14, (p, i) => (i >= 9 ? coat(p).lerp(POINT, 0.6) : coat(p)), { scale: 0.975 });
+  s.tube(body, 30, coat);
+  s.tube(neck, 24, (p, i) => (i >= 9 ? coat(p).lerp(POINT, 0.6) : coat(p)));
 
   // legs: hoof wall, coronet, black points rising into the coat
   const legTint = (p: THREE.Vector3, i: number): THREE.Color => {
@@ -156,12 +166,14 @@ export function buildHorseBody(a: AtelierContext, paint: THREE.Material): HorseP
     if (i === 2) return CORONET;
     return coat(p);
   };
+  const hooves: THREE.Vector3[] = [];
   const leg = (u: number, side: 1 | -1, off: number, spec: LegStation[]): void => {
     const g = a.pixel(u, 0.82, D - side * off);
     g.y = a.ground(g.x, g.z);
+    hooves.push(g.clone());
     s.tube(
       spec.map(([dx, y, dz, rn, rz]) => ({ c: new THREE.Vector3(g.x + dx, g.y + y, g.z - side * dz), rn, rz })),
-      10,
+      14,
       legTint,
     );
   };
@@ -181,9 +193,23 @@ export function buildHorseBody(a: AtelierContext, paint: THREE.Material): HorseP
   ];
   s.tube(
     tail.map(([u, v, r, dz]) => ({ c: a.pixel(u, v, D + dz), rn: r, rz: r * 0.8 })),
-    8,
-    (p) => tmp.copy(POINT).multiplyScalar(0.8 + 0.5 * vnoise(p.x * 14, p.y * 5, p.z * 14)).clone(),
+    12,
+    hair,
   );
+  for (let i = 0; i < 9; i++) {
+    const [u, v, r, dz] = tail[2 + (i % 2)];
+    const root = a.pixel(u - 0.002, v - 0.012, D + dz);
+    const th = (i / 9) * Math.PI * 2;
+    s.tube(
+      [
+        { c: root, rn: 0.028, rz: 0.028 },
+        { c: a.pixel(u + 0.001, v + 0.022, D + dz).add(new THREE.Vector3(Math.cos(th) * r, 0, Math.sin(th) * r)), rn: 0.02, rz: 0.02 },
+        { c: a.pixel(u + 0.0012 * (i % 3), v + 0.05 + 0.006 * (i % 4), D + dz).add(new THREE.Vector3(Math.cos(th) * r * 0.6, 0, Math.sin(th) * r * 0.6)), rn: 0.002, rz: 0.002 },
+      ],
+      5,
+      hair,
+    );
+  }
 
   // mane along the crest, forelock, ears
   const nf = frames(neck);
@@ -194,10 +220,28 @@ export function buildHorseBody(a: AtelierContext, paint: THREE.Material): HorseP
     return top.add(new THREE.Vector3(0, lift, 0));
   };
   s.tube(
-    [1, 2, 3, 4].map((i) => ({ c: crest(i, -0.01).add(new THREE.Vector3(0, 0, -0.03)), rn: 0.05 - i * 0.004, rz: 0.035 })),
-    7,
-    (p) => tmp.copy(POINT).multiplyScalar(0.8 + 0.5 * vnoise(p.x * 16, p.y * 16, p.z * 6)).clone(),
+    [1, 2, 3, 4].map((i) => ({ c: crest(i, -0.01).add(new THREE.Vector3(0, 0, -0.02)), rn: 0.07 - i * 0.005, rz: 0.055 })),
+    10,
+    hair,
   );
+  // locks falling from the crest down both sides of the neck, heavier on the painter's side
+  for (let i = 0; i < 26; i++) {
+    const t = 0.6 + (i / 25) * 4.4;
+    const i0 = Math.floor(t);
+    const root = crest(i0, 0).lerp(crest(Math.min(neck.length - 1, i0 + 1), 0), t - i0);
+    const side = i % 4 === 3 ? -1 : 1;
+    const w = (neck[i0].rz + (neck[i0 + 1].rz - neck[i0].rz) * (t - i0)) * side;
+    const fall = 0.14 + 0.14 * vnoise(i * 1.7, 3.1);
+    s.tube(
+      [
+        { c: root.clone().add(new THREE.Vector3(0, 0.02, side * 0.02)), rn: 0.035, rz: 0.028 },
+        { c: root.clone().add(new THREE.Vector3(0.03, -fall * 0.45, w * 0.95)), rn: 0.038, rz: 0.022 },
+        { c: root.clone().add(new THREE.Vector3(0.05 + 0.03 * vnoise(i, 9), -fall, w * 1.05)), rn: 0.004, rz: 0.004 },
+      ],
+      6,
+      hair,
+    );
+  }
   const poll = crest(4, 0);
   const browA = ringPoint(neck[6], nf[6], 0, 1);
   const browB = ringPoint(neck[6], nf[6], Math.PI, 1);
@@ -267,28 +311,87 @@ export function buildHorseBody(a: AtelierContext, paint: THREE.Material): HorseP
   for (const i of [10, 9, 8, 7, 6]) breech.push(ringPoint(body[i], bf[i], -Math.PI / 2 + 0.25, 1.02));
   s.cord(breech, 0.02, LEATHER);
 
+  // saddle cloth over the back, girth under the belly
+  const cloth = lin('#1d242b');
+  s.tube(
+    [3, 4, 5, 6].map((i) => ({ c: body[i].c.clone(), rn: body[i].rn * 1.035, rz: body[i].rz * 1.035 })),
+    30,
+    (p) => (p.y > body[5].c.y - 0.02 ? tmp.copy(cloth).multiplyScalar(0.75 + 0.6 * vnoise(p.x * 11, p.y * 11, p.z * 11)).clone() : coat(p)),
+    { caps: false },
+  );
+
+  // the rider in the blue smock, astride, hands on the reins
+  const smock = (p: THREE.Vector3): THREE.Color =>
+    tmp.copy(lin('#1f3140')).lerp(lin('#3a5566'), smoothstep(0.45, 0.8, vnoise(p.x * 6, p.y * 9, p.z * 6))).multiplyScalar(0.75 + 0.5 * vnoise(p.x * 17, p.y * 24, p.z * 17)).clone();
+  const trousers = lin('#1c1f23');
+  const skinTone = lin('#8c654c');
+  const straw = (p: THREE.Vector3): THREE.Color => tmp.copy(lin('#8a6c3a')).multiplyScalar(0.65 + 0.7 * vnoise(p.x * 30, p.y * 30, p.z * 30)).clone();
+  const P = (u: number, v: number, z = 0): THREE.Vector3 => a.pixel(u, v, D - z);
+  s.tube(
+    [
+      { c: P(0.565, 0.68), rn: 0.23, rz: 0.29 },
+      { c: P(0.5655, 0.665), rn: 0.25, rz: 0.3 },
+      { c: P(0.5645, 0.648), rn: 0.23, rz: 0.27 },
+      { c: P(0.5615, 0.633), rn: 0.19, rz: 0.24 },
+      { c: P(0.5605, 0.6235), rn: 0.1, rz: 0.13 },
+    ],
+    20,
+    smock,
+  );
+  s.tube([{ c: P(0.5605, 0.626), rn: 0.055, rz: 0.055 }, { c: P(0.5605, 0.616), rn: 0.05, rz: 0.05 }], 8, flat(skinTone));
+  s.tube(
+    [
+      { c: P(0.5602, 0.62), rn: 0.05, rz: 0.06 },
+      { c: P(0.5605, 0.612), rn: 0.1, rz: 0.095 },
+      { c: P(0.561, 0.603), rn: 0.085, rz: 0.08 },
+    ],
+    12,
+    (p) => (p.x < P(0.5605, 0.61).x ? skinTone : lin('#33251b')),
+  );
+  s.tube(
+    [
+      { c: P(0.5608, 0.6035), rn: 0.16, rz: 0.17 },
+      { c: P(0.5609, 0.6005), rn: 0.155, rz: 0.165 },
+      { c: P(0.561, 0.5985), rn: 0.09, rz: 0.095 },
+      { c: P(0.5612, 0.592), rn: 0.078, rz: 0.082 },
+      { c: P(0.5612, 0.5885), rn: 0.02, rz: 0.02 },
+    ],
+    14,
+    straw,
+  );
+  const hands: THREE.Vector3[] = [];
+  for (const sgn of [1, -1]) {
+    const hand = P(0.547, 0.668, sgn * 0.12);
+    hands.push(hand);
+    s.tube([{ c: P(0.561, 0.637, sgn * 0.22), rn: 0.085, rz: 0.085 }, { c: P(0.5585, 0.664, sgn * 0.33), rn: 0.06, rz: 0.06 }, { c: hand, rn: 0.042, rz: 0.042 }], 8, smock);
+    s.tube([{ c: hand, rn: 0.042, rz: 0.04 }, { c: P(0.5445, 0.6695, sgn * 0.11), rn: 0.025, rz: 0.025 }], 8, flat(skinTone));
+    s.tube([{ c: P(0.5665, 0.675, sgn * 0.17), rn: 0.12, rz: 0.11 }, { c: P(0.5505, 0.694, sgn * 0.36), rn: 0.095, rz: 0.08 }], 10, flat(trousers));
+    s.tube([{ c: P(0.5505, 0.694, sgn * 0.36), rn: 0.09, rz: 0.076 }, { c: P(0.5635, 0.748, sgn * 0.36), rn: 0.055, rz: 0.05 }], 10, flat(trousers));
+    s.tube([{ c: P(0.5655, 0.748, sgn * 0.36), rn: 0.05, rz: 0.05 }, { c: P(0.5625, 0.757, sgn * 0.36), rn: 0.055, rz: 0.05 }, { c: P(0.5575, 0.759, sgn * 0.36), rn: 0.03, rz: 0.035 }], 8, flat(POINT));
+  }
+
+  // reins from each bit ring, along the neck, into the rider's hands
+  [1, -1].forEach((sgn, i) => {
+    const th = (sgn * Math.PI) / 2;
+    s.cord([ringPoint(neck[9], nf[9], th, 1.14), ringPoint(neck[4], nf[4], th, 1.5).add(new THREE.Vector3(0, -0.06, 0)), ringPoint(neck[1], nf[1], th, 1.2).add(new THREE.Vector3(0, 0.08, 0)), hands[i]], 0.011, LEATHER);
+  });
+
   const coatMat = a.material('#ffffff');
   coatMat.vertexColors = true;
+  coatMat.roughness = 1;
   const sculpted = new THREE.Mesh(s.geometry(), coatMat);
-  sculpted.name = 'horse:sculpted body, legs and tack';
+  sculpted.name = 'horse:sculpted body, legs, rider and tack';
   sculpted.castShadow = true;
   sculpted.receiveShadow = true;
   sculpted.userData.paint = true; // keep the vertex colours: not merged with plain parts
   group.add(sculpted);
 
-  // the painter's side of barrel, neck and head carries the original
-  for (const [name, st] of [['barrel', body], ['neck and head', neck]] as Array<[string, Station[]]>) {
-    const m = new THREE.Mesh(skin(st, 12, -0.5, Math.PI + 0.5, a.eye), paint);
-    m.name = `horse:painted ${name}`;
-    m.castShadow = true;
-    m.receiveShadow = true;
-    group.add(m);
-  }
-
-  const side = (u: number, v: number, sgn: number): THREE.Vector3 => a.pixel(u, v, D - sgn * 0.35);
-  const hip: [THREE.Vector3, THREE.Vector3] = [side(0.604, 0.712, 1), side(0.604, 0.712, -1)];
-  const tip: [THREE.Vector3, THREE.Vector3] = [side(0.528, 0.705, 1), side(0.528, 0.705, -1)];
-  return { group, hip, tip };
+  const side = (u: number, v: number, sgn: number): THREE.Vector3 => a.pixel(u, v, D - sgn * SHAFT_Z);
+  return {
+    group,
+    hip: [side(0.598, 0.713, 1), side(0.598, 0.713, -1)],
+    tip: [side(0.527, 0.709, 1), side(0.527, 0.709, -1)],
+    collar: [ringPoint(neck[1], nf[1], Math.PI / 2, 1.14), ringPoint(neck[1], nf[1], -Math.PI / 2, 1.14)],
+    hooves,
+  };
 }
-
-export const v3 = (p: THREE.Vector3): V3 => [p.x, p.y, p.z];

@@ -103,7 +103,7 @@ export function barkLike([r, g, b]: RGB): boolean {
  * also takes its outline out of the distant paint and ranks it by `depth` against nearer objects.
  * `own` is how much of the outline's mean paint is mixed into the side colour (the kit uses 0.6).
  */
-export type Side = 'paint' | 'bark' | 'eye';
+export type Side = 'paint' | 'bark' | 'eye' | 'crown';
 
 export function paintOf(a: AtelierContext, name: string, outline: UV[], depth: number, own = 0.3, side: Side = 'paint'): THREE.MeshStandardMaterial {
   const g = a.relief({ name: `${name}:paint`, outline, depth, thickness: 0.02, color: '#ffffff', shape: 'hard', base: false });
@@ -143,6 +143,25 @@ export function paintOf(a: AtelierContext, name: string, outline: UV[], depth: n
         'mix(1.0, atFace * atObj * smoothstep(1.12, 1.3, atPaint.r / max(atPaint.g, 1e-3)), atOff)',
       );
     }
+    // crown: a bloom dab or twig lying, from the painter's eye, on the painting's own pale sky is
+    // peeled away (the same test that placed the dabs, skyLike, on the projected paint), so inside the
+    // frame only the painted strokes stand in the air; the sky between them is the far field's sky,
+    // which at the eye is that same painted sky. Without it the dabs on sky pixels make a sky-coloured
+    // card that ends on the frame's ruled edges, seen from anywhere but the eye.
+    if (side === 'crown') {
+      shader.fragmentShader = shader.fragmentShader.replace(
+        'diffuseColor.rgb = mix(atSide, atPaint, atFront);',
+        `diffuseColor.rgb = mix(atSide, atPaint, atFront);
+        #ifdef USE_INSTANCING
+        if (atC.z > 1e-3 && min(min(atUv.x, 1.0 - atUv.x), min(atUv.y, 1.0 - atUv.y)) > 0.0) {
+          vec3 foS = pow(max(atPaint, vec3(0.0)), vec3(1.0 / 2.2)) * 255.0;
+          float foHi = max(foS.r, max(foS.g, foS.b));
+          float foLo = min(foS.r, min(foS.g, foS.b));
+          if (foHi > 136.0 && foHi < 206.0 && foS.r >= foS.g - 6.0 && foS.g >= foS.b - 4.0 && foS.r - foS.b > 2.0 && foS.r - foS.b < 54.0 && abs(foS.r - foS.g) < 20.0 && foHi - foLo < 50.0) discard;
+        }
+        #endif`,
+      );
+    }
     // eye: the original only within half a metre of the painter's eye, then the unlit vertex colour
     if (side === 'eye') {
       shader.fragmentShader = shader.fragmentShader
@@ -160,7 +179,7 @@ export function paintOf(a: AtelierContext, name: string, outline: UV[], depth: n
  */
 export function crownPaint(a: AtelierContext, name: string, at: UV, depth: number, own = 0.1): THREE.MeshStandardMaterial {
   const [u, v] = at;
-  return paintOf(a, name, [[u, v], [u + 0.006, v], [u + 0.003, v + 0.006]], depth, own);
+  return paintOf(a, name, [[u, v], [u + 0.006, v], [u + 0.003, v + 0.006]], depth, own, 'crown');
 }
 
 /**

@@ -1,8 +1,9 @@
 import * as THREE from 'three';
 import type { AtelierContext } from '../../atelier';
-import { addMesh, clamp, col, DepthPass, Eye, fbm, Geo, hash, paintedMaterial, smooth, type UV } from './paint';
+import { addMesh, col, DepthPass, Eye, fbm, Geo, hash, paintedMaterial, smooth, type Sampler } from './paint';
 import { blockCircle, blockPoly, LEVEL, ROOM } from './plan';
-import { ANCHOR, BISCUITS, BOTTLE, LEANING, PLATE } from './trace';
+import { edgeDistance, faceZ, layStack, outline, SLAB, type Slab } from './stack';
+import { ANCHOR, BISCUITS, BOTTLE, PLATE } from './trace';
 
 /** The painter's ray through (u, v) against a mesh: the actual visible point, else null. */
 export function hitOn(eye: Eye, mesh: THREE.Object3D, u: number, v: number): THREE.Vector3 | null {
@@ -96,7 +97,7 @@ export interface PlateResult {
   rz: number;
 }
 
-export function buildPlate(a: AtelierContext, eye: Eye, depth: DepthPass): PlateResult {
+export function buildPlate(a: AtelierContext, eye: Eye, depth: DepthPass, sample: Sampler): PlateResult {
   const group = a.group('plate');
   const mat = paintedMaterial(a, 'plate', PLATE, 5.9, '#d6dde0', { roughness: 0.72 });
   // the rim laid on its own height gives the oval
@@ -146,100 +147,92 @@ export function buildPlate(a: AtelierContext, eye: Eye, depth: DepthPass): Plate
   }
   blockPoly(ring);
 
-  buildBiscuits(a, eye, depth, c, rx, rz, group);
+  buildBiscuits(a, eye, depth, sample, c, rx, rz, group);
   return { c, rx, rz };
 }
 
-function biscuitInto(geo: Geo, centre: THREE.Vector3, dir: THREE.Vector3, length: number, seed: number, upTilt = 0): void {
-  const radius = 0.1;
-  const cap = new THREE.CapsuleGeometry(radius, Math.max(0.01, length - 2 * radius), 6, 14, 5);
-  // flatten: ladyfingers are domed on top and flat beneath
-  const pos = cap.getAttribute('position');
-  for (let i = 0; i < pos.count; i++) {
-    const x = pos.getX(i);
-    const z = pos.getZ(i);
-    pos.setX(i, x * 1.05);
-    pos.setZ(i, z * (z < 0 ? 0.42 : 0.6));
-    // a slight waist and bumpy sugar crust
-    const along = pos.getY(i) / (length / 2);
-    const waist = 1 - 0.06 * Math.exp(-(along * along) / 0.2);
-    pos.setX(i, pos.getX(i) * waist);
-    pos.setZ(i, pos.getZ(i) * waist + 0.004 * Math.sin(pos.getY(i) * 60 + seed));
-  }
-  // capsule axis is Y; the flattened axis Z becomes up
-  const m = new THREE.Matrix4();
-  const fwd = dir.clone().normalize();
-  const up0 = new THREE.Vector3(0, 1, 0);
-  const side = new THREE.Vector3().crossVectors(fwd, up0);
-  if (side.lengthSq() < 1e-6) side.set(1, 0, 0);
-  side.normalize();
-  const up = new THREE.Vector3().crossVectors(side, fwd).normalize();
-  if (upTilt) up.applyAxisAngle(fwd, upTilt);
-  side.crossVectors(fwd, up).normalize();
-  m.makeBasis(side, fwd, up);
-  m.setPosition(centre);
-  cap.applyMatrix4(m);
-  const crust = col('#c88a4b');
-  const pale = col('#e3b273');
-  const burnt = col('#8e5528');
-  const sugar = col('#f2dcb0');
-  geo.append(cap, (p, n) => {
-    const t = Math.abs(p.clone().sub(centre).dot(fwd)) / (length / 2);
-    const k = crust.clone().lerp(pale, 0.5 * fbm(p.x * 9 + seed, p.z * 9, p.y * 9));
-    k.lerp(burnt, smooth(0.7, 1.0, t) * 0.55 + (n.dot(up) < -0.3 ? 0.35 : 0));
-    if (n.dot(up) > 0.4 && hash(Math.floor(p.x * 60), Math.floor(p.z * 60), seed) > 0.86) k.lerp(sugar, 0.6);
+/* biscuit colours: Cezanne's warm ochre crust, broken into short strokes along each biscuit */
+const CRUST = [col('#c98a4a'), col('#d9a35c'), col('#e9bf86'), col('#c3773f'), col('#e2ad72'), col('#b97a40')];
+const RIM = col('#9a5a2c');
+const UNDER = col('#7e4c27');
+const SUGAR = col('#f3dfb6');
+
+/** one biscuit: top face, rounded band and flat underside, coloured stroke by stroke */
+function biscuitInto(geo: Geo, b: Slab): void {
+  const AROUND = 168;
+  const RINGS = 20;
+  const e = b.T * SLAB.edge;
+  const world = (lx: number, ly: number, lz: number) =>
+    b.c.clone().addScaledVector(b.f, lx).addScaledVector(b.s, ly).addScaledVector(b.u, lz);
+  const seed = b.seed * 7.31;
+  // strokes run along the biscuit: short dabs in rows across it, each its own tone
+  const paint = (lx: number, ly: number, side: number, rim: number) => {
+    const row = Math.floor(ly / 0.032 + 7);
+    const off = hash(row, seed) * 0.08;
+    const cell = Math.floor((lx + off) / 0.075 + 20);
+    const pick = hash(cell, row, seed + 1);
+    const k = CRUST[Math.floor(pick * CRUST.length) % CRUST.length].clone();
+    // each dab fades a little towards its ends, a second tone dragged over it
+    const along = ((lx + off) / 0.075) % 1;
+    k.lerp(CRUST[Math.floor(hash(cell + 3, row, seed) * CRUST.length) % CRUST.length], 0.35 * Math.abs(along - 0.5) * 2);
+    k.multiplyScalar(0.92 + 0.16 * fbm(lx * 22 + seed, ly * 60));
+    // toasted ends and edges, a darker underside
+    const endT = Math.abs(lx) / (b.L / 2);
+    k.lerp(RIM, 0.55 * smooth(0.0, 1.0, rim) + 0.3 * smooth(0.72, 1.0, endT));
+    if (side < 0) k.lerp(UNDER, 0.55);
+    if (side > 0 && rim < 0.3 && hash(Math.floor(lx * 90), Math.floor(ly * 90), seed) > 0.9) k.lerp(SUGAR, 0.55);
     return k;
-  });
-  cap.dispose();
+  };
+  for (const side of [1, -1] as const) {
+    geo.grid(
+      AROUND,
+      RINGS,
+      (s, t) => {
+        const [ox, oy] = outline(b.L, b.W, s * Math.PI * 2);
+        const k = 1 - Math.pow(1 - t, 2);
+        const lx = ox * k * 0.9995;
+        const ly = oy * k * 0.9995;
+        const d = edgeDistance(b.L, b.W, lx, ly);
+        const lz = faceZ(b.L, b.W, b.T, lx, ly, side);
+        return [world(lx, ly, lz), paint(lx, ly, side, 1 - Math.min(1, d / e))];
+      },
+      true,
+      side < 0,
+    );
+  }
+  // the straight band round the edge, between the two rounded lips
+  geo.grid(
+    AROUND,
+    2,
+    (s, t) => {
+      const [ox, oy] = outline(b.L, b.W, s * Math.PI * 2);
+      // meet the lips exactly where their last ring stops (no crack to see the plate through)
+      const lip = faceZ(b.L, b.W, b.T, ox * 0.9995, oy * 0.9995, 1);
+      const lz = lip * (1 - 2 * t);
+      return [world(ox * 0.9995, oy * 0.9995, lz), paint(ox, oy, 0, 1)];
+    },
+    true,
+  );
 }
 
 /**
- * Ladyfingers stacked crosswise on the plate (four courses), two more leaning up
- * from the top as painted.
+ * The stack (stack.ts): courses crossing on the plate, each biscuit set down on the
+ * one below, two rising from the top against the rear biscuit of the last course.
+ * The canvas is kept on them only where the painter saw biscuit colour, so no wall
+ * or plate paint rides onto their ends from other views.
  */
-function buildBiscuits(a: AtelierContext, eye: Eye, depth: DepthPass, c: THREE.Vector3, rx: number, rz: number, group: THREE.Group): void {
-  const mat = paintedMaterial(a, 'biscuits', BISCUITS, 5.8, '#c98c4e', { roughness: 0.8 });
-  const well = c.y + 0.085;
-  const front = eye.atY(0.7, 0.431, well + 0.02);
-  const sc = new THREE.Vector3(clamp(front.x, c.x - 0.15, c.x + 0.15), well, clamp(front.z - 0.32, c.z - 0.12, c.z + 0.12));
+function buildBiscuits(a: AtelierContext, eye: Eye, depth: DepthPass, sample: Sampler, c: THREE.Vector3, rx: number, rz: number, group: THREE.Group): void {
+  const mat = paintedMaterial(a, 'biscuits', BISCUITS, 5.8, '#c98c4e', { roughness: 0.86, nearEye: [0.12, 0.9] });
+  const slabs = layStack({ plate: { c, rx, rz }, eye: eye.eye, dir: (u, v) => eye.dir(u, v) });
   const geo = new Geo();
-  const X = new THREE.Vector3(1, 0, 0.04);
-  const Z = new THREE.Vector3(0.05, 0, 1);
-  const course = 0.105;
-  const lay = (dx: number, dz: number, k: number, d: THREE.Vector3, len: number, seed: number) =>
-    biscuitInto(geo, new THREE.Vector3(sc.x + dx, well + course * (k + 0.5), sc.z + dz), d, len, seed);
-  lay(0, -0.13, 0, X, 0.94, 1);
-  lay(0.03, 0.13, 0, X, 0.9, 2);
-  lay(-0.27, 0, 1, Z, 0.78, 3);
-  lay(0.27, 0.02, 1, Z, 0.8, 4);
-  lay(0.02, -0.1, 2, X.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), 0.06), 0.92, 5);
-  lay(-0.02, 0.16, 2, X, 0.88, 6);
-  lay(-0.2, 0.02, 3, Z, 0.68, 7);
-  lay(0.22, 0.0, 3, Z, 0.7, 8);
-  void rx;
-  void rz;
-  const top = well + course * 4;
-  LEANING.forEach(([foot, tip], i) => {
-    const f = eye.atY(foot[0], foot[1], top + 0.02);
-    // tip: the point on its ray 0.72 m from the foot, beyond the ray's closest approach
-    const d = eye.dir(tip[0], tip[1]);
-    const dist = (m: number) => eye.eye.clone().addScaledVector(d, m).distanceTo(f);
-    const t0 = f.clone().sub(eye.eye).dot(d) / d.lengthSq();
-    let lo = t0;
-    let hi = t0 + 3;
-    if (dist(lo) < 0.72) {
-      for (let k = 0; k < 40; k++) {
-        const m = (lo + hi) / 2;
-        if (dist(m) < 0.72) lo = m;
-        else hi = m;
-      }
-    } else hi = lo;
-    const t = eye.eye.clone().addScaledVector(d, (lo + hi) / 2);
-    const mid = f.clone().add(t).multiplyScalar(0.5);
-    biscuitInto(geo, mid, t.clone().sub(f), Math.max(0.5, f.distanceTo(t) + 0.12), 20 + i, 0.25 * (i ? -1 : 1));
-  });
-  const mesh = depth.add(addMesh(group, 'plate:biscuits', geo.build(), mat));
+  for (const b of slabs) biscuitInto(geo, b);
+  const warm = (u: number, v: number) => {
+    const k = sample(u, v, 0.002).clone().convertLinearToSRGB();
+    return k.r - k.b > 0.16 && k.r > k.g;
+  };
+  const mesh = depth.add(addMesh(group, 'plate:biscuits', geo.build(), mat), BISCUITS, warm);
+  // the footprint of the stack is inside the plate's, which already blocks the walk
   const [u, v] = ANCHOR.plate;
   const hit = hitOn(eye, mesh, u, v);
-  a.mark('plate', mesh, hit ? a.pixel(u, v, -hit.z) : a.pixel(u, v, -sc.z + 0.3));
+  a.mark('plate', mesh, hit ? a.pixel(u, v, -hit.z) : a.pixel(u, v, -c.z));
 }

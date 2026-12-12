@@ -48,104 +48,134 @@ export function buildBasket(a: AtelierContext, eye: Eye, depth: DepthPass, sampl
 
   const mat = paintedMaterial(a, 'basket', BASKET, 4.7, '#4b3220', { roughness: 0.88 });
 
-  /* ----- woven walls: the left study's diagonal plait, flat strips crossing over and under ----- */
-  // strip coordinates: 54 strips each way round the wall (an even count closes the plait), about
-  // 0.11 m wide on this basket, running at ±45° up the wall
-  const AROUND = 54;
-  const UP = 7;
-  const weave = (th: number, h: number) => {
-    const t = (th / (Math.PI * 2)) * AROUND;
-    const p = t + h * UP;
-    const q = t - h * UP;
-    const ip = Math.floor(p);
-    const iq = Math.floor(q);
-    const fp = p - ip;
-    const fq = q - iq;
-    const pOnTop = (ip + iq) % 2 === 0;
-    // across the top strip: a flat crown with dark gaps at its edges; along it: ducking under at
-    // both ends of the crossing
-    const across = pOnTop ? fp : fq;
-    const alongF = pOnTop ? fq : fp;
-    const bump = Math.pow(Math.sin(Math.PI * across), 0.25);
-    const duck = 0.7 + 0.3 * Math.sin(Math.PI * alongF);
-    const disp = 0.02 * bump * duck - 0.012 * (1 - bump);
-    const strip = pOnTop ? ip : 1000 + iq;
-    const tone = hash(strip * 0.37, 3.3);
-    // splints of differing ripeness: the two directions differ a little, each splint its own tone
-    let c = UMBER.clone().lerp(WICKER, 0.2 + 0.7 * tone + (pOnTop ? 0.08 : -0.05));
-    c.lerp(WICKER_LIGHT, (0.25 + 0.45 * hash(strip, Math.floor(alongF * 3))) * bump * duck);
-    c = c.lerp(UMBER_DARK, 0.85 * (1 - bump) + 0.3 * (1 - duck));
-    return { disp, c };
+  /* ----- woven walls: stake-and-strand willow, the bands tapering rod by rod ----- */
+  // 41 stakes (odd, so each row's over-under is offset from the one below), 19 rows of willow
+  // rods from rim to base; each rod runs about a third of the way round, thick at its butt and
+  // thinning to its tip, where the next rod takes over. Outside, a band rides over a stake where
+  // inside it passes under, so both faces show the same weave.
+  const STAKES = 41;
+  const ROWS = 19;
+  const AMP = 0.011;
+  const WILLOW = [col('#7a5532'), col('#8c6439'), col('#9c7444'), col('#6e4a2b'), col('#a5804d'), col('#836038')];
+  const weave = (th: number, h: number, side: 1 | -1) => {
+    const row = h * ROWS;
+    const ir = Math.floor(row);
+    const fr = row - ir;
+    const sp = (th / (Math.PI * 2)) * STAKES;
+    const is = Math.floor(sp);
+    const fs = sp - is;
+    // the rod in this row: where it starts, which way it runs, how far along it we are
+    const rodSpan = (Math.PI * 2) / (2.6 + hash(ir, 1.7) * 1.4);
+    const rp = (th + hash(ir, 4.1) * 7) / rodSpan;
+    const rod = Math.floor(rp);
+    let tr = rp - rod;
+    if (hash(ir, rod, 2.9) > 0.5) tr = 1 - tr;
+    const fill = 0.9 - 0.34 * tr; // butt to tip
+    const lean = (hash(ir, rod, 6.3) - 0.5) * 0.16; // rods never sit dead square in their row
+    const d = Math.abs(fr - 0.5 - lean * (fs - 0.5)) / (fill / 2);
+    const over = Math.cos(Math.PI * (sp - 0.5) + Math.PI * ir) * side; // +1 over a stake (this face), -1 under
+    const tone = WILLOW[Math.floor(hash(ir, rod, 8.8) * WILLOW.length) % WILLOW.length];
+    if (d < 1) {
+      const cross = Math.sqrt(1 - d * d);
+      const disp = AMP * over * (0.6 + 0.4 * cross) + 0.006 * cross;
+      const c = tone.clone().lerp(WICKER_LIGHT, 0.32 * tr + 0.18 * cross * hash(Math.floor(th * 160), ir));
+      // the bark's fine lengthwise streaks, the shade where a band ducks under, its rounded edges
+      c.multiplyScalar(0.9 + 0.14 * fbm(th * 90, ir * 3.1 + fr * 4));
+      c.multiplyScalar(0.78 + 0.22 * (over * 0.5 + 0.5));
+      c.lerp(UMBER_DARK, 0.55 * Math.pow(1 - cross, 2.2));
+      return { disp, c };
+    }
+    // between bands: a stake standing in the gap, else the dark of the weave behind
+    const sd = Math.abs(fs - 0.5) / 0.2;
+    if (sd < 1) {
+      const sc = Math.sqrt(1 - sd * sd);
+      return { disp: -0.004 + 0.007 * sc, c: UMBER.clone().lerp(WICKER, 0.35 + 0.25 * sc).multiplyScalar(0.8) };
+    }
+    return { disp: -0.01, c: UMBER_DARK.clone() };
   };
 
   const outer = new Geo();
-  const NT = 320;
-  const NH = 78;
+  const NT = 41 * 9;
+  const NH = ROWS * 8;
   outer.grid(
     NT,
     NH,
     (s, t) => {
       const th = s * Math.PI * 2;
-      const h = 0.02 + t * 0.98;
-      const w = weave(th, h);
+      const h = 0.012 + t * 0.988;
+      const w = weave(th, h, 1);
       const r = radiusAt(h) + w.disp;
       const c = w.c.clone();
-      const shade = fbm(th * 3.0, h * 4.0);
-      c.multiplyScalar(0.85 + 0.3 * shade);
+      c.multiplyScalar(0.9 + 0.2 * fbm(th * 3.0, h * 4.0));
       return [ringPoint(th, h, r), c];
     },
     true,
     true,
   );
-  depth.add(addMesh(group, 'basket:outer', outer.build(), mat));
+  // the outside keeps the canvas only where the painter saw wicker, never the wall or the cloth
+  const wicker = (u: number, v: number) => {
+    const k = sample(u, v, 0.002).clone().convertLinearToSRGB();
+    return k.r - k.b > 0.05 && k.r > k.g - 0.02 && k.r + k.g + k.b < 2.1;
+  };
+  depth.add(addMesh(group, 'basket:outer', outer.build(), mat), BASKET, wicker);
 
+  // the inside: the same rods seen from within (over and under swapped), in the bowl's shade
   const inner = new Geo();
   inner.grid(
-    NT / 2,
-    NH / 2,
+    NT,
+    NH,
     (s, t) => {
       const th = s * Math.PI * 2;
-      const h = 0.02 + t * 0.9;
-      const w = weave(th + 0.03, h);
-      const r = radiusAt(h) - WALL - w.disp * 0.6;
-      const c = w.c.clone().multiplyScalar(0.6);
+      const h = 0.012 + t * 0.9;
+      const w = weave(th, h, -1);
+      const r = radiusAt(h) - WALL - w.disp;
+      const c = w.c.clone().multiplyScalar(0.72 + 0.2 * (1 - h));
       return [ringPoint(th, h, r), c];
     },
     true,
   );
-  // inner floor (closing the bowl under the apples)
-  const floorC = C.clone().addScaledVector(n, -FIT.depth * 0.92);
-  const fr = radiusAt(0.92) - WALL;
+  // inner floor (closing the bowl under the apples): rods radiating from the centre
+  const floorC = C.clone().addScaledVector(n, -FIT.depth * 0.912);
+  const fr = radiusAt(0.912) - WALL;
   const centreIdx = inner.vert(floorC, UMBER_DARK);
   const firstRing = inner.count;
-  for (let k = 0; k < 48; k++) {
-    const th = (k / 48) * Math.PI * 2;
-    inner.vert(floorC.clone().addScaledVector(radial(th), fr), UMBER);
+  for (let k = 0; k < 82; k++) {
+    const th = (k / 82) * Math.PI * 2;
+    inner.vert(floorC.clone().addScaledVector(radial(th), fr), k % 2 ? UMBER : WICKER.clone().multiplyScalar(0.7));
   }
-  for (let k = 0; k < 48; k++) inner.tri(centreIdx, firstRing + k, firstRing + ((k + 1) % 48));
-  depth.add(addMesh(group, 'basket:inner', inner.build(), mat));
+  for (let k = 0; k < 82; k++) inner.tri(centreIdx, firstRing + k, firstRing + ((k + 1) % 82));
+  // the inside shows canvas only where the painter saw it (heap and wicker, not the wall behind)
+  depth.add(addMesh(group, 'basket:inner', inner.build(), mat), BASKET, wicker);
 
-  /* ----- braided rim ----- */
+  /* ----- the rim: a bundle of rods sitting on the wall, bound round with a flat willow strip ----- */
   const rim = new Geo();
-  const RT = 360;
-  const RP = 12;
+  const RT = 900;
+  const RP = 16;
+  const WRAPS = 150;
+  const rimR = FIT.rim - WALL * 0.5;
   rim.grid(
     RT,
     RP,
     (s, t) => {
       const th = s * Math.PI * 2;
       const ps = t * Math.PI * 2;
-      const tw = 0.062 * (1 + 0.2 * Math.cos(2 * ps - th * 30));
-      const centre = ringPoint(th, 0.0, FIT.rim - WALL * 0.45).addScaledVector(n, 0.02);
-      const p = centre.addScaledVector(radial(th), Math.cos(ps) * tw).addScaledVector(n, Math.sin(ps) * tw);
-      const strand = 0.5 + 0.5 * Math.cos(2 * ps - th * 30);
-      const c = UMBER.clone().lerp(WICKER_LIGHT, 0.2 + 0.45 * strand).multiplyScalar(0.8 + 0.3 * hash(Math.floor(th * 30), 1));
+      // the binding winds round the bundle as it goes round the basket
+      const q = s * WRAPS + t;
+      const fq = q - Math.floor(q);
+      const strip = fq < 0.78 ? Math.sin((Math.PI * fq) / 0.78) : 0;
+      const tw = 0.05 + 0.006 * Math.pow(strip, 0.4) - (strip ? 0 : 0.004);
+      const centre = ringPoint(th, 0.0, rimR).addScaledVector(n, 0.026);
+      const p = centre.addScaledVector(radial(th), Math.cos(ps) * tw * 1.05).addScaledVector(n, Math.sin(ps) * tw * 0.92);
+      const wrapN = Math.floor(q);
+      const c = strip
+        ? WICKER.clone().lerp(WICKER_LIGHT, 0.25 + 0.5 * strip * hash(wrapN, 3.1)).multiplyScalar(0.86 + 0.14 * hash(wrapN, 5.5))
+        : UMBER_DARK.clone().lerp(UMBER, 0.4);
       return [p, c];
     },
     true,
     false,
   );
-  depth.add(addMesh(group, 'basket:rim', rim.build(), mat));
+  depth.add(addMesh(group, 'basket:rim', rim.build(), mat), BASKET, wicker);
 
   /* ----- woven base and foot ring: it stands on the table ----- */
   const sinN = Math.sqrt(Math.max(0, 1 - n.y * n.y));

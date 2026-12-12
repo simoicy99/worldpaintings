@@ -248,7 +248,10 @@ export function buildField(a: AtelierContext, inFigure: (x: number, z: number) =
     const step = Math.max(1.2, d0 * 0.06);
     for (let x = -half; x < half; x += step) {
       const x1 = Math.min(half, x + step);
-      const tone = (k % 2 ? rowB : rowA).clone().lerp(haze, far * 0.75).multiplyScalar(0.93 + brnd() * 0.12);
+      // the canvas's own crop green as it renders beside the frame (the lit vertex colour reads about a
+      // fifth darker than the projected paint), the drilled rows only a breath apart, so the band
+      // runs on past the frame without a step or a stripe
+      const tone = rowA.clone().lerp(rowB, k % 2 ? 0.62 : 0.38).lerp(haze, far * 0.75).multiplyScalar(1.2 * (0.95 + brnd() * 0.08));
       const lift = 0.025 + d0 * 0.0006;
       const v = (xx: number, zz: number) => band.vert(xx, a.ground(xx, zz) + lift, zz, tone);
       band.quad(v(x, -d0), v(x1, -d0), v(x1, -d1), v(x, -d1));

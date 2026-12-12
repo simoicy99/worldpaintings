@@ -111,6 +111,9 @@ function hull(pts: Array<[number, number]>): Array<[number, number]> {
   return lower.slice(0, -1).concat(upper.slice(0, -1));
 }
 
+/** daylight through the grilled windows of the right-hand wall, high and from slightly behind */
+const CAST: [number, number, number] = [0.42, 0.9, 0.2];
+
 export const createWorld = makeAtelier({
   id: 'prayer-mosque',
   eye: EYE,
@@ -128,7 +131,7 @@ export const createWorld = makeAtelier({
   roomHalfWidth: 24,
   bounded,
   // daylight through the grilled windows of the right-hand wall, high and from slightly behind
-  cast: [0.42, 0.9, 0.2],
+  cast: CAST,
   build(a) {
     const pt = new Painter3(a);
     const fabric = buildFabric(a, pt);
@@ -142,6 +145,8 @@ export const createWorld = makeAtelier({
     // modelled things leave the distant paint: chandelier, lamps, rug, birds, every column's foot
     for (const o of lamps.erase) a.erase(o, 6);
     for (const o of birds.erase) a.erase(o, 4);
+    // the birds' contact shade on the stone; the cast shade falls away from the key light
+    pt.contacts(birds.contacts, new THREE.Vector3(...CAST));
     a.erase(RUG_UV, 6);
     eraseColumns(
       a,

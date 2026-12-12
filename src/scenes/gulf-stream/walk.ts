@@ -3,11 +3,11 @@ import { RAFT_Y, sea } from './calib';
 import { deckAt, type DeckGrid } from './boat';
 
 /**
- * Walkable footing, all of it physical: the painter's flotsam raft riding the swell crest, a spar
- * bridge (boom and topmast lashed side by side under hatch boards) out of the frame to the right, a
- * wider pad of boards lashed against the starboard quarter, an outrigger float along the hidden
- * starboard side, a cleated boarding ladder up to the far rail, and the sloop's foredeck.
- * No point of the sea itself is walkable.
+ * Walkable footing: the broad swell crest the painter rides, a rail-less ridge of that crest bending
+ * out of the frame to the right, a heaped boil against the starboard quarter, a lower crest along the
+ * hidden starboard side, the surge up the hull to the far rail, the broken water spilling over it, and
+ * the sloop's foredeck. The water itself is drawn in swash.ts from these same places and heights
+ * (names keep the original plan's labels). No other point of the sea is walkable.
  */
 
 export type P3 = [number, number, number];

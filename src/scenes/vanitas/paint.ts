@@ -124,6 +124,7 @@ uniform float vPaint;
 uniform float vScale;
 uniform vec3 vBase;
 uniform float vGlass;
+uniform float vGlassAlpha;
 uniform float vGain;
 varying vec3 vSW;
 varying vec3 vSL;
@@ -161,19 +162,22 @@ vec3 vSurface(vec3 base) {
     // sutures: low sinuosity plus fine interdigitation, width and presence varying along them
     float zig = (vNoise(vec3(p.z * 95.0, p.y * 30.0, 1.0)) - 0.5) * 0.9 + (vNoise(vec3(p.z * 260.0, p.y * 60.0, 4.0)) - 0.5) * 0.5;
     float zag = (vNoise(vec3(p.x * 95.0, p.y * 30.0, 2.0)) - 0.5) * 0.9 + (vNoise(vec3(p.x * 260.0, p.y * 60.0, 5.0)) - 0.5) * 0.5;
-    float wd = 0.0025 + 0.0035 * vNoise(p * 18.0 + 2.0);
-    float keep = smoothstep(0.22, 0.42, vNoise(p * 7.0 + 3.0));
-    float sx = p.x - (-0.06 + 0.022 * sin(p.z * 38.0) + 0.012 * sin(p.z * 91.0 + p.y * 30.0) + 0.012 * zig);
-    float sz = p.z - (0.02 * sin(p.x * 41.0) + 0.01 * sin(p.x * 97.0) + 0.022 * zag * (0.6 + 0.8 * back));
-    float lx = p.x + 0.62 - 0.25 * (p.y - 0.15) + 0.02 * sin(p.z * 45.0 + p.y * 20.0) + 0.026 * zig;
-    float coronal = (1.0 - smoothstep(wd, wd * 2.2, abs(sx))) * step(-0.05, p.y);
-    float sagittal = (1.0 - smoothstep(wd, wd * 2.2, abs(sz))) * step(0.36, p.y) * step(p.x, -0.06) * step(-0.7, p.x + 0.25 * (0.66 - p.y));
-    float lambdoid = (1.0 - smoothstep(wd, wd * 2.2, abs(lx))) * step(-0.2, p.y);
-    float dS = min(abs(sx) + step(p.y, -0.05), min(abs(sz) + step(p.y, 0.36) + step(-0.06, p.x), abs(lx) + step(p.y, -0.2)));
+    float wd = 0.0018 + 0.0024 * vNoise(p * 18.0 + 2.0);
+    float keep = smoothstep(0.2, 0.42, vNoise(p * 7.0 + 3.0));
+    // coronal: bregma high at x -0.06, slanting forward down the sides to the pterion
+    float sx = p.x - (-0.06 + 0.22 * (0.72 - p.y) + 0.016 * sin(p.z * 38.0) + 0.009 * sin(p.z * 91.0 + p.y * 30.0) + 0.01 * zig);
+    // lambdoid: lambda high on the back of the midline, running down and forward to the asterion
+    float lx = p.x + 0.86 - 0.42 * (0.5 - p.y) - 0.1 * abs(p.z) + 0.016 * sin(p.z * 45.0 + p.y * 20.0) + 0.02 * zig;
+    // sagittal: along the midline from bregma back to lambda
+    float sz = p.z - (0.014 * sin(p.x * 41.0) + 0.008 * sin(p.x * 97.0) + 0.016 * zag * (0.6 + 0.8 * back));
+    float coronal = (1.0 - smoothstep(wd, wd * 2.2, abs(sx))) * smoothstep(-0.12, -0.04, p.y);
+    float sagittal = (1.0 - smoothstep(wd, wd * 2.2, abs(sz))) * step(0.3, p.y) * step(sx, 0.0) * step(0.0, lx);
+    float lambdoid = (1.0 - smoothstep(wd, wd * 2.2, abs(lx))) * smoothstep(-0.2, -0.1, p.y);
+    float dS = min(abs(sx) + step(p.y, -0.1), min(abs(sz) + step(p.y, 0.3) + step(0.0, sx) + step(lx, 0.0), abs(lx) + step(p.y, -0.15)));
     float lipLight = smoothstep(wd * 2.0, wd * 3.0, dS) * (1.0 - smoothstep(wd * 3.0, wd * 6.0, dS));
     float lines = max(max(coronal, sagittal), lambdoid) * keep;
     // a parietal foramen beside the sagittal suture, a little ahead of lambda: a small soft pit
-    float foramen = (1.0 - smoothstep(0.004, 0.011, length(vec2(p.x + 0.58, p.z - 0.065)))) * step(0.5, p.y) * 0.6;
+    float foramen = (1.0 - smoothstep(0.004, 0.011, length(vec2(p.x + 0.66, p.z - 0.065)))) * step(0.5, p.y) * 0.6;
     vec3 c = base * mix(vec3(0.72, 0.66, 0.56), vec3(1.14, 1.05, 0.88), stain);
     c *= mix(vec3(1.0), vec3(0.7, 0.58, 0.44), smoothstep(0.5, 0.74, blot));
     c = mix(c, vec3(dot(c, vec3(0.333))) * vec3(1.02, 0.99, 0.94), smoothstep(0.6, 0.82, cool) * 0.22);
@@ -183,7 +187,8 @@ vec3 vSurface(vec3 base) {
     float hl = pow(max(dot(normalize(vSN), normalize(vec3(-0.55, 0.75, 0.3))), 0.0), 5.0);
     c = mix(c, c * vec3(1.32, 1.24, 1.08) + vec3(0.03, 0.025, 0.015), hl * (0.35 + 0.65 * stroke));
     c *= 1.0 + 0.1 * lipLight * keep;
-    return c * (1.0 - pores) * (1.0 - pits) * (1.0 - 0.6 * lines) * (1.0 - 0.75 * foramen) * (0.92 + 0.12 * m);
+    c = mix(c, c * vec3(0.6, 0.47, 0.33), 0.62 * lines);
+    return c * (1.0 - pores) * (1.0 - pits) * (1.0 - 0.6 * foramen) * (0.92 + 0.12 * m);
   }
   if (vPattern < 2.5) {
     // unglazed terracotta: fine grit and wheel marks
@@ -312,7 +317,10 @@ export class Paint {
     return t;
   }
 
-  constructor(private readonly a: AtelierContext) {
+  private readonly a: AtelierContext;
+
+  constructor(a: AtelierContext) {
+    this.a = a;
     const cam = painterCamera();
     this.shared = {
       vOrig: { value: a.original },
@@ -419,6 +427,7 @@ export class Paint {
       vScale: { value: o.scale ?? 1 },
       vBase: { value: new THREE.Color(base) },
       vGlass: { value: 0 },
+      vGlassAlpha: { value: 0.1 },
       vId: { value: o.mask ?? 0 },
       // the room's light is dim; modelled matter is brought up to the painted values beside it
       vGain: { value: o.gain ?? 2.3 },
@@ -471,7 +480,7 @@ export class Paint {
               // bone, once off the painter's line: the painted front gives way to the modelled vault
               // along a ragged, gradual edge instead of a cut (at his eye the paint holds to the rim)
               if (vPattern > 0.5 && vPattern < 1.5)
-                face = mix(smoothstep(0.02, 0.2 + 0.16 * vFbm(vSL * 9.0), dot(vN, normalize(vEye - vSW))), face, smoothstep(0.996, 0.9995, align));
+                face = mix(smoothstep(0.28, 0.62, dot(vN, normalize(vEye - vSW))) * mix(0.6, 1.0, smoothstep(0.94, 0.999, align)), face, smoothstep(0.996, 0.9995, align));
               vW = smoothstep(0.0, 0.004, vE) * vis * face;
               if (vId > 0.5 && vMaskReady > 0.5) {
                 // off the painter's line, the paint holds only on this object's own painted pixels
@@ -482,6 +491,11 @@ export class Paint {
                   mine += (1.0 - step(0.5, abs(id - vId))) * 0.2;
                 }
                 vW *= mix(mine, 1.0, smoothstep(0.9986, 0.99985, align));
+              }
+              if (vGlass < 0.5 && (vPattern < 0.5 || vPattern > 1.5)) {
+                // wood, paper, leather, clay, pewter: off the painter's line his paint (with its baked
+                // light and the neighbours it was cut against) hands over gradually to the lit model
+                vW *= mix(0.4, 1.0, smoothstep(0.95, 0.9995, align));
               }
               if (vGlass > 0.5) {
                 // glass: the painted glass (with what the painter saw through it) holds only along his
@@ -494,7 +508,7 @@ export class Paint {
           diffuseColor.rgb = vSurface(vLow);
           if (vGlass > 0.5) {
             float fres = pow(1.0 - abs(dot(vN, normalize(cameraPosition - vSW))), 3.0);
-            diffuseColor.a = mix(0.16 + 0.55 * fres, 1.0, vW);
+            diffuseColor.a = mix(vGlassAlpha + 0.6 * fres, 1.0, vW);
           }`,
         )
         .replace(
@@ -512,9 +526,14 @@ export class Paint {
     return m;
   }
 
-  /** the roemer: tinted, nearly clear, glossy; painted only along the painter's own line of sight */
-  glass(base: string): THREE.MeshStandardMaterial {
-    const m = this.material(base, { pattern: 'plain', roughness: 0.05, metalness: 0.1, side: THREE.DoubleSide, reflect: 1.4, mask: MASK_ID.glass });
+  /**
+   * The roemer's green-brown forest glass: thin and nearly clear where the wall is seen face on,
+   * darker and more coloured toward the silhouette (fresnel), glossy with the window in it; painted
+   * only along the painter's own line of sight. `body` is the alpha of the clear wall: thick parts
+   * (prunts, the trailed foot) are more coloured and less clear.
+   */
+  glass(base: string, body = 0.08, reflect = 0.75): THREE.MeshStandardMaterial {
+    const m = this.material(base, { pattern: 'plain', roughness: 0.04, metalness: 0.1, side: THREE.DoubleSide, reflect, mask: MASK_ID.glass, gain: 1.6 });
     m.transparent = true;
     m.depthWrite = false;
     m.userData.vanitasGlass = true;
@@ -522,6 +541,7 @@ export class Paint {
     m.onBeforeCompile = (shader, r) => {
       prev.call(m, shader, r);
       shader.uniforms.vGlass = { value: 1 };
+      shader.uniforms.vGlassAlpha = { value: body };
     };
     return m;
   }

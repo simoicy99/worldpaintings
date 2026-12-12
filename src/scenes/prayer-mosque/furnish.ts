@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { AtelierContext } from '../../atelier';
 import { ACROSS, ALONG, BEAM_Y, CEIL, DS, XS, g2w, levelAt, px, rand, w2g } from './calib';
 import { Builder, type Painter3, vary } from './paint';
+import { type Pose, pigeon } from './pigeon';
 
 const UP = new THREE.Vector3(0, 1, 0);
 
@@ -29,15 +30,6 @@ function chain(b: Builder, p: THREE.Vector3, q: THREE.Vector3, r = 0.008, color 
   g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(UP, d.normalize()));
   g.translate(p.x, p.y, p.z);
   b.add(g, new THREE.Color(color));
-  g.dispose();
-}
-
-function ellipsoid(b: Builder, c: THREE.Vector3, r: [number, number, number], q: THREE.Quaternion, color: THREE.Color, seg = 10): void {
-  const g = new THREE.SphereGeometry(1, seg, Math.max(6, Math.round(seg * 0.7)));
-  g.scale(r[0], r[1], r[2]);
-  g.applyQuaternion(q);
-  g.translate(c.x, c.y, c.z);
-  b.add(g, color);
   g.dispose();
 }
 
@@ -299,6 +291,50 @@ function saffTexture(): THREE.CanvasTexture {
   return t;
 }
 
+/** the left bay's carpet: deep madder field, dark border bands and a thin gold line, along its length */
+function redCarpetTexture(): THREE.CanvasTexture {
+  const c = document.createElement('canvas');
+  c.width = 512;
+  c.height = 256;
+  const g = c.getContext('2d')!;
+  g.fillStyle = '#7c2417';
+  g.fillRect(0, 0, 512, 256);
+  // worn pile: soft streaks along the length
+  for (let k = 0; k < 900; k++) {
+    const x = (Math.sin(k * 12.9898) * 43758.5453) % 1;
+    const y = (Math.sin(k * 78.233) * 12345.678) % 1;
+    g.fillStyle = k % 3 ? 'rgba(60,12,8,0.10)' : 'rgba(170,70,40,0.08)';
+    g.fillRect(Math.abs(x) * 512, Math.abs(y) * 256, 2, 10 + (k % 7) * 3);
+  }
+  // borders at both long edges
+  for (const x0 of [0, 512 - 34]) {
+    g.fillStyle = '#4e140d';
+    g.fillRect(x0, 0, 34, 256);
+    g.fillStyle = '#b07a2c';
+    g.fillRect(x0 === 0 ? 34 : 512 - 40, 0, 6, 256);
+    g.fillStyle = '#2f4a47';
+    for (let y = 8; y < 256; y += 32) g.fillRect(x0 + 10, y, 14, 14);
+  }
+  // a faint row of niches across, one prayer place to each repeat
+  g.strokeStyle = 'rgba(40,8,4,0.35)';
+  g.lineWidth = 3;
+  for (let x = 70; x < 440; x += 92) {
+    g.beginPath();
+    g.moveTo(x, 230);
+    g.lineTo(x, 70);
+    g.lineTo(x + 36, 30);
+    g.lineTo(x + 72, 70);
+    g.lineTo(x + 72, 230);
+    g.stroke();
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.wrapS = THREE.ClampToEdgeWrapping;
+  t.wrapT = THREE.RepeatWrapping;
+  t.anisotropy = 8;
+  return t;
+}
+
 export interface Floorings {
   rug: THREE.Mesh;
   textures: THREE.Texture[];
@@ -395,6 +431,27 @@ export function buildFloorings(a: AtelierContext, pt: Painter3): Floorings {
     g.add(m);
   }
   void ALONG;
+
+  // the long red carpet of the left bay that the near group prays on (painted from the column's
+  // foot off the left edge of the canvas): a real slab with its borders, painted from his eye
+  const red = redCarpetTexture();
+  textures.push(red);
+  const [cg0, cg1, cd0, cd1] = [-9.35, -4.7, 6.8, 34.6];
+  const cw = cg1 - cg0;
+  const cd = cd1 - cd0;
+  const box = new THREE.BoxGeometry(cw, 0.016, cd, 1, 1, 1);
+  const bp = box.getAttribute('position') as THREE.BufferAttribute;
+  const buv = box.getAttribute('uv') as THREE.BufferAttribute;
+  for (let k = 0; k < bp.count; k++) buv.setXY(k, bp.getX(k) / cw + 0.5, (bp.getZ(k) + cd / 2) / 1.8);
+  const carpet = new THREE.Mesh(box, pt.mat('#ffffff', 'floor', { map: red, rough: 1 }));
+  const [ccx, ccz] = g2w((cg0 + cg1) / 2, (cd0 + cd1) / 2);
+  carpet.position.set(ccx, 0.008, ccz);
+  // box x along +gx (ACROSS), box z along -gd: turn to the grid
+  carpet.rotation.y = -Math.atan2(ACROSS.z, ACROSS.x);
+  carpet.name = 'left bay carpet';
+  carpet.receiveShadow = true;
+  carpet.castShadow = false;
+  g.add(carpet);
   return { rug, textures };
 }
 
@@ -414,62 +471,38 @@ const FLYERS: Array<[number, number, number]> = [
 /** birds dropping onto the paving by the flock: u, v, height above the floor */
 const LANDING: Array<[number, number, number]> = [[0.4325, 0.741, 0.7], [0.344, 0.768, 0.45], [0.362, 0.79, 0.18], [0.306, 0.797, 0.3]];
 
-function pigeon(b: Builder, at: THREE.Vector3, heading: number, pose: 'peck' | 'walk' | 'fly', seed: number): void {
-  const r = rand(seed);
-  const q = new THREE.Quaternion().setFromAxisAngle(UP, heading);
-  const k = 0.82; // Gérôme's pigeons are small and light
-  const local = (x: number, y: number, z: number) => new THREE.Vector3(x * k, y * k, z * k).applyQuaternion(q).add(at);
-  // slate greys sampled from Gérôme's birds
-  const grey = vary('#6f6b6a', r(), 0.14);
-  const dark = vary('#454248', r(), 0.1);
-  const neck = vary('#3c4346', r(), 0.1);
-  const tilt = pose === 'peck' ? 0.45 : pose === 'fly' ? 0.0 : 0.15;
-  const body = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, heading, tilt, 'YXZ'));
-  // body (x forward)
-  ellipsoid(b, local(0, 0, 0), [0.13 * k, 0.075 * k, 0.072 * k], body, grey);
-  // tail
-  ellipsoid(b, local(-0.15, 0.03 + (pose === 'peck' ? 0.04 : 0), 0), [0.09 * k, 0.014, (pose === 'fly' ? 0.07 : 0.04) * k], body, dark, 8);
-  // head and beak
-  const hx = pose === 'peck' ? 0.16 : 0.12;
-  const hy = pose === 'peck' ? -0.06 : 0.09;
-  ellipsoid(b, local(hx - 0.02, hy * 0.5 + 0.02, 0), [0.05 * k, 0.05 * k, 0.045 * k], body, neck, 8);
-  ellipsoid(b, local(hx + 0.03, hy, 0), [0.038 * k, 0.034 * k, 0.032 * k], body, grey, 8);
-  ellipsoid(b, local(hx + 0.07, hy - 0.006, 0), [0.018, 0.007, 0.007], body, new THREE.Color('#3a3330'), 6);
-  ellipsoid(b, local(-0.09, 0.035, 0), [0.04 * k, 0.03 * k, 0.05 * k], body, vary('#8d8984', r(), 0.06), 8);
-  if (pose !== 'fly') for (const s of [-1, 1]) for (const bar of [0, 1]) ellipsoid(b, local(-0.05 - bar * 0.035, 0.03, s * 0.068), [0.012, 0.03 * k, 0.012], body, new THREE.Color('#2f3238'), 6);
-  if (pose === 'fly') {
-    for (const s of [-1, 1]) {
-      const w = new THREE.Quaternion().setFromEuler(new THREE.Euler(s * (0.5 + r() * 0.5), heading, 0, 'YXZ'));
-      ellipsoid(b, local(0.0, 0.05, s * 0.1), [0.07, 0.009, 0.11], w, vary('#6a6767', r(), 0.1), 8);
-    }
-  } else {
-    for (const s of [-1, 1]) ellipsoid(b, local(-0.03, 0.02, s * 0.05), [0.11 * k, 0.045 * k, 0.03 * k], body, dark, 8);
-    // legs
-    for (const s of [-1, 1]) chain(b, local(0.0, -0.05, s * 0.025), local(0.01, -0.073, s * 0.03), 0.006, '#a0524a');
-  }
-}
+/** poses of the 16 painted birds (Gérôme's flock is mostly heads down, a few walking or settled) */
+const FLOCK_POSE: Pose[] = ['walk', 'peck', 'peck', 'alert', 'walk', 'peck', 'crouch', 'peck', 'peck', 'crouch', 'peck', 'walk', 'peck', 'peck', 'alert', 'peck'];
 
 export interface Birds {
   flock: THREE.Mesh;
   erase: Array<Array<[number, number]>>;
+  /** ground contact shades (x, z, radius, strength) under the birds on or near the floor */
+  contacts: THREE.Vector4[];
 }
 
 export function buildPigeons(a: AtelierContext, pt: Painter3): Birds {
   const g = a.group('mosque:pigeons');
   const painted = new Builder();
   const r = rand(404);
+  const contacts: THREE.Vector4[] = [];
+  const keep = (o: { contact: THREE.Vector4 | null }) => {
+    if (o.contact) contacts.push(o.contact);
+  };
   FLOCK.forEach(([u, v], i) => {
-    const p = levelAt(u, v, 0.075);
-    pigeon(painted, p, r() * Math.PI * 2, i % 3 === 1 ? 'walk' : 'peck', 1000 + i);
+    const p = levelAt(u, v, 0);
+    // most of the flock feeds turned across the aisle, a few face the painter or away
+    const heading = (i % 2 ? Math.PI : 0) + (r() - 0.5) * 2.2;
+    keep(pigeon(painted, p, heading, FLOCK_POSE[i], 1000 + i, 0.84));
   });
   FLYERS.forEach(([u, v, d], i) => {
-    pigeon(painted, px(u, v, d), 0.6 + r() * 2.2, 'fly', 2000 + i);
+    keep(pigeon(painted, px(u, v, d), 0.6 + r() * 2.2, 'fly', 2000 + i, 0.9, r()));
   });
   LANDING.forEach(([u, v, h], i) => {
-    pigeon(painted, levelAt(u, v, h), 0.6 + r() * 2.2, 'fly', 2100 + i);
+    keep(pigeon(painted, levelAt(u, v, h), 0.6 + r() * 2.2, h < 0.35 ? 'takeoff' : 'fly', 2100 + i, 0.86, r()));
   });
   // Gérôme's own paint from his eye, the birds' modelled plumage within a couple of steps
-  const flock = pt.mesh('pigeons:painted', painted.build(), pt.mat('#ffffff', 'paint', { vc: true, face: 0, fade: 2.0 }), g);
+  const flock = pt.mesh('pigeons:painted', painted.build(), pt.mat('#ffffff', 'paint', { vc: true, face: 0, fade: 2.0, rough: 1 }), g);
   const erase: Array<Array<[number, number]>> = [
     [[0.085, 0.81], [0.15, 0.805], [0.17, 0.806], [0.3, 0.807], [0.305, 0.84], [0.25, 0.845], [0.09, 0.845]],
   ];
@@ -478,19 +511,20 @@ export function buildPigeons(a: AtelierContext, pt: Painter3): Birds {
   // pigeons the painter never saw: along the entrance benches, in the court door, by the rug
   const more = new Builder();
   const spots: Array<[number, number, number]> = [
-    [-3.6, -6.4, 0.075], [-3.2, -6.1, 0.075], [-5.0, -5.8, 0.075], [2.4, -6.8, 0.075], [0.5, -9.2, 0.075], [-1.8, -10.6, 0.075],
-    [-6.5, 2.0, 0.075], [-7.1, 2.6, 0.075], [4.5, -3.0, 0.075], [6.3, 1.5, 0.075], [-12.5, 6.0, 0.075],
-    [-8.0, -7.15, 0.565], [-7.4, -7.15, 0.565], [5.8, -7.15, 0.565],
+    [-3.6, -6.4, 0], [-3.2, -6.1, 0], [-5.0, -5.8, 0], [2.4, -6.8, 0], [0.5, -9.2, 0], [-1.8, -10.6, 0],
+    [-6.5, 2.0, 0], [-7.1, 2.6, 0], [4.5, -3.0, 0], [6.3, 1.5, 0], [-12.5, 6.0, 0],
+    [-8.0, -7.15, 0.525], [-7.4, -7.15, 0.525], [5.8, -7.15, 0.525],
   ];
+  const hallPose: Pose[] = ['peck', 'walk', 'crouch', 'alert', 'peck', 'walk'];
   spots.forEach(([gx, gd, y], i) => {
     const [x, z] = g2w(gx, gd);
-    if (a.project(new THREE.Vector3(x, y, z))) {
-      const p = a.project(new THREE.Vector3(x, y, z))!;
-      if (p.u > -0.02 && p.u < 1.02 && p.v > -0.02 && p.v < 1.02) return; // never inside the painted view
-    }
-    pigeon(more, new THREE.Vector3(x, y, z), r() * Math.PI * 2, i % 2 ? 'walk' : 'peck', 3000 + i);
+    const p = a.project(new THREE.Vector3(x, y, z));
+    if (p && p.u > -0.02 && p.u < 1.02 && p.v > -0.02 && p.v < 1.02) return; // never inside the painted view
+    const pose = y > 0.1 ? (i % 2 ? 'crouch' : 'alert') : hallPose[i % hallPose.length];
+    const o = pigeon(more, new THREE.Vector3(x, y, z), r() * Math.PI * 2, pose, 3000 + i, 0.92);
+    if (y < 0.05) keep(o);
   });
-  pt.mesh('pigeons:hall', more.build(), pt.mat('#ffffff', 'none', { vc: true }), g);
+  pt.mesh('pigeons:hall', more.build(), pt.mat('#ffffff', 'none', { vc: true, rough: 1 }), g);
   void w2g;
-  return { flock, erase };
+  return { flock, erase, contacts };
 }

@@ -1,6 +1,6 @@
 import type { AtelierContext } from '../../atelier';
 import { BASIN, PITCHER } from './plan';
-import { ellipsoidExit, lin, revolved, Sculptor, smooth, type Built, type Piece } from './sculpt';
+import { ellipsoidBehind, lin, revolved, Sculptor, smooth, type Built, type Piece } from './sculpt';
 import * as T from './traces';
 
 type Surf = Piece['surf'];
@@ -199,9 +199,10 @@ export function buildFigures(a: AtelierContext): Sculptor {
 
   // ----- the striped dress: skirt over the knees to the floor, bodice and sleeve, and her unseen back -----
   const back = (u: number, v: number, core: number, B: number, p: number): number => {
-    const torso = ellipsoidExit(a, u, v, [-0.16, 0.5, -2.88], [0.28, 0.43, 0.22]) ?? 0;
-    const dome = ellipsoidExit(a, u, v, [-0.04, 0, -2.8], [0.6, 0.5, 0.46]) ?? 0;
-    return core + Math.max(B, torso - core, dome - core) * p;
+    // the body under the dress: torso and the seated lap, each leaving off smoothly at its own edge
+    const torso = ellipsoidBehind(a, u, v, [-0.16, 0.5, -2.88], [0.28, 0.43, 0.22], core);
+    const dome = ellipsoidBehind(a, u, v, [-0.04, 0, -2.8], [0.6, 0.5, 0.46], core);
+    return core + Math.max(B, torso, dome) * p;
   };
   const skirtCore = (u: number, v: number) =>
     lin(v, [[0.395, 2.56], [0.6, 2.27], [0.75, 2.13], [0.9, 1.99], [1.0, 1.9]]) + 0.16 * smooth(0.7, 0.58, u);
@@ -215,6 +216,10 @@ export function buildFigures(a: AtelierContext): Sculptor {
       },
       round: 0.09,
       fill: [0.72, 0.6, 0.96, 0.715],
+      // the stripes run down the skirt: laid round her across them, upward along them
+      wrap: { x: -0.06, z: -2.8, n: 10, h: 0.24 },
+      span: { o: [0.7, 0.62], a: [0.15, -0.0635], s: [0.08, 0.082] },
+      beyond: [0.08, 0.082],
       cell: 0.012,
       backShade: 0.74,
     },
@@ -231,6 +236,7 @@ export function buildFigures(a: AtelierContext): Sculptor {
       },
       round: 0.1,
       fill: [0.13, 0.3, 0.3, 0.52],
+      wrap: { x: -0.12, z: -2.86, n: 10, h: 0.34 },
       cell: 0.012,
       backShade: 0.74,
     },

@@ -26,6 +26,27 @@ for (const bad of [null, '', 'x', '__proto__', 'constructor', 'toString', 'hasOw
 }
 for (const world of ['__proto__', 'constructor', 'toString']) assert.equal(namedView(world, 'right-aisle'), null);
 
+// Every catalogue world has a walkaround view; only the sideshow has the two close views.
+const source = (name) => readFileSync(new URL(`../src/${name}`, import.meta.url), 'utf8');
+const ids = [
+  ...[...source('catalog.ts').matchAll(/kind: 'world',\s*id: '([a-z0-9-]+)',/g)].map((m) => m[1]),
+  ...JSON.parse(source('catalog-additions.json')).map((w) => w.id),
+];
+const walked = JSON.parse(source('views-walkaround.json'));
+assert.deepEqual(Object.keys(walked).sort(), [...new Set(ids)].sort(), 'walkaround views match the catalogue');
+assert.equal(Object.keys(walked).length, 45);
+for (const [world, views] of Object.entries(walked)) {
+  const extra = world === 'circus-sideshow' ? ['ticket-window', 'seller-profile'] : [];
+  assert.deepEqual(Object.keys(views), ['walkaround', ...extra], world);
+  for (const name of Object.keys(views)) {
+    const { position, yaw, pitch } = namedView(world, name);
+    assert.equal(position.length, 3);
+    assert.ok([...position, yaw, pitch].every(Number.isFinite) && Math.abs(pitch) < 89, `${world}/${name} pose`);
+    assert.equal(parseViewName(world, ` ${name.toUpperCase()} `), name);
+  }
+}
+assert.equal(namedView('paris', 'seller-profile'), null);
+
 // A pose is accepted only where the world can stand, the ground is a number and the eye height agrees.
 const view = namedView('socrates', 'right-aisle');
 const flat = (over = {}) => ({ canStand: () => true, groundY: () => 0, ...over });

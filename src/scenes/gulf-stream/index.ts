@@ -4,11 +4,11 @@ import type { WorldFactory } from '../../world';
 import { BOARD_S, buildSloop, deckY, hb, rail } from './boat';
 import { Cam, EYE_Y, FOV, HORIZON, PITCH, sea } from './calib';
 import { buildSpout, cleanStudies, SPOUT_DEPTH } from './far';
-import { buildFlotsam } from './flotsam';
 import { paintToward } from './geo';
 import { buildMan } from './man';
 import { buildSea } from './sea';
 import { buildSharks } from './sharks';
+import { buildSwash } from './swash';
 import { bounded, settleBoarding, state, walkHeight } from './walk';
 
 /**
@@ -16,11 +16,11 @@ import { bounded, settleBoarding, state, walkHeight } from './walk';
  * toward the painter, its green transom and the reclining man turned to the right, five sharks in
  * the near water and one waterspout on the right horizon.
  *
- * The painter floats on a raft of the sloop's own wreckage riding the swell crest. A spar bridge
- * leads out of the frame to the right, to a pad of boards lashed against the starboard quarter
- * (view over the transom at the man), then along an outrigger on the hidden starboard side and up a
- * cleated ladder over the far rail onto the foredeck, from where the companionway and the hold
- * with its cane lie open aft. The open sea is never walkable.
+ * The painter rides the broad crest of the swell behind the sloop. A rail-less ridge of that crest
+ * (swash.ts) runs out of the frame to the right, heaps into a boil against the starboard quarter
+ * (view over the transom at the man), follows the hidden starboard side and surges up the hull, where
+ * broken water spills over the far rail onto the foredeck, from where the companionway and the hold
+ * with its cane lie open aft. Only those crests are walkable, never the open sea.
  */
 
 const ID = 'gulf-stream';
@@ -46,7 +46,7 @@ function hitOn(a: AtelierContext, target: THREE.Object3D, uv: [number, number], 
   return hit ? hit.point.clone() : a.pixel(uv[0], uv[1], depth);
 }
 
-function build(a: AtelierContext): void {
+async function build(a: AtelierContext): Promise<void> {
   const cam = new Cam(a.size.aspect, a.eye.y);
 
   const sloop = buildSloop(a, cam);
@@ -59,14 +59,14 @@ function build(a: AtelierContext): void {
   const landing = sloop.at(BOARD_S, -hb(BOARD_S) + 0.4, deckY(BOARD_S) - 0.025);
   settleBoarding(ladderTop, railTop, landing);
 
-  const man = buildMan(a);
+  const man = await buildMan(a);
   const sharks = buildSharks(a);
-  buildFlotsam(a, cam);
+  buildSwash(a, cam);
   const spout = buildSpout(a);
   // the open sea's own rolling surface, laid over the near and middle water all round the painter
   buildSea(a);
 
-  paintToward(a.scene, a.eye);
+  paintToward(a.scene, cam);
 
   const parts: Record<string, THREE.Object3D> = {
     head: man.head,
@@ -103,14 +103,14 @@ const atelier = makeAtelier({
 });
 
 /**
- * The walk stands on the raft, the bridge, the pad, the outrigger, the ladder and the deck: the
- * viewer's ground is that footing (open sea elsewhere), while the rendered terrain stays water.
+ * The walk stands on the swell crests and the deck: the viewer's ground is that footing (open sea
+ * elsewhere), while the rendered terrain stays water.
  */
 export const createWorld: WorldFactory = async (scene) => {
   const world = await atelier(scene);
   const root = scene.getObjectByName(`atelier:${ID}`) ?? undefined;
-  // open water takes no crisp cast shadow: the sea keeps the painted light; the deck, the man and the
-  // flotsam still shadow one another
+  // open water takes no crisp cast shadow: the sea keeps the painted light; the deck and the man still
+  // shadow one another
   const catcher = root?.getObjectByName('atelier:ground-shadow');
   if (catcher) catcher.visible = false;
   let studies: THREE.Texture[] = [];

@@ -55,7 +55,7 @@ export function eyeOnly(a: AtelierContext, color: string, eye: THREE.Vector3, pi
           vec3 gc = vec3(gd.x, gd.y * uGsPitch.x + gd.z * uGsPitch.y, gd.y * uGsPitch.y - gd.z * uGsPitch.x);
           if (gc.z > 1e-3) {
             vec2 guv = vec2(0.5 + gc.x / (gc.z * uGsTan.x) * 0.5, 0.5 - gc.y / (gc.z * uGsTan.y) * 0.5);
-            float gin = smoothstep(0.0, 0.01, min(min(guv.x, 1.0 - guv.x), min(guv.y, 1.0 - guv.y)));
+            float gin = smoothstep(0.0, 0.0015, min(min(guv.x, 1.0 - guv.x), min(guv.y, 1.0 - guv.y)));
             vec3 gfn = normalize(cross(dFdx(vAtW), dFdy(vAtW)));
             vec3 gto = normalize(uGsEye - vAtW);
             gfn *= dot(gfn, vAtN) < 0.0 ? -1.0 : 1.0;
@@ -73,15 +73,115 @@ export function eyeOnly(a: AtelierContext, color: string, eye: THREE.Vector3, pi
   return m;
 }
 
+/** painter's camera projection used by the occlusion buffer (matches calib.ts Cam) */
+interface PainterCam {
+  readonly eye: THREE.Vector3;
+  readonly cp: number;
+  readonly sp: number;
+  readonly tanH: number;
+  readonly tanV: number;
+}
+
 /**
- * Faces turned toward the painter carry the original (relief materials read aPaint): seen from his
- * eye every modelled part shows exactly the painting, wherever its edge falls against the trace.
+ * Faces turned toward the painter AND actually seen by him carry the original (relief materials read
+ * aPaint): seen from his eye every modelled part shows exactly the painting, wherever its edge falls
+ * against the trace. A surface the painter could not see — the deck behind the coaming and under the
+ * man, the far side of the sail heap, the hold floor behind the cane — would otherwise receive the
+ * paint of whatever stood in front of it, and walked round it shows as stray fragments of shark, man
+ * or coaming. A depth buffer rendered from the painter's eye over every modelled solid tells them
+ * apart: hidden vertices keep their own lit, grained colour.
  */
-export function paintToward(root: THREE.Object3D, eye: THREE.Vector3): void {
+export function paintToward(root: THREE.Object3D, cam: PainterCam): void {
   root.updateWorldMatrix(true, true);
+  const W = 960;
+  const H = Math.round(W * (cam.tanV / cam.tanH));
+  const depth = new Float32Array(W * H).fill(Infinity);
+  const { eye, cp, sp, tanH, tanV } = cam;
+  // camera-space projection: [px, py, forward depth]
+  const proj = (x: number, y: number, z: number, out: Float64Array, o: number) => {
+    const dx = x - eye.x;
+    const dy = y - eye.y;
+    const dz = z - eye.z;
+    const cz = dy * sp - dz * cp;
+    const cy = dy * cp + dz * sp;
+    out[o + 2] = cz;
+    const iz = 1 / Math.max(cz, 1e-4);
+    out[o] = (0.5 + (dx * iz) / tanH / 2) * W;
+    out[o + 1] = (0.5 - (cy * iz) / tanV / 2) * H;
+  };
+  const meshes: THREE.Mesh[] = [];
+  root.traverse((o) => {
+    const m = o as THREE.Mesh;
+    // only this world's own modelled solids (made by mesh()), never the shell's ground, sky or water
+    if (!m.isMesh || !m.visible || m.userData.paint === undefined || !m.geometry.getAttribute('position')) return;
+    const mat = m.material as THREE.Material;
+    if (mat.transparent) return;
+    meshes.push(m);
+  });
   const p = new THREE.Vector3();
+  const tri = new Float64Array(9);
+  for (const m of meshes) {
+    const pos = m.geometry.getAttribute('position');
+    const n = pos.count;
+    const sc = new Float64Array(n * 3);
+    for (let i = 0; i < n; i++) {
+      p.fromBufferAttribute(pos, i).applyMatrix4(m.matrixWorld);
+      proj(p.x, p.y, p.z, sc, i * 3);
+    }
+    const index = m.geometry.getIndex();
+    const tcount = index ? index.count / 3 : n / 3;
+    for (let t = 0; t < tcount; t++) {
+      for (let k = 0; k < 3; k++) {
+        const v = index ? index.getX(t * 3 + k) : t * 3 + k;
+        tri[k * 3] = sc[v * 3];
+        tri[k * 3 + 1] = sc[v * 3 + 1];
+        tri[k * 3 + 2] = sc[v * 3 + 2];
+      }
+      if (tri[2] < 0.3 || tri[5] < 0.3 || tri[8] < 0.3) continue;
+      const [ax, ay, az, bx, by, bz, cx, cy, cz] = tri;
+      const den = (by - cy) * (ax - cx) + (cx - bx) * (ay - cy);
+      if (Math.abs(den) < 1e-9) continue;
+      const x0 = Math.max(0, Math.floor(Math.min(ax, bx, cx)));
+      const x1 = Math.min(W - 1, Math.ceil(Math.max(ax, bx, cx)));
+      const y0 = Math.max(0, Math.floor(Math.min(ay, by, cy)));
+      const y1 = Math.min(H - 1, Math.ceil(Math.max(ay, by, cy)));
+      if (x1 < x0 || y1 < y0 || (x1 - x0) * (y1 - y0) > W * H * 0.25) continue;
+      for (let py = y0; py <= y1; py++) {
+        const qy = py + 0.5;
+        for (let px = x0; px <= x1; px++) {
+          const qx = px + 0.5;
+          const w0 = ((by - cy) * (qx - cx) + (cx - bx) * (qy - cy)) / den;
+          const w1 = ((cy - ay) * (qx - cx) + (ax - cx) * (qy - cy)) / den;
+          const w2 = 1 - w0 - w1;
+          if (w0 < 0 || w1 < 0 || w2 < 0) continue;
+          // perspective-correct depth
+          const z = 1 / (w0 / az + w1 / bz + w2 / cz);
+          const g = py * W + px;
+          if (z < depth[g]) depth[g] = z;
+        }
+      }
+    }
+  }
+  const seen = (x: number, y: number, z: number): boolean => {
+    const s = new Float64Array(3);
+    proj(x, y, z, s, 0);
+    const px = Math.floor(s[0]);
+    const py = Math.floor(s[1]);
+    if (px < 0 || py < 0 || px >= W || py >= H) return true;
+    // lenient over a small neighbourhood: silhouettes and coplanar neighbours stay painted
+    let far = 0;
+    for (let j = -1; j <= 1; j++) {
+      for (let i = -1; i <= 1; i++) {
+        const qx = Math.min(W - 1, Math.max(0, px + i));
+        const qy = Math.min(H - 1, Math.max(0, py + j));
+        far = Math.max(far, depth[qy * W + qx]);
+      }
+    }
+    return s[2] <= far + 0.03 + 0.006 * s[2];
+  };
   const n = new THREE.Vector3();
   const nm = new THREE.Matrix3();
+  const toEye = new THREE.Vector3();
   root.traverse((o) => {
     const m = o as THREE.Mesh;
     if (!m.isMesh || !m.userData.paint) return;
@@ -93,7 +193,8 @@ export function paintToward(root: THREE.Object3D, eye: THREE.Vector3): void {
     for (let i = 0; i < pos.count; i++) {
       p.fromBufferAttribute(pos, i).applyMatrix4(m.matrixWorld);
       n.fromBufferAttribute(nor, i).applyMatrix3(nm);
-      flags[i] = n.dot(p.subVectors(eye, p)) > 0 ? 1 : 0;
+      const facing = n.dot(toEye.subVectors(eye, p)) > 0;
+      flags[i] = facing && seen(p.x, p.y, p.z) ? 1 : 0;
     }
     m.geometry.setAttribute('aPaint', new THREE.BufferAttribute(flags, 1));
   });

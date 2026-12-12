@@ -4,7 +4,8 @@ import type { WorldFactory } from '../../world';
 import { bridgeErasures, buildBridge, seen } from './bridge';
 import { plant, plantBed, reedClump, type Bed, type PlantOptions } from './iris';
 import { Mesher, seeded, type V3 } from './mesh';
-import { inkWood, plantMaterial, waterMaterial } from './paint';
+import { gildSky } from './gold-sky';
+import { dissolveOffEye, inkWood, plantMaterial, waterMaterial } from './paint';
 import * as P from './plan';
 import * as T from './traces';
 
@@ -66,8 +67,8 @@ const LOOSE: Array<{ name: string; ring: T.Ring; depth: number }> = [
 
 /* ------------------------------------------------------------------ off-frame beds (studies) */
 
-const TALL: PlantOptions = { height: [0.85, 1.35], leaves: [5, 9], flower: 0.55, droop: 0.14, head: 1.25 };
-const LOW: PlantOptions = { height: [0.6, 1.05], leaves: [4, 7], flower: 0.4, droop: 0.18, head: 1.15 };
+const TALL: PlantOptions = { height: [0.85, 1.35], leaves: [5, 9], flower: 0.72, droop: 0.14, head: 1.25 };
+const LOW: PlantOptions = { height: [0.6, 1.05], leaves: [4, 7], flower: 0.58, droop: 0.18, head: 1.15 };
 
 const STUDY_BEDS: Bed[] = [
   // left: thick near the posts of the first span and the low bank
@@ -152,8 +153,9 @@ function build(a: AtelierContext): void {
   const reliefs: Record<string, THREE.Group> = {};
   for (const b of BEDS) {
     reliefs[b.name] = a.relief({ name: b.name, outline: b.ring, depth: b.depth, thickness: b.thickness, color: '#246f4a', shape: 'foliage', relief: 0.45, base: false });
+    dissolveOffEye(reliefs[b.name]);
   }
-  for (const l of LOOSE) a.relief({ name: l.name, outline: l.ring, depth: l.depth, thickness: 0.07, color: '#23744a', shape: 'foliage', base: false });
+  for (const l of LOOSE) dissolveOffEye(a.relief({ name: l.name, outline: l.ring, depth: l.depth, thickness: 0.07, color: '#23744a', shape: 'foliage', base: false }));
   for (const s of T.SPECKS) a.erase(s, 5);
 
   /* what the painter cannot see: outside his frame, behind painted beds, or under the painted deck */
@@ -202,14 +204,23 @@ function build(a: AtelierContext): void {
     const o: PlantOptions = { height: [tall * 0.55, tall * 1.02], leaves: [4, 8], flower: 0.55, droop: 0.12, head: 1.25 };
     // behind the painted plane, filling the bed's depth
     tally(plantBed(leaves, { c: [cx, -(b.depth + 0.5)], r: [rx, 0.48], plants: b.plants, o }, root, free, rnd, ok));
-    // hugging the relief's back: blades as tall as the painted outline allows, so the reverse is a thicket, not a shell
-    const hug: PlantOptions = { height: [tall * 0.45, tall * 1.05], leaves: [6, 10], flower: 0.45, droop: 0.06, head: 1.25 };
-    tally(plantBed(leaves, { c: [cx, -(b.depth + b.thickness + 0.12)], r: [rx, 0.12], plants: Math.round(b.plants * 1.2), o: hug }, root, free, rnd, ok));
+    // the bed's own front rank, standing just behind the painted plane where the dissolved relief was:
+    // blades as tall as the painted outline allows, crowned with the bed's blooms
+    const hug: PlantOptions = { height: [tall * 0.45, tall * 1.05], leaves: [5, 8], flower: 0.75, droop: 0.12, head: 1.3 };
+    tally(plantBed(leaves, { c: [cx, -(b.depth + 0.16)], r: [rx, 0.13], plants: Math.round(b.plants * 1.1), o: hug }, root, free, rnd, ok));
     if (b.under) {
       // under the frame's bottom edge or behind the deck: the stems and lower leaves of the same bed
       const low: PlantOptions = { height: [0.35, tall * 0.8], leaves: [4, 7], flower: 0.25, droop: 0.2, head: 1.2 };
       tally(plantBed(leaves, { c: [cx, -(b.depth - 0.15)], r: [rx, 0.4], plants: b.under, o: low }, root, free, rnd, ok));
     }
+  }
+  // the stray painted blades, modelled where they stood (they keep to their painted outlines from the eye)
+  for (const l of LOOSE) {
+    const [u0, v0, u1, v1] = bbox(l.ring);
+    const c = P.atDepth(((u0 + u1) / 2) * P.W, ((v0 + v1) / 2) * P.H, l.depth + 0.08);
+    const topY = P.atDepth(((u0 + u1) / 2) * P.W, v0 * P.H, l.depth)[1];
+    const tall = Math.max(0.4, topY - Math.max(0, P.land(c[0], c[2])));
+    tally(plantBed(leaves, { c: [c[0], c[2]], r: [0.12, 0.06], plants: 6, o: { height: [tall * 0.6, tall], leaves: [3, 5], flower: 0, droop: 0.1 } }, root, free, rnd, ok));
   }
   for (const bed of STUDY_BEDS) tally(plantBed(leaves, bed, root, free, rnd, ok));
   // the screens' field runs on past every edge: clumps scattered over the gold, thinning outward
@@ -391,7 +402,7 @@ function build(a: AtelierContext): void {
   flora.castShadow = true;
   flora.receiveShadow = true;
   a.scene.add(flora);
-  const grassMesh = new THREE.Mesh(grass.build(), plantMaterial(a));
+  const grassMesh = new THREE.Mesh(grass.build(), plantMaterial(a, 0.4));
   grassMesh.name = `bank-grass:${nTufts}-tufts`;
   grassMesh.receiveShadow = true;
   a.scene.add(grassMesh);
@@ -526,5 +537,6 @@ const atelier = makeAtelier(spec);
  */
 export const createWorld: WorldFactory = async (scene) => {
   const world = await atelier(scene);
+  await gildSky(scene);
   return { ...world, groundY: (x: number, z: number) => P.walkHeight(x, z) };
 };

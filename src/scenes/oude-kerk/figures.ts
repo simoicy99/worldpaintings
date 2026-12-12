@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import type { AtelierContext } from '../../atelier';
 import { P1, R1, floorAt, hitCylinder, px } from './calib';
+import { near, solidMesh, type Paints } from './paint';
 
 type UV = Array<[number, number]>;
 
@@ -105,7 +106,7 @@ function brim(a: AtelierContext, parent: THREE.Group, name: string, u: number, v
   parent.add(m);
 }
 
-export function buildFigures(a: AtelierContext): Figures {
+export function buildFigures(a: AtelierContext, paints: Paints): Figures {
   // ---- the two boys, at the foot of P1 (their feet at v 0.935 / 0.929)
   const dL = footDepth(0.41, 0.937) - 0.12;
   const dR = footDepth(0.497, 0.929) - 0.12;
@@ -162,9 +163,8 @@ export function buildFigures(a: AtelierContext): Figures {
   }
   const dA = footDepth(0.725, 0.805) - 0.1;
   const dB = footDepth(0.77, 0.801) - 0.1;
-  const manA = a.relief({ name: 'man-in-black', outline: MAN_A, depth: dA, thickness: 0.42, color: '#1c1a18', shape: 'cloth' });
+  buildManInBlack(a, paints, dA);
   const manB = a.relief({ name: 'man-in-brown', outline: MAN_B, depth: dB, thickness: 0.4, color: '#4a3223', shape: 'cloth' });
-  brim(a, manA, 'man-in-black:brim', 0.716, 0.693, dA, 0.2, '#141312');
   brim(a, manB, 'man-in-brown:brim', 0.757, 0.694, dB, 0.17, '#161412');
   const dLM = footDepth(0.03, 0.775) - 0.08;
   const dLW = footDepth(0.08, 0.778) - 0.08;
@@ -181,6 +181,91 @@ export function buildFigures(a: AtelierContext): Figures {
   a.ellipsoid('hatchment:hook', [hook.x, hook.y, hook.z], [0.025, 0.025, 0.025], '#3a3430', hatch);
 
   return { boyL, boyR, dog, hatch, depths: { boyL: dL, dog: dDog, hatch: dH } };
+}
+
+/**
+ * The man in black before the screen, modelled whole: legs in dark hose and shoes, a long black
+ * cloak over his shoulders, white falling collar, his head turned toward the portal under a
+ * broad-brimmed hat. From the painter's eye every part carries his own paint (traced outline),
+ * from anywhere else its own cloth, skin and felt, lit by the windows.
+ */
+function buildManInBlack(a: AtelierContext, paints: Paints, d: number): THREE.Group {
+  const g = a.group('man-in-black');
+  a.erase(MAN_A, 3);
+  const own = near(MAN_A, 0.004);
+  // painted centre line: hat over u 0.716, feet at u 0.725 (v 0.805), the cloak's body u 0.70..0.75
+  const foot = px(0.722, 0.805, d);
+  const cx = foot.x;
+  const cz = foot.z - 0.06;
+  const P = (x: number, y: number, z: number) => new THREE.Vector3(cx + x, y, cz + z);
+  const lathe = (pts: Array<[number, number]>, sx = 1, sz = 1, seg = 28, at = P(0, 0, 0)) => {
+    const curve = new THREE.SplineCurve(pts.map(([r, y]) => new THREE.Vector2(r, y)));
+    const geo = new THREE.LatheGeometry(curve.getSpacedPoints(48).map((p) => new THREE.Vector2(Math.max(0.001, p.x), p.y)), seg);
+    geo.scale(sx, 1, sz);
+    geo.translate(at.x, 0, at.z);
+    return geo;
+  };
+  const limb = (p: THREE.Vector3, q: THREE.Vector3, r0: number, r1: number) => {
+    const len = p.distanceTo(q);
+    const geo = new THREE.CylinderGeometry(r1, r0, len, 14, 1, false);
+    geo.translate(0, len / 2, 0);
+    geo.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), q.clone().sub(p).normalize()));
+    geo.translate(p.x, p.y, p.z);
+    return geo;
+  };
+  const ball = (c: THREE.Vector3, r: [number, number, number]) => {
+    const geo = new THREE.SphereGeometry(1, 24, 16);
+    geo.scale(...r);
+    geo.translate(c.x, c.y, c.z);
+    return geo;
+  };
+  const cloak: THREE.BufferGeometry[] = [];
+  const hose: THREE.BufferGeometry[] = [];
+  const skin: THREE.BufferGeometry[] = [];
+  const linen: THREE.BufferGeometry[] = [];
+  const felt: THREE.BufferGeometry[] = [];
+  // legs and shoes
+  for (const s of [-1, 1]) {
+    hose.push(limb(P(s * 0.075, 0.07, 0), P(s * 0.08, 0.56, 0.01), 0.045, 0.06));
+    hose.push(ball(P(s * 0.08, 0.045, -0.04), [0.048, 0.045, 0.11]));
+    hose.push(ball(P(s * 0.077, 0.56, 0.01), [0.075, 0.08, 0.075]));
+  }
+  // the long cloak: a hanging bell from the knees to the shoulders, a little deeper behind
+  cloak.push(lathe([
+    [0.001, 0.47], [0.2, 0.47], [0.245, 0.5], [0.25, 0.7], [0.235, 0.95], [0.215, 1.15], [0.225, 1.32], [0.2, 1.43], [0.13, 1.49], [0.07, 1.5], [0.001, 1.5],
+  ], 1, 0.72, 36));
+  // a fold of the cloak thrown over the right shoulder, falling down his back
+  cloak.push(lathe([[0.001, 0.62], [0.09, 0.64], [0.12, 0.9], [0.12, 1.2], [0.09, 1.42], [0.001, 1.46]], 1, 0.55, 20, P(0.1, 0, -0.07)));
+  // arms in the sleeves, hands joined before him
+  for (const s of [-1, 1]) {
+    cloak.push(limb(P(s * 0.2, 1.4, 0), P(s * 0.24, 1.08, -0.04), 0.065, 0.06));
+    cloak.push(limb(P(s * 0.24, 1.08, -0.04), P(s * 0.1, 0.98, -0.2), 0.06, 0.05));
+    skin.push(ball(P(s * 0.07, 0.97, -0.23), [0.04, 0.05, 0.035]));
+  }
+  // falling collar, neck, head turned to the left toward the portal, hair to the collar
+  linen.push(lathe([[0.001, 1.47], [0.13, 1.48], [0.15, 1.5], [0.08, 1.53], [0.001, 1.535]], 1, 0.85, 28));
+  skin.push(limb(P(-0.02, 1.5, 0), P(-0.045, 1.6, -0.01), 0.05, 0.048));
+  const head = P(-0.05, 1.66, -0.02);
+  skin.push(ball(head.clone().add(new THREE.Vector3(-0.02, 0, -0.03)), [0.082, 0.105, 0.095]));
+  skin.push(ball(head.clone().add(new THREE.Vector3(-0.06, -0.01, -0.09)), [0.018, 0.03, 0.02]));
+  // dark hair over the crown, back and sides of the skull, falling to the collar behind
+  hose.push(ball(head.clone().add(new THREE.Vector3(-0.005, -0.005, 0.025)), [0.1, 0.112, 0.1]));
+  hose.push(ball(head.clone().add(new THREE.Vector3(0.01, -0.09, 0.035)), [0.1, 0.075, 0.075]));
+  // the broad-brimmed hat: rounded crown and a brim tipped down at the back
+  felt.push(lathe([[0.001, 1.885], [0.07, 1.88], [0.095, 1.85], [0.1, 1.79], [0.105, 1.74], [0.11, 1.73]], 1, 1, 32, head));
+  const brimGeo = new THREE.CylinderGeometry(0.19, 0.2, 0.016, 36);
+  brimGeo.rotateX(-0.12);
+  brimGeo.rotateZ(0.08);
+  brimGeo.translate(head.x, 1.735, head.z);
+  felt.push(brimGeo);
+  const o = { source: 'orig' as const, paint: own, fade: [0.001, 0.012] as [number, number] };
+  solidMesh(paints, cloak, { ...o, color: '#1d1b1a', grain: 'cloth', light: 0.95 }, g, 'man-in-black:cloak');
+  solidMesh(paints, hose, { ...o, color: '#2a2520', grain: 'cloth' }, g, 'man-in-black:hose-and-hair');
+  solidMesh(paints, skin, { ...o, color: '#b48a6c', grain: 'skin' }, g, 'man-in-black:skin');
+  solidMesh(paints, linen, { ...o, color: '#dcd6c8', grain: 'cloth' }, g, 'man-in-black:collar');
+  solidMesh(paints, felt, { ...o, color: '#151413', grain: 'cloth' }, g, 'man-in-black:hat');
+  a.block(cx, cz, 0.3);
+  return g;
 }
 
 /** armorial pennant on its pole, high in the left nave */

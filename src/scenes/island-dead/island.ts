@@ -1,7 +1,11 @@
 import * as THREE from 'three';
 import type { AtelierContext, ReliefShape } from '../../atelier';
 import * as T from './traces';
-import { limbGeometry, materialOf, paint, paintedMesh, paintToward, rockGeometry, type V3 } from './util';
+import { cypress } from './cypress';
+import { cliffGeometry, inRing, type CliffLayer } from './cliff';
+import { boulderGeometry } from './massif';
+import { weatherStone } from './pigment';
+import { limbGeometry, materialOf, Merger, paint, paintedMesh, paintToward, rockGeometry, seeded, type V3 } from './util';
 
 /**
  * The island itself, as Böcklin painted it from the water.
@@ -13,9 +17,9 @@ import { limbGeometry, materialOf, paint, paintedMesh, paintToward, rockGeometry
  * between 43 and 50 m and the grove behind them at 53 m. On the right the rocks at the water
  * stand at 25 m in front of the crag at 31 m, which carries the tomb door and its white terrace.
  *
- * Hidden behind each crag a rock body gives it a far side; under the cove quay a footing reaches
- * down to the water. Those bodies wear the painting where they face the painter, so they never
- * show as anything but the panel from the opening.
+ * Behind the shallow painted faces one carved cliff mass per island (massif.ts) gives ledges,
+ * sides and backs, all out of the painter's sight; the cypresses are grown as trees (cypress.ts)
+ * that wear the panel where they face him. Under the cove quay a footing reaches down to the water.
  *
  * The boat is modelled: a clinker-less rowing boat with transom, gunwales, thwarts and floor, the
  * oarsman on the stern thwart with his oars, the white standing figure and the draped coffin
@@ -31,7 +35,7 @@ export function buildIsland(a: AtelierContext): IslandResult {
 
   const relief = (name: string, outline: T.Ring, depth: number, thickness: number, color: string, shape: ReliefShape, front?: number): THREE.Group => {
     outlines.push(outline);
-    if (thickness > 0.1) covers.push([outline, depth - thickness * (front ?? (shape === 'hard' ? 0.08 : 0.4))]);
+    if (thickness > 0.1) covers.push([outline, depth + 0.15]);
     return a.relief({ name, outline, depth, thickness, color, shape, relief: front, base: false });
   };
 
@@ -75,7 +79,7 @@ export function buildIsland(a: AtelierContext): IslandResult {
     const r = a.project(x);
     if (!r) return false;
     const d = -x.z - 0.4;
-    return covers.some(([o, od]) => od < d && inPolygon(o, r.u, r.v));
+    return covers.some(([o, od]) => od < d && inRing(o, r.u, r.v));
   };
 
   /**
@@ -112,90 +116,52 @@ export function buildIsland(a: AtelierContext): IslandResult {
     return out;
   };
 
-  /**
-   * Pulls every vertex the painter would see outside `outline` (or, with `deep`, outside every
-   * traced relief nearer than the vertex itself) back inside, at its own depth, toward the
-   * outline's centre.
-   */
-  const fitInside = (geo: THREE.BufferGeometry, outline: T.Ring, deep = false): void => {
-    let cu = 0;
-    let cv = 0;
-    for (const [u, v] of outline) {
-      cu += u;
-      cv += v;
-    }
-    cu /= outline.length;
-    cv /= outline.length;
-    const pos = geo.getAttribute('position') as THREE.BufferAttribute;
-    const p = new THREE.Vector3();
-    const q = new THREE.Vector3();
-    const seen = (x: THREE.Vector3) => {
-      if (deep) return behindCover(x);
-      const r = a.project(x);
-      return !!r && inPolygon(outline, r.u, r.v);
-    };
-    for (let i = 0; i < pos.count; i++) {
-      p.fromBufferAttribute(pos, i);
-      if (seen(p)) continue;
-      const c = a.pixel(cu, cv, -p.z);
-      let lo = 0;
-      let hi = 1;
-      for (let k = 0; k < 16; k++) {
-        const mid = (lo + hi) / 2;
-        if (seen(q.copy(p).sub(c).multiplyScalar(mid).add(c))) lo = mid;
-        else hi = mid;
-      }
-      q.copy(p).sub(c).multiplyScalar(lo * 0.97).add(c);
-      pos.setXYZ(i, q.x, q.y, q.z);
-    }
-    geo.computeVertexNormals();
+  /* ------------------------------------------------------------ the two islands and the cove */
+  // every painted depth is registered (for the background and the paint), then built as one mass
+  const layer = (name: string, outline: T.Ring, depth: number, color: string, dressed = false): CliffLayer & { mat: THREE.Material } => {
+    outlines.push(outline);
+    covers.push([outline, depth + 0.15]);
+    return { outline, depth, dressed, mat: paintOf(name, outline, depth, color) };
   };
-
-  /**
-   * Rock body behind a traced crag: its far side and shoulders. It is fitted inside the crag's
-   * silhouette as the painter sees it, so from the opening it is entirely behind the painted
-   * front; from the walk it gives the crag a weathered back and flanks.
-   */
-  const body = (g: THREE.Group, outline: T.Ring, depth: number, thickness: number, seed: number, lit: string, shade: string, o: { inset?: number; top?: number; reach?: number } = {}): void => {
-    const b = bounds(outline, depth);
-    const w = b.x1 - b.x0;
-    const inset = o.inset ?? 0.06;
-    const geo = rockGeometry({
-      x: [b.x0 + w * inset, b.x1 - w * inset],
-      z: [-(depth + thickness * (o.reach ?? 1.25)), -(depth + thickness * 0.25)],
-      y: [-0.8, Math.max(0.5, b.y0 + (b.y1 - Math.max(0, b.y0)) * (o.top ?? 0.97))],
-      seed,
-      amp: Math.min(1.4, w * 0.08),
-      taper: 0.22,
-      freq: 0.22,
-      lit,
-      shade,
-    });
-    fitInside(geo, outline);
-    const m = new THREE.Mesh(geo, rockMat);
-    m.name = `${g.name}:far side`;
+  const img = a.original.image as HTMLImageElement;
+  const plate = document.createElement('canvas');
+  plate.width = 420;
+  plate.height = 254;
+  const c2d = plate.getContext('2d', { willReadFrequently: true });
+  c2d?.drawImage(img, 0, 0, plate.width, plate.height);
+  const pixels = c2d?.getImageData(0, 0, plate.width, plate.height).data;
+  // the stone's own colour there, for the sides the painter never saw
+  const sample = (u: number, v: number): THREE.Color => {
+    const i = (Math.min(253, Math.max(0, Math.round(v * 253))) * 420 + Math.min(419, Math.max(0, Math.round(u * 419)))) * 4;
+    const c = new THREE.Color('#24140c');
+    if (pixels) c.lerp(new THREE.Color().setRGB(pixels[i] / 255, pixels[i + 1] / 255, pixels[i + 2] / 255, THREE.SRGBColorSpace), 0.75);
+    return c.multiplyScalar(1.15);
+  };
+  const cliff = (name: string, layers: Array<CliffLayer & { mat: THREE.Material }>, reach: number, round: number, seed: number) => {
+    const mat = layers[0].mat as THREE.MeshStandardMaterial;
+    mat.vertexColors = true;
+    const g = a.group(name);
+    const m = new THREE.Mesh(cliffGeometry(a, { layers, reach, round, seed }, sample), mat);
+    m.name = `${name}: rock`;
     m.castShadow = true;
     m.receiveShadow = true;
+    m.userData.paint = true;
     g.add(m);
+    return m;
   };
 
-  /* ------------------------------------------------------------ left island */
-  const boulders = relief('left island: boulders at the foot', T.LEFT_BOULDERS, 23.6, 3.4, '#3b2214', 'rounded', 0.45);
-  const crag = relief('left island: front crag', T.LEFT_CRAG, 25.8, 9, '#5a2b14', 'hard');
-  relief('left island: stair pier', T.PIER, 26.0, 3.6, '#4d2f1c', 'hard');
-  const wall = relief('left island: white wall', T.WALL, 27.3, 3.2, '#8e5c2e', 'hard');
-  const upper = relief('left island: upper crag', T.LEFT_UPPER, 29, 8, '#4a2412', 'rounded', 0.25);
-  const rear = relief('left island: rear crag', T.LEFT_REAR, 30.2, 8, '#2c180e', 'rounded', 0.25);
-  body(crag, T.LEFT_CRAG, 25.8, 9, 1, '#5a2b14', '#2a160c');
-  body(upper, T.LEFT_UPPER, 29, 8, 2, '#4a2412', '#24130b', { top: 0.7 });
-  body(rear, T.LEFT_REAR, 30.2, 8, 3, '#3a200f', '#1e100a');
-  body(boulders, T.LEFT_BOULDERS, 23.6, 3.4, 4, '#3b2214', '#1e120b', { top: 0.6, inset: 0.08 });
+  const boulders = layer('left island: boulders at the foot', T.LEFT_BOULDERS, 23.6, '#3b2214');
+  const crag = layer('left island: front crag', T.LEFT_CRAG, 25.8, '#3f2010');
+  const pier = layer('left island: stair pier', T.PIER, 26.0, '#4d2f1c', true);
+  const wall = layer('left island: white wall', T.WALL, 27.3, '#6e4724', true);
+  const upper = layer('left island: upper crag', T.LEFT_UPPER, 29, '#35190d');
+  const rear = layer('left island: rear crag', T.LEFT_REAR, 30.2, '#24130b');
+  const left = cliff('left island', [boulders, crag, pier, wall, upper, rear], 8, 2.6, 2);
+  a.mark('left-wall', left, a.pixel(0.25119, 0.498031, 27.1));
 
-  a.mark('left-wall', wall, a.pixel(0.25119, 0.498031, 27.1));
+  const slopeLayer = layer('cove: dark slope under the cypresses', T.COVE_SLOPE, 34, '#1c120c');
+  const cove = cliff('cove slope', [slopeLayer], 5, 2.2, 5);
 
-  /* ------------------------------------------------------------ cove, quay and grove */
-  const slope = relief('cove: dark slope under the cypresses', T.COVE_SLOPE, 34, 7, '#24160f', 'rounded', 0.3);
-  body(slope, T.COVE_SLOPE, 34, 7, 5, '#2a1a10', '#170e09', { reach: 1.8 });
   const quay = relief('cove: quay wall and statue', T.QUAY, 40, 3.4, '#5a4128', 'hard');
   {
     // its footing down to the water (the panel paints its reflection there)
@@ -209,16 +175,38 @@ export function buildIsland(a: AtelierContext): IslandResult {
     }
   }
 
-  const grove = relief('grove: cypress mass', T.GROVE, 53, 9, '#16140f', 'foliage', 0.4);
+  const grove = relief('grove: cypress mass', T.GROVE, 57, 0.5, '#10100b', 'foliage', 0.4);
   {
     // the ground the grove stands on, behind the cove slope and the quay (hidden from the painter by them)
-    const geo = rockGeometry({ x: [-11, 12], z: [-64, -41], y: [-0.8, 2.3], seed: 9, amp: 0.8, taper: 0.1, freq: 0.15, lit: '#3a2414', shade: '#160d08', moss: '#15180d' });
-    fitInside(geo, T.COVE_SLOPE, true);
+    const geo = rockGeometry({ x: [-11, 12], z: [-64, -41], y: [-0.8, 2.3], seed: 9, amp: 0.8, taper: 0.1, freq: 0.15, lit: '#2a1a10', shade: '#100a06', moss: '#10130a' });
     const m = new THREE.Mesh(cullSeen(geo), rockMat);
     m.name = 'grove: island ground';
     m.receiveShadow = true;
     grove.add(m);
   }
+
+  /** The traced outline stood upright at `depth`, read across at height y. */
+  const spanAt = (outline: T.Ring, depth: number) => {
+    const pts = outline.map(([u, v]) => a.pixel(u, v, depth));
+    const across = (y: number): [number, number] | null => {
+      let lo = Infinity;
+      let hi = -Infinity;
+      for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+        const p = pts[i];
+        const q = pts[j];
+        if (p.y > y === q.y > y) continue;
+        const x = p.x + ((q.x - p.x) * (y - p.y)) / (q.y - p.y);
+        lo = Math.min(lo, x);
+        hi = Math.max(hi, x);
+      }
+      return hi > lo ? [(lo + hi) / 2, (hi - lo) / 2] : null;
+    };
+    const ys = pts.map((p) => p.y);
+    return { across, lo: Math.min(...ys), hi: Math.max(...ys) };
+  };
+
+  const light = new THREE.Vector3(-0.55, 0, 0.8).normalize();
+  const foliage = new Merger();
   const cypresses: Array<[string, T.Ring, number]> = [
     ['CY1', T.CY1, 43],
     ['CY1B', T.CY1B, 46],
@@ -230,19 +218,56 @@ export function buildIsland(a: AtelierContext): IslandResult {
     ['CY7', T.CY7, 45],
     ['CY8', T.CY8, 48],
   ];
-  for (const [key, outline, depth] of cypresses) {
-    const b = bounds(outline, depth);
-    const thick = Math.max(1.6, Math.min(5, (b.x1 - b.x0) * 0.85));
-    const g = relief(`grove: cypress ${key.toLowerCase()}`, outline, depth, thick, '#17160f', 'foliage', 0.45);
+  cypresses.forEach(([key, outline, depth], i) => {
+    const name = `grove: cypress ${key.toLowerCase()}`;
+    const mat = paintOf(name, outline, depth, '#ffffff') as THREE.MeshStandardMaterial;
+    mat.vertexColors = true;
+    const g = a.group(name);
+    const s = spanAt(outline, depth);
+    // below the traced foot the crown carries on down, out of the painter's sight
+    const profile = (y: number): [number, number] | null => {
+      const r = s.across(Math.max(y, s.lo + 0.2));
+      return r && [r[0], r[1] * 1.04];
+    };
+    cypress({ profile, z: -depth, base: 1.2, top: s.hi, seed: 101 + i * 13 }, foliage, light);
+    const m = foliage.mesh(name, mat, g);
+    if (m) {
+      m.userData.paint = true;
+      paintToward(m, eye);
+    }
     if (key === 'CY5') a.mark('cypress', g, a.pixel(0.542262, 0.051181, depth));
+  });
+
+  // the deeper grove: lesser spires standing between and behind, filling the painted mass
+  {
+    const r = seeded(5311);
+    const mat = a.material('#ffffff');
+    mat.vertexColors = true;
+    for (let i = 0; i < 26; i++) {
+      const u = 0.345 + ((i * 0.618) % 1) * 0.285;
+      const depth = 49.5 + r() * 6;
+      const s = spanAt(T.GROVE, depth);
+      const x = a.pixel(u, 0.6, depth).x;
+      let top = s.hi;
+      while (top > 3) {
+        const q = s.across(top);
+        if (q && Math.abs(x - q[0]) < q[1] - 0.6) break;
+        top -= 0.3;
+      }
+      top -= 0.3 + r() * 3;
+      if (top < 5) continue;
+      const w = 0.6 + r() * 0.55;
+      const profile = (y: number): [number, number] => [x, w * Math.min(1, ((top - y) / ((top - 1) * 0.6)) ** 0.8 || 0.04)];
+      cypress({ profile: (y) => (y < top ? profile(y) : null), z: -depth, base: 1.0, top, seed: 700 + i }, foliage, light);
+    }
+    foliage.mesh('grove: inner spires', mat, grove);
   }
 
   /* ------------------------------------------------------------ right island */
-  const rcrag = relief('right island: crag', T.RIGHT_CRAG, 31, 12, '#5a2a10', 'hard');
-  body(rcrag, T.RIGHT_CRAG, 31, 12, 6, '#5a2a10', '#25130b', { top: 0.75 });
-  const rrocks = relief('right island: rocks at the water', T.RIGHT_ROCKS, 25, 5, '#4a2614', 'rounded', 0.4);
-  body(rrocks, T.RIGHT_ROCKS, 25, 5, 7, '#4a2614', '#21110a', { top: 0.7, inset: 0.1, reach: 1.4 });
-  relief('right island: flowering shrub', T.SHRUB, 28.6, 2.2, '#2a2416', 'foliage', 0.5);
+  const rrocks = layer('right island: rocks at the water', T.RIGHT_ROCKS, 25, '#3a1e10');
+  const shrub = layer('right island: flowering shrub', T.SHRUB, 28.6, '#2a2416');
+  const rcrag = layer('right island: crag', T.RIGHT_CRAG, 31, '#43200d');
+  const right = cliff('right island', [rrocks, shrub, rcrag], 10, 3, 9);
 
   // tomb door: dark opening, red lintel and jambs, two pale pilasters, sill
   {
@@ -285,21 +310,8 @@ export function buildIsland(a: AtelierContext): IslandResult {
     paintToward(tm, eye);
   }
 
-  /* ------------------------------------------------------------ hidden cores */
-  // The island's bulk between the painted faces: rock that only shows where walking opens the
-  // gaps between crags, pier, cove and grove. Each vertex is kept behind a nearer painted relief.
-  const core = (name: string, x: [number, number], z: [number, number], y: [number, number], seed: number, toward: T.Ring) => {
-    const geo = rockGeometry({ x, z, y, seed, amp: 1.8, taper: 0.35, freq: 0.42, lit: '#3a1f10', shade: '#140b06', moss: '#141509' });
-    fitInside(geo, toward, true);
-    const m = new THREE.Mesh(cullSeen(geo), rockMat);
-    m.name = name;
-    m.castShadow = true;
-    m.receiveShadow = true;
-    a.scene.add(m);
-  };
-  core('island core: left', [-18, -7.5], [-44, -27.5], [-0.8, 15], 31, T.LEFT_CRAG);
-  core('island core: cove', [-8, 7], [-50, -37], [-0.8, 5.5], 32, T.COVE_SLOPE);
-  core('island core: right', [5.5, 20], [-48, -32.5], [-0.8, 13], 33, T.RIGHT_CRAG);
+  /* ------------------------------------------------------------ fallen stone */
+  fallenStone(a, [left, cove, right], outlines);
 
   /* ------------------------------------------------------------ the boat */
   buildBoat(a, paintOf);
@@ -406,7 +418,7 @@ function buildBoat(a: AtelierContext, paintOf: (name: string, o: T.Ring, d: numb
   {
     const geo = new THREE.BoxGeometry(0.75, 0.04, L * 0.8);
     geo.rotateY(yaw);
-    const c = P(L * 0.45, 0, -0.06);
+    const c = P(L * 0.45, 0, 0.06);
     geo.translate(c.x, c.y, c.z);
     part('boat: floorboards', geo, WOOD);
   }
@@ -528,13 +540,41 @@ function buildBoat(a: AtelierContext, paintOf: (name: string, o: T.Ring, d: numb
   }
 }
 
-/** Even-odd point in polygon, image coordinates. */
-function inPolygon(ring: T.Ring, u: number, v: number): boolean {
-  let c = false;
-  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-    const [ui, vi] = ring[i];
-    const [uj, vj] = ring[j];
-    if (vi > v !== vj > v && u < ((uj - ui) * (v - vi)) / (vj - vi) + ui) c = !c;
+/**
+ * Boulders lying along the two inner flanks at the water. Each is kept only where the island
+ * itself hides it from the painter, so the opening is the panel.
+ */
+function fallenStone(a: AtelierContext, masses: THREE.Mesh[], outlines: T.Ring[]): void {
+  const g = a.group('island: fallen stone');
+  const mat = weatherStone(a.material('#ffffff'), 0.85);
+  mat.vertexColors = true;
+  const rc = new THREE.Raycaster();
+  const dir = new THREE.Vector3();
+  const hidden = (p: THREE.Vector3): boolean => {
+    const at = a.project(p);
+    if (!at || !outlines.some((o) => inRing(o, at.u, at.v))) return false;
+    const far = a.eye.distanceTo(p);
+    rc.set(a.eye, dir.subVectors(p, a.eye).normalize());
+    const hit = rc.intersectObjects(masses, false)[0];
+    return !!hit && hit.distance < far;
+  };
+  const flank = (x0: number, side: number, y: number, z: number) => {
+    rc.set(new THREE.Vector3(x0, y, z), dir.set(side, 0, 0));
+    return rc.intersectObjects(masses, false)[0] ?? null;
+  };
+  const r = seeded(404);
+  const skirt = new Merger();
+  for (let i = 0; i < 60; i++) {
+    const z = -26 - r() * 16;
+    const side = i % 2 ? -1 : 1;
+    const hit = flank(0.5 * side, side, 0.3, z);
+    if (!hit) continue;
+    const size = 0.3 + r() ** 2 * 1.1;
+    const c = hit.point.clone().add(new THREE.Vector3(size * 0.1 * side, -0.2, 0));
+    // every extreme of the stone must be out of sight
+    const reach = [[0, 0.8, 0], [1.3, 0.3, 0], [-1.3, 0.3, 0], [0, 0.4, 1.3]].map(([x, y, z]) => c.clone().add(new THREE.Vector3(x * size, y * size, z * size)));
+    if (!reach.every((q) => hidden(q.setY(Math.max(0.05, q.y))))) continue;
+    skirt.add(boulderGeometry(c, size, size * (0.45 + r() * 0.3), size * (0.8 + r() * 0.5), 900 + i, '#3f1f0e', '#160c07'));
   }
-  return c;
+  skirt.mesh('cliff: fallen stone', mat, g);
 }

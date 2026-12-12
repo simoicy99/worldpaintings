@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import type { AtelierContext } from '../../atelier';
-import { crown, nearestUV, puff, type Wood } from './crown';
+import { crown, fringe, nearestUV, puff, type Wood } from './crown';
 import { Mesher, barkLike, crownPaint, dabGeometry, eraseCells, inPoly, instanced, paintOf, seeded, twigGeometry, vnoise, type Dab, type Source } from './paint';
 import {
   ANCHORS,
@@ -308,9 +308,12 @@ export function buildHero(a: AtelierContext, src: Source): Hero {
   const extra: Dab[] = [];
   for (const cl of c.clusters) puff(extra, cl.p.clone().add(new THREE.Vector3(0, 0, -0.25)), 0.34, 14, c.palette, rnd, 0.03, bloom);
   for (const p of extensions) puff(extra, p, 0.45, 48, c.palette, rnd, 0.034, bloom);
+  // past the frame's top and sides the crown grows on into an open, broken silhouette
+  const twig = BARK.maroon.clone().lerp(BARK.deep, 0.3);
+  const edge = fringe(a, c.clusters, { edges: { top: true, left: true, right: true }, palette: c.palette, bloom, twig, size: 0.034, rnd: seeded(8801), seed: 3.7 });
   const dabGeo = dabGeometry();
-  instanced('flowering-tree:bloom', dabGeo, crownMat, c.dabs.concat(extra), g);
-  instanced('flowering-tree:twigs', twigGeometry(), crownMat, c.twigs, g);
+  instanced('flowering-tree:bloom', dabGeo, crownMat, c.dabs.concat(extra, edge.dabs), g);
+  instanced('flowering-tree:twigs', twigGeometry(), crownMat, c.twigs.concat(edge.twigs), g);
   for (const cl of c.clusters) wood.push(cl);
 
   /* ----- the hay rake: ochre head on the grass, teeth up, long handle leaning into the crotch ----- */

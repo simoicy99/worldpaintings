@@ -1,4 +1,5 @@
 import { makeAtelier } from '../../atelier';
+import * as THREE_DBG from 'three'; // DEBUG-REMOVE
 import { buildFigures } from './figures';
 import { buildFurniture } from './furniture';
 import { bounded, CAM, ROOM } from './plan';
@@ -26,6 +27,7 @@ export const createWorld = makeAtelier({
   bounded,
   cast: [-0.7, 0.75, 0.25],
   build(a) {
+    (window as any).__dbg = { root: a.scene, THREE: THREE_DBG }; // DEBUG-REMOVE
     // figures first: every surface behind them needs their contours
     const figures = buildFigures(a);
     buildShell(a, figures);

@@ -4,7 +4,7 @@ import { mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 /**
  * Modelling helpers of this scene: gnarled tapering limbs, weathered granite,
  * scattered dry leaves, weeping spruces and grass. Every geometry returned here is
- * non-indexed with position, normal and colour, so parts can be joined into
+ * non-indexed with position, normal and colour (foliage also uv), so parts can be joined into
  * one mesh per feature with `join`.
  */
 
@@ -192,54 +192,66 @@ export function stone(
   return out;
 }
 
-/** Scatter of single dry leaves around a twig end (two-sided cards). */
+/** Scatter of dry leaf sprays round a twig end: two-sided cards carrying a painted sprig. */
 export function leaves(center: THREE.Vector3, radius: number, count: number, seed: number, tint: THREE.Color): THREE.BufferGeometry {
   const rand = sequence(seed * 13 + 1);
   const pos: number[] = [];
   const nor: number[] = [];
   const col: number[] = [];
+  const uv: number[] = [];
   const c = new THREE.Color();
   const a = new THREE.Vector3();
   const b = new THREE.Vector3();
   const n = new THREE.Vector3();
-  for (let i = 0; i < count; i++) {
+  for (let i = 0; i < Math.max(3, Math.round(count / 4)); i++) {
     const r = radius * Math.cbrt(rand());
     const th = rand() * Math.PI * 2;
     const ph = Math.acos(2 * rand() - 1);
     const px = center.x + r * Math.sin(ph) * Math.cos(th);
     const py = center.y + r * Math.cos(ph) * 0.55;
     const pz = center.z + r * Math.sin(ph) * Math.sin(th);
-    const size = 0.032 + rand() * 0.034;
-    a.set(rand() - 0.5, (rand() - 0.5) * 0.6, rand() - 0.5).normalize().multiplyScalar(size);
-    b.set(rand() - 0.5, (rand() - 0.5) * 0.6, rand() - 0.5).normalize().multiplyScalar(size * 0.7);
+    const size = 0.05 + rand() * 0.035;
+    a.set(rand() - 0.5, (rand() - 0.5) * 0.5, rand() - 0.5).normalize().multiplyScalar(size);
+    n.set(rand() - 0.5, rand() - 0.5, rand() - 0.5);
+    b.crossVectors(a, n).normalize().multiplyScalar(size);
     n.crossVectors(a, b).normalize();
     if (n.y < 0) n.negate();
-    // lobed leaf as a kite: stem, two side lobes, tip
     const quad = [
-      [px - a.x, py - a.y, pz - a.z],
-      [px + b.x, py + b.y, pz + b.z],
-      [px + a.x * 1.3, py + a.y * 1.3, pz + a.z * 1.3],
-      [px - b.x, py - b.y, pz - b.z],
+      [-1, -1],
+      [1, -1],
+      [1, 1],
+      [-1, 1],
     ];
-    c.copy(tint).multiplyScalar(0.55 + rand() * 0.7);
+    c.copy(tint).multiplyScalar(0.8 + rand() * 0.8);
     c.offsetHSL((rand() - 0.5) * 0.05, 0, 0);
-    for (const k of [0, 1, 2, 0, 2, 3]) {
-      pos.push(quad[k][0], quad[k][1], quad[k][2]);
-      // dusk leaves are dark against the sky: they take the light of the ground, not of the sky
-      nor.push(n.x * 0.3, -0.7, n.z * 0.3);
-      col.push(c.r, c.g, c.b);
+    // two crossed cards: the clump keeps its body when one is seen edge-on
+    const across = n.clone().multiplyScalar(size);
+    for (const e of [b, across]) {
+      for (const k of [0, 1, 2, 0, 2, 3]) {
+        const [s, t] = quad[k];
+        pos.push(px + a.x * s + e.x * t, py + a.y * s + e.y * t, pz + a.z * s + e.z * t);
+        uv.push((s + 1) / 2, (t + 1) / 2);
+        // dusk leaves are dark against the sky: they take the light of the ground, not of the sky
+        nor.push(n.x * 0.3, -0.7, n.z * 0.3);
+        col.push(c.r, c.g, c.b);
+      }
     }
   }
+  return cards(pos, nor, col, uv);
+}
+
+function cards(pos: number[], nor: number[], col: number[], uv: number[]): THREE.BufferGeometry {
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
   g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
   return g;
 }
 
 /**
- * Needles of a spruce bough: two rows of narrow strands hanging from the
- * bough between t0 and t1, longest at mid length, each with its own sway.
+ * Needles of a spruce bough between t0 and t1, mapped on the painted bough
+ * atlas: a drooping fan along it and a curtain of needles hanging below.
  */
 export function strands(
   curve: THREE.Curve<THREE.Vector3>,
@@ -249,48 +261,59 @@ export function strands(
   tint: THREE.Color,
   seed: number,
 ): THREE.BufferGeometry {
-  const span = curve.getLength() * (t1 - t0);
-  const n = Math.max(4, Math.ceil(span / 0.1));
+  const N = 5;
   const pos: number[] = [];
   const nor: number[] = [];
   const col: number[] = [];
-  const A = new THREE.Vector3();
-  const B = new THREE.Vector3();
-  const tan = new THREE.Vector3();
-  const c = new THREE.Color();
-  for (let row = 0; row < 2; row++) {
-    const side = row ? 1 : -1;
-    for (let i = 0; i < n; i++) {
-      const fa = i / n;
-      const fb = (i + 1.25) / n;
-      curve.getPointAt(t0 + (t1 - t0) * fa, A);
-      curve.getPointAt(Math.min(1, t0 + (t1 - t0) * fb), B);
-      tan.subVectors(B, A).setY(0).normalize();
-      const px = -tan.z * side;
-      const pz = tan.x * side;
-      const n1 = noise3(seed + i * 1.7, row * 5.1, 0.3);
-      const n2 = noise3(seed * 0.7, i * 2.3, row + 2.5);
-      const len = drop * (0.4 + 0.8 * n1) * (0.55 + 0.45 * Math.sin(Math.PI * Math.min(1, fa * 1.15)));
-      const off = 0.05;
-      const ax = A.x + px * off;
-      const az = A.z + pz * off;
-      const bx = B.x + px * off;
-      const bz = B.z + pz * off;
-      const tx = (ax + bx) / 2 + px * (0.04 + 0.2 * n2) + tan.x * (n1 - 0.5) * 0.2;
-      const tz = (az + bz) / 2 + pz * (0.04 + 0.2 * n2) + tan.z * (n1 - 0.5) * 0.2;
-      pos.push(ax, A.y, az, bx, B.y, bz, tx, (A.y + B.y) / 2 - len, tz);
-      for (let k = 0; k < 3; k++) nor.push(px * 0.45, 0.75, pz * 0.45);
-      c.copy(tint).multiplyScalar(0.5 + 0.25 * n2);
-      col.push(c.r, c.g, c.b, c.r, c.g, c.b);
-      c.copy(tint).multiplyScalar(0.85 + 0.5 * n1);
-      col.push(c.r, c.g, c.b);
-    }
+  const uv: number[] = [];
+  const P: THREE.Vector3[] = [];
+  const side: THREE.Vector3[] = [];
+  for (let i = 0; i <= N; i++) {
+    const t = t0 + (t1 - t0) * (i / N);
+    P.push(curve.getPointAt(Math.min(1, t)));
+    const tan = curve.getTangentAt(Math.min(1, t)).setY(0).normalize();
+    side.push(new THREE.Vector3(-tan.z, 0, tan.x));
   }
-  const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-  g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
-  g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
-  return g;
+  const c = new THREE.Color();
+  const shade = 0.95 + 0.4 * noise3(seed, 3.3, 1.1);
+  const flip = noise3(seed * 1.9, 0.4, 2.2) > 0.5;
+  type Vert = [THREE.Vector3, number, number, number];
+  const strip = (row: (i: number) => [Vert, Vert], ny: number) => {
+    for (let i = 0; i < N; i++) {
+      const [a0, b0] = row(i);
+      const [a1, b1] = row(i + 1);
+      for (const [p, u, v, k] of [a0, b0, a1, a1, b0, b1]) {
+        pos.push(p.x, p.y, p.z);
+        uv.push(u, v);
+        nor.push(side[i].x * 0.3, ny, side[i].z * 0.3);
+        c.copy(tint).multiplyScalar(shade * k);
+        col.push(c.r, c.g, c.b);
+      }
+    }
+  };
+  const width = (i: number) => drop * 1.25 * (0.45 + 0.55 * Math.sin((Math.PI * (i + 0.6)) / (N + 1.2)));
+  // the fan, each half sagging from the twig
+  for (const s of [-1, 1]) {
+    strip((i) => {
+      const w = width(i);
+      const edge = P[i].clone().addScaledVector(side[i], s * w);
+      edge.y -= w * (0.28 + 0.3 * noise3(seed, i * 1.7, s));
+      return [
+        [P[i], i / N, 0.75, 0.75],
+        [edge, i / N, 0.75 + (flip ? -s : s) * 0.25, 0.85],
+      ];
+    }, 0.35);
+  }
+  // the hanging curtain
+  strip((i) => {
+    const low = P[i].clone().addScaledVector(side[i], (noise3(seed * 0.7, i * 2.3, 2.5) - 0.5) * drop * 0.8);
+    low.y -= drop * 1.45;
+    return [
+      [P[i], i / N, 0.5, 0.8],
+      [low, i / N, 0.0, 1.0],
+    ];
+  }, 0.55);
+  return cards(pos, nor, col, uv);
 }
 
 export interface SpruceSpec {
@@ -433,12 +456,15 @@ export function join(parts: THREE.BufferGeometry[]): THREE.BufferGeometry {
   const pos = new Float32Array(count * 3);
   const nor = new Float32Array(count * 3);
   const col = new Float32Array(count * 3);
+  const uv = parts.some((p) => p.getAttribute('uv')) ? new Float32Array(count * 2) : null;
   let o = 0;
   for (const p of parts) {
     const n = p.getAttribute('position').count * 3;
     pos.set((p.getAttribute('position') as THREE.BufferAttribute).array.subarray(0, n), o);
     nor.set((p.getAttribute('normal') as THREE.BufferAttribute).array.subarray(0, n), o);
     col.set((p.getAttribute('color') as THREE.BufferAttribute).array.subarray(0, n), o);
+    const t = p.getAttribute('uv') as THREE.BufferAttribute | undefined;
+    if (uv && t) uv.set(t.array.subarray(0, (n / 3) * 2), (o / 3) * 2);
     o += n;
     p.dispose();
   }
@@ -446,6 +472,7 @@ export function join(parts: THREE.BufferGeometry[]): THREE.BufferGeometry {
   g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
   g.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
   g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  if (uv) g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
   g.computeBoundingSphere();
   return g;
 }

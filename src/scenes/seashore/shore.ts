@@ -285,39 +285,41 @@ function tufts(S: Studio, name: string, spots: Array<[number, number, number]>, 
 export function buildAround(a: AtelierContext, S: Studio): void {
   const flat = () => 0;
 
-  // landward wall with flowering shrubs along its top
-  const wall = a.group('stone wall with flowers');
-  stoneWall(S, 'landward wall', [-3.05, -7.4], [-3.05, 12.5], 1.45, 0.5, flat, wall);
+  // landward bank: the painted shrubs carried on, rising inland in loose masses of leaf and flower, no masonry
+  const wall = a.group('landward bank of shrubs');
   const rnd = seeded('wall flowers');
-  const green: THREE.BufferGeometry[] = [];
+  const masses: THREE.BufferGeometry[][] = [[], [], []];
   const bloom: THREE.BufferGeometry[] = [];
-  const leaves: number[] = [];
-  for (let z = -7; z < 12.4; z += 1.15 + 0.5 * rnd()) {
-    const r = 0.45 + 0.35 * rnd();
-    const c: V3 = [-3.15 + 0.25 * rnd(), 1.5 + r * 0.55, z];
-    green.push(lump(c, [r * 0.95, r * 0.75, r * 1.15], { detail: 3, amp: 0.5, scale: 0.34, seed: z }));
-    leavesOn(leaves, c, [r * 0.95, r * 0.75, r * 1.15], 240, 0.1, rnd);
-    // a spray hanging over the wall face
-    if (rnd() < 0.6) green.push(lump([-2.72, 1.2 + 0.2 * rnd(), z + 0.3], [0.16, 0.34, 0.3], { detail: 1, amp: 0.3, scale: 0.5, seed: z + 5 }));
-    for (let k = 0; k < 9; k++) {
-      const ang = rnd() * Math.PI * 2;
-      const el = 0.1 + rnd() * 1.2;
-      bloom.push(
-        lump([c[0] + Math.cos(ang) * Math.cos(el) * r * 0.95, c[1] + Math.sin(el) * r * 0.75, c[2] + Math.sin(ang) * Math.cos(el) * r * 1.1], [0.07 + 0.05 * rnd(), 0.06, 0.07 + 0.05 * rnd()], {
-          detail: 1,
-          amp: 0.3,
-          scale: 0.5,
-          seed: k + z,
-        }),
-      );
+  const leaves: number[][] = [[], [], []];
+  const fills: Fill[] = [{ ...P.foliage, tint: [0.92, 0.95, 0.88] }, { ...P.foliage, tint: [0.8, 0.98, 0.8] }, { ...P.leaf, tint: [1.0, 0.92, 0.85] }];
+  for (let z = -7.3; z < 12.4; z += 0.7 + 0.45 * rnd()) {
+    for (const row of [0, 1, 2]) {
+      const r = (0.5 + 0.35 * rnd()) * (1 + 0.25 * row);
+      const x = -3.0 - 0.55 * row + 0.25 * (rnd() - 0.5);
+      const c: V3 = [x, r * 0.7 + 0.5 * row + 0.15 * rnd(), z + 0.3 * (rnd() - 0.5)];
+      const kind = row === 0 && rnd() < 0.2 ? 2 : rnd() < 0.78 ? 0 : 1;
+      const rad: V3 = [r * 0.9, r * (0.85 + 0.3 * rnd()), r * 1.1];
+      masses[kind].push(lump(c, rad, { detail: 3, amp: 0.24, scale: 0.4, seed: z * 3 + row }));
+      leavesOn(leaves[kind], c, rad, 150 + row * 40, 0.09 + 0.03 * row, rnd);
+      for (let k = 0; k < 5; k++) {
+        if (rnd() < 0.45) continue;
+        const ang = rnd() * Math.PI * 2;
+        const el = 0.1 + rnd() * 1.1;
+        bloom.push(lump([c[0] + Math.cos(ang) * Math.cos(el) * rad[0], c[1] + Math.sin(el) * rad[1], c[2] + Math.sin(ang) * Math.cos(el) * rad[2]], [0.06 + 0.04 * rnd(), 0.05, 0.06 + 0.04 * rnd()], { detail: 1, amp: 0.3, scale: 0.5, seed: k + z }));
+      }
     }
   }
-  S.mesh('wall shrubs', merged(green), { ...P.leaf, tint: [0.82, 0.86, 0.8] }, wall, { project: false, shade: 0.55 });
-  const lg = new THREE.BufferGeometry();
-  lg.setAttribute('position', new THREE.Float32BufferAttribute(leaves, 3));
-  lg.computeVertexNormals();
-  S.mesh('wall shrub leaves', lg, { ...P.leaf, tint: [1.08, 1.1, 0.95] }, wall, { project: false, shade: 0.7, cast: false });
-  S.mesh('wall blossom', merged(bloom), P.pink, wall, { project: false, shade: 0.8, cast: false });
+  masses.forEach((m, i) => {
+    if (m.length) S.mesh(`bank shrubs ${i + 1}`, merged(m), fills[i], wall, { project: false, shade: 0.56 });
+  });
+  leaves.forEach((l, i) => {
+    if (!l.length) return;
+    const lg = new THREE.BufferGeometry();
+    lg.setAttribute('position', new THREE.Float32BufferAttribute(l, 3));
+    lg.computeVertexNormals();
+    S.mesh(`bank shrub leaves ${i + 1}`, lg, { ...fills[i], w: fills[i].w * 0.35, h: fills[i].h * 0.35 }, wall, { project: false, shade: 0.68, cast: false });
+  });
+  S.mesh('bank blossom', merged(bloom), P.pink, wall, { project: false, shade: 0.8, cast: false });
   a.rectBlock(-3.6, -7.6, -2.78, 12.6);
 
   // shade trees of different heights; their crowns meet over the promenade

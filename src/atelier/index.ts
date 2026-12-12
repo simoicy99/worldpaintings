@@ -8,6 +8,7 @@ import { Painter } from './painter';
 import { dilate, fillPolygon, inpaint, meanColor, type Outline } from './raster';
 import { convexHull, reliefGeometry, type ReliefShape } from './relief';
 import { makeGrain, painterUniforms, reliefMaterial, studyHorizon, type ShaderShared } from './shaders';
+import { loadSky, skyUniforms } from './sky';
 import { registerSurround, surroundComposite, surroundGuide, surroundRect, type SurroundRect } from './surround';
 
 export type { TreeStyle } from './flora';
@@ -237,6 +238,8 @@ async function createAtelierWorld(scene: THREE.Scene, spec: AtelierSpec): Promis
   const interior = spec.kind === 'interior';
   const surRect = surroundRect(spec.id);
   // (let: the decoded surround is dropped once composited, so the world's closures do not keep it)
+  // the world's painted sky (three small baked files, outdoor worlds only) loads alongside
+  const skyAssets = loadSky(spec.id, spec.kind);
   let [img, surImg, ...sides] = await Promise.all([
     loadImage(artUrl(spec.id, 'original.jpg')),
     surRect ? loadImage(artUrl(spec.id, 'surround.webp')).catch(() => null) : Promise.resolve(null),
@@ -565,6 +568,9 @@ async function createAtelierWorld(scene: THREE.Scene, spec: AtelierSpec): Promis
       uEnvShade: { value: new THREE.Color(spec.continuity?.shade ?? '#ffffff') },
       uEnvClear: { value: new THREE.Vector2(...(spec.continuity?.clearRange ?? [0, 0])) },
     };
+    const painted = skyUniforms(await skyAssets, painter, W, plate);
+    Object.assign(envUniforms, painted.uniforms);
+    ownedTextures.push(...painted.textures);
     const shadowRadius = Math.min(70, range + 14);
     const shell = room ? buildRoom(room, surface, envUniforms) : buildOutdoorShell(painter, R, surface, envUniforms, shadowRadius);
     root.add(shell.group);

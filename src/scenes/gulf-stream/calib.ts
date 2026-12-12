@@ -7,7 +7,7 @@ import * as THREE from 'three';
  * and transom outline were fitted (curve distance, 6.0 m hull, 2.28 m beam) for the eye height and the
  * hull's pose: the eye is 2.757 m above the mean sea at the boat, the hull centre 9.7 m ahead, bow
  * away to the left (55.2 degrees), heeled 15 degrees toward the painter and 4 degrees down by the head.
- * The painter stands on a flotsam raft riding the crest of the swell behind the sloop.
+ * The painter stands on the broad crest of the swell behind the sloop.
  */
 
 export const DEG = Math.PI / 180;
@@ -17,9 +17,9 @@ export const PITCH = Math.atan(-(1 - 2 * HORIZON) * Math.tan((FOV * DEG) / 2)) /
 
 /** eye above the mean sea level of the sloop's trough (y = 0) */
 export const EYE_Y = 2.757;
-/** standing eye height above the raft deck */
+/** standing eye height above the crest under the painter */
 export const EYE = 1.6;
-/** raft deck (the painter's floor) */
+/** the crest's top under the painter (his floor) */
 export const RAFT_Y = EYE_Y - EYE;
 
 /** fitted pose of the sloop (model space: s along, bow +, t across, port/near +, y up from waterline) */

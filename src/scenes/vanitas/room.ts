@@ -16,38 +16,75 @@ export const WINDOW = { z0: -2.7, z1: 0.6, y0: 1.15, y1: 4.7, depth: 0.1 };
 function leadedGlass(): THREE.CanvasTexture | null {
   if (typeof document === 'undefined') return null;
   const c = document.createElement('canvas');
-  c.width = 256;
-  c.height = 256;
+  c.width = 512;
+  c.height = 512;
   const g = c.getContext('2d');
   if (!g) return null;
-  const grd = g.createLinearGradient(0, 0, 0, 256);
-  grd.addColorStop(0, '#e9ecdf');
-  grd.addColorStop(1, '#c9c7b2');
+  // an overcast sky seen through old crown glass: brighter above, a little greener and duller low
+  const grd = g.createLinearGradient(0, 0, 0, 512);
+  grd.addColorStop(0, '#eef0e6');
+  grd.addColorStop(0.55, '#dcdccb');
+  grd.addColorStop(1, '#bdbca4');
   g.fillStyle = grd;
-  g.fillRect(0, 0, 256, 256);
-  // diamond quarries in lead cames, slightly uneven glass
-  for (let i = 0; i < 400; i++) {
-    g.fillStyle = `rgba(${150 + Math.random() * 60},${150 + Math.random() * 60},${130 + Math.random() * 50},0.08)`;
-    g.beginPath();
-    g.arc(Math.random() * 256, Math.random() * 256, 6 + Math.random() * 18, 0, Math.PI * 2);
-    g.fill();
-  }
-  g.strokeStyle = '#2d2a24';
-  g.lineWidth = 3;
-  for (let k = -256; k <= 512; k += 32) {
+  g.fillRect(0, 0, 512, 512);
+  // each diamond quarry is its own piece of glass: its own tint and thickness, a darker edge where
+  // the lead grips it and a faint seed or streak in it
+  let seed = 7;
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const q = 64;
+  for (let j = -1; j <= 512 / (q / 2) + 1; j++)
+    for (let i = -1; i <= 512 / q + 1; i++) {
+      const cx = i * q + (j % 2 ? q / 2 : 0);
+      const cy = j * (q / 2);
+      const tone = 0.82 + rnd() * 0.22;
+      const tint = rnd();
+      g.fillStyle = `rgba(${Math.round(120 + 40 * tint)},${Math.round(130 + 30 * tint)},${Math.round(100 + 20 * tint)},${(1 - tone) * 0.9})`;
+      g.beginPath();
+      g.moveTo(cx, cy - q / 2);
+      g.lineTo(cx + q / 2, cy);
+      g.lineTo(cx, cy + q / 2);
+      g.lineTo(cx - q / 2, cy);
+      g.closePath();
+      g.fill();
+      const rg = g.createRadialGradient(cx, cy, q * 0.1, cx, cy, q * 0.5);
+      rg.addColorStop(0, 'rgba(255,255,245,0.10)');
+      rg.addColorStop(1, 'rgba(70,72,55,0.16)');
+      g.fillStyle = rg;
+      g.fill();
+      if (rnd() > 0.6) {
+        g.strokeStyle = 'rgba(255,255,240,0.18)';
+        g.lineWidth = 1;
+        g.beginPath();
+        g.moveTo(cx - q * 0.15, cy - q * 0.1 + rnd() * 6);
+        g.quadraticCurveTo(cx, cy + rnd() * 8 - 4, cx + q * 0.18, cy + q * 0.05);
+        g.stroke();
+      }
+    }
+  // lead cames
+  g.strokeStyle = '#2a2620';
+  g.lineWidth = 4;
+  for (let k = -512; k <= 1024; k += q) {
     g.beginPath();
     g.moveTo(k, 0);
-    g.lineTo(k + 256, 256);
+    g.lineTo(k + 512, 512);
     g.stroke();
     g.beginPath();
-    g.moveTo(k, 256);
-    g.lineTo(k + 256, 0);
+    g.moveTo(k, 512);
+    g.lineTo(k + 512, 0);
     g.stroke();
   }
+  // an iron saddle bar across the light
+  g.strokeStyle = '#1d1a16';
+  g.lineWidth = 6;
+  g.beginPath();
+  g.moveTo(0, 256);
+  g.lineTo(512, 256);
+  g.stroke();
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   t.wrapS = t.wrapT = THREE.RepeatWrapping;
   t.repeat.set(2.2, 1.4);
+  t.anisotropy = 4;
   return t;
 }
 

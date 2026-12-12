@@ -463,13 +463,13 @@ export function buildSloop(a: AtelierContext, cam: Cam): Sloop {
     ];
     for (const [s, t, lift, rs, ry, rt] of lumps) {
       const c = at(s, t, deckY(s) + lift * 0.5);
-      const g = ellipsoidGeo(new THREE.Vector3(), [rs, ry, rt], new THREE.Euler(0.3 * (rnd() - 0.5), rnd() * 3, 0.25 * (rnd() - 0.5)), 16);
-      // folds: a little displacement along the normals
+      const g = ellipsoidGeo(new THREE.Vector3(), [rs, ry, rt], new THREE.Euler(0.3 * (rnd() - 0.5), rnd() * 3, 0.25 * (rnd() - 0.5)), 32);
+      // folds: soft, heavy canvas creases of several sizes (no faceted paper lumps)
       const p = g.getAttribute('position') as THREE.BufferAttribute;
       const v = new THREE.Vector3();
       for (let i = 0; i < p.count; i++) {
         v.fromBufferAttribute(p, i);
-        const f = 1 + 0.12 * Math.sin(v.x * 17 + v.z * 9) * Math.cos(v.y * 13);
+        const f = 1 + 0.07 * Math.sin(v.x * 17 + v.z * 9) * Math.cos(v.y * 13) + 0.035 * Math.sin(v.x * 31 - v.y * 23 + v.z * 19);
         p.setXYZ(i, v.x * f + c.x, Math.max(v.y * f, -ry * 0.55) + c.y, v.z * f + c.z);
       }
       g.computeVertexNormals();

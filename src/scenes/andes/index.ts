@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { makeAtelier, type AtelierContext } from '../../atelier';
 import { bounded, EYE, FOV, height, LOOKOUT, PITCH, STAIR_DIR, STAIR_LENGTH, trackBack } from './ground';
 import * as T from './trace';
-import { C, noise3, Sculpt, seeded, V, type P3 } from './wood';
+import { C, noise3, Sculpt, seeded, V, type Leafage, type P3 } from './wood';
 
 /**
  * Frederic Edwin Church, Heart of the Andes (1859).
@@ -35,6 +35,42 @@ const STONE = C('#6c5f4c');
 const STONE_WARM = C('#8a744f');
 const TRACK = '#b9a577';
 
+/*
+ * Leafage pigments, read off the museum canvas: Church's forest is warm (umber shade, olive body,
+ * gold where the sun catches a spray), never black, and veils toward a pale blue-grey with distance.
+ */
+const SUN = new THREE.Vector3(-0.55, 0.7, 0.4).normalize();
+const HAZE = C('#9aa6a4');
+type Tone = Omit<Leafage, 'haze' | 'mist'>;
+const LEAFAGE: Tone = { light: C('#a99a2c'), mid: C('#626221'), shade: C('#3d3312'), accent: C('#d6b543'), cool: C('#55685a') };
+const SUNLEAF: Tone = { light: C('#bba634'), mid: C('#747126'), shade: C('#463b14'), accent: C('#e0c252'), cool: C('#5f7062') };
+const MOSSLEAF: Tone = { light: C('#9a8c34'), mid: C('#6b6524'), shade: C('#3d3613'), accent: C('#c8ad4c'), cool: C('#56665a') };
+
+/** aerial perspective: how far a crown at p is veiled toward the haze, by its distance from the painter */
+const mistAt = (p: THREE.Vector3): number => Math.min(0.55, Math.max(0, (Math.hypot(p.x, p.z) - 6) / 150) + Math.max(0, (p.y - 8) / 120) * 0.2);
+
+/**
+ * Crowns are built in two parts: a small dark-olive core (so a crown is not see-through at its
+ * heart) and the broken shell of leaf dabs around it that makes the silhouette and the light.
+ */
+class Crowns {
+  private readonly core = new Sculpt();
+  private readonly cards = new Sculpt();
+
+  add(c: THREE.Vector3, radii: P3, seed: number, tone: Tone = LEAFAGE, density = 1): void {
+    const mist = mistAt(c);
+    const lit = tone.mid.clone().lerp(tone.shade, 0.25).lerp(HAZE, mist * 0.9);
+    const dark = tone.shade.clone().lerp(HAZE, mist * 0.9);
+    this.core.mass(c, [radii[0] * 0.4, radii[1] * 0.32, radii[2] * 0.4], lit, dark, seed, 0.45, 1);
+    this.cards.foliage(c, radii, { ...tone, haze: HAZE, mist }, seed, SUN, density);
+  }
+
+  build(name: string, material: THREE.Material, parent: THREE.Object3D): void {
+    this.core.build(`${name}:core`, material, parent);
+    this.cards.build(name, material, parent);
+  }
+}
+
 const GROUNDED = new Set(['snag', 'left-undergrowth', 'left-understory', 'blue-shrub', 'broad-leaves', 'bank-stump']);
 
 function build(a: AtelierContext): void {
@@ -50,10 +86,10 @@ function build(a: AtelierContext): void {
   const onGround = (x: number, z: number, lift = 0): THREE.Vector3 => V(x, a.ground(x, z) + lift, z);
 
   /** foliage masses inside a traced crown, behind its painted face */
-  const crownBack = (s: Sculpt, t: T.Trace, spots: Array<[number, number, number]>, light = LEAF, shade = LEAF_DARK): void => {
+  const crownBack = (s: Crowns, t: T.Trace, spots: Array<[number, number, number]>, tone: Tone = LEAFAGE): void => {
     spots.forEach(([u, v, r], i) => {
       const c = P(u, v, t.depth + t.thickness * 0.5 + r * 0.45);
-      s.mass(c, [r * 0.9, r * 0.75, r], light, shade, t.depth + i * 3.7, 0.25);
+      s.add(c, [r * 0.9, r * 0.75, r], Math.round(t.depth * 10) + i * 37, tone);
     });
   };
 
@@ -92,7 +128,7 @@ function build(a: AtelierContext): void {
     const crown = relief(T.LEFT_CROWN);
     const under = relief(T.LEFT_UNDERSTORY);
     const wood = new Sculpt();
-    const leaves = new Sculpt();
+    const leaves = new Crowns();
     // main trunk rises behind the understory into the crown
     const foot = a.fromGround(0.052, 0.762);
     const d = -foot.z;
@@ -112,7 +148,7 @@ function build(a: AtelierContext): void {
     // a slighter stem carries the understory mass
     const foot2 = a.fromGround(0.03, 0.8);
     wood.limb([foot2.clone().setY(foot2.y - 0.3), P(0.034, 0.72, T.LEFT_UNDERSTORY.depth + 0.6), P(0.045, 0.65, T.LEFT_UNDERSTORY.depth + 1)], 0.22, 0.1, BARK_DARK, MOSS, 7);
-    crownBack(leaves, T.LEFT_UNDERSTORY, [[0.03, 0.7, 1.3], [0.065, 0.71, 1.0], [0.05, 0.66, 0.9]], LEAF, LEAF_DARK);
+    crownBack(leaves, T.LEFT_UNDERSTORY, [[0.03, 0.7, 1.3], [0.065, 0.71, 1.0], [0.05, 0.66, 0.9]]);
     wood.build('left-tree:wood', paint, crown);
     leaves.build('left-tree:crown-back', paint, crown);
     void under;
@@ -168,7 +204,7 @@ function build(a: AtelierContext): void {
     const clump = relief(T.CLUMP);
     const small = relief(T.CLUMP_SMALL);
     const wood = new Sculpt();
-    const leaves = new Sculpt();
+    const leaves = new Crowns();
     const f1 = a.fromGround(0.262, 0.7635);
     wood.limb([f1.clone().setY(f1.y - 0.5), P(0.262, 0.7, T.CLUMP.depth + 0.5), P(0.256, 0.6, T.CLUMP.depth + 1), P(0.25, 0.52, T.CLUMP.depth + 1.5)], 0.6, 0.25, BARK_PALE, BARK, 8);
     wood.limb([P(0.262, 0.7, T.CLUMP.depth + 0.5), P(0.28, 0.64, T.CLUMP.depth + 3), P(0.295, 0.6, T.CLUMP.depth + 4)], 0.3, 0.1, BARK, BARK_DARK, 6);
@@ -183,7 +219,7 @@ function build(a: AtelierContext): void {
 
     const tree = relief(T.CROSS_TREE);
     const w2 = new Sculpt();
-    const l2 = new Sculpt();
+    const l2 = new Crowns();
     const f3 = a.fromGround(0.372, 0.893);
     w2.limb([f3.clone().setY(f3.y - 0.4), P(0.371, 0.86, T.CROSS_TREE.depth + 0.3), P(0.368, 0.82, T.CROSS_TREE.depth + 0.8)], 0.28, 0.12, BARK, MOSS, 7);
     w2.limb([P(0.371, 0.86, T.CROSS_TREE.depth + 0.3), P(0.39, 0.83, T.CROSS_TREE.depth + 1.2)], 0.12, 0.05, BARK, BARK_DARK, 6);
@@ -369,10 +405,10 @@ function build(a: AtelierContext): void {
     hang.limb([P(0.703, 0.805, T.ROOTS.depth + 0.6), P(0.72, 0.82, T.ROOTS.depth + 0.3), P(0.745, 0.815, T.ROOTS.depth + 0.5), P(0.775, 0.82, T.ROOTS.depth + 0.7)], 0.12, 0.06, rootC, BARK_DARK, 6);
     hang.build('root-mass:roots', paint, roots);
 
-    const leaves = new Sculpt();
-    crownBack(leaves, cLeft, [[0.675, 0.38, 2.4], [0.7, 0.33, 2.8], [0.69, 0.44, 2.4], [0.715, 0.4, 2.6], [0.715, 0.3, 2.2]], LEAF, LEAF_DARK);
-    crownBack(leaves, cTop, [[0.775, 0.25, 2.6], [0.81, 0.24, 3], [0.845, 0.27, 2.4], [0.8, 0.33, 4], [0.82, 0.36, 2.4], [0.775, 0.37, 2]], LEAF, LEAF_DARK);
-    crownBack(leaves, cUnder, [[0.82, 0.48, 2.8], [0.86, 0.46, 2.8], [0.875, 0.5, 2]], LEAF_SUN, LEAF);
+    const leaves = new Crowns();
+    crownBack(leaves, cLeft, [[0.675, 0.38, 2.4], [0.7, 0.33, 2.8], [0.69, 0.44, 2.4], [0.715, 0.4, 2.6], [0.715, 0.3, 2.2]]);
+    crownBack(leaves, cTop, [[0.775, 0.25, 2.6], [0.81, 0.24, 3], [0.845, 0.27, 2.4], [0.8, 0.33, 4], [0.82, 0.36, 2.4], [0.775, 0.37, 2]]);
+    crownBack(leaves, cUnder, [[0.82, 0.48, 2.8], [0.86, 0.46, 2.8], [0.875, 0.5, 2]], SUNLEAF);
     leaves.build('right-bank:crown-back', paint, canopy[0]);
 
     // the great moss-hung tree at the right edge: trunk just outside the frame, lianas inside its crown
@@ -392,10 +428,17 @@ function build(a: AtelierContext): void {
       const v0 = 0.24 + (i % 3) * 0.03;
       mossy.limb([P(u, v0, md + 1.2), P(u + 0.002, v0 + 0.09, md + 1.1), P(u - 0.001, v0 + 0.17, md + 1.3)], 0.05, 0.015, C('#6b6a2a'), MOSS, 5);
     }
-    crownBack(mossy, cMossy, [[0.93, 0.2, 3.2], [0.965, 0.16, 2.6], [0.955, 0.3, 3.4], [0.915, 0.33, 2.5], [0.97, 0.4, 2.8], [0.93, 0.4, 1.8]], C('#6d6a26'), LEAF_DARK);
-    // crown continued beyond the right edge of the canvas
-    for (let i = 0; i < 6; i++) mossy.mass(P(1.07 + (i % 3) * 0.04, 0.14 + Math.floor(i / 3) * 0.16 + (i % 2) * 0.04, md + (i % 2) * 3), [3.6, 3, 3.4], C('#6d6a26'), LEAF_DARK, 300 + i, 0.32);
+    const mossCrown = new Crowns();
+    crownBack(mossCrown, cMossy, [[0.93, 0.2, 3.2], [0.965, 0.16, 2.6], [0.955, 0.3, 3.4], [0.915, 0.33, 2.5], [0.97, 0.4, 2.8], [0.93, 0.4, 1.8]], MOSSLEAF);
+    // crown continued beyond the right edge of the canvas: boughs out of the trunk into separate sprays
+    const top = P(1.02, 0.27, md + 0.5);
+    for (let i = 0; i < 6; i++) {
+      const c = P(1.07 + (i % 3) * 0.04, 0.14 + Math.floor(i / 3) * 0.16 + (i % 2) * 0.04, md + (i % 2) * 3);
+      mossy.limb([i < 3 ? top : P(1.03, 0.4, md), top.clone().lerp(c, 0.55).add(V(0, 0.8, 0)), c], 0.22, 0.05, BARK, MOSS, 6);
+      mossCrown.add(c, [3.0, 2.3, 2.8], 300 + i * 7, MOSSLEAF);
+    }
     mossy.build('mossy-tree', paint, canopy[2]);
+    mossCrown.build('mossy-tree:crown', paint, canopy[2]);
   }
   {
     // tree fern: fibrous trunk and real fronds behind the traced crown
@@ -479,6 +522,7 @@ function build(a: AtelierContext): void {
     const g = a.group('forest');
     const wood = new Sculpt();
     const leaves = new Sculpt();
+    const crowns = new Crowns();
     // x, z, height, trunk radius
     const trees: Array<[number, number, number, number]> = [
       [-3.4, 6.2, 19, 0.5], [3.3, 9.4, 17, 0.42], [-4.6, 16.2, 24, 0.75], [3.4, 17.6, 18, 0.45], [-5.2, 24.5, 20, 0.5], [2.4, 26.4, 19, 0.48],
@@ -486,7 +530,7 @@ function build(a: AtelierContext): void {
       [-20, -9, 18, 0.45], [15.6, -6.6, 17, 0.42], [-16, 8, 20, 0.5], [16, 12, 19, 0.5],
     ];
     trees.forEach(([x, z, h, r], i) => {
-      forestTree(a, wood, leaves, x, z, h, r, 500 + i * 13);
+      forestTree(a, wood, crowns, x, z, h, r, 500 + i * 13);
       a.block(x, z, r * 1.5);
     });
     // surface roots across the track from the great tree, and a liana looped between two crowns
@@ -505,7 +549,8 @@ function build(a: AtelierContext): void {
     for (let i = 0; i < 5; i++) leaves.mass(l0.clone().lerp(l1, 0.12 + i * 0.19).add(V(0, 0.3, 0)), [0.34, 0.1, 0.3], MOSS, C('#3c4a1c'), 610 + i, 0.4, 1);
     a.rectBlock(3.0, 5.5, 6.4, 7.5);
     wood.build('forest:wood', paint, g);
-    leaves.build('forest:crowns', paint, g);
+    leaves.build('forest:log-moss', paint, g);
+    crowns.build('forest:crowns', paint, g);
 
     const s = new Sculpt();
     const f = new Sculpt();
@@ -535,8 +580,8 @@ function fernClump(f: Sculpt, root: THREE.Vector3, n: number, len: number, seed:
   }
 }
 
-/** Forest tree with buttress roots, spreading boughs and a crown of several masses. World coordinates. */
-function forestTree(a: AtelierContext, wood: Sculpt, leaves: Sculpt, x: number, z: number, h: number, r: number, seed: number): void {
+/** Forest tree with buttress roots, spreading boughs forking boughs and a crown of separate leaf sprays. World coordinates. */
+function forestTree(a: AtelierContext, wood: Sculpt, crowns: Crowns, x: number, z: number, h: number, r: number, seed: number): void {
   const rnd = seeded(seed);
   const y0 = a.ground(x, z);
   const lx = (rnd() - 0.5) * h * 0.12;
@@ -555,25 +600,37 @@ function forestTree(a: AtelierContext, wood: Sculpt, leaves: Sculpt, x: number, 
     const ez = z + s * (r + reach);
     wood.limb([V(x + c * r * 0.5, y0 + 1.1 + rnd() * 0.9, z + s * r * 0.5), V(x + c * (r + reach * 0.3), y0 + 0.4, z + s * (r + reach * 0.3)), V(ex, a.ground(ex, ez) - 0.08, ez)], r * 0.42, 0.05, BARK, MOSS, 6);
   }
+  // boughs out of the upper trunk, each forking into twigs that carry separate sprays of leafage,
+  // so the crown is a cloud of clumps on visible limbs with sky between, as Church paints them
   const nB = 4 + Math.floor(rnd() * 2);
   for (let i = 0; i < nB; i++) {
     const ang = (i / nB) * Math.PI * 2 + rnd();
     const t = 0.15 + rnd() * 0.8;
     const start = p2.clone().lerp(top, t);
-    const len = h * (0.24 + 0.12 * rnd());
+    const len = h * (0.22 + 0.12 * rnd());
     const c = Math.cos(ang);
     const s = Math.sin(ang);
-    const mid = start.clone().add(V(c * len * 0.5, len * 0.22, s * len * 0.5));
-    const end = start.clone().add(V(c * len, len * (0.3 + 0.3 * rnd()), s * len));
-    wood.limb([start, mid, end], r * 0.34, 0.06, BARK, BARK_DARK, 7);
-    leaves.mass(end, [len * 0.6, len * 0.36, len * 0.6], LEAF, LEAF_DARK, seed + i, 0.34);
-    leaves.mass(mid.clone().add(V(0, len * 0.3, 0)), [len * 0.42, len * 0.28, len * 0.42], LEAF_SUN, LEAF, seed + i + 20, 0.34);
-    if (i === 0) wood.limb([mid, mid.clone().add(V(0.2, -len * 0.6, 0.1)), mid.clone().add(V(0.1, -len * 1.1, 0.3))], 0.03, 0.02, C('#4c4a26'), MOSS, 5);
+    const elbow = start.clone().add(V(c * len * 0.45, len * 0.26, s * len * 0.45));
+    const end = start.clone().add(V(c * len, len * (0.36 + 0.25 * rnd()), s * len));
+    wood.limb([start, elbow, end], r * 0.34, r * 0.1, BARK, BARK_DARK, 7);
+    const nf = rnd() < 0.4 ? 3 : 2;
+    for (let k = 0; k < nf; k++) {
+      const fa = ang + (k - (nf - 1) / 2) * 0.95 + (rnd() - 0.5) * 0.4;
+      const fl = len * (0.34 + 0.2 * rnd());
+      const tip = end.clone().add(V(Math.cos(fa) * fl, fl * (0.12 + 0.35 * rnd()), Math.sin(fa) * fl));
+      wood.limb([end, end.clone().lerp(tip, 0.5).add(V(0, fl * 0.12, 0)), tip], r * 0.11, 0.03, BARK, BARK_DARK, 5);
+      const cr = len * (0.24 + 0.08 * rnd());
+      crowns.add(tip.clone().add(V(0, cr * 0.2, 0)), [cr * 1.15, cr * 0.6, cr * 1.1], seed + i * 11 + k, rnd() < 0.35 ? SUNLEAF : LEAFAGE);
+    }
+    const er = len * 0.2;
+    crowns.add(elbow.clone().add(V(0, er * 0.6, 0)), [er * 1.1, er * 0.55, er], seed + i * 11 + 7, LEAFAGE, 0.8);
+    if (i === 0) wood.limb([elbow, elbow.clone().add(V(0.2, -len * 0.6, 0.1)), elbow.clone().add(V(0.1, -len * 1.1, 0.3))], 0.03, 0.02, C('#4c4a26'), MOSS, 5);
   }
   for (let i = 0; i < 3; i++) {
-    const c = top.clone().add(V((rnd() - 0.5) * h * 0.22, h * (0.1 + 0.1 * rnd()), (rnd() - 0.5) * h * 0.22));
-    wood.limb([top, c], r * 0.3, 0.05, BARK, BARK_DARK, 6);
-    leaves.mass(c, [h * 0.17, h * 0.11, h * 0.17], i % 2 ? LEAF : LEAF_SUN, LEAF_DARK, seed + 40 + i, 0.34);
+    const c = top.clone().add(V((rnd() - 0.5) * h * 0.26, h * (0.12 + 0.1 * rnd()), (rnd() - 0.5) * h * 0.26));
+    wood.limb([top, top.clone().lerp(c, 0.5).add(V(0, h * 0.02, 0)), c], r * 0.28, 0.04, BARK, BARK_DARK, 6);
+    const cr = h * (0.1 + 0.03 * rnd());
+    crowns.add(c, [cr * 1.15, cr * 0.62, cr * 1.15], seed + 40 + i, i % 2 ? LEAFAGE : SUNLEAF);
   }
 }
 
@@ -663,7 +720,7 @@ function buildLookout(a: AtelierContext, paint: THREE.Material, blade: THREE.Mat
 
   // two small trees leaning out over the drop beside the rock, and ferns in its joints
   const wood = new Sculpt();
-  const leaves = new Sculpt();
+  const leaves = new Crowns();
   const lean: Array<[number, number, number, number]> = [[13.6, -5.4, 1.5, -2.2], [6.6, -5.2, -0.6, -2.6]];
   lean.forEach(([x, z, dx, dz], i) => {
     const y = a.ground(x, z);
@@ -673,7 +730,7 @@ function buildLookout(a: AtelierContext, paint: THREE.Material, blade: THREE.Mat
       const ang = k * 1.7 + i;
       const end = top.clone().add(V(Math.cos(ang) * 1.6, 0.3 + (k % 2) * 0.7, Math.sin(ang) * 1.6));
       wood.limb([top.clone().add(V(0, -0.6, 0)), end], 0.06, 0.02, BARK, BARK_DARK, 5);
-      leaves.mass(end, [1.5, 1.0, 1.5], k % 2 ? LEAF_SUN : LEAF, LEAF_DARK, 970 + i * 10 + k, 0.36);
+      leaves.add(end, [1.5, 0.95, 1.5], 970 + i * 10 + k, k % 2 ? SUNLEAF : LEAFAGE);
     }
     a.block(x, z, 0.3);
   });

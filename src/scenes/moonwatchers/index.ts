@@ -1,8 +1,12 @@
 import * as THREE from 'three';
+import type { WorldFactory } from '../../world';
 import { makeAtelier, type AtelierContext } from '../../atelier';
 import { bounded, height, LEDGE } from './ground';
 import * as T from './trace';
 import { appearing, FADE, skyDome, valleyForest, valleyGround } from './exterior';
+import { loft, type LoftSpec } from './figures';
+import { brushTexture, frondTexture, leafTexture, softEdged } from './paint';
+import { brushed, floorSheet, outcrop, yieldGround, type CoverView } from './terrain';
 import { join, leaves, limb, noise3, sequence, spruce, stone, tuft } from './wood';
 
 /**
@@ -39,7 +43,7 @@ const NEEDLE = C('#2f3528');
 const FAR_NEEDLE = C('#4a5148');
 const GRANITE = C('#463d33');
 const MOSS = C('#3c3c20');
-const LEAF = C('#46331a');
+const LEAF = C('#573a17');
 const ROOT = C('#33281a');
 
 const EYE = 1.6;
@@ -61,6 +65,29 @@ function build(a: AtelierContext): void {
 
   // twigs and needles the canvas shows painted on the sky: these appear as the visitor leaves the painter's place
   const late = appearing(a.eye, FADE);
+  // painted foliage and weathered stone
+  const picture = a.original.image as HTMLImageElement;
+  const brush = brushTexture(picture, picture.width, picture.height);
+  const frond = frondTexture();
+  const sprig = leafTexture();
+  const painted = <M extends THREE.MeshStandardMaterial>(m: M, map: THREE.Texture): M => {
+    m.vertexColors = true;
+    m.roughness = 1;
+    m.side = THREE.DoubleSide;
+    m.map = map;
+    softEdged(m);
+    m.addEventListener('dispose', () => map.dispose());
+    return m;
+  };
+  const needleMat = painted(a.material('#ffffff'), frond);
+  const needleLate = painted(appearing(a.eye, FADE), frond);
+  const leafMat = painted(a.material('#ffffff'), sprig);
+  const leafLate = painted(appearing(a.eye, FADE), sprig);
+  const view: CoverView = { eye: a.eye.clone(), fov: FOV, pitch: PITCH, aspect: a.size.aspect };
+  const earthy = () => new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, metalness: 0, side: THREE.DoubleSide });
+  const rockMat = brushed(earthy(), brush, 1.5, 'rock');
+  const rockLate = brushed(appearing(a.eye, FADE), brush, 1.5, 'rock-late');
+  rockMat.addEventListener('dispose', () => brush.dispose());
   /** every contour built in depth; the sky behind each is kept clean */
   const zones: T.Outline[] = [];
   const soft: T.Outline[] = [];
@@ -72,7 +99,8 @@ function build(a: AtelierContext): void {
   const add = (name: string, parts: THREE.BufferGeometry[], parent: THREE.Object3D, material = paint): THREE.Mesh => {
     const m = new THREE.Mesh(join(parts), material);
     m.name = name;
-    m.castShadow = material !== late;
+    // parts that only arrive with the walk cast none: their shadows would fall on the canvas
+    m.castShadow = !(material.customProgramCacheKey?.() ?? '').includes('appearing');
     m.receiveShadow = true;
     parent.add(m);
     return m;
@@ -137,7 +165,57 @@ function build(a: AtelierContext): void {
     a.mark('moon', moon, centre);
   }
 
+  /** the reverse of `appearing`: the painted face leaves in the same dither the stone arrives in */
+  const yieldPainted = (m: THREE.Material): void => {
+    const before = m.onBeforeCompile.bind(m);
+    m.onBeforeCompile = (shader, renderer) => {
+      before(shader, renderer);
+      shader.uniforms.uPainter = { value: a.eye.clone() };
+      shader.fragmentShader = shader.fragmentShader.replace(
+        'void main() {',
+        `uniform vec3 uPainter;
+void main() {
+  if (smoothstep(${FADE[0].toFixed(2)}, ${FADE[1].toFixed(2)}, distance(cameraPosition, uPainter)) > fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))))) discard;`,
+      );
+    };
+    m.customProgramCacheKey = () => 'moonwatchers-yield-face';
+  };
+  /** a painted figure becomes one solid as the visitor steps off the painter's place */
+  const solid = (group: THREE.Group, parts: Array<[string, Omit<LoftSpec, 'outline'>]>, outline: T.Outline): void => {
+    group.traverse((o) => {
+      if ((o as THREE.Mesh).isMesh) yieldPainted((o as THREE.Mesh).material as THREE.Material);
+    });
+    for (const [name, spec] of parts) {
+      const painted = new THREE.MeshBasicMaterial({ map: a.original, vertexColors: true, fog: false });
+      painted.onBeforeCompile = (shader) => {
+        shader.uniforms.uPainter = { value: a.eye.clone() };
+        shader.fragmentShader = shader.fragmentShader.replace(
+          'void main() {',
+          `uniform vec3 uPainter;
+void main() {
+  if (smoothstep(${FADE[0].toFixed(2)}, ${FADE[1].toFixed(2)}, distance(cameraPosition, uPainter)) <= fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))))) discard;`,
+        );
+      };
+      painted.customProgramCacheKey = () => 'moonwatchers-solid-figure';
+      const mesh = new THREE.Mesh(loft(a, { ...spec, outline }), painted);
+      mesh.name = name;
+      group.add(mesh);
+    }
+  };
+
   /* ------------------------------------------------------------------ the two men */
+
+  /** a trousered leg with knee and calf, ending in a low pointed shoe on the path */
+  const leg = (name: string, hip: [number, number], foot: [number, number], d: number, cloth: string, parent: THREE.Object3D): void => {
+    const between = (t: number): P3 => at(hip[0] + (foot[0] - hip[0]) * t, hip[1] + (foot[1] - hip[1]) * t, d);
+    a.limb(`${name}:thigh`, between(0), between(0.46), 0.062, 0.038, cloth, parent);
+    a.ellipsoid(`${name}:knee`, between(0.46), [0.038, 0.042, 0.04], cloth, parent);
+    a.limb(`${name}:shin`, between(0.46), between(0.68), 0.037, 0.047, cloth, parent);
+    a.limb(`${name}:calf`, between(0.68), between(0.96), 0.047, 0.026, cloth, parent);
+    const heel = between(1);
+    a.ellipsoid(`${name}:shoe`, [heel[0], heel[1], heel[2] - 0.035], [0.042, 0.032, 0.095], '#231b14', parent);
+    a.ellipsoid(`${name}:toe`, [heel[0], heel[1] - 0.008, heel[2] - 0.13], [0.024, 0.018, 0.055], '#231b14', parent);
+  };
 
   const SKIN = '#a67b5d';
   const CLOAK = '#3b4843';
@@ -146,41 +224,46 @@ function build(a: AtelierContext): void {
   {
     // All of this sits just behind the painted plane: it is the far side of the figure.
     const d = D.tall;
-    a.ellipsoid('man-tall:beret', at(0.2755, 0.366, d + 0.1), [0.13, 0.058, 0.09], '#2f3a3a', tall);
-    a.ellipsoid('man-tall:head', at(0.276, 0.386, d + 0.1), [0.084, 0.104, 0.092], SKIN, tall);
-    a.ellipsoid('man-tall:nose', at(0.276, 0.389, d + 0.2), [0.015, 0.025, 0.02], SKIN, tall);
-    a.ellipsoid('man-tall:whiskers', at(0.276, 0.398, d + 0.15), [0.066, 0.042, 0.05], '#5a4939', tall);
-    a.ellipsoid('man-tall:collar', at(0.277, 0.406, d + 0.13), [0.14, 0.05, 0.12], '#33403c', tall);
-    a.ellipsoid('man-tall:body', at(0.289, 0.515, d + 0.17), [0.22, 0.5, 0.22], CLOAK, tall);
-    a.box('man-tall:cloak-opening', at(0.288, 0.515, d + 0.385), [0.05, 0.74, 0.03], '#232824', tall);
-    a.ellipsoid('man-tall:hand', at(0.336, 0.497, d + 0.08), [0.036, 0.046, 0.04], SKIN, tall);
+    // head, beret and cloak are one painted solid each; a face and whiskers on the far side
+    solid(
+      tall,
+      [
+        ['man-tall:head-solid', { from: 0.351, to: 0.4075, depth: d + 0.09, round: 0.95, most: 0.11 }],
+        ['man-tall:cloak-solid', { from: 0.4045, to: 0.6015, depth: d + 0.12, round: 0.62, most: 0.2, folds: 0.09 }],
+      ],
+      T.manTall,
+    );
+    a.ellipsoid('man-tall:head', at(0.276, 0.39, d + 0.14), [0.052, 0.066, 0.058], SKIN, tall);
+    a.ellipsoid('man-tall:nose', at(0.276, 0.391, d + 0.197), [0.01, 0.017, 0.013], SKIN, tall);
+    a.ellipsoid('man-tall:whiskers', at(0.276, 0.3985, d + 0.165), [0.044, 0.028, 0.036], '#5a4939', tall);
+    a.ellipsoid('man-tall:hand', at(0.333, 0.497, d + 0.09), [0.028, 0.036, 0.032], SKIN, tall);
     // the stick stands free of the cloak: taken off the canvas and set in his hand
     const stickZone: T.Outline = [[0.301, 0.622], [0.316, 0.622], [0.313, 0.673], [0.299, 0.673]];
     a.erase(stickZone);
     zones.push(stickZone);
     a.limb('man-tall:stick', at(0.3195, 0.552, d - 0.03), at(0.3055, 0.668, d - 0.03), 0.011, 0.009, '#6a4a2a', tall);
     a.limb('man-tall:stick-grip', at(0.334, 0.495, d + 0.08), at(0.3195, 0.552, d + 0.02), 0.012, 0.011, '#6a4a2a', tall);
-    a.limb('man-tall:leg-left', at(0.2705, 0.6, d + 0.14), at(0.2705, 0.676, d + 0.14), 0.045, 0.04, '#2c302c', tall);
-    a.limb('man-tall:leg-right', at(0.2835, 0.6, d + 0.14), at(0.2835, 0.676, d + 0.14), 0.045, 0.04, '#2c302c', tall);
-    a.ellipsoid('man-tall:boot-left', at(0.2705, 0.681, d + 0.17), [0.04, 0.034, 0.12], '#231d18', tall);
-    a.ellipsoid('man-tall:boot-right', at(0.2845, 0.681, d + 0.17), [0.04, 0.034, 0.12], '#231d18', tall);
+    leg('man-tall:leg-left', [0.2705, 0.592], [0.2695, 0.678], d + 0.14, '#3a3a2e', tall);
+    leg('man-tall:leg-right', [0.2825, 0.592], [0.2845, 0.678], d + 0.14, '#44402f', tall);
     a.mark('near-cap', tall, a.pixel(T.NEAR_CAP[0], T.NEAR_CAP[1], d - 0.04));
   }
   const short = relief({ name: 'man-short', outline: T.manShort, depth: D.short, thickness: 0.4, color: '#1a201e', shape: 'cloth' });
   {
     const d = D.short;
-    a.ellipsoid('man-short:cap', at(0.2285, 0.3775, d + 0.09), [0.105, 0.042, 0.085], '#364141', short);
-    a.box('man-short:cap-peak', at(0.2285, 0.384, d + 0.2), [0.12, 0.014, 0.08], '#1f2424', short);
-    a.ellipsoid('man-short:head', at(0.235, 0.393, d + 0.1), [0.078, 0.096, 0.088], SKIN, short);
-    a.ellipsoid('man-short:nose', at(0.235, 0.396, d + 0.195), [0.014, 0.023, 0.019], SKIN, short);
-    a.ellipsoid('man-short:collar', at(0.23, 0.412, d + 0.12), [0.1, 0.042, 0.11], '#2f3b38', short);
-    a.ellipsoid('man-short:body', at(0.205, 0.5, d + 0.15), [0.125, 0.42, 0.19], COAT, short);
+    solid(
+      short,
+      [
+        ['man-short:head-solid', { from: 0.3703, to: 0.408, depth: d + 0.09, round: 0.95, most: 0.1 }],
+        ['man-short:coat-solid', { from: 0.403, to: 0.576, depth: d + 0.11, round: 0.7, most: 0.17, folds: 0.07 }],
+      ],
+      T.manShort,
+    );
+    a.ellipsoid('man-short:head', at(0.235, 0.396, d + 0.135), [0.049, 0.062, 0.055], SKIN, short);
+    a.ellipsoid('man-short:nose', at(0.235, 0.398, d + 0.19), [0.01, 0.016, 0.012], SKIN, short);
     a.limb('man-short:arm', at(0.222, 0.424, d + 0.1), at(0.262, 0.409, D.tall + 0.16), 0.05, 0.04, COAT, short);
     a.ellipsoid('man-short:hand', at(0.264, 0.407, D.tall + 0.17), [0.038, 0.028, 0.04], SKIN, short);
-    a.limb('man-short:leg-left', at(0.2105, 0.58, d + 0.13), at(0.2135, 0.652, d + 0.13), 0.04, 0.034, '#2a2e2b', short);
-    a.limb('man-short:leg-right', at(0.2205, 0.58, d + 0.13), at(0.2215, 0.652, d + 0.13), 0.04, 0.034, '#2a2e2b', short);
-    a.ellipsoid('man-short:boot-left', at(0.2135, 0.657, d + 0.16), [0.036, 0.03, 0.11], '#231d18', short);
-    a.ellipsoid('man-short:boot-right', at(0.2215, 0.657, d + 0.16), [0.036, 0.03, 0.11], '#231d18', short);
+    leg('man-short:leg-left', [0.2112, 0.566], [0.2132, 0.654], d + 0.13, '#27302a', short);
+    leg('man-short:leg-right', [0.2202, 0.566], [0.2225, 0.654], d + 0.13, '#2b342d', short);
     a.mark('far-cap', short, a.pixel(T.FAR_CAP[0], T.FAR_CAP[1], d - 0.03));
   }
 
@@ -264,7 +347,7 @@ function build(a: AtelierContext): void {
           // sparse late foliage: not every twig carries leaves
           if (rand() < 0.36 && masses < 26) {
             masses++;
-            foliage.push(leaves(clear(end.clone(), 0.5), 0.28 + rand() * 0.2, 26, 200 + masses, LEAF));
+            foliage.push(leaves(clear(end.clone(), 0.5), 0.28 + rand() * 0.2, 30, 200 + masses, LEAF));
           }
         }
       }
@@ -274,6 +357,7 @@ function build(a: AtelierContext): void {
     // limb, a little behind the painted plane and narrower than the contour,
     // so the painter never sees it and every other standpoint does.
     const fine: THREE.BufferGeometry[] = [];
+    const fineLeaves: THREE.BufferGeometry[] = [];
     const within = (o: T.Outline, u: number, v: number): boolean => {
       let inside = false;
       for (let i = 0, j = o.length - 1; i < o.length; j = i++) {
@@ -353,11 +437,12 @@ function build(a: AtelierContext): void {
             fine.push(limb([o.clone(), mid, end], 0.02, 0.005, { bark: OAK_BARK, gnarl: 0.12, radial: 5, seed: 700 + i * 40 + k * 2 + j }));
             const tip = end.clone().add(V((r2() - 0.5) * 0.5, (r2() - 0.5) * 0.4, (r2() - 0.5) * 0.5));
             fine.push(limb([end.clone(), tip], 0.008, 0.003, { bark: OAK_BARK, gnarl: 0.1, radial: 4, seed: 900 + i * 40 + k * 2 + j }));
-            if (r2() < 0.3) fine.push(leaves(end, 0.2 + r2() * 0.16, 18, 1200 + i * 40 + k * 2 + j, LEAF));
+            if (r2() < 0.3) fineLeaves.push(leaves(end, 0.2 + r2() * 0.16, 18, 1200 + i * 40 + k * 2 + j, LEAF));
           }
         }
       });
       add('oak:fine-twigs', fine, oak, late);
+      add('oak:fine-leaves', fineLeaves, oak, leafLate);
     }
 
     // a limb behind the trunk, running straight away from the painter (hidden at the opening)
@@ -377,7 +462,7 @@ function build(a: AtelierContext): void {
     wood.push(stone(a.pixel(0.705, 0.5, D.oak + 0.34), V(0.2, 0.26, 0.2), 5, OAK_BARK, OAK_LIGHT, 0.3));
     wood.push(stone(a.pixel(0.66, 0.62, D.oak + 0.38), V(0.26, 0.22, 0.2), 8, OAK_BARK, OAK_LIGHT, 0.3));
     add('oak:crown', wood, oak);
-    add('oak:leaves', foliage, oak, twoSided);
+    add('oak:leaves', foliage, oak, leafMat);
 
     // roots on the sides the canvas does not show: behind the trunk and down the bank
     const foot = a.pixel(0.64, 0.7, D.oak + 0.3);
@@ -395,21 +480,25 @@ function build(a: AtelierContext): void {
   /* ------------------------------------------------------------------ boulder and rim stones */
 
   const boulder = relief({ name: 'boulder', outline: T.boulder, depth: D.boulder, thickness: 1.7, color: '#1c1813', shape: 'hard' });
-  add('boulder:back', [stone(a.pixel(0.79, 0.705, D.boulder + 1.15), V(0.74, 0.6, 0.72), 21, GRANITE, MOSS, 0.6, 0.4)], boulder);
+  add('boulder:back', [outcrop(a.pixel(0.79, 0.705, D.boulder + 1.15), V(0.74, 0.6, 0.72), 21, GRANITE, MOSS, 0.6, 0.4)], boulder, rockMat);
   a.mark('boulder', boulder, a.pixel(T.BOULDER[0], T.BOULDER[1], D.boulder - 0.08));
 
   const rim = a.group('rim-rocks');
   const rimStones: THREE.BufferGeometry[] = [];
   const rimRock = (name: string, outline: T.Outline, uMid: number, vMid: number, r: number, seed: number) => {
     const d = depthAt(uMid, 0.692, 6.6, 7.2);
-    rim.add(relief({ name: `rim-rocks:${name}`, outline, depth: d, thickness: 0.55, color: '#1f1b15', shape: 'hard' }));
-    // a real stone behind each painted face closes the rim
-    rimStones.push(stone(a.pixel(uMid, vMid, d + 0.5), V(r, r * 0.8, r), seed, GRANITE, MOSS, 0.45, seed));
+    const face = relief({ name: `rim-rocks:${name}`, outline, depth: d, thickness: 0.55, color: '#1f1b15', shape: 'hard' });
+    rim.add(face);
+    // the flat painted face gives way to a whole stone as the visitor walks round it
+    face.traverse((o) => {
+      if ((o as THREE.Mesh).isMesh) yieldPainted((o as THREE.Mesh).material as THREE.Material);
+    });
+    rimStones.push(outcrop(a.pixel(uMid, vMid, d + 0.16), V(r * 1.35, r * 1.2, r * 1.2), seed, GRANITE, MOSS, 0.55, seed));
   };
   rimRock('round', T.rockRound, 0.367, 0.672, 0.17, 31);
   rimRock('block', T.rockA, 0.426, 0.672, 0.12, 32);
   rimRock('gable', T.rockB, 0.486, 0.668, 0.15, 33);
-  add('rim-rocks:stones', rimStones, rim);
+  add('rim-rocks:stones', rimStones, rim, rockLate);
 
   /* ------------------------------------------------------------------ spruces */
 
@@ -446,9 +535,10 @@ function build(a: AtelierContext): void {
     // The hanging boughs inside the frame are painted wisps over the sky. They are
     // built as real boughs that appear as the visitor leaves the painter's place.
     const lower = spruce({ foot, height: h, boughs: 14, reach: 0.42, fringe: 0.45, from: (2.9 - foot.y + a.ground(0, 0)) / h, to: (b.y + 0.7 - foot.y) / h, boughsOnly: true, bark: SPRUCE_BARK, needle: C('#3b4234'), seed: 6 });
-    add('spruce:lower-boughs', [...lower.wood, ...lower.needles], hero, late);
+    add('spruce:lower-boughs', lower.wood, hero, late);
+    add('spruce:lower-needles', lower.needles, hero, needleLate);
     add('spruce:upper', parts.wood, hero);
-    add('spruce:needles', parts.needles, hero, twoSided);
+    add('spruce:needles', parts.needles, hero, needleMat);
     add('spruce:roots', [root(b.x - 0.15, b.z - 0.05, 185, 1.5, 0.07, 55), root(b.x - 0.1, b.z - 0.2, 235, 1.3, 0.06, 56)], hero);
   }
   const stand: Array<[number, number, number]> = [
@@ -481,10 +571,10 @@ function build(a: AtelierContext): void {
   });
   const forest = a.group('spruce-stand');
   add('spruce-stand:wood', wood, forest);
-  add('spruce-stand:needles', needles, forest, twoSided);
+  add('spruce-stand:needles', needles, forest, needleMat);
   const below = a.group('far-firs');
   add('far-firs:wood', farWood, below);
-  add('far-firs:needles', farNeedles, below, twoSided);
+  add('far-firs:needles', farNeedles, below, needleMat);
 
   /* ------------------------------------------------------------------ stump and snag */
 
@@ -540,10 +630,63 @@ function build(a: AtelierContext): void {
     [1.5, 3.3, 0.5, 0.36, 0.45, 0.5],
   ];
   rocks.forEach(([x, z, rx, ry, rz, mossy], i) => {
-    blocks.push(stone(onGround(x, z, ry * 0.3), V(rx, ry, rz), 100 + i * 3, GRANITE, MOSS, mossy, i * 1.3));
+    blocks.push(outcrop(onGround(x, z, ry * 0.22), V(rx, ry, rz), 100 + i * 3, GRANITE, MOSS, mossy, i * 1.3));
+    // a shed slab leaning at its foot, so no block sits like a dropped pebble
+    blocks.push(outcrop(onGround(x + rx * 0.75 * Math.cos(i * 2.1), z + rz * 0.75 * Math.sin(i * 2.1), 0.03), V(rx * 0.55, ry * 0.3, rz * 0.45), 140 + i, GRANITE, MOSS, mossy, i * 2.7));
     a.block(x, z, Math.min(rx, rz) * 0.8);
   });
-  add('granite:blocks', blocks, granite);
+  add('granite:blocks', blocks, granite, rockMat);
+
+  /* ------------------------------------------------------------------ the crag under the outlook */
+
+  {
+    // Behind the men the hill breaks off as bedded rock: ledges stepping down the
+    // drop, held by the roots of the oak and of the spruce.
+    const solid: THREE.BufferGeometry[] = [];
+    const veiled: THREE.BufferGeometry[] = [];
+    const rand = sequence(9610);
+    const place = (x: number, z: number, lift: number, r: P3, seed: number, mossy: number) => {
+      const p = onGround(x, z, lift);
+      // whatever the painter could see arrives only once the visitor has moved off
+      (inFrame(V(p.x, p.y + r[1], p.z), 0.04) || inFrame(p, 0.04) ? veiled : solid).push(
+        outcrop(p, V(r[0], r[1], r[2]), seed, GRANITE, MOSS, mossy, (rand() - 0.5) * 0.9),
+      );
+    };
+    for (let i = 0, x = -9.6; x < 7.4; i++, x += 0.75 + rand() * 0.45) {
+      const f = 9.75 + 0.55 * (0.5 + 0.5 * Math.sin(x * 0.9 + 0.6)) + 0.25 * (0.5 + 0.5 * Math.sin(x * 2.3 + 2));
+      // the lip, a second ledge and the foot of the crag
+      place(x, -(f - 0.1 + rand() * 0.25), -0.12, [0.45 + rand() * 0.35, 0.2 + rand() * 0.2, 0.45 + rand() * 0.3], 600 + i, 0.75);
+      place(x + 0.4, -(f + 0.7 + rand() * 0.4), -0.1, [0.6 + rand() * 0.4, 0.55 + rand() * 0.45, 0.6], 640 + i, 0.5);
+      place(x - 0.2, -(f + 1.7 + rand() * 0.6), -0.1, [0.75 + rand() * 0.5, 0.8 + rand() * 0.6, 0.7], 680 + i, 0.35);
+    }
+    // low slabs and broken stone on the shoulder behind the men and about the oak's foot
+    const scatter: Array<[number, number, number]> = [
+      [-2.6, -8.3, 0.6], [-1.7, -9.0, 0.42], [-0.5, -8.7, 0.3], [0.6, -8.95, 0.38], [-3.6, -7.6, 0.45], [-4.5, -8.6, 0.7],
+      [1.9, -9.1, 0.55], [3.1, -8.4, 0.5], [2.9, -6.6, 0.35], [4.3, -7.5, 0.6], [3.6, -5.2, 0.45], [-2.3, -6.4, 0.22],
+    ];
+    scatter.forEach(([x, z, r], i) => {
+      place(x, z, r * 0.02, [r, r * 0.45, r * 0.8], 720 + i, 0.65);
+      place(x + r * 0.8, z + r * 0.3, 0, [r * 0.45, r * 0.3, r * 0.4], 750 + i, 0.5);
+    });
+    // shelves of rock banked against the far side of the boulder and behind the oak
+    place(3.3, -9.3, 0.15, [0.7, 0.55, 0.6], 781, 0.6);
+    place(2.2, -9.45, -0.05, [0.55, 0.4, 0.5], 782, 0.7);
+    const crag = a.group('crag');
+    add('crag:rock', solid, crag, rockMat);
+    add('crag:rock-veiled', veiled, crag, rockLate);
+    // roots gripping the lip and running back over the shoulder
+    const creepers: Array<[number, number, number, number, number]> = [
+      // x, z, heading, length, radius
+      [2.0, -7.9, 96, 2.3, 0.09], [1.9, -7.8, 128, 2.6, 0.1], [1.7, -7.5, 164, 2.2, 0.085], [1.8, -7.3, 190, 1.7, 0.06],
+      [-3.0, -8.4, 72, 1.7, 0.075], [-2.6, -8.1, 118, 1.9, 0.065], [-5.0, -8.6, 84, 1.8, 0.08], [2.6, -8.0, 44, 2.0, 0.08],
+    ];
+    add(
+      'crag:roots',
+      creepers.map(([x, z, deg, len, r], i) => root(x, z, deg, len, r, 800 + i)),
+      crag,
+      late,
+    );
+  }
 
   /* ------------------------------------------------------------------ roots across the trails */
 
@@ -557,12 +700,22 @@ function build(a: AtelierContext): void {
     a.scene,
   );
 
-  /* ------------------------------------------------------------------ paths */
+  /* ------------------------------------------------------------------ forest floor */
 
-  // Only where the canvas does not already show the ground: the painted path takes over 3 m ahead.
-  a.path('outlook-path', [[0.2, 2.4], [0, 0.6], [0, -1.4], [-0.05, -2.8]], 1.3, '#5a4d3f');
-  a.path('ledge-trail', [[-0.5, 0.35], [-1.8, 0.6], [-4.2, -0.6], [-5.8, -2.6], [LEDGE[0], LEDGE[1] + 0.7]], 0.9, '#54483a');
-  a.path('return-path', [[0.2, 2.4], [0.5, 5.0], [-0.2, 8.0], [0.3, 11.2]], 1.2, '#514532');
+  {
+    const ground = (u: number, v: number): [number, number] => {
+      const p = a.fromGround(u, v);
+      return [p.x, p.z];
+    };
+    a.scene.add(
+      floorSheet(a, brushed(earthy(), brush, 1.7, 'floor', view), [
+        // the path as painted, from the painter's feet to the men
+        { line: [[0.1, 0.4], ground(0.6, 0.93), ground(0.52, 0.8), ground(0.43, 0.72), ground(0.32, 0.685), [-0.9, -7.4]], half: 0.55 },
+        { line: [[-0.5, 0.35], [-1.8, 0.6], [-4.2, -0.6], [-5.8, -2.6], [LEDGE[0], LEDGE[1] + 0.7]], half: 0.45 },
+        { line: [[0.2, 2.4], [0.5, 5.0], [-0.2, 8.0], [0.3, 11.2]], half: 0.6 },
+      ]),
+    );
+  }
 
   /* ------------------------------------------------------------------ grass */
 
@@ -606,12 +759,14 @@ function build(a: AtelierContext): void {
   {
     const beyond = a.group('beyond');
     beyond.add(skyDome(a, { fov: FOV, pitch: PITCH, horizon: HORIZON, radius: FAR * 0.98, moon: T.MOON, zones, soft, fade: FADE, id: 'moonwatchers', rect: [0.18, 0.2441667, 0.82, 0.755] }));
-    beyond.add(valleyGround(a, 10.4, 60));
+    beyond.add(valleyGround(a, 13.2, 60));
     beyond.add(valleyForest(a, 12.5, 56, 1150));
   }
 }
 
-export const createWorld = makeAtelier({
+let context: CoverView | null = null;
+
+const atelier = makeAtelier({
   id: 'moonwatchers',
   eye: EYE,
   fov: FOV,
@@ -627,5 +782,17 @@ export const createWorld = makeAtelier({
   bounded,
   // the last light comes from the sky around the moon, ahead of the painter
   cast: [-0.1, 0.6, -1],
-  build,
+  build: (a) => {
+    context = { eye: a.eye.clone(), fov: FOV, pitch: PITCH, aspect: a.size.aspect };
+    build(a);
+  },
 });
+
+/** The shared terrain is made after the scene is built: hand its near patch over to the modelled floor. */
+export const createWorld: WorldFactory = async (scene) => {
+  const world = await atelier(scene);
+  const terrain = scene.getObjectByName('atelier:terrain') as THREE.Mesh | undefined;
+  if (terrain && context) yieldGround(terrain.material as THREE.Material, context);
+  context = null;
+  return world;
+};

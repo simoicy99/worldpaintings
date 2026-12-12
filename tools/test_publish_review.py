@@ -8,6 +8,7 @@ screencast clock and walks.mp4 is trimmed to start at walk_video.start_s.
 from __future__ import annotations
 
 import importlib.util
+import json
 import sys
 import tempfile
 import unittest
@@ -114,6 +115,85 @@ class FigureReview(unittest.TestCase):
         self.assertNotIn('figure-reconstruction', pr.render_index([plan], None))
         page = pr.render_index([plan], None, True)
         self.assertEqual(page.count('figure-reconstruction/index.html'), 1)
+
+
+class WalkaroundReview(unittest.TestCase):
+    """--walkaround-review with synthetic temporary evidence (no repository media)."""
+    JPEG = FigureReview.JPEG
+    MP4 = FigureReview.MP4
+    IDS = ['circus-sideshow', 'paris']
+
+    def fixture(self, root: Path, change=None):
+        d = root / 'evidence' / pr.WALK_DIR
+        d.mkdir(parents=True)
+        for name in (*pr.WALK_FILES, 'paris.jpg', 'sky-1.jpg'):
+            (d / name).write_bytes(self.MP4 if name.endswith('.mp4') else self.JPEG)
+        data = {'version': 1, 'method': 'fixture <method>', 'metrics': {'extra': 1},
+                'worlds': [{'id': 'circus-sideshow', 'status': 'repaired', 'observation': 'a & b'},
+                           {'id': 'paris', 'status': 'reviewed', 'observation': 'c', 'comparison': 'paris.jpg'}],
+                'skySheets': [{'file': 'sky-1.jpg', 'label': 'fixture sheet'}]}
+        if change:
+            change(data, d)
+        (d / 'review.json').write_text(json.dumps(data))
+        return root / 'evidence', d
+
+    def plan(self, change=None, ids=None):
+        with tempfile.TemporaryDirectory() as t:
+            ev, _ = self.fixture(Path(t), change)
+            errors = []
+            walk = pr.plan_walk_review(ev, ids or self.IDS, errors)
+            return walk, ' | '.join(errors)
+
+    def test_copies_declared_files_and_renders_escaped_links(self):
+        walk, errors = self.plan()
+        self.assertEqual(errors, '')
+        self.assertEqual({n for _, n in walk['copies']}, {'review.json', *pr.WALK_FILES, 'paris.jpg', 'sky-1.jpg'})
+        ref = {'title': 'T<', 'artist': 'A', 'date': ''}
+        page = pr.render_walk_review([{'id': i, 'ref': ref} for i in self.IDS], walk)
+        for part in ('fixture &lt;method&gt;', 'a &amp; b', 'T&lt;', '../../?world=paris&amp;view=walkaround',
+                     'view=seller-profile', 'view=ticket-window', 'href="../paris/compare-front.jpg"',
+                     'href="paris.jpg"', 'href="sky-1.jpg"', "url('../../fonts/"):
+            self.assertIn(part, page)
+        self.assertNotIn('<img src="paris.jpg"', page)  # rows link, they do not load images
+
+    def test_rejects_bad_input(self):
+        def world(**kw):
+            return lambda data, d: data['worlds'][1].update(kw)
+        cases = {
+            'version must be 1': lambda data, d: data.update(version=True),
+            'method must be': lambda data, d: data.update(method=' '),
+            'status must be': world(status=['repaired']),
+            'observation must be': world(observation=3),
+            "comparison must be 'paris.jpg'": world(comparison='../paris.jpg'),
+            'duplicate world': lambda data, d: data['worlds'].append(data['worlds'][1]),
+            'ids not in this export: nowhere': world(id='nowhere'),
+            'does not cover: paris': lambda data, d: data['worlds'].pop(),
+            'skySheets[0] needs': lambda data, d: data['skySheets'][0].update(file='../sky-1.jpg'),
+            'duplicate sky sheet': lambda data, d: data['skySheets'].append(data['skySheets'][0]),
+            'phone.jpg': lambda data, d: (d / 'phone.jpg').unlink(),
+            'not a complete JPEG': lambda data, d: (d / 'sky-1.jpg').write_bytes(self.JPEG[:-2]),
+            'seller-after.jpg: unreadable': lambda data, d: (d / 'seller-after.jpg').write_bytes(b'x'),
+            'is not an MP4': lambda data, d: (d / 'stage-walk.mp4').write_bytes(self.JPEG),
+        }
+        for message, change in cases.items():
+            walk, errors = self.plan(change)
+            self.assertIsNone(walk, message)
+            self.assertIn(message, errors)
+
+    def test_failure_writes_nothing_and_index_link_is_opt_in(self):
+        with tempfile.TemporaryDirectory() as t:
+            ev, _ = self.fixture(Path(t))
+            (ev / pr.WALK_DIR / 'review.json').write_text('{"version": 1, "version": 1}')
+            errors = []
+            self.assertIsNone(pr.plan_walk_review(ev, self.IDS, errors))
+            self.assertIn('duplicate object key', errors[0])
+            out = Path(t) / 'out'
+            self.assertEqual(pr.main(['--out', str(out), '--evidence', str(ev), '--walkaround-review', 'paris']), 1)
+            self.assertFalse(out.exists())
+        plan = {'id': 'paris', 'ref': {'title': 'T', 'artist': 'A', 'date': '', 'museum': '', 'record': '', 'rights': ''},
+                'walks': [], 'anchor': False, 'revision': 'abcdef012', 'emulated': True, 'phone': 'p'}
+        self.assertNotIn('walkaround', pr.render_index([plan], None))
+        self.assertEqual(pr.render_index([plan], None, walkaround=True).count('walkaround/index.html'), 1)
 
 
 if __name__ == '__main__':

@@ -72,11 +72,14 @@ export function limb(points: THREE.Vector3[], r0: number, r1: number, paint: Bar
   const frames = curve.computeFrenetFrames(n, false);
   const pos: number[] = [];
   const col: number[] = [];
+  const axis: number[] = [];
   const P = V(0, 0, 0);
+  const A = V(0, 1, 0);
   const c = new THREE.Color();
   for (let i = 0; i <= n; i++) {
     const t = i / n;
     curve.getPointAt(t, P);
+    curve.getTangentAt(t, A);
     const r = r0 + (r1 - r0) * Math.pow(t, 0.85);
     const N = frames.normals[i];
     const B = frames.binormals[i];
@@ -92,6 +95,7 @@ export function limb(points: THREE.Vector3[], r0: number, r1: number, paint: Bar
       c.copy(paint.bark).multiplyScalar((0.72 + 0.5 * (lump + 0.5)) * (dy < -0.2 ? 0.7 : 1) * (0.9 + 0.4 * ridge));
       if (paint.moss && dy > 0.15) c.lerp(paint.moss, Math.min(0.8, (dy - 0.15) * (1 + lump)));
       col.push(c.r, c.g, c.b);
+      axis.push(A.x, A.y, A.z);
     }
   }
   const iFirst = pos.length / 3;
@@ -100,6 +104,9 @@ export function limb(points: THREE.Vector3[], r0: number, r1: number, paint: Bar
   c.copy(paint.bark).multiplyScalar(0.7);
   pos.push(first.x, first.y, first.z, last.x, last.y, last.z);
   col.push(c.r, c.g, c.b, c.r, c.g, c.b);
+  const a0 = curve.getTangentAt(0);
+  const a1 = curve.getTangentAt(1);
+  axis.push(a0.x, a0.y, a0.z, a1.x, a1.y, a1.z);
   const idx: number[] = [];
   for (let i = 0; i < n; i++) {
     for (let j = 0; j < radial; j++) {
@@ -115,6 +122,8 @@ export function limb(points: THREE.Vector3[], r0: number, r1: number, paint: Bar
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  // the limb's own direction, for bark pigment laid along the grain (bark.ts)
+  g.setAttribute('axis', new THREE.Float32BufferAttribute(axis, 3));
   g.setIndex(idx);
   return finish(g);
 }
@@ -583,6 +592,17 @@ export function join(parts: THREE.BufferGeometry[]): THREE.BufferGeometry {
   g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
   g.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
   g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  // limbs carry their grain direction; kept only when every part has one
+  if (parts.every((p) => p.getAttribute('axis'))) {
+    const ax = new Float32Array(count * 3);
+    let k = 0;
+    for (const p of parts) {
+      const n = p.getAttribute('position').count * 3;
+      ax.set((p.getAttribute('axis') as THREE.BufferAttribute).array.subarray(0, n), k);
+      k += n;
+    }
+    g.setAttribute('axis', new THREE.BufferAttribute(ax, 3));
+  }
   g.computeBoundingSphere();
   return g;
 }

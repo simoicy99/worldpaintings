@@ -7,7 +7,9 @@ import * as THREE from 'three';
  * painted skull has no lower jaw. It rests on its upper teeth on the papers, with its large
  * braincase raised behind.
  *
- * Parts: the braincase, with an occipital swell behind and a cranial base cut level; the
+ * Parts: the braincase as one continuous warped vault (no lobes): the occiput rolling down to the
+ * nape, the nuchal plane sloping to the foramen magnum with its condyles, temporal planes drawn in
+ * below the temporal lines, mastoids and ear openings; the
  * supraorbital ridge; two orbits hollowed 0.35 m deep; the pear-shaped nasal aperture and its
  * cavity; the cheekbones, and the zygomatic arches standing free of the braincase over the
  * temporal hollow; the maxilla with its alveolar arch; and separate upper teeth, with gaps where
@@ -62,42 +64,79 @@ const TEETH: Array<{ s: number; r: V; lost?: boolean }> = [
 
 const toothAt = (s: number): V => [0.8 - 0.4 * s * s, -0.735, 0.31 * s];
 
+const sstep = (e0: number, e1: number, v: number): number => {
+  const t = Math.max(0, Math.min(1, (v - e0) / (e1 - e0)));
+  return t * t * (3 - 2 * t);
+};
+
+/**
+ * The vault as ONE closed surface: a single superellipsoid whose domain is smoothly warped (no
+ * union of globes, so no crease or seam can form between lobes). Seen from the side it is a long
+ * ovoid whose back rolls down into the occiput and tucks toward the nape; seen from behind it is a
+ * rounded pentagon (broadest at the parietal eminences, walls falling nearly straight over the
+ * temporal planes); seen from above it widens steadily from the narrow frontal to the parietals.
+ */
+const VAULT = { c: [-0.22, 0.13, 0] as V, r: [0.98, 0.62, 0.705] as V, m: 2.45 };
+
+function vaultField(x: number, y: number, z: number): number {
+  const u = (x - VAULT.c[0]) / VAULT.r[0];
+  // the occiput rolls down behind: the back of the ovoid is carried lower toward the nape
+  const droop = 0.1 * sstep(-0.25, -1.05, u);
+  const Y = (y + droop - VAULT.c[1]) / VAULT.r[1];
+  // width: the parietal eminences broadest a little behind the middle and high, the frontal narrower,
+  // the walls drawn in over the temporal planes below the temporal lines (more so toward the face)
+  let w = 1 + 0.045 * Math.exp(-(((u + 0.3) / 0.5) ** 2)) * sstep(-0.5, 0.35, Y) - 0.085 * sstep(0.05, 0.95, u);
+  w *= 1 - 0.1 * sstep(0.15, -0.75, Y) * (0.45 + 0.55 * sstep(-0.7, 0.4, u));
+  const Z = z / (VAULT.r[2] * w);
+  const m = VAULT.m;
+  const yz = (Math.abs(Y) ** m + Math.abs(Z) ** m) ** (1 / m);
+  return Math.hypot(u, yz) - 1;
+}
+
+/** the vault field scaled to metres (first-order distance), so blends keep their size */
+function sdVault(x: number, y: number, z: number): number {
+  const f = vaultField(x, y, z);
+  if (f > 0.35) return f * 0.6;
+  const e = 0.004;
+  const gx = vaultField(x + e, y, z) - vaultField(x - e, y, z);
+  const gy = vaultField(x, y + e, z) - vaultField(x, y - e, z);
+  const gz = vaultField(x, y, z + e) - vaultField(x, y, z - e);
+  const g = Math.hypot(gx, gy, gz) / (2 * e);
+  return f / Math.max(g, 1e-3);
+}
+
+/** height of the cranial base under x: level behind the face, rising along the nuchal plane to the inion */
+const baseY = (x: number): number => -0.38 + 0.3 * Math.max(0, (-0.36 - x) / 0.84) ** 1.35;
+
 function skullSdf(x: number, y: number, z: number): number {
   // far outside everything: the bounding box is distance enough (keeps the grid pass quick)
   const bound = Math.max(Math.abs(x + 0.12) - 1.16, Math.abs(y + 0.03) - 0.85, Math.abs(z) - 0.8);
   if (bound > 0.08) return bound;
   const az = Math.abs(z);
-  // braincase: long and full as painted, flattened at the temples, swelling behind
-  const temple = 1 - 0.16 * Math.max(0, Math.min(1, (0.05 - y) / 0.4));
-  let d = sdEll(x, y, z / temple, [-0.24, 0.13, 0], [0.97, 0.61, 0.72]);
-  // a full, rounded frontal bone, as painted
-  d = smin(d, sdEll(x, y, z, [0.42, 0.2, 0], [0.4, 0.43, 0.6]), 0.2);
-  // full temples at the frontal corners
-  d = smin(d, sdEll(x, y, az, [0.4, 0.06, 0.38], [0.3, 0.3, 0.27]), 0.12);
-  d = smin(d, sdEll(x, y, z, [-0.62, 0.02, 0], [0.44, 0.45, 0.58]), 0.2);
-  // level cranial base behind the face
-  d = smax(d, -(y + 0.36 - 0.1 * Math.max(0, -x - 0.3)), 0.09);
-  // the back seen from behind: parietal bosses square the vault, the nuchal ridge and the
-  // occipital protuberance cross the back low, the mastoids hang behind the ear openings
-  d = smin(d, sdEll(x, y, az, [-0.32, 0.4, 0.4], [0.5, 0.36, 0.32]), 0.18);
-  d = smin(d, sdCap(x, y, az, [-1.15, -0.1, 0], [-1.03, -0.13, 0.33], 0.03), 0.05);
-  d = smin(d, sdEll(x, y, z, [-1.16, -0.12, 0], [0.05, 0.05, 0.075]), 0.04);
-  d = smin(d, sdCap(x, y, az, [-0.43, -0.28, 0.4], [-0.39, -0.44, 0.41], 0.065), 0.09);
-  d = smax(d, -sdEll(x, y, az, [-0.2, -0.27, 0.47], [0.045, 0.055, 0.12]), 0.02);
-  // seen from behind the vault is a rounded pentagon, not an egg: the parietal eminences stand out
-  // at its widest, the occipital squama swells below lambda and the nuchal plane under the inion
-  // slopes forward and down to the base
-  d = smin(d, sdEll(x, y, az, [-0.5, 0.36, 0.5], [0.26, 0.2, 0.17]), 0.16);
-  d = smin(d, sdEll(x, y, z, [-0.97, 0.03, 0], [0.25, 0.3, 0.42]), 0.15);
-  if (x < -0.3) d = smax(d, (-0.13 - 0.34 * (x + 1.16) - y) * 0.95, 0.08 * Math.min(1, (-0.3 - x) / 0.25) + 1e-3);
+  let d = sdVault(x, y, z);
+  // a full, rounded frontal bone, as painted, swept smoothly into the vault
+  d = smin(d, sdEll(x, y, z, [0.42, 0.2, 0], [0.4, 0.43, 0.58]), 0.24);
+  // the cranial base: level behind the face, then the nuchal plane sloping up and back to the
+  // inion, cut with a broad rounding so the occiput turns under continuously
+  d = smax(d, baseY(x) - y, 0.13);
+  // the external occipital protuberance and the superior nuchal lines: low relief on the one surface
+  d = smin(d, sdEll(x, y, z, [-1.13, -0.07, 0], [0.06, 0.05, 0.09]), 0.06);
+  d = smin(d, sdCap(x, y, az, [-1.12, -0.07, 0.04], [-0.86, -0.17, 0.4], 0.011), 0.06);
+  // foramen magnum: an oval opening in the base, the occipital condyles flanking its front half
+  const fy = baseY(-0.46);
+  d = smin(d, sdEll(x, y, az, [-0.33, fy - 0.01, 0.135], [0.1, 0.045, 0.05]), 0.03);
+  d = smax(d, -sdEll(x, y, z, [-0.47, fy + 0.02, 0], [0.18, 0.12, 0.13]), 0.03);
+  // the mastoids: blunt cones behind the ear openings, grown out of the side wall
+  d = smin(d, sdCap(x, y, az, [-0.45, -0.2, 0.42], [-0.38, -0.4, 0.4], 0.055), 0.14);
+  d = smax(d, -sdEll(x, y, az, [-0.2, -0.27, 0.5], [0.045, 0.055, 0.12]), 0.02);
   // bone is never turned smooth: shallow undulations and the faint temporal lines over the vault
   const back = Math.max(0, Math.min(1, (0.15 - x) / 0.45));
   if (back > 0) {
     const n =
       Math.sin(x * 23 + 1.3) * Math.sin(y * 19 + 0.4) * Math.sin(z * 21 + 2.1) +
       0.35 * Math.sin(x * 37 + 2.7) * Math.sin(y * 31 + 1.9) * Math.sin(z * 35 + 0.6);
-    const temporal = Math.max(0, 1 - Math.abs(Math.hypot((x + 0.2) / 0.75, (y + 0.05) / 0.62) - 1) / 0.03) * (az > 0.35 ? 1 : 0);
-    d += back * (0.0028 * n - 0.004 * temporal);
+    const temporal = Math.max(0, 1 - Math.abs(Math.hypot((x + 0.2) / 0.78, (y + 0.08) / 0.6) - 1) / 0.035) * sstep(0.3, 0.45, az);
+    d += back * (0.0009 * n - 0.003 * temporal);
   }
   // forehead into the brow ridge (glabella forward at the midline)
   d = smin(d, sdCap(x, y, az, [0.74, 0.03, 0], [0.67, 0.03, 0.3], 0.065), 0.1);
@@ -107,7 +146,12 @@ function skullSdf(x: number, y: number, z: number): number {
   d = smin(d, sdEll(x, y, z, [0.57, -0.6, 0], [0.3, 0.14, 0.355]), 0.08);
   // temporal hollow between the braincase and the arch, then the arch itself, standing free
   d = smax(d, -sdEll(x, y, az, [0.16, -0.31, 0.5], [0.24, 0.11, 0.075]), 0.04);
-  d = smin(d, sdCap(x, y, az, [0.47, -0.39, 0.54], [0.0, -0.33, 0.6], 0.048), 0.035);
+  // the arch is a thin upright bar of bone (taller than thick), rooted behind above the ear opening
+  const arch = Math.min(
+    sdCap(x, y, az, [0.46, -0.37, 0.55], [-0.13, -0.31, 0.485], 0.032),
+    sdCap(x, y, az, [0.44, -0.398, 0.55], [-0.08, -0.338, 0.5], 0.032),
+  );
+  d = smin(d, arch, 0.05);
   // orbits: deep hollows opening forward and a little outward, rims rounded
   d = smax(d, -sdEll(x, y, az, [0.69, -0.12, 0.25], [0.28, 0.175, 0.165]), 0.035);
   // nasal aperture (pear-shaped) and cavity

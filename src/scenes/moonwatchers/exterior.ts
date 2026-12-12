@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { artUrl, type AtelierContext } from '../../atelier';
+import { firTexture, softEdged } from './paint';
 import { noise3, sequence } from './wood';
 
 /**
@@ -294,6 +295,17 @@ varying vec3 vDir;
 
 float hash(float n) { return fract(sin(n) * 43758.5453); }
 float wave(float x) { float i = floor(x); float f = fract(x); f = f * f * (3.0 - 2.0 * f); return mix(hash(i), hash(i + 1.0), f); }
+float cell(vec3 p) { return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
+float mottle(vec3 p) {
+  vec3 i = floor(p), f = fract(p);
+  f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(mix(cell(i), cell(i + vec3(1, 0, 0)), f.x), mix(cell(i + vec3(0, 1, 0)), cell(i + vec3(1, 1, 0)), f.x), f.y),
+    mix(mix(cell(i + vec3(0, 0, 1)), cell(i + vec3(1, 0, 1)), f.x), mix(cell(i + vec3(0, 1, 1)), cell(i + vec3(1, 1, 1)), f.x), f.y), f.z);
+}
+uniform vec3 uDuskLow;
+uniform vec3 uDuskMid;
+uniform vec3 uDuskHigh;
+uniform vec3 uPainted;
 
 void main() {
   vec3 d = normalize(vDir);
@@ -310,10 +322,24 @@ void main() {
   // toward the zenith the azimuth stops mattering
   float turn = smoothstep(0.5, 2.7, away) * (1.0 - smoothstep(0.5, 1.3, elev));
   vec3 g = texture2D(uGrad, vec2(0.5, clamp((elev + 0.2) / (1.5707963 + 0.2), 0.0, 1.0))).rgb;
-  g *= mix(vec3(1.0), vec3(0.5, 0.54, 0.68), turn);
+  // away from the afterglow: a rose-grey horizon under violet, deepening to slate overhead
+  float up = clamp(elev - uHzElev, 0.0, 1.57);
+  vec3 dusk = mix(mix(uDuskLow, uDuskMid, smoothstep(0.02, 0.34, up)), uDuskHigh, smoothstep(0.3, 1.25, up));
+  g = mix(g, dusk, turn);
   vec2 cl = clamp(uv, 0.0, 1.0);
   float wS = front * (1.0 - smoothstep(0.0, 0.5, length(uv - cl)));
   vec3 sky = mix(g, texture2D(uClean, vec2(cl.x, min(cl.y, uHzV))).rgb, wS);
+
+  // long thin banks of evening cloud, drawn out level and broken like dry brushwork
+  vec3 q = vec3(d.x * 2.2, d.y * 17.0, d.z * 2.2);
+  float bank = mottle(q) * 0.62 + mottle(q * 2.7 + 5.0) * 0.26 + mottle(q * vec3(8.0, 5.0, 8.0)) * 0.12;
+  float strata = smoothstep(0.52, 0.74, bank) * smoothstep(0.05, 0.2, up) * (1.0 - smoothstep(0.5, 0.95, up)) * (1.0 - wS);
+  float shade = smoothstep(0.55, 0.78, mottle(q * 1.4 + 11.0));
+  sky = mix(sky, mix(sky * vec3(1.32, 1.12, 1.08), sky * vec3(0.7, 0.72, 0.84), shade), strata * 0.75);
+  // the first stars, only well up and away from the moon
+  vec3 sq = d * 140.0;
+  float star = step(0.9965, cell(floor(sq))) * smoothstep(0.34, 0.08, length(fract(sq) - 0.5));
+  sky += vec3(0.32, 0.3, 0.27) * star * smoothstep(0.3, 0.75, up) * (1.0 - wS);
 
   // mist over the valley below the horizon
   vec3 mist = uHaze * mix(vec3(1.0), vec3(0.55, 0.58, 0.7), turn);
@@ -335,8 +361,12 @@ void main() {
   sky = mix(sky, land.rgb, land.a * mix(1.0 - framed, 1.0, gone) * (1.0 - smoothstep(0.1, 0.17, uHzElev - elev)));
 
   // the canvas itself, from the painter's place only
+  // Looking as the painter looked, the canvas runs to its very edge; turning the head away
+  // lets its margin sink into the surrounding sky, so no framed sheet hangs overhead.
+  vec3 ahead = -vec3(viewMatrix[0][2], viewMatrix[1][2], viewMatrix[2][2]);
+  float turned = smoothstep(0.07, 0.3, acos(clamp(dot(ahead, uPainted), -1.0, 1.0)));
   float edge = min(min(uv.x, 1.0 - uv.x), uv.y);
-  float inside = front * smoothstep(0.0, 0.012, min(edge, 1.0 - uv.y));
+  float inside = front * smoothstep(0.0, mix(0.012, 0.3, turned), min(edge, mix(1.0 - uv.y, 1.0, turned)));
   float built = texture2D(uMask, clamp(uv, 0.0, 1.0)).r;
   float keep = inside * (1.0 - built) * (1.0 - gone);
   vec3 col = mix(sky, texture2D(uOrig, vec2(uv.x, 1.0 - uv.y)).rgb, keep);
@@ -372,9 +402,9 @@ function plateUniforms(spec: ExteriorSpec, clean: THREE.Texture, aspect = 1): Re
   return u;
 }
 
-export const HAZE = new THREE.Color('#7e6f6b');
+export const HAZE = new THREE.Color('#745b60');
 /** the valley floor under the mist: darker than the mist over it */
-const FLOOR_HAZE = new THREE.Color('#5d524f');
+const FLOOR_HAZE = new THREE.Color('#52444a');
 
 /** The closed sky around the painter. */
 export function skyDome(a: AtelierContext, spec: ExteriorSpec): THREE.Mesh {
@@ -406,6 +436,10 @@ export function skyDome(a: AtelierContext, spec: ExteriorSpec): THREE.Mesh {
       uHaze: { value: HAZE.clone() },
       uFloor: { value: FLOOR_HAZE.clone() },
       uFade: { value: new THREE.Vector2(spec.fade[0], spec.fade[1]) },
+      uDuskLow: { value: new THREE.Color('#77626a') },
+      uDuskMid: { value: new THREE.Color('#5d5166') },
+      uDuskHigh: { value: new THREE.Color('#363449') },
+      uPainted: { value: new THREE.Vector3(0, Math.sin(spec.pitch * DEG), -Math.cos(spec.pitch * DEG)) },
     },
     vertexShader: DOME_VERT,
     fragmentShader: DOME_FRAG,
@@ -564,52 +598,23 @@ void main() {
   return group;
 }
 
-/** One fir, one unit tall: a thin stem under ragged, uneven, drooping whorls. No two variants share a whorl. */
-function firShape(variant: number): THREE.BufferGeometry {
+/** Three crossed painted cards, one unit tall: a fir whose outline is brushwork, not polygons. */
+function firShape(): THREE.BufferGeometry {
   const pos: number[] = [];
-  const col: number[] = [];
-  const rand = sequence(404 + variant * 37);
-  const tri = (p: number[][], shade: number[]) => {
-    p.forEach((q, i) => {
-      pos.push(q[0], q[1], q[2]);
-      col.push(shade[i], shade[i], shade[i]);
-    });
-  };
-  for (let j = 0; j < 5; j++) {
-    const t0 = (j / 5) * Math.PI * 2;
-    const t1 = ((j + 1) / 5) * Math.PI * 2;
-    tri([[0.012 * Math.cos(t0), 0, 0.012 * Math.sin(t0)], [0.012 * Math.cos(t1), 0, 0.012 * Math.sin(t1)], [0, 0.7, 0]], [0.4, 0.4, 0.55]);
-  }
-  const tiers = 10 + variant;
-  let y = 1;
-  for (let k = 0; k < tiers; k++) {
-    const f = k / (tiers - 1);
-    const r = (0.02 + 0.15 * Math.pow(f, 0.85)) * (0.8 + 0.4 * rand());
-    const drop = (0.07 + 0.08 * f) * (0.8 + 0.5 * rand());
-    const ox = (rand() - 0.5) * 0.02;
-    const oz = (rand() - 0.5) * 0.02;
-    const n = 7 + Math.floor(rand() * 4);
-    const spin = rand() * 6;
-    const shade = 0.75 + 0.35 * rand();
-    const rim: number[][] = [];
-    for (let j = 0; j < n; j++) {
-      const t = spin + ((j + (rand() - 0.5) * 0.5) / n) * Math.PI * 2;
-      // boughs of unequal reach, some missing: the outline is never a regular saw
-      const reach = r * (rand() < 0.14 ? 0.35 : 0.6 + 0.55 * rand());
-      rim.push([ox + reach * Math.cos(t), y - drop * (0.75 + 0.5 * rand()), oz + reach * Math.sin(t)]);
-      const t2 = t + (Math.PI / n) * (0.8 + 0.4 * rand());
-      rim.push([ox + reach * 0.5 * Math.cos(t2), y - drop * 0.55, oz + reach * 0.5 * Math.sin(t2)]);
+  const uv: number[] = [];
+  const W = 0.23;
+  for (let k = 0; k < 3; k++) {
+    const t = (k / 3) * Math.PI;
+    const x = Math.cos(t) * W;
+    const z = Math.sin(t) * W;
+    for (const [s, v] of [[-1, 0], [1, 0], [1, 1], [-1, 0], [1, 1], [-1, 1]]) {
+      pos.push(s * x, v, s * z);
+      uv.push((s + 1) / 2, v);
     }
-    for (let j = 0; j < rim.length; j++) {
-      // each bough face its own tone, darker underneath: the whorls read as volume, not as one saw
-      const face = shade * (0.7 + 0.5 * rand());
-      tri([[ox, y + 0.03, oz], rim[j], rim[(j + 1) % rim.length]], [face, face * (0.45 + 0.25 * rand()), face * (0.45 + 0.25 * rand())]);
-    }
-    y -= (0.86 / tiers) * (0.75 + 0.5 * rand());
   }
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-  g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
   g.computeBoundingSphere();
   return g;
 }
@@ -621,7 +626,10 @@ function firShape(variant: number): THREE.BufferGeometry {
  */
 export function valleyForest(a: AtelierContext, inner: number, outer: number, count: number): THREE.Group {
   const rand = sequence(1826);
-  const needle = new THREE.Color('#1b2420');
+  const needle = new THREE.Color('#222b24');
+  // the haze is warm under the afterglow and cool on the far side of the sky
+  const warm = HAZE.clone();
+  const cool = new THREE.Color('#514c59');
   const places: Array<{ p: THREE.Vector3; h: number; c: THREE.Color }> = [];
   const top = new THREE.Vector3();
   for (let i = 0; places.length < count && i < count * 12; i++) {
@@ -631,7 +639,7 @@ export function valleyForest(a: AtelierContext, inner: number, outer: number, co
     const x = r * Math.sin(t);
     const z = -r * Math.cos(t);
     // none on the walked hill itself: the valley starts past the rim, the slopes well outside the paths
-    if (!(-z > 12.4 && Math.abs(x) < 7.5) && r < 24) continue;
+    if (!(-z > 12.4 && Math.abs(x) < 7.5) && r < (z > 14 || Math.abs(x) > 14 ? 15 : 24)) continue;
     // stands and clearings
     if (noise3(x * 0.07, 1.3, z * 0.07) < 0.18 + 0.22 * rand()) continue;
     const y = a.ground(x, z);
@@ -643,23 +651,27 @@ export function valleyForest(a: AtelierContext, inner: number, outer: number, co
       if (ok) break;
     }
     if (!ok || h < 2.2) continue;
-    const c = needle.clone().multiplyScalar(0.75 + 0.6 * rand()).lerp(HAZE, 0.72 * Math.min(1, Math.max(0, (r - 15) / 38)));
+    const haze = warm.clone().lerp(cool, Math.min(1, Math.abs(Math.atan2(x, -z)) / 2.2));
+    const c = needle.clone().multiplyScalar(0.8 + 0.5 * rand()).lerp(haze, 0.72 * Math.min(1, Math.max(0, (r - 14) / 40)));
     places.push({ p: new THREE.Vector3(x, y - 0.2, z), h, c });
   }
   const group = new THREE.Group();
   group.name = 'valley:firs';
-  const material = new THREE.MeshBasicMaterial({ vertexColors: true, fog: false, side: THREE.DoubleSide });
   const m = new THREE.Matrix4();
   const q = new THREE.Quaternion();
   const lean = new THREE.Euler();
   const VARIANTS = 4;
   for (let v = 0; v < VARIANTS; v++) {
     const mine = places.filter((_, i) => i % VARIANTS === v);
-    const mesh = new THREE.InstancedMesh(firShape(v), material, mine.length);
+    const map = firTexture(v);
+    const material = new THREE.MeshBasicMaterial({ map, color: new THREE.Color(0.95, 0.95, 0.95), fog: false, side: THREE.DoubleSide });
+    softEdged(material);
+    material.addEventListener('dispose', () => map.dispose());
+    const mesh = new THREE.InstancedMesh(firShape(), material, mine.length);
     mesh.name = `valley:firs:${v}`;
     mine.forEach((f, i) => {
       q.setFromEuler(lean.set((rand() - 0.5) * 0.09, rand() * Math.PI * 2, (rand() - 0.5) * 0.09));
-      const girth = f.h * (0.75 + 0.7 * rand());
+      const girth = f.h * (0.8 + 0.5 * rand());
       m.compose(f.p, q, new THREE.Vector3(girth, f.h, girth * (0.85 + 0.3 * rand())));
       mesh.setMatrixAt(i, m);
       mesh.setColorAt(i, f.c);

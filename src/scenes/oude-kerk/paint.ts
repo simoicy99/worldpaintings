@@ -189,6 +189,7 @@ export class Paints {
       this.plateFound = true;
       this.plate.uniforms.uMap.value = found;
       for (const f of this.floors) f.uniforms.uPlate.value = found;
+      for (const f of this.solids) if (f.userData.plate) f.uniforms.uMap.value = found;
     }
     return found;
   }
@@ -201,6 +202,205 @@ export class Paints {
   }
 
   readonly floors: THREE.ShaderMaterial[] = [];
+  readonly solids: THREE.ShaderMaterial[] = [];
+  /** painter-image mask of what stood in front (its plate there is only inpainting) */
+  private hide: THREE.Texture | null = null;
+
+  /** rasterises the outlines whose plate is inpainting: solid surfaces never take paint there */
+  setHidden(outlines: ReadonlyArray<ReadonlyArray<readonly [number, number]>>, pad = 0.004): void {
+    if (typeof document === 'undefined') return;
+    const W = 512;
+    const H = Math.round(W / this.a.size.aspect);
+    const cv = document.createElement('canvas');
+    cv.width = W;
+    cv.height = H;
+    const g = cv.getContext('2d');
+    if (!g) return;
+    g.fillStyle = '#000';
+    g.fillRect(0, 0, W, H);
+    g.fillStyle = '#fff';
+    g.strokeStyle = '#fff';
+    g.lineWidth = pad * W * 2;
+    g.lineJoin = 'round';
+    for (const o of outlines) {
+      g.beginPath();
+      o.forEach(([u, v], i) => (i ? g.lineTo(u * W, v * H) : g.moveTo(u * W, v * H)));
+      g.closePath();
+      g.fill();
+      g.stroke();
+    }
+    const t = new THREE.CanvasTexture(cv);
+    t.flipY = false;
+    this.hide = t;
+    for (const m of this.solids) if (m.userData.hide) m.uniforms.uHide.value = t;
+  }
+
+  /**
+   * Solid material: the painter's paint (plate or original) seen from his eye, and its own lit
+   * colour and grain as soon as the viewer steps off his line of sight. Nothing is see-through:
+   * paint is a surface colour, never a cutout.
+   */
+  solid(o: { color: THREE.ColorRepresentation; source: 'plate' | 'orig'; grain: 'wood' | 'stone' | 'cloth' | 'skin'; fade?: [number, number] }): THREE.ShaderMaterial {
+    const m = new THREE.ShaderMaterial({
+      name: `oude-kerk:solid ${o.grain}`,
+      uniforms: {
+        ...camUniforms(),
+        uMap: { value: o.source === 'plate' ? this.plate.uniforms.uMap.value : this.a.original },
+        uColor: { value: new THREE.Color(o.color) },
+        uFade: { value: new THREE.Vector2(...(o.fade ?? [0.0015, 0.02])) },
+        uGrain: { value: { wood: 0, stone: 1, cloth: 2, skin: 3 }[o.grain] },
+        uHide: { value: this.hide },
+        uUseHide: { value: o.source === 'plate' && this.hide ? 1 : 0 },
+      },
+      vertexShader: SOLID_VERT,
+      fragmentShader: SOLID_FRAG,
+      // open lathe ends (inside posts and blocks) stay closed from every side
+      side: THREE.DoubleSide,
+    });
+    m.userData.plate = o.source === 'plate';
+    m.userData.hide = o.source === 'plate';
+    this.solids.push(m);
+    return m;
+  }
+}
+
+const SOLID_VERT = /* glsl */ `
+attribute vec3 aShade;
+attribute float aPaint;
+varying vec3 vW;
+varying vec3 vN;
+varying vec3 vShade;
+varying float vPaint;
+void main() {
+  vec4 w = modelMatrix * vec4(position, 1.0);
+  vW = w.xyz;
+  vN = normalize(mat3(modelMatrix) * normal);
+  vShade = aShade;
+  vPaint = aPaint;
+  gl_Position = projectionMatrix * viewMatrix * w;
+}
+`;
+
+const SOLID_FRAG = /* glsl */ `
+${PAINTER_GLSL}
+uniform sampler2D uMap;
+uniform vec3 uColor;
+uniform vec2 uFade;
+uniform float uGrain;
+uniform sampler2D uHide;
+uniform float uUseHide;
+varying vec3 vW;
+varying vec3 vN;
+varying vec3 vShade;
+varying float vPaint;
+float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float noise(vec2 p) {
+  vec2 i = floor(p); vec2 f = fract(p); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y);
+}
+void main() {
+  vec3 n = normalize(vN);
+  if (!gl_FrontFacing) n = -n;
+  // own surface: grain running along the member (vertical on posts, along the rails elsewhere)
+  vec3 own = uColor;
+  if (uGrain < 0.5) {
+    float along = abs(n.y) > 0.7 ? dot(vW.xz, vec2(0.7, 0.7)) : vW.y;
+    float across = abs(n.y) > 0.7 ? dot(vW.xz, vec2(-0.7, 0.7)) : dot(vW.xz, vec2(abs(n.z), abs(n.x)));
+    float g = noise(vec2(across * 38.0, along * 2.2)) * 0.6 + noise(vec2(across * 9.0, along * 0.7)) * 0.4;
+    own *= 0.8 + 0.34 * g;
+  } else if (uGrain < 1.5) {
+    own *= 0.9 + 0.12 * noise(vW.xz * 1.7 + vW.y * 0.9) + 0.05 * noise(vW.xy * 9.0);
+  } else if (uGrain < 2.5) {
+    own *= 0.88 + 0.16 * noise(vec2(dot(vW.xz, vec2(0.7)) * 22.0, vW.y * 3.0));
+  }
+  // soft wrap light toward the windows, sky from above, darker underneath
+  vec3 c = own * vShade;
+  // the painter's paint on the faces he saw, crossfaded out as the viewer leaves his line of sight
+  float cz;
+  vec2 uv = painterUV(vW, cz);
+  vec3 toEye = normalize(uEye - vW);
+  vec3 toCam = normalize(cameraPosition - vW);
+  float off = smoothstep(uFade.x, uFade.y, 1.0 - dot(toCam, toEye));
+  float e = min(min(uv.x, 1.0 - uv.x), min(uv.y, 1.0 - uv.y));
+  float front = vPaint * step(0.05, cz) * smoothstep(0.0, 0.01, e) * smoothstep(-0.05, 0.12, dot(n, toEye)) * (1.0 - off);
+  // a viewer much nearer the surface than the painter was sees its own material: his paint there is
+  // a few blurred pixels, and its gaps and edges never quite match the modelled members
+  float near = length(cameraPosition - vW) / max(0.01, length(uEye - vW));
+  front *= smoothstep(0.42, 0.72, near);
+  if (front > 0.0 && uUseHide > 0.5) front *= 1.0 - texture2D(uHide, clamp(uv, 0.0, 1.0)).r;
+  if (front > 0.0) {
+    vec3 p = texture2D(uMap, vec2(clamp(uv.x, 0.002, 0.998), 1.0 - clamp(uv.y, 0.002, 0.998))).rgb;
+    c = mix(c, p, front);
+  }
+  gl_FragColor = vec4(c, 1.0);
+  #include <colorspace_fragment>
+}
+`;
+
+/** position+normal, non-indexed (smooth normals kept where the source had them) */
+function prepSolid(g: THREE.BufferGeometry): THREE.BufferGeometry {
+  if (!g.getAttribute('normal')) g.computeVertexNormals();
+  const n = g.index ? g.toNonIndexed() : g;
+  const out = new THREE.BufferGeometry();
+  out.setAttribute('position', n.getAttribute('position'));
+  out.setAttribute('normal', n.getAttribute('normal'));
+  return out;
+}
+
+export interface SolidOptions {
+  color: THREE.ColorRepresentation;
+  source?: 'plate' | 'orig';
+  grain?: 'wood' | 'stone' | 'cloth' | 'skin';
+  light?: number;
+  /** triangles whose painter-image centroid passes may take the paint (default: all) */
+  paint?: (u: number, v: number) => boolean;
+  castShadow?: boolean;
+  fade?: [number, number];
+}
+
+/**
+ * One solid, opaque, single-sided mesh from many parts (world-space geometry): smooth normals,
+ * per-vertex window light and the paint/own crossfade of `Paints.solid`.
+ */
+export function solidMesh(paints: Paints, parts: THREE.BufferGeometry[], o: SolidOptions, parent: THREE.Object3D, name: string): THREE.Mesh {
+  const gs = parts.map(prepSolid);
+  const pos: number[] = [];
+  const nor: number[] = [];
+  for (const g of gs) {
+    const p = g.getAttribute('position') as THREE.BufferAttribute;
+    const q = g.getAttribute('normal') as THREE.BufferAttribute;
+    for (let i = 0; i < p.count; i++) {
+      pos.push(p.getX(i), p.getY(i), p.getZ(i));
+      nor.push(q.getX(i), q.getY(i), q.getZ(i));
+    }
+    g.dispose();
+  }
+  const shade: number[] = [];
+  const paint: number[] = [];
+  const n = new THREE.Vector3();
+  const c = new THREE.Vector3();
+  for (let i = 0; i < pos.length; i += 9) {
+    c.set((pos[i] + pos[i + 3] + pos[i + 6]) / 3, (pos[i + 1] + pos[i + 4] + pos[i + 7]) / 3, (pos[i + 2] + pos[i + 5] + pos[i + 8]) / 3);
+    const q = project(c);
+    const ok = !o.paint || (q !== null && o.paint(q.u, q.v)) ? 1 : 0;
+    for (let k = 0; k < 3; k++) {
+      n.set(nor[i + k * 3], nor[i + k * 3 + 1], nor[i + k * 3 + 2]).normalize();
+      shade.push(...sunShade(n, o.light ?? 1));
+      paint.push(ok);
+    }
+  }
+  const bg = new THREE.BufferGeometry();
+  bg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  bg.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+  bg.setAttribute('aShade', new THREE.Float32BufferAttribute(shade, 3));
+  bg.setAttribute('aPaint', new THREE.Float32BufferAttribute(paint, 1));
+  bg.computeBoundingSphere();
+  const m = new THREE.Mesh(bg, paints.solid({ color: o.color, source: o.source ?? 'plate', grain: o.grain ?? 'wood', fade: o.fade }));
+  m.name = name;
+  m.castShadow = o.castShadow ?? true;
+  m.receiveShadow = false;
+  parent.add(m);
+  return m;
 }
 
 /* ------------------------------------------------------------------ geometry painting */

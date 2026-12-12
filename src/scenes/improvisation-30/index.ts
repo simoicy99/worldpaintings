@@ -1,6 +1,7 @@
 import { makeAtelier, type AtelierSpec } from '../../atelier';
 import type { WorldFactory } from '../../world';
 import { buildBack, buildLeft, buildRight } from './around';
+import { buildFirmament } from './firmament';
 import { buildFront } from './front';
 import { bounded, terrain, walkHeight } from './plan';
 import { buildSkies } from './skies';
@@ -48,6 +49,7 @@ const spec: AtelierSpec = {
     buildRight(s);
     buildBack(s);
     buildSkies(s);
+    buildFirmament(s, { fov: spec.fov, pitch: spec.pitch });
     for (const id of ['blue', 'sun', 'red', 'wheel', 'white'] as const) a.mark(id, marks[id].parent, marks[id].at);
   },
 };

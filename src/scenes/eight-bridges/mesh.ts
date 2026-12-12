@@ -158,6 +158,54 @@ export class Mesher {
     }
   }
 
+  /**
+   * Blade folded along its spine (a V cross-section, like an iris sword or a cupped
+   * petal): the crease stands `fold` × half-width off the plane toward `normal`.
+   * Each half is its own facet with its own normal, so the fold reads as two flat
+   * tones (the second shaded by `shade`), crisp from either face. `mid` colours the
+   * crease (defaults to the edge colours).
+   */
+  folded(spine: V3[], side: V3[], half: number[], normal: V3[], colors: THREE.Color[], fold: number, shade: number, mid?: THREE.Color[]): void {
+    const n = spine.length;
+    const Lp: V3[] = [];
+    const Mp: V3[] = [];
+    const Rp: V3[] = [];
+    for (let i = 0; i < n; i++) {
+      const p = spine[i];
+      const s = side[i];
+      const h = half[i];
+      const nn = normal[i];
+      Lp.push([p[0] - s[0] * h, p[1] - s[1] * h, p[2] - s[2] * h]);
+      Mp.push([p[0] + nn[0] * h * fold, p[1] + nn[1] * h * fold, p[2] + nn[2] * h * fold]);
+      Rp.push([p[0] + s[0] * h, p[1] + s[1] * h, p[2] + s[2] * h]);
+    }
+    for (const [A, B, sg, k] of [
+      [Lp, Mp, -1, 1],
+      [Mp, Rp, 1, shade],
+    ] as Array<[V3[], V3[], number, number]>) {
+      const a: number[] = [];
+      const b: number[] = [];
+      for (let i = 0; i < n; i++) {
+        const s = side[i];
+        const nn = normal[i];
+        // facet normal: the plane normal tipped toward this half's edge by the fold
+        const fn: V3 = [nn[0] + s[0] * fold * sg, nn[1] + s[1] * fold * sg, nn[2] + s[2] * fold * sg];
+        const l = Math.hypot(fn[0], fn[1], fn[2]) || 1;
+        const f: V3 = [fn[0] / l, fn[1] / l, fn[2] / l];
+        const ce = colors[i].clone().multiplyScalar(k);
+        const cm = (mid ? mid[i] : colors[i]).clone().multiplyScalar(k);
+        const ca = A === Mp ? cm : ce;
+        const cb = B === Mp ? cm : ce;
+        a.push(this.vert(A[i], f, ca, [i, 0]));
+        b.push(this.vert(B[i], f, cb, [i, 1]));
+      }
+      for (let i = 0; i + 1 < n; i++) {
+        this.tri(a[i], b[i], a[i + 1]);
+        this.tri(b[i], b[i + 1], a[i + 1]);
+      }
+    }
+  }
+
   build(): THREE.BufferGeometry {
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(this.pos, 3));

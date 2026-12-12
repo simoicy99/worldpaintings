@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import type { AtelierContext } from '../../atelier';
-import { barkLike, facing, inPoly, segment, skyLike, type Dab, type RGB, type Source } from './paint';
+import { barkLike, facing, inPoly, segment, skyLike, vnoise, type Dab, type RGB, type Source } from './paint';
 import type { UV } from './traces';
 
 /** A point on built wood (limb, twig or bloom cluster), with its image position and depth. */
@@ -305,4 +305,82 @@ export function puff(
       c,
     });
   }
+}
+
+export interface FringeOptions {
+  /** which frame edges this crown is cut by */
+  edges: { top?: boolean; left?: boolean; right?: boolean };
+  /** sampled colours of the crown, and the brighter blossom laid in patches */
+  palette: THREE.Color[];
+  bloom: THREE.Color[];
+  /** twig bark */
+  twig: THREE.Color;
+  /** stroke half-size of the crown's loose bloom, metres */
+  size: number;
+  rnd: () => number;
+  /** phase of the lobing along each edge */
+  seed: number;
+}
+
+/**
+ * The crown where the canvas cuts it. The painted stipple stops on the frame's ruled edge, so from
+ * anywhere off the eye the crown read as a stipple-filled rectangle against the sky. Every cluster
+ * near a cutting edge grows on past it: a twig, then a short chain of loose blossom and young-leaf
+ * clumps on spurs, each a little smaller and wandering in depth, their reach lobed along the edge
+ * (long sprays, bays of sky, single twigs) so the crown ends on an open, broken silhouette like the
+ * painted tree's own top right. Everything lies outside the frame, so the painter's view is unchanged.
+ */
+export function fringe(a: AtelierContext, clusters: Wood[], o: FringeOptions): { dabs: Dab[]; twigs: Dab[] } {
+  const { rnd } = o;
+  const dabs: Dab[] = [];
+  const twigs: Dab[] = [];
+  if (!o.palette.length) return { dabs, twigs };
+  const UP = new THREE.Vector3(0, 1, 0);
+  const lobe = (x: number) => {
+    // two octaves of smooth noise: broad lobes and bays, with single sprays between
+    const n = 0.65 * vnoise(x * 7 + o.seed) + 0.35 * vnoise(x * 23 + o.seed * 3.1);
+    return Math.pow(n, 1.6) * 1.9;
+  };
+  for (const cl of clusters) {
+    const dirs: Array<{ dir: THREE.Vector3; w: number; along: number }> = [];
+    if (o.edges.top && cl.v < 0.075) dirs.push({ dir: UP.clone(), w: 1 - cl.v / 0.075, along: cl.u });
+    const side = (du: number) => a.pixel(cl.u + du, cl.v, cl.d).sub(a.pixel(cl.u, cl.v, cl.d)).normalize();
+    if (o.edges.left && cl.u < 0.07) dirs.push({ dir: side(-0.01), w: 1 - cl.u / 0.07, along: 3 + cl.v });
+    if (o.edges.right && cl.u > 0.93) dirs.push({ dir: side(0.01), w: (cl.u - 0.93) / 0.07, along: 7 + cl.v });
+    for (const { dir, w, along } of dirs) {
+      const reach = lobe(along) * (0.45 + 0.55 * w);
+      const steps = Math.min(4, Math.round(reach * 2.2 + rnd() * 0.8));
+      if (steps < 1) continue;
+      let from = cl.p.clone();
+      let r = 0.016;
+      const d = dir.clone();
+      for (let s = 0; s < steps; s++) {
+        // a spur leaning outward and upward, drifting toward or away from the painter
+        d.add(new THREE.Vector3((rnd() - 0.5) * 0.7, 0.18 + (rnd() - 0.3) * 0.35, (rnd() - 0.5) * 0.9)).normalize();
+        if (d.dot(dir) < 0.35) d.lerp(dir, 0.6).normalize();
+        const len = 0.32 + rnd() * 0.3;
+        const to = from.clone().addScaledVector(d, len);
+        const tone = o.twig.clone().multiplyScalar(0.8 + rnd() * 0.35);
+        twigs.push(segment(from, to, r, tone));
+        // a side shoot off most spurs
+        if (rnd() < 0.6) {
+          const sd = d.clone().add(new THREE.Vector3((rnd() - 0.5) * 1.4, 0.3, (rnd() - 0.5) * 1.4)).normalize();
+          const se = from.clone().lerp(to, 0.5).addScaledVector(sd, 0.18 + rnd() * 0.2);
+          twigs.push(segment(from.clone().lerp(to, 0.5), se, r * 0.55, tone));
+          puffAt(dabs, se, 0.12 + rnd() * 0.08, 5 + Math.floor(rnd() * 5), o, rnd);
+        }
+        // the clump: smaller and sparser toward the outer end, often blossom, sometimes leaf
+        const k = 1 - s / (steps + 1);
+        puffAt(dabs, to, 0.2 + 0.2 * k * rnd() + 0.08, Math.round(8 + 16 * k * (0.6 + rnd() * 0.6)), o, rnd);
+        from = to;
+        r = Math.max(0.005, r * 0.72);
+      }
+    }
+  }
+  return { dabs, twigs };
+}
+
+function puffAt(out: Dab[], at: THREE.Vector3, radius: number, n: number, o: FringeOptions, rnd: () => number): void {
+  const leafy = rnd() < 0.35;
+  puff(out, at, radius, n, leafy ? o.palette : o.bloom.concat(o.palette.slice(0, 3)), rnd, o.size * (0.8 + rnd() * 0.4), leafy ? o.bloom : o.palette);
 }

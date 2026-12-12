@@ -3,6 +3,7 @@ import { makeAtelier, type AtelierContext, type AtelierSpec } from '../../atelie
 import { BANK, bounded, dustSkin, hayCart, height, litter, PADDOCK, planeTree, rail, tufts, VERGE } from './grounds';
 import { buildHorse, type HorseOptions } from './horse';
 import { buildPerson } from './people';
+import { buildProcession } from './figures';
 import { ell, exposed, fitBehind, onGround, seeded, type V3 } from './sculpt';
 import * as T from './traces';
 import type { Ring } from './traces';
@@ -137,21 +138,14 @@ function build(a: AtelierContext): void {
     groups[p.name] = g;
     return g;
   };
-  for (const p of [...PROCESSION, ...LEAD, ...SCENERY]) relief(p);
+  for (const p of SCENERY) relief(p);
+  // the procession: sculpted horses and men wearing the canvas (figures.ts)
+  const procession = buildProcession(a, []);
+  Object.assign(groups, procession.groups);
 
   const ringOf: Record<string, Ring> = {};
   for (const p of [...PROCESSION, ...LEAD, ...SCENERY]) ringOf[p.name] = p.ring;
   const horseRings = [...PROCESSION, ...LEAD].map((p) => p.ring);
-
-  /* ----- hidden masses: the painted horses' bodies in depth ----- */
-  for (const [name, [u, v, dd, rx, ry, rz]] of Object.entries(MASSES)) {
-    const p = [...PROCESSION, ...LEAD].find((q) => q.name === name);
-    if (!p) continue;
-    const c = a.pixel(u, v, p.depth + dd);
-    const m = a.ellipsoid(`${name}:barrel`, arr(c), [rx, ry, rz], p.color, groups[name]);
-    m.rotation.y = Math.atan2(c.x, c.z);
-    fitBehind(a, m, c, [ringOf[name]], 0.3);
-  }
 
   /* ----- the horses that walk away from us carry on in depth, sculpted ----- */
   // dark horse at the right: rump, hind legs and rider painted; barrel, forehand and head modelled
@@ -251,6 +245,7 @@ function build(a: AtelierContext): void {
   a.mark('handler', groups['dark-rider'], a.pixel(0.932738, 0.548387, 8.5 - 0.1));
 
   buildMarket(a);
+  procession.canvas.finish();
 }
 
 /* ------------------------------------------------------------------ the market off the canvas */

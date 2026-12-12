@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import type { AtelierContext } from '../../atelier';
 import { atDepth, onPlane, toSource } from './camera';
 import { MASK_ID, mesh, type Paint } from './paint';
-import { alignY, box, lathe, sheet, tube } from './shapes';
+import { alignY, box, lathe, sheet, slab, tube } from './shapes';
 import { skullGeometry, SKULL_LOCAL, teethTips } from './skull';
 import { CORD, SMOKE } from './traces';
 
@@ -67,41 +67,66 @@ function buildGlass(paint: Paint, parent: THREE.Group): { group: THREE.Group; bo
   const g = new THREE.Group();
   g.name = 'vanitas:roemer';
   parent.add(g);
-  // a roemer of 0.69 m mouth: bowl, hollow prunted stem, spun conical foot; wall 14 mm
-  const t = 0.014;
+  // a roemer of 0.69 m mouth (local +y runs from the mouth to the foot): an ovoid bowl, a hollow
+  // cylindrical stem open to it, a spun conical foot. One thin wall of 12 mm, inside and out, closed
+  // only by its rounded edges, so the bowl and the stem are truly hollow
+  const t = 0.012;
   const outer: [number, number][] = [
-    [0.345, 0.0], [0.356, 0.06], [0.368, 0.16], [0.37, 0.27], [0.355, 0.38], [0.315, 0.47], [0.255, 0.55],
-    [0.21, 0.6], [0.2, 0.66], [0.2, 0.92], [0.215, 0.97], [0.26, 1.03], [0.31, 1.1], [0.345, 1.17],
+    [0.341, 0.0], [0.35, 0.05], [0.362, 0.14], [0.368, 0.24], [0.362, 0.33], [0.342, 0.41], [0.305, 0.48],
+    [0.26, 0.54], [0.222, 0.585], [0.204, 0.62], [0.2, 0.66], [0.2, 0.92], [0.212, 0.96], [0.25, 1.02],
+    [0.3, 1.09], [0.345, 1.16],
   ];
+  const inner = outer
+    .slice()
+    .reverse()
+    .map(([r, y]) => [Math.max(0.02, r - t), y] as [number, number]);
+  // the rounded foot edge and the fire-polished mouth: half-rounds joining the two faces of the wall
+  const roundEdge = (r: number, y: number, dir: number): [number, number][] =>
+    [0.25, 0.5, 0.75].map((k) => [r - t / 2 + (t / 2) * Math.cos(Math.PI * k), y + dir * (t / 2) * Math.sin(Math.PI * k)] as [number, number]);
   const profile: [number, number][] = [
     ...outer,
-    [0.35, 1.185],
-    ...outer
-      .slice()
-      .reverse()
-      .map(([r, y]) => [Math.max(0.02, r - t), y] as [number, number]),
-    [0.338, -0.004],
+    ...roundEdge(0.345, 1.16, 1),
+    ...inner,
+    ...roundEdge(0.341, 0.0, -1).reverse(),
   ];
-  const mat = paint.glass('#4a4528');
-  const body = mesh('vanitas:roemer:body', lathe(profile, 64), mat, g, true);
-  // the rounded lip of the mouth
-  const lip = mesh('vanitas:roemer:lip', new THREE.TorusGeometry(0.343, 0.009, 8, 72), mat, g, false);
+  const clear = paint.glass('#4f4a2a', 0.07, 0.7);
+  const thick = paint.glass('#3e4322', 0.32, 0.55);
+  const body = mesh('vanitas:roemer:body', lathe(profile, 96), clear, g, true);
+  body.renderOrder = 2;
+  // the mouth's rim: a slightly thickened, fire-polished bead
+  const lip = mesh('vanitas:roemer:lip', new THREE.TorusGeometry(0.341 - t / 2, 0.0085, 10, 96), clear, g, false);
   lip.rotation.x = Math.PI / 2;
-  // raspberry prunts: three staggered rows round the stem
-  const pruntGeo = new THREE.SphereGeometry(0.05, 12, 8);
+  lip.renderOrder = 2;
+  // the plain trailed ring where the bowl meets the stem
+  const collar = mesh('vanitas:roemer:collar', new THREE.TorusGeometry(0.206, 0.013, 10, 64), thick, g, false);
+  collar.position.y = 0.635;
+  collar.rotation.x = Math.PI / 2;
+  // raspberry prunts: lenses of glass pressed onto the stem in three staggered rows, each drawn to
+  // a small point, laid on the wall (not floating spheres)
+  const pruntGeo = new THREE.SphereGeometry(0.045, 16, 10);
+  const tipGeo = new THREE.ConeGeometry(0.011, 0.022, 10);
   for (let row = 0; row < 3; row++)
     for (let k = 0; k < 7; k++) {
       const ang = (k / 7) * Math.PI * 2 + (row % 2) * (Math.PI / 7);
-      const y = 0.7 + row * 0.085;
-      const p = mesh(`vanitas:roemer:prunt-${row}-${k}`, pruntGeo, mat, g, false);
-      p.position.set(Math.cos(ang) * 0.205, y, Math.sin(ang) * 0.205);
-      p.scale.set(0.9, 0.8, 0.9);
+      const y = 0.705 + row * 0.08;
+      const holder = new THREE.Group();
+      holder.position.set(0, y, 0);
+      holder.rotation.y = -ang;
+      g.add(holder);
+      const p = mesh(`vanitas:roemer:prunt-${row}-${k}`, pruntGeo, thick, holder, false);
+      // flattened against the stem: 0.45 of its radius stands proud of the wall
+      p.position.set(0.2 + 0.004, 0, 0);
+      p.scale.set(0.45, 0.82, 0.82);
+      const tip = mesh(`vanitas:roemer:prunt-tip-${row}-${k}`, tipGeo, thick, holder, false);
+      tip.position.set(0.2 + 0.024, -0.004, 0);
+      tip.rotation.z = -Math.PI / 2 - 0.35;
     }
-  // trailed threads on the foot
-  for (let i = 0; i < 4; i++) {
-    const y = 1.0 + i * 0.045;
-    const r = 0.24 + i * 0.03;
-    const ring = mesh(`vanitas:roemer:thread-${i}`, new THREE.TorusGeometry(r, 0.012, 6, 48), mat, g, false);
+  // the foot: a glass thread coiled round a cone, each turn touching the next
+  for (let i = 0; i < 9; i++) {
+    const k = i / 8;
+    const y = 0.975 + k * 0.175;
+    const r = 0.222 + k * 0.118;
+    const ring = mesh(`vanitas:roemer:thread-${i}`, new THREE.TorusGeometry(r, 0.0105, 8, 72), thick, g, false);
     ring.position.y = y;
     ring.rotation.x = Math.PI / 2;
   }
@@ -252,34 +277,39 @@ function buildPapers(paint: Paint, parent: THREE.Group): THREE.Group {
   const FR = v3(0.66, 0.128, -4.0);
   const BR = v3(0.3, 0.24, -5.3);
   const BL = v3(-1.24, 0.3, -5.05);
-  // the book's top (0.11) carries the sheet; past its left end the sheet sags toward the boards
-  const bookTop = (p: THREE.Vector3) => {
-    const c = Math.cos(BOOK.angle * DEG);
-    const s = Math.sin(BOOK.angle * DEG);
+  // how far a point lies outside the book's top (0 on it), in metres
+  const c = Math.cos(BOOK.angle * DEG);
+  const sn = Math.sin(BOOK.angle * DEG);
+  const offBook = (p: THREE.Vector3): number => {
     const dx = p.x - BOOK.corner.x;
     const dz = p.z - BOOK.corner.z;
-    const along = dx * c + dz * s;
-    const back = dx * s - dz * c;
-    return along > -0.02 && along < BOOK.length + 0.02 && back > -0.02 && back < BOOK.depth + 0.02;
+    const along = dx * c + dz * sn;
+    const back = dx * sn - dz * c;
+    return Math.hypot(Math.max(0, -along, along - BOOK.length), Math.max(0, -back, back - BOOK.depth));
   };
-  const surf = (lift: number, grow: number, curl: number) => (s: number, t: number) => {
+  const ease = (v: number) => {
+    const k = Math.max(0, Math.min(1, v));
+    return k * k * (3 - 2 * k);
+  };
+  // the supporting height under the pamphlet: the book's top, then a continuous droop past its end
+  // toward the boards (one smooth surface, no step at the book's edge)
+  const surf = (top: number, grow: number, curl: number) => (s: number, t: number) => {
     const ss = -grow + s * (1 + 2 * grow);
     const tt = -grow * 0.5 + t * (1 + grow);
-    const f = FL.clone().lerp(FR, ss);
-    const b = BL.clone().lerp(BR, ss);
-    const p = f.lerp(b, tt);
-    const on = bookTop(p);
-    let y = on ? Math.max(p.y, 0.112 + lift) : Math.max(0.006 + lift, p.y - 0.06 * (1 - tt));
-    // the left leaves curl up, the cover's front edge turns down
+    const p = FL.clone().lerp(FR, ss).lerp(BL.clone().lerp(BR, ss), tt);
+    const on = Math.max(p.y - 0.01, BOOK.height + 0.002);
+    const off = Math.max(0.004, p.y - 0.06 * (1 - tt) - 0.01);
+    let y = on + (off - on) * ease(offBook(p) / 0.18);
+    // the leaves at the left end curl up off the boards
     const edge = Math.max(0, 0.08 - ss) / 0.08;
     y += curl * edge * edge * 0.05;
-    p.y = y + lift;
+    p.y = y + top;
     return p;
   };
-  mesh('vanitas:papers:cover', sheet(surf(0.018, 0, 0.0), 40, 16), cover, g);
-  for (let i = 0; i < 4; i++) {
-    mesh(`vanitas:papers:leaf-${i}`, sheet(surf(0.012 - i * 0.004, 0.012 + i * 0.008, 0.5 + i * 0.25), 40, 12), leaf, g);
-  }
+  // the stitched block of leaves (2 cm thick), standing a little out beyond the limp cover
+  mesh('vanitas:papers:leaves', slab(surf(0.026, 0.012, 0.6), 48, 18, 0.022), leaf, g);
+  // the blue-grey limp card cover lying on them
+  mesh('vanitas:papers:cover', slab(surf(0.031, 0, 0.6), 48, 18, 0.005), cover, g);
   return g;
 }
 

@@ -1,0 +1,82 @@
+{
+ "format": 1,
+ "units": "figure heights: soles y=0, crown y=1; +z toward the face",
+ "parts": {
+  "skin": 0,
+  "coat": 1,
+  "legs": 2,
+  "hair": 3,
+  "eye": 4,
+  "linen": 6,
+  "boot": 8,
+  "moustache": 12
+ },
+ "neck": 0.8437,
+ "pieces": {
+  "man:body": [
+   0,
+   74202
+  ],
+  "man:head": [
+   74202,
+   28914
+  ],
+  "man-back:body": [
+   103116,
+   74202
+  ],
+  "woman:body": [
+   177318,
+   36624
+  ],
+  "woman:head": [
+   213942,
+   31788
+  ],
+  "man-back:head": [
+   74202,
+   28914
+  ]
+ },
+ "sections": {
+  "position": {
+   "offset": 0,
+   "length": 253170,
+   "type": "int16"
+  },
+  "normal": {
+   "offset": 253172,
+   "length": 126585,
+   "type": "int8"
+  },
+  "color": {
+   "offset": 379760,
+   "length": 126585,
+   "type": "uint8"
+  },
+  "part": {
+   "offset": 506348,
+   "length": 42195,
+   "type": "uint8"
+  },
+  "index": {
+   "offset": 548544,
+   "length": 982920,
+   "type": "uint32"
+  }
+ },
+ "positionRange": [
+  [
+   -0.145377,
+   0.005949,
+   -0.17677
+  ],
+  [
+   0.145377,
+   1.009477,
+   0.125074
+  ]
+ ],
+ "skinBase": "#c08a6e",
+ "source": "CC0 MakeHuman base mesh, see references/circus-sideshow/seller-source.md"
+}

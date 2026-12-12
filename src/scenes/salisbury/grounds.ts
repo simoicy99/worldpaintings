@@ -1,4 +1,6 @@
 import * as THREE from 'three';
+import { NOISE_GLSL } from '../../atelier/shaders';
+import { SAL_TRUST_GLSL } from './lawn';
 import * as T from './trace';
 import { BRIDGE_HALF, BRIDGE_X0, BRIDGE_X1, BRIDGE_Z, DECK_Y, EYE, FOV, PITCH, RAMP, STREAM, WATER } from './terrain';
 import type { Tools, V3 } from './tools';
@@ -212,26 +214,47 @@ export function buildWater(t: Tools): THREE.Mesh {
         gl_Position = projectionMatrix * viewMatrix * w;
       }`,
     fragmentShader: /* glsl */ `
+      ${NOISE_GLSL}
       uniform sampler2D uOrig;
       uniform vec3 uEye;
       uniform vec2 uTan;
       uniform vec2 uPitch;
       varying vec3 vW;
       varying vec2 vFlow;
-      float tri(float x) { return abs(fract(x) * 2.0 - 1.0); }
+      ${SAL_TRUST_GLSL}
       void main() {
         vec3 d = vW - uEye;
         float cz = d.y * uPitch.y - d.z * uPitch.x;
         float cy = d.y * uPitch.x + d.z * uPitch.y;
         vec2 uv = vec2(0.5 + d.x / (max(cz, 1e-3) * uTan.x) * 0.5, 0.5 - cy / (max(cz, 1e-3) * uTan.y) * 0.5);
-        // painted water lies between the two elms; beyond them the stream strip of the painting continues
+        // painted water lies between the two elms; it is used only where this view of it agrees with the easel's
+        float trust = salTrust(uv, vec2(textureSize(uOrig, 0)), uTan.y, vW);
         float inside = step(0.0, cz) * smoothstep(0.385, 0.41, uv.x) * (1.0 - smoothstep(0.805, 0.835, uv.x))
-          * smoothstep(0.84, 0.86, uv.y) * (1.0 - smoothstep(0.915, 0.93, uv.y));
-        float ripple = 0.004 * sin(vFlow.x * 2.3 + vFlow.y * 5.0);
-        vec2 e = vec2(0.61 + 0.16 * tri(vFlow.x / 11.0 + 0.13 * vFlow.y), 0.878 + 0.02 * tri(vFlow.y * 0.5 + 0.25) + ripple);
-        vec3 ext = texture2D(uOrig, vec2(e.x, 1.0 - e.y)).rgb;
+          * smoothstep(0.84, 0.86, uv.y) * (1.0 - smoothstep(0.915, 0.93, uv.y)) * trust;
+        // Constable's stream in world space: peaty olive water, the banks' dark reflected along the edges,
+        // grey-blue sky light broken into short dabs laid along the flow, more of it at a grazing look
+        vec2 fw = fwidth(vW.xz);
+        float fp = max(fw.x, fw.y);
+        float a1 = 1.0 - smoothstep(0.08, 0.3, fp);
+        float a2 = 1.0 - smoothstep(0.02, 0.07, fp);
+        vec2 q = vec2(vFlow.x, vFlow.y * 2.6);
+        vec3 deep = vec3(0.034, 0.028, 0.016);
+        vec3 olive = vec3(0.07, 0.065, 0.036);
+        vec3 sky = vec3(0.36, 0.39, 0.37);
+        vec3 glint = vec3(0.6, 0.62, 0.56);
+        vec3 col = mix(olive, deep, smoothstep(0.35, 0.95, abs(vFlow.y)) * 0.8);
+        float view = 1.0 - abs(normalize(cameraPosition - vW).y);
+        float broad = atFbm(vec3(q * vec2(0.18, 0.5), 2.2));
+        float lightK = smoothstep(0.36, 0.62, broad) * (0.6 + 0.4 * view) * (1.0 - smoothstep(0.55, 0.95, abs(vFlow.y)));
+        float dab = atNoise(vec3(q.x * 1.6, q.y * 3.4, 5.1)) - 0.5;
+        float fine = atNoise(vec3(q.x * 5.0, q.y * 9.0, 1.7)) - 0.5;
+        col = mix(col, sky, clamp(lightK * (0.8 + 1.6 * dab * a1), 0.0, 1.0));
+        col = mix(col, deep, smoothstep(0.6, 0.8, atNoise(vec3(q.x * 0.3, q.y * 1.1, 9.3))) * 0.45 * a1);
+        col *= 1.0 + 0.35 * fine * a2;
+        float gl = smoothstep(0.32, 0.46, dab + 0.5 * fine) * lightK * a1;
+        col = mix(col, glint, gl * 0.55);
         vec3 paint = texture2D(uOrig, vec2(uv.x, 1.0 - uv.y)).rgb;
-        gl_FragColor = vec4(mix(ext, paint, inside), 1.0);
+        gl_FragColor = vec4(mix(col, paint, inside), 1.0);
         #include <colorspace_fragment>
       }`,
     fog: false,

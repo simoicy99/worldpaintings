@@ -8,6 +8,7 @@ You can also **Create a world** from a painting you name or a picture of your ow
 - Create a world: <https://simoicy99.github.io/worldpaintings/?create=1>
 - Review index with comparisons, walk films and phone checks: <https://simoicy99.github.io/worldpaintings/review/>
 - Walking around the figures, old and revised views of three worlds: <https://simoicy99.github.io/worldpaintings/review/figure-reconstruction/>
+- Walking up close, saved viewpoints and walk films: <https://simoicy99.github.io/worldpaintings/review/walkaround/>
 
 ## The 45 worlds
 

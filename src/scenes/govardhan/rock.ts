@@ -423,10 +423,7 @@ export class Mass {
     if (!g) return null;
     g.computeVertexNormals();
     g.computeBoundingSphere();
-    const m = this.a.material('#ffffff');
-    m.vertexColors = true;
-    m.roughness = 0.95;
-    m.map = striation();
+    const m = rockMaterial();
     const mesh = new THREE.Mesh(g, m);
     mesh.name = this.name;
     mesh.castShadow = cast;
@@ -434,6 +431,28 @@ export class Mass {
     parent.add(mesh);
     return mesh;
   }
+}
+
+/**
+ * The lobes' material: vertex pigment over the striation map, carrying a share of its own
+ * colour as body light, as opaque pigment does in the folio (no lobe sinks into shadow, and
+ * the masses read in the same key as the painted vault). Own program key: the atelier kit
+ * program is shared by every world and must not be patched.
+ */
+let ROCK_MAT: THREE.MeshStandardMaterial | null = null;
+export function rockMaterial(): THREE.MeshStandardMaterial {
+  if (ROCK_MAT) return ROCK_MAT;
+  const m = new THREE.MeshStandardMaterial({ color: '#ffffff', vertexColors: true, roughness: 0.95, metalness: 0 });
+  m.map = striation();
+  m.onBeforeCompile = (shader) => {
+    shader.fragmentShader = shader.fragmentShader.replace(
+      '#include <emissivemap_fragment>',
+      '#include <emissivemap_fragment>\ntotalEmissiveRadiance += diffuseColor.rgb * 0.2;',
+    );
+  };
+  m.customProgramCacheKey = () => 'govardhan-rock';
+  ROCK_MAT = m;
+  return m;
 }
 
 /** Picks from a palette with a deterministic stream. */

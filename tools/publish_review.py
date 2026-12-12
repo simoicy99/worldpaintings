@@ -8,11 +8,16 @@ writes <out>/<id>/... and finally <out>/index.html. Standard library only.
     python3 tools/publish_review.py --out dist/review paris giverny
     python3 tools/publish_review.py --out dist/review --all --expect 25
     python3 tools/publish_review.py --out dist/review --all --expect 45 --figure-review
+    python3 tools/publish_review.py --out dist/review --all --expect 45 --figure-review --walkaround-review
 
 --figure-review is opt-in. It also exports the checked-in figure review
 (evidence/figure-reconstruction/) to <out>/figure-reconstruction/ and links it
 once from the index. Every declared file must exist and be non-empty, or
 nothing is written.
+
+--walkaround-review is opt-in. It reads evidence/walkaround/review.json, checks
+that it names exactly the worlds being exported, copies its declared media and
+generates <out>/walkaround/index.html, linked once from the index.
 
 Nothing is ever deleted. Source evidence is never written. No network, no git.
 """
@@ -341,6 +346,239 @@ def plan_figure_review(evidence: Path, errors: list) -> list:
     return copies
 
 
+WALK_DIR = "walkaround"
+WALK_FILES = ("seller-before.jpg", "seller-after.jpg", "counter-walk.mp4", "stage-walk.mp4", "phone.jpg")
+WALK_STATUS = {"repaired": "Repaired", "reviewed": "Reviewed"}
+SKY_RE = re.compile(r"sky-[0-9]+\.jpg")
+
+
+def load_strict_json(path: Path):
+    """JSON with no repeated object keys and no NaN or Infinity."""
+    def pairs(items):
+        d = dict(items)
+        if len(d) != len(items):
+            raise ValueError("duplicate object key")
+        return d
+
+    def constant(name):
+        raise ValueError(f"{name} is not JSON")
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f, object_pairs_hook=pairs, parse_constant=constant)
+    except (OSError, ValueError, RecursionError) as e:
+        raise Fail(f"{path}: cannot read JSON ({e})")
+
+
+def _text(x) -> str:
+    return x.strip() if isinstance(x, str) else ""
+
+
+def walk_review_data(data, ids: list, errors: list):
+    """Check review.json against the schema and the exported worlds.
+
+    Extra keys are allowed and ignored. Returns (rows by id, sky sheets, media names)."""
+    rows, sheets, media = {}, [], []
+    if not isinstance(data, dict):
+        errors.append("walkaround review.json: top level must be an object")
+        return rows, sheets, media
+    if type(data.get("version")) is not int or data["version"] != 1:
+        errors.append(f"walkaround review.json: version must be 1, got {data.get('version')!r}")
+    if not _text(data.get("method")):
+        errors.append("walkaround review.json: method must be a non-empty string")
+
+    worlds = data.get("worlds")
+    if not isinstance(worlds, list):
+        errors.append("walkaround review.json: worlds must be a list")
+        worlds = []
+    for n, w in enumerate(worlds):
+        wid = w.get("id") if isinstance(w, dict) else None
+        if not isinstance(wid, str) or not ID_RE.fullmatch(wid):
+            errors.append(f"walkaround review.json: worlds[{n}] has no valid id")
+            continue
+        if wid in rows:
+            errors.append(f"walkaround review.json: duplicate world {wid}")
+            continue
+        rows[wid] = w
+        if not isinstance(w.get("status"), str) or w["status"] not in WALK_STATUS:
+            errors.append(f"walkaround review.json: {wid} status must be 'repaired' or 'reviewed'")
+        if not _text(w.get("observation")):
+            errors.append(f"walkaround review.json: {wid} observation must be a non-empty string")
+        if "comparison" in w:
+            if w["comparison"] != f"{wid}.jpg":
+                errors.append(f"walkaround review.json: {wid} comparison must be '{wid}.jpg', got {w['comparison']!r}")
+            else:
+                media.append(w["comparison"])
+    unknown = sorted(set(rows) - set(ids))
+    missing = sorted(set(ids) - set(rows))
+    if unknown:
+        errors.append(f"walkaround review.json: ids not in this export: {', '.join(unknown)}")
+    if missing:
+        errors.append(f"walkaround review.json: exported worlds it does not cover: {', '.join(missing)}")
+
+    skies = data.get("skySheets")
+    if not isinstance(skies, list):
+        errors.append("walkaround review.json: skySheets must be a list")
+        skies = []
+    for n, sheet in enumerate(skies):
+        name = sheet.get("file") if isinstance(sheet, dict) else None
+        if not isinstance(name, str) or not SKY_RE.fullmatch(name) or not _text(sheet.get("label")):
+            errors.append(f"walkaround review.json: skySheets[{n}] needs file 'sky-<number>.jpg' and a label")
+        elif name in media:
+            errors.append(f"walkaround review.json: duplicate sky sheet {name}")
+        else:
+            media.append(name)
+            sheets.append(sheet)
+    return rows, sheets, media
+
+
+def plan_walk_review(evidence: Path, ids: list, errors: list, views: Path = REPO / "src" / "views-walkaround.json"):
+    """Validate the walkaround evidence; problems go to errors. Writes nothing."""
+    root = evidence / WALK_DIR
+    before = len(errors)
+    try:
+        review = safe_file(root, "review.json", "walkaround review.json")
+        rows, sheets, media = walk_review_data(load_strict_json(review), ids, errors)
+        named = load_strict_json(views)
+    except Fail as ex:
+        errors.append(str(ex))
+        return None
+    for wid in ids:
+        if "walkaround" not in named.get(wid, {}):
+            errors.append(f"walkaround review: {wid} has no 'walkaround' view in {views.name}")
+    for name in ("ticket-window", "seller-profile"):
+        if name not in named.get("circus-sideshow", {}):
+            errors.append(f"walkaround review: circus-sideshow has no '{name}' view in {views.name}")
+    copies = [(review, "review.json")]
+    for name in (*WALK_FILES, *media):
+        try:
+            src = safe_file(root, name, f"walkaround {name}")
+            check_media(src, f"walkaround {name}")
+            copies.append((src, name))
+        except Fail as ex:
+            errors.append(str(ex))
+        except OSError as ex:  # e.g. a JPEG too short to seek in
+            errors.append(f"walkaround {name}: unreadable ({ex})")
+    if len(errors) > before:
+        return None
+    return {"copies": copies, "rows": rows, "sheets": sheets,
+            "method": load_strict_json(review)["method"].strip()}
+
+
+WALK_CSS = """
+@font-face{font-family:'Baskervville';font-style:normal;font-weight:400;font-display:swap;src:url('../../fonts/baskervville-latin-400.woff2') format('woff2')}
+@font-face{font-family:'Baskervville';font-style:italic;font-weight:400;font-display:swap;src:url('../../fonts/baskervville-italic-latin-400.woff2') format('woff2')}
+@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400;font-display:swap;src:url('../../fonts/instrument-sans-latin-400.woff2') format('woff2')}
+@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:600;font-display:swap;src:url('../../fonts/instrument-sans-latin-600.woff2') format('woff2')}
+:root{--paper:#f3ede1;--paper-2:#e9e1d0;--ink:#23221f;--ink-soft:#46433c;--ink-mute:#6b665b;--rule:#cdc3ae;--oxblood:#6c1d26;--oxblood-deep:#4f141b;
+--serif:'Baskervville','Baskerville','Libre Baskerville','Baskerville Old Face','Georgia','Times New Roman',serif;
+--sans:'Instrument Sans',system-ui,-apple-system,'Segoe UI','Helvetica Neue','Arial',sans-serif;--margin:clamp(1rem,3.2vw,3rem);color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--paper)}
+body{margin:0;color:var(--ink);font-family:var(--serif);font-size:1.0625rem;line-height:1.55;overflow-wrap:break-word}
+header,main,footer{max-width:72rem;margin:0 auto;padding-left:var(--margin);padding-right:var(--margin)}
+header{padding-top:clamp(1.5rem,4vw,3rem);padding-bottom:1.25rem;border-bottom:1px solid var(--rule)}
+section{padding-top:2rem}
+h1,h2,h3{font-weight:400;line-height:1.15;margin:0}
+h1{font-size:clamp(2rem,5vw,3.25rem);letter-spacing:-.01em}
+h2{font-size:clamp(1.5rem,3.4vw,2.1rem);margin-bottom:.75rem}
+h3{font-size:1.25rem}
+p{margin:.55rem 0;max-width:46rem}
+.mute{color:var(--ink-mute);font-size:.95rem}
+a{color:var(--oxblood);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{color:var(--oxblood-deep)}
+a:focus-visible,video:focus-visible{outline:3px solid var(--oxblood);outline-offset:3px}
+.play,.actions a{font-family:var(--sans);font-size:.9rem}
+.play{display:inline-block;min-height:2.75rem;padding:.7rem 1.2rem;margin:.5rem 0;background:var(--oxblood);color:var(--paper);font-weight:600;text-decoration:none}
+.play:hover{background:var(--oxblood-deep);color:var(--paper)}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1rem}
+figure{margin:0}
+figcaption{font-family:var(--sans);font-size:.85rem;color:var(--ink-soft);padding-top:.35rem}
+img,video{display:block;width:100%;height:auto}
+video{background:var(--paper-2);aspect-ratio:3/2}
+.phone{max-width:20rem}
+.works{list-style:none;margin:0;padding:0}
+.works li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:.25rem 2rem;padding:1.1rem 0;border-top:1px solid var(--rule)}
+.works p{margin:.2rem 0}
+.status{font-family:var(--sans);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
+.actions{display:flex;flex-wrap:wrap;gap:0 1.25rem}
+.actions a{display:inline-block;padding:.5rem 0}
+footer{padding-top:2rem;padding-bottom:2rem}
+@media(max-width:46rem){.works li{grid-template-columns:minmax(0,1fr)}}
+"""
+
+
+def render_walk_review(plans: list[dict], walk: dict) -> str:
+    """The page at <out>/walkaround/index.html; <out> sits one level below the site root."""
+    def world(wid, view):
+        return f"../../?world={e(wid)}&amp;view={view}"
+
+    def shot(name, alt, caption, cls=""):
+        attr = f' class="{cls}"' if cls else ""
+        return (f'<figure{attr}><a href="{name}"><img src="{name}" alt="{e(alt)}" loading="lazy" decoding="async"></a>'
+                f"<figcaption>{e(caption)}</figcaption></figure>")
+
+    def film(name, caption):
+        return (f'<figure><video controls playsinline preload="metadata" src="{name}" aria-label="{e(caption)}"></video>'
+                f'<figcaption>{e(caption)}. <a href="{name}">Open the film</a></figcaption></figure>')
+
+    rows = []
+    for p in plans:
+        i, r = p["id"], p["ref"]
+        row = walk["rows"][i]
+        date = f", {e(r['date'])}" if r["date"] else ""
+        close = (f'<a href="{e(row["comparison"])}">Old and new, close up</a>') if "comparison" in row else ""
+        rows.append(f"""<li id="{e(i)}">
+<div><h3><cite>{e(r['title'])}</cite></h3><p class="mute">{e(r['artist'])}{date}</p></div>
+<div><p class="status">{WALK_STATUS[row['status']]}</p><p>{e(row['observation'].strip())}</p>
+<p class="actions"><a href="{world(i, 'walkaround')}">Open this viewpoint</a><a href="../{e(i)}/compare-front.jpg">Museum original beside render</a>{close}</p></div>
+</li>""")
+    skies = "".join(f'<li><a href="{e(s["file"])}">{e(s["label"].strip())}</a></li>' for s in walk["sheets"])
+    skies = f'<h2>Horizon and overhead</h2>\n<ul>{skies}</ul>\n' if skies else ""
+    return f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f3ede1">
+<title>Walking up close | Painting Worlds</title>
+<style>{WALK_CSS}</style></head><body>
+<header><h1>Walking up close</h1>
+<p>{e(walk['method'])}</p>
+<p><a class="play" href="{world('circus-sideshow', 'seller-profile')}">Walk to Seurat’s ticket seller</a></p>
+<p><a href="../index.html">Review index</a> · <a href="#works">All {len(plans)} works</a></p></header>
+<main>
+<section>{skies}<h2>At the ticket window</h2>
+<div class="pair">
+{shot('seller-before.jpg', 'The ticket window before the repair', 'Before')}
+{shot('seller-after.jpg', 'The ticket window after the repair', 'After')}
+</div>
+<p><a href="{world('circus-sideshow', 'ticket-window')}">Open at the ticket window</a></p></section>
+<section><h2>Two walks</h2>
+<div class="pair">
+{film('counter-walk.mp4', 'Walk at the counter')}
+{film('stage-walk.mp4', 'Walk at the stage')}
+</div></section>
+<section><h2>Phone check</h2>
+{shot('phone.jpg', 'Emulated phone view', 'Emulated phone, not a real device', 'phone')}</section>
+<section id="works"><h2>The works</h2>
+<ul class="works">
+{chr(10).join(rows)}
+</ul></section>
+</main>
+<footer><p class="mute"><a href="review.json">Review data</a></p></footer>
+</body></html>
+"""
+
+
+def missing_links(page: str, base: Path) -> list:
+    """Local href/src targets of a generated page that are not files (playable links excluded)."""
+    bad = []
+    for ref in re.findall(r'(?:href|src)="([^"]+)"', page):
+        if ref.startswith(("https://", "#", "../?world=", "../../?world=")):
+            continue
+        if not (base / ref.split("#", 1)[0]).is_file():
+            bad.append(ref)
+    return bad
+
+
 def discover(evidence: Path) -> list[str]:
     ids = []
     for d in sorted(evidence.iterdir()):
@@ -424,7 +662,7 @@ footer{padding-bottom:2rem;color:var(--mute);font-size:.9rem}
 """
 
 
-def render_index(plans: list[dict], report: str | None, figure: bool = False) -> str:
+def render_index(plans: list[dict], report: str | None, figure: bool = False, walkaround: bool = False) -> str:
     rows = []
     for p in plans:
         i, r = p["id"], p["ref"]
@@ -450,6 +688,8 @@ def render_index(plans: list[dict], report: str | None, figure: bool = False) ->
     rep = f' <a href="{e(report)}">Jump report</a>.' if report else ""
     fig = (f' <a href="{FIGURE_DIR}/index.html">Walking around the figures</a>, old and revised views '
            'of three worlds, with a survey of the gallery.') if figure else ""
+    walk = (f' <a href="{WALK_DIR}/index.html">Walking up close</a>: saved viewpoints, walk films '
+            'and comparisons.') if walkaround else ""
     revs = ", ".join(sorted({p["revision"][:8] for p in plans}))
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
@@ -457,7 +697,7 @@ def render_index(plans: list[dict], report: str | None, figure: bool = False) ->
 <title>Painting worlds: review index</title>
 <style>{CSS}</style></head><body>
 <header><h1>Painting worlds: review index</h1>
-<p>Each row opens the playable world, shows the painting beside its render, plays the two recorded walks and a phone film.{rep}{fig}</p>
+<p>Each row opens the playable world, shows the painting beside its render, plays the two recorded walks and a phone film.{rep}{fig}{walk}</p>
 <p class="mute">Phone films are Chrome device emulation on a desktop (touch input, phone screen size), not a real phone. Reference images are the museums’ own public images, linked from each row.</p></header>
 <main><table><caption>{len(plans)} works, in review order</caption>
 <thead><tr><th scope="col">Work</th><th scope="col">Walk in</th><th scope="col">Original and render</th><th scope="col">Two walks</th><th scope="col">Phone film</th><th scope="col">Reference</th></tr></thead>
@@ -482,6 +722,8 @@ def main(argv=None) -> int:
     ap.add_argument("--jump-report", help="one verified report (.jpg/.png/.webp/.json) to copy and link")
     ap.add_argument("--figure-review", action="store_true",
                     help="also export evidence/figure-reconstruction/ and link it from the index (fails if any file is missing or empty)")
+    ap.add_argument("--walkaround-review", action="store_true",
+                    help="also build <out>/walkaround/ from evidence/walkaround/ and link it from the index")
     a = ap.parse_args(argv)
 
     evidence, refs = Path(a.evidence).resolve(), Path(a.references).resolve()
@@ -518,6 +760,11 @@ def main(argv=None) -> int:
         if FIGURE_DIR in ids:
             errors.append(f"world id {FIGURE_DIR!r} collides with the figure review folder")
         figure = plan_figure_review(evidence, errors)
+    walk = None
+    if a.walkaround_review:
+        if WALK_DIR in ids:
+            errors.append(f"world id {WALK_DIR!r} collides with the walkaround review folder")
+        walk = plan_walk_review(evidence, ids, errors)
     report = None
     if a.jump_report:
         rp = Path(a.jump_report).resolve()
@@ -545,16 +792,27 @@ def main(argv=None) -> int:
     for src, name in figure:
         counts[atomic_write(out / FIGURE_DIR / name, src=src)] += 1
 
-    page = render_index(plans, report_href, bool(figure))
-    # every link in the index must resolve to a copied file (or the playable world)
-    for href in re.findall(r'href="([^"]+)"', page):
-        if href.startswith(("https://", "../?world=")):
-            continue
-        if not (out / href.split("#", 1)[0]).is_file():
-            print(f"index link has no file: {href}", file=sys.stderr)
+    page = render_index(plans, report_href, bool(figure), bool(walk))
+    if walk:
+        folder = out / WALK_DIR
+        for src, name in walk["copies"]:
+            counts[atomic_write(folder / name, src=src)] += 1
+        walk_page = render_walk_review(plans, walk)
+        # the walkaround page links back to the index, which is written last
+        bad = [r for r in missing_links(walk_page, folder) if r != "../index.html"]
+        if bad:
+            print(f"walkaround links have no file: {', '.join(bad)}", file=sys.stderr)
             return 1
+        counts[atomic_write(folder / "index.html", data=walk_page.encode("utf-8"))] += 1
+    # every link in the index must resolve to a copied file (or the playable world)
+    bad = missing_links(page, out)
+    if bad:
+        print(f"index links have no file: {', '.join(bad)}", file=sys.stderr)
+        return 1
     counts[atomic_write(out / "index.html", data=page.encode("utf-8"))] += 1
     extra = f" and the figure review ({len(figure)} files)" if figure else ""
+    if walk:
+        extra += f" and the walkaround review ({len(walk['copies'])} files)"
     print(f"published {len(plans)} worlds{extra} to {out}: {counts['written']} files written, {counts['same']} unchanged")
     return 0
 

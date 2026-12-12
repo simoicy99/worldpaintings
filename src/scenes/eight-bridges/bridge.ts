@@ -176,7 +176,7 @@ function metresPerPx(p: V3): number {
 }
 
 /** colour of weathered planking: Kōrin's ink greys, a little warm */
-const PLANK_GREYS = ['#77736a', '#6c685e', '#807a6c', '#706a5c', '#7b776e'].map((c) => new THREE.Color(c));
+const PLANK_GREYS = ['#5c5a52', '#55534b', '#625e54', '#59564c', '#605d56', '#4f4e48'].map((c) => new THREE.Color(c));
 const PILE = new THREE.Color('#4f3f2e');
 const PILE_GREEN = new THREE.Color('#4e5a45');
 const LASH = new THREE.Color('#c4b48a');
@@ -193,7 +193,7 @@ export interface BridgeBuild {
 
 export function buildBridge(a: AtelierContext): BridgeBuild {
   const root = a.group('yatsuhashi');
-  const deckMat = inkWood(a, { paint: 1, grain: 0.55 });
+  const deckMat = inkWood(a, { paint: 1, grain: 0.5, rings: 1 });
   const pileMat = inkWood(a, { paint: 1, grain: 0.25 });
   const rnd = seeded(8);
   const spans: Record<string, THREE.Group> = {};
@@ -229,20 +229,64 @@ export function buildBridge(a: AtelierContext): BridgeBuild {
 }
 
 /** boards laid lengthwise along a span, mitred at the joints (they follow the quad's own ends) */
+/** mitred joints of the painted zig-zag: [span, end] pairs that butt against the next span */
+const MITRES: Record<string, [boolean, boolean]> = { A: [false, true], B: [true, true], C: [true, true], D: [true, false] };
+/** span ends out of the painter's frame where the boards stop raggedly on their sill */
+const RAGGED: Record<string, [boolean, boolean]> = { A: [true, false], E: [false, true], H: [false, true], L3: [false, true], R: [true, true] };
+
+/**
+ * Boards laid lengthwise along a span. At the painted zig-zag's mitres each
+ * span's boards stop a finger short of the joint, so the turn is a crisp dark
+ * cut with the cross timber showing in it; where a span comes ashore off the
+ * frame its boards end raggedly, each sawn square at its own length.
+ */
 function buildBoards(m: Mesher, s: Span, rnd: () => number): void {
   const [q0, q1, q2, q3] = s.quad;
   const w = (Math.hypot(q0[0] - q3[0], q0[1] - q3[1]) + Math.hypot(q1[0] - q2[0], q1[1] - q2[1])) / 2;
   const axis: V3 = [s.axis[1][0] - s.axis[0][0], 0, s.axis[1][1] - s.axis[0][1]];
+  const al = Math.hypot(axis[0], axis[2]) || 1;
+  const t: P2 = [axis[0] / al, axis[2] / al];
   const n = Math.max(2, Math.round(w / 0.24));
-  const gap = 0.008 / Math.max(0.2, w);
+  const gap = 0.013 / Math.max(0.2, w);
+  const [mStart, mEnd] = MITRES[s.id] ?? [false, false];
+  const [rStart, rEnd] = RAGGED[s.id] ?? [false, false];
+  const JOINT = 0.012;
   for (let i = 0; i < n; i++) {
     const f0 = i / n + (i === 0 ? 0 : gap);
     const f1 = (i + 1) / n - (i === n - 1 ? 0 : gap);
-    const c = PLANK_GREYS[Math.floor(rnd() * PLANK_GREYS.length)].clone().multiplyScalar(0.92 + rnd() * 0.14);
-    const quad: P2[] = [lerp2(q0, q3, f0), lerp2(q1, q2, f0), lerp2(q1, q2, f1), lerp2(q0, q3, f1)];
+    const c = PLANK_GREYS[Math.floor(rnd() * PLANK_GREYS.length)].clone().multiplyScalar(0.9 + rnd() * 0.16);
+    const a0 = (mStart ? JOINT : 0) + (rStart ? rnd() * 0.07 : 0);
+    const a1 = (mEnd ? JOINT : 0) + (rEnd ? rnd() * 0.07 : 0);
+    const st = (p: P2, d: number): P2 => [p[0] + t[0] * d, p[1] + t[1] * d];
+    const quad: P2[] = [st(lerp2(q0, q3, f0), a0), st(lerp2(q1, q2, f0), -a1), st(lerp2(q1, q2, f1), -a1), st(lerp2(q0, q3, f1), a0)];
     const top = quad.map((p) => v3(p, s.top));
     const bottom = quad.map((p) => v3(p, s.top - PLANK));
-    m.prism(bottom, top, c, axis);
+    // dark sawn edges and end grain: the band keeps Kōrin's crisp ink outline from every side
+    m.prism(bottom, top, c, axis, 0.68);
+  }
+  // the cross timber each mitre rests on, flush under the boards and seen in the joint's cut
+  if (mEnd) {
+    const e0 = q1;
+    const e1 = q2;
+    const ex: P2 = [e1[0] - e0[0], e1[1] - e0[1]];
+    const el = Math.hypot(ex[0], ex[1]) || 1;
+    const u: P2 = [ex[0] / el, ex[1] / el];
+    const hw = 0.05;
+    const nrm: P2 = [-u[1], u[0]];
+    const L: P2 = [e0[0] + u[0] * 0.04, e0[1] + u[1] * 0.04];
+    const R: P2 = [e1[0] - u[0] * 0.04, e1[1] - u[1] * 0.04];
+    const quad: P2[] = [
+      [L[0] - nrm[0] * hw, L[1] - nrm[1] * hw],
+      [R[0] - nrm[0] * hw, R[1] - nrm[1] * hw],
+      [R[0] + nrm[0] * hw, R[1] + nrm[1] * hw],
+      [L[0] + nrm[0] * hw, L[1] + nrm[1] * hw],
+    ];
+    m.prism(
+      quad.map((p) => v3(p, s.top - PLANK - 0.07)),
+      quad.map((p) => v3(p, s.top - PLANK - 0.003)),
+      SILL.clone().multiplyScalar(0.7),
+      [ex[0], 0, ex[1]],
+    );
   }
 }
 

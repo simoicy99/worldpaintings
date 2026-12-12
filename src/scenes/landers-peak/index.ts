@@ -3,6 +3,8 @@ import { makeAtelier, type AtelierContext } from '../../atelier';
 import { bounded, height, LOOKOUT, SHORE_X, WATER } from './ground';
 import { blob, centroid, edgeDistance, flagToward, insideRing, join, leafSprays, lodgeCover, noise3, panel, rock, sequence, tube, type BlobPaint } from './parts';
 import * as T from './traces';
+import { buildRange } from './range';
+import { buildTripod } from './tripod';
 
 /**
  * Albert Bierstadt, The Rocky Mountains, Lander's Peak (1863).
@@ -141,6 +143,8 @@ function build(a: AtelierContext): void {
   const falls = a.relief({ name: 'falls', outline: T.FALLS, depth: 470, thickness: 8, color: '#b89a62', shape: 'rounded', base: false });
   matOf(falls).emissive.set('#6c5c3c');
   a.mark('falls', falls, hit(falls, T.ANCHOR.falls[0], T.ANCHOR.falls[1], 469));
+  // the spur and the snow range carried on round the right, in world space (range.ts)
+  buildRange(a, PITCH, FOV);
 
   /* ------------------------------------------------------------------ the cottonwood grove */
 
@@ -509,26 +513,15 @@ function build(a: AtelierContext): void {
 
   /* ------------------------------------------------------------------ the hide tripod */
 
-  {
-    const feet = T.TRIPOD_FEET.map(([u, v]) => a.fromGround(u, v));
-    const d = (-feet[0].z - feet[1].z - feet[2].z) / 3;
-    const tripod = a.relief({ name: 'tripod', outline: T.TRIPOD_BUNDLE, depth: d - 0.05, thickness: 0.5, color: '#7a4a2a', shape: 'cloth', base: false });
-    const hub = a.pixel(T.TRIPOD_HUB[0], T.TRIPOD_HUB[1], d);
-    const top = a.pixel(0.2945, 0.851, d);
-    // the painted poles come off the canvas and stand as three real ones
-    a.erase([[0.29, 0.895], [0.296, 0.9], [0.2725, 0.96], [0.2655, 0.957]], 5);
-    a.erase([[0.299, 0.9], [0.304, 0.896], [0.326, 0.966], [0.32, 0.969]], 5);
-    a.erase([[0.2945, 0.905], [0.2985, 0.905], [0.3, 0.957], [0.295, 0.957]], 5);
-    feet.forEach((f, i) => {
-      const dir = hub.clone().sub(f).normalize();
-      const tip = top.clone().addScaledVector(dir, 0.12 + i * 0.05);
-      a.limb(`tripod:pole-${i + 1}`, [f.x, f.y - 0.03, f.z], [tip.x, tip.y, tip.z], 0.024, 0.014, '#4a3524', tripod);
-    });
-    // far side of the bundle: the folded hide and a quiver slung behind it
-    a.ellipsoid('tripod:hide-back', at(0.2955, 0.878, d + 0.2), [0.34, 0.5, 0.2], '#8a5a34', tripod);
-    a.limb('tripod:quiver', at(0.303, 0.866, d + 0.34), at(0.297, 0.905, d + 0.4), 0.06, 0.05, '#5a3a22', tripod);
-    a.block(hub.x, hub.z, 0.55);
-  }
+  buildTripod(a, {
+    paintOf,
+    painted: (name, parts, parent, material) => painted(name, parts, parent, material),
+    add: (name, parts, parent) => add(name, parts, parent),
+    twoSided: (m) => {
+      m.side = THREE.DoubleSide;
+      return m;
+    },
+  });
 
   /* ------------------------------------------------------------------ the knoll: painted slabs, modelled stones */
 

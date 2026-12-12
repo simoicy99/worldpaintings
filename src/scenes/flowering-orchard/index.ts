@@ -1,9 +1,10 @@
 import { makeAtelier, type AtelierSpec } from '../../atelier';
+import type { WorldFactory } from '../../world';
 import { BANK, buildBank, buildFence, buildMeadow, terrain, walkable } from './ground';
 import { buildOrchard, buildPaintedTrees, buildWindbreak } from './grove';
 import { buildHero } from './hero';
 import { Source, freePaint } from './paint';
-import { buildSkyCurtain } from './sky';
+import { attachSkyVeil } from './sky';
 
 /**
  * Vincent van Gogh, The Flowering Orchard (1888), The Metropolitan Museum of Art 56.13.
@@ -47,8 +48,14 @@ const spec: AtelierSpec = {
     buildFence(a, free);
     buildMeadow(a, src, free);
     buildBank(a, free);
-    buildSkyCurtain(a, src);
   },
 };
 
-export const createWorld = makeAtelier(spec);
+const atelier = makeAtelier(spec);
+
+/** The atelier world, with the frame's sky handed to the world's own sky once the far field exists. */
+export const createWorld: WorldFactory = async (scene) => {
+  const world = await atelier(scene);
+  attachSkyVeil(scene); (globalThis as any).__dbgScene = scene; //DBG
+  return world;
+};

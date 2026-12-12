@@ -107,3 +107,55 @@ export function footprint(o: THREE.Object3D, below = 1.7, step = 3): [number, nu
   });
   return hull(pts);
 }
+
+/**
+ * A closed slab under a parametric top surface (s, t in 0..1): the top, the same surface lowered by
+ * `h` underneath, and four edge strips joining them, so a sheet of card or a block of leaves has a
+ * real thickness and no open edge.
+ */
+export function slab(f: (s: number, t: number) => THREE.Vector3, ns: number, nt: number, h: number): THREE.BufferGeometry {
+  const pos: number[] = [];
+  const idx: number[] = [];
+  const grid = (dy: number, flip: boolean) => {
+    const o = pos.length / 3;
+    for (let j = 0; j <= nt; j++)
+      for (let i = 0; i <= ns; i++) {
+        const p = f(i / ns, j / nt);
+        pos.push(p.x, p.y - dy, p.z);
+      }
+    for (let j = 0; j < nt; j++)
+      for (let i = 0; i < ns; i++) {
+        const a = o + j * (ns + 1) + i;
+        const b = a + 1;
+        const c = a + ns + 1;
+        const d = c + 1;
+        if (flip) idx.push(a, b, c, b, d, c);
+        else idx.push(a, c, b, b, c, d);
+      }
+  };
+  grid(0, false);
+  grid(h, true);
+  // edges: walk the boundary of the (s, t) grid and drop a strip from each top edge to the bottom
+  const ring: Array<[number, number]> = [];
+  for (let i = 0; i < ns; i++) ring.push([i, 0]);
+  for (let j = 0; j < nt; j++) ring.push([ns, j]);
+  for (let i = ns; i > 0; i--) ring.push([i, nt]);
+  for (let j = nt; j > 0; j--) ring.push([0, j]);
+  const o = pos.length / 3;
+  for (const [i, j] of ring) {
+    const p = f(i / ns, j / nt);
+    pos.push(p.x, p.y, p.z, p.x, p.y - h, p.z);
+  }
+  const n = ring.length;
+  for (let k = 0; k < n; k++) {
+    const a = o + k * 2;
+    const b = o + ((k + 1) % n) * 2;
+    idx.push(a, a + 1, b, b, a + 1, b + 1);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setIndex(idx);
+  const flat = g.toNonIndexed();
+  flat.computeVertexNormals();
+  return flat;
+}

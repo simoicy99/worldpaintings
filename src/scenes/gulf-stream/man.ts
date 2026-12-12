@@ -1,232 +1,148 @@
 import * as THREE from 'three';
-import type { AtelierContext } from '../../atelier';
+import { artUrl, type AtelierContext } from '../../atelier';
 import { Cam, PITCH } from './calib';
-import { ellipsoidGeo, eyeOnly, loftRings, mesh, paintOf, tint, tube } from './geo';
-import { headSurface } from './head';
-
-/** small creases along the normals (cloth) */
-function crumple(g: THREE.BufferGeometry, amp: number, freq: number): void {
-  const p = g.getAttribute('position') as THREE.BufferAttribute;
-  const n = g.getAttribute('normal') as THREE.BufferAttribute;
-  for (let i = 0; i < p.count; i++) {
-    const x = p.getX(i);
-    const y = p.getY(i);
-    const z = p.getZ(i);
-    const k = amp * (Math.sin(x * freq + y * 0.7 * freq) * Math.cos(z * 0.8 * freq - y * 0.4 * freq));
-    p.setXYZ(i, x + n.getX(i) * k, y + n.getY(i) * k, z + n.getZ(i) * k);
-  }
-  g.computeVertexNormals();
-}
-import * as T from './traces';
+import { eyeOnly, mesh } from './geo';
 
 /**
- * The reclining man, sculpted in the round. Each joint lies on the painter's ray through its painted
- * place, at the depth that best keeps a 1.8 m man's bone lengths while his seat, left foot and hand rest
- * on the warped deck (solved offline against the same hull warp). He leans back on his right arm toward
- * the starboard quarter, right leg out toward the hold, left knee drawn up, head turned to the spout.
+ * The survivor, one continuous posed body (public/art/gulf-stream/survivor.*, baked by
+ * references/gulf-stream/survivor/bake_survivor.py): the CC0 MakeHuman base body shaped as a strong
+ * working man and posed onto the painted joints — reclining on his right arm with the palm flat on the
+ * heeled deck, left hand on his belly, right leg out toward the hold with the foot on its heel, left
+ * knee drawn up, head carried high and turned to the stern. The head is the shared CC0 portrait
+ * topology (public/art/portrait/heads.bin, youth positions only) re-shaped for him, with its own ears,
+ * eye sockets, eyeballs and a stippled close-cropped hairline; the trousers are the base mesh's tights
+ * loosened off the body and torn below the knee; a pale rag lies down his sternum.
+ *
+ * Paint: his own world-specific pigment per vertex (deep umber skin warming at the extremities, paler
+ * palms and soles, blue-black hair, pale duck trousers). Under the high sea light the shader adds the
+ * cool teal bounce of the surrounding water from below and a warm grey sky fill from above, a soft
+ * sheen on skin only, and broken grey-brown patches over the cloth. From the painter's own eye the
+ * figure shows Homer's paint exactly (eyeOnly), so the opening is unchanged.
  */
-const J = {
-  head: [0.998, 1.837, -8.134],
-  neck: [1.018, 1.665, -8.301],
-  shR: [0.756, 1.619, -8.319],
-  shL: [1.248, 1.606, -8.253],
-  elR: [0.518, 1.461, -8.272],
-  haR: [0.383, 1.27, -8.477],
-  elL: [1.207, 1.297, -8.292],
-  haL: [0.964, 1.271, -8.16],
-  pel: [0.788, 1.138, -8.278],
-  hipR: [0.612, 1.11, -8.25],
-  hipL: [0.932, 1.099, -8.169],
-  knR: [0.091, 1.01, -8.17],
-  anR: [-0.076, 0.794, -8.506],
-  ftR: [-0.246, 0.828, -8.508],
-  knL: [0.703, 0.938, -7.696],
-  anL: [0.543, 0.764, -7.972],
-  ftL: [0.416, 0.737, -7.907],
-} as const;
-type Jn = keyof typeof J;
-const P = (n: Jn) => new THREE.Vector3(...J[n]);
 
-const SKIN = '#4b2a1b';
-const SKIN_LIT = '#6b3e27';
-const CLOTH = '#cbc0a2';
+/** world-space joints of the painted pose (kept for the anchor search and fallbacks) */
+export const HEAD_AT = new THREE.Vector3(1.017, 1.8015, -8.196);
 
-export function buildMan(a: AtelierContext): { group: THREE.Group; head: THREE.Mesh; at: THREE.Vector3 } {
-  const group = a.group('man');
-  const mat = paintOf(a, 'man', T.MAN, 8.3, '#5a3a29');
-  mat.vertexColors = true;
-  // head, neck and shoulders: scene-local lit skin that shows the painting only from the painter's own eye
+interface Meta {
+  vertexCount: number;
+  triangleCount: number;
+  position: { min: number[]; step: number[] };
+  sections: Record<string, { offset: number; length: number }>;
+  head: { centre: number[]; height: number };
+}
+
+async function loadSurvivor(): Promise<{ geo: THREE.BufferGeometry; meta: Meta } | null> {
+  try {
+    const [mr, br] = await Promise.all([fetch(artUrl('gulf-stream', 'survivor.json')), fetch(artUrl('gulf-stream', 'survivor.bin'))]);
+    if (!mr.ok || !br.ok) return null;
+    const meta = (await mr.json()) as Meta;
+    const buf = await br.arrayBuffer();
+    const n = meta.vertexCount;
+    const s = meta.sections;
+    const q = new Int16Array(buf, s.position.offset, n * 3);
+    const pos = new Float32Array(n * 3);
+    for (let i = 0; i < n * 3; i++) {
+      const k = i % 3;
+      pos[i] = meta.position.min[k] + (q[i] + 32767) * meta.position.step[k];
+    }
+    const index = new Uint16Array(buf, s.index.offset, meta.triangleCount * 3);
+    const c8 = new Uint8Array(buf, s.color.offset, n * 3);
+    const col = new Float32Array(n * 3);
+    const c = new THREE.Color();
+    for (let i = 0; i < n; i++) {
+      c.setRGB(c8[i * 3] / 255, c8[i * 3 + 1] / 255, c8[i * 3 + 2] / 255, THREE.SRGBColorSpace);
+      col[i * 3] = c.r;
+      col[i * 3 + 1] = c.g;
+      col[i * 3 + 2] = c.b;
+    }
+    const kind = new Float32Array(new Uint8Array(buf, s.kind.offset, n));
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    geo.setAttribute('aKind', new THREE.BufferAttribute(kind, 1));
+    geo.setIndex(new THREE.BufferAttribute(new Uint16Array(index), 1));
+    geo.computeVertexNormals();
+    geo.computeBoundingSphere();
+    geo.computeBoundingBox();
+    return { geo, meta };
+  } catch {
+    return null;
+  }
+}
+
+/** skin, hair and cloth under the maritime light; the original only at the painter's eye */
+function survivorMaterial(a: AtelierContext): THREE.MeshStandardMaterial {
   const cam = new Cam(a.size.aspect, a.eye.y);
-  const skinMat = eyeOnly(a, '#ffffff', cam.eye, PITCH, [cam.tanH, cam.tanV]);
-  skinMat.vertexColors = true;
-  skinMat.roughness = 0.62;
-
-  /* ---- torso: elliptic sections from the shoulders to the seat ---- */
-  const neck = P('neck');
-  const pel = P('pel');
-  const acrossTop = P('shL').sub(P('shR'));
-  const acrossBot = P('hipL').sub(P('hipR'));
-  const rings: THREE.Vector3[][] = [];
-  const prof: Array<[number, number, number]> = [
-    // f along neck->pelvis, half width, half depth
-    [0.0, 0.12, 0.085],
-    [0.05, 0.2, 0.11],
-    [0.12, 0.235, 0.125],
-    [0.25, 0.215, 0.135],
-    [0.4, 0.19, 0.13],
-    [0.55, 0.168, 0.12],
-    [0.72, 0.158, 0.115],
-    [0.82, 0.178, 0.12],
-    [0.92, 0.19, 0.122],
-    [1.04, 0.172, 0.1],
-  ];
-  const spine = pel.clone().sub(neck);
-  for (const [f, hw, hd] of prof) {
-    const c = neck.clone().addScaledVector(spine, f);
-    const across = acrossTop.clone().lerp(acrossBot, Math.min(1, f)).normalize();
-    const fwd = new THREE.Vector3().crossVectors(spine.clone().normalize(), across).normalize();
-    const ring: THREE.Vector3[] = [];
-    for (let j = 0; j < 28; j++) {
-      const an = (j / 28) * Math.PI * 2;
-      const ca = Math.cos(an);
-      const sa = Math.sin(an);
-      // chest fuller in front with a groove down the sternum, shoulder blades and spine behind
-      let d = hd * (sa > 0 ? 1.08 : 0.92);
-      if (f < 0.4 && sa > 0) d *= 1 + 0.12 * Math.abs(ca) ** 0.6 * (1 - f / 0.4) - 0.05 * Math.exp(-((ca / 0.18) ** 2));
-      if (f < 0.45 && sa < 0) d *= 1 + 0.08 * Math.exp(-(((Math.abs(ca) - 0.5) / 0.22) ** 2)) - 0.06 * Math.exp(-((ca / 0.12) ** 2));
-      // flanks: the lats flare under the arms
-      const w = hw * (f > 0.15 && f < 0.6 ? 1 + 0.05 * Math.sin(((f - 0.15) / 0.45) * Math.PI) : 1);
-      ring.push(c.clone().addScaledVector(across, ca * w).addScaledVector(fwd, sa * d));
-    }
-    rings.push(ring);
-  }
-  const torso = loftRings(rings);
-  // bare torso above the waistband, trousers below
-  tint(torso, (p) => {
-    const f = p.clone().sub(neck).dot(spine) / spine.lengthSq();
-    if (f > 0.8) return new THREE.Color(CLOTH).multiplyScalar(0.9 + 0.2 * Math.sin(p.x * 40) ** 2);
-    if (f > 0.74) return new THREE.Color('#8d7a52');
-    return new THREE.Color(SKIN).lerp(new THREE.Color(SKIN_LIT), 0.5 + 0.5 * Math.sin(p.x * 9 + p.y * 7));
-  });
-  mesh('man:torso', torso, skinMat, group, false);
-
-  /* ---- head, neck and shoulders ---- */
-  const head = P('head');
-  // the head on its own frame: face turned to the starboard quarter, chin a little down
-  const face = new THREE.Vector3(0.78, -0.08, 0.62).normalize();
-  const side = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), face).normalize();
-  const up = new THREE.Vector3().crossVectors(face, side).normalize();
-  const neckSkin = (p: THREE.Vector3) => new THREE.Color(SKIN).lerp(new THREE.Color(SKIN_LIT), 0.35 + 0.25 * Math.max(0, p.clone().sub(neck).normalize().dot(face)));
-  // the base of the skull, where the nape enters the head (local up ≈ −0.075, a little behind)
-  const napeBase = head.clone().addScaledVector(up, -0.075).addScaledVector(face, -0.02);
-  // one slim tapered column up the nape into the skull — only about a third of a head of neck shows
-  const ng = tube(
-    [neck.clone().addScaledVector(spine, 0.02), neck.clone().lerp(head, 0.45), napeBase.clone().addScaledVector(up, 0.02), napeBase],
-    [0.062, 0.056, 0.052, 0.05],
-    14,
-    [0.056, 0.052, 0.05, 0.048],
-  );
-  tint(ng, neckSkin);
-  mesh('man:neck', ng, skinMat, group, false);
-  // trapezius: rising from each shoulder up to the base of the skull — a smooth, natural slope that
-  // fills the sides so the neck reads short
-  for (const sname of ['shR', 'shL'] as const) {
-    const sh = P(sname);
-    const top = napeBase.clone().lerp(sh, 0.16).addScaledVector(up, 0.01);
-    const bot = sh.clone().lerp(neck, 0.06);
-    const g = tube([top, top.clone().lerp(bot, 0.55), bot], [0.045, 0.072, 0.095], 12, [0.04, 0.062, 0.08]);
-    tint(g, SKIN_LIT);
-    mesh('man:trapezius', g, skinMat, group, false);
-  }
-  const basis = new THREE.Matrix4().makeBasis(side, up, face);
-  const onHead = (g: THREE.BufferGeometry, at: [number, number, number]) => {
-    g.applyMatrix4(basis);
-    g.translate(head.x + side.x * at[0] + up.x * at[1] + face.x * at[2], head.y + side.y * at[0] + up.y * at[1] + face.y * at[2], head.z + side.z * at[0] + up.z * at[1] + face.z * at[2]);
-    return g;
+  const m = eyeOnly(a, '#ffffff', cam.eye, PITCH, [cam.tanH, cam.tanV]);
+  m.vertexColors = true;
+  m.roughness = 0.6;
+  const prev = m.onBeforeCompile;
+  const uniforms = {
+    uGsBounce: { value: new THREE.Color('#2f8a84') }, // the sea's turquoise thrown back up onto him
+    uGsSky: { value: new THREE.Color('#b9ad92') }, // the overcast's warm grey from above
+    uGsPatch: { value: new THREE.Color('#5d5748') }, // the grey-brown tears and stains of the duck trousers
   };
-  // one continuous facial surface — forehead, nose, mouth and chin joined into a single human profile
-  const hg = headSurface({ skin: SKIN, skinLit: SKIN_LIT, hair: '#17100b' });
-  onHead(hg, [0, 0, 0]);
-  const headMesh = mesh('man:head', hg, skinMat, group, false);
-  // small ears tucked against the side plane, embedded close to the surface
-  for (const sx of [-1, 1]) {
-    const g = ellipsoidGeo(new THREE.Vector3(), [0.008, 0.026, 0.018], new THREE.Euler(0.15 * sx, 0.3 * sx, 0));
-    onHead(g, [sx * 0.073, -0.004, -0.012]);
-    tint(g, new THREE.Color(SKIN).lerp(new THREE.Color(SKIN_LIT), 0.3).getStyle());
-    mesh('man:ear', g, skinMat, group, false);
-  }
-
-  /* ---- limbs: muscle profiles along each bone (fraction along, radius) ---- */
-  const muscle = (name: string, a0: Jn, b0: Jn, prof: Array<[number, number]>, color: string | ((p: THREE.Vector3) => THREE.Color), flat = 1, from = 0, to = 1) => {
-    const A = P(a0);
-    const B = P(b0);
-    const pts: THREE.Vector3[] = [];
-    const rr: number[] = [];
-    const ry: number[] = [];
-    for (const [f, r] of prof) {
-      const ff = from + (to - from) * f;
-      pts.push(A.clone().lerp(B, ff));
-      rr.push(r);
-      ry.push(r * flat);
-    }
-    const g = tube(pts, rr, 16, ry);
-    tint(g, color);
-    return mesh(`man:${name}`, g, name.startsWith('arm') ? skinMat : mat, group, name.startsWith('arm') ? false : true);
+  m.onBeforeCompile = (shader, renderer) => {
+    prev.call(m, shader, renderer);
+    Object.assign(shader.uniforms, uniforms);
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', '#include <common>\nattribute float aKind;\nvarying float vGsKind;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvGsKind = aKind;');
+    shader.fragmentShader = shader.fragmentShader
+      .replace(
+        '#include <common>',
+        `#include <common>
+        uniform vec3 uGsBounce;
+        uniform vec3 uGsSky;
+        uniform vec3 uGsPatch;
+        varying float vGsKind;`,
+      )
+      .replace(
+        '#include <color_fragment>',
+        `#include <color_fragment>
+        {
+          float cloth = 1.0 - step(0.5, abs(vGsKind - 1.0));
+          // broken patches and long brush drags over the pale cloth, set by world position (stable)
+          vec3 q = vAtW * vec3(7.0, 11.0, 7.0);
+          float drag = sin(q.x * 1.7 + q.z * 1.3 + 2.0 * sin(q.y * 0.9 + q.x * 0.5));
+          float blot = sin(q.x * 0.9 - q.y * 0.7 + 1.3) * sin(q.z * 1.1 + q.y * 0.5 + 0.4);
+          float patchK = smoothstep(0.05, 0.6, blot * 0.7 + drag * 0.45);
+          // creases: the cloth darkens where it folds away from the light
+          float crease = smoothstep(0.55, 0.95, abs(sin(q.x * 3.1 + q.y * 2.3 - q.z * 1.7 + drag)));
+          diffuseColor.rgb = mix(diffuseColor.rgb, uGsPatch, cloth * clamp(patchK * 0.8 + crease * 0.35, 0.0, 0.9));
+          diffuseColor.rgb *= mix(1.0, 0.88 + 0.24 * fract(sin(dot(floor(q.xy * 2.0), vec2(12.9898, 78.233))) * 43758.5), cloth * 0.6);
+        }`,
+      )
+      .replace(
+        '#include <roughnessmap_fragment>',
+        `#include <roughnessmap_fragment>
+        // skin keeps a soft sheen; cloth, hair and rag are dry and matte; the eyes are wet
+        roughnessFactor = vGsKind < 0.5 ? 0.52 : (abs(vGsKind - 3.0) < 0.5 ? 0.3 : (abs(vGsKind - 4.0) < 0.5 ? 0.45 : 0.95));`,
+      )
+      .replace(
+        '#include <lights_fragment_end>',
+        `#include <lights_fragment_end>
+        {
+          vec3 wn = normalize(vAtN);
+          float below = clamp(0.5 - 0.5 * wn.y, 0.0, 1.0);
+          float above = clamp(0.5 + 0.5 * wn.y, 0.0, 1.0);
+          // cool bounce from the turquoise sea under and around him, warm grey fill from the overcast
+          reflectedLight.indirectDiffuse += diffuseColor.rgb * (uGsBounce * (0.55 * below * below + 0.12) + uGsSky * 0.22 * above);
+        }`,
+      );
   };
-  const skinTone = (base: string) => (p: THREE.Vector3) =>
-    new THREE.Color(base).lerp(new THREE.Color(SKIN_LIT), 0.25 + 0.25 * Math.sin(p.x * 23 + p.y * 17 + p.z * 11) ** 2);
-  // upper arms: deltoid into biceps, narrowing to the elbow; forearms full below the elbow
-  const upper: Array<[number, number]> = [[-0.05, 0.058], [0.12, 0.068], [0.3, 0.06], [0.5, 0.063], [0.75, 0.05], [1.0, 0.043]];
-  const fore: Array<[number, number]> = [[-0.04, 0.042], [0.15, 0.05], [0.35, 0.046], [0.7, 0.036], [1.0, 0.03]];
-  muscle('arm-right-upper', 'shR', 'elR', upper, skinTone(SKIN_LIT), 0.92);
-  muscle('arm-right-fore', 'elR', 'haR', fore, skinTone(SKIN), 0.85);
-  muscle('arm-left-upper', 'shL', 'elL', upper, skinTone(SKIN_LIT), 0.92);
-  muscle('arm-left-fore', 'elL', 'haL', fore, skinTone(SKIN), 0.85);
-  for (const e of ['elR', 'elL'] as const) {
-    const g = ellipsoidGeo(P(e), [0.044, 0.042, 0.044]);
-    tint(g, SKIN);
-    mesh('man:elbow', g, skinMat, group, false);
-  }
-  // shoulders: rounded deltoids over the joint
-  for (const sname of ['shR', 'shL'] as const) {
-    const g = ellipsoidGeo(P(sname).lerp(P('neck'), 0.12), [0.075, 0.068, 0.072]);
-    tint(g, SKIN_LIT);
-    mesh('man:shoulder', g, skinMat, group, false);
-  }
-  // torn trousers: loose, creased cloth on the thighs, ragged below the knee
-  const trousers = (p: THREE.Vector3) => new THREE.Color(CLOTH).multiplyScalar(0.78 + 0.32 * Math.sin(p.x * 31 + p.z * 23) ** 2);
-  const thigh: Array<[number, number]> = [[-0.06, 0.098], [0.2, 0.1], [0.5, 0.088], [0.8, 0.074], [1.0, 0.068], [1.08, 0.066]];
-  crumple(muscle('thigh-right', 'hipR', 'knR', thigh, trousers, 0.88).geometry, 0.008, 70);
-  crumple(muscle('thigh-left', 'hipL', 'knL', thigh, trousers, 0.88).geometry, 0.008, 70);
-  const shin = (name: string, k: Jn, an: Jn) => {
-    // cloth to mid-shin (frayed hem), bare calf and ankle below
-    crumple(muscle(`${name}-cloth`, k, an, [[0, 0.07], [0.25, 0.07], [0.5, 0.067], [0.56, 0.069]], trousers, 0.95, -0.02, 0.98).geometry, 0.009, 60);
-    muscle(name, k, an, [[0.45, 0.05], [0.6, 0.046], [0.8, 0.036], [1.0, 0.03]], skinTone(SKIN), 0.9);
-  };
-  shin('shin-right', 'knR', 'anR');
-  shin('shin-left', 'knL', 'anL');
-  // bare feet
-  for (const [an, ft] of [['anR', 'ftR'], ['anL', 'ftL']] as Array<[Jn, Jn]>) {
-    const a0 = P(an);
-    const f0 = P(ft);
-    const dir = f0.clone().sub(a0);
-    const len = Math.max(0.16, dir.length() + 0.08);
-    const c = a0.clone().addScaledVector(dir.normalize(), len * 0.45);
-    const g = ellipsoidGeo(new THREE.Vector3(), [len * 0.5, 0.045, 0.055]);
-    g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(1, 0, 0), dir));
-    g.translate(c.x, c.y, c.z);
-    tint(g, SKIN_LIT);
-    mesh('man:foot', g, mat, group);
-  }
-  for (const h of ['haR', 'haL'] as const) {
-    const g = ellipsoidGeo(P(h), [0.055, 0.03, 0.08], new THREE.Euler(0, 0.9, 0.3));
-    tint(g, SKIN);
-    mesh('man:hand', g, mat, group);
-  }
-  // a pale scrap of shirt hanging at his throat (the stripe painted across his chest)
-  const sc = tube([neck.clone().add(new THREE.Vector3(0.02, -0.02, 0.1)), neck.clone().lerp(pel, 0.3).add(new THREE.Vector3(0.04, 0, 0.12))], [0.02, 0.012], 6);
-  tint(sc, '#d8d2c0');
-  mesh('man:shirt-scrap', sc, mat, group);
+  m.customProgramCacheKey = () => 'gulf-stream-survivor';
+  return m;
+}
 
-  return { group, head: headMesh, at: head };
+export async function buildMan(a: AtelierContext): Promise<{ group: THREE.Group; head: THREE.Object3D; at: THREE.Vector3 }> {
+  const group = a.group('man');
+  const loaded = await loadSurvivor();
+  if (!loaded) {
+    // without the asset the painted figure stays in the original paint (nothing sculpted is shown)
+    return { group, head: group, at: HEAD_AT.clone() };
+  }
+  const body = mesh('man:survivor', loaded.geo, survivorMaterial(a), group, false);
+  const hc = loaded.meta.head.centre;
+  return { group, head: body, at: new THREE.Vector3(hc[0], hc[1], hc[2]) };
 }

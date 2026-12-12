@@ -168,7 +168,7 @@ export function paintedMaterial(
   outline: UV[],
   rank: number,
   color: string,
-  opts: { roughness?: number; side?: THREE.Side } = {},
+  opts: { roughness?: number; side?: THREE.Side; nearEye?: [number, number] } = {},
 ): THREE.MeshStandardMaterial {
   const g = a.relief({ name: `${name}:trace`, outline, depth: rank, thickness: 0.02, color, shape: 'hard', base: false });
   let found: THREE.MeshStandardMaterial | null = null;
@@ -189,8 +189,17 @@ export function paintedMaterial(
   mat.onBeforeCompile = (shader, renderer) => {
     prev.call(mat, shader, renderer);
     shader.fragmentShader = shader.fragmentShader.replace('mix(diffuseColor.rgb, uOwn, 0.6)', `mix(diffuseColor.rgb, uOwn, ${SIDE_MIX.toFixed(2)})`);
+    if (near) {
+      // the canvas holds only close to the painter's eye; a step away the object carries its own strokes
+      shader.fragmentShader = shader.fragmentShader.replace(
+        'vec3 atSide = mix(',
+        `atFront *= 1.0 - smoothstep(${near[0].toFixed(3)}, ${near[1].toFixed(3)}, length(cameraPosition - uEye));
+        vec3 atSide = mix(`,
+      );
+    }
   };
-  mat.customProgramCacheKey = () => 'basket-apples-painted';
+  const near = opts.nearEye;
+  mat.customProgramCacheKey = () => (near ? `basket-apples-painted-near-${near[0]}-${near[1]}` : 'basket-apples-painted');
   mat.needsUpdate = true;
   return mat;
 }
@@ -309,6 +318,7 @@ export class DepthPass {
   private readonly buf: Float32Array;
   private readonly meshes: THREE.Mesh[] = [];
   private readonly outlines = new Map<THREE.Mesh, UV[]>();
+  private readonly keeps = new Map<THREE.Mesh, (u: number, v: number) => boolean>();
 
   constructor(private readonly eye: Eye) {
     this.H = Math.round(this.W / eye.a.size.aspect);
@@ -319,9 +329,10 @@ export class DepthPass {
    * outline: the object's own traced silhouette. Vertices that project outside it carry
    * their own colour, not the neighbouring paint (an apple's rim never picks up the cloth).
    */
-  add(m: THREE.Mesh, outline?: UV[]): THREE.Mesh {
+  add(m: THREE.Mesh, outline?: UV[], keep?: (u: number, v: number) => boolean): THREE.Mesh {
     this.meshes.push(m);
     if (outline) this.outlines.set(m, outline);
+    if (keep) this.keeps.set(m, keep);
     return m;
   }
 
@@ -387,6 +398,7 @@ export class DepthPass {
     const nm = new THREE.Matrix3();
     for (const m of this.meshes) {
       const own = this.outlines.get(m);
+      const keep = this.keeps.get(m);
       const g = m.geometry;
       const pos = g.getAttribute('position');
       const nor = g.getAttribute('normal');
@@ -412,6 +424,7 @@ export class DepthPass {
         const zb = this.buf[y * this.W + x];
         flags[i] = cz <= zb * 1.012 + 0.025 ? 1 : 0;
         if (flags[i] && own && !inside(own, u, v)) flags[i] = 0;
+        if (flags[i] && keep && !keep(u, v)) flags[i] = 0;
       }
       g.setAttribute('aPaint', new THREE.BufferAttribute(flags, 1));
     }

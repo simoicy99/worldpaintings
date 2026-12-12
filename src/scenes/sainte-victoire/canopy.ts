@@ -200,6 +200,7 @@ export class Canopy {
     const pos: number[] = [];
     const solid: number[] = [];
     const solidCol: number[] = [];
+    const solidNor: number[] = [];
     const tone = new THREE.Color(spec.color);
     const cellArea = du * dv;
     for (let j = -1; j < rows; j++) {
@@ -279,7 +280,9 @@ export class Canopy {
             hb = near.body!.r[2];
           }
         }
-        const swell = (u: number, v: number) => 0.38 + 0.62 * Math.sqrt(Math.max(0, 1 - ((u - cu) / (hu * 1.08)) ** 2 - ((v - cv) / (hv * 1.08)) ** 2));
+        // lens-shaped: full at the heart, thin at the rim, so from below or beside a patch is a
+        // rounded pad of needles, not a slab with walls (from the painter's eye only the face shows)
+        const swell = (u: number, v: number) => 0.1 + 0.9 * Math.sqrt(Math.max(0, 1 - ((u - cu) / (hu * 1.08)) ** 2 - ((v - cv) / (hv * 1.08)) ** 2));
         const face = (p: P2) => a.pixel(p[0], p[1], depth - hf * swell(p[0], p[1]));
         const rear = (p: P2) => a.pixel(p[0], p[1], depth + hb * swell(p[0], p[1]));
         const mid = (p: P2, q: P2): P2 => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
@@ -300,6 +303,9 @@ export class Canopy {
           for (const p of pts) {
             solid.push(p.x, p.y, p.z);
             solidCol.push(this.tmp.r, this.tmp.g, this.tmp.b);
+            // light rounds over the pad from its heart, like a brushed mass, not a cut facet
+            const r = new THREE.Vector3().subVectors(p, heart).normalize().multiplyScalar(0.7).addScaledVector(n, 0.3).normalize();
+            solidNor.push(r.x, r.y, r.z);
           }
         };
         for (const piece of pieces) {
@@ -379,13 +385,14 @@ export class Canopy {
     geo.computeVertexNormals();
     geo.computeBoundingSphere();
     addMesh(`${spec.name}:paint`, geo, mat, this.group);
-    this.masses.raw(solid, solidCol);
+    this.masses.raw(solid, solidCol, solidNor);
     return made;
   }
 
   private readonly tmp = new THREE.Color();
   private readonly hsl = { h: 0, s: 0, l: 0 };
-  private readonly cool = new THREE.Color('#2a4a42');
+  private readonly cool = new THREE.Color('#3f7468');
+  private readonly ochre = new THREE.Color('#b9a75e');
 
   /**
    * Own colour of a facet at (u, v) of the painting with outward normal n, left in `tmp`:
@@ -398,21 +405,24 @@ export class Canopy {
     tmp.lerp(tone, 0.15).getHSL(hsl);
     let l = hsl.l * GAIN * shade * (0.9 + jitter * 0.2);
     let h = hsl.h + (jitter - 0.5) * 0.03;
+    // Cezanne's pine shade is a cool blue-green plane, not a black hollow; its lights are ochre
     if (n.y < -0.3) {
-      l *= 0.78;
-      h += 0.03;
+      l *= 0.94;
+      h += 0.035;
     } else if (n.y > 0.35) {
-      l *= 1.1;
+      l *= 1.12;
       h -= 0.015;
     }
+    l = Math.max(l, 0.2);
     tmp.setHSL(h, Math.min(1, hsl.s * 1.05), Math.min(0.8, l));
-    if (n.y < -0.3) tmp.lerp(this.cool, 0.15);
+    if (n.y < -0.3) tmp.lerp(this.cool, 0.3);
+    else if (n.y > 0.35 && jitter > 0.55) tmp.lerp(this.ochre, 0.16 * (jitter - 0.45));
   }
 
   /** Faceted lump coloured from the painting round (u, v); `shade` darkens hidden interior lumps. */
   private lump(c: V3, r: V3, u: number, v: number, ru: number, rv: number, tone: THREE.Color, shade: number, roll: number): void {
     this.masses.facet(this.rand, c, r, (x, y, n, out) => {
-      this.tint(u + x * ru, v - y * rv, n, tone, shade, hash2(Math.round(x * 50), Math.round(y * 50), Math.round(c[0] * 10)));
+      this.tint(u + x * ru, v - y * rv, n, tone, Math.max(shade, 0.9), hash2(Math.round(x * 50), Math.round(y * 50), Math.round(c[0] * 10)));
       out.copy(this.tmp);
     }, 0.3, roll);
   }

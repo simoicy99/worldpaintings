@@ -48,7 +48,7 @@ export const createWorld = makeAtelier({
     const cloth = buildCloth(a, eye, depth, sample);
     buildBasket(a, eye, depth, sample);
     buildBottle(a, eye, depth);
-    buildPlate(a, eye, depth);
+    buildPlate(a, eye, depth, sample);
     buildLooseApples(a, eye, depth, sample, cloth.top);
     buildRoom(a, eye, depth, sample);
     depth.finish();

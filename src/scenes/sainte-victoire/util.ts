@@ -137,6 +137,8 @@ export function noise3(x: number, y: number, z: number): number {
 export class Masses {
   private readonly soft: THREE.BufferGeometry[] = [];
   private readonly hard: THREE.BufferGeometry[] = [];
+  /** foliage: facet colours stay flat patches, but the light rounds over the whole mass (no block edges) */
+  private readonly leaves: THREE.BufferGeometry[] = [];
 
   /**
    * One chipped patch of foliage: a faceted, flat-shaded lump with a flatter underside.
@@ -168,6 +170,16 @@ export class Masses {
     geo.computeVertexNormals();
     const p = geo.getAttribute('position') as THREE.BufferAttribute;
     const nor = geo.getAttribute('normal') as THREE.BufferAttribute;
+    // the facet's own normal picks its paint; the light follows the lump's rounded body
+    const soft = new Float32Array(p.count * 3);
+    const sn3 = new THREE.Vector3();
+    const fn3 = new THREE.Vector3();
+    for (let i = 0; i < p.count; i++) {
+      sn3.set(p.getX(i) / Math.max(r[0], 1e-3) ** 2, p.getY(i) / Math.max(r[1], 1e-3) ** 2, p.getZ(i) / Math.max(r[2], 1e-3) ** 2).normalize();
+      fn3.fromBufferAttribute(nor, i);
+      sn3.multiplyScalar(0.72).addScaledVector(fn3, 0.28).normalize();
+      soft.set([sn3.x, sn3.y, sn3.z], i * 3);
+    }
     const col = new Float32Array(p.count * 3);
     const t = new THREE.Color();
     const n = new THREE.Vector3();
@@ -182,7 +194,8 @@ export class Masses {
     }
     geo.translate(c[0], c[1], c[2]);
     geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
-    this.hard.push(geo);
+    geo.setAttribute('normal', new THREE.BufferAttribute(soft, 3));
+    this.leaves.push(geo);
   }
 
   /**
@@ -221,11 +234,17 @@ export class Masses {
   }
 
   /** Ready-made flat-shaded triangles (world positions, one colour per vertex). */
-  raw(positions: number[], colors: number[]): void {
+  raw(positions: number[], colors: number[], normals?: number[]): void {
     if (!positions.length) return;
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
     geo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+    if (normals && normals.length === positions.length) {
+      // foliage with its own rounded normals: smooth-lit with the other leaf masses
+      geo.setAttribute('normal', new THREE.Float32BufferAttribute(normals, 3));
+      this.leaves.push(geo);
+      return;
+    }
     geo.computeVertexNormals();
     this.hard.push(geo);
   }
@@ -321,6 +340,7 @@ export class Masses {
     };
     emit(this.soft, 'wood', false);
     emit(this.hard, 'facets', true);
+    emit(this.leaves, 'leaves', false);
   }
 }
 

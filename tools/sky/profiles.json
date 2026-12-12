@@ -1,0 +1,120 @@
+{
+  "_doc": "keyClip: {view: [[u0, v0, u1, v1]...]} limits a view's keyed open sky to those rects. Hand-authored sky sources per world for tools/sky/bake_skies.py. crops: genuine open sky only, [image, u0, v0, u1, v1] top-left normalised (image: original | left | right | back | surround); the bake keys out anything inside a crop that is not sky (branches, a spire). runtime: copied into src/atelier/sky-data.json. cloud: strength of the quilted cloud tile; deck: height of the cloud deck (perspective, lower = flatter banks at the horizon); scale: tile size multiplier; marks: 'tile' (the painter's own strokes in the tile) or 'dots' (divisionist pigment at the measured dot size and palette); glows: [azimuth deg (+ right of the painter's forward), elevation deg, half-width az deg, half-height deg, colour, amount]; zenith/horizon/upper: optional colour overrides; keyViews: false keeps every study's paint to its top (abstract works); haze: horizon haze 0..1.",
+  "circus-sideshow": {
+    "crops": [["left", 0.02, 0.03, 0.98, 0.5], ["right", 0.02, 0.03, 0.6, 0.45], ["back", 0.36, 0.0, 0.52, 0.1], ["original", 0.005, 0.09, 0.11, 0.32]],
+    "keyClip": {"original": [[0.0, 0.07, 0.13, 0.36]]},
+    "cloud": 0.35, "deck": 0.9, "scale": 1.6, "marks": "dots", "dotAmount": 1.0, "haze": 0.35, "tileRes": 0.25,
+    "zenith": "#1d1b3c", "upper": "#2c2850", "horizon": "#5b4f6e",
+    "glows": [[0, 16, 55, 16, "#9a7461", 0.42], [0, 4, 95, 7, "#8c6c66", 0.3], [180, 6, 70, 10, "#86685f", 0.28], [-95, 2, 40, 5, "#6d5a66", 0.18]],
+    "_note": "Seurat's dusk: indigo zenith, violet low sky, gas light spilling warm over the booth in front and along the lit promenade behind"
+  },
+  "grande-jatte": {
+    "crops": [["left", 0.0, 0.0, 0.55, 0.12], ["right", 0.0, 0.0, 0.14, 0.1], ["surround", 0.0, 0.0, 0.18, 0.1], ["original", 0.02, 0.0, 0.17, 0.045]],
+    "cloud": 0.35, "deck": 0.7, "scale": 1.4, "marks": "dots", "dotAmount": 0.9, "haze": 0.3, "tileRes": 0.25,
+    "glows": [[-60, 25, 80, 30, "#d8d6c0", 0.12]],
+    "_note": "Seurat's noon: pale blue-white haze over the Seine, warm sun from the left"
+  },
+  "toledo": {
+    "crops": [["original", 0.0, 0.0, 1.0, 0.22], ["left", 0.0, 0.0, 1.0, 0.58], ["right", 0.0, 0.0, 0.85, 0.58], ["back", 0.0, 0.0, 1.0, 0.6]],
+    "cloud": 1.0, "deck": 0.55, "scale": 1.0, "marks": "tile", "haze": 0.15,
+    "glows": [[110, 24, 30, 14, "#b9a47d", 0.22]],
+    "_note": "El Greco's storm: blue-green black with torn silver cloud; the right study's break of light kept as a glow"
+  },
+  "gulf-stream": {
+    "crops": [["original", 0.0, 0.0, 0.78, 0.13], ["left", 0.0, 0.0, 1.0, 0.25], ["right", 0.0, 0.0, 0.66, 0.2], ["back", 0.17, 0.0, 1.0, 0.2]],
+    "cloud": 0.85, "deck": 0.5, "scale": 1.0, "marks": "tile", "haze": 0.35,
+    "_note": "Homer: warm grey squall cloud over a pale band at the sea"
+  },
+  "landers-peak": {
+    "crops": [["original", 0.0, 0.0, 1.0, 0.08], ["left", 0.5, 0.0, 1.0, 0.2], ["right", 0.2, 0.0, 1.0, 0.11], ["back", 0.58, 0.0, 1.0, 0.16], ["surround", 0.0, 0.0, 1.0, 0.24]],
+    "cloud": 0.9, "deck": 0.6, "scale": 1.0, "marks": "tile", "haze": 0.45,
+    "_note": "Bierstadt: clear summer blue, cream cumulus, luminous haze over the ranges"
+  },
+  "andes": {
+    "crops": [["original", 0.0, 0.0, 1.0, 0.1], ["right", 0.3, 0.04, 0.85, 0.17], ["surround", 0.0, 0.0, 1.0, 0.27]],
+    "cloud": 0.9, "deck": 0.6, "scale": 1.0, "marks": "tile", "haze": 0.45,
+    "_note": "Church: high blue with drifting white cloud"
+  },
+  "snap-the-whip": {
+    "crops": [["original", 0.0, 0.0, 1.0, 0.28], ["left", 0.16, 0.0, 1.0, 0.24], ["right", 0.0, 0.0, 1.0, 0.13], ["back", 0.45, 0.0, 1.0, 0.24], ["surround", 0.0, 0.0, 1.0, 0.4]],
+    "cloud": 1.0, "deck": 0.5, "scale": 1.0, "marks": "tile", "haze": 0.3,
+    "_note": "Homer: rows of small white cumulus on clear blue"
+  },
+  "song-lark": {
+    "crops": [["original", 0.0, 0.0, 0.44, 0.28], ["original", 0.68, 0.0, 1.0, 0.28], ["left", 0.0, 0.0, 1.0, 0.3], ["right", 0.0, 0.0, 0.58, 0.3], ["back", 0.3, 0.0, 1.0, 0.27], ["surround", 0.0, 0.0, 1.0, 0.55]],
+    "cloud": 0.45, "deck": 0.8, "scale": 1.2, "marks": "tile", "haze": 0.2,
+    "glows": [[-20, 3, 70, 9, "#d9896a", 0.35]],
+    "_note": "Breton: dawn, rose and orange at the horizon on the sun's side, olive grey above"
+  },
+  "wheat-cypresses": {
+    "crops": [["original", 0.0, 0.0, 0.68, 0.45], ["left", 0.3, 0.0, 1.0, 0.3], ["right", 0.0, 0.0, 1.0, 0.25], ["back", 0.0, 0.0, 1.0, 0.28]],
+    "cloud": 1.0, "deck": 0.7, "scale": 1.0, "marks": "tile", "haze": 0.1,
+    "_note": "Van Gogh: turquoise and cobalt with thick swirling white cloud"
+  },
+  "flowering-orchard": {
+    "crops": [["original", 0.3, 0.0, 0.95, 0.12], ["left", 0.1, 0.0, 0.9, 0.15], ["right", 0.2, 0.03, 0.6, 0.2], ["back", 0.3, 0.0, 0.9, 0.12]],
+    "cloud": 0.5, "deck": 0.8, "scale": 1.0, "marks": "tile", "haze": 0.2,
+    "_note": "Van Gogh, Arles spring: warm grey hatched sky"
+  },
+  "winter-boulevard": {
+    "crops": [["original", 0.0, 0.0, 0.45, 0.14], ["left", 0.6, 0.0, 1.0, 0.2], ["right", 0.0, 0.0, 0.45, 0.2], ["surround", 0.25, 0.0, 0.75, 0.22]],
+    "cloud": 0.6, "deck": 0.8, "scale": 1.0, "marks": "tile", "haze": 0.4,
+    "_note": "Pissarro: grey winter morning, lilac and silver scumble"
+  },
+  "dutch-arbor": {
+    "crops": [["left", 0.9, 0.0, 1.0, 0.1], ["right", 0.8, 0.05, 0.95, 0.2], ["back", 0.55, 0.17, 0.75, 0.3]],
+    "cloud": 0.6, "deck": 0.6, "scale": 1.0, "marks": "tile", "haze": 0.35,
+    "_note": "de Hooch: soft Dutch summer, pale blue with white cloud"
+  },
+  "calves": {
+    "crops": [["original", 0.0, 0.0, 1.0, 0.1], ["left", 0.0, 0.0, 1.0, 0.1], ["right", 0.0, 0.0, 1.0, 0.1], ["back", 0.5, 0.0, 1.0, 0.1], ["surround", 0.0, 0.0, 1.0, 0.2]],
+    "cloud": 0.35, "deck": 0.8, "scale": 1.2, "marks": "tile", "haze": 0.3,
+    "_note": "Bonheur: still mauve-grey evening over the Pyrenees"
+  },
+  "campo-angelo": {
+    "crops": [["original", 0.0, 0.0, 0.37, 0.2], ["original", 0.5, 0.0, 0.88, 0.22], ["left", 0.35, 0.0, 0.7, 0.22], ["right", 0.0, 0.0, 0.65, 0.22], ["back", 0.05, 0.0, 1.0, 0.17]],
+    "cloud": 0.8, "deck": 0.6, "scale": 1.0, "marks": "tile", "haze": 0.3,
+    "_note": "Canaletto: deep blue with soft white cumulus"
+  },
+  "delaware-crossing": {
+    "crops": [["original", 0.0, 0.0, 0.55, 0.28], ["original", 0.76, 0.0, 1.0, 0.25], ["left", 0.0, 0.0, 0.8, 0.3], ["right", 0.35, 0.0, 1.0, 0.3], ["back", 0.3, 0.0, 1.0, 0.25]],
+    "cloud": 0.85, "deck": 0.55, "scale": 1.0, "marks": "tile", "haze": 0.3,
+    "glows": [[-25, 6, 45, 9, "#d7c7a0", 0.25]],
+    "_note": "Leutze: heavy winter storm with the dawn break low ahead"
+  },
+  "horse-fair": {
+    "crops": [["original", 0.0, 0.0, 0.22, 0.24], ["left", 0.0, 0.0, 0.6, 0.3], ["right", 0.0, 0.0, 0.6, 0.3]],
+    "cloud": 0.9, "deck": 0.55, "scale": 1.0, "marks": "tile", "haze": 0.3,
+    "_note": "Bonheur: grey storm cloud with blue breaks over the dust"
+  },
+  "knitting": {
+    "crops": [["left", 0.88, 0.0, 1.0, 0.1], ["right", 0.38, 0.02, 0.6, 0.2], ["back", 0.6, 0.12, 0.75, 0.25]],
+    "cloud": 0.5, "deck": 0.7, "scale": 1.0, "marks": "tile", "haze": 0.4,
+    "_note": "Morisot: pale summer haze above the garden"
+  },
+  "oxbow": {
+    "crops": [["original", 0.06, 0.0, 1.0, 0.42], ["left", 0.78, 0.0, 1.0, 0.4], ["right", 0.3, 0.0, 1.0, 0.38], ["back", 0.3, 0.0, 0.75, 0.28], ["surround", 0.0, 0.0, 1.0, 0.42]],
+    "cloud": 1.0, "deck": 0.5, "scale": 1.0, "marks": "tile", "haze": 0.3,
+    "_note": "Cole: thunderstorm passing off to the left, clearing to the right"
+  },
+  "salisbury": {
+    "crops": [["original", 0.3, 0.0, 0.52, 0.42], ["original", 0.65, 0.0, 0.78, 0.4], ["left", 0.45, 0.05, 0.8, 0.3], ["right", 0.25, 0.05, 1.0, 0.25], ["back", 0.3, 0.05, 0.7, 0.25], ["surround", 0.0, 0.0, 1.0, 0.55]],
+    "cloud": 1.0, "deck": 0.55, "scale": 1.0, "marks": "tile", "haze": 0.3,
+    "_note": "Constable: blue with heaped white and grey cumulus"
+  },
+  "seashore": {
+    "crops": [["original", 0.5, 0.0, 1.0, 0.12], ["left", 0.85, 0.0, 1.0, 0.3], ["right", 0.8, 0.0, 1.0, 0.3], ["surround", 0.45, 0.0, 1.0, 0.2]],
+    "cloud": 0.7, "deck": 0.6, "scale": 1.0, "marks": "tile", "haze": 0.3,
+    "_note": "Renoir: feathery blue and white strokes over the Channel"
+  },
+  "villeneuve-bridge": {
+    "crops": [["original", 0.18, 0.0, 1.0, 0.27], ["left", 0.0, 0.0, 0.5, 0.28], ["left", 0.7, 0.0, 1.0, 0.18], ["right", 0.15, 0.0, 1.0, 0.3], ["back", 0.0, 0.0, 0.45, 0.25], ["surround", 0.0, 0.0, 1.0, 0.3]],
+    "cloud": 1.0, "deck": 0.55, "scale": 1.0, "marks": "tile", "haze": 0.25,
+    "_note": "Sisley: bright cobalt with dabbed white cumulus"
+  },
+  "improvisation-30": {
+    "crops": [["original", 0.0, 0.0, 0.3, 0.22], ["left", 0.0, 0.0, 1.0, 0.25], ["back", 0.0, 0.0, 1.0, 0.25]],
+    "cloud": 0.9, "deck": 0.8, "scale": 1.0, "marks": "tile", "haze": 0.1, "keyViews": false,
+    "_note": "Kandinsky: no sky to key; the views keep their colour to their tops and the continuation carries the canvas's own fields of colour"
+  }
+}
