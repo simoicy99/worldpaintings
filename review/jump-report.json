@@ -1446,7 +1446,7 @@
           "width": 66.296875,
           "height": 66.296875
         },
-        "airborne_scene_mean_diff_0_255": 15.844,
+        "airborne_scene_mean_diff_0_255": 14.893,
         "after_landing_scene_mean_diff_0_255": 0.0
       },
       "status": "passed"
@@ -1546,7 +1546,7 @@
           "width": 66.296875,
           "height": 66.296875
         },
-        "airborne_scene_mean_diff_0_255": 38.859,
+        "airborne_scene_mean_diff_0_255": 40.809,
         "after_landing_scene_mean_diff_0_255": 0.0
       },
       "status": "passed"
@@ -2254,9 +2254,5 @@
   },
   "errors": [],
   "desktop_method": "Real keyboard events with reproducible browser animation frames. Height measured above ground using actual viewer position.",
-  "mobile_method": "Chrome iPhone touch emulation, true touch tap on the public jump button; scene-only images sampled before, while airborne and after landing.",
-  "retried_after_navigation_timeout": {
-    "grande-jatte": "Page.goto: net::ERR_NETWORK_IO_SUSPENDED at https://simoicy99.github.io/worldpaintings/?world=grande-jatte\nCall log:\n  - navigating to \"https://simoicy99.github.io/worldpaintings/?world=grande-jatte\", waiting until \"networkidle\"\n",
-    "dutch-arbor": "Page.goto: Timeout 55000ms exceeded.\nCall log:\n  - navigating to \"https://simoicy99.github.io/worldpaintings/?world=dutch-arbor&review=1\", waiting until \"networkidle\"\n"
-  }
+  "mobile_method": "Chrome iPhone touch emulation, true touch tap on the public jump button; scene-only images sampled before, while airborne and after landing."
 }
