@@ -1,7 +1,7 @@
 world: gulf-stream
-manifest revision: 60125dc0c4fb860e518ee2bf74b6f73862ea91b8
-capture git head: 60125dc0c4fb860e518ee2bf74b6f73862ea91b8
+manifest revision: 7583c66e5cc37b32b43a1c526e3abe9baa8f04fe
+capture git head: 7583c66e5cc37b32b43a1c526e3abe9baa8f04fe
 capture dirty paths: 0
-capture finished: 2026-12-11T09:17:22+00:00
+capture finished: 2026-12-12T08:05:59+00:00
 plan sha256: fe5b6254489d6f111f754a4af94d14aaa12af6bb42e32cfbd68dc528fd475e01
 validation: validation.json passed

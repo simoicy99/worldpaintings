@@ -1,5 +1,5 @@
 {
-  "base": "https://simoicy99.github.io/worldpaintings/",
+  "base": "http://127.0.0.1:4942/",
   "worlds": {
     "paris": {
       "keyboard": {
@@ -196,7 +196,7 @@
           "width": 66.296875,
           "height": 66.296875
         },
-        "airborne_scene_mean_diff_0_255": 19.41,
+        "airborne_scene_mean_diff_0_255": 19.187,
         "after_landing_scene_mean_diff_0_255": 0.0
       },
       "status": "passed"
@@ -246,7 +246,7 @@
           "width": 66.296875,
           "height": 66.296875
         },
-        "airborne_scene_mean_diff_0_255": 28.879,
+        "airborne_scene_mean_diff_0_255": 29.14,
         "after_landing_scene_mean_diff_0_255": 0.0
       },
       "status": "passed"
@@ -296,7 +296,7 @@
           "width": 66.296875,
           "height": 66.296875
         },
-        "airborne_scene_mean_diff_0_255": 19.27,
+        "airborne_scene_mean_diff_0_255": 19.241,
         "after_landing_scene_mean_diff_0_255": 0.0
       },
       "status": "passed"
@@ -396,7 +396,7 @@
           "width": 66.296875,
           "height": 66.296875
         },
-        "airborne_scene_mean_diff_0_255": 12.14,
+        "airborne_scene_mean_diff_0_255": 13.02,
         "after_landing_scene_mean_diff_0_255": 0.0
       },
       "status": "passed"
@@ -446,7 +446,7 @@
           "width": 66.296875,
           "height": 66.296875
         },
-        "airborne_scene_mean_diff_0_255": 11.483,
+        "airborne_scene_mean_diff_0_255": 9.977,
         "after_landing_scene_mean_diff_0_255": 0.0
       },
       "status": "passed"
@@ -496,7 +496,7 @@
           "width": 66.296875,
           "height": 66.296875
         },
-        "airborne_scene_mean_diff_0_255": 5.149,
+        "airborne_scene_mean_diff_0_255": 5.135,
         "after_landing_scene_mean_diff_0_255": 0.0
       },
       "status": "passed"
@@ -546,7 +546,7 @@
           "width": 66.296875,
           "height": 66.296875
         },
-        "airborne_scene_mean_diff_0_255": 3.349,
+        "airborne_scene_mean_diff_0_255": 3.457,
         "after_landing_scene_mean_diff_0_255": 0.0
       },
       "status": "passed"
@@ -596,7 +596,7 @@
           "width": 66.296875,
           "height": 66.296875
         },
-        "airborne_scene_mean_diff_0_255": 6.978,
+        "airborne_scene_mean_diff_0_255": 7.691,
         "after_landing_scene_mean_diff_0_255": 0.0
       },
       "status": "passed"
@@ -646,7 +646,7 @@
           "width": 66.296875,
           "height": 66.296875
         },
-        "airborne_scene_mean_diff_0_255": 13.079,
+        "airborne_scene_mean_diff_0_255": 12.437,
         "after_landing_scene_mean_diff_0_255": 0.0
       },
       "status": "passed"
@@ -696,7 +696,7 @@
           "width": 66.296875,
           "height": 66.296875
         },
-        "airborne_scene_mean_diff_0_255": 25.585,
+        "airborne_scene_mean_diff_0_255": 24.751,
         "after_landing_scene_mean_diff_0_255": 0.0
       },
       "status": "passed"
@@ -746,7 +746,7 @@
           "width": 66.296875,
           "height": 66.296875
         },
-        "airborne_scene_mean_diff_0_255": 10.369,
+        "airborne_scene_mean_diff_0_255": 9.934,
         "after_landing_scene_mean_diff_0_255": 0.0
       },
       "status": "passed"
@@ -796,7 +796,7 @@
           "width": 66.296875,
           "height": 66.296875
         },
-        "airborne_scene_mean_diff_0_255": 5.121,
+        "airborne_scene_mean_diff_0_255": 5.141,
         "after_landing_scene_mean_diff_0_255": 0.0
       },
       "status": "passed"
@@ -846,7 +846,7 @@
           "width": 66.296875,
           "height": 66.296875
         },
-        "airborne_scene_mean_diff_0_255": 14.653,
+        "airborne_scene_mean_diff_0_255": 14.625,
         "after_landing_scene_mean_diff_0_255": 0.0
       },
       "status": "passed"
@@ -896,7 +896,7 @@
           "width": 66.296875,
           "height": 66.296875
         },
-        "airborne_scene_mean_diff_0_255": 17.773,
+        "airborne_scene_mean_diff_0_255": 17.695,
         "after_landing_scene_mean_diff_0_255": 0.0
       },
       "status": "passed"
@@ -946,7 +946,7 @@
           "width": 66.296875,
           "height": 66.296875
         },
-        "airborne_scene_mean_diff_0_255": 12.347,
+        "airborne_scene_mean_diff_0_255": 12.423,
         "after_landing_scene_mean_diff_0_255": 0.0
       },
       "status": "passed"
@@ -996,7 +996,7 @@
           "width": 66.296875,
           "height": 66.296875
         },
-        "airborne_scene_mean_diff_0_255": 18.851,
+        "airborne_scene_mean_diff_0_255": 22.056,
         "after_landing_scene_mean_diff_0_255": 0.0
       },
       "status": "passed"
@@ -1046,7 +1046,7 @@
           "width": 66.296875,
           "height": 66.296875
         },
-        "airborne_scene_mean_diff_0_255": 11.461,
+        "airborne_scene_mean_diff_0_255": 11.218,
         "after_landing_scene_mean_diff_0_255": 0.0
       },
       "status": "passed"
@@ -1096,7 +1096,7 @@
           "width": 66.296875,
           "height": 66.296875
         },
-        "airborne_scene_mean_diff_0_255": 25.102,
+        "airborne_scene_mean_diff_0_255": 24.191,
         "after_landing_scene_mean_diff_0_255": 0.0
       },
       "status": "passed"
@@ -1146,7 +1146,7 @@
           "width": 66.296875,
           "height": 66.296875
         },
-        "airborne_scene_mean_diff_0_255": 29.379,
+        "airborne_scene_mean_diff_0_255": 28.898,
         "after_landing_scene_mean_diff_0_255": 0.0
       },
       "status": "passed"
@@ -1246,7 +1246,7 @@
           "width": 66.296875,
           "height": 66.296875
         },
-        "airborne_scene_mean_diff_0_255": 12.073,
+        "airborne_scene_mean_diff_0_255": 11.874,
         "after_landing_scene_mean_diff_0_255": 0.0
       },
       "status": "passed"
@@ -1296,7 +1296,7 @@
           "width": 66.296875,
           "height": 66.296875
         },
-        "airborne_scene_mean_diff_0_255": 24.342,
+        "airborne_scene_mean_diff_0_255": 23.891,
         "after_landing_scene_mean_diff_0_255": 0.0
       },
       "status": "passed"
@@ -1346,7 +1346,7 @@
           "width": 66.296875,
           "height": 66.296875
         },
-        "airborne_scene_mean_diff_0_255": 2.683,
+        "airborne_scene_mean_diff_0_255": 2.693,
         "after_landing_scene_mean_diff_0_255": 0.0
       },
       "status": "passed"
@@ -1396,7 +1396,7 @@
           "width": 66.296875,
           "height": 66.296875
         },
-        "airborne_scene_mean_diff_0_255": 15.907,
+        "airborne_scene_mean_diff_0_255": 16.058,
         "after_landing_scene_mean_diff_0_255": 0.0
       },
       "status": "passed"
@@ -1596,7 +1596,7 @@
           "width": 66.296875,
           "height": 66.296875
         },
-        "airborne_scene_mean_diff_0_255": 16.39,
+        "airborne_scene_mean_diff_0_255": 16.586,
         "after_landing_scene_mean_diff_0_255": 0.0
       },
       "status": "passed"
@@ -1646,7 +1646,7 @@
           "width": 66.296875,
           "height": 66.296875
         },
-        "airborne_scene_mean_diff_0_255": 25.793,
+        "airborne_scene_mean_diff_0_255": 25.449,
         "after_landing_scene_mean_diff_0_255": 0.0
       },
       "status": "passed"
@@ -1696,7 +1696,7 @@
           "width": 66.296875,
           "height": 66.296875
         },
-        "airborne_scene_mean_diff_0_255": 15.614,
+        "airborne_scene_mean_diff_0_255": 16.367,
         "after_landing_scene_mean_diff_0_255": 0.0
       },
       "status": "passed"
@@ -1746,7 +1746,7 @@
           "width": 66.296875,
           "height": 66.296875
         },
-        "airborne_scene_mean_diff_0_255": 3.289,
+        "airborne_scene_mean_diff_0_255": 3.039,
         "after_landing_scene_mean_diff_0_255": 0.0
       },
       "status": "passed"
@@ -1796,7 +1796,7 @@
           "width": 66.296875,
           "height": 66.296875
         },
-        "airborne_scene_mean_diff_0_255": 28.203,
+        "airborne_scene_mean_diff_0_255": 28.467,
         "after_landing_scene_mean_diff_0_255": 0.0
       },
       "status": "passed"
@@ -1846,7 +1846,7 @@
           "width": 66.296875,
           "height": 66.296875
         },
-        "airborne_scene_mean_diff_0_255": 14.218,
+        "airborne_scene_mean_diff_0_255": 13.764,
         "after_landing_scene_mean_diff_0_255": 0.0
       },
       "status": "passed"
@@ -1896,7 +1896,7 @@
           "width": 66.296875,
           "height": 66.296875
         },
-        "airborne_scene_mean_diff_0_255": 41.297,
+        "airborne_scene_mean_diff_0_255": 39.095,
         "after_landing_scene_mean_diff_0_255": 0.0
       },
       "status": "passed"
@@ -1946,7 +1946,7 @@
           "width": 66.296875,
           "height": 66.296875
         },
-        "airborne_scene_mean_diff_0_255": 11.26,
+        "airborne_scene_mean_diff_0_255": 12.369,
         "after_landing_scene_mean_diff_0_255": 0.0
       },
       "status": "passed"
@@ -1996,7 +1996,7 @@
           "width": 66.296875,
           "height": 66.296875
         },
-        "airborne_scene_mean_diff_0_255": 21.886,
+        "airborne_scene_mean_diff_0_255": 22.629,
         "after_landing_scene_mean_diff_0_255": 0.0
       },
       "status": "passed"
@@ -2046,7 +2046,7 @@
           "width": 66.296875,
           "height": 66.296875
         },
-        "airborne_scene_mean_diff_0_255": 23.437,
+        "airborne_scene_mean_diff_0_255": 23.06,
         "after_landing_scene_mean_diff_0_255": 0.0
       },
       "status": "passed"
@@ -2096,7 +2096,7 @@
           "width": 66.296875,
           "height": 66.296875
         },
-        "airborne_scene_mean_diff_0_255": 32.274,
+        "airborne_scene_mean_diff_0_255": 33.325,
         "after_landing_scene_mean_diff_0_255": 0.0
       },
       "status": "passed"
@@ -2146,7 +2146,7 @@
           "width": 66.296875,
           "height": 66.296875
         },
-        "airborne_scene_mean_diff_0_255": 20.27,
+        "airborne_scene_mean_diff_0_255": 20.222,
         "after_landing_scene_mean_diff_0_255": 0.0
       },
       "status": "passed"
@@ -2196,7 +2196,7 @@
           "width": 66.296875,
           "height": 66.296875
         },
-        "airborne_scene_mean_diff_0_255": 25.852,
+        "airborne_scene_mean_diff_0_255": 26.008,
         "after_landing_scene_mean_diff_0_255": 0.0
       },
       "status": "passed"
@@ -2246,7 +2246,7 @@
           "width": 66.296875,
           "height": 66.296875
         },
-        "airborne_scene_mean_diff_0_255": 24.539,
+        "airborne_scene_mean_diff_0_255": 25.008,
         "after_landing_scene_mean_diff_0_255": 0.0
       },
       "status": "passed"

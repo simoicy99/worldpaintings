@@ -1,7 +1,7 @@
 world: giverny
-manifest revision: 63b631a60ea989b413afe2ab509a71dcc918e7aa
-capture git head: 63b631a60ea989b413afe2ab509a71dcc918e7aa
-capture dirty paths: 116
-capture finished: 2026-12-11T04:22:32+00:00
+manifest revision: 376bbb25af0b3027e12bbdfee259a30be3b28695
+capture git head: 376bbb25af0b3027e12bbdfee259a30be3b28695
+capture dirty paths: 0
+capture finished: 2026-12-12T07:54:48+00:00
 plan sha256: bc4655f1d39da6bc7f3f511527ae84d8236e102e858426a2f7d12a0ea77c6a6f
 validation: validation.json passed

@@ -1,0 +1,156 @@
+{
+ "format": 1,
+ "units": "metres; +y up, +z toward the customer, +x her left",
+ "counts": {
+  "vertices": 13965,
+  "triangles": 25314
+ },
+ "parts": {
+  "skin": 0,
+  "cloth": 1,
+  "shawl": 2,
+  "hair": 3,
+  "eye": 4,
+  "lash": 5,
+  "linen": 6,
+  "paper": 7,
+  "metal": 8,
+  "jet": 9,
+  "face": 10,
+  "hairpaint": 11
+ },
+ "bounds": [
+  [
+   -0.2238,
+   -0.0432,
+   -0.1008
+  ],
+  [
+   0.2111,
+   0.7905,
+   0.6144
+  ]
+ ],
+ "landmarks": {
+  "eyeL": [
+   -0.0223,
+   0.6521,
+   0.2512
+  ],
+  "eyeR": [
+   -0.0741,
+   0.6501,
+   0.2256
+  ],
+  "headTop": [
+   -0.0106,
+   0.7709,
+   0.1531
+  ],
+  "chin": [
+   -0.0445,
+   0.5436,
+   0.2393
+  ],
+  "ticket": [
+   -0.1244,
+   0.3707,
+   0.5717
+  ],
+  "handR": [
+   -0.1595,
+   0.3615,
+   0.5662
+  ],
+  "handL": [
+   0.0909,
+   0.265,
+   0.3847
+  ],
+  "forearmUnderside": 0.2416,
+  "fingersLow": 0.2271,
+  "shoulders": [
+   [
+    0.1552,
+    0.4747,
+    0.1236
+   ],
+   [
+    -0.1589,
+    0.4799,
+    0.0966
+   ]
+  ],
+  "elbows": [
+   [
+    0.1808,
+    0.2736,
+    0.192
+   ],
+   [
+    -0.1931,
+    0.3263,
+    0.2416
+   ]
+  ]
+ },
+ "sections": {
+  "position": {
+   "offset": 0,
+   "length": 83790,
+   "type": "int16"
+  },
+  "normal": {
+   "offset": 83792,
+   "length": 41895,
+   "type": "int8"
+  },
+  "color": {
+   "offset": 125688,
+   "length": 41895,
+   "type": "uint8"
+  },
+  "part": {
+   "offset": 167584,
+   "length": 13965,
+   "type": "uint8"
+  },
+  "uv": {
+   "offset": 181552,
+   "length": 55860,
+   "type": "uint16"
+  },
+  "mh": {
+   "offset": 237412,
+   "length": 27930,
+   "type": "uint16"
+  },
+  "puv": {
+   "offset": 265344,
+   "length": 55860,
+   "type": "uint16"
+  },
+  "index": {
+   "offset": 321204,
+   "length": 151884,
+   "type": "uint16"
+  }
+ },
+ "positionRange": [
+  [
+   -0.223829,
+   -0.043217,
+   -0.100758
+  ],
+  [
+   0.211138,
+   0.790466,
+   0.614409
+  ]
+ ],
+ "pigment": {
+  "uv": "skin and bodice vertices carry the neutral MakeHuman base.obj UV (vt, unflipped: v=0 at the image bottom) and base.obj vertex index (mh; 65535 = not from the body mesh)",
+  "rest": "rest XYZ = base.obj v[mh] (decimetres, unsculpted, unposed)",
+  "texture": "seller-pigment.webp, if present, is sampled with puv (references/circus-sideshow/seller-pigment/README.md cylinder from rest XYZ; u stored /2, seam unwrapped to u+1) on parts 10 (head and neck skin above rest y 5.6), 11 (hair shell) and 4 (eyes, from the eye patches)"
+ }
+}

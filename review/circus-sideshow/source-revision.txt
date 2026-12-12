@@ -1,7 +1,7 @@
 world: circus-sideshow
-manifest revision: bca969a9c983c4f6e78f47282647aaa77ea6ce67
-capture git head: bca969a9c983c4f6e78f47282647aaa77ea6ce67
+manifest revision: 376bbb25af0b3027e12bbdfee259a30be3b28695
+capture git head: 376bbb25af0b3027e12bbdfee259a30be3b28695
 capture dirty paths: 0
-capture finished: 2026-12-11T09:01:49+00:00
+capture finished: 2026-12-12T07:47:18+00:00
 plan sha256: 839676f39664e9ce0f765a9545bc1c2cac53f187fb085408134f664b5b4afdcb
 validation: validation.json passed

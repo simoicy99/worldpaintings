@@ -1,0 +1,128 @@
+{
+ "format": 1,
+ "units": "world metres of the gulf-stream scene (+X right, -Z ahead of the painter), already posed",
+ "vertexCount": 13733,
+ "triangleCount": 27208,
+ "position": {
+  "min": [
+   -0.273776,
+   0.681715,
+   -8.593972
+  ],
+  "step": [
+   2.3713538900635404e-05,
+   1.921234691863629e-05,
+   1.4151867284698953e-05
+  ],
+  "decode": "min + (q + 32767) * step"
+ },
+ "sections": {
+  "position": {
+   "offset": 0,
+   "length": 82398
+  },
+  "index": {
+   "offset": 82400,
+   "length": 163248
+  },
+  "color": {
+   "offset": 245648,
+   "length": 41199
+  },
+  "kind": {
+   "offset": 286848,
+   "length": 13733
+  }
+ },
+ "groups": {
+  "body": {
+   "triangles": 16624,
+   "firstTriangle": 0
+  },
+  "trousers": {
+   "triangles": 1370,
+   "firstTriangle": 16624
+  },
+  "head": {
+   "triangles": 9182,
+   "firstTriangle": 17994
+  },
+  "rag": {
+   "triangles": 32,
+   "firstTriangle": 27176
+  }
+ },
+ "kinds": [
+  "skin",
+  "trousers",
+  "hair",
+  "eye",
+  "lip",
+  "palm-sole",
+  "rag"
+ ],
+ "reached": {
+  "Larm": {
+   "got": [
+    1.014,
+    1.276,
+    -8.187
+   ],
+   "painted": [
+    1.014,
+    1.276,
+    -8.187
+   ]
+  },
+  "Rarm": {
+   "got": [
+    0.408,
+    1.305,
+    -8.439
+   ],
+   "painted": [
+    0.408,
+    1.305,
+    -8.439
+   ]
+  },
+  "Lleg": {
+   "got": [
+    0.543,
+    0.764,
+    -7.972
+   ],
+   "painted": [
+    0.543,
+    0.764,
+    -7.972
+   ]
+  },
+  "Rleg": {
+   "got": [
+    -0.076,
+    0.794,
+    -8.506
+   ],
+   "painted": [
+    -0.076,
+    0.794,
+    -8.506
+   ]
+  }
+ },
+ "head": {
+  "centre": [
+   1.0167,
+   1.8015,
+   -8.1964
+  ],
+  "height": 0.2826
+ },
+ "provenance": {
+  "body": "MakeHuman 1.x base mesh body group + tights helper, default skeleton and weights (CC0), references/figure-reconstruction/makehuman; shaped male and posed by this script",
+  "head": "public/art/portrait/heads.bin shared CC0 MakeHuman-derived topology, youth variant positions only, reshaped here; no portrait paint or vertex colour is used",
+  "pigment": "original per-vertex pigment chosen for this world (umber skin, close-cropped hair, pale torn duck trousers), sampled against the Homer original",
+  "tool": "references/gulf-stream/survivor/bake_survivor.py"
+ }
+}
