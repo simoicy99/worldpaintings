@@ -1,6 +1,6 @@
 # Building a walkable world from one picture
 
-December 12, 2026. We walked existing apps, studied papers and code, and have not generated anything with Atlas. The existing Bedroom is the control for the experiment at the end of this guide.
+December 12, 2026. We walked existing apps, studied papers and code, and [tested a local hybrid in The Bedroom](../evidence/bedroom/hybrid/README.md). The proposed World Labs Atlas experiment remains open.
 
 ## Recommendation
 
@@ -113,7 +113,7 @@ Current uploads stay in a private local preview, see [viewer](viewer.md). That p
 
 ## How to decide whether to ship
 
-This experiment has not been run. It uses [AIC 28560 The Bedroom](https://www.artic.edu/artworks/28560/the-bedroom), the [anchors file](../references/bedroom/anchors.json) for image registration, and the [as-built survey](../references/bedroom/overhead.txt) for scale and pose.
+The proposal uses [AIC 28560 The Bedroom](https://www.artic.edu/artworks/28560/the-bedroom) with the [anchors file](../references/bedroom/anchors.json) and the [as-built survey](../references/bedroom/overhead.txt), and a physical phone target is still pending.
 
 The survey gives the camera as eye height 1.25 m, pitch -17.38 degrees, vertical field of view 59.70 degrees, and a 1686 by 1320 picture. The aisle between the near chair and bed is 0.95 m wide, and the entrance half is open floor. This model is an interpretation of the painting, so the pose and scale are assumptions to test.
 

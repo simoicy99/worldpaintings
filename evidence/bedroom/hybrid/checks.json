@@ -1,0 +1,130 @@
+{
+ "ok": true,
+ "base": "http://127.0.0.1:46821",
+ "captures": [
+  "front",
+  "back",
+  "up",
+  "left",
+  "right",
+  "aisle",
+  "cover",
+  "cover-air",
+  "cover-land",
+  "jug",
+  "jug-air",
+  "jug-land",
+  "window",
+  "wash",
+  "zenith",
+  "return",
+  "pillow",
+  "pillow-air",
+  "pillow-land",
+  "seat",
+  "fold",
+  "door",
+  "door-air",
+  "door-land",
+  "side-left",
+  "side-right"
+ ],
+ "checks": [
+  {
+   "name": "cover-air grounded before jump",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "cover-air rise > 0.56",
+   "ok": true,
+   "detail": "0.5997"
+  },
+  {
+   "name": "cover-land grounded and standable",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "cover-land same XZ and pose",
+   "ok": true,
+   "detail": "xz=-0.3888,-1.1232 -> -0.3888,-1.1232"
+  },
+  {
+   "name": "jug-air grounded before jump",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "jug-air rise > 0.56",
+   "ok": true,
+   "detail": "0.5997"
+  },
+  {
+   "name": "jug-land grounded and standable",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "jug-land same XZ and pose",
+   "ok": true,
+   "detail": "xz=-1.4256,-2.6352 -> -1.4256,-2.6352"
+  },
+  {
+   "name": "path1 wash end region",
+   "ok": true,
+   "detail": "0.026 m, radius 0.3"
+  },
+  {
+   "name": "pillow-air grounded before jump",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pillow-air rise > 0.56",
+   "ok": true,
+   "detail": "0.5997"
+  },
+  {
+   "name": "pillow-land grounded and standable",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pillow-land same XZ and pose",
+   "ok": true,
+   "detail": "xz=-0.3024,-2.7648 -> -0.3024,-2.7648"
+  },
+  {
+   "name": "path2 door end region",
+   "ok": true,
+   "detail": "0.006 m, radius 0.35"
+  },
+  {
+   "name": "door-air grounded before jump",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "door-air rise > 0.56",
+   "ok": true,
+   "detail": "0.5997"
+  },
+  {
+   "name": "door-land grounded and standable",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "door-land same XZ and pose",
+   "ok": true,
+   "detail": "xz=-0.3024,-2.7648 -> -0.3024,-2.7648"
+  },
+  {
+   "name": "side lateral travel",
+   "ok": true,
+   "detail": "2.074 m"
+  }
+ ],
+ "errors": []
+}

@@ -7,6 +7,7 @@ You can also **Create a world** from a painting you name or a picture of your ow
 - Play the gallery: <https://simoicy99.github.io/worldpaintings/>
 - Create a world: <https://simoicy99.github.io/worldpaintings/?create=1>
 - Review index with comparisons, walk films and phone checks: <https://simoicy99.github.io/worldpaintings/review/>
+- [Compare six views of The Bedroom before and after the local hybrid trial](https://simoicy99.github.io/worldpaintings/review/bedroom/hybrid/)
 - Walking around the figures, old and revised views of three worlds: <https://simoicy99.github.io/worldpaintings/review/figure-reconstruction/>
 - Walking up close, saved viewpoints and walk films: <https://simoicy99.github.io/worldpaintings/review/walkaround/>
 
