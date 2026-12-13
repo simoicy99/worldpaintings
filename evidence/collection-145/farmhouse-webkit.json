@@ -1,0 +1,727 @@
+{
+  "url": "http://127.0.0.1:46821/?world=nga-52178&review=1&joystick=1",
+  "visible": {
+    "joystick": true,
+    "jump": true
+  },
+  "errors": {
+    "console": [],
+    "shader": [],
+    "exceptions": []
+  },
+  "failures": [],
+  "steps": {
+    "initial": {
+      "renderer": {
+        "drawCalls": 4,
+        "trianglesDrawn": 66084,
+        "geometries": 4,
+        "textures": 4,
+        "programs": 4
+      },
+      "fps": null,
+      "canStand": true,
+      "position": [
+        0,
+        1.6,
+        0
+      ],
+      "headroom": null,
+      "yaw": 0,
+      "jump": {
+        "grounded": true,
+        "offset": 0,
+        "velocity": 0,
+        "apex": 0.6,
+        "jumps": 0,
+        "headroom": null
+      },
+      "error": null
+    },
+    "walk": "skipped (webkit: touch jump only)",
+    "view": "skipped (webkit: touch jump only)",
+    "jump": {
+      "peak_offset_m": 0.6,
+      "peak_t_ms": 343,
+      "grounded_end": true,
+      "apex_state": {
+        "renderer": {
+          "drawCalls": 4,
+          "trianglesDrawn": 66084,
+          "geometries": 4,
+          "textures": 4,
+          "programs": 4
+        },
+        "fps": null,
+        "canStand": true,
+        "position": [
+          0,
+          2.1405,
+          0
+        ],
+        "headroom": null,
+        "yaw": 0,
+        "jump": {
+          "grounded": false,
+          "offset": 0.5405,
+          "velocity": 1.4226,
+          "apex": 0.6,
+          "jumps": 1,
+          "headroom": 0.6
+        },
+        "error": null
+      },
+      "end_state": {
+        "renderer": {
+          "drawCalls": 4,
+          "trianglesDrawn": 66084,
+          "geometries": 4,
+          "textures": 4,
+          "programs": 4
+        },
+        "fps": null,
+        "canStand": true,
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "headroom": null,
+        "yaw": 0,
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 1,
+          "headroom": 0.6
+        },
+        "error": null
+      },
+      "offset_samples": [
+        {
+          "t": 10,
+          "offset": 0,
+          "grounded": true
+        },
+        {
+          "t": 27,
+          "offset": 0,
+          "grounded": true
+        },
+        {
+          "t": 44,
+          "offset": 0,
+          "grounded": true
+        },
+        {
+          "t": 61,
+          "offset": 0,
+          "grounded": true
+        },
+        {
+          "t": 77,
+          "offset": 0,
+          "grounded": true
+        },
+        {
+          "t": 78,
+          "offset": 0,
+          "grounded": true
+        },
+        {
+          "t": 79,
+          "offset": 0,
+          "grounded": true
+        },
+        {
+          "t": 93,
+          "offset": 0.0616,
+          "grounded": false
+        },
+        {
+          "t": 111,
+          "offset": 0.1358,
+          "grounded": false
+        },
+        {
+          "t": 127,
+          "offset": 0.1972,
+          "grounded": false
+        },
+        {
+          "t": 144,
+          "offset": 0.2577,
+          "grounded": false
+        },
+        {
+          "t": 161,
+          "offset": 0.3132,
+          "grounded": false
+        },
+        {
+          "t": 176,
+          "offset": 0.3581,
+          "grounded": false
+        },
+        {
+          "t": 194,
+          "offset": 0.407,
+          "grounded": false
+        },
+        {
+          "t": 211,
+          "offset": 0.4481,
+          "grounded": false
+        },
+        {
+          "t": 227,
+          "offset": 0.4823,
+          "grounded": false
+        },
+        {
+          "t": 244,
+          "offset": 0.5138,
+          "grounded": false
+        },
+        {
+          "t": 261,
+          "offset": 0.5405,
+          "grounded": false
+        },
+        {
+          "t": 277,
+          "offset": 0.5611,
+          "grounded": false
+        },
+        {
+          "t": 302,
+          "offset": 0.5845,
+          "grounded": false
+        },
+        {
+          "t": 310,
+          "offset": 0.5898,
+          "grounded": false
+        },
+        {
+          "t": 327,
+          "offset": 0.5973,
+          "grounded": false
+        },
+        {
+          "t": 343,
+          "offset": 0.6,
+          "grounded": false
+        },
+        {
+          "t": 361,
+          "offset": 0.5977,
+          "grounded": false
+        },
+        {
+          "t": 375,
+          "offset": 0.5922,
+          "grounded": false
+        },
+        {
+          "t": 394,
+          "offset": 0.5793,
+          "grounded": false
+        },
+        {
+          "t": 411,
+          "offset": 0.5626,
+          "grounded": false
+        },
+        {
+          "t": 427,
+          "offset": 0.5424,
+          "grounded": false
+        },
+        {
+          "t": 444,
+          "offset": 0.5162,
+          "grounded": false
+        },
+        {
+          "t": 461,
+          "offset": 0.485,
+          "grounded": false
+        },
+        {
+          "t": 478,
+          "offset": 0.4489,
+          "grounded": false
+        },
+        {
+          "t": 494,
+          "offset": 0.4105,
+          "grounded": false
+        },
+        {
+          "t": 510,
+          "offset": 0.3677,
+          "grounded": false
+        },
+        {
+          "t": 526,
+          "offset": 0.3206,
+          "grounded": false
+        },
+        {
+          "t": 544,
+          "offset": 0.2623,
+          "grounded": false
+        },
+        {
+          "t": 559,
+          "offset": 0.2096,
+          "grounded": false
+        },
+        {
+          "t": 577,
+          "offset": 0.1413,
+          "grounded": false
+        },
+        {
+          "t": 594,
+          "offset": 0.0717,
+          "grounded": false
+        },
+        {
+          "t": 611,
+          "offset": 0,
+          "grounded": true
+        },
+        {
+          "t": 627,
+          "offset": 0,
+          "grounded": true
+        },
+        {
+          "t": 644,
+          "offset": 0,
+          "grounded": true
+        },
+        {
+          "t": 661,
+          "offset": 0,
+          "grounded": true
+        },
+        {
+          "t": 677,
+          "offset": 0,
+          "grounded": true
+        },
+        {
+          "t": 694,
+          "offset": 0,
+          "grounded": true
+        },
+        {
+          "t": 711,
+          "offset": 0,
+          "grounded": true
+        },
+        {
+          "t": 726,
+          "offset": 0,
+          "grounded": true
+        },
+        {
+          "t": 744,
+          "offset": 0,
+          "grounded": true
+        },
+        {
+          "t": 760,
+          "offset": 0,
+          "grounded": true
+        },
+        {
+          "t": 776,
+          "offset": 0,
+          "grounded": true
+        },
+        {
+          "t": 794,
+          "offset": 0,
+          "grounded": true
+        },
+        {
+          "t": 809,
+          "offset": 0,
+          "grounded": true
+        },
+        {
+          "t": 826,
+          "offset": 0,
+          "grounded": true
+        },
+        {
+          "t": 844,
+          "offset": 0,
+          "grounded": true
+        },
+        {
+          "t": 861,
+          "offset": 0,
+          "grounded": true
+        },
+        {
+          "t": 876,
+          "offset": 0,
+          "grounded": true
+        },
+        {
+          "t": 894,
+          "offset": 0,
+          "grounded": true
+        },
+        {
+          "t": 911,
+          "offset": 0,
+          "grounded": true
+        },
+        {
+          "t": 927,
+          "offset": 0,
+          "grounded": true
+        },
+        {
+          "t": 944,
+          "offset": 0,
+          "grounded": true
+        },
+        {
+          "t": 961,
+          "offset": 0,
+          "grounded": true
+        },
+        {
+          "t": 976,
+          "offset": 0,
+          "grounded": true
+        },
+        {
+          "t": 994,
+          "offset": 0,
+          "grounded": true
+        },
+        {
+          "t": 1011,
+          "offset": 0,
+          "grounded": true
+        },
+        {
+          "t": 1027,
+          "offset": 0,
+          "grounded": true
+        },
+        {
+          "t": 1043,
+          "offset": 0,
+          "grounded": true
+        },
+        {
+          "t": 1061,
+          "offset": 0,
+          "grounded": true
+        },
+        {
+          "t": 1077,
+          "offset": 0,
+          "grounded": true
+        },
+        {
+          "t": 1094,
+          "offset": 0,
+          "grounded": true
+        },
+        {
+          "t": 1111,
+          "offset": 0,
+          "grounded": true
+        },
+        {
+          "t": 1127,
+          "offset": 0,
+          "grounded": true
+        },
+        {
+          "t": 1144,
+          "offset": 0,
+          "grounded": true
+        },
+        {
+          "t": 1160,
+          "offset": 0,
+          "grounded": true
+        },
+        {
+          "t": 1175,
+          "offset": 0,
+          "grounded": true
+        },
+        {
+          "t": 1192,
+          "offset": 0,
+          "grounded": true
+        },
+        {
+          "t": 1211,
+          "offset": 0,
+          "grounded": true
+        },
+        {
+          "t": 1226,
+          "offset": 0,
+          "grounded": true
+        },
+        {
+          "t": 1244,
+          "offset": 0,
+          "grounded": true
+        },
+        {
+          "t": 1261,
+          "offset": 0,
+          "grounded": true
+        },
+        {
+          "t": 1277,
+          "offset": 0,
+          "grounded": true
+        },
+        {
+          "t": 1292,
+          "offset": 0,
+          "grounded": true
+        },
+        {
+          "t": 1310,
+          "offset": 0,
+          "grounded": true
+        },
+        {
+          "t": 1326,
+          "offset": 0,
+          "grounded": true
+        },
+        {
+          "t": 1343,
+          "offset": 0,
+          "grounded": true
+        },
+        {
+          "t": 1360,
+          "offset": 0,
+          "grounded": true
+        },
+        {
+          "t": 1377,
+          "offset": 0,
+          "grounded": true
+        },
+        {
+          "t": 1394,
+          "offset": 0,
+          "grounded": true
+        },
+        {
+          "t": 1411,
+          "offset": 0,
+          "grounded": true
+        }
+      ]
+    },
+    "renderer": {
+      "initial": {
+        "drawCalls": 4,
+        "trianglesDrawn": 66084,
+        "geometries": 4,
+        "textures": 4,
+        "programs": 4
+      },
+      "after_4_5s": {
+        "drawCalls": 4,
+        "trianglesDrawn": 66084,
+        "geometries": 4,
+        "textures": 4,
+        "programs": 4
+      },
+      "fps": null,
+      "snapshot": {
+        "renderer": {
+          "drawCalls": 4,
+          "trianglesDrawn": 66084,
+          "geometries": 4,
+          "textures": 4,
+          "programs": 4
+        },
+        "fps": null,
+        "canStand": true,
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "headroom": null,
+        "yaw": 0,
+        "jump": {
+          "grounded": true,
+          "offset": 0,
+          "velocity": 0,
+          "apex": 0.6,
+          "jumps": 1,
+          "headroom": 0.6
+        },
+        "error": null
+      }
+    }
+  },
+  "frame_intervals": {
+    "jump": {
+      "count": 271,
+      "mean_ms": 16.55,
+      "median_ms": 17,
+      "p95_ms": 18,
+      "max_ms": 32
+    }
+  },
+  "transfer": {
+    "navigation": {
+      "transferSize": 16719,
+      "encodedBodySize": 16419,
+      "decodedBodySize": 16419,
+      "type": "navigate"
+    },
+    "resource_count": 20,
+    "total_transfer_bytes": 2199444,
+    "total_encoded_body_bytes": 2193444,
+    "resources": [
+      {
+        "name": "http://127.0.0.1:46821/fonts/baskervville-latin-400.woff2",
+        "initiatorType": "link",
+        "encodedBodySize": 18752,
+        "transferSize": 19052
+      },
+      {
+        "name": "http://127.0.0.1:46821/assets/index-D7UDg-0W.js",
+        "initiatorType": "script",
+        "encodedBodySize": 134342,
+        "transferSize": 134642
+      },
+      {
+        "name": "http://127.0.0.1:46821/assets/index-t3SNEEPB.css",
+        "initiatorType": "link",
+        "encodedBodySize": 30710,
+        "transferSize": 31010
+      },
+      {
+        "name": "http://127.0.0.1:46821/fonts/baskervville-italic-latin-400.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 19888,
+        "transferSize": 20188
+      },
+      {
+        "name": "http://127.0.0.1:46821/fonts/instrument-sans-latin-500.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 17672,
+        "transferSize": 17972
+      },
+      {
+        "name": "http://127.0.0.1:46821/fonts/instrument-sans-latin-400.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 17252,
+        "transferSize": 17552
+      },
+      {
+        "name": "http://127.0.0.1:46821/art/paris/thumb.webp",
+        "initiatorType": "img",
+        "encodedBodySize": 58560,
+        "transferSize": 58860
+      },
+      {
+        "name": "http://127.0.0.1:46821/art/bedroom/thumb.webp",
+        "initiatorType": "img",
+        "encodedBodySize": 97190,
+        "transferSize": 97490
+      },
+      {
+        "name": "http://127.0.0.1:46821/art/vermeer/thumb.webp",
+        "initiatorType": "img",
+        "encodedBodySize": 60706,
+        "transferSize": 61006
+      },
+      {
+        "name": "http://127.0.0.1:46821/art/nga-52178/thumb.webp",
+        "initiatorType": "img",
+        "encodedBodySize": 0,
+        "transferSize": 0
+      },
+      {
+        "name": "http://127.0.0.1:46821/art/nga-52178/original.jpg",
+        "initiatorType": "img",
+        "encodedBodySize": 677329,
+        "transferSize": 677629
+      },
+      {
+        "name": "http://127.0.0.1:46821/assets/viewer-BQIGrFEe.js",
+        "initiatorType": "link",
+        "encodedBodySize": 20723,
+        "transferSize": 21023
+      },
+      {
+        "name": "http://127.0.0.1:46821/assets/three.module-DQq6R5wf.js",
+        "initiatorType": "link",
+        "encodedBodySize": 365185,
+        "transferSize": 365485
+      },
+      {
+        "name": "http://127.0.0.1:46821/assets/three.core-DYovrwfO.js",
+        "initiatorType": "link",
+        "encodedBodySize": 383111,
+        "transferSize": 383411
+      },
+      {
+        "name": "http://127.0.0.1:46821/assets/review-CEorfTRw.js",
+        "initiatorType": "script",
+        "encodedBodySize": 513,
+        "transferSize": 813
+      },
+      {
+        "name": "http://127.0.0.1:46821/fonts/instrument-sans-latin-600.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 17788,
+        "transferSize": 18088
+      },
+      {
+        "name": "http://127.0.0.1:46821/assets/collection-HCH2Yj-O.js",
+        "initiatorType": "link",
+        "encodedBodySize": 2475,
+        "transferSize": 2775
+      },
+      {
+        "name": "http://127.0.0.1:46821/assets/image-world-rcNF9cPx.js",
+        "initiatorType": "link",
+        "encodedBodySize": 101215,
+        "transferSize": 101515
+      },
+      {
+        "name": "http://127.0.0.1:46821/assets/tensor-CMQNO4we.js",
+        "initiatorType": "link",
+        "encodedBodySize": 170,
+        "transferSize": 470
+      },
+      {
+        "name": "http://127.0.0.1:46821/art/nga-52178/depth.bin",
+        "initiatorType": "fetch",
+        "encodedBodySize": 153444,
+        "transferSize": 153744
+      }
+    ]
+  },
+  "passed": true
+}
