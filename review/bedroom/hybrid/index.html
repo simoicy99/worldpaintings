@@ -22,7 +22,7 @@
     font-family: var(--serif);
   }
   main {
-    width: min(100%, 1156px, max(352px, calc((100svh - 210px) * 1124 / 880 + 32px)));
+    width: min(100%, 1156px, max(352px, calc((100svh - 286px) * 1124 / 880 + 32px)));
     margin: 0 auto;
     padding: 16px 16px 24px;
   }
@@ -59,7 +59,7 @@
 
   .views {
     display: grid;
-    grid-template-columns: repeat(9, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 6px;
     margin: 14px 0 12px;
   }
@@ -75,6 +75,10 @@
     border-radius: 999px;
     padding: 7px 6px;
     cursor: pointer;
+  }
+  .views button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
   }
   .views button[aria-pressed="true"] {
     background: var(--ink);
@@ -178,15 +182,9 @@
   }
   .links a { color: var(--accent); }
 
-  @media (max-width: 810px), (max-height: 799px) {
-    .views {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
-
   @media (min-width: 811px) and (max-height: 799px) {
     main {
-      width: min(100%, 1156px, max(352px, calc((100svh - 284px) * 1124 / 880 + 32px)));
+      width: min(100%, 1156px, max(352px, calc((100svh - 360px) * 1124 / 880 + 32px)));
     }
   }
 
@@ -217,12 +215,18 @@
     <a class="enter" href="../../../?world=bedroom">Enter room</a>
   </header>
 
-  <div class="views">
-    <button type="button" data-view="rail" aria-pressed="true">Bedspread</button>
-    <button type="button" data-view="rail-air" aria-pressed="false">Mid-jump</button>
+  <div class="views" role="group" aria-label="Comparison views">
+    <button type="button" data-view="ladder" aria-pressed="true">Chair</button>
+    <button type="button" data-view="pegs" aria-pressed="false">Clothes</button>
+    <button type="button" data-view="ladder-air" aria-pressed="false">Seat jump</button>
+    <button type="button" data-view="pegs-air" aria-pressed="false">Rack jump</button>
+    <button type="button" data-view="near" aria-pressed="false">Near chair</button>
+    <button type="button" data-view="rack" aria-pressed="false">Side view</button>
+    <button type="button" data-view="rail" aria-pressed="false">Bedspread</button>
+    <button type="button" data-view="rail-air" aria-pressed="false">Bed jump</button>
     <button type="button" data-view="foot" aria-pressed="false">Footboard</button>
     <button type="button" data-view="jug" aria-pressed="false">Washstand</button>
-    <button type="button" data-view="seat" aria-pressed="false">Chair</button>
+    <button type="button" data-view="seat" aria-pressed="false">First seat</button>
     <button type="button" data-view="pillow-air" aria-pressed="false">Pillows</button>
     <button type="button" data-view="cover-air" aria-pressed="false">Bedpost</button>
     <button type="button" data-view="door-air" aria-pressed="false">Entrance</button>
@@ -230,8 +234,8 @@
   </div>
 
   <div class="stage" id="stage">
-    <img class="layer" id="before" src="rail-before.jpg" alt="Bedspread, First pass">
-    <img class="layer after" id="after" src="rail-after.jpg" alt="Bedspread, Now">
+    <img class="layer" id="before" src="ladder-before.jpg" alt="Chair, Previous">
+    <img class="layer after" id="after" src="ladder-after.jpg" alt="Chair, Now">
     <input class="wipe" id="wipe" type="range" min="0" max="100" step="1" value="38" aria-label="Wipe between before and after">
     <div class="knob"></div>
     <div class="grip" aria-hidden="true">
@@ -239,15 +243,18 @@
         <path d="M15 12.5 9.5 18l5.5 5.5M21 12.5 26.5 18 21 23.5" fill="none" stroke="#1d1c19" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
     </div>
-    <span class="tag before" id="tag-before">First pass</span>
+    <span class="tag before" id="tag-before">Previous</span>
     <span class="tag after" id="tag-after">Now</span>
   </div>
 
   <nav class="links">
-    <a href="washstand.mp4">Washstand walk with jumps</a>
-    <a href="bedside.mp4">Bedside walk with jumps</a>
-    <a href="../compare-front.jpg">Original and render</a>
-    <a href="phone.jpg">Touch jump, emulated</a>
+    <a href="chair.mp4">Chair and clothes</a>
+    <a href="thread-after.jpg">Sleeve close-up</a>
+    <a href="thread-air-after.jpg">Over the pegs</a>
+    <a href="washstand.mp4">Washstand walk</a>
+    <a href="bedside.mp4">Bedside walk</a>
+    <a href="../compare-front.jpg">Museum comparison</a>
+    <a href="phone.jpg">Touch jump</a>
   </nav>
 </main>
 <script>
@@ -261,8 +268,10 @@
   var buttons = document.querySelectorAll('[data-view]');
   var token = 0;
   var FIRST_PASS = { rail: true, 'rail-air': true, foot: true };
+  var PREVIOUS = { ladder: true, pegs: true, 'ladder-air': true, 'pegs-air': true, near: true, rack: true };
 
   function versionLabel(name) {
+    if (PREVIOUS[name]) return 'Previous';
     return FIRST_PASS[name] ? 'First pass' : 'Early build';
   }
 
@@ -318,7 +327,7 @@
     });
   }
 
-  // Deep link: #foot, #rail-air, etc. Unknown or missing hashes fall back to the default view.
+  // Deep link: #ladder, #foot, #rail-air, etc. Unknown or missing hashes fall back to the default view.
   function viewFromHash() {
     var hash = window.location.hash.replace(/^#/, '');
     for (var k = 0; k < buttons.length; k++) {

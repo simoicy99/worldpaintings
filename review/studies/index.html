@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<title>Walking through 100 paintings</title>
+<style>
+  :root {
+    --cream: #f4eee0;
+    --paper: #fbf7ec;
+    --ink: #1f1b16;
+    --muted: #5b5247;
+    --ochre: #a84b2a;
+    --rule: #d6ccb6;
+    --serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font: 17px/1.55 var(--serif);
+  }
+  a { color: var(--ochre); text-underline-offset: 3px; }
+  a:focus-visible { outline: 2px solid var(--ochre); outline-offset: 3px; }
+  .skip {
+    position: absolute; left: -9999px; top: 0;
+    background: var(--ink); color: var(--cream); padding: 8px 12px;
+  }
+  .skip:focus { left: 8px; top: 8px; z-index: 10; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  header.top { padding: 40px 0 16px; border-bottom: 1px solid var(--rule); }
+  h1 { font-weight: normal; font-size: clamp(28px, 5vw, 40px); margin: 0 0 8px; letter-spacing: 0.01em; }
+  .lede { color: var(--muted); margin: 0 0 14px; max-width: 62ch; }
+  .nav { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 15px; }
+  .status { color: var(--muted); padding: 18px 0 0; min-height: 1.5em; }
+  .status.error { color: var(--ochre); }
+  .studies { list-style: none; padding: 0; margin: 0 0 40px; }
+  .study { padding: 26px 0; border-bottom: 1px solid var(--rule); }
+  .study h2 { font-weight: normal; font-size: 22px; margin: 0; line-height: 1.25; }
+  .study h2 a { color: var(--ink); text-decoration-color: var(--ochre); }
+  .byline { margin: 2px 0 12px; color: var(--muted); font-style: italic; }
+  .views { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .view { margin: 0; background: var(--paper); border: 1px solid var(--rule); padding: 6px; min-width: 0; }
+  .view img {
+    display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain;
+    background: #ece4cf;
+  }
+  .view figcaption { font-size: 14px; color: var(--muted); padding-top: 6px; }
+  .ph { display: none; font-size: 14px; color: var(--muted); padding: 10px 0; }
+  figure.missing .ph { display: block; }
+  figure.missing img { display: none; }
+  .facts { margin: 10px 0 0; font-size: 15px; color: var(--ink); }
+  .facts span { white-space: nowrap; margin-right: 14px; }
+  .links { margin: 6px 0 0; font-size: 15px; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+  .credit { font-size: 13px; color: var(--muted); padding: 24px 0 40px; border-top: 1px solid var(--rule); }
+  .credit a { color: var(--muted); }
+  @media (max-width: 640px) {
+    .views { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    body { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#studies">Skip to studies</a>
+<div class="wrap">
+  <header class="top">
+    <h1>Walking through 100 paintings</h1>
+    <p class="lede">Each painting has two walks, a standing jump and a moving jump. Jump heights are measured in the browser. Depth is estimated once from the single image on our computer, so visitors never download a model. Scenery beyond the edges and behind subjects is interpreted and can stretch, especially near a silhouette.</p>
+    <nav class="nav" aria-label="Site">
+      <a href="../../?collection=studies">Open the studies collection</a>
+      <a href="../../?world=bedroom">The Bedroom</a>
+    </nav>
+  </header>
+
+  <p class="status" id="status" role="status" aria-live="polite">Loading studies…</p>
+  <ol class="studies" id="studies"></ol>
+
+  <footer class="credit">
+    Images from the National Gallery of Art Open Access collection, with links to each museum record.
+    <a href="https://www.nga.gov/artworks/free-images-and-open-access" rel="noopener">NGA free images and open access</a>.
+  </footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var BASE_THUMB = '../../art/';
+  var LAUNCH = '../../?world=';
+
+  var list = document.getElementById('studies');
+  var status = document.getElementById('status');
+
+  function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = text;
+    return node;
+  }
+
+  function metres(value) {
+    return typeof value === 'number' && isFinite(value) ? value.toFixed(2) + ' m' : '—';
+  }
+
+  function figure(src, alt, caption) {
+    var fig = el('figure', 'view');
+    var img = el('img');
+    img.loading = 'lazy';
+    img.src = src;
+    img.alt = alt;
+    img.decoding = 'async';
+    img.addEventListener('error', function () { fig.classList.add('missing'); });
+    fig.appendChild(img);
+    fig.appendChild(el('span', 'ph', 'Image unavailable'));
+    fig.appendChild(el('figcaption', '', caption));
+    return fig;
+  }
+
+  function row(rec) {
+    var art = el('li', 'study');
+    art.id = rec.id;
+
+    var header = el('header');
+    var heading = el('h2');
+    var self = el('a', '', rec.title || 'Untitled');
+    self.href = '#' + rec.id;
+    heading.appendChild(self);
+    header.appendChild(heading);
+    var byline = [rec.artist, rec.date || 'Undated'].filter(Boolean).join(', ');
+    header.appendChild(el('p', 'byline', byline));
+    art.appendChild(header);
+
+    var name = rec.title || 'the painting';
+    var views = el('div', 'views');
+    views.appendChild(figure(BASE_THUMB + rec.id + '/thumb.webp', 'Source painting, ' + name, 'Source'));
+    views.appendChild(figure(rec.id + '-walk.jpg', 'Walk view of ' + name, 'Walk'));
+    views.appendChild(figure(rec.id + '-air.jpg', 'Mid-jump view of ' + name, 'Mid-jump'));
+    views.appendChild(figure(rec.id + '-back.jpg', 'Reverse view of ' + name, 'Reverse view'));
+    art.appendChild(views);
+
+    var facts = el('p', 'facts');
+    facts.appendChild(el('span', '', 'Route 1 ' + metres(rec.walk1)));
+    facts.appendChild(el('span', '', 'Route 2 ' + metres(rec.walk2)));
+    facts.appendChild(el('span', '', 'Jump rise ' + metres(rec.rise)));
+    art.appendChild(facts);
+
+    var links = el('p', 'links');
+    var launch = el('a', '', 'Launch this walkaround');
+    launch.href = LAUNCH + encodeURIComponent(rec.id);
+    links.appendChild(launch);
+    if (typeof rec.href === 'string' && /^https:\/\//.test(rec.href)) {
+      var record = el('a', '', 'Museum record');
+      record.href = rec.href;
+      record.rel = 'noopener';
+      links.appendChild(record);
+    }
+    art.appendChild(links);
+    return art;
+  }
+
+  function showError(message) {
+    status.className = 'status error';
+    status.textContent = message;
+  }
+
+  function scrollToHash() {
+    var match = /^#(nga-\d+)$/.exec(location.hash);
+    if (!match) return;
+    var target = document.getElementById(match[1]);
+    if (target) target.scrollIntoView();
+  }
+
+  function load() {
+    fetch('data.json', { cache: 'no-cache' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (items) {
+        if (!Array.isArray(items) || items.length === 0) throw new Error('empty');
+        var frag = document.createDocumentFragment();
+        items.forEach(function (rec) {
+          if (rec && typeof rec.id === 'string') frag.appendChild(row(rec));
+        });
+        list.appendChild(frag);
+        status.textContent = items.length + ' studies';
+        scrollToHash();
+      })
+      .catch(function () {
+        showError('The studies list could not be loaded. Run tools/publish_studies.py to create data.json.');
+      });
+  }
+
+  load();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+function e(e,t,n,r){let i=Math.max(r,Math.round(n/r)*r),a=i/Math.max(e,t),o=e=>Math.min(i,Math.max(56,Math.round(e*a/r)*r));return{width:o(e),height:o(t)}}export{e as t};
