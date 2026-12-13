@@ -6,6 +6,7 @@ import { C, cypress, fbm, flagPaint, inRing, join, leafMass, noise3, prep, rock,
 import * as T from './traces';
 import { TOLEDO_LANDSCAPE } from './landscape';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { contactShade, dressedTread, stoneMaterial } from './stone';
 
 /**
  * El Greco, View of Toledo (ca. 1599–1600).
@@ -54,7 +55,7 @@ const OLIVE_LIT = C('#7d8a6e');
 const LEAF_DARK = C('#1c2718');
 const LEAF_LIT = C('#55683a');
 
-function build(a: AtelierContext): void {
+async function build(a: AtelierContext): Promise<void> {
   const eye = a.eye.clone();
   const project = (p: THREE.Vector3) => a.project(p);
   const inFrame = (p: THREE.Vector3, pad = 0.02) => {
@@ -77,54 +78,9 @@ function build(a: AtelierContext): void {
   vc2.vertexColors = true;
   vc2.roughness = 1;
   vc2.side = THREE.DoubleSide;
-  // painted limestone for stairs, parapets, crag and bastion: the vertex colour stays the basis, and a
-  // world-anchored noise (vStonePosition, authored in world space before join) adds glancing chisel
-  // strokes, slanted slate fissures and olive mottling at centimetre to decimetre scale
-  const STONE_GLSL = `
-varying vec3 vStonePosition;
-float stoneHash(vec3 p) {
-  p = fract(p * 0.1031 + vec3(0.11, 0.37, 0.13));
-  p += dot(p, p.yzx + 33.33);
-  return fract((p.x + p.y) * p.z);
-}
-float stoneNoise(vec3 p) {
-  vec3 i = floor(p);
-  vec3 f = fract(p);
-  f = f * f * (3.0 - 2.0 * f);
-  float a = mix(mix(stoneHash(i), stoneHash(i + vec3(1.0, 0.0, 0.0)), f.x), mix(stoneHash(i + vec3(0.0, 1.0, 0.0)), stoneHash(i + vec3(1.0, 1.0, 0.0)), f.x), f.y);
-  float b = mix(mix(stoneHash(i + vec3(0.0, 0.0, 1.0)), stoneHash(i + vec3(1.0, 0.0, 1.0)), f.x), mix(stoneHash(i + vec3(0.0, 1.0, 1.0)), stoneHash(i + vec3(1.0, 1.0, 1.0)), f.x), f.y);
-  return mix(a, b, f.z);
-}
-vec3 stoneTint(vec3 p) {
-  vec3 g = vec3(p.x * 1.3 + p.z * 0.5, p.y * 7.0, p.z * 1.3 - p.x * 0.4);
-  float grain = 0.0;
-  float amp = 0.5;
-  float freq = 1.0;
-  for (int k = 0; k < 4; k++) {
-    grain += amp * stoneNoise(g * freq);
-    freq *= 2.07;
-    amp *= 0.5;
-  }
-  float base = 0.84 + 0.3 * grain;
-  float glint = smoothstep(0.66, 0.8, stoneNoise(vec3(p.x * 2.1 - p.y * 4.0, p.y * 13.0, p.z * 2.1 + p.x * 0.6)));
-  float fis = 1.0 - smoothstep(0.0, 0.035, abs(stoneNoise(vec3(p.x * 5.0 + p.z * 1.7, p.y * 23.0, p.z * 5.0 - p.x * 1.1)) - 0.5));
-  float lich = smoothstep(0.6, 0.78, stoneNoise(vec3(p.x * 3.3, p.y * 9.0, p.z * 3.3)));
-  vec3 col = vec3(base) * (1.0 + 0.12 * glint);
-  col *= 1.0 - 0.38 * fis;
-  col *= mix(vec3(1.0), vec3(0.93, 0.95, 0.84), lich * 0.8);
-  return col;
-}
-`;
-  const stone = vc.clone();
-  stone.onBeforeCompile = (shader) => {
-    shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', '#include <common>\nvarying vec3 vStonePosition;')
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvStonePosition = (modelMatrix * vec4(position, 1.0)).xyz;');
-    shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', '#include <common>\n' + STONE_GLSL)
-      .replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb *= stoneTint(vStonePosition);');
-  };
-  stone.customProgramCacheKey = () => 'toledo-painted-limestone-v1';
+  // painted limestone for the stair, parapets, crag and bastion: one shared material (stone.ts) with the
+  // lichen rock scan applied triplanar over the vertex colour; the plain vertex-colour stone if it is missing
+  const stone = await stoneMaterial(vc);
 
   const mesh = (name: string, geo: THREE.BufferGeometry, material: THREE.Material, parent: THREE.Object3D, shadow = true): THREE.Mesh => {
     const m = new THREE.Mesh(geo, material);
@@ -876,7 +832,7 @@ vec3 stoneTint(vec3 p) {
     const y = a.ground(px, pz);
     const rand = sequence(seed);
     const along = (d: number, up: number) => V(px + Math.cos(yaw) * d, y + up, pz - Math.sin(yaw) * d);
-    const st = { base: C('#4a5250'), light: C('#9a9d90'), moss: LICHEN, mossy: 0.5, seat: 0.6, detail: 2, yaw, block: 0.6 };
+    const st = { base: C('#4a5250'), light: C('#9a9d90'), moss: LICHEN, mossy: 0.5, seat: 0.6, detail: 3, yaw, block: 0.6 };
     parts.push(rock(along(-0.27, 0.12), V(0.3, 0.26, 0.24), seed, { ...st, turn: rand() }));
     parts.push(rock(along(0.29, 0.12), V(0.29, 0.25, 0.25), seed + 1, { ...st, turn: rand() }));
     parts.push(rock(along(0.02 + (rand() - 0.5) * 0.2, h * 0.58), V(0.36, 0.2, 0.23), seed + 2, { ...st, turn: rand() }));
@@ -912,7 +868,7 @@ vec3 stoneTint(vec3 p) {
       rubble(parts, px, pz, Math.PI / 2 - Math.atan(slope), 1500 + k++);
       a.block(px, pz, 0.45);
     }
-    lit('track:parapets', parts, track, stone);
+    lit('track:parapets', parts.map(contactShade), track, stone);
   }
   {
     // the crag: wet stone along its faces over both tracks, boulders on the plateau
@@ -939,57 +895,15 @@ vec3 stoneTint(vec3 p) {
       parts.push(rock(onGround(x, z, r * 0.15), V(r * 1.5, r * 0.75, r * 1.1), 190 + i, { base: C('#3e4340'), light: C('#9a988a'), moss: LICHEN, mossy: 0.7, seat: 0.35, detail: 3, weather: 0.9, block: 0.35 }));
       a.block(x, z, r);
     });
-    lit('crag:stones', parts, crag, stone);
+    lit('crag:stones', parts.map(contactShade), crag, stone);
   }
   {
     // the stair cut into the crag: treads, kerbs of rough stone either side
     const g = a.group('stair');
-    // a worn tread: two or three blocks of rough-dressed limestone, the nosing rounded and dished
-    // by feet, joints and lichen in the grain (a flat box reads as a grey card close up)
-    const tread = (c: THREE.Vector3, sz: THREE.Vector3, rotY: number, seed: number) => {
-      const geo = new THREE.BoxGeometry(sz.x, sz.y, sz.z, 32, 2, 3);
-      const pos = geo.getAttribute('position');
-      const q = new THREE.Vector3();
-      for (let i = 0; i < pos.count; i++) {
-        q.fromBufferAttribute(pos, i);
-        const ex = Math.abs(q.x) / (sz.x / 2);
-        const ez = q.z / (sz.z / 2);
-        if (q.y > 0) {
-          // feet wear the middle of the tread and round its front edge
-          q.y -= 0.035 * (1 - ex * ex) + 0.05 * Math.max(0, ez) ** 2 + 0.03 * ex ** 4;
-          if (ez > 0.9) q.z -= 0.04;
-        }
-        q.x += 0.03 * (noise3(q.x * 3 + seed, q.y * 3, q.z * 3) - 0.5);
-        q.y += 0.025 * (noise3(q.x * 4 - seed, q.y * 2, q.z * 4) - 0.5);
-        q.z += 0.03 * (noise3(q.x * 2.5, q.y * 3 + seed, q.z * 2.5) - 0.5);
-        pos.setXYZ(i, q.x, q.y, q.z);
-      }
-      const joints = seed % 2 ? 1 / 6 : 5 / 18;
-      geo.rotateY(rotY);
-      geo.translate(c.x, c.y, c.z);
-      geo.computeVertexNormals();
-      const tone = stoneColour(C('#565a52'), C('#aeab98'), seed);
-      return shade(geo, (pp, n) => {
-        const col = tone(pp, n);
-        const lx = (pp.x - c.x) * Math.cos(rotY) - (pp.z - c.z) * Math.sin(rotY);
-        // joints between the blocks of the tread, softly shaded so the vertex grid cannot skip them
-        const jd = Math.abs(Math.abs(lx / sz.x) - joints);
-        if (jd < 0.05) col.multiplyScalar(0.55 + 0.45 * (jd / 0.05));
-        // a restrained offset seam down the front face, tucked near the outer third
-        const lz = (pp.x - c.x) * Math.sin(rotY) + (pp.z - c.z) * Math.cos(rotY);
-        if (lz > 0.15) {
-          const sx = 0.32 + 0.05 * (noise3(pp.y * 4 + seed * 0.7, 2.1, 0.4) - 0.5);
-          const w = 0.03 + 0.015 * noise3(pp.y * 7 + seed, 1.3, seed * 0.1);
-          const ds = Math.abs(Math.abs(lx / sz.x) - sx);
-          if (ds < w) col.multiplyScalar(1 - 0.4 * (1 - ds / w));
-        }
-        const lich = noise3(pp.x * 2.6 + seed, pp.y * 2.6, pp.z * 2.6);
-        if (lich > 0.62) col.lerp(LICHEN, Math.min(0.7, (lich - 0.62) * 3));
-        return col;
-      });
-    };
+    // each tread: dressed blocks with radiused edges on a dark mortar bed (stone.ts)
     const parts: THREE.BufferGeometry[] = [];
     let k = 0;
+    let m = 0; // seeds for the added backings and footings, kept apart from the k stream
     for (let i = 0; i + 1 < STEPS.length; i++) {
       const [ax, az] = STEPS[i];
       const [bx, bz] = STEPS[i + 1];
@@ -1003,16 +917,66 @@ vec3 stoneTint(vec3 p) {
         const x = ax + (bx - ax) * t;
         const z = az + (bz - az) * t;
         const y = height(x, z);
-        parts.push(tread(V(x, y - 0.25 + 0.2, z), V(1.75, 0.55, 0.5), yaw, 200 + k++));
-      }
-      for (let j = 0; j <= Math.round(len / 1.1); j++) {
-        const t = j / Math.max(1, Math.round(len / 1.1));
+        parts.push(...dressedTread(V(x, y - 0.25 + 0.2, z), V(1.75, 0.55, 0.5), yaw, 200 + k++));
+        // solid recessed backing under the tread, on a dark mortar bed (top at y - 0.01)
+        parts.push(stoneBox(V(x, y - 0.755, z), V(1.94, 1.1, 0.45), yaw, 5000 + m++, C('#333129'), C('#575449')));
+        // masonry footings on both flanks, buried to y - 1.35, bearing the overlapping rock faces
         for (const side of [-1, 1]) {
-          const x = ax + (bx - ax) * t + nx * side * 1.15;
-          const z = az + (bz - az) * t + nz * side * 1.15;
-          const kr = 0.32 + 0.16 * noise3(x * 1.7, 0.3, z * 1.7) * 2;
-          parts.push(rock(onGround(x, z, 0.12), V(kr * 1.25, kr * 0.85, kr), 260 + k++, { base: C('#4a4e48'), light: C('#a7a493'), moss: LICHEN, mossy: 0.6, seat: 0.4, detail: 3, weather: 0.85, block: 0.4 }));
+          const topOff = side > 0 ? 0.16 : 0.55;
+          const fx = x + nx * side * 1.21;
+          const fz = z + nz * side * 1.21;
+          parts.push(stoneBox(V(fx, y + (topOff - 1.35) / 2, fz), V(0.46, topOff + 1.35, 0.47), yaw, 7000 + 2 * m + (side > 0 ? 1 : 0), C('#373b32'), C('#686859')));
         }
+      }
+      // continuous retaining masonry on both flanks: staggered courses of fitted stone on a buried footing.
+      // Each stone bears on the stair's centre-line height, not the lateral grade, so the wall stands on the stair.
+      const runLen = len + 0.1;
+      const hash = (v: number) => {
+        const s = Math.sin(v * 91.7 + 3.1) * 43758.5453;
+        return s - Math.floor(s);
+      };
+      const nAlong = Math.max(2, Math.round(runLen / 0.5));
+      const sp = runLen / nAlong;
+      for (const side of [-1, 1]) {
+        const topH = side > 0 ? 0.37 : 0.8;
+        const COURSES = 4;
+        const hk = (topH + 0.9) / COURSES;
+        for (let c = 0; c < COURSES; c++) {
+          const top = c === COURSES - 1;
+          for (let j = 0; j <= nAlong; j++) {
+            const s = -0.05 + (j + 0.5 * (c & 1)) * sp;
+            if (s > len + 0.05) continue;
+            const t = s / len;
+            const x = ax + (bx - ax) * t;
+            const z = az + (bz - az) * t;
+            const bearing = height(x, z);
+            const jit = hash(j * 7 + c * 3 + side * 5 + i * 11);
+            const lx = x + nx * side * (1.12 + (jit - 0.5) * 0.05);
+            const lz = z + nz * side * (1.12 + (jit - 0.5) * 0.05);
+            const ly = bearing - 0.9 + (c + 0.5) * hk + (top ? 0.03 * jit : 0);
+            const sc = 0.9 + 0.2 * hash(j * 13 + c * 5 + side * 3 + i * 17);
+            const rY = (hk * 0.62 + (top ? 0.1 : 0.04)) * sc;
+            const opts = { base: C('#4a4e48'), light: C('#a7a493'), moss: LICHEN, mossy: 0.6, seat: 0.88, detail: top ? 3 : 2, weather: 0.85, block: 0.7, turn: 0, yaw };
+            parts.push(contactShade(rock(V(lx, ly, lz), V(0.34 * sc, rY, sp / 2 + 0.12), 260 + k++, opts)));
+          }
+        }
+      }
+      // steep cut-bank outcrops behind the negative flank: large overlapping rocky outcrops,
+      // one per sample along the run, tapered and buried toward the lookout so the top stays out of the viewpoint
+      for (let j = 0; j < n; j++) {
+        const t = (j + 0.5) / n;
+        const mx = ax + (bx - ax) * t;
+        const mz = az + (bz - az) * t;
+        const seed = i * 40 + j;
+        const jit = (hash(seed * 3 + 1) - 0.5) * 0.14; // ±0.07 lateral jitter
+        const ox = mx - nx * (1.65 + jit);
+        const oz = mz - nz * (1.65 + jit);
+        const dEdge = Math.hypot(mx - LOOKOUT.x, mz - LOOKOUT.z) - LOOKOUT.r;
+        const f = Math.min(1, Math.max(0, dEdge / 1.5));
+        const ry = (1.35 + 0.57 * hash(seed * 5 + 3)) * (0.35 + 0.65 * f);
+        const oy = height(mx, mz) + 0.5 - (1 - f) * 0.6;
+        const rx = 0.74 * (0.92 + 0.16 * hash(seed * 7 + 2));
+        parts.push(contactShade(rock(V(ox, oy, oz), V(rx, ry, 0.65), 9000 + seed, { base: C('#374139'), light: C('#808873'), moss: LICHEN, mossy: 0.25, seat: 0.97, detail: 4, weather: 0.84, block: 0.34, turn: 0, yaw })));
       }
     }
     lit('stair:treads-and-kerbs', parts, g, stone);
@@ -1047,7 +1011,7 @@ vec3 stoneTint(vec3 p) {
       const pz = bz + Math.sin(bAng + Math.PI / 2) * s;
       parts.push(stoneBox(V(px, cy + 0.19, pz), V(0.3, 0.38, 0.42), -bAng + Math.PI / 2, 381));
     }
-    lit('lookout:bastion', parts, g, stone);
+    lit('lookout:bastion', parts.map(contactShade), g, stone);
     // the wayside cross outside the parapet on the uphill side
     const crossAng = bAng + 0.7;
     const kx = cx + Math.cos(crossAng) * (R + 1.5);
@@ -1100,7 +1064,7 @@ vec3 stoneTint(vec3 p) {
   [[9.5, 6.8, 11, 1.25], [13.5, 8.2, 9, 1.0], [18.5, 7.0, 12.5, 1.35], [-21.5, 8.5, 10, 1.1], [3.5, 15.5, 10.5, 1.2]].forEach(([x, z, h, w], i) => {
     const g = a.group(`cypress:${i + 1}`);
     trees.add(g);
-    lit(`cypress:${i + 1}:tree`, cypress(onGround(x, z, -0.2), h, w, 420 + i), g);
+    lit(`cypress:${i + 1}:tree`, cypress(onGround(x, z, -0.2), h, w, 420 + i), g, vc2);
     a.block(x, z, 0.5);
   });
   {
@@ -1365,7 +1329,8 @@ vec3 stoneTint(vec3 p) {
       if (noise3(x * 0.4, 0.5, z * 0.4) < 0.3) continue;
       const p = onGround(x, z);
       if ([[0, 0, 0], [0, 1.2, 0], [1, 0.9, 0], [-1, 0.9, 0], [0, 0.9, 1], [0, 0.9, -1]].some(([dx, dy, dz]) => inFrame(V(p.x + dx, p.y + dy, p.z + dz), 0.07))) continue;
-      places.push({ p, s: 0.7 + rand() * 0.7, sy: 0.45 + rand() * 0.7, c: g0.clone().lerp(g1, rand() * rand()).multiplyScalar(0.8 + rand() * 0.45) });
+      const tight = nearSteps(p.x, p.z) < 1.85;
+      places.push({ p, s: (0.7 + rand() * 0.7) * (tight ? 0.48 : 1), sy: (0.45 + rand() * 0.7) * (tight ? 0.4 : 1), c: g0.clone().lerp(g1, rand() * rand()).multiplyScalar(0.8 + rand() * 0.45) });
     }
     const grass = new THREE.InstancedMesh(tuft, vc2, places.length);
     grass.name = 'grass';

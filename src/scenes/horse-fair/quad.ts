@@ -180,7 +180,7 @@ export function quadPrims(j: QuadJoints, R: QuadRegions, o: QuadOpts = {}): Prim
   out.push(ellipsoid(at(0.14, -0.02), [(cow ? 0.13 : 0.105) * s, 0.1 * s, 0.13 * s], { ...coat, k: 0.05, axes: hAx }));
   out.push(ellipsoid(at(0.36, -0.07), [(cow ? 0.12 : 0.1) * s, 0.12 * s, 0.15 * s], { ...coat, k: 0.06, axes: hAx }));
   out.push(cone(at(0.2, 0.02), at(0.86, -0.01), (cow ? 0.1 : 0.075) * s, (cow ? 0.085 : 0.06) * s, { ...coat, k: 0.06 }));
-  // bridle horses: a fuller muzzle bulb (x1.2)
+  // o.bridle is set only for the white rearing horse: a fuller muzzle bulb (x1.2)
   const mb = o.bridle && !cow ? 1.2 : 1;
   out.push(ellipsoid(at(0.9, -0.04), [(cow ? 0.1 : 0.075) * s * mb, (cow ? 0.08 : 0.075) * s * mb, 0.08 * s * mb], { region: R.muzzle, k: 0.04, axes: hAx }));
   if (o.bridle && !cow) {
@@ -188,12 +188,8 @@ export function quadPrims(j: QuadJoints, R: QuadRegions, o: QuadOpts = {}): Prim
     for (const sg of [-1, 1]) out.push(ellipsoid(at(0.5, -0.13, sg * 0.07), [0.065 * s, 0.07 * s, 0.11 * s], { ...coat, k: 0.04, axes: hAx }));
     // dark accent on each nostril
     for (const sg of [-1, 1]) out.push(ellipsoid(at(0.98, 0.0, sg * 0.04), [0.012 * s, 0.02 * s, 0.014 * s], { region: R.eye, k: 0.004, axes: hAx }));
-    // slim dark leather: browband over the poll, cheek straps, noseband round the muzzle
-    const leather = { region: R.muzzle, k: 0.008 };
-    out.push(cone(at(0.06, 0.1, -0.1), at(0.06, 0.1, 0.1), 0.011 * s, 0.011 * s, leather));
-    out.push(cone(at(0.76, -0.03, -0.085), at(0.76, -0.03, 0.085), 0.01 * s, 0.01 * s, leather));
+    // the bridle (browband, noseband, cheek straps) is drawn as surface straps in tack.ts, not as geometry here
     for (const sg of [-1, 1]) {
-      out.push(cone(at(0.08, 0.06, sg * 0.1), at(0.74, -0.03, sg * 0.085), 0.008 * s, 0.008 * s, leather));
       // dark inner ear pointing up and out, contrasting with the coat
       const eb = at(0.06, 0.04, sg * 0.05);
       const etip = eb.clone().addScaledVector(fUp, 0.05 * s).addScaledVector(hd, -0.12 * s).addScaledVector(hSide, sg * 0.03 * s);

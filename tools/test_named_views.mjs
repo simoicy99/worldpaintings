@@ -26,7 +26,7 @@ for (const bad of [null, '', 'x', '__proto__', 'constructor', 'toString', 'hasOw
 }
 for (const world of ['__proto__', 'constructor', 'toString']) assert.equal(namedView(world, 'right-aisle'), null);
 
-// Every catalogue world has a walkaround view; only the sideshow has the two close views.
+// Every catalogue world has a walkaround view; the sideshow has two close views and Toledo has a surveyed 'steps' view.
 const source = (name) => readFileSync(new URL(`../src/${name}`, import.meta.url), 'utf8');
 const ids = [
   ...[...source('catalog.ts').matchAll(/kind: 'world',\s*id: '([a-z0-9-]+)',/g)].map((m) => m[1]),
@@ -36,7 +36,7 @@ const walked = JSON.parse(source('views-walkaround.json'));
 assert.deepEqual(Object.keys(walked).sort(), [...new Set(ids)].sort(), 'walkaround views match the catalogue');
 assert.equal(Object.keys(walked).length, 45);
 for (const [world, views] of Object.entries(walked)) {
-  const extra = world === 'circus-sideshow' ? ['ticket-window', 'seller-profile'] : [];
+  const extra = { 'circus-sideshow': ['ticket-window', 'seller-profile'], toledo: ['steps'] }[world] ?? [];
   assert.deepEqual(Object.keys(views), ['walkaround', ...extra], world);
   for (const name of Object.keys(views)) {
     const { position, yaw, pitch } = namedView(world, name);
@@ -46,6 +46,14 @@ for (const [world, views] of Object.entries(walked)) {
   }
 }
 assert.equal(namedView('paris', 'seller-profile'), null);
+
+// Toledo's 'steps' is the surveyed deep link from a real walk, and only Toledo offers it.
+const steps = namedView('toledo', 'steps');
+// y 1.5794 = grounded eye height: floor -0.0706 + normal eye height 1.65 (not mid-stride 1.5512)
+assert.deepEqual([...steps.position], [1.6068, 1.5794, 5.6063], 'toledo/steps position');
+assert.equal(steps.yaw, -141, 'toledo/steps yaw');
+assert.equal(steps.pitch, 25, 'toledo/steps pitch');
+for (const world of ['socrates', 'card-players', 'horse-fair', 'paris']) assert.equal(namedView(world, 'steps'), null, `${world} has no steps`);
 
 // A pose is accepted only where the world can stand, the ground is a number and the eye height agrees.
 const view = namedView('socrates', 'right-aisle');

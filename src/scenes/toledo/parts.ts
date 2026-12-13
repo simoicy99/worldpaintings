@@ -321,29 +321,97 @@ export function cypress(base: THREE.Vector3, h: number, w: number, seed: number)
   for (let i = 0; i < pos.count; i++) {
     p.fromBufferAttribute(pos, i);
     const ang = Math.atan2(p.z, p.x);
-    const k = 0.78 + 0.45 * noise3(Math.cos(ang) * 1.5 + seed, p.y * 0.9, Math.sin(ang) * 1.5) + 0.1 * Math.sin(ang * 5 + p.y * 2.3);
+    const k = 0.74 * (0.78 + 0.45 * noise3(Math.cos(ang) * 1.5 + seed, p.y * 0.9, Math.sin(ang) * 1.5) + 0.1 * Math.sin(ang * 5 + p.y * 2.3));
     pos.setXYZ(i, p.x * k, p.y, p.z * k);
   }
   g.translate(base.x, base.y, base.z);
-  g.computeVertexNormals();
-  const dark = C('#152016');
-  const lit = C('#3f5232');
+  // soft outward normals: the crown reads as a round, breathing mass rather than faceted black plastic
+  const soft: number[] = [];
+  for (let i = 0; i < pos.count; i++) {
+    p.fromBufferAttribute(pos, i);
+    const dn = V(p.x - base.x, 0.45 + 0.3 * (p.y - base.y) / h, p.z - base.z).normalize();
+    soft.push(dn.x, dn.y, dn.z);
+  }
+  g.setAttribute('normal', new THREE.Float32BufferAttribute(soft, 3));
+  const dark = C('#243323');
+  const lit = C('#5a7048');
   const tmp = new THREE.Color();
   const crown = paintVerts(g, (q, n) => tmp.copy(dark).lerp(lit, Math.max(0, Math.min(1, 0.15 + 0.55 * Math.max(0, n.x * -0.5 + n.z * 0.5 + n.y * 0.6) + 0.3 * (noise3(q.x * 2, q.y * 3, q.z * 2) - 0.3)))).clone());
   const trunk = tube([base.clone().add(V(0, -0.3, 0)), base.clone().add(V(0.05, 0.9, 0.02)), base.clone().add(V(0, 2.2, 0))], 0.16, 0.09, C('#2a2219'), C('#5a4a38'), 7, 0.2, seed);
-  // tufted sprays all over the flame, darker inside, catching the storm light on their tops
-  const tufts: THREE.BufferGeometry[] = [];
+  // flame crown: whole overlapping brush sprays, golden-angle spread around and up the core
+  const profR = (t: number) => w * Math.pow(Math.sin(Math.PI * Math.min(1, t * 1.06 + 0.04)), 0.8) * (1 - 0.55 * t) + 0.02;
+  const fp: number[] = [];
+  const fn: number[] = [];
+  const fcol: number[] = [];
   const rand = sequence(seed * 31 + 7);
-  for (let i = 0; i < 70; i++) {
-    const t = 0.04 + rand() * 0.9;
-    const pr = prof[Math.min(N, Math.round(t * N))];
-    const ang = rand() * Math.PI * 2;
-    const rr = pr.x * (0.75 + rand() * 0.2);
-    const c = V(base.x + Math.cos(ang) * rr, base.y + pr.y, base.z + Math.sin(ang) * rr);
-    const sz = Math.max(0.18, pr.x * (0.35 + rand() * 0.2));
-    tufts.push(leafMass(c, V(sz, sz * 1.5, sz), seed * 100 + i, C('#121c13'), C('#4b6038')));
+  const fr = sequence(seed * 57 + 913);
+  const count = seed === 420 || seed === 424 ? 1200 : 600;
+  const GA = 2.399963;
+  const shadow = C('#203128');
+  const tipA = C('#82905a');
+  const tipB = C('#536841');
+  const silver = C('#a9ae8c');
+  const UP = V(0, 1, 0);
+  // one triangle, wound so its front faces away from the trunk; normals are radial + upward
+  const tri = (a: THREE.Vector3, b: THREE.Vector3, c: THREE.Vector3, ca: THREE.Color, cb: THREE.Color, cc: THREE.Color) => {
+    const n = new THREE.Vector3().crossVectors(b.clone().sub(a), c.clone().sub(a));
+    const o = V((a.x + b.x + c.x) / 3 - base.x, 0, (a.z + b.z + c.z) / 3 - base.z);
+    const flip = n.dot(o) < 0;
+    const vs = flip ? [a, c, b] : [a, b, c];
+    const cs = flip ? [ca, cc, cb] : [ca, cb, cc];
+    for (let j = 0; j < 3; j++) {
+      const v = vs[j];
+      const nv = V(v.x - base.x, 0.5, v.z - base.z).normalize();
+      fp.push(v.x, v.y, v.z);
+      fn.push(nv.x, nv.y, nv.z);
+      fcol.push(cs[j].r, cs[j].g, cs[j].b);
+    }
+  };
+  // coherent noise drives the palette: shadow grey-green to softly lit olive, silvery on the windward side
+  const tone = (ang: number, t: number, windward: number) => {
+    const nn = noise3(Math.cos(ang) * 1.4 + seed, t * 3.2, Math.sin(ang) * 1.4);
+    const pal = new THREE.Color().copy(tipA).lerp(tipB, fr());
+    const amt = Math.max(0.3, Math.min(1, 0.55 + 0.7 * (nn - 0.5) + 0.15 * t));
+    const c = new THREE.Color().copy(shadow).lerp(pal, amt);
+    return c.lerp(silver, 0.35 * windward * fr());
+  };
+  for (let i = 0; i < count; i++) {
+    const t = 0.04 + 0.9 * ((i + 0.5 + (rand() - 0.5) * 0.8) / count);
+    const ang = i * GA + (rand() - 0.5) * 0.35;
+    const rr = profR(t) * (0.7 + 0.09 * rand());
+    const root = V(base.x + Math.cos(ang) * rr, base.y + 0.6 + t * (h - 0.6), base.z + Math.sin(ang) * rr);
+    const sprays = 4 + Math.floor(rand() * 3);
+    for (let f = 0; f < sprays; f++) {
+      const sa = ang + (f / (sprays - 1) - 0.5) * 0.9 + (rand() - 0.5) * 0.2;
+      const ra = V(Math.cos(sa), 0, Math.sin(sa));
+      const ta = V(-Math.sin(sa), 0, Math.cos(sa));
+      const len = 0.21 + 0.34 * rand();
+      const fw = 0.06 + 0.11 * rand();
+      const dir = ra.clone().multiplyScalar(0.55 + 0.3 * rand()).addScaledVector(UP, 0.8 + 0.6 * rand()).normalize();
+      const lat = (rand() - 0.5) * 0.5 * len;
+      const tip = root.clone().addScaledVector(dir, len).addScaledVector(ta, lat);
+      const bl = root.clone().addScaledVector(ta, -fw * 0.5);
+      const br = root.clone().addScaledVector(ta, fw * 0.5);
+      const hi = Math.max(0, Math.cos(sa - 0.9));
+      const cT = tone(sa, t, hi);
+      const cR = new THREE.Color().copy(shadow).lerp(cT, 0.25);
+      tri(bl, br, tip, cR, cR, cT);
+      if (rand() < 0.5) {
+        // thin side flick, like cypress foliage
+        const s = rand() < 0.5 ? -1 : 1;
+        const fdir = dir.clone().addScaledVector(ta, s * 0.7).normalize();
+        const fb = root.clone().addScaledVector(ta, s * fw * 0.3);
+        const ftip = fb.clone().addScaledVector(fdir, len * 0.6);
+        const cF = tone(sa + s * 0.4, t, hi);
+        tri(fb.clone().addScaledVector(ta, -fw * 0.2), fb.clone().addScaledVector(ta, fw * 0.2), ftip, cR, cR, cF);
+      }
+    }
   }
-  return [crown, trunk, ...tufts];
+  const fans = new THREE.BufferGeometry();
+  fans.setAttribute('position', new THREE.Float32BufferAttribute(fp, 3));
+  fans.setAttribute('normal', new THREE.Float32BufferAttribute(fn, 3));
+  fans.setAttribute('color', new THREE.Float32BufferAttribute(fcol, 3));
+  return [crown, trunk, fans];
 }
 
 /** blade tufts for instancing: one tuft of thin bent blades */

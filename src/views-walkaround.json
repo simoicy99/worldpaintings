@@ -25,7 +25,7 @@
   "childs-bath": {"walkaround":{"position":[1.279,1.45,-2.664],"yaw":117.436,"pitch":-40.938}},
   "villeneuve-bridge": {"walkaround":{"position":[-8.3945,-0.7485,-14.6395],"yaw":7.452,"pitch":12.431}},
   "harvesters": {"walkaround":{"position":[1.9694,3.4117,11.799],"yaw":1.027,"pitch":-12.087}},
-  "toledo": {"walkaround":{"position":[4.9519,6.25,11.6013],"yaw":0.689,"pitch":1.635}},
+  "toledo": {"walkaround":{"position":[4.9519,6.25,11.6013],"yaw":0.689,"pitch":1.635},"steps":{"position":[1.6068,1.5794,5.6063],"yaw":-141,"pitch":25}},
   "delaware-crossing": {"walkaround":{"position":[2.6221,1.8197,-11.1253],"yaw":71.552,"pitch":-18.769}},
   "socrates": {"walkaround":{"position":[1.3246,1.55,-4.8648],"yaw":49.641,"pitch":-3.286}},
   "madame-x": {"walkaround":{"position":[-0.1072,1.6,-2.7605],"yaw":3.201,"pitch":-19.849}},

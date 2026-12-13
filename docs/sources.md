@@ -147,6 +147,10 @@ The creator (`?create=1`) adds the following. None of it is part of the 45 curat
 
 **Pictures of your own.** They are read, resized and kept in the visitor’s own browser. The project never receives them and has no rights in them. The visitor is responsible for having the right to use a picture they choose. A picture found by title keeps the credit and source link the collection supplied, shown in the world’s credits dialog.
 
+## Toledo stone textures
+
+The Toledo stair stones use *Lichen Rock* by [Rico Cilliers](https://polyhaven.com/a/lichen_rock), published on Poly Haven. The material is released under [CC0](https://polyhaven.com/license), so anyone may reuse it without seeking permission. The three files in `public/art/toledo/` are `lichen_rock_arm_1k.jpg`, `lichen_rock_diff_1k.jpg` and `lichen_rock_nor_gl_1k.jpg`, each a 1024 pixel JPEG used without modification. The research note on how the maps are applied is [`docs/game-rendering.md`](game-rendering.md).
+
 ## Rights
 
 - The Art Institute of Chicago marks its works `is_public_domain: true` and publishes their images under [CC0](https://creativecommons.org/publicdomain/zero/1.0/). [AIC open-access terms](https://www.artic.edu/open-access/open-access-images).

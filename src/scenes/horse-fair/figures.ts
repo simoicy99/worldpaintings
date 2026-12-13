@@ -5,6 +5,7 @@ import { chain, ellipsoid, Field, frame, cone, type Prim } from './field';
 import { quadPrims, type QuadJoints } from './quad';
 import * as T from './traces';
 import type { Ring } from './traces';
+import { addWhiteHorseDetails } from './tack';
 
 /**
  * Bonheur's procession as sculpted bodies wearing her paint.
@@ -282,6 +283,8 @@ export function buildProcession(a: AtelierContext, occluders: THREE.Object3D[]):
       parent: g,
       regionOf: f.kind === 'horse' ? (p, r) => (r === COAT && p.y < ground(p) + 0.09 ? HOOF : r) : undefined,
     });
+    // white-rearing: real small details (eye, nostrils, mouth, tack, forelock, mane) raycast onto the sculpted head itself
+    if (name === 'white-rearing') addWhiteHorseDetails(g, mesh, view);
     if (f.base !== false && f.kind === 'horse') blockFootprint(a, mesh, 1.2, 0.18);
     if (f.kind === 'man' && !f.name.includes('rider')) blockFootprint(a, mesh, 0.8, 0.15);
     groups[name] = g;

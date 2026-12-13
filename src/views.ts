@@ -23,8 +23,9 @@ const SURVEYED: ViewTable = {
 
 /**
  * Only these (world, name) pairs exist: the surveyed views above and those in
- * views-walkaround.json ('walkaround' for every world, and two more at the
- * circus sideshow), each measured at the end of a real keyboard walk. A name is
+ * views-walkaround.json ('walkaround' for every world, two more at the circus
+ * sideshow, and 'steps' at Toledo), each measured at the end of a real keyboard
+ * walk. A name is
  * looked up here and nowhere else: nothing from the address is ever turned into
  * a coordinate.
  */

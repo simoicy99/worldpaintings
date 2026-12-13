@@ -119,6 +119,19 @@ vec3 landscape(vec3 c, vec3 d) {
   vec3 hi = swatch(vW.xz);
   vec3 grain = 1.0 + clamp(hi / max(uSwatchMean, vec3(0.02)), vec3(-0.6), vec3(0.8)) * 0.35;
   col *= mix(grain, vec3(1.0), smoothstep(25.0, 110.0, dist));
+  // a mottled charcoal earth bed under and beside the treads, with a moss edge where green poked through
+  vec2 sa = vec2(1.2, 5.2), sb = vec2(3.4, 7.8), sc = vec2(5.0, 10.4);
+  vec2 pa = vW.xz - sa, ba = sb - sa;
+  vec2 pb = vW.xz - sb, bb = sc - sb;
+  float sd = min(length(pa - ba * clamp(dot(pa, ba) / dot(ba, ba), 0.0, 1.0)), length(pb - bb * clamp(dot(pb, bb) / dot(bb, bb), 0.0, 1.0)));
+  float bed = 1.0 - smoothstep(1.02, 1.62, sd);
+  if (bed > 0.0) {
+    float mot = atFbm(vW * 9.0);
+    vec3 earth = vec3(0.025, 0.023, 0.018) * (0.7 + 0.6 * mot);
+    float mossEdge = smoothstep(0.0, 0.45, bed) * (1.0 - smoothstep(0.6, 1.0, bed)) * smoothstep(0.35, 0.65, mot);
+    earth = mix(earth, vec3(0.05, 0.07, 0.03), 0.6 * mossEdge);
+    col = mix(col, earth, bed);
+  }
 #endif
   return col;
 }
