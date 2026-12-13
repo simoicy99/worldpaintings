@@ -328,9 +328,84 @@ vec4 oilTri(vec3 p, vec3 w, float inv, vec2 off, vec2 sh, mat2 rot) {
 }
 `;
 
+// Silhouette ink line shared by every kind. Expects pig and the view-space normal dot in scope.
+function inkTail(ink: number): string {
+  return `float oilNdv = clamp(abs(dot(normal, normalize(vOilView))), 0.0, 1.0);
+    // Indigo ink line at the silhouette. Its reach (0.3 at nominal pigment) is nudged per stroke by pigment.
+    float oilReach = 0.3 * (1.0 + 0.15 * clamp(pig, -1.0, 1.0));
+    float oilLine = 1.0 - smoothstep(0.0, oilReach, oilNdv);
+    // Broader, gentle dark tone on the east-facing side of the rim (view-space +X).
+    float oilBroad = (1.0 - smoothstep(0.0, 0.6, oilNdv)) * 0.35 * smoothstep(-0.2, 0.8, normal.x);
+    float oilInk = clamp(oilLine + oilBroad, 0.0, 1.0) * ${ink.toFixed(3)};
+    diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.035, 0.055, 0.12), oilInk);`;
+}
+
+// Linen only. Brushwork is nonrepeating: an analytic low-frequency warp in world metres (no extra
+// taps) bends the stroke direction and nudges scale and phase per fragment. Non-harmonic rates keep
+// it aperiodic. Red cloth (diffuse red well above green) takes vermilion lifts and carmine furrows;
+// pale cloth takes cream lifts and grey-violet furrows. Lifts and furrows are mean-neutral.
+// Each layer is one triplanar sample (3 texture reads): coarse pointers use 2 layers (6 reads), fine adds a third (9 reads).
+function linenBody(tileMetres: number, amount: number, ink: number, coarse: boolean): string {
+  const fineLayer = coarse
+    ? ''
+    : `
+    float tM = 0.5 - 0.6 * wA;
+    mat2 rotM = mat2(cos(tM), sin(tM), -sin(tM), cos(tM));
+    vec4 fB = oilTri(oilP, oilW, oilInv * 1.571 * sC, vec2(0.13, 0.29), vec2(0.0), rotM);`;
+  const emb = coarse ? '(cA.g - 0.5) * 1.2' : '(cA.g - 0.5) * 1.0 + (fB.g - 0.5) * 0.4';
+  return `
+  {
+    vec3 oilW = pow(abs(normalize(vOilNrm)), vec3(4.0));
+    oilW /= max(oilW.x + oilW.y + oilW.z, 1e-4);
+    float oilInv = 1.0 / ${tileMetres.toFixed(3)};
+    vec3 oilP = vOilPos;
+    float wA = 0.42 * sin(oilP.y * 0.61 + oilP.z * 0.37) + 0.28 * sin(oilP.z * 0.83 - oilP.x * 0.47);
+    float wB = 0.42 * sin(oilP.x * 0.57 - oilP.z * 0.31) + 0.25 * sin(oilP.y * 0.89 + oilP.x * 0.23);
+    float sC = 1.0 + 0.08 * sin(oilP.x * 0.37 + oilP.y * 0.29 + 1.3);
+    float sF = 2.326 * (1.0 + 0.1 * sin(oilP.z * 0.43 - oilP.y * 0.31 + 0.7));
+    float tC = 0.5 * wA;
+    float tF = 0.5 + 0.5 * wB;
+    mat2 rotC = mat2(cos(tC), sin(tC), -sin(tC), cos(tC));
+    mat2 rotF = mat2(cos(tF), sin(tF), -sin(tF), cos(tF));
+    vec4 cA = oilTri(oilP, oilW, oilInv * sC, vec2(0.0), vec2(0.0), rotC);
+    vec4 fA = oilTri(oilP, oilW, oilInv * sF, vec2(0.37, 0.61) + 0.5 * vec2(wB, wA), vec2(0.0), rotF);${fineLayer}
+    float pig = (cA.r - 0.5) * 1.2 + (fA.r - 0.5) * 0.8;
+    float flake = (cA.a - 0.5) * 2.0;
+    float rr = clamp(((cA.g - 0.5) * 0.9 + (fA.g - 0.5) * 0.6) * 2.5, -1.0, 1.0);
+    float up = max(rr, 0.0);
+    float dn = max(-rr, 0.0);
+    float redness = smoothstep(0.1, 0.28, diffuseColor.r - diffuseColor.g);
+    vec3 paleMod = mix(vec3(1.0), vec3(1.03, 1.0, 0.93), up) * mix(vec3(1.0), vec3(0.93, 0.93, 1.02), dn);
+    vec3 redMod = mix(vec3(1.0), vec3(1.05, 0.99, 0.92), up) * mix(vec3(1.0), vec3(0.95, 0.87, 0.91), dn);
+    // Subtle broken light on the raised lip of a few bristle crests.
+    float brk = smoothstep(0.6, 0.85, fA.g);
+    // Bristle sweep: one weighted sum of the packed R/G/A samples (mean 0.5, so mean-neutral), with a mild
+    // cubic term so each stroke's rim carries a little extra contrast. Red takes 0.94x, pale cloth 0.65x.
+    float brush = 0.72 * (cA.r - 0.5) + 0.37 * (fA.r - 0.5) + 0.38 * (cA.a - 0.5) + 0.22 * (fA.g - 0.5);
+    float lum = 1.0 + ${amount.toFixed(3)} * (${emb} + pig * 0.45 + flake * 0.5 + (fA.g - 0.5) * 0.6) + 0.04 * brk
+      + mix(0.65, 0.94, redness) * (brush + 0.8 * brush * abs(brush));
+    // Cover rectangle (source px x 905-991, y 555-705 of 1686x1320): keep 32% of the stretched colour and
+    // blend the rest toward clean carmine, still scaled by the vertex colour so the folds keep their shading.
+    float cover = 0.0;
+#ifdef USE_MAP
+    vec2 srcPx = vec2(vMapUv.x * 1686.0, (1.0 - vMapUv.y) * 1320.0);
+    cover = step(905.0, srcPx.x) * step(srcPx.x, 991.0) * step(555.0, srcPx.y) * step(srcPx.y, 705.0);
+#endif
+    vec3 carmine = vec3(0.415, 0.055, 0.030);
+#ifdef USE_COLOR
+    carmine *= vColor.rgb;
+#endif
+    diffuseColor.rgb = mix(diffuseColor.rgb, carmine, 0.68 * cover);
+    diffuseColor.rgb *= clamp(lum, 0.54, 1.47) * mix(paleMod, redMod, redness);
+    ${inkTail(ink)}
+  }
+`;
+}
+
 // Coarse pointers get two relief layers (6 taps). The emboss uses the coarse height instead of
 // the offset sample. Fine pointers keep the full three-layer relief (9 taps).
-function fragmentBody(tileMetres: number, amount: number, ink: number, coarse: boolean): string {
+function fragmentBody(tileMetres: number, amount: number, ink: number, coarse: boolean, linen: boolean): string {
+  if (linen) return linenBody(tileMetres, amount, ink, coarse);
   const layers = coarse
     ? `
     vec4 cA = oilTri(vOilPos, oilW, oilInv, vec2(0.0), vec2(0.0), mat2(1.0));
@@ -355,14 +430,7 @@ function fragmentBody(tileMetres: number, amount: number, ink: number, coarse: b
     vec3 tint = mix(vec3(1.0), vec3(1.07, 0.98, 0.86), warm * 0.5) * mix(vec3(1.0), vec3(0.86, 0.9, 1.06), cool * 0.6);
     float lum = 1.0 + ${amount.toFixed(3)} * (emb + pig * 0.45 + flake * 0.5 + (fA.g - 0.5) * 0.6);
     diffuseColor.rgb *= clamp(lum, 0.7, 1.3) * tint;
-    float oilNdv = clamp(abs(dot(normal, normalize(vOilView))), 0.0, 1.0);
-    // Indigo ink line at the silhouette. Its reach (0.3 at nominal pigment) is nudged per stroke by pigment.
-    float oilReach = 0.3 * (1.0 + 0.15 * clamp(pig, -1.0, 1.0));
-    float oilLine = 1.0 - smoothstep(0.0, oilReach, oilNdv);
-    // Broader, gentle dark tone on the east-facing side of the rim (view-space +X).
-    float oilBroad = (1.0 - smoothstep(0.0, 0.6, oilNdv)) * 0.35 * smoothstep(-0.2, 0.8, normal.x);
-    float oilInk = clamp(oilLine + oilBroad, 0.0, 1.0) * ${ink.toFixed(3)};
-    diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.035, 0.055, 0.12), oilInk);
+    ${inkTail(ink)}
   }
 `;
 }
@@ -393,7 +461,7 @@ export function applyOil(material: THREE.MeshLambertMaterial, relief: THREE.Data
       .replace('#include <common>', `#include <common>\n${FRAGMENT_DECL}`)
       .replace(
         '#include <lights_lambert_fragment>',
-        `${fragmentBody(tileMetres, amount, ink, coarse)}\n#include <lights_lambert_fragment>`,
+        `${fragmentBody(tileMetres, amount, ink, coarse, kind === 'linen')}\n#include <lights_lambert_fragment>`,
       );
   };
   material.needsUpdate = true;

@@ -33,8 +33,8 @@ SHADER_WORDS = ('shader', 'glsl', 'webgl')
 # (x, z) target and radius in metres for the walk's end pose.
 TARGETS = {'washstand': (-1.4, -2.63, 0.36), 'bedside': (-0.3, -2.77, 0.38)}
 MIN_JUMP = 0.56
-# Filmed jumps per video: washstand has two stationary jumps; bedside has a walking jump, then two stationary.
-EXPECTED_JUMPS = {'washstand': 2, 'bedside': 3}
+# Filmed jumps per video: washstand has two stationary jumps; bedside has one walking jump, then three stationary.
+EXPECTED_JUMPS = {'washstand': 2, 'bedside': 4}
 MOVING_JUMP_M = 0.7
 FIELDS = ['x', 'y', 'z', 'yaw', 'pitch', 'jump', 'grounded']
 
@@ -51,7 +51,7 @@ PATH1 = [
 ]
 PATH2 = [
     S(16), S(3, 'a'), S(5, 'w'), S(20, 'w', space=True, mark='bedside'), S(20, look=(-33, -26)), S(8),
-    S(25, space=True), S(34, look=(-105, -43)), S(10), S(42, look=(-193, -16)), S(20),
+    S(25, space=True), S(34, look=(-105, -43)), S(10), S(24, space=True), S(42, look=(-193, -16)), S(20),
     S(25, space=True, look=(-193, -24)), S(14),
 ]
 

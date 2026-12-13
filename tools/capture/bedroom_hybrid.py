@@ -35,6 +35,7 @@ class Walk:
         self.page = None
         self.checks = []
         self.shots = {}
+        self.frames = []
 
     def check(self, name, ok, detail=''):
         self.checks.append({'name': name, 'ok': bool(ok), 'detail': str(detail)})
@@ -53,12 +54,15 @@ class Walk:
         self.page.evaluate(LOOK, [yaw, pitch])
 
     def now(self):
-        return self.page.evaluate(READ)
+        r = self.page.evaluate(READ)
+        self.frames.append(('read', r))
+        return r
 
     def capture(self, name, yaw, pitch):
         res = self.page.evaluate(SHOT, [yaw, pitch])
         (self.out / f'{name}.jpg').write_bytes(base64.b64decode(res['url'].split(',', 1)[1]))
         r = res['reading']
+        self.frames.append((name, r))
         pose = {'name': name, 'position': r['position'], 'yaw': r['yaw'], 'pitch': r['pitch'],
                 'jump': r['jump'], 'ground': r['ground']}
         (self.out / f'{name}.json').write_text(json.dumps(pose, indent=1))
@@ -80,6 +84,15 @@ class Walk:
         self.check(f'{land} grounded and standable', landed['jump']['grounded'] and landed['ground']['canStand'])
         self.check(f'{land} same XZ and pose', same_xz and same_pose,
                    f"xz={before['position'][0]},{before['position'][2]} -> {landed['position'][0]},{landed['position'][2]}")
+        same_y = abs(before['position'][1] - landed['position'][1]) < 1e-3
+        self.check(f'{land} same Y', same_y,
+                   f"y={before['position'][1]} -> {landed['position'][1]}")
+        # Deterministic in the fixed Chrome capture: takeoff is the pre-jump view, so its JPG
+        # differs from the apex frame and matches the landing frame byte for byte.
+        takeoff = air[:-len('-air')] if air.endswith('-air') else air
+        takeoff_jpg = (self.out / f'{takeoff}.jpg').read_bytes()
+        self.check(f'{air} apex differs from {takeoff} takeoff', takeoff_jpg != (self.out / f'{air}.jpg').read_bytes())
+        self.check(f'{land} matches {takeoff} takeoff', takeoff_jpg == (self.out / f'{land}.jpg').read_bytes())
 
     def region(self, name, spec, reading):
         x, z = reading['position'][0], reading['position'][2]
@@ -133,6 +146,59 @@ class Walk:
         moved = math.hypot(right['position'][0] - left['position'][0], right['position'][2] - left['position'][2])
         self.check('side lateral travel', moved >= 1.95, f'{moved:.3f} m')
 
+    def displacement(self, name, before, after, minimum=0.2):
+        dx = after['position'][0] - before['position'][0]
+        dz = after['position'][2] - before['position'][2]
+        d = math.hypot(dx, dz)
+        self.check(f'{name} measured XZ move', d >= minimum, f'{d:.3f} m (dx={dx:.3f}, dz={dz:.3f}), min {minimum}')
+
+    def frame_checks(self):
+        n = len(self.frames)
+
+        def label(i, name):
+            return f'{i} {name}'
+
+        bad_cam = [label(i, name) for i, (name, r) in enumerate(self.frames)
+                   if not all(math.isfinite(float(v)) for v in [*r['position'], r['yaw'], r['pitch']])]
+        bad_stand = [label(i, name) for i, (name, r) in enumerate(self.frames) if not r['ground']['canStand']]
+        bad_y = [label(i, name) for i, (name, r) in enumerate(self.frames)
+                 if not abs(r['ground']['y']) <= 1e-3]
+        self.check('all frame cameras finite', not bad_cam,
+                   f'{n} samples; failures: {bad_cam or "none"}')
+        self.check('all frame positions standable', not bad_stand,
+                   f'{n} samples; failures: {bad_stand or "none"}')
+        self.check('all frame ground y zero', not bad_y,
+                   f'{n} samples; failures: {bad_y or "none"}')
+
+    def path4(self):
+        self.reset()
+        origin = self.now()
+        self.hold('w', 392)
+        approach = self.now()
+        self.displacement('path4 footboard approach', origin, approach)
+        self.capture('footboard', -43, -12)
+        self.hold('a', 110)
+        self.hold('w', 418)
+        bedside = self.now()
+        self.displacement('path4 bedside walk', approach, bedside)
+        self.capture('fabric', -88, -38)
+        self.jump('fabric-air', 'fabric-land', -88, -38)
+        self.capture('crest', -111, -21)
+        self.look(-141, -17)
+        retreat_from = self.now()
+        self.hold('s', 260)
+        self.displacement('path4 rail retreat', retreat_from, self.now())
+        self.capture('rail', -73, -48)
+        self.jump('rail-air', 'rail-land', -73, -48)
+        self.reset()
+        foot_from = self.now()
+        self.hold('d', 366)
+        self.hold('w', 490)
+        self.displacement('path4 foot approach', foot_from, self.now())
+        self.capture('foot', 6, -16)
+        self.jump('foot-air', 'foot-land', 6, -16)
+        self.frame_checks()
+
 
 def main():
     if len(sys.argv) != 3:
@@ -166,6 +232,7 @@ def main():
                 walk.path1()
                 walk.path2()
                 walk.path3()
+                walk.path4()
             finally:
                 browser.close()
     except Exception as exc:  # still write checks.json below

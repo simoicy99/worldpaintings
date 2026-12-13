@@ -5,21 +5,16 @@
 import { Builder, type Rect, type UV, type UVFn } from './geo';
 import * as L from './layout';
 import { add, cross, dot, mix, mul, norm, sub, type Px, type V3 } from './layout';
+import { makeFolds } from './folds';
 
 const pxUV = (x: number, y: number): UV => [x / L.CAL.W, 1 - y / L.CAL.H];
-const fold = (t: number, a: number, c: number): number => {
-  const l = c - a;
-  let m = (t - a) % (2 * l);
-  if (m < 0) m += 2 * l;
-  return a + (m <= l ? m : 2 * l - m);
-};
 const clamp01 = (x: number): number => Math.max(0, Math.min(1, x));
 
 // ------------------------------------------------------------------ bed
 /** Clean fields of the painted bedding (canvas pixels), clear of rail, post and outline. */
-const RED: Rect = [912, 560, 986, 700];
-/** Clean yellow-white impasto of the near pillow's interior, reused over the sheet (mirrored, denser than before). */
-const SHEET: Rect = [888, 400, 931, 439];
+const RED: Rect = [911, 563, 985, 693];
+/** Clean yellow-white impasto of the near pillow's interior, laid once over the sheet (not mirrored). */
+const SHEET: Rect = [887, 405, 930, 440];
 /** Where the turned-down sheet meets the red cover on the canvas: near the footboard post, and at the left edge. */
 const TURN: [Px, Px] = [[990, 505], [884, 572]];
 /** Pillow outlines traced just outside their painted contours (canvas pixels). */
@@ -48,33 +43,18 @@ const shownB = (p: Px): Px => {
 /** A soft crease from a to b: how deep it presses (metres) and how wide it is (in the units of a and b). */
 interface Crease { a: [number, number]; b: [number, number]; deep: number; wide: number }
 /**
- * Creases of the pillows, laid along the grey-lilac strokes Van Gogh drew on them (canvas pixels), and of
- * the cover and sheet, placed by hand in bed coordinates (across 0..1, foot to head 0..1): a few long
- * uneven folds where a pulled-up cover gathers, none parallel, none the same length.
+ * Creases of the pillows, laid along the grey-lilac strokes Van Gogh drew on them (canvas pixels).
+ * The cover and sheet have their own gathered relief, in folds.ts.
  */
 const FOLDS_A: Crease[] = [
-  { a: [866, 406], b: [884, 446], deep: 0.016, wide: 7 }, { a: [884, 446], b: [906, 470], deep: 0.013, wide: 7 },
-  { a: [918, 394], b: [946, 442], deep: 0.009, wide: 9 }, { a: [957, 402], b: [986, 432], deep: 0.007, wide: 8 },
+  { a: [866, 406], b: [884, 446], deep: 0.02, wide: 7 }, { a: [884, 446], b: [906, 470], deep: 0.017, wide: 7 },
+  { a: [918, 394], b: [946, 442], deep: 0.012, wide: 9 }, { a: [957, 402], b: [986, 432], deep: 0.009, wide: 8 },
+  { a: [896, 456], b: [920, 470], deep: 0.01, wide: 5 }, // short tuck where the pillow presses into the sheet
 ];
 const FOLDS_B: Crease[] = [
-  { a: [1014, 392], b: [1030, 432], deep: 0.013, wide: 7 }, { a: [1052, 396], b: [1092, 421], deep: 0.009, wide: 10 },
-  { a: [1102, 392], b: [1142, 426], deep: 0.007, wide: 8 },
-];
-const FOLDS_COVER: Crease[] = [
-  { a: [0.2, 0.07], b: [0.37, 0.43], deep: 0.014, wide: 0.055 }, { a: [0.55, 0.14], b: [0.71, 0.5], deep: 0.011, wide: 0.07 },
-  { a: [0.33, 0.5], b: [0.63, 0.6], deep: 0.01, wide: 0.05 }, { a: [0.82, 0.04], b: [0.73, 0.33], deep: 0.009, wide: 0.06 },
-  { a: [0.12, 0.24], b: [0.2, 0.47], deep: 0.009, wide: 0.045 },
-  { a: [0.24, 0.7], b: [0.46, 0.85], deep: 0.011, wide: 0.045 }, { a: [0.53, 0.66], b: [0.6, 0.87], deep: 0.009, wide: 0.05 },
-  { a: [0.16, 0.62], b: [0.31, 0.67], deep: 0.008, wide: 0.04 }, { a: [0.7, 0.72], b: [0.84, 0.8], deep: 0.009, wide: 0.05 },
-  // the sheet where it drops over the aisle rail: the slanting grey strokes below the pillow
-  { a: [0.015, 0.64], b: [0.12, 0.73], deep: 0.007, wide: 0.022 }, { a: [0.03, 0.79], b: [0.15, 0.9], deep: 0.008, wide: 0.024 },
-  { a: [0.05, 0.56], b: [0.17, 0.6], deep: 0.006, wide: 0.02 },
-  // smaller tapering gathers, hand-placed off the long folds so none echo them
-  { a: [0.4, 0.3], b: [0.47, 0.42], deep: 0.005, wide: 0.02 }, { a: [0.66, 0.26], b: [0.61, 0.38], deep: 0.004, wide: 0.018 },
-  { a: [0.08, 0.36], b: [0.13, 0.44], deep: 0.004, wide: 0.016 }, { a: [0.44, 0.76], b: [0.5, 0.8], deep: 0.004, wide: 0.02 },
-  { a: [0.9, 0.56], b: [0.86, 0.7], deep: 0.005, wide: 0.02 },
-  // two broad, soft diagonal folds across the flat cover, shadowed on their lower side
-  { a: [0.08, 0.2], b: [0.44, 0.58], deep: 0.012, wide: 0.09 }, { a: [0.62, 0.1], b: [0.94, 0.44], deep: 0.01, wide: 0.08 },
+  { a: [1014, 392], b: [1030, 432], deep: 0.017, wide: 7 }, { a: [1052, 396], b: [1092, 421], deep: 0.012, wide: 10 },
+  { a: [1102, 392], b: [1142, 426], deep: 0.009, wide: 8 },
+  { a: [1060, 428], b: [1084, 440], deep: 0.01, wide: 5 }, // short tuck where the pillow presses into the sheet
 ];
 /** Depth of the creases at a point and how strongly their shaded line shows there (0..1); sx, sy scale to common units. */
 function pressed(list: Crease[], x: number, y: number, sx = 1, sy = 1): { drop: number; ink: number } {
@@ -133,8 +113,8 @@ export interface BedFrame {
  * sheet hides the left rail toward the head); the sheet turned down along the
  * painted line with a rolled edge; two pillows propped against the headboard,
  * each a closed cushion whose face keeps its own painted contour from the easel.
- * Cover, sheet and pillows carry a few uneven creases, pressed into the surface
- * and toned in the vertex colour, so `b` must be a vertex-coloured Builder.
+ * The cover and sheet carry gathered folds (folds.ts), pressed into the surface and toned in the vertex
+ * colour; the pillows carry their own creases.  `b` must be a vertex-coloured Builder.
  */
 export function makeBed(b: Builder, f: BedFrame): void {
   const lift = (p: V3, y: number): V3 => [p[0], y, p[2]];
@@ -154,7 +134,7 @@ export function makeBed(b: Builder, f: BedFrame): void {
   const surf = (u: number, v: number, raise = 0): V3 => {
     const TL = mix(tl0, tl1, v);
     const TR = mix(tr0, tr1, v);
-    const fold = pressed(FOLDS_COVER, u, v, 1.0, 2.6).drop;
+    const h = field(u, v).h;
     const side = u < SIDE ? -1 : u > 1 - SIDE ? 1 : 0;
     if (side !== 0) {
       const k = side < 0 ? u / SIDE : (1 - u) / SIDE;
@@ -164,13 +144,13 @@ export function makeBed(b: Builder, f: BedFrame): void {
       const round = Math.sin((Math.PI / 2) * k);
       const p = mix(rail, edge, round);
       const q = add(p, mul(f.across, side * 0.075 * drop * Math.sin(Math.PI * Math.pow(k, 0.8))));
-      return [q[0], q[1] + (raise - fold) * round, q[2]];
+      return [q[0], q[1] + (raise + h) * round, q[2]];
     }
     const w = (u - SIDE) / (1 - 2 * SIDE);
     const p = mix(TL, TR, w);
     const ends = 0.55 + 0.45 * Math.pow(Math.sin(Math.PI * clamp01(0.04 + v * 0.92)), 0.4);
     const crown = 0.1 * Math.pow(Math.sin(Math.PI * w), 0.5) * ends;
-    return [p[0], p[1] + crown + raise - fold, p[2]];
+    return [p[0], p[1] + crown + raise + h, p[2]];
   };
   // the painted turn-down line, carried onto the mattress
   const bedUV = (px: Px, y: number): [number, number] => {
@@ -192,47 +172,79 @@ export function makeBed(b: Builder, f: BedFrame): void {
     const wob = 0.007 * Math.sin(2 * Math.PI * 1.3 * u + 0.7) + 0.004 * Math.sin(2 * Math.PI * 3.1 * u + 2.0);
     return eased + wob;
   };
+  const field = makeFolds(turn);
+  // The painted cloth is laid once across the bed and never repeated: global u across, and s down the bed
+  // (0 at the footboard, 1 at the head of its field), wandering a few pixels inside the clean rectangle.
+  // The warp vanishes at both edges (u(1-u), s(1-s) factors) and stays well under 1, so the Jacobian is
+  // strictly positive: no clamping, no folded or degenerate triangles.
+  const cloth = (r: Rect, u: number, s: number): UV => {
+    const su = u + 0.08 * u * (1 - u) * Math.sin(2 * Math.PI * (1.3 * s + 0.6 * u) + 0.5);
+    const sv = s + 0.08 * s * (1 - s) * Math.sin(2 * Math.PI * (1.1 * u - 0.4 * s) + 1.1);
+    return pxUV(r[0] + su * (r[2] - r[0]), r[3] - sv * (r[3] - r[1]));
+  };
   const ROLL = 0.035; // width of the sheet's rolled edge, in bed lengths
   // toned lines: the shaded bottom of each crease, the hem where the cover meets the rail, the shadow under the roll
-  const DEEP: Record<'red' | 'sheet', V3> = { red: [0.7, 0.56, 0.6], sheet: [0.62, 0.7, 0.8] };
+  const DEEP: Record<'red' | 'sheet', V3> = { red: [0.46, 0.37, 0.58], sheet: [0.5, 0.51, 0.68] };
   // dark lilac-ochre ambient shadow under the pillows, multiplied into the sheet's vertex colour
-  const AMBIENT: V3 = [0.66, 0.58, 0.6];
-  // weight 0.55 at the centre of a contact at (cu, cv), falling smoothly to zero within du=.28, dv=.115
-  const contactLobe = (u: number, v: number, cu: number): number => {
-    const wob = 1 + 0.12 * Math.sin(2 * Math.PI * 2.3 * u + cu * 7) + 0.08 * Math.sin(2 * Math.PI * 5.1 * v + cu * 3);
-    const dd = ((u - cu) / 0.28) ** 2 + ((v - 0.873) / 0.115) ** 2;
-    return dd >= 1 ? 0 : 0.55 * wob * (1 - dd) * (1 - dd);
+  const AMBIENT: V3 = [0.45, 0.40, 0.60];
+  const smooth01 = (x: number): number => {
+    const s = clamp01(x);
+    return s * s * (3 - 2 * s);
   };
+  // an irregular, elongated contact lobe: a plateau over a pillow footprint (u0..u1) tapering smoothly at its ends,
+  // a concentrated core at the contact line vc, and a soft penumbra tailing forward onto the sheet to v .79
+  const contactLobe = (u: number, v: number, u0: number, u1: number, vc: number, sw: number): number => {
+    const across = smooth01((u - (u0 - 0.03)) / 0.05) * smooth01((u1 + 0.03 - u) / 0.05);
+    const sweep = 1 + 0.12 * Math.sin(2 * Math.PI * 1.7 * u + sw) + 0.07 * Math.sin(2 * Math.PI * 4.3 * u + 2 * sw);
+    const along = v < vc ? smooth01((v - 0.79) / (vc - 0.79)) : smooth01((0.91 - v) / (0.91 - vc));
+    return Math.min(1, across * sweep * (0.58 * along + 0.36 * along ** 4));
+  };
+  // the warm, lifted crests of the folds: vermilion-warm on the wool, cream on the linen
+  const WARM: Record<'red' | 'sheet', V3> = { red: [1.26, 1.14, 1.04], sheet: [1.14, 1.1, 0.99] };
+  // the hem's carmine line: about 1.5 cm in bed lengths (the bed's length is the projection onto lengthways)
+  const BED_LEN = Math.max(1e-6, Math.abs(dot(sub(tl1, tl0), f.lengthways)));
+  const HEM_LINE = 0.015 / BED_LEN;
   const toned = (kind: 'red' | 'sheet') => (u: number, v: number): V3 => {
+    const f = field(u, v);
+    const amt = kind === 'sheet' ? 0.8 : 1; // the linen is smoother than the wool
     const k = Math.min(u, 1 - u) / SIDE;
-    let t = (kind === 'sheet' ? 1.0 : 0.7) * pressed(FOLDS_COVER, u, v, 1.0, 2.6).ink;
+    // troughs and the shaded lip of each fold sink toward carmine-violet
+    let t = amt * Math.min(1, 0.5 * f.hollow + 0.55 * f.lip);
     if (k < 0.34) t = Math.max(t, 0.62 * (1 - k / 0.34));
-    if (kind === 'red') t = Math.max(t, 0.55 * (1 - clamp01((turn(u) - v) / 0.022)));
+    if (kind === 'red') {
+      // narrow, uneven carmine line under the hem where the cover turns over; deepest where it meets the rails
+      const d = Math.max(0, turn(u) - v); // distance up the cover from the hem edge
+      const w = HEM_LINE * (1 + 0.2 * Math.sin(2 * Math.PI * 6.1 * u + 0.9) + 0.1 * Math.sin(2 * Math.PI * 11.3 * u + 2.4));
+      const rails = 1 + 0.6 * clamp01(1 - k / 0.5);
+      t = Math.max(t, Math.min(1, 0.9 * rails) * clamp01(1 - d / w));
+    }
     // the sheet at the head end lies under the raised pillows: a slight shadow
     if (kind === 'sheet') t = Math.max(t, 0.22 * clamp01((v - 0.7) / 0.25));
-    const base = toneTo(DEEP[kind], t);
+    const deep = toneTo(DEEP[kind], t);
+    const lit = toneTo(WARM[kind], amt * f.lit);
+    const base: V3 = [deep[0] * lit[0] * f.wash, deep[1] * lit[1] * f.wash, deep[2] * lit[2] * f.wash];
     if (kind !== 'sheet') return base;
     // two soft, slightly uneven contact lobes where each pillow foot rests on the turned-down sheet
-    const c = Math.max(contactLobe(u, v, 0.295), contactLobe(u, v, 0.697));
+    const c = Math.max(contactLobe(u, v, 0.215, 0.5, 0.844, 0.3), contactLobe(u, v, 0.56, 0.83, 0.837, 1.9));
     return [base[0] * (1 + (AMBIENT[0] - 1) * c), base[1] * (1 + (AMBIENT[1] - 1) * c), base[2] * (1 + (AMBIENT[2] - 1) * c)];
   };
   const band = (
-    lo: (u: number) => number, hi: (u: number) => number, nv: number, r: Rect, spansU: number, spansV: number,
-    kind: 'red' | 'sheet', raise = 0,
+    lo: (u: number) => number, hi: (u: number) => number, nv: number, r: Rect, kind: 'red' | 'sheet', raise = 0,
   ): void => {
     const at = (u: number, v: number): number => lo(u) + (hi(u) - lo(u)) * v;
+    // the cover runs over its whole band (v 0 at the footboard to 1 at the turn); the sheet from the turn (0) to the head (1)
     const tex: UVFn = (_p, u, v) =>
-      pxUV(fold(r[0] + u * spansU * (r[2] - r[0]), r[0], r[2]), fold(r[3] - at(u, v) * spansV * (r[3] - r[1]), r[1], r[3]));
+      kind === 'red' ? cloth(r, u, v) : cloth(r, u, (at(u, v) - turn(u)) / Math.max(0.05, 1 - turn(u)));
     const tint = toned(kind);
     b.patch(
       tl0, tr0, tr1, tl1, 80, nv, tex, (_p, u, v) => surf(u, at(u, v), raise * Math.sin(Math.PI * v)),
       (_p, u, v) => tint(u, at(u, v)),
     );
   };
-  band(() => 0, turn, 50, RED, 2.6, 3.7, 'red');
+  band(() => 0, turn, 50, RED, 'red');
   // the folded edge of the sheet rolls a little proud of the cover
-  band(turn, (u) => turn(u) + ROLL, 6, SHEET, 3, 1.2, 'sheet', 0.022);
-  band((u) => turn(u) + ROLL, () => 1, 26, SHEET, 3, 2.4, 'sheet');
+  band(turn, (u) => turn(u) + ROLL, 6, SHEET, 'sheet', 0.022);
+  band((u) => turn(u) + ROLL, () => 1, 26, SHEET, 'sheet');
   // narrow piping (about 6 mm) along the hem: indigo-lilac in shade, wheat where it catches the light;
   // it sits on the roll's own surface plus a small lift, so it is continuous with the roll at both ends
   const PIPE = 0.006 / Math.max(1e-6, Math.abs(dot(sub(tl1, tl0), f.lengthways)));
@@ -240,7 +252,7 @@ export function makeBed(b: Builder, f: BedFrame): void {
   const CORD_HI: V3 = [1.0, 0.92, 0.66];
   b.patch(
     tl0, tr0, tr1, tl1, 80, 3,
-    (_p, u, v) => pxUV(fold(SHEET[0] + u * 3 * (SHEET[2] - SHEET[0]), SHEET[0], SHEET[2]), fold(SHEET[3] - v * 0.4 * (SHEET[3] - SHEET[1]), SHEET[1], SHEET[3])),
+    (_p, u, v) => cloth(SHEET, u, (PIPE * v) / Math.max(0.05, 1 - turn(u))),
     (_p, u, v) => {
       const s = v; // 0 at the hem, 1 at the cord's outer edge
       const at = turn(u) + PIPE * s;
@@ -260,7 +272,7 @@ export function makeBed(b: Builder, f: BedFrame): void {
   const SEAM: V3 = [0.56, 0.5, 0.7]; // darker violet at the outer seam, the linen's own shade
   const HILITE: V3 = [1.14, 1.12, 1.18]; // a fine lit line just inside the seam
   const cushion = (traced: Px[], shown: (p: Px) => Px, folds: Crease[]): void => {
-    const outline = roundLoop(traced, 3);
+    const outline = roundLoop(traced, 5);
     const cx = outline.reduce((s, p) => s + p[0], 0) / outline.length;
     const cy = outline.reduce((s, p) => s + p[1], 0) / outline.length;
     const ext = Math.max(...outline.map((p) => Math.abs(p[1] - cy)));
@@ -270,7 +282,7 @@ export function makeBed(b: Builder, f: BedFrame): void {
       return pxUV(s[0], s[1]);
     };
     const count = outline.length;
-    const sides: Array<[number[], number, boolean]> = [[[1, 0.97, 0.9, 0.79, 0.64, 0.46, 0.25], 0.12, true], [[1, 0.9, 0.7, 0.4], -0.055, false]];
+    const sides: Array<[number[], number, boolean]> = [[[1, 0.97, 0.93, 0.9, 0.84, 0.79, 0.7, 0.64, 0.55, 0.46, 0.25], 0.12, true], [[1, 0.9, 0.7, 0.4], -0.055, false]];
     for (const [rings, depth, face] of sides) {
       const start: number[] = [];
       rings.forEach((r, i) => {
@@ -282,10 +294,19 @@ export function makeBed(b: Builder, f: BedFrame): void {
           // the seam all round, then the shaded bottom of each crease
           // the lower half of a face sits in its own shade (softly, ramping toward the lower edge)
           const low = face ? 0.32 * clamp01((q[1] - cy) / ext) : 0;
-          const t = Math.max(r >= 1 ? 1 : r > 0.95 ? 0.6 : 0, 0.9 * press.ink * Math.min(1, swell * 2), low);
+          // the pinch: a ~5 mm welt caught on the edge (r .97) with a shaded crease just inside it (r ~.91)
+          const pinchR = face ? Math.exp(-(((r - 0.91) / 0.05) ** 2)) : 0;
+          const edgeFade = Math.min(1, swell * 2);
+          const t = Math.max(r >= 1 ? 1 : r > 0.95 ? 0.6 : 0, 0.9 * press.ink * edgeFade, low, 0.8 * pinchR * edgeFade);
           // underside: darkest where the cushion rests on the sheet (the rim), lighter toward the middle
-          const tone: V3 = !face ? toneTo(SEAM, 0.25 + 0.2 * (1 - r)) : r === 0.97 ? HILITE : toneTo(SEAM, t);
-          const id = b.vert(at(q, depth * swell - press.drop * Math.min(1, swell * 2.5)), paint(q), tone);
+          const ang = (j / count) * 2 * Math.PI;
+          // the welt's light breaks up irregularly and is strongest on the -u, -v side (canvas left and up, the window's side)
+          const glint = clamp01(0.3 + 0.8 * Math.sin(3 * ang + 1.5 * Math.sin(7 * ang) + 1));
+          const sideLit = 0.45 + 0.55 * clamp01(((cx - q[0]) / ext + (cy - q[1]) / ext) / 2 + 0.5);
+          const tone: V3 = !face ? toneTo(SEAM, 0.25 + 0.2 * (1 - r))
+            : r === 0.97 ? mix(toneTo(SEAM, 0.35), HILITE, glint * sideLit) : toneTo(SEAM, t);
+          const dip = face ? 0.005 * pinchR * edgeFade : 0;
+          const id = b.vert(at(q, depth * swell - press.drop * Math.min(1, swell * 2.5) - dip), paint(q), tone);
           if (j === 0) start[i] = id;
         });
       });

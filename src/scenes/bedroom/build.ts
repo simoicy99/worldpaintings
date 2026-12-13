@@ -3,6 +3,7 @@ import { Builder, quadTex, rectTex, seen, v3, type Rect, type UVFn } from './geo
 import * as L from './layout';
 import { vessel, type PotSpec } from './ceramics';
 import { bedPost, makeBed, panelDoor } from './detail';
+import { footboard } from './joinery';
 import { buildSplats } from './splats';
 import { rushWeave } from './rush';
 import { add, atZ, mix, mul, norm, sub, cross, type Px, type V3 } from './layout';
@@ -352,7 +353,12 @@ export function buildBedroom(tex: BedroomTextures): Bedroom {
     const pTL = atZ(b.panelTL, fl[2]);
     const archM = (b.arch * Math.abs(fl[2])) / L.CAL.F / Math.cos(L.PITCH);
     const footTex = quadTex([b.panelBL, b.panelBR, b.panelTR, b.panelTL]);
-    board(pBL, pBR, pTR, pTL, archM, seen([1052, 398, 1490, 996]), footTex, mul(lengthways, 0.04));
+    footboard(bed.b, {
+      bl: pBL, br: add(pBR, [0.055, 0, 0]), tr: add(pTR, [0.019, 0, 0]), tl: pTL, arch: archM,
+      thick: mul(lengthways, 0.04), hint: lengthways,
+      back: seen([1100, 520, 1400, 900]),
+      edge: rectTex(SW.bedPost), crest: SW.postInk,
+    });
     // headboard: same joinery, carried by its own posts
     const hBL = mix(hl, hlT, 0.3);
     const hBR = mix(hr, hrT, 0.3);
