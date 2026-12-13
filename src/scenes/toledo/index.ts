@@ -77,6 +77,54 @@ function build(a: AtelierContext): void {
   vc2.vertexColors = true;
   vc2.roughness = 1;
   vc2.side = THREE.DoubleSide;
+  // painted limestone for stairs, parapets, crag and bastion: the vertex colour stays the basis, and a
+  // world-anchored noise (vStonePosition, authored in world space before join) adds glancing chisel
+  // strokes, slanted slate fissures and olive mottling at centimetre to decimetre scale
+  const STONE_GLSL = `
+varying vec3 vStonePosition;
+float stoneHash(vec3 p) {
+  p = fract(p * 0.1031 + vec3(0.11, 0.37, 0.13));
+  p += dot(p, p.yzx + 33.33);
+  return fract((p.x + p.y) * p.z);
+}
+float stoneNoise(vec3 p) {
+  vec3 i = floor(p);
+  vec3 f = fract(p);
+  f = f * f * (3.0 - 2.0 * f);
+  float a = mix(mix(stoneHash(i), stoneHash(i + vec3(1.0, 0.0, 0.0)), f.x), mix(stoneHash(i + vec3(0.0, 1.0, 0.0)), stoneHash(i + vec3(1.0, 1.0, 0.0)), f.x), f.y);
+  float b = mix(mix(stoneHash(i + vec3(0.0, 0.0, 1.0)), stoneHash(i + vec3(1.0, 0.0, 1.0)), f.x), mix(stoneHash(i + vec3(0.0, 1.0, 1.0)), stoneHash(i + vec3(1.0, 1.0, 1.0)), f.x), f.y);
+  return mix(a, b, f.z);
+}
+vec3 stoneTint(vec3 p) {
+  vec3 g = vec3(p.x * 1.3 + p.z * 0.5, p.y * 7.0, p.z * 1.3 - p.x * 0.4);
+  float grain = 0.0;
+  float amp = 0.5;
+  float freq = 1.0;
+  for (int k = 0; k < 4; k++) {
+    grain += amp * stoneNoise(g * freq);
+    freq *= 2.07;
+    amp *= 0.5;
+  }
+  float base = 0.84 + 0.3 * grain;
+  float glint = smoothstep(0.66, 0.8, stoneNoise(vec3(p.x * 2.1 - p.y * 4.0, p.y * 13.0, p.z * 2.1 + p.x * 0.6)));
+  float fis = 1.0 - smoothstep(0.0, 0.035, abs(stoneNoise(vec3(p.x * 5.0 + p.z * 1.7, p.y * 23.0, p.z * 5.0 - p.x * 1.1)) - 0.5));
+  float lich = smoothstep(0.6, 0.78, stoneNoise(vec3(p.x * 3.3, p.y * 9.0, p.z * 3.3)));
+  vec3 col = vec3(base) * (1.0 + 0.12 * glint);
+  col *= 1.0 - 0.38 * fis;
+  col *= mix(vec3(1.0), vec3(0.93, 0.95, 0.84), lich * 0.8);
+  return col;
+}
+`;
+  const stone = vc.clone();
+  stone.onBeforeCompile = (shader) => {
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vStonePosition;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvStonePosition = (modelMatrix * vec4(position, 1.0)).xyz;');
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', '#include <common>\n' + STONE_GLSL)
+      .replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb *= stoneTint(vStonePosition);');
+  };
+  stone.customProgramCacheKey = () => 'toledo-painted-limestone-v1';
 
   const mesh = (name: string, geo: THREE.BufferGeometry, material: THREE.Material, parent: THREE.Object3D, shadow = true): THREE.Mesh => {
     const m = new THREE.Mesh(geo, material);
@@ -864,7 +912,7 @@ function build(a: AtelierContext): void {
       rubble(parts, px, pz, Math.PI / 2 - Math.atan(slope), 1500 + k++);
       a.block(px, pz, 0.45);
     }
-    lit('track:parapets', parts, track);
+    lit('track:parapets', parts, track, stone);
   }
   {
     // the crag: wet stone along its faces over both tracks, boulders on the plateau
@@ -891,7 +939,7 @@ function build(a: AtelierContext): void {
       parts.push(rock(onGround(x, z, r * 0.15), V(r * 1.5, r * 0.75, r * 1.1), 190 + i, { base: C('#3e4340'), light: C('#9a988a'), moss: LICHEN, mossy: 0.7, seat: 0.35, detail: 3, weather: 0.9, block: 0.35 }));
       a.block(x, z, r);
     });
-    lit('crag:stones', parts, crag);
+    lit('crag:stones', parts, crag, stone);
   }
   {
     // the stair cut into the crag: treads, kerbs of rough stone either side
@@ -899,7 +947,7 @@ function build(a: AtelierContext): void {
     // a worn tread: two or three blocks of rough-dressed limestone, the nosing rounded and dished
     // by feet, joints and lichen in the grain (a flat box reads as a grey card close up)
     const tread = (c: THREE.Vector3, sz: THREE.Vector3, rotY: number, seed: number) => {
-      const geo = new THREE.BoxGeometry(sz.x, sz.y, sz.z, 9, 2, 3);
+      const geo = new THREE.BoxGeometry(sz.x, sz.y, sz.z, 32, 2, 3);
       const pos = geo.getAttribute('position');
       const q = new THREE.Vector3();
       for (let i = 0; i < pos.count; i++) {
@@ -924,8 +972,17 @@ function build(a: AtelierContext): void {
       return shade(geo, (pp, n) => {
         const col = tone(pp, n);
         const lx = (pp.x - c.x) * Math.cos(rotY) - (pp.z - c.z) * Math.sin(rotY);
-        // joints between the blocks of the tread, lichen in the corners
-        if (Math.abs(Math.abs(lx / sz.x) - joints) < 0.03) col.multiplyScalar(0.55);
+        // joints between the blocks of the tread, softly shaded so the vertex grid cannot skip them
+        const jd = Math.abs(Math.abs(lx / sz.x) - joints);
+        if (jd < 0.05) col.multiplyScalar(0.55 + 0.45 * (jd / 0.05));
+        // a restrained offset seam down the front face, tucked near the outer third
+        const lz = (pp.x - c.x) * Math.sin(rotY) + (pp.z - c.z) * Math.cos(rotY);
+        if (lz > 0.15) {
+          const sx = 0.32 + 0.05 * (noise3(pp.y * 4 + seed * 0.7, 2.1, 0.4) - 0.5);
+          const w = 0.03 + 0.015 * noise3(pp.y * 7 + seed, 1.3, seed * 0.1);
+          const ds = Math.abs(Math.abs(lx / sz.x) - sx);
+          if (ds < w) col.multiplyScalar(1 - 0.4 * (1 - ds / w));
+        }
         const lich = noise3(pp.x * 2.6 + seed, pp.y * 2.6, pp.z * 2.6);
         if (lich > 0.62) col.lerp(LICHEN, Math.min(0.7, (lich - 0.62) * 3));
         return col;
@@ -958,7 +1015,7 @@ function build(a: AtelierContext): void {
         }
       }
     }
-    lit('stair:treads-and-kerbs', parts, g);
+    lit('stair:treads-and-kerbs', parts, g, stone);
   }
   {
     // the lookout: a round paved bastion with a crenellated parapet, a bench and a wayside cross
@@ -990,7 +1047,7 @@ function build(a: AtelierContext): void {
       const pz = bz + Math.sin(bAng + Math.PI / 2) * s;
       parts.push(stoneBox(V(px, cy + 0.19, pz), V(0.3, 0.38, 0.42), -bAng + Math.PI / 2, 381));
     }
-    lit('lookout:bastion', parts, g);
+    lit('lookout:bastion', parts, g, stone);
     // the wayside cross outside the parapet on the uphill side
     const crossAng = bAng + 0.7;
     const kx = cx + Math.cos(crossAng) * (R + 1.5);
