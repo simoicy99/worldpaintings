@@ -35,7 +35,8 @@ Furniture footprints (floor contacts, x,z):
   bed         foot (0.32,-1.55) (1.25,-1.78)  head (-0.06,-4.25) (1.07,-4.39)
               0.96 m wide at the foot, 1.14 m at the head, 2.7 m long
   near chair  (-1.36,-1.66) (-1.34,-1.81) (-1.04,-1.80) (-0.97,-1.51)
-  far chair   (-0.67,-3.50) (-0.50,-3.66) (-0.19,-3.73) (-0.32,-3.03)
+  far chair   (-0.67,-3.50) (-0.50,-3.66) (-0.155,-3.41) (-0.414,-3.12)
+              the two front feet were set in plan to support a four-sided seat when seen from above
   washstand   legs (-1.24,-2.70) (-0.82,-2.94) (-1.16,-3.50) (-1.68,-3.29); top 0.72-0.80 m
   stool       0.34 m square at (1.13,1.28)
   window      opening x -1.60..-0.68 on the back wall, sill 1.0 m, leaves swung 0.25 m in

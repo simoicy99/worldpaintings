@@ -3,7 +3,11 @@ import { Builder, quadTex, rectTex, seen, v3, type Rect, type UVFn } from './geo
 import * as L from './layout';
 import { vessel, type PotSpec } from './ceramics';
 import { bedPost, makeBed, panelDoor } from './detail';
+import { buildSplats } from './splats';
+import { rushWeave } from './rush';
 import { add, atZ, mix, mul, norm, sub, cross, type Px, type V3 } from './layout';
+import { applyOil, makeRelief } from './oil';
+import { CLOTH, frame, garment, hat, JACKET, SHIRT, type Frame } from './pegs';
 
 export interface BedroomTextures { painting: THREE.Texture; floor: THREE.Texture; wall: THREE.Texture }
 export interface Bedroom {
@@ -26,13 +30,19 @@ const PAL = {
 const SW: Record<string, Rect> = {
   chair: [209, 890, 246, 1100], bedPost: [1008, 480, 1044, 1090], bedPlank: [1100, 560, 1460, 840],
   tableLeg: [353, 570, 374, 790], green: [520, 40, 540, 330], ink: [128, 100, 134, 560],
-  skirting: [480, 629, 600, 637], pegRail: [702, 296, 728, 314], landFrame: [722, 226, 910, 238],
+  skirting: [558, 633, 613, 639], pegRail: [702, 296, 728, 314], landFrame: [722, 226, 910, 238],
   mirrorFrame: [263, 160, 270, 290], rush: [80, 760, 250, 860], doorR: [1556, 8, 1680, 860],
-  jambL: [134, 20, 160, 500], jambR: [1522, 20, 1548, 400], panes: [418, 40, 512, 330], box: [470, 472, 548, 506],
+  jambL: [134, 20, 160, 500], jambR: [1522, 20, 1548, 400], panes: [418, 40, 512, 330],
   // the near bed post: its ochre face, the olive face it turns to the aisle, the dark line drawn down its edge
   postFace: [1018, 480, 1046, 1090], postShade: [1000, 780, 1016, 1040], postInk: [994, 456, 998, 500],
   chairInk: [15, 674, 19, 712],
 };
+/** Clean amber wood for the three table planks: each plank a slightly different window, none repeated. */
+const PLANKS: Rect[] = [[401, 552, 443, 566], [404, 553, 445, 565], [402, 552, 441, 564]];
+/** Clean amber wood for the brush case body and lid. */
+const HONEY: Rect = [401, 552, 445, 566];
+/** Soft contact shadows under the washstand vessels: [u, v, radius in uv] on the tabletop. */
+const CONTACTS: Array<[number, number, number]> = [[0.167, 0.15, 0.145], [0.58, 0.37, 0.19], [0.86, 0.1, 0.096], [0.12, 0.71, 0.08], [0.12, 0.826, 0.08]];
 const UP: V3 = [0, 1, 0];
 
 export function buildBedroom(tex: BedroomTextures): Bedroom {
@@ -44,6 +54,16 @@ export function buildBedroom(tex: BedroomTextures): Bedroom {
   /** Canvas paint with a vertex tone over it: shaded wells of the ceramics, creases and seams of the bedding. */
   const toned = new THREE.MeshLambertMaterial({ map: tex.painting, vertexColors: true, side: THREE.DoubleSide });
   const glow = new THREE.MeshBasicMaterial({ map: tex.painting, color: new THREE.Color(1.12, 1.12, 1.0) });
+  // one relief shared by the oiled surfaces; the glazed ceramics are cloned from toned before any oil touches it
+  const relief = makeRelief();
+  const glaze = toned.clone();
+  applyOil(plaster, relief, 'plaster');
+  applyOil(boards, relief, 'floor');
+  applyOil(paint, relief, 'wood');
+  applyOil(toned, relief, 'linen');
+  applyOil(glaze, relief, 'glaze');
+  const shadowTex = contactTexture();
+  const topShade = new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false, side: THREE.DoubleSide, opacity: 0.5, color: 0x2b2440, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
   const landmarks: Record<string, THREE.Object3D> = {};
   const plan: Record<string, V3[]> = {};
 
@@ -199,9 +219,6 @@ export function buildBedroom(tex: BedroomTextures): Bedroom {
   const wallThings = part('mirror-towel-pegs');
   framed(wallThings, onBack, [[262, 138], [370, 138], [372, 298], [260, 298]], SW.mirrorFrame, undefined, [[272, 140], [309, 68], [346, 140]]);
   const TOWEL: Px[] = [[183, 115], [188, 154], [202, 254], [223, 369], [250, 462], [252, 531], [231, 569], [194, 662], [185, 585], [163, 462], [162, 369], [165, 231]];
-  const SMOCK: Px[] = [[770, 290], [790, 310], [798, 360], [800, 430], [790, 495], [765, 500], [752, 470], [735, 440], [730, 400], [742, 330]];
-  const JACKET: Px[] = [[850, 285], [880, 280], [905, 290], [915, 330], [900, 352], [860, 350], [845, 340], [845, 300]];
-  const HAT: Px[] = [[925, 270], [960, 265], [985, 290], [985, 325], [950, 335], [915, 330], [905, 300]];
   const offBack = (p: Px, lift: number): V3 => onBack(p, 0.012 + lift);
   wallThings.b.blob(TOWEL, offBack, 0.05);
   wallThings.b.bar(onBack([183, 113], 0), onBack([183, 113], 0.05), 0.014, 0.014, SW.mirrorFrame, UP); // nail
@@ -209,13 +226,17 @@ export function buildBedroom(tex: BedroomTextures): Bedroom {
     const a = onBack([700, 305], 0.022);
     const b = onBack([992, 303], 0.022);
     wallThings.b.bar(a, b, 0.055, 0.03, SW.pegRail, back.plane.n);
-    for (const x of [762, 832, 905, 968]) {
-      const p0 = onBack([x, 299], 0.03);
-      wallThings.b.bar(p0, add(onBack([x, 299], 0.11), [0, 0.025, 0]), 0.026, 0.026, SW.pegRail);
+    // pegs for the shirt, the jacket (moved from x=832), the straw hat and the spare one
+    const pegs: Array<[number, number]> = [[762, 299], [860, 299], [952, 284], [968, 299]];
+    for (const [x, y] of pegs) {
+      const p0 = onBack([x, y], 0.03);
+      wallThings.b.bar(p0, add(onBack([x, y], 0.11), [0, 0.025, 0]), 0.026, 0.026, SW.pegRail);
     }
-    wallThings.b.blob(SMOCK, offBack, 0.09);
-    wallThings.b.blob(JACKET, offBack, 0.08);
-    wallThings.b.blob(HAT, offBack, 0.07);
+    const hookOn = (x: number, y: number, o: number): V3 => add(onBack([x, y], o), [0, 0.025, 0]);
+    const backFrame = (at: V3): Frame => frame(at, back.along, [0, 1, 0], back.plane.n);
+    garment(wallThings.b, backFrame(hookOn(762, 299, 0.07)), CLOTH.teal, SHIRT);
+    garment(wallThings.b, backFrame(hookOn(860, 299, 0.07)), CLOTH.navy, JACKET);
+    hat(wallThings.b, backFrame(hookOn(952, 284, 0.10)));
   }
   const land = part('landscape');
   const landCorners = framed(land, onBack, [[719, 100], [915, 100], [915, 240], [719, 240]], SW.landFrame, undefined, [[730, 100], [805, 45], [905, 98]]);
@@ -370,10 +391,33 @@ export function buildBedroom(tex: BedroomTextures): Bedroom {
   }
 
   // ================================================================ chairs
-  const chair = (p: { g: THREE.Group; b: Builder }, data: { feet: Px[]; seat: Px[]; tops: Px[] }, seatValid: Rect): V3[] => {
-    const F = data.feet.map((x) => L.onLevel(x));
-    const S = data.seat.map((x, i) => atZ(x, F[i][2]));
+  const chair = (p: { g: THREE.Group; b: Builder }, data: { feet: Px[]; seat: Px[]; tops: Px[] }): V3[] => {
+    // the same plan feet the collider uses, so model and footprint agree
+    const far = data === L.PX.farChair;
+    const F = far ? L.FAR_CHAIR : L.NEAR_CHAIR;
     const T = data.tops.map((x, i) => atZ(x, F[i][2]));
+    let S: V3[];
+    if (far) {
+      // back seat corners sit on their uprights; front corners tuck in 1 cm
+      const cx = (F[0][0] + F[1][0] + F[2][0] + F[3][0]) / 4;
+      const cz = (F[0][2] + F[1][2] + F[2][2] + F[3][2]) / 4;
+      const upright = (i: number): V3 => {
+        const t = (0.49 - F[i][1]) / (T[i][1] - F[i][1]);
+        return [F[i][0] + t * (T[i][0] - F[i][0]), 0.49, F[i][2]];
+      };
+      const tuck = (q: V3): V3 => {
+        const dx = cx - q[0];
+        const dz = cz - q[2];
+        const l = Math.hypot(dx, dz);
+        return [q[0] + (0.01 * dx) / l, 0.49, q[2] + (0.01 * dz) / l];
+      };
+      S = [upright(0), upright(1), tuck(F[2]), tuck(F[3])];
+    } else {
+      // gently regularise the seat height: halve the spread about the mean
+      const raw = data.seat.map((x, i) => atZ(x, F[i][2]));
+      const yMean = (raw[0][1] + raw[1][1] + raw[2][1] + raw[3][1]) / 4;
+      S = raw.map((s): V3 => [s[0], yMean + 0.5 * (s[1] - yMean), s[2]]);
+    }
     const sq = 0.045;
     p.b.bar(F[0], T[0], sq, sq, SW.chair);
     p.b.bar(F[1], T[1], sq, sq, SW.chair);
@@ -382,8 +426,7 @@ export function buildBedroom(tex: BedroomTextures): Bedroom {
     // rush seat
     const mid = mul(add(add(S[0], S[1]), add(S[2], S[3])), 0.25);
     const E = S.map((s) => add(mid, mul(sub(s, mid), 1.07)));
-    const dome = (q: V3, u: number, v: number): V3 => [q[0], q[1] + 0.022 * Math.sin(Math.PI * u) * Math.sin(Math.PI * v), q[2]];
-    p.b.patch(E[0], E[1], E[2], E[3], 6, 6, seen(seatValid), dome);
+    rushWeave(p.b, E, mid, SW.chairInk);
     const low = E.map((e) => add(e, [0, -0.05, 0]));
     p.b.patch(low[0], low[1], low[2], low[3], 1, 1, rectTex(SW.rush));
     for (let i = 0; i < 4; i += 1) {
@@ -407,9 +450,9 @@ export function buildBedroom(tex: BedroomTextures): Bedroom {
     return T;
   };
   const nearChair = part('near-chair');
-  chair(nearChair, L.PX.nearChair, [46, 748, 262, 860]);
+  chair(nearChair, L.PX.nearChair);
   const farChair = part('far-chair');
-  const farTops = chair(farChair, L.PX.farChair, [642, 536, 790, 584]);
+  const farTops = chair(farChair, L.PX.farChair);
   mark('chair', farChair.g, farTops[1]);
 
   // ================================================================ washstand
@@ -435,7 +478,17 @@ export function buildBedroom(tex: BedroomTextures): Bedroom {
       stand.b.patch(drop(legTop[i], F[i]), drop(legTop[j], F[j]), legTop[j], legTop[i], 2, 1, i === 0 ? seen([352, 534, 553, 602]) : apron);
     }
     const slabLow = top.map((p) => add(p, [0, -0.035, 0]));
-    stand.b.patch(top[0], top[1], top[2], top[3], 4, 4, apron);
+    // the top: three hand-painted planks, each its own patch across u over v = i/3..(i+1)/3, sampled from the clean amber wood
+    // with a slightly different window per plank (no repeat); the joints are vertex-toned umber on the patch edges only
+    const spot = (u: number, v: number): V3 => mix(mix(top[0], top[1], u), mix(top[3], top[2], u), v);
+    const woodTop = new Builder([1, 1, 1]);
+    for (let i = 0; i < 3; i += 1) {
+      woodTop.patch(spot(0, i / 3), spot(1, i / 3), spot(1, (i + 1) / 3), spot(0, (i + 1) / 3), 18, 22, rectTex(PLANKS[i]), undefined, plankInk);
+    }
+    const topM = woodTop.mesh(toned, 'washstand:top');
+    topM.castShadow = true;
+    topM.receiveShadow = true;
+    stand.g.add(topM);
     stand.b.patch(slabLow[0], slabLow[1], slabLow[2], slabLow[3], 1, 1, apron);
     for (let i = 0; i < 4; i += 1) {
       const j = (i + 1) % 4;
@@ -443,69 +496,85 @@ export function buildBedroom(tex: BedroomTextures): Bedroom {
     }
     mark('washstand', stand.g, top[2]);
 
-    // toilet things, each turned from its own painted patch
-    // Each stands on the tabletop at the spot whose canvas position is nearest its painted foot.  (The top
-    // tips toward the painter, so a ray through a foot painted near the back edge would overshoot the table.)
-    const spot = (u: number, v: number): V3 => mix(mix(top[0], top[1], u), mix(top[3], top[2], u), v);
-    const on = (p: Px): V3 => {
-      let best = spot(0.5, 0.5);
-      let err = Infinity;
-      for (let i = 0; i <= 24; i += 1) {
-        for (let j = 0; j <= 24; j += 1) {
-          const q = spot(0.1 + (0.8 * i) / 24, 0.08 + (0.84 * j) / 24);
-          const e = L.project(q);
-          const d = Math.hypot(e[0] - p[0], e[1] - p[1]);
-          if (d < err) {
-            err = d;
-            best = q;
-          }
-        }
-      }
-      return best;
-    };
+    // toilet things, each turned from its own painted patch, standing on the tabletop at its explicit spot(u, v)
     // metres per canvas pixel at a point: its depth along the painter's axis over the focal length
     const scale = (p: V3): number => ((p[1] - L.CAL.EYE) * Math.sin(L.PITCH) - p[2] * Math.cos(L.PITCH)) / L.CAL.F;
     // Profiles, feet, handle and pouring lip are measured on the canvas (pixels from each painted foot).
     // The pitcher stands on the thick floor of the basin, as painted: its belly shows above the near rim.
-    const pot = (foot: Px, spec: Omit<PotSpec, 'base' | 'k' | 'axis'>, liftPx = 0): void => {
-      const o = on(foot);
+    const pot = (uv: [number, number], spec: Omit<PotSpec, 'base' | 'k' | 'axis'>, liftPx = 0): void => {
+      const o = spot(uv[0], uv[1]);
       const e = L.project(o);
       // one canvas pixel straight up from the foot, at the foot's depth: the vessel's own upright
       const axis = mul(sub(atZ([e[0], e[1] - 100], o[2]), atZ(e, o[2])), 0.01);
       vessel(pots, { ...spec, base: add(o, mul(axis, liftPx)), k: scale(o), axis });
     };
-    pot([310, 470], { // tall pale-green jug: foot, belly, waisted neck, flared mouth
+    pot([0.167, 0.15], { // tall pale-green jug: foot, belly, waisted neck, flared mouth
       profile: [[0, 0], [19, 0], [28, 9], [33, 26], [32, 40], [25, 54], [17, 62], [15, 70], [16.5, 82], [20, 92], [21.5, 96]],
       valid: [279, 369, 343, 452], well: { wall: 2.2, floor: 8 }, lip: [0.7, 0.8, 0.96], shade: [0.34, 0.45, 0.5],
     });
-    pot([399, 490], { // basin: a turned foot under a wide shallow bowl
+    pot([0.58, 0.37], { // basin: a turned foot under a wide shallow bowl
       profile: [[0, 0], [19, 0], [22, 4], [38, 11], [54, 20], [63, 28], [66, 33]],
       valid: [336, 459, 462, 495], well: { wall: 3, floor: 15 }, lip: [0.74, 0.8, 0.96], shade: [0.7, 0.76, 0.9], seg: 32,
     });
-    pot([399, 490], { // blue pitcher standing in the basin, pouring lip to the right, strap handle to the left
+    pot([0.58, 0.37], { // blue pitcher standing in the basin, pouring lip to the right, strap handle to the left
       profile: [[0, 0], [15, 0], [25, 6], [32, 16], [35, 28], [32, 40], [26, 51], [23, 60], [24, 70], [27.5, 79]],
       valid: [364, 386, 436, 459], well: { wall: 2.4, floor: 10 }, spout: { reach: 5, lift: 4, spread: 0.22 },
       handle: { path: [[24, 77], [32, 82], [41, 80], [46, 72], [48, 61], [46, 49], [41, 39], [33, 31], [26, 25]], wide: 9, thick: 6, valid: [342, 388, 370, 452] },
       lip: [0.7, 0.78, 0.98], shade: [0.3, 0.38, 0.6],
     }, 15);
-    pot([319, 497], { // glass: a plain tumbler widening to a dark drawn rim
+    pot([0.86, 0.10], { // glass: a plain tumbler widening to a dark drawn rim
       profile: [[0, 0], [13, 0], [14, 3], [16.5, 20], [19, 37]],
       valid: [301, 453, 337, 497], well: { wall: 1.4, floor: 4 }, lip: [0.5, 0.56, 0.82], shade: [0.48, 0.55, 0.6], seg: 20,
     });
-    pot([477, 466], { // two stoppered bottles: straight body, round shoulder, collared neck
+    pot([0.12, 0.71], { // two stoppered bottles: straight body, round shoulder, collared neck
       profile: [[0, 0], [9, 0], [9.5, 3], [9.5, 24], [7.5, 30], [4.2, 35], [3.6, 43], [6.2, 45], [6.2, 49], [3.6, 51], [4.2, 57], [3, 60.5], [0, 61]],
       valid: [469, 405, 486, 465], seg: 16,
     });
-    pot([505, 465], {
+    pot([0.12, 0.826], {
       profile: [[0, 0], [13, 0], [14, 4], [14, 26], [10.5, 33], [5.6, 38], [5, 49], [7.4, 51], [7.4, 55], [5, 56.5], [6.4, 58], [6.4, 65], [0, 66.5]],
       valid: [492, 399, 518, 463], seg: 16,
     });
-    const b0 = add(on([474, 498]), [0, 0.03, 0]);
-    const b1 = add(on([548, 494]), [0, 0.03, 0]);
-    stand.b.bar(b0, b1, 0.1, 0.055, SW.box, UP);
+    // the brush case: honey-wood body, cream ochre lid, one dark ink break and six dark marks across the lid.
+    // Its ends sit on the slab at their spots, so the bar follows the slope; the body is grounded at the slab.
+    const bA = spot(0.8, 0.685);
+    const bB = spot(0.7, 0.942);
+    const across = norm(cross(norm(sub(bB, bA)), UP));
+    const at = (t: number, h: number): V3 => add(mix(bA, bB, t), [0, h, 0]);
+    const BODY_Y = 0.025; // half the 0.047 body height, plus the grounding lift
+    const LID_Y = 0.0525; // on top of the body, centre of the 0.008 lid
+    const body = stand.b;
+    body.bar(at(0, BODY_Y), at(1, BODY_Y), 0.1, 0.047, HONEY, UP);
+    const lid = new Builder([1.3, 1.17, 1.08]);
+    lid.bar(at(0, LID_Y), at(1, LID_Y), 0.104, 0.008, HONEY, UP);
+    const marks = stand.b;
+    const mid = at(0.5, BODY_Y);
+    marks.bar(sub(mid, mul(across, 0.052)), add(mid, mul(across, 0.052)), 0.0025, 0.047, SW.ink, UP);
+    for (let k = 0; k < 6; k += 1) {
+      const c = at(0.16 + 0.136 * k, LID_Y + 0.0044);
+      marks.bar(sub(c, mul(across, 0.04)), add(c, mul(across, 0.04)), 0.0035, 0.001, SW.ink, UP);
+    }
+    const lidM = lid.mesh(toned, 'washstand:brush-case');
+    lidM.castShadow = true;
+    lidM.receiveShadow = true;
+    stand.g.add(lidM);
+
+    // soft contact shadows: a 6 by 6 gradient patch on each foot's spot, lifted just off the slab and clamped to the table
+    const ts = new Builder();
+    const flat: UVFn = (_p, u, v) => [u, v];
+    const LIFT: V3 = [0, 0.0015, 0];
+    for (const [u, v, r] of CONTACTS) {
+      const u0 = Math.max(0, u - r);
+      const u1 = Math.min(1, u + r);
+      const v0 = Math.max(0, v - r);
+      const v1 = Math.min(1, v + r);
+      ts.patch(add(spot(u0, v0), LIFT), add(spot(u1, v0), LIFT), add(spot(u1, v1), LIFT), add(spot(u0, v1), LIFT), 6, 6, flat);
+    }
+    const shadows = ts.mesh(topShade, 'washstand:contact');
+    shadows.renderOrder = 3;
+    stand.g.add(shadows);
   }
   {
-    const m = pots.mesh(toned, 'washstand:ceramics');
+    const m = pots.mesh(glaze, 'washstand:ceramics');
     m.castShadow = true;
     m.receiveShadow = true;
     stand.g.add(m);
@@ -531,9 +600,8 @@ export function buildBedroom(tex: BedroomTextures): Bedroom {
     const rear = L.wall('rear');
     entry.b.bar(L.onWall(rear, 0.35, 1.52, 0.022), L.onWall(rear, 1.25, 1.52, 0.022), 0.055, 0.03, SW.pegRail, rear.plane.n);
     for (const s of [0.5, 0.8, 1.1]) entry.b.bar(L.onWall(rear, s, 1.53, 0.03), L.onWall(rear, s, 1.555, 0.11), 0.026, 0.026, SW.pegRail);
-    // a second smock on the middle peg, in the same paint as the one by the bed
-    const k = 0.0034;
-    entry.b.blob(SMOCK, (p, lift) => L.onWall(rear, 0.8 + (p[0] - 770) * k, 1.52 - (p[1] - 292) * k, 0.012 + lift), 0.09);
+    // a second shirt on the middle peg, cut from the same teal as the one by the bed
+    garment(entry.b, frame(L.onWall(rear, 0.8, 1.535, 0.07), rear.along, [0, 1, 0], rear.plane.n), CLOTH.teal, SHIRT);
   }
 
   // ================================================================ near walls beside the easel (imagined from the side studies)
@@ -566,12 +634,13 @@ export function buildBedroom(tex: BedroomTextures): Bedroom {
     beside.b.blob(TOWEL, (p, lift) => L.onWall(near, s0 + (p[0] - 205) * kt, 1.62 - (p[1] - 115) * kt, 0.012 + lift), 0.045);
     beside.b.bar(L.onWall(near, s0 - 22 * kt, 1.625, 0), L.onWall(near, s0 - 22 * kt, 1.625, 0.05), 0.014, 0.014, SW.mirrorFrame, UP);
     // and the straw hat and a jacket on two pegs further in, as on the rail by the bed
-    const kh = 0.0036;
     beside.b.bar(L.onWall(near, s0 + 0.5, 1.56, 0.022), L.onWall(near, s0 + 1.05, 1.56, 0.022), 0.055, 0.03, SW.pegRail, near.plane.n);
-    for (const [ds, shape, cx] of [[0.63, HAT, 948], [0.92, JACKET, 880]] as Array<[number, Px[], number]>) {
+    for (const ds of [0.63, 0.92]) {
       beside.b.bar(L.onWall(near, s0 + ds, 1.57, 0.03), L.onWall(near, s0 + ds, 1.595, 0.11), 0.026, 0.026, SW.pegRail);
-      beside.b.blob(shape, (p, lift) => L.onWall(near, s0 + ds + (p[0] - cx) * kh, 1.6 - (p[1] - 270) * kh, 0.012 + lift), 0.07);
     }
+    const nearFrame = (ds: number, y: number, o: number): Frame => frame(L.onWall(near, s0 + ds, y, o), near.along, [0, 1, 0], near.plane.n);
+    hat(beside.b, nearFrame(0.63, 1.595, 0.10));
+    garment(beside.b, nearFrame(0.92, 1.585, 0.07), CLOTH.navy, JACKET);
   }
 
   // ================================================================ finish
@@ -579,13 +648,13 @@ export function buildBedroom(tex: BedroomTextures): Bedroom {
     if (p.b.empty) continue;
     const m = p.b.mesh(paint, p.g.name + ':paint');
     m.castShadow = p.g.name !== 'contours' && p.g.name !== 'doors';
-    m.receiveShadow = p.g.name === 'bed';
+    m.receiveShadow = p.g.name !== 'contours';
     p.g.add(m);
   }
 
-  // quiet contact shadows painted on the boards
-  const shadowTex = contactTexture();
-  const shade = new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false, opacity: 0.42, color: 0x2b2440 });
+  // broad, subdued natural shadows on the boards
+  const shade = new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false, side: THREE.DoubleSide, opacity: 0.42, color: 0x2b2440, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+  const broad = new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false, side: THREE.DoubleSide, opacity: 0.2, color: 0x2b2440, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
   const sb = new Builder();
   const plain: UVFn = (_p, u, v) => [u, v];
   const pool = (poly: V3[], grow: number): void => {
@@ -593,19 +662,38 @@ export function buildBedroom(tex: BedroomTextures): Bedroom {
     const q = poly.map((p) => [m[0] + (p[0] - m[0]) * grow, 0.006, m[2] + (p[2] - m[2]) * grow] as V3);
     sb.patch(q[0], q[1], q[2], q[3], 1, 1, plain);
   };
+  const stool = [[-1, 0, -1], [1, 0, -1], [1, 0, 1], [-1, 0, 1]].map(([x, , z]) => [L.STOOL.c[0] + x * L.STOOL.r, 0, L.STOOL.c[2] + z * L.STOOL.r] as V3);
   pool([L.BED.fl, L.BED.fr, L.BED.hr, L.BED.hl], 1.22);
   pool(L.NEAR_CHAIR, 2.0);
   pool(L.FAR_CHAIR, 2.0);
   pool(L.TABLE.feet, 1.9);
-  pool([[-1, 0, -1], [1, 0, -1], [1, 0, 1], [-1, 0, 1]].map(([x, , z]) => [L.STOOL.c[0] + x * L.STOOL.r, 0, L.STOOL.c[2] + z * L.STOOL.r] as V3), 2.1);
-  const pools = sb.mesh(shade, 'contact-shadows');
+  pool(stool, 2.1);
+  const pools = sb.mesh(broad, 'contact-shadows');
   pools.renderOrder = 2;
   root.add(pools);
+  // tight, soft dark ellipses under each foot: one builder, lifted just above the boards with an offset against z-fighting
+  const footShadows = new Builder();
+  const foot = (f: V3, rx: number, rz: number): void => {
+    const q = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([x, z]) => [f[0] + x * rx, 0.009, f[2] + z * rz] as V3);
+    footShadows.patch(q[0], q[1], q[2], q[3], 1, 1, plain);
+  };
+  for (const f of L.TABLE.feet) foot(f, 0.07, 0.05);
+  for (const f of [L.BED.fl, L.BED.fr, L.BED.hr, L.BED.hl]) foot(f, 0.1, 0.08);
+  for (const f of L.NEAR_CHAIR) foot(f, 0.05, 0.05);
+  for (const f of L.FAR_CHAIR) foot(f, 0.05, 0.05);
+  for (const f of stool) foot(f, 0.05, 0.05);
+  const feet = footShadows.mesh(shade, 'contact-feet');
+  feet.renderOrder = 3;
+  root.add(feet);
+
+  // ================================================================ surface splats: depth-tested brush marks on the plaster, over the solid shell
+  const splats = buildSplats({ painting: tex.painting, hole });
+  root.add(splats.mesh);
 
   // ================================================================ light: soft, mostly ambient, a little from the window
-  const hemi = new THREE.HemisphereLight(new THREE.Color(1.0, 1.0, 0.98), new THREE.Color(0.86, 0.86, 0.9), Math.PI * 0.96);
+  const hemi = new THREE.HemisphereLight(new THREE.Color(0.94, 0.97, 1.0), new THREE.Color(0.86, 0.86, 0.9), Math.PI * 0.838);
   root.add(hemi);
-  const light = new THREE.DirectionalLight(new THREE.Color(1.0, 0.98, 0.9), Math.PI * 0.13);
+  const light = new THREE.DirectionalLight(new THREE.Color(1.0, 0.94, 0.8), Math.PI * 0.31);
   const from = mul(add(hole[2], hole[3]), 0.5);
   light.position.set(from[0], from[1] + 1.2, from[2] + 0.4);
   light.target.position.set(0.1, 0, -1.6);
@@ -624,7 +712,16 @@ export function buildBedroom(tex: BedroomTextures): Bedroom {
   root.add(light, light.target);
 
   root.updateMatrixWorld(true);
-  return { root, landmarks, materials: [paint, toned, plaster, boards, glow, shade], textures: [shadowTex], light, plan };
+  return { root, landmarks, materials: [paint, toned, glaze, plaster, boards, glow, shade, broad, topShade, splats.material], textures: [shadowTex, relief], light, plan };
+}
+
+/** Vertex tone for a washstand plank: only its two edge rows (the joints and the front edge) go umber blue-black, some broken or heavier. */
+function plankInk(_p: V3, u: number, v: number): V3 {
+  if (v > 1e-3 && v < 1 - 1e-3) return [1, 1, 1];
+  const j = 0.5 + 0.5 * Math.sin(u * 41.3 + (v < 0.5 ? 0 : 2.7));
+  if (j < 0.22) return [1, 1, 1];
+  const w = 0.4 + 0.45 * j;
+  return [1 - w * 0.84, 1 - w * 0.86, 1 - w * 0.8];
 }
 
 function contactTexture(): THREE.DataTexture {
@@ -634,12 +731,12 @@ function contactTexture(): THREE.DataTexture {
     for (let x = 0; x < n; x += 1) {
       const dx = Math.abs(x + 0.5 - n / 2) / (n / 2);
       const dy = Math.abs(y + 0.5 - n / 2) / (n / 2);
-      // rounded-box falloff: full under the body, fading over the outer third
-      const d = Math.pow(Math.pow(dx, 4) + Math.pow(dy, 4), 0.25);
-      const a = Math.max(0, Math.min(1, (1 - d) / 0.42));
+      // elliptical falloff: soft fade from the centre to the edge
+      const d = Math.hypot(dx, dy);
+      const a = Math.max(0, 1 - d * d);
       const i = (y * n + x) * 4;
       data[i] = data[i + 1] = data[i + 2] = 255;
-      data[i + 3] = Math.round(255 * a * a * (3 - 2 * a));
+      data[i + 3] = Math.round(255 * a * a);
     }
   }
   const t = new THREE.DataTexture(data, n, n, THREE.RGBAFormat);

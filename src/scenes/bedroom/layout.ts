@@ -187,7 +187,16 @@ export function onWall(w: Wall, s: number, t: number, o = 0): V3 {
 // ---------------------------------------------------------------- furniture footprints
 const feet = (list: Px[]): V3[] => list.map((p) => onLevel(p));
 export const NEAR_CHAIR = feet(PX.nearChair.feet);
-export const FAR_CHAIR = feet(PX.farChair.feet);
+// The two back feet are painted and keep onLevel.  The front feet are set in
+// plan by hand: interpolating all four projected painting feet independently
+// put the front pair ~70 cm apart on a skew diagonal, which drew the seat as a
+// triangle.
+export const FAR_CHAIR: V3[] = [
+  onLevel(PX.farChair.feet[0]),
+  onLevel(PX.farChair.feet[1]),
+  [-0.155, 0, -3.41],
+  [-0.414, 0, -3.12],
+];
 export const TABLE = (() => {
   const f = feet(PX.table.feet);
   const t = PX.table.top;
