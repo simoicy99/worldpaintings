@@ -3,7 +3,7 @@
   "worlds": [
     {
       "id": "toledo",
-      "revision": "1cfff09",
+      "revision": "758de33",
       "status": "needs-work",
       "sky_mode": "outdoor",
       "issues": [
@@ -140,9 +140,9 @@
             0
           ],
           "end": [
-            2.4558,
-            0.6718,
-            -6.8051
+            2.4393,
+            0.6797,
+            -6.7629
           ],
           "file": "capture/route-1-down-the-spur.jpg",
           "inspected": false,
@@ -158,9 +158,9 @@
             0
           ],
           "end": [
-            5.9161,
+            5.9171,
             6.25,
-            11.4976
+            11.4982
           ],
           "file": "capture/route-2-up-to-the-lookout.jpg",
           "inspected": false,

@@ -2,7 +2,7 @@
   "worlds": [
     {
       "id": "toledo",
-      "revision": "1cfff09ffe49cbbe18388a3b2004a5bf39c9ec5b",
+      "revision": "758de337941382e636f28b7d75c17e3f923ff5d9",
       "status": "passed",
       "sky_mode": "outdoor",
       "issues": [],
@@ -153,9 +153,9 @@
             0
           ],
           "end": [
-            2.4558,
-            0.6718,
-            -6.8051
+            2.4393,
+            0.6797,
+            -6.7629
           ],
           "file": "capture/route-1-down-the-spur.jpg",
           "inspected": true,
@@ -171,9 +171,9 @@
             0
           ],
           "end": [
-            5.9161,
+            5.9171,
             6.25,
-            11.4976
+            11.4982
           ],
           "file": "capture/route-2-up-to-the-lookout.jpg",
           "inspected": true,
@@ -196,15 +196,15 @@
         },
         "hero_detail": {
           "passed": true,
-          "note": "The marked stone is visible from the path. Two staggered rows of buildings run down from the walled city and turn with the ridge."
+          "note": "The city walls descend in two rows. Turning back on the path reveals blocks with individual joints and pale lichen on both the stair risers and the side of the crag."
         },
         "runtime": {
           "passed": true,
-          "note": "Both walks reached their targets. The recordings measured 60.0 and 59.9 frames per second and no long frames. Receipts: 105 geometries (120 drawable, 69 materials), no invalid or non-finite transforms, 637 standable samples within 8 m, start standable; route-1-down-the-spur ended 0.10 m from its target after 7.24 m (path 7.25 m), route-2-up-to-the-lookout ended 0.13 m from its target after 12.93 m (path 13.54 m); 64 of 66 frames in the together window held two touch contacts (pointer ids [4, 5], touch)."
+          "note": "The two recordings reached their targets at 60.0 and 59.9 frames per second. The viewer recorded 0 long frames. Receipts: 105 geometries (120 drawable, 69 materials), no invalid or non-finite transforms, 637 standable samples within 8 m, start standable; route-1-down-the-spur ended 0.15 m from its target after 7.19 m (path 7.20 m), route-2-up-to-the-lookout ended 0.13 m from its target after 12.93 m (path 13.54 m); 64 of 66 frames in the together window held two touch contacts (pointer ids [4, 5], touch)."
         },
         "mobile": {
           "passed": true,
-          "note": "The spire and city stay in frame on the portrait screen. Dragging while moving reveals the grove beneath streaks of cloud. Two contacts overlapped for 64 of 66 measured frames.",
+          "note": "The spire and city stay in frame on the portrait screen. The camera turns toward the grove while the visitor walks. Two touch contacts overlapped for 64 of 66 frames.",
           "file": "capture/mobile-emulated-initial.jpg",
           "viewport": [
             390,

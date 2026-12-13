@@ -6,14 +6,14 @@ The view from the parapet extends beyond the canvas. Two rows of stone buildings
 
 ## Two recorded walks
 
-- Walk 1 (0.30–5.47 s of the walk video). Grass passes in front of the marked stone as the track descends. From the end of the spur you can see the pale lip of the stone above the dark slope. The endpoint was 7.24 m from the start, 0.10 m from the centre of its target region. [Play this walk](https://simoicy99.github.io/worldpaintings/review/toledo/walks.mp4#t=0.30,5.47) · [Endpoint](capture/route-1-down-the-spur.jpg).
-- Walk 2 (5.47–15.32 s of the walk video). I looked up the stone stairs toward the sky, climbed to the bastion and turned back. The spire and palace sit well beyond the wall and the grass. The endpoint was 12.93 m from the start, 0.13 m from the centre of its target region. [Play this walk](https://simoicy99.github.io/worldpaintings/review/toledo/walks.mp4#t=5.47,15.32) · [Endpoint](capture/route-2-up-to-the-lookout.jpg).
+- Walk 1 (0.30–5.42 s of the walk video). Grass passes in front of the marked stone as the track descends. From the end of the spur you can see the pale lip of the stone above the dark slope. The endpoint was 7.19 m from the start, 0.15 m from the centre of its target region. [Play this walk](https://simoicy99.github.io/worldpaintings/review/toledo/walks.mp4#t=0.30,5.42) · [Endpoint](capture/route-1-down-the-spur.jpg).
+- Walk 2 (5.42–15.20 s of the walk video). I looked up the stone stairs toward the sky, climbed to the bastion and turned back. The spire and palace sit well beyond the wall and the grass. The endpoint was 12.93 m from the start, 0.13 m from the centre of its target region. [Play this walk](https://simoicy99.github.io/worldpaintings/review/toledo/walks.mp4#t=5.42,15.20) · [Endpoint](capture/route-2-up-to-the-lookout.jpg).
 
-Both walks come from one continuous recording that starts at 1.64 s; the times above already subtract that start. Each walk begins at reset and uses the public keyboard and look controls. [Watch both walks](https://simoicy99.github.io/worldpaintings/review/toledo/walks.mp4).
+Both walks come from one continuous recording that starts at 1.76 s; the times above already subtract that start. Each walk begins at reset and uses the public keyboard and look controls. [Watch both walks](https://simoicy99.github.io/worldpaintings/review/toledo/walks.mp4).
 
 ## Phone and lighting
 
-The spire and city stay in frame on the portrait screen. Dragging while moving reveals the grove beneath streaks of cloud. Two contacts overlapped for 64 of 66 measured frames. The phone test used Chrome touch emulation at 390 × 844 CSS pixels (emulated, not a real device). [Phone recording](https://simoicy99.github.io/worldpaintings/review/toledo/mobile.mp4).
+The spire and city stay in frame on the portrait screen. The camera turns toward the grove while the visitor walks. Two touch contacts overlapped for 64 of 66 frames. The phone test used Chrome touch emulation at 390 × 844 CSS pixels (emulated, not a real device). [Phone recording](https://simoicy99.github.io/worldpaintings/review/toledo/mobile.mp4).
 
 In the opening view, silver cloud edges light the ridge behind the cathedral. At the lookout, the same pale rims remain above the towers. Blade tips and the shaded sides of the stones stand out against the valley. [Fixed view (front)](capture/dir-front.jpg) · [After walking (walk 2)](capture/route-2-up-to-the-lookout.jpg).
 
@@ -33,6 +33,6 @@ Largest error: 0.00004.
 
 ## Largest remaining difference
 
-The last houses on the right follow a more regular rhythm than the buildings in the painting. Close to the lookout the rock faces and parapet are still angular, and the steepest steps fill much of the view.
+The hillside houses follow a more regular rhythm than El Greco’s town. In the foreground the stair blocks are evenly cut and the dark grass still looks stiff against the rock.
 
 [Direction studies, exact crop and overhead plan](../../references/toledo) · [Capture data](capture/capture.json) · [Signed-off observations](manifest.json) · [Museum record](https://www.metmuseum.org/art/collection/search/436575).
