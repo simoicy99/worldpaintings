@@ -1596,7 +1596,7 @@
           "width": 66.296875,
           "height": 66.296875
         },
-        "airborne_scene_mean_diff_0_255": 17.319,
+        "airborne_scene_mean_diff_0_255": 17.301,
         "after_landing_scene_mean_diff_0_255": 0
       },
       "status": "passed"

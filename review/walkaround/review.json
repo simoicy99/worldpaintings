@@ -689,7 +689,7 @@
     {
       "id": "toledo",
       "status": "repaired",
-      "observation": "From the lookout the town now continues downhill in two rows of stone buildings. Rolling fields extend under the storm to both sides. The last roofs are more regular than those in the old town.",
+      "observation": "At the foot of the stairs I could see separate blocks and seams in the limestone. From the lower path the rocks now meet the slope. The town continues downhill in two rows of stone buildings. The last roofs and the blades of grass still have a regular rhythm.",
       "routes": [
         {
           "id": "route-1-down-the-spur",
@@ -817,7 +817,7 @@
     {
       "id": "horse-fair",
       "status": "repaired",
-      "observation": "The grey horse’s ears, cheek and muzzle now stand out against its neck. The riders in the next row still look flat when you walk close and look across the group.",
+      "observation": "The eye, nostrils, mouth and bridle on the rearing white horse follow the muzzle when you step to the right. The riders behind the horse still look flat from nearby.",
       "routes": [
         {
           "id": "route-1",
@@ -1211,8 +1211,8 @@
       "label": "From the mountains to the garden"
     }
   ],
-  "verifiedAt": "2026-12-13T01:11:09Z",
-  "sourceRevision": "1cfff09ffe49cbbe18388a3b2004a5bf39c9ec5b",
+  "verifiedAt": "2026-12-13T01:39:07Z",
+  "sourceRevision": "758de337941382e636f28b7d75c17e3f923ff5d9",
   "baselineRevision": "914b91bd8929425004121322a6903ecee76a9f48",
   "sourceOfSeller": "Reconstructed off-frame box office suggested by the queue at right. Source: https://www.metmuseum.org/art/collection/search/437654",
   "films": {
