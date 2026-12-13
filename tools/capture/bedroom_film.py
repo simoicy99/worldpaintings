@@ -2,7 +2,7 @@
 """QA film: keyboard-driven bedroom walks replayed to 25 fps MP4.
 
 Usage (from repo root): python3 tools/capture/bedroom_film.py BASE_URL OUTPUT_DIR
-Writes washstand.mp4 / bedside.mp4 plus compact per-video JSON. Movement is real
+Writes washstand.mp4 / bedside.mp4 / chair.mp4 plus compact per-video JSON. Movement is real
 keyboard input; setLook only turns the camera in place. No overlays are drawn.
 """
 import base64
@@ -31,10 +31,12 @@ SHOT = '''([yaw, pitch]) => {
 }'''
 SHADER_WORDS = ('shader', 'glsl', 'webgl')
 # (x, z) target and radius in metres for the walk's end pose.
-TARGETS = {'washstand': (-1.4, -2.63, 0.36), 'bedside': (-0.3, -2.77, 0.38)}
+TARGETS = {'washstand': (-1.4, -2.63, 0.36), 'bedside': (-0.3, -2.77, 0.38),
+           'chair': (-0.3, -2.77, 0.38)}
 MIN_JUMP = 0.56
-# Filmed jumps per video: washstand has two stationary jumps; bedside has one walking jump, then three stationary.
-EXPECTED_JUMPS = {'washstand': 2, 'bedside': 4}
+# Filmed jumps per video: washstand has two stationary jumps; bedside has one walking jump, then three stationary;
+# chair has two stationary jumps.
+EXPECTED_JUMPS = {'washstand': 2, 'bedside': 4, 'chair': 2}
 MOVING_JUMP_M = 0.7
 FIELDS = ['x', 'y', 'z', 'yaw', 'pitch', 'jump', 'grounded']
 
@@ -53,6 +55,10 @@ PATH2 = [
     S(16), S(3, 'a'), S(5, 'w'), S(20, 'w', space=True, mark='bedside'), S(20, look=(-33, -26)), S(8),
     S(25, space=True), S(34, look=(-105, -43)), S(10), S(24, space=True), S(42, look=(-193, -16)), S(20),
     S(25, space=True, look=(-193, -24)), S(14),
+]
+PATH3 = [
+    S(3, 'a'), S(25, 'w', mark='chair'), S(20, look=(22, -43)), S(8), S(25, space=True), S(24, look=(-7, -6)), S(10),
+    S(25, space=True), S(30, look=(22, -42)), S(14), S(16),
 ]
 
 
@@ -171,7 +177,7 @@ def main():
                 page.focus('#stage-view')
                 page.clock.pause_at(CLOCK_PAUSE)
                 page.clock.run_for(64)
-                for name, steps in (('washstand', PATH1), ('bedside', PATH2)):
+                for name, steps in (('washstand', PATH1), ('bedside', PATH2), ('chair', PATH3)):
                     rows, marks = film(page, exe, out, name, steps)
                     max_jump, checks = check_video(name, rows, marks)
                     ok = all(c['ok'] for c in checks)
@@ -184,7 +190,7 @@ def main():
                 browser.close()
     except Exception as exc:  # report and still write the summary below
         errors.append(f'run: {exc}')
-    ok = not errors and len(results) == 2 and all(r[1] for r in results)
+    ok = not errors and len(results) == 3 and all(r[1] for r in results)
     for name, good, n, mj, checks in results:
         print(f"{'PASS' if good else 'FAIL'}: {name}.mp4 {n} frames, max jump {mj:.3f} m -> {out / (name + '.mp4')}")
         for c in checks:

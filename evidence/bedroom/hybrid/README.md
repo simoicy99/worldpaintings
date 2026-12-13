@@ -1,39 +1,39 @@
 # Walking through The Bedroom
 
-[Enter the room](https://simoicy99.github.io/worldpaintings/?world=bedroom) · [Compare nine views](https://simoicy99.github.io/worldpaintings/review/bedroom/hybrid/) · [Washstand walk](https://simoicy99.github.io/worldpaintings/review/bedroom/hybrid/washstand.mp4) · [Bedside walk](https://simoicy99.github.io/worldpaintings/review/bedroom/hybrid/bedside.mp4)
+[Enter the room](https://simoicy99.github.io/worldpaintings/?world=bedroom) · [Compare 15 views](https://simoicy99.github.io/worldpaintings/review/bedroom/hybrid/) · [Pegs](https://simoicy99.github.io/worldpaintings/review/bedroom/hybrid/#pegs) · [Chair walk](https://simoicy99.github.io/worldpaintings/review/bedroom/hybrid/chair.mp4) · [Washstand walk](https://simoicy99.github.io/worldpaintings/review/bedroom/hybrid/washstand.mp4) · [Bedside walk](https://simoicy99.github.io/worldpaintings/review/bedroom/hybrid/bedside.mp4)
 
-The nine comparisons come in two groups. The first three, Bedspread, Mid-jump and Footboard, compare the previous local hybrid release 749d86d with the new e948c09. The remaining six compare the pre-hybrid build 57cb1d1 with e948c09. Seen from above, the woven seat keeps four corners and the blue basin stays outside the glass. Projected patches of paint follow the plaster. Solid geometry defines the objects you can walk around.
+All fifteen after images were captured fresh from the current chair and clothes build. The first six, the chair and pegs views, are pose-matched to dfac763. Three before frames come from 749d86d (Bedspread, Mid-jump and Footboard), and six come from 57cb1d1. e948c09 was the previous after build and is no longer current. Seen from above, the woven seat keeps four corners and the blue basin stays outside the glass. Projected patches of paint follow the plaster. Solid geometry defines the objects you can walk around.
 
 ## What changed
 
 - Local analytic surface splats, driven by the original painting and its palette, sit over the solid room.
 - Solid room meshes and collision checks are kept.
-- The footboard is now a solid arched form that closes its curve.
+- The footboard is a solid arched form that closes its curve.
 - The bedspread has cloth relief with nine sweeping and gathered folds.
 - The red cloth mapping is continuous, with no alternating mirror.
 - Directional colour and pillow contact shadows are added.
-- One seeded 512-square local brush tile and the painting are used, with 24 drawables and 10 materials.
-- Walls and ceiling use roughly 26,000 strokes, or about 12,000 on touch.
+- One seeded 512-square local brush tile and the painting are used.
 - A coarse pointer uses six tile samples instead of nine.
 - The jug and basin near the camera, the brush box, the woven chair, the clothes and the bed were revised.
+- The woven chair and the clothes were revised in `chairs.ts`, `rush.ts`, `pegs.ts` and `layout.ts`, and their collision now follows the revised shapes.
 
-External scene generation cost $0. The room uses the existing museum image and local code, with no calls to World Labs. The uncompressed Vite Bedroom module is 56,520 bytes in the first pass and 62,852 bytes now, which is 26.48 kB gzipped.
+External paid world generation cost $0. The room uses the existing museum image and local code, with no calls to World Labs.
 
 ## Checks
 
-- Chrome matched 37 identical camera positions before and after using `tools/capture/bedroom_hybrid.py`. [checks.json](checks.json) passes 59 of 59. This includes seven stationary 0.5997 m jumps. In each jump the apex differs from takeoff, and each landing frame matches its pre-jump frame byte for byte in the fixed Chrome run. The sideways walk covered 2.074 m. The [separate lighting check](../validation.json) also passed.
-- The films [washstand.json](washstand.json) and [bedside.json](bedside.json) record two jumps at the washstand and four at the bedside. They come from `tools/capture/bedroom_film.py`, which replays keyboard input at 25 fps with camera turns. The bedside run includes a 1.296 m moving jump and a jump looking down at the blanket.
-- Max landmark error is 0.1 px at native resolution. The evidence is in [../REVIEW.md](../REVIEW.md).
-- The [Chrome](chrome.json) and [WebKit](webkit.json) touch runs come from `tools/capture/bedroom_touch.py` with iPhone 13 emulation. The Chrome joystick run moves 2.1203 m, then turns by touch and jumps, with a p95 of 16.7 ms per frame during the jump. The WebKit jump only run has a p95 of 19 ms per frame. Both jumps landed.
-- The geometry check finds 8,000 red triangles, with zero UV degenerates or flips. The previous build failed on mixed winding.
-
-These are desktop emulation runs. A real phone target has not been verified.
+- The new run has 59 views and 101 checks in [checks.json](checks.json).
+- The chair walk runs 200 frames with 2 jumps and is recorded in [chair.json](chair.json).
+- The washstand film runs 249 frames with 2 jumps, and the bedside film runs 266 frames with 4 jumps. They are [washstand.json](washstand.json) and [bedside.json](bedside.json). The washstand and bedside films come from `tools/capture/bedroom_film.py`, which replays keyboard input with camera turns.
+- The [Chrome](chrome.json) touch run moves 2.0753 m, then turns by touch and jumps. Its jump peaks at 0.6 m and lands.
+- The [WebKit](webkit.json) touch run is a jump only. It peaks at 0.6 m and lands.
+- Both touch runs use `tools/capture/bedroom_touch.py` with iPhone 13 emulation. They are emulated, not run on a real handset.
+- The separate lighting check is in [validation.json](../validation.json).
 
 ## Known residuals
 
-- The far chair is more square than the skewed original.
-- The hanging clothes are simpler than in the source.
-- The wall behind the viewer lies outside the painting and was inferred.
+- The chair is hand-shaped, so it does not match the painting exactly.
+- The cloth is still more regular than the brush strokes.
+- The hidden back wall is inferred, since it lies outside the painting.
 
 ## Reproduce
 

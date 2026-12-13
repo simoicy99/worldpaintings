@@ -234,12 +234,32 @@ function inside(p: P2, poly: P2[]): boolean {
 }
 /** Body clearance from a wall foot; leaning walls come closer at eye height. */
 export const WALL_CLEAR = 0.2;
+/** Extra clearance under the hung wardrobes and pegs: the wall, the axis the span runs along (0 = x, 2 = z), its metres, and the clearance inside it. */
+const HUNG_CLEAR: Array<{ wall: string; axis: 0 | 2; lo: number; hi: number; clear: number }> = [
+  { wall: 'back', axis: 0, lo: -1.77, hi: 0.63, clear: 0.55 },
+  { wall: 'rear', axis: 0, lo: 0.36, hi: 1.24, clear: 0.42 },
+  { wall: 'leftNear', axis: 2, lo: -0.98, hi: 0.42, clear: 0.42 },
+];
+/** Metres over which the hung clearance eases back to WALL_CLEAR at each end of a span. */
+const HUNG_FEATHER = 0.14;
+/** Wall clearance for a point: WALL_CLEAR, raised under hung wardrobes, plus the lean allowance. */
+function wallClearAt(w: Wall, p: P2): number {
+  let base = WALL_CLEAR;
+  for (const h of HUNG_CLEAR) {
+    if (h.wall !== w.name) continue;
+    const v = p[h.axis === 0 ? 0 : 1];
+    const inward = Math.min((v - (h.lo - HUNG_FEATHER)) / HUNG_FEATHER, (h.hi + HUNG_FEATHER - v) / HUNG_FEATHER);
+    const f = Math.min(1, Math.max(0, inward));
+    base = Math.max(base, WALL_CLEAR + (h.clear - WALL_CLEAR) * f);
+  }
+  return base + CAL.EYE * Math.tan((w.lean * Math.PI) / 180);
+}
 export function canStand(x: number, z: number): boolean {
   if (!Number.isFinite(x) || !Number.isFinite(z)) return false;
   const p: P2 = [x, z];
   if (!inside(p, ROOM)) return false;
   for (const w of WALLS) {
-    const clear = WALL_CLEAR + CAL.EYE * Math.tan((w.lean * Math.PI) / 180);
+    const clear = wallClearAt(w, p);
     if (segDist(p, [w.a[0], w.a[2]], [w.b[0], w.b[2]]) < clear) return false;
   }
   for (const c of COLLIDERS) {

@@ -38,7 +38,29 @@
   "rail-land",
   "foot",
   "foot-air",
-  "foot-land"
+  "foot-land",
+  "ladder",
+  "ladder-air",
+  "ladder-land",
+  "pegs",
+  "pegs-air",
+  "pegs-land",
+  "rush",
+  "collar",
+  "sleeve",
+  "sleeve-air",
+  "sleeve-land",
+  "sidechair",
+  "sidechair-air",
+  "sidechair-land",
+  "thread",
+  "thread-air",
+  "thread-land",
+  "near",
+  "rack",
+  "rack-air",
+  "rack-land",
+  "hall"
  ],
  "checks": [
   {
@@ -322,19 +344,229 @@
    "detail": ""
   },
   {
+   "name": "ladder-air grounded before jump",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "ladder-air rise > 0.56",
+   "ok": true,
+   "detail": "0.5997"
+  },
+  {
+   "name": "ladder-land grounded and standable",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "ladder-land same XZ and pose",
+   "ok": true,
+   "detail": "xz=-0.3024,-2.7648 -> -0.3024,-2.7648"
+  },
+  {
+   "name": "ladder-land same Y",
+   "ok": true,
+   "detail": "y=1.25 -> 1.25"
+  },
+  {
+   "name": "ladder-air apex differs from ladder takeoff",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "ladder-land matches ladder takeoff",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pegs-air grounded before jump",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pegs-air rise > 0.56",
+   "ok": true,
+   "detail": "0.5997"
+  },
+  {
+   "name": "pegs-land grounded and standable",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pegs-land same XZ and pose",
+   "ok": true,
+   "detail": "xz=-0.3024,-2.7648 -> -0.3024,-2.7648"
+  },
+  {
+   "name": "pegs-land same Y",
+   "ok": true,
+   "detail": "y=1.25 -> 1.25"
+  },
+  {
+   "name": "pegs-air apex differs from pegs takeoff",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pegs-land matches pegs takeoff",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sleeve-air grounded before jump",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sleeve-air rise > 0.56",
+   "ok": true,
+   "detail": "0.5997"
+  },
+  {
+   "name": "sleeve-land grounded and standable",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sleeve-land same XZ and pose",
+   "ok": true,
+   "detail": "xz=-1.4256,-2.6352 -> -1.4256,-2.6352"
+  },
+  {
+   "name": "sleeve-land same Y",
+   "ok": true,
+   "detail": "y=1.25 -> 1.25"
+  },
+  {
+   "name": "sleeve-air apex differs from sleeve takeoff",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sleeve-land matches sleeve takeoff",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sidechair-air grounded before jump",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sidechair-air rise > 0.56",
+   "ok": true,
+   "detail": "0.5997"
+  },
+  {
+   "name": "sidechair-land grounded and standable",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sidechair-land same XZ and pose",
+   "ok": true,
+   "detail": "xz=-0.9504,-2.2464 -> -0.9504,-2.2464"
+  },
+  {
+   "name": "sidechair-land same Y",
+   "ok": true,
+   "detail": "y=1.25 -> 1.25"
+  },
+  {
+   "name": "sidechair-air apex differs from sidechair takeoff",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sidechair-land matches sidechair takeoff",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "thread-air grounded before jump",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "thread-air rise > 0.56",
+   "ok": true,
+   "detail": "0.5997"
+  },
+  {
+   "name": "thread-land grounded and standable",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "thread-land same XZ and pose",
+   "ok": true,
+   "detail": "xz=-0.4324,-3.8782 -> -0.4324,-3.8782"
+  },
+  {
+   "name": "thread-land same Y",
+   "ok": true,
+   "detail": "y=1.25 -> 1.25"
+  },
+  {
+   "name": "thread-air apex differs from thread takeoff",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "thread-land matches thread takeoff",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "rack-air grounded before jump",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "rack-air rise > 0.56",
+   "ok": true,
+   "detail": "0.5997"
+  },
+  {
+   "name": "rack-land grounded and standable",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "rack-land same XZ and pose",
+   "ok": true,
+   "detail": "xz=-0.6048,0.3456 -> -0.6048,0.3456"
+  },
+  {
+   "name": "rack-land same Y",
+   "ok": true,
+   "detail": "y=1.25 -> 1.25"
+  },
+  {
+   "name": "rack-air apex differs from rack takeoff",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "rack-land matches rack takeoff",
+   "ok": true,
+   "detail": ""
+  },
+  {
    "name": "all frame cameras finite",
    "ok": true,
-   "detail": "53 samples; failures: none"
+   "detail": "81 samples; failures: none"
   },
   {
    "name": "all frame positions standable",
    "ok": true,
-   "detail": "53 samples; failures: none"
+   "detail": "81 samples; failures: none"
   },
   {
    "name": "all frame ground y zero",
    "ok": true,
-   "detail": "53 samples; failures: none"
+   "detail": "81 samples; failures: none"
   }
  ],
  "errors": []

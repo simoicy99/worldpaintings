@@ -6,6 +6,7 @@ import { bedPost, makeBed, panelDoor } from './detail';
 import { footboard } from './joinery';
 import { buildSplats } from './splats';
 import { rushWeave } from './rush';
+import { chairFrame } from './chairs';
 import { add, atZ, mix, mul, norm, sub, cross, type Px, type V3 } from './layout';
 import { applyOil, makeRelief } from './oil';
 import { CLOTH, frame, garment, hat, JACKET, SHIRT, type Frame } from './pegs';
@@ -217,6 +218,8 @@ export function buildBedroom(tex: BedroomTextures): Bedroom {
     }
     return c;
   };
+  // hung fabrics share one white-tinted builder; it is finished as a single mesh in the toned, oiled linen
+  const hanging = new Builder([1, 1, 1]);
   const wallThings = part('mirror-towel-pegs');
   framed(wallThings, onBack, [[262, 138], [370, 138], [372, 298], [260, 298]], SW.mirrorFrame, undefined, [[272, 140], [309, 68], [346, 140]]);
   const TOWEL: Px[] = [[183, 115], [188, 154], [202, 254], [223, 369], [250, 462], [252, 531], [231, 569], [194, 662], [185, 585], [163, 462], [162, 369], [165, 231]];
@@ -228,16 +231,21 @@ export function buildBedroom(tex: BedroomTextures): Bedroom {
     const b = onBack([992, 303], 0.022);
     wallThings.b.bar(a, b, 0.055, 0.03, SW.pegRail, back.plane.n);
     // pegs for the shirt, the jacket (moved from x=832), the straw hat and the spare one
-    const pegs: Array<[number, number]> = [[762, 299], [860, 299], [952, 284], [968, 299]];
-    for (const [x, y] of pegs) {
+    // tip offsets: shirt contact 0.07+z (0.105) and jacket 0.07+z (0.09), each run 1cm through the top folds
+    const pegs: Array<[number, number, number]> = [[774, 299, 0.115], [860, 299, 0.1], [952, 284, 0.11], [968, 299, 0.11]];
+    for (const [x, y, t] of pegs) {
       const p0 = onBack([x, y], 0.03);
-      wallThings.b.bar(p0, add(onBack([x, y], 0.11), [0, 0.025, 0]), 0.026, 0.026, SW.pegRail);
+      const tip = add(onBack([x, y], t), [0, 0.025, 0]);
+      wallThings.b.bar(p0, tip, 0.026, 0.026, SW.pegRail);
+      wallThings.b.bar(mix(p0, tip, 0.93), tip, 0.02, 0.02, SW.ink); // dark narrow rounded end cap
     }
+    // the hat peg stands on the rail at y~300 before it rises to y284
+    wallThings.b.bar(onBack([952, 300], 0.02), onBack([952, 284], 0.03), 0.026, 0.026, SW.pegRail);
     const hookOn = (x: number, y: number, o: number): V3 => add(onBack([x, y], o), [0, 0.025, 0]);
     const backFrame = (at: V3): Frame => frame(at, back.along, [0, 1, 0], back.plane.n);
-    garment(wallThings.b, backFrame(hookOn(762, 299, 0.07)), CLOTH.teal, SHIRT);
-    garment(wallThings.b, backFrame(hookOn(860, 299, 0.07)), CLOTH.navy, JACKET);
-    hat(wallThings.b, backFrame(hookOn(952, 284, 0.10)));
+    garment(hanging, backFrame(hookOn(774, 299, 0.07)), CLOTH.teal, SHIRT);
+    garment(hanging, backFrame(hookOn(860, 299, 0.07)), CLOTH.navy, JACKET);
+    hat(hanging, backFrame(hookOn(952, 284, 0.10)));
   }
   const land = part('landscape');
   const landCorners = framed(land, onBack, [[719, 100], [915, 100], [915, 240], [719, 240]], SW.landFrame, undefined, [[730, 100], [805, 45], [905, 98]]);
@@ -404,31 +412,15 @@ export function buildBedroom(tex: BedroomTextures): Bedroom {
     const T = data.tops.map((x, i) => atZ(x, F[i][2]));
     let S: V3[];
     if (far) {
-      // back seat corners sit on their uprights; front corners tuck in 1 cm
-      const cx = (F[0][0] + F[1][0] + F[2][0] + F[3][0]) / 4;
-      const cz = (F[0][2] + F[1][2] + F[2][2] + F[3][2]) / 4;
-      const upright = (i: number): V3 => {
-        const t = (0.49 - F[i][1]) / (T[i][1] - F[i][1]);
-        return [F[i][0] + t * (T[i][0] - F[i][0]), 0.49, F[i][2]];
-      };
-      const tuck = (q: V3): V3 => {
-        const dx = cx - q[0];
-        const dz = cz - q[2];
-        const l = Math.hypot(dx, dz);
-        return [q[0] + (0.01 * dx) / l, 0.49, q[2] + (0.01 * dz) / l];
-      };
-      S = [upright(0), upright(1), tuck(F[2]), tuck(F[3])];
+      // the seat's four measured corners, each at its own height: the legs bend into them
+      S = data.seat.map((x, i) => atZ(x, F[i][2]));
     } else {
       // gently regularise the seat height: halve the spread about the mean
       const raw = data.seat.map((x, i) => atZ(x, F[i][2]));
       const yMean = (raw[0][1] + raw[1][1] + raw[2][1] + raw[3][1]) / 4;
       S = raw.map((s): V3 => [s[0], yMean + 0.5 * (s[1] - yMean), s[2]]);
     }
-    const sq = 0.045;
-    p.b.bar(F[0], T[0], sq, sq, SW.chair);
-    p.b.bar(F[1], T[1], sq, sq, SW.chair);
-    p.b.bar(F[2], add(S[2], [0, 0.015, 0]), sq, sq, SW.chair);
-    p.b.bar(F[3], add(S[3], [0, 0.015, 0]), sq, sq, SW.chair);
+    chairFrame(p.b, F, S, T, SW.chair, SW.chairInk);
     // rush seat
     const mid = mul(add(add(S[0], S[1]), add(S[2], S[3])), 0.25);
     const E = S.map((s) => add(mid, mul(sub(s, mid), 1.07)));
@@ -443,21 +435,21 @@ export function buildBedroom(tex: BedroomTextures): Bedroom {
       p.b.patch(low[i], low[j], E[j], E[i], 4, 3, rectTex(SW.rush), roll);
       const under = (t: number): V3 => add(mix(low[i], low[j], t), add(mul(outward, 0.003), [0, -0.004 * Math.sin(Math.PI * t), 0]));
       p.b.line([under(0.04), under(0.36), under(0.7), under(0.96)], [0.008, 0.012, 0.007], SW.chairInk, outward, 0.004);
-      // stretchers
-      const levels = i === 2 ? [0.3, 0.6] : i === 0 ? [0.45] : [0.38, 0.68];
-      for (const t of levels) p.b.bar(mix(F[i], S[i], t), mix(F[j], S[j], t), 0.024, 0.024, SW.chair, UP);
-    }
-    // ladder back
-    const axis = norm(sub(T[1], T[0]));
-    const flat = norm(cross(axis, UP));
-    for (const t of [0.28, 0.58, 0.9]) {
-      p.b.bar(mix(S[0], T[0], t), mix(S[1], T[1], t), 0.065, 0.02, SW.chair, flat);
     }
     return T;
   };
+  // both chairs share one vertex-coloured wood, oiled once; their parts are collected so the finish loop can pick it
+  const chairWood = paint.clone();
+  chairWood.vertexColors = true;
+  applyOil(chairWood, relief, 'wood');
+  const chairParts = new Set<{ g: THREE.Group; b: Builder }>();
   const nearChair = part('near-chair');
+  nearChair.b = new Builder([1, 1, 1]);
+  chairParts.add(nearChair);
   chair(nearChair, L.PX.nearChair);
   const farChair = part('far-chair');
+  farChair.b = new Builder([1, 1, 1]);
+  chairParts.add(farChair);
   const farTops = chair(farChair, L.PX.farChair);
   mark('chair', farChair.g, farTops[1]);
 
@@ -607,7 +599,7 @@ export function buildBedroom(tex: BedroomTextures): Bedroom {
     entry.b.bar(L.onWall(rear, 0.35, 1.52, 0.022), L.onWall(rear, 1.25, 1.52, 0.022), 0.055, 0.03, SW.pegRail, rear.plane.n);
     for (const s of [0.5, 0.8, 1.1]) entry.b.bar(L.onWall(rear, s, 1.53, 0.03), L.onWall(rear, s, 1.555, 0.11), 0.026, 0.026, SW.pegRail);
     // a second shirt on the middle peg, cut from the same teal as the one by the bed
-    garment(entry.b, frame(L.onWall(rear, 0.8, 1.535, 0.07), rear.along, [0, 1, 0], rear.plane.n), CLOTH.teal, SHIRT);
+    garment(hanging, frame(L.onWall(rear, 0.8, 1.535, 0.07), rear.along, [0, 1, 0], rear.plane.n), CLOTH.teal, SHIRT);
   }
 
   // ================================================================ near walls beside the easel (imagined from the side studies)
@@ -645,18 +637,23 @@ export function buildBedroom(tex: BedroomTextures): Bedroom {
       beside.b.bar(L.onWall(near, s0 + ds, 1.57, 0.03), L.onWall(near, s0 + ds, 1.595, 0.11), 0.026, 0.026, SW.pegRail);
     }
     const nearFrame = (ds: number, y: number, o: number): Frame => frame(L.onWall(near, s0 + ds, y, o), near.along, [0, 1, 0], near.plane.n);
-    hat(beside.b, nearFrame(0.63, 1.595, 0.10));
-    garment(beside.b, nearFrame(0.92, 1.585, 0.07), CLOTH.navy, JACKET);
+    hat(hanging, nearFrame(0.63, 1.595, 0.10));
+    garment(hanging, nearFrame(0.92, 1.585, 0.07), CLOTH.navy, JACKET);
   }
 
   // ================================================================ finish
   for (const p of parts) {
     if (p.b.empty) continue;
-    const m = p.b.mesh(paint, p.g.name + ':paint');
+    const m = p.b.mesh(chairParts.has(p) ? chairWood : paint, p.g.name + ':paint');
     m.castShadow = p.g.name !== 'contours' && p.g.name !== 'doors';
     m.receiveShadow = p.g.name !== 'contours';
     p.g.add(m);
   }
+  // all hung garments and hats as one root mesh in the toned oiled linen
+  const hangingMesh = hanging.mesh(toned, 'hanging-clothes');
+  hangingMesh.castShadow = true;
+  hangingMesh.receiveShadow = true;
+  root.add(hangingMesh);
 
   // broad, subdued natural shadows on the boards
   const shade = new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false, side: THREE.DoubleSide, opacity: 0.42, color: 0x2b2440, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
@@ -718,7 +715,7 @@ export function buildBedroom(tex: BedroomTextures): Bedroom {
   root.add(light, light.target);
 
   root.updateMatrixWorld(true);
-  return { root, landmarks, materials: [paint, toned, glaze, plaster, boards, glow, shade, broad, topShade, splats.material], textures: [shadowTex, relief], light, plan };
+  return { root, landmarks, materials: [paint, toned, glaze, plaster, boards, glow, shade, broad, topShade, splats.material, chairWood], textures: [shadowTex, relief], light, plan };
 }
 
 /** Vertex tone for a washstand plank: only its two edge rows (the joints and the front edge) go umber blue-black, some broken or heavier. */

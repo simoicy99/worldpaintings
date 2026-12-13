@@ -19,11 +19,21 @@ const INNER: [Pt, Pt][] = [
 ];
 const KNOT_RECT: Rect = [143, 793, 161, 810]; // small knot where the four lobes meet
 const SEAM_SAMPLE: Rect = [80, 858, 130, 866]; // dark ochre seam sample from the painting
-const BUNDLES = 12; // thin rounded bundles across each lobe
-const ACROSS = 6; // grid cells along each lobe edge
+const BUNDLES = 11; // curved, irregular woven bundles across each lobe
+const ACROSS = 16; // grid cells along each lobe edge (rim direction), shared with the knot
+const ROWS = BUNDLES * 4; // grid cells from rim to knot, four per bundle, shared with the seams
 const KNOT = 0.28; // inner knot square, as a fraction of the seat radius
 const SEAM_W = 0.00225; // half-width of each dark seam
-const RIDGE_MAX = 0.0018; // strand crest height above the dish, in metres
+const RIDGE_MAX = 0.0035; // cord relief height above the puffed lobe, in metres
+const DOME = 0.029; // puff of each lobe at its centre, in metres; zero on rim, seams and knot edge
+const GOLD: V3 = [1, 0.9, 0.66]; // raised fibres catching the light
+const UMBER: V3 = [0.64, 0.49, 0.33]; // muted valleys between the bundles
+const KNOT_WARM: V3 = [1, 0.86, 0.6]; // the laced knot is warmer than the lobes
+const SEAM_TONE: V3 = [0.8, 0.68, 0.5]; // depth in the dark ochre seams
+
+const tone = (c: V3, k: number): V3 => [Math.min(1, c[0] * k), Math.min(1, c[1] * k), Math.min(1, c[2] * k)];
+const mul = (a: V3, b: V3): V3 => [Math.min(1, a[0] * b[0]), Math.min(1, a[1] * b[1]), Math.min(1, a[2] * b[2])];
+const mix3 = (a: V3, b: V3, t: number): V3 => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
 
 /**
  * Woven rush seat on the four corners E and their centre `mid`.
@@ -62,22 +72,45 @@ export function rushWeave(b: Builder, E: V3[], mid: V3, _ink: Rect): void {
     return [q[0], q[1] + 0.022 * (1 - r * r) - 0.004 * knot + extra, q[2]];
   };
   const I = E.map((e) => [mid[0] + (e[0] - mid[0]) * KNOT, mid[1] + (e[1] - mid[1]) * KNOT, mid[2] + (e[2] - mid[2]) * KNOT] as V3);
-  // bent bundles: a rounded crest every 1/12 of each lobe, bending across it; zero on the rim, seams and knot edge
-  const bundles = (q: V3, u: number, v: number): V3 => {
-    const bend = 0.45 * Math.sin(Math.PI * v) * Math.sin(Math.PI * 2 * u);
-    const crest = Math.sqrt(Math.abs(Math.sin(Math.PI * BUNDLES * v + bend)));
-    const ridge = crest * (0.75 + 0.25 * Math.sin(Math.PI * 3 * u));
-    const edge = Math.sin(Math.PI * u) * Math.sin(Math.PI * v);
-    return lift(q, RIDGE_MAX * ridge * edge);
+  // zero on every edge of a lobe, so the puff and the relief die away exactly at the rim, seams and knot
+  const edgeOf = (u: number, v: number): number => Math.sin(Math.PI * u) * Math.sin(Math.PI * v);
+  // curved, irregular bundle field: 0 in the valleys, 1 on the crest of each bundle; each fan bends its own way
+  const crestOf = (u: number, v: number, i: number): number => {
+    const bend = 0.45 * Math.sin(Math.PI * v) * Math.sin(Math.PI * 2 * u)
+      + 0.25 * Math.sin(Math.PI * 3 * u + 2.1 * i + 0.9 * v);
+    return Math.sqrt(Math.abs(Math.sin(Math.PI * BUNDLES * v + bend + 0.6 * i)));
+  };
+  // puffed lobe with raised cord relief; the centre hub is compressed under the knot
+  const lobeShape = (i: number) => (q: V3, u: number, v: number): V3 => {
+    const hub = Math.max(0, 1 - rOf(q) / KNOT);
+    const edge = edgeOf(u, v);
+    const ridge = crestOf(u, v, i) * (0.75 + 0.25 * Math.sin(Math.PI * 3 * u));
+    const puff = DOME * edge * (1 - 0.6 * hub);
+    return lift(q, puff + RIDGE_MAX * ridge * edge);
+  };
+  // gold on the raised fibres, umber in the valleys, darker creases at the edges, each fan a little different
+  const lobeColour = (i: number) => (_q: V3, u: number, v: number): V3 => {
+    const e = edgeOf(u, v);
+    const crease = 0.7 + 0.3 * Math.min(1, e * 3);
+    const fine = 0.95 + 0.05 * Math.sin(Math.PI * 23 * u + 3.1 * v + i);
+    const fan: V3 = [
+      0.98 + 0.02 * Math.cos(2.1 * i),
+      0.97 + 0.03 * Math.sin(1.3 * i + 0.4),
+      0.95 + 0.03 * Math.cos(1.9 * i),
+    ];
+    return mul(tone(mix3(UMBER, GOLD, crestOf(u, v, i)), crease * fine), fan);
   };
 
   for (let i = 0; i < 4; i += 1) {
     const j = (i + 1) % 4;
     // quad order matches the patch: rim i, rim j (v = 0), inner j, inner i (v = 1)
     const tex = quadTex([RIM[i][0], RIM[i][1], INNER[i][0], INNER[i][1]]);
-    b.patch(E[i], E[j], I[j], I[i], ACROSS, BUNDLES * 2, tex, bundles);
+    b.patch(E[i], E[j], I[j], I[i], ACROSS, ROWS, tex, lobeShape(i), lobeColour(i));
   }
-  b.patch(I[0], I[1], I[2], I[3], 4, 4, rectTex(KNOT_RECT), (q) => lift(q));
+  // knot sampled exactly as the lobes' inner edges (ACROSS per side), so no T-junction gaps; warmer and laced
+  const knotColour = (_p: V3, u: number, v: number): V3 =>
+    tone(KNOT_WARM, 0.94 + 0.06 * Math.sin(Math.PI * 5 * u + 0.7) * Math.sin(Math.PI * 5 * v + 0.4));
+  b.patch(I[0], I[1], I[2], I[3], ACROSS, ACROSS, rectTex(KNOT_RECT), (q) => lift(q), knotColour);
   // dark ochre seams, corner to knot: a thin line just proud of the weave, lifted to nothing at the rim,
   // with a faint broken variation along its length
   for (let k = 0; k < 4; k += 1) {
@@ -89,6 +122,11 @@ export function rushWeave(b: Builder, E: V3[], mid: V3, _ink: Rect): void {
     const bq: V3 = [I[k][0] + n[0], I[k][1], I[k][2] + n[2]];
     const dq: V3 = [I[k][0] - n[0], I[k][1], I[k][2] - n[2]];
     const broken = (v: number): number => 0.7 + 0.3 * Math.sqrt(Math.abs(Math.sin(Math.PI * 5 * v + 1.7 * k)));
-    b.patch(a, c, bq, dq, 1, 6, rectTex(SEAM_SAMPLE), (q, _u, v) => lift(q, 0.002 * (1 - rOf(q)) * broken(v)));
+    // seam sampled radially at the lobes' edge count, so its vertices sit exactly on theirs
+    b.patch(
+      a, c, bq, dq, 1, ROWS, rectTex(SEAM_SAMPLE),
+      (q, _u, v) => lift(q, 0.002 * (1 - rOf(q)) * broken(v)),
+      (_q, _u, v) => tone(SEAM_TONE, 0.78 + 0.22 * broken(v)),
+    );
   }
 }

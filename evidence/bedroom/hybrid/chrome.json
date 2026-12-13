@@ -13,11 +13,11 @@
   "steps": {
     "initial": {
       "renderer": {
-        "drawCalls": 40,
-        "trianglesDrawn": 100607,
-        "geometries": 24,
+        "drawCalls": 42,
+        "trianglesDrawn": 169847,
+        "geometries": 25,
         "textures": 7,
-        "programs": 10
+        "programs": 11
       },
       "fps": null,
       "canStand": true,
@@ -39,14 +39,14 @@
       "error": null
     },
     "walk": {
-      "distance_m": 2.1203,
+      "distance_m": 2.0753,
       "before": {
         "renderer": {
-          "drawCalls": 40,
-          "trianglesDrawn": 100607,
-          "geometries": 24,
+          "drawCalls": 42,
+          "trianglesDrawn": 169847,
+          "geometries": 25,
           "textures": 7,
-          "programs": 10
+          "programs": 11
         },
         "fps": null,
         "canStand": true,
@@ -69,18 +69,18 @@
       },
       "after": {
         "renderer": {
-          "drawCalls": 38,
-          "trianglesDrawn": 97641,
-          "geometries": 24,
+          "drawCalls": 40,
+          "trianglesDrawn": 159337,
+          "geometries": 25,
           "textures": 7,
-          "programs": 10
+          "programs": 11
         },
         "fps": null,
         "canStand": true,
         "position": [
           0,
           1.25,
-          -2.1203
+          -2.0753
         ],
         "headroom": null,
         "yaw": 0,
@@ -101,18 +101,18 @@
       "yaw_delta": -35.1,
       "after": {
         "renderer": {
-          "drawCalls": 30,
-          "trianglesDrawn": 86397,
-          "geometries": 24,
+          "drawCalls": 32,
+          "trianglesDrawn": 148093,
+          "geometries": 25,
           "textures": 7,
-          "programs": 10
+          "programs": 11
         },
         "fps": null,
         "canStand": true,
         "position": [
           0,
           1.25,
-          -2.1203
+          -2.0753
         ],
         "headroom": null,
         "yaw": -35.1,
@@ -129,22 +129,22 @@
     },
     "jump": {
       "peak_offset_m": 0.6,
-      "peak_t_ms": 373,
+      "peak_t_ms": 369,
       "grounded_end": true,
       "apex_state": {
         "renderer": {
-          "drawCalls": 30,
-          "trianglesDrawn": 86397,
-          "geometries": 24,
+          "drawCalls": 32,
+          "trianglesDrawn": 148093,
+          "geometries": 25,
           "textures": 7,
-          "programs": 10
+          "programs": 11
         },
         "fps": null,
         "canStand": true,
         "position": [
           0,
           1.7923,
-          -2.1203
+          -2.0753
         ],
         "headroom": null,
         "yaw": -35.1,
@@ -160,18 +160,18 @@
       },
       "end_state": {
         "renderer": {
-          "drawCalls": 30,
-          "trianglesDrawn": 86397,
-          "geometries": 24,
+          "drawCalls": 32,
+          "trianglesDrawn": 148093,
+          "geometries": 25,
           "textures": 7,
-          "programs": 10
+          "programs": 11
         },
         "fps": null,
         "canStand": true,
         "position": [
           0,
           1.25,
-          -2.1203
+          -2.0753
         ],
         "headroom": null,
         "yaw": -35.1,
@@ -187,427 +187,427 @@
       },
       "offset_samples": [
         {
-          "t": 6,
+          "t": 2,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 23,
+          "t": 19,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 39,
+          "t": 35,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 56,
+          "t": 52,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 73,
+          "t": 69,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 89,
+          "t": 85,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 106,
+          "t": 102,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 123,
+          "t": 119,
           "offset": 0.0731,
           "grounded": false
         },
         {
-          "t": 139,
+          "t": 135,
           "offset": 0.141,
           "grounded": false
         },
         {
-          "t": 156,
+          "t": 152,
           "offset": 0.2046,
           "grounded": false
         },
         {
-          "t": 173,
-          "offset": 0.2631,
+          "t": 169,
+          "offset": 0.2634,
           "grounded": false
         },
         {
-          "t": 189,
-          "offset": 0.3173,
+          "t": 185,
+          "offset": 0.3176,
           "grounded": false
         },
         {
-          "t": 206,
+          "t": 202,
           "offset": 0.3667,
           "grounded": false
         },
         {
-          "t": 223,
-          "offset": 0.4111,
+          "t": 219,
+          "offset": 0.4113,
           "grounded": false
         },
         {
-          "t": 239,
-          "offset": 0.451,
+          "t": 235,
+          "offset": 0.4513,
           "grounded": false
         },
         {
-          "t": 256,
-          "offset": 0.486,
+          "t": 252,
+          "offset": 0.4862,
           "grounded": false
         },
         {
-          "t": 273,
-          "offset": 0.5165,
+          "t": 269,
+          "offset": 0.5167,
           "grounded": false
         },
         {
-          "t": 289,
+          "t": 285,
           "offset": 0.5423,
           "grounded": false
         },
         {
-          "t": 306,
-          "offset": 0.5632,
+          "t": 302,
+          "offset": 0.5633,
           "grounded": false
         },
         {
-          "t": 323,
+          "t": 319,
           "offset": 0.5796,
           "grounded": false
         },
         {
-          "t": 339,
+          "t": 335,
           "offset": 0.5911,
           "grounded": false
         },
         {
-          "t": 356,
+          "t": 352,
           "offset": 0.5979,
           "grounded": false
         },
         {
-          "t": 373,
+          "t": 369,
           "offset": 0.6,
           "grounded": false
         },
         {
-          "t": 389,
+          "t": 385,
           "offset": 0.5974,
           "grounded": false
         },
         {
-          "t": 406,
+          "t": 402,
           "offset": 0.59,
           "grounded": false
         },
         {
-          "t": 423,
-          "offset": 0.578,
+          "t": 419,
+          "offset": 0.5779,
           "grounded": false
         },
         {
-          "t": 439,
+          "t": 435,
           "offset": 0.5611,
           "grounded": false
         },
         {
-          "t": 456,
-          "offset": 0.5397,
+          "t": 452,
+          "offset": 0.5396,
           "grounded": false
         },
         {
-          "t": 473,
-          "offset": 0.5134,
+          "t": 469,
+          "offset": 0.5133,
           "grounded": false
         },
         {
-          "t": 489,
+          "t": 485,
           "offset": 0.4824,
           "grounded": false
         },
         {
-          "t": 506,
+          "t": 502,
           "offset": 0.4467,
           "grounded": false
         },
         {
-          "t": 523,
+          "t": 519,
           "offset": 0.4062,
           "grounded": false
         },
         {
-          "t": 539,
+          "t": 535,
           "offset": 0.3612,
           "grounded": false
         },
         {
-          "t": 556,
+          "t": 552,
           "offset": 0.3112,
           "grounded": false
         },
         {
-          "t": 573,
+          "t": 569,
           "offset": 0.2569,
           "grounded": false
         },
         {
-          "t": 589,
+          "t": 585,
           "offset": 0.1975,
           "grounded": false
         },
         {
-          "t": 606,
+          "t": 602,
           "offset": 0.1333,
           "grounded": false
         },
         {
-          "t": 623,
-          "offset": 0.0649,
+          "t": 619,
+          "offset": 0.0644,
           "grounded": false
         },
         {
-          "t": 639,
+          "t": 635,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 656,
+          "t": 652,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 673,
+          "t": 669,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 689,
+          "t": 685,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 706,
+          "t": 702,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 723,
+          "t": 719,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 739,
+          "t": 735,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 756,
+          "t": 752,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 773,
+          "t": 769,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 789,
+          "t": 785,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 806,
+          "t": 802,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 823,
+          "t": 819,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 839,
+          "t": 835,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 856,
+          "t": 852,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 873,
+          "t": 869,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 889,
+          "t": 885,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 906,
+          "t": 902,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 923,
+          "t": 919,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 939,
+          "t": 935,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 956,
+          "t": 952,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 973,
+          "t": 969,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 989,
+          "t": 985,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 1006,
+          "t": 1002,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 1023,
+          "t": 1019,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 1039,
+          "t": 1035,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 1056,
+          "t": 1052,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 1073,
+          "t": 1069,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 1089,
+          "t": 1085,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 1106,
+          "t": 1102,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 1123,
+          "t": 1119,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 1139,
+          "t": 1135,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 1156,
+          "t": 1152,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 1173,
+          "t": 1169,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 1189,
+          "t": 1185,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 1206,
+          "t": 1202,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 1223,
+          "t": 1219,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 1239,
+          "t": 1235,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 1256,
+          "t": 1252,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 1273,
+          "t": 1269,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 1289,
+          "t": 1285,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 1306,
+          "t": 1302,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 1323,
+          "t": 1319,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 1339,
+          "t": 1335,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 1356,
+          "t": 1352,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 1373,
+          "t": 1369,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 1389,
+          "t": 1385,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 1406,
+          "t": 1402,
           "offset": 0,
           "grounded": true
         }
@@ -615,34 +615,34 @@
     },
     "renderer": {
       "initial": {
-        "drawCalls": 40,
-        "trianglesDrawn": 100607,
-        "geometries": 24,
+        "drawCalls": 42,
+        "trianglesDrawn": 169847,
+        "geometries": 25,
         "textures": 7,
-        "programs": 10
+        "programs": 11
       },
       "after_4_5s": {
-        "drawCalls": 30,
-        "trianglesDrawn": 86397,
-        "geometries": 24,
+        "drawCalls": 32,
+        "trianglesDrawn": 148093,
+        "geometries": 25,
         "textures": 7,
-        "programs": 10
+        "programs": 11
       },
       "fps": null,
       "snapshot": {
         "renderer": {
-          "drawCalls": 30,
-          "trianglesDrawn": 86397,
-          "geometries": 24,
+          "drawCalls": 32,
+          "trianglesDrawn": 148093,
+          "geometries": 25,
           "textures": 7,
-          "programs": 10
+          "programs": 11
         },
         "fps": null,
         "canStand": true,
         "position": [
           0,
           1.25,
-          -2.1203
+          -2.0753
         ],
         "headroom": null,
         "yaw": -35.1,
@@ -660,14 +660,14 @@
   },
   "frame_intervals": {
     "walk": {
-      "count": 55,
+      "count": 54,
       "mean_ms": 16.67,
       "median_ms": 16.7,
       "p95_ms": 16.7,
       "max_ms": 16.8
     },
     "view": {
-      "count": 58,
+      "count": 59,
       "mean_ms": 16.67,
       "median_ms": 16.7,
       "p95_ms": 16.7,
@@ -679,18 +679,25 @@
       "median_ms": 16.7,
       "p95_ms": 16.7,
       "max_ms": 16.8
+    },
+    "idle": {
+      "count": 1,
+      "mean_ms": 16.6,
+      "median_ms": 16.6,
+      "p95_ms": 16.6,
+      "max_ms": 16.6
     }
   },
   "transfer": {
     "navigation": {
-      "transferSize": 15800,
-      "encodedBodySize": 15500,
-      "decodedBodySize": 15500,
+      "transferSize": 16719,
+      "encodedBodySize": 16419,
+      "decodedBodySize": 16419,
       "type": "navigate"
     },
     "resource_count": 17,
-    "total_transfer_bytes": 2868428,
-    "total_encoded_body_bytes": 2863028,
+    "total_transfer_bytes": 2939130,
+    "total_encoded_body_bytes": 2933730,
     "resources": [
       {
         "name": "http://127.0.0.1:46821/fonts/baskervville-latin-400.woff2",
@@ -699,19 +706,19 @@
         "transferSize": 19052
       },
       {
-        "name": "http://127.0.0.1:46821/assets/index-CF-MxAAx.css",
+        "name": "http://127.0.0.1:46821/assets/index-DVivhmLd.css",
         "initiatorType": "link",
-        "encodedBodySize": 29843,
-        "transferSize": 30143
+        "encodedBodySize": 30617,
+        "transferSize": 30917
       },
       {
-        "name": "http://127.0.0.1:46821/assets/index-MQrTY5rA.js",
+        "name": "http://127.0.0.1:46821/assets/index-mZv3SBkL.js",
         "initiatorType": "script",
-        "encodedBodySize": 73427,
-        "transferSize": 73727
+        "encodedBodySize": 134342,
+        "transferSize": 134642
       },
       {
-        "name": "http://127.0.0.1:46821/assets/viewer-DD86CCPh.js",
+        "name": "http://127.0.0.1:46821/assets/viewer-BuWa1JDx.js",
         "initiatorType": "script",
         "encodedBodySize": 20723,
         "transferSize": 21023
@@ -723,10 +730,10 @@
         "transferSize": 365485
       },
       {
-        "name": "http://127.0.0.1:46821/assets/three.core-DYovrwfO.js",
-        "initiatorType": "script",
-        "encodedBodySize": 383111,
-        "transferSize": 383411
+        "name": "http://127.0.0.1:46821/art/bedroom/thumb.webp",
+        "initiatorType": "img",
+        "encodedBodySize": 97190,
+        "transferSize": 97490
       },
       {
         "name": "http://127.0.0.1:46821/art/paris/thumb.webp",
@@ -735,16 +742,16 @@
         "transferSize": 58860
       },
       {
-        "name": "http://127.0.0.1:46821/art/bedroom/thumb.webp",
-        "initiatorType": "img",
-        "encodedBodySize": 97190,
-        "transferSize": 97490
-      },
-      {
         "name": "http://127.0.0.1:46821/art/vermeer/thumb.webp",
         "initiatorType": "img",
         "encodedBodySize": 60706,
         "transferSize": 61006
+      },
+      {
+        "name": "http://127.0.0.1:46821/assets/three.core-DYovrwfO.js",
+        "initiatorType": "script",
+        "encodedBodySize": 383111,
+        "transferSize": 383411
       },
       {
         "name": "http://127.0.0.1:46821/art/bedroom/original.jpg",
@@ -759,10 +766,10 @@
         "transferSize": 813
       },
       {
-        "name": "http://127.0.0.1:46821/assets/bedroom-CoQKJtPD.js",
+        "name": "http://127.0.0.1:46821/assets/bedroom-OHvKBRpk.js",
         "initiatorType": "script",
-        "encodedBodySize": 62852,
-        "transferSize": 63152
+        "encodedBodySize": 70946,
+        "transferSize": 71246
       },
       {
         "name": "http://127.0.0.1:46821/favicon.svg",
