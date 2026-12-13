@@ -58,12 +58,14 @@
   .enter:hover, .enter:focus-visible { background: var(--ink); }
 
   .views {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
     gap: 6px;
     margin: 14px 0 12px;
   }
   .views button {
+    min-width: 0;
+    white-space: nowrap;
     font-family: var(--sans);
     font-size: 13px;
     line-height: 1.2;
@@ -71,7 +73,7 @@
     background: transparent;
     border: 1px solid var(--line);
     border-radius: 999px;
-    padding: 7px 12px;
+    padding: 7px 6px;
     cursor: pointer;
   }
   .views button[aria-pressed="true"] {
@@ -176,15 +178,27 @@
   }
   .links a { color: var(--accent); }
 
+  @media (max-width: 810px), (max-height: 799px) {
+    .views {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 811px) and (max-height: 799px) {
+    main {
+      width: min(100%, 1156px, max(352px, calc((100svh - 284px) * 1124 / 880 + 32px)));
+    }
+  }
+
   @media (max-width: 560px) {
     main { width: 100%; padding: 12px 10px 20px; }
     .views {
-      display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 6px;
     }
     .views button {
       min-width: 0;
+      overflow-wrap: anywhere;
       font-size: 12px;
       padding: 7px 4px;
       text-align: center;
@@ -204,17 +218,20 @@
   </header>
 
   <div class="views">
-    <button type="button" data-view="jug" aria-pressed="true">Washstand</button>
-    <button type="button" data-view="seat" aria-pressed="false">Woven chair</button>
-    <button type="button" data-view="pillow-air" aria-pressed="false">Pillows mid-jump</button>
-    <button type="button" data-view="cover-air" aria-pressed="false">Blanket mid-jump</button>
-    <button type="button" data-view="door-air" aria-pressed="false">Turn back</button>
+    <button type="button" data-view="rail" aria-pressed="true">Bedspread</button>
+    <button type="button" data-view="rail-air" aria-pressed="false">Mid-jump</button>
+    <button type="button" data-view="foot" aria-pressed="false">Footboard</button>
+    <button type="button" data-view="jug" aria-pressed="false">Washstand</button>
+    <button type="button" data-view="seat" aria-pressed="false">Chair</button>
+    <button type="button" data-view="pillow-air" aria-pressed="false">Pillows</button>
+    <button type="button" data-view="cover-air" aria-pressed="false">Bedpost</button>
+    <button type="button" data-view="door-air" aria-pressed="false">Entrance</button>
     <button type="button" data-view="front" aria-pressed="false">Room</button>
   </div>
 
   <div class="stage" id="stage">
-    <img class="layer" id="before" src="jug-before.jpg" alt="Before">
-    <img class="layer after" id="after" src="jug-after.jpg" alt="After">
+    <img class="layer" id="before" src="rail-before.jpg" alt="Bedspread, First pass">
+    <img class="layer after" id="after" src="rail-after.jpg" alt="Bedspread, Now">
     <input class="wipe" id="wipe" type="range" min="0" max="100" step="1" value="38" aria-label="Wipe between before and after">
     <div class="knob"></div>
     <div class="grip" aria-hidden="true">
@@ -222,8 +239,8 @@
         <path d="M15 12.5 9.5 18l5.5 5.5M21 12.5 26.5 18 21 23.5" fill="none" stroke="#1d1c19" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
     </div>
-    <span class="tag before" id="tag-before">Before</span>
-    <span class="tag after" id="tag-after">After</span>
+    <span class="tag before" id="tag-before">First pass</span>
+    <span class="tag after" id="tag-after">Now</span>
   </div>
 
   <nav class="links">
@@ -243,6 +260,11 @@
   var tagAfter = document.getElementById('tag-after');
   var buttons = document.querySelectorAll('[data-view]');
   var token = 0;
+  var FIRST_PASS = { rail: true, 'rail-air': true, foot: true };
+
+  function versionLabel(name) {
+    return FIRST_PASS[name] ? 'First pass' : 'Early build';
+  }
 
   function setPos(v) {
     var n = Math.max(0, Math.min(100, Number(v)));
@@ -259,12 +281,18 @@
 
   function show(name, btn) {
     var mine = ++token;
+    var label = btn.textContent.trim();
+    var left = versionLabel(name);
     for (var i = 0; i < buttons.length; i++) {
       buttons[i].setAttribute('aria-pressed', buttons[i] === btn ? 'true' : 'false');
     }
     stage.classList.add('loading');
     before.src = name + '-before.jpg';
     after.src = name + '-after.jpg';
+    before.alt = label + ', ' + left;
+    after.alt = label + ', Now';
+    tagBefore.textContent = left;
+    tagAfter.textContent = 'Now';
     setPos(38);
     Promise.all([before.decode(), after.decode()]).then(function () {
       finish(mine);
@@ -280,12 +308,33 @@
 
   for (var j = 0; j < buttons.length; j++) {
     buttons[j].addEventListener('click', function (e) {
-      show(e.currentTarget.getAttribute('data-view'), e.currentTarget);
+      var btn = e.currentTarget;
+      var name = btn.getAttribute('data-view');
+      // Keep the shareable hash in step without adding history entries or jumping the page.
+      if (window.history && history.replaceState) {
+        history.replaceState(null, '', '#' + name);
+      }
+      show(name, btn);
     });
   }
 
+  // Deep link: #foot, #rail-air, etc. Unknown or missing hashes fall back to the default view.
+  function viewFromHash() {
+    var hash = window.location.hash.replace(/^#/, '');
+    for (var k = 0; k < buttons.length; k++) {
+      if (buttons[k].getAttribute('data-view') === hash) return buttons[k];
+    }
+    return buttons[0];
+  }
+
+  window.addEventListener('hashchange', function () {
+    var btn = viewFromHash();
+    show(btn.getAttribute('data-view'), btn);
+  });
+
+  var start = viewFromHash();
   setPos(38);
-  show('jug', buttons[0]);
+  show(start.getAttribute('data-view'), start);
 })();
 </script>
 </body>
