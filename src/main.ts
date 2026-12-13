@@ -1,5 +1,5 @@
 import './styles.css';
-import { artistIndex, artPath, external, matches, parseWorldId, worldEntry, worlds, type CatalogEntry, type ExternalEntry, type WorldEntry, type WorldId } from './catalog';
+import { artistIndex, artPath, external, isStudy, matches, parseWorldId, worldEntry, worlds, type CatalogEntry, type ExternalEntry, type WorldEntry, type WorldId } from './catalog';
 import { STUDIO_ID_PATTERN, studioStore, type StudioWorldRecord } from './studio/storage';
 import type { StudioUi } from './studio/ui';
 import type { Viewer, ViewerStatus } from './viewer';
@@ -228,6 +228,36 @@ const searchEmpty = $('search-empty');
  */
 const listedWorlds: readonly WorldEntry[] = worlds.filter((w) => hasScene(w.id));
 const listed: readonly CatalogEntry[] = [...listedWorlds, ...external];
+
+/** Collection filter: every work, the hand-built worlds, or the NGA depth studies. */
+type Collection = 'all' | 'built' | 'studies';
+const COLLECTION_LABEL: Record<Collection, string> = { all: '', built: 'Hand-built', studies: 'Depth studies' };
+const studyCount = listedWorlds.filter((w) => isStudy(w.id)).length;
+const collectionCounts: Record<Collection, number> = {
+  all: listedWorlds.length,
+  built: listedWorlds.length - studyCount,
+  studies: studyCount,
+};
+const collectionChips = [...document.querySelectorAll<HTMLButtonElement>('#collection [data-collection]')];
+const studyNote = $('study-note');
+let collection: Collection = 'all';
+
+function isCollection(value: string | null | undefined): value is Collection {
+  return value === 'all' || value === 'built' || value === 'studies';
+}
+
+/** ?collection=studies or ?collection=built prefilters; anything else means all. */
+function readCollection(): Collection {
+  const value = new URLSearchParams(location.search).get('collection');
+  return isCollection(value) && value !== 'all' ? value : 'all';
+}
+
+function inCollection(entry: CatalogEntry): boolean {
+  if (collection === 'all') return true;
+  if (entry.kind === 'external') return false;
+  return (collection === 'studies') === isStudy(entry.id);
+}
+
 /** Gallery nodes by catalogue entry (world ids and external ids may coincide). */
 const cards = new Map<CatalogEntry, HTMLLIElement>();
 const worldCards = new Map<WorldId, HTMLLIElement>();
@@ -294,6 +324,7 @@ function renderCard(entry: WorldEntry, index: number): HTMLLIElement {
   title.id = `work-title-${entry.id}`;
   const by = el('span', 'work-by', `${entry.artist}, ${entry.date}`);
   by.id = `work-by-${entry.id}`;
+  if (isStudy(entry.id)) by.append(' · ', el('span', 'work-study', 'Depth study'));
   const desc = el('span', 'work-desc', entry.description);
   desc.id = `work-desc-${entry.id}`;
   caption.append(title, by, desc);
@@ -361,7 +392,7 @@ function applyFilters(): void {
   let shown = 0;
   let shownElsewhere = 0;
   for (const entry of listed) {
-    const ok = (artist === '' || entry.artist === artist) && matches(entry, query);
+    const ok = (artist === '' || entry.artist === artist) && inCollection(entry) && matches(entry, query);
     const node = cards.get(entry);
     if (node) node.hidden = !ok;
     if (ok) {
@@ -369,13 +400,14 @@ function applyFilters(): void {
       if (entry.kind === 'external') shownElsewhere += 1;
     }
   }
-  const filtered = query !== '' || artist !== '';
+  const filtered = query !== '' || artist !== '' || collection !== 'all';
   works.hidden = shown - shownElsewhere === 0;
   $('elsewhere').hidden = shownElsewhere === 0;
   searchEmpty.hidden = shown > 0;
-  const parts = [query !== '' ? `“${query}”` : '', artist !== '' ? `by ${artist}` : ''].filter(Boolean);
+  const parts = [query !== '' ? `“${query}”` : '', artist !== '' ? `by ${artist}` : '', COLLECTION_LABEL[collection]].filter(Boolean);
   $('search-empty-text').textContent = `Nothing in the collection matches ${parts.join(' ')}.`;
-  searchCount.textContent = !filtered ? '' : shown === 0 ? 'No matches' : `${shown} of ${listed.length}`;
+  const scope = collection === 'all' ? listed.length : collectionCounts[collection];
+  searchCount.textContent = !filtered ? '' : shown === 0 ? 'No matches' : `${shown} of ${scope}`;
   // Not in the collection: offer to look further, never to conjure a match.
   const wanted = query.replace(/\s+/g, ' ').slice(0, MAX_QUERY);
   searchCreate.hidden = wanted === '';
@@ -383,10 +415,44 @@ function applyFilters(): void {
   searchCreate.href = urlFor({ kind: 'create', query: wanted });
 }
 
+/**
+ * Sets the collection filter, its buttons and the study note, and keeps the
+ * address in step with replaceState: other parameters and the history state
+ * (including the gallery scroll position) are left as they are.
+ */
+function setCollection(next: Collection, updateUrl: boolean): void {
+  collection = next;
+  for (const chip of collectionChips) {
+    const on = chip.dataset.collection === next;
+    chip.setAttribute('aria-pressed', String(on));
+  }
+  studyNote.hidden = next !== 'studies';
+  if (updateUrl) {
+    const url = new URL(location.href);
+    if (next === 'all') url.searchParams.delete('collection');
+    else url.searchParams.set('collection', next);
+    history.replaceState(history.state, '', url.pathname + url.search + url.hash);
+  }
+  applyFilters();
+}
+
 function clearFilters(): void {
   search.value = '';
   artistSelect.value = '';
-  applyFilters();
+  setCollection('all', true);
+}
+
+for (const chip of collectionChips) {
+  chip.addEventListener('click', () => {
+    const value = chip.dataset.collection;
+    if (isCollection(value)) setCollection(value, true);
+  });
+}
+$('study-note-count').textContent = String(studyCount);
+$<HTMLAnchorElement>('study-walks').href = import.meta.env.BASE_URL + 'review/studies/';
+for (const kind of ['all', 'built', 'studies'] as const) {
+  const count = document.querySelector(`#collection [data-collection="${kind}"] .finder-chip-count`);
+  if (count) count.textContent = String(collectionCounts[kind]);
 }
 
 $('finder').addEventListener('submit', (e) => e.preventDefault());
@@ -408,6 +474,8 @@ function showGallery(): void {
   leaveCreate();
   gallery.hidden = false;
   document.title = 'Painting Worlds';
+  // Back or Forward may arrive with a different ?collection; the URL decides.
+  setCollection(readCollection(), false);
   // Restore the reading position, then return focus to what was just left.
   const y = historyState().scrollY ?? 0;
   const link = lastLeft?.kind === 'world'
@@ -1087,7 +1155,7 @@ compareDialog.addEventListener('close', () => compareWorld.replaceChildren());
   } else {
     history.replaceState({ ...historyState(), ...stateFor(route) }, '');
   }
-  applyFilters();
+  setCollection(readCollection(), false);
   render(route, missingStudio ? { notice: 'missing' } : {});
 }
 

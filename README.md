@@ -1,15 +1,18 @@
 # Painting Worlds
 
-Walk into 45 museum works in your browser: 44 paintings (one a folding screen, one a painted manuscript folio) and one Japanese woodblock print. Choose a work, start at the artist’s viewpoint and turn to see what lies beyond the frame. **Compare** lines up the museum image with a fresh render at the same aspect ratio.
+Walk into 145 playable works in your browser. Forty-five are built individually, 44 paintings and one Japanese woodblock print. The other 100 are National Gallery of Art depth studies, described [below](#the-100-depth-studies). Choose a work, start at the artist’s viewpoint and turn to see what lies beyond the frame. **Compare** lines up the museum image with a fresh render at the same aspect ratio.
 
 You can also **Create a world** from a painting you name or a picture of your own. Those worlds are built on your device from the image alone ([below](#create-a-world)).
 
-- Play the gallery: <https://simoicy99.github.io/worldpaintings/>
-- Create a world: <https://simoicy99.github.io/worldpaintings/?create=1>
-- Review index with comparisons, walk films and phone checks: <https://simoicy99.github.io/worldpaintings/review/>
-- [Compare nine views of The Bedroom before and after the local hybrid trial](https://simoicy99.github.io/worldpaintings/review/bedroom/hybrid/)
-- Walking around the figures, old and revised views of three worlds: <https://simoicy99.github.io/worldpaintings/review/figure-reconstruction/>
-- Walking up close, saved viewpoints and walk films: <https://simoicy99.github.io/worldpaintings/review/walkaround/>
+- [Play the gallery](https://simoicy99.github.io/worldpaintings/)
+- [Create a world](https://simoicy99.github.io/worldpaintings/?create=1)
+- [Review index with comparisons, walk films and phone checks](https://simoicy99.github.io/worldpaintings/review/)
+- [Play the 100 depth studies](https://simoicy99.github.io/worldpaintings/?collection=studies)
+- [Study review index](https://simoicy99.github.io/worldpaintings/review/studies/)
+- [One study as an example](https://simoicy99.github.io/worldpaintings/?world=nga-52178)
+- [Compare 15 views of The Bedroom, including six new chair and pegs views](https://simoicy99.github.io/worldpaintings/review/bedroom/hybrid/) (also [pegs](https://simoicy99.github.io/worldpaintings/review/bedroom/hybrid/#pegs) and [chair walk](https://simoicy99.github.io/worldpaintings/review/bedroom/hybrid/chair.mp4))
+- [Old and revised views of three worlds, walking around the figures](https://simoicy99.github.io/worldpaintings/review/figure-reconstruction/)
+- [Saved viewpoints and walk films, walking up close](https://simoicy99.github.io/worldpaintings/review/walkaround/)
 
 ## The 45 worlds
 
@@ -69,6 +72,46 @@ The Kōrin work is one of a pair of six-panel folding screens (Met 53.7.1, .2); 
 
 The Paris scene also uses Caillebotte’s [preparatory drawing](https://www.artic.edu/artworks/210484). Rockeymen’s independently hosted [*The Starry Night*](https://painting3d.rockeymen.xyz/starry-night/?lang=en) is the collection’s external visual and navigation benchmark. The live site informed the gallery presentation, parallax, movement, controls and reset. Each original scene is compared to its own museum painting, not to *The Starry Night*. The gallery links to the benchmark under **Elsewhere**. It is counted separately from the 45 worlds. [Benchmark observations](docs/benchmark.md).
 
+## The 100 depth studies
+
+The 100 depth studies are distinct [National Gallery of Art open access](https://www.nga.gov/artworks/free-images-and-open-access) images. Each is built from a single picture, so its sides and back are inferred and rear details may stretch. They make no accuracy claim and have not been accepted by the upstream checker.
+
+Five treatments are applied to each of 20 existing scenes, giving 100 studies. They are separate from the Bedroom work above. The collection has 145 playable entries, made up of 45 individually built worlds and these 100 studies.
+
+- [Full list and details](docs/100-details.md)
+- [Data](src/collection.json)
+- [Builders](tools/collection_100.py) and [depth baker](tools/bake_collection_depth.py)
+- [Walks](tools/capture/collection_walk.py), run with `--set original` or `--set series`
+- [Publishing](tools/publish_studies.py)
+- [Evidence](evidence/collection-145/), with `original.json`, `studies.json` and `depth.json`
+- [Review index for the studies](https://simoicy99.github.io/worldpaintings/review/studies/)
+
+**Low-cost reproducibility.** These commands need no paid service, and external paid world generation cost $0. Run them from the repository root with Python 3. `NGA_RAW` is a folder of the raw `objects.csv.gz` and `published_images.csv.gz` files, pinned as [`tools/build_nga_index.py`](tools/build_nga_index.py) describes.
+
+The capture step needs python3 with the Playwright package, a Chrome that Playwright can launch through its `chrome` channel, and Pillow.
+
+```sh
+NGA_RAW="$HOME/Downloads/nga-csv"
+OUT=/tmp/collection-build
+BASE="http://localhost:5173/"
+QA="/tmp/collection-qa"
+
+npm run dev
+python3 tools/collection_100.py --raw "$NGA_RAW" --out "$OUT"
+python3 tools/bake_collection_depth.py "$BASE" "$OUT"
+cp -R "$OUT"/art/nga-* public/art/
+cp "$OUT"/collection.json src/collection.json
+python3 tools/capture/collection_walk.py "$BASE" "$QA" --set series --jobs 2
+python3 tools/publish_studies.py "$QA"
+npm run build
+```
+
+The bake runs against the dev server, so start `npm run dev` first and keep it running. The bake reads the generated `art/nga-*` folders from `$OUT`, so they are copied into `public/art/` only after the bake. `cp -R` copies each folder with its contents, including the depth files; a plain `cp` skips folders and loses them. The `collection.json` file is copied into `src/` at the same point. The static site is built after the studies are published.
+
+The study depth maps are precomputed locally. They combine connected relief with inferred surrounding geometry, so a study can show stretching when it is viewed obliquely.
+
+The 45-world evidence in [`evidence/collection-45/`](evidence/collection-45/) is a historical reference for the first 45 worlds. It was not regenerated in this round.
+
 ## Create a world
 
 Open [`?create=1`](https://simoicy99.github.io/worldpaintings/?create=1), or start from a title: [`?create=1&q=Woman%20with%20a%20Parasol`](https://simoicy99.github.io/worldpaintings/?create=1&q=Woman%20with%20a%20Parasol) runs that search on arrival. There are two ways in:
@@ -119,7 +162,7 @@ Its [evidence folder](evidence) has:
 
 Only worlds that pass validation are published to the [review index](https://simoicy99.github.io/worldpaintings/review/).
 
-**Acceptance before publication.** [`evidence/collection-45/acceptance.json`](evidence/collection-45/acceptance.json) records, for all 45 worlds: 90 completed routes (two per world, each ending inside its measured target region), 225 measured image anchors (five per world), five to seven fixed-direction captures, a walkable start, working touch movement and look, and a lighting observation at a fixed direction and after walking. Every world passed the pinned upstream checker and the local lighting gate. The controller used ordinary viewer input. The creator is checked separately: the [release review](evidence/collection-45/REVIEW.md) records its own title, upload and browser input checks, including a [reference audit](evidence/collection-45/reference-audit.json), an [uploaded Bedroom](evidence/collection-45/uploaded-bedroom.jpg) and an [iPhone photo-upload record](evidence/collection-45/iphone-photo-upload.json). The [contact sheet of the 20 newest paintings](evidence/collection-45/new-worlds.jpg) is beside it. An optional offline check of the creator's off-axis geometry is described in [`evidence/picture-side-views/REVIEW.md`](evidence/picture-side-views/REVIEW.md) and runs with `node tools/studio_geometry_check.mjs` (Node 23.6 or newer). This record does not describe the public site, and it does not say how closely any one render matches its painting. Each world’s own review names its largest remaining difference.
+**Acceptance before publication (historical, 45 worlds).** [`evidence/collection-45/acceptance.json`](evidence/collection-45/acceptance.json) records, for the 45 individually built worlds: 90 completed routes (two per world, each ending inside its measured target region), 225 measured image anchors (five per world), five to seven fixed-direction captures, a walkable start, working touch movement and look, and a lighting observation at a fixed direction and after walking. Every world passed the pinned upstream checker and the local lighting gate. The controller used ordinary viewer input. The creator is checked separately: the [release review](evidence/collection-45/REVIEW.md) records its own title, upload and browser input checks, including a [reference audit](evidence/collection-45/reference-audit.json), an [uploaded Bedroom](evidence/collection-45/uploaded-bedroom.jpg) and an [iPhone photo-upload record](evidence/collection-45/iphone-photo-upload.json). The [contact sheet of the 20 newest paintings](evidence/collection-45/new-worlds.jpg) is beside it. An optional offline check of the creator's off-axis geometry is described in [`evidence/picture-side-views/REVIEW.md`](evidence/picture-side-views/REVIEW.md) and runs with `node tools/studio_geometry_check.mjs` (Node 23.6 or newer). This record does not describe the public site, and it does not say how closely any one render matches its painting. It was not regenerated in this round and does not cover the 100 studies. Each world’s own review names its largest remaining difference.
 
 For the first 25 worlds, see the [25-world evidence summary](evidence/collection-25/REVIEW.md) and the [contact sheet of the 20 paintings it added](evidence/collection-25/new-worlds.jpg). That review stands as written for those 25. It does not cover the creator.
 
@@ -139,7 +182,7 @@ The production build in `dist/` uses relative asset URLs and can live in a subdi
 
 ## Reproduce the checks
 
-The world list is read from the catalogue (the five core worlds plus every row of `src/catalog-additions.json`), so a new work is included without editing this page. The guard fails if the count is wrong. The block below is the 45-world run. Its outcome for the pre-publication evidence is in the acceptance record above. This page does not record a result for the public site.
+The block below is the historical 45-world run. It was not regenerated in this round, and its outcome for the pre-publication evidence is in the acceptance record above. The 100 studies use their own tools (see [the studies section](#the-100-depth-studies)). This page does not record a result for the public site.
 
 ```sh
 python3 -m pip install -r tools/requirements.txt

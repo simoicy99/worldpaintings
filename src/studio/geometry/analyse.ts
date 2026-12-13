@@ -244,6 +244,10 @@ export interface AnalyseOptions {
   subject?: Uint8Array | null;
   /** ignore any ground line (the caller judged it unreliable): the floor is inferred */
   noGround?: boolean;
+  /** a registered outdoor study (forest, coast, city): always open, never read as an enclosed room */
+  outdoorStudy?: boolean;
+  /** curated image row (0 top, 1 bottom) of the horizon for an outdoor study; pins the pitch and skips the ground fit */
+  horizon?: number | undefined;
 }
 
 /** Where the subject stands, for a picture without readable ground: far enough to walk round. */
@@ -366,7 +370,7 @@ export function analyse(rgba: Uint8ClampedArray, w: number, h: number, depth: Fl
     (verticals > 0.32 ? 1.1 : verticals > 0.2 ? 0.55 : 0) -
     // side walls standing nearer than the middle of the top band, with straight uprights: a room
     (sideLift > 0.14 && verticals >= 0.24 ? 0.6 : 0);
-  const kind: 'open' | 'enclosed' = openScore >= 0.6 ? 'open' : 'enclosed';
+  const kind: 'open' | 'enclosed' = options.outdoorStudy || openScore >= 0.6 ? 'open' : 'enclosed';
   const wild = kind === 'open' && !(warmWall && dTop > 0.02) && !(dark && !blueish && dTop > 0.04);
   notes.push(
     `${kind} (${openScore.toFixed(2)}): top band depth ${dTop.toFixed(2)}, far ${Math.round((100 * topFar) / topCount)}%, ` +
@@ -442,7 +446,10 @@ export function analyse(rgba: Uint8ClampedArray, w: number, h: number, depth: Fl
     }
   };
 
-  if (line && !options.noGround) {
+  // A curated outdoor horizon pins the pitch. Outdoors, a fitted ground line far above or below the middle band is a
+  // false floor (it washes the sky and sinks the buildings), so it is not used: the floor is inferred instead.
+  const pinned = options.outdoorStudy && options.horizon !== undefined ? clamp(options.horizon, 0.05, 0.95) : undefined;
+  if (line && !options.noGround && pinned === undefined && !(options.outdoorStudy && (line.zeroRow < 0.3 || line.zeroRow > 0.8))) {
     // Where the fitted ground reaches depth "zero": the horizon outdoors; indoors the foot of the far wall, some metres off.
     const farWall = kind === 'open' ? Infinity : 7.5;
     setPitch(line.zeroRow - view.eye / (2 * T * farWall));
@@ -646,7 +653,8 @@ export function analyse(rgba: Uint8ClampedArray, w: number, h: number, depth: Fl
         ends.push(y / h);
       }
       ends.sort((a, b) => a - b);
-      row = clamp((ends[Math.floor(ends.length * 0.75)] as number) + 0.04, 0.3, 0.72);
+      // An outdoor study's horizon lies in the middle band of the picture; the fallback never leaves it.
+      row = clamp((ends[Math.floor(ends.length * 0.75)] as number) + 0.04, options.outdoorStudy ? 0.34 : 0.3, options.outdoorStudy ? 0.71 : 0.72);
     }
     let zNear = kind === 'open' ? 3.4 : 2.7;
     let zFar = kind === 'open' ? 60 : 6.2;
@@ -669,6 +677,7 @@ export function analyse(rgba: Uint8ClampedArray, w: number, h: number, depth: Fl
       zFar = Math.max(zFar, SUBJECT_DEPTH + 3.5);
       zNear = 1 / (1 / zFar + (1 / SUBJECT_DEPTH - 1 / zFar) / dSubject);
     } else setPitch(row);
+    if (pinned !== undefined) setPitch(pinned); // the curated horizon replaces the subject and default pitch
     findSky();
     const use = new Uint8Array(n);
     for (let i = 0; i < n; i += 1) use[i] = (kind === 'open' && ((d[i] as number) < FARD || sky[i])) || subj[i] ? 0 : 1;

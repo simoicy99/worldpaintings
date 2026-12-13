@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
 """Mobile QA for the bedroom world (touch emulation).
 
-Usage: python3 tools/capture/bedroom_touch.py BASE_URL OUT_DIR chrome|webkit
+Usage: python3 tools/capture/bedroom_touch.py BASE_URL OUT_DIR chrome|webkit [WORLD_ID]
 
+WORLD_ID is optional and defaults to bedroom. It may contain only a-z, 0-9 and hyphens.
 Chrome runs use the Playwright Chrome channel; webkit uses Playwright WebKit.
 The iPhone 13 profile is emulated on the host; frame intervals are host measurements.
 """
 import json
 import math
 import os
+import re
 import statistics
 import sys
 import time
@@ -269,12 +271,16 @@ def run(page, cdp, which, url, out_dir, report):
 
 
 def main():
-    if len(sys.argv) != 4 or sys.argv[3].lower() not in ('chrome', 'webkit'):
+    if len(sys.argv) not in (4, 5) or sys.argv[3].lower() not in ('chrome', 'webkit'):
+        sys.stderr.write(__doc__)
+        return 2
+    world = sys.argv[4] if len(sys.argv) == 5 else 'bedroom'
+    if not re.fullmatch(r'[a-z0-9-]+', world):
         sys.stderr.write(__doc__)
         return 2
     base, out_dir, which = sys.argv[1], sys.argv[2], sys.argv[3].lower()
     os.makedirs(out_dir, exist_ok=True)
-    url = base.rstrip('/') + '/?world=bedroom&review=1&joystick=1'
+    url = base.rstrip('/') + '/?world=' + world + '&review=1&joystick=1'
 
     errors = {'console': [], 'shader': [], 'exceptions': []}
     report = {

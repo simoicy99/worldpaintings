@@ -36,7 +36,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 from playwright.sync_api import Error as PlaywrightError, sync_playwright
 
-TITLE, ARTIST = 'Woman with a Parasol', r'monet'  # public domain, not in the curated catalogue
+TITLE, ARTIST = 'Jerusalem Artichoke Flowers', r'monet'  # public domain, not in the curated catalogue
 PULSES, PULSE_MS, JUMP_WINDOW = 8, 30, 1.4
 BUILD_MS = 300_000  # a first build can take minutes (depth model download)
 ID_RE = re.compile(r's-[0-9a-z]{6,}')

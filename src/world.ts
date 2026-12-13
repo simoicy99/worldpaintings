@@ -1,6 +1,7 @@
 import type * as THREE from 'three';
 // Runtime imports in this module must stay free of three.js: the gallery
 // imports hasScene() from here before any world is opened.
+import { isStudy } from './catalog';
 
 /**
  * Contract between the shared viewer and a painting scene.
@@ -66,12 +67,16 @@ for (const [path, load] of Object.entries(discovered)) {
 const EXPORT_NAMES: Record<string, string> = { paris: 'createParisWorld' };
 
 export function hasScene(id: string): boolean {
-  return Object.hasOwn(loaders, id);
+  return Object.hasOwn(loaders, id) || isStudy(id);
 }
 
 export async function loadWorldFactory(id: string): Promise<WorldFactory> {
   const load = loaders[id];
-  if (!load) throw new MissingSceneError(id);
+  if (!load) {
+    // NGA studies have no scene folder: their depth is precomputed and loaded by one shared module.
+    if (isStudy(id)) return (await import('./studio/collection')).studyFactory(id);
+    throw new MissingSceneError(id);
+  }
   const module = await load();
   const name = EXPORT_NAMES[id] ?? 'createWorld';
   const factory = module[name] ?? module.createWorld;

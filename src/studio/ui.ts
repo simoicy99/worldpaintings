@@ -8,7 +8,7 @@
  * it asks main.ts to open `?studio=<id>`, where the shared Viewer builds the
  * world through ./image-world.
  */
-import { artPath, matches, type WorldEntry, type WorldId } from '../catalog';
+import { artPath, isStudy, matches, type WorldEntry, type WorldId } from '../catalog';
 import { curatedMatch, fetchPicture, IntakeError, isAbort, makeRecord, MAX_FILE_BYTES, preparePicture, safeImageUrl, safeRecordUrl } from './library';
 import type { StudioResult } from './search';
 import { studioStore, type StudioStore, type StudioWorldRecord } from './storage';
@@ -359,7 +359,7 @@ export function createStudioUi(options: StudioUiOptions): StudioUi {
         body.append(
           el('span', 'pick-title', entry.title),
           el('span', 'pick-by', `${entry.artist}, ${entry.date}`),
-          el('span', 'pick-go', 'Walk the authored world'),
+          el('span', 'pick-go', isStudy(entry.id) ? 'Walk the depth study' : 'Walk the authored world'),
         );
         link.append(frame, body);
         item.append(link);
@@ -415,13 +415,15 @@ export function createStudioUi(options: StudioUiOptions): StudioUi {
       if (match.exact) {
         item.classList.add('is-curated');
         note.append('This is the museum object behind ', cite, ', which already has a world made by hand for it in the collection.');
-        const walk = worldLink(match.entry, 'solid-button', 'Walk the authored world');
-        walk.setAttribute('aria-label', `Walk the authored world: ${match.entry.title}`);
+        const walkLabel = isStudy(match.entry.id) ? 'Walk the depth study' : 'Walk the authored world';
+        const walk = worldLink(match.entry, 'solid-button', walkLabel);
+        walk.setAttribute('aria-label', `${walkLabel}: ${match.entry.title}`);
         actions.append(walk, build);
       } else {
         note.append('The collection has a world made by hand for ', cite, ` (${match.entry.artist}, ${match.entry.date}); this may be another version.`);
-        const see = worldLink(match.entry, 'ink-button', 'See the authored world');
-        see.setAttribute('aria-label', `See the authored world: ${match.entry.title}`);
+        const seeLabel = isStudy(match.entry.id) ? 'See the depth study' : 'See the authored world';
+        const see = worldLink(match.entry, 'ink-button', seeLabel);
+        see.setAttribute('aria-label', `${seeLabel}: ${match.entry.title}`);
         actions.append(build, see);
       }
       body.append(note);

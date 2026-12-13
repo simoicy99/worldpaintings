@@ -246,6 +246,14 @@ export function buildPanorama(
     }
   }
 
+  // Sky colour for the horizon band outside the frame: the picture's own sky where it has a broad enough run, else the
+  // horizon row's median drawn toward the zenith. Only colour is taken from it, never shapes.
+  const hzRow = clamp(Math.round(rowFor(0)), 0, fh - 1);
+  const skyCol: [number, number, number] = [0, 0, 0];
+  for (let ch = 0; ch < 3; ch += 1) {
+    skyCol[ch] = skyRows >= 2 ? (skyTop[ch] as number) : ((band[hzRow * 3 + ch] as number) + (zenith[ch] as number)) / 2;
+  }
+
   const data = new Uint8Array(PW * PH * 4);
   const tmp = [0, 0, 0];
   const tmp2 = [0, 0, 0];
@@ -381,6 +389,20 @@ export function buildPanorama(
         const real = farReal[Math.round(clamp(rowS, 0, fh - 1)) * fw + Math.round(clamp(lastX, 0, fw - 1))] ? 1 : 0;
         const toBand = Math.max(0.35 * clamp(away * 1.6, 0, 1), real ? 0 : 0.45);
         for (let ch = 0; ch < 3; ch += 1) col[ch] = (col[ch] as number) * (1 - toBand) + (med[ch] as number) * toBand;
+        {
+          // Near the horizon, outside the frame, the blocks' replicated vertical fragments (masts, facade edges) are
+          // replaced by a smooth sky gradient: deterministic low-frequency variation plus faint brush grain, seamless
+          // round the circle. Fades out smoothly by about 0.3 rad above or below, so no band forms.
+          const hu = clamp((Math.abs(theta) - 0.03) / 0.29, 0, 1);
+          const sup = (1 - hu * hu * (3 - 2 * hu)) * 0.92;
+          if (sup > 0) {
+            const lo2 = vnoise(px, py, 5, 3, seed + 41) * 10;
+            const gr = vnoise(px, py, 160, 48, seed + 43) * 6;
+            const ch2 = vnoise(px, py, 9, 4, seed + 47) * 4;
+            const sk = [(skyCol[0] as number) + lo2 + gr + ch2, (skyCol[1] as number) + lo2 + gr, (skyCol[2] as number) + lo2 + gr - ch2];
+            for (let ch = 0; ch < 3; ch += 1) col[ch] = (col[ch] as number) * (1 - sup) + (sk[ch] as number) * sup;
+          }
+        }
         if (above > 0) {
           // only the sky's grain is carried up (clipped about its row median), never its shapes
           // (a wall above the picture: likewise only its grain, so no window or fold is seen reflected)

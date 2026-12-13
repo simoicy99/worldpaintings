@@ -32,16 +32,35 @@ import * as THREE from 'three';
 import type { WalkableWorld } from '../world';
 import { analyse, rayOf, MID, NEAR, GROUND, type Analysis, type Mass } from './geometry/analyse';
 import { buildGround, buildMasses, buildScatter, buildShell, planLayout, type Layout } from './geometry/build';
+import { buildStudyTerrain, type StudyTerrain } from './geometry/study-terrain';
+import { buildCountryside } from './geometry/countryside';
 import { fallbackDepth } from './geometry/fallback-depth';
 import { NavGrid } from './geometry/nav';
 import { abortError, breathe, clamp, context, drawScaled, releaseCanvas, resample, throwIfAborted } from './geometry/raster';
 import { findSubjects, salienceOnGrid, emptySubjects, type Subjects } from './geometry/segment';
 import { makeMaterials, type Materials } from './geometry/shaders';
 import { makePaint, type Paint } from './geometry/textures';
+import type { DepthMap } from './depth';
 
 export interface ImageWorldOptions {
   title?: string;
+  /**
+   * The curated study's group (its second keyword). When given, the surroundings
+   * are a countryside chosen from the group and title, in place of the soft scatter.
+   */
+  studyGroup?: string;
   signal?: AbortSignal;
+  /**
+   * Depth (and optional saliency) computed ahead of time for this picture, in
+   * the DepthMap shape. The local estimator is then not loaded, and an unusable
+   * map is an error: nothing is inferred in its place.
+   */
+  precomputed?: DepthMap;
+  /**
+   * Curated horizon (image row, 0 top, 1 bottom) for an outdoor study. Only meaningful with studyGroup;
+   * it pins the pitch and the floor is inferred rather than fitted.
+   */
+  horizon?: number | undefined;
 }
 
 /** What was built, for the interface and for review. */
@@ -82,34 +101,38 @@ async function decoded(image: HTMLImageElement): Promise<void> {
   if (!(image.naturalWidth > 0 && image.naturalHeight > 0)) throw new Error('The picture has no pixels.');
 }
 
-interface SalienceMap {
-  width: number;
-  height: number;
+interface GridDepth {
   values: Float32Array;
+  salience: Float32Array | null;
 }
 
-/** Learned depth (and the optional salience mask), resampled to the analysis grid; null when unavailable or unusable. */
-async function modelDepth(image: HTMLImageElement, w: number, h: number, signal: AbortSignal | undefined): Promise<{ values: Float32Array; salience: Float32Array | null } | null> {
+/** A depth map resampled to the analysis grid and stretched to [0, 1]; null when it holds no usable depth. */
+function onGrid(map: DepthMap | null | undefined, w: number, h: number): GridDepth | null {
+  if (!map || !(map.width > 1 && map.height > 1) || map.values.length < map.width * map.height) return null;
+  // Optional field: absent on older workers, for precomputed maps without it, and whenever the secondary model was unavailable.
+  const salience = salienceOnGrid(map.saliency, w, h, resample);
+  const values = resample(map.values, map.width, map.height, w, h);
+  let lo = Infinity;
+  let hi = -Infinity;
+  for (let i = 0; i < values.length; i += 1) {
+    const v = values[i] as number;
+    if (!Number.isFinite(v)) return null;
+    if (v < lo) lo = v;
+    if (v > hi) hi = v;
+  }
+  if (!(hi - lo > 0.05)) return null;
+  for (let i = 0; i < values.length; i += 1) values[i] = ((values[i] as number) - lo) / (hi - lo);
+  return { values, salience };
+}
+
+/** Learned depth (and the optional salience mask) from the local estimator, on the analysis grid; null when unavailable or unusable. */
+async function modelDepth(image: HTMLImageElement, w: number, h: number, signal: AbortSignal | undefined): Promise<GridDepth | null> {
   try {
     const { estimateDepth } = await import('./depth');
     throwIfAborted(signal);
     const map = await estimateDepth(image, signal);
     throwIfAborted(signal);
-    if (!map || !(map.width > 1 && map.height > 1) || map.values.length < map.width * map.height) return null;
-    // Optional field: absent on older workers and whenever the secondary model was unavailable.
-    const salience = salienceOnGrid((map as { saliency?: SalienceMap }).saliency, w, h, resample);
-    const values = resample(map.values, map.width, map.height, w, h);
-    let lo = Infinity;
-    let hi = -Infinity;
-    for (let i = 0; i < values.length; i += 1) {
-      const v = values[i] as number;
-      if (!Number.isFinite(v)) return null;
-      if (v < lo) lo = v;
-      if (v > hi) hi = v;
-    }
-    if (!(hi - lo > 0.05)) return null;
-    for (let i = 0; i < values.length; i += 1) values[i] = ((values[i] as number) - lo) / (hi - lo);
-    return { values, salience };
+    return onGrid(map, w, h);
   } catch (error) {
     if (signal?.aborted) throw abortError();
     console.warn('[studio] depth estimator unavailable, using the geometric reading', error);
@@ -156,6 +179,7 @@ export async function createImageWorld(scene: THREE.Scene, image: HTMLImageEleme
   let plateCanvas: HTMLCanvasElement | null = null;
   let paint: Paint | null = null;
   let materials: Materials | null = null;
+  let terrain: StudyTerrain | null = null;
   const group = new THREE.Group();
   group.name = `studio:${options.title ?? 'picture'}`;
   let disposed = false;
@@ -168,6 +192,7 @@ export async function createImageWorld(scene: THREE.Scene, image: HTMLImageEleme
     });
     group.clear();
     materials?.dispose();
+    terrain?.dispose();
     paint?.dispose();
     releaseCanvas(plateCanvas);
     plateCanvas = null;
@@ -188,8 +213,15 @@ export async function createImageWorld(scene: THREE.Scene, image: HTMLImageEleme
 
     // ---- depth
     let source: 'model' | 'geometric' = 'model';
-    let depthDetail = 'Depth Anything V2 (local)';
-    const model = await modelDepth(image, w, h, signal);
+    const precomputed = options.precomputed !== undefined;
+    let depthDetail = precomputed ? 'precomputed depth (cached with the picture)' : 'Depth Anything V2 (local)';
+    let model: GridDepth | null;
+    if (options.precomputed) {
+      model = onGrid(options.precomputed, w, h);
+      if (!model) throw new Error('The precomputed depth for this picture holds no usable relief.');
+    } else {
+      model = await modelDepth(image, w, h, signal);
+    }
     throwIfAborted(signal);
     let depth: Float32Array;
     let subjects: Subjects;
@@ -206,7 +238,9 @@ export async function createImageWorld(scene: THREE.Scene, image: HTMLImageEleme
     await breathe(signal);
 
     // ---- scene description
-    let an = analyse(rgba, w, h, depth, { aspect, eye: EYE, subject: subjects.mask });
+    // Registered NGA studies are all outdoor: their kind is open; uploads keep the inferred kind.
+    const study = { outdoorStudy: options.studyGroup !== undefined, horizon: options.horizon };
+    let an = analyse(rgba, w, h, depth, { aspect, eye: EYE, subject: subjects.mask, ...study });
     {
       // A subject cut by the bottom of the frame over a sliver of "ground" (a portrait's parapet, a lap, a
       // table edge) stands too close to walk round: the reading is a half-length view, not a floor. Infer the
@@ -216,20 +250,26 @@ export async function createImageWorld(scene: THREE.Scene, image: HTMLImageEleme
       const subject = an.masses.filter((m) => m.subject);
       const nearest = subject.length ? Math.min(...subject.map((m) => m.depth)) : Infinity;
       if (an.groundFit && subject.some((m) => m.box[3] >= an.h * 0.85) && nearest < 3.8 && groundPixels < an.label.length * 0.3) {
-        const again = analyse(rgba, w, h, depth, { aspect, eye: EYE, subject: subjects.mask, noGround: true });
+        const again = analyse(rgba, w, h, depth, { aspect, eye: EYE, subject: subjects.mask, noGround: true, ...study });
         again.notes.unshift(`measured ground (${Math.round((100 * groundPixels) / an.label.length)}% of the picture) would stand the subject at ${nearest.toFixed(1)} m: floor inferred instead`);
         an = again;
       }
     }
-    if (source === 'model' && an.masses.length === 0) {
+    if (source === 'model' && !precomputed && an.masses.length === 0) {
       // The estimator saw one flat plane (a poster, a graphic): let the picture's own shapes come forward instead.
       const fallback = fallbackDepth(rgba, w, h);
-      const retry = analyse(rgba, w, h, fallback.values, { aspect, eye: EYE, subject: subjects.mask });
+      const retry = analyse(rgba, w, h, fallback.values, { aspect, eye: EYE, subject: subjects.mask, ...study });
       if (retry.masses.length > 0) {
         an = retry;
         source = 'geometric';
         depthDetail = `picture geometry (${fallback.mode}); the estimator found no relief`;
       }
+    }
+    if (options.studyGroup !== undefined) {
+      // Curated study: the horizon sets the pitch (the curated value, else the fitted one clamped); the analysis holds the same horizon.
+      const horizon = options.horizon ?? clamp(an.horizon, 0.36, 0.67);
+      an.horizon = horizon;
+      an.view.pitch = Math.atan((horizon - 0.5) * 2 * an.view.tan);
     }
     const layout = planLayout(an);
     await breathe(signal);
@@ -254,21 +294,28 @@ export async function createImageWorld(scene: THREE.Scene, image: HTMLImageEleme
       hazeFrom: layout.shellRadius * 0.4,
       hazeTo: layout.shellRadius * 0.98,
       light: an.light,
+      studyTerrain: options.studyGroup !== undefined,
     });
 
     // ---- geometry and collision
     const nav = new NavGrid(layout.walkCentre[0], layout.walkCentre[1], layout.walkRadius);
     const occupy = (x: number, z: number, r: number): void => nav.occupy(x, z, r);
-    const massMeshes = buildMasses(an, materials, occupy);
+    // Curated studies: one terrain surface replaces the separate solids, which are not built at all.
+    terrain = options.studyGroup !== undefined ? buildStudyTerrain(an, depth, layout, paint.plate, occupy) : null;
+    const massMeshes = terrain ? new Map<number, THREE.Mesh>() : buildMasses(an, materials, occupy);
     await breathe(signal);
     const ground = buildGround(an, layout, materials.ground);
     const shell = buildShell(an, layout, materials.shell);
     shell.renderOrder = -2;
     ground.renderOrder = -1;
     group.add(shell, ground);
+    if (terrain) group.add(terrain.mesh);
     for (const mesh of massMeshes.values()) group.add(mesh);
     nav.clear(0, 0, 0.9);
-    const scatter = buildScatter(an, layout, materials.motif, paint.palette, paint.seed, (x, z) => nav.canStand(x, z) && Math.hypot(x, z) > 2.5, occupy, small);
+    const free = (x: number, z: number): boolean => nav.canStand(x, z) && Math.hypot(x, z) > 2.5;
+    const scatter = options.studyGroup !== undefined
+      ? buildCountryside(an, layout, materials.motif, paint, options.studyGroup, options.title ?? '', free, occupy, small)
+      : buildScatter(an, layout, materials.motif, paint.palette, paint.seed, free, occupy, small);
     if (scatter.mesh) group.add(scatter.mesh);
     await breathe(signal);
 
@@ -278,14 +325,17 @@ export async function createImageWorld(scene: THREE.Scene, image: HTMLImageEleme
     // ---- landmarks: five depth features, near to far
     const landmarks: Record<string, THREE.Object3D> = {};
     interface Feature {
-      kind: 'mass' | 'ground' | 'far';
+      kind: 'mass' | 'ground' | 'far' | 'terrain';
       metres: number;
       at: THREE.Vector3;
       uv: [number, number];
       parent: THREE.Object3D;
       tier?: 'near' | 'mid';
     }
-    const features: Feature[] = pickFeatures(an, layout).map((m) => ({
+    const tile = terrain;
+    const features: Feature[] = tile
+      ? tile.landmarks.map((l): Feature => ({ kind: 'terrain', metres: l.metres, at: l.at, uv: l.uv, parent: tile.mesh }))
+      : pickFeatures(an, layout).map((m) => ({
       kind: 'mass',
       metres: m.depth,
       at: new THREE.Vector3(...m.centre),
@@ -335,7 +385,7 @@ export async function createImageWorld(scene: THREE.Scene, image: HTMLImageEleme
     });
 
     // ---- two separate places to walk to: either side of the main feature, else either side of the view
-    const main = features.find((f) => f.kind === 'mass' && nav.inside(f.at.x, f.at.z));
+    const main = features.find((f) => (f.kind === 'mass' || f.kind === 'terrain') && nav.inside(f.at.x, f.at.z));
     const targets: [number, number][] = [];
     if (main) {
       const bearing = Math.atan2(main.at.x, -main.at.z);
@@ -390,13 +440,13 @@ export async function createImageWorld(scene: THREE.Scene, image: HTMLImageEleme
       depthDetail,
       kind: an.kind,
       groundMeasured: an.groundFit,
-      masses: an.masses.length,
+      masses: terrain ? 0 : an.masses.length,
       triangles: Math.round(triangles),
       walkRadius: Math.round(layout.walkRadius * 10) / 10,
       walkableArea: Math.round(nav.reachableArea),
       routes,
       buildMs: Math.round(performance.now() - started),
-      notes: [subjects.note, ...an.notes, ...(scatter.motifs.length ? [`${scatter.motifs.length} soft motifs in the picture's colours round the other bearings`] : [])],
+      notes: [subjects.note, ...an.notes, ...(terrain ? ['one curved surface from measured depth, no separate solids'] : []), ...(scatter.motifs.length ? [`${scatter.motifs.length} soft motifs in the picture's colours round the other bearings`] : [])],
     };
     if (import.meta.env.DEV) console.info('[studio] built', JSON.stringify(info));
 

@@ -5,6 +5,7 @@
  * loaded on demand by src/world.ts.
  */
 import additionsJson from './catalog-additions.json';
+import collectionJson from './collection.json';
 
 /** Worlds authored in this repo, in gallery order: two landscapes and a portrait first. */
 export const CORE_WORLD_IDS = ['paris', 'bedroom', 'vermeer', 'hiroshige', 'giverny'] as const;
@@ -197,7 +198,7 @@ function isStringList(value: unknown): value is string[] {
  * trusted at type level: a malformed row is reported and left out rather than
  * breaking the gallery.
  */
-function parseAddition(row: unknown, index: number, taken: Set<string>): WorldEntry | null {
+function parseAddition(row: unknown, index: number, taken: Set<string>, source: string): WorldEntry | null {
   const problems: string[] = [];
   const r = (row && typeof row === 'object' ? row : {}) as Record<string, unknown>;
   const id = r.id;
@@ -215,7 +216,7 @@ function parseAddition(row: unknown, index: number, taken: Set<string>): WorldEn
   if (!sizeOk) problems.push('size must be [width, height] in pixels');
   if (r.note !== undefined && !isString(r.note)) problems.push('note must be a string');
   if (problems.length > 0) {
-    console.error(`src/catalog-additions.json row ${index} (${String(r.id)}) left out: ${problems.join('; ')}.`);
+    console.error(`${source} row ${index} (${String(r.id)}) left out: ${problems.join('; ')}.`);
     return null;
   }
   const list = (value: unknown): string[] => (isStringList(value) ? value : []);
@@ -238,15 +239,18 @@ function parseAddition(row: unknown, index: number, taken: Set<string>): WorldEn
   };
 }
 
-function parseAdditions(data: unknown): WorldEntry[] {
+type Row = Record<string, unknown>;
+
+/** Validates each row with parseAddition; `taken` is shared across files so every id stays distinct. */
+function parseAdditions(data: unknown, source: string, taken: Set<string>, rowOf: (row: unknown, index: number) => Row | null = (row) => row as Row): WorldEntry[] {
   if (!Array.isArray(data)) {
-    console.error('src/catalog-additions.json must be an array; no additions loaded.');
+    console.error(`${source} must be an array; no entries loaded.`);
     return [];
   }
-  const taken = new Set<string>(CORE_WORLD_IDS);
   const out: WorldEntry[] = [];
-  data.forEach((row, i) => {
-    const entry = parseAddition(row, i, taken);
+  data.forEach((raw, i) => {
+    const row = rowOf(raw, i);
+    const entry = row ? parseAddition(row, i, taken, source) : null;
     if (entry) {
       taken.add(entry.id);
       out.push(entry);
@@ -255,10 +259,57 @@ function parseAdditions(data: unknown): WorldEntry[] {
   return out;
 }
 
+// ---------------------------------------------------------------- NGA studies
+
+/** Groups of the NGA studies in src/collection.json; each is also a search keyword. */
+const STUDY_GROUPS: readonly string[] = ['garden', 'seine', 'streets', 'woods', 'hills', 'coast', 'canals', 'evening', 'country', 'water'];
+const NGA_MUSEUM = 'National Gallery of Art, Washington';
+const STUDY_NOTE = 'A 3D study built automatically from this single museum image: its depth was estimated ahead of time, and the sides the picture does not show are inferred.';
+
+/** Checks the NGA-only fields of one src/collection.json record and maps it to an additions row; null leaves it out. */
+function fromCollectionRecord(raw: unknown, index: number): Row | null {
+  const r = (raw && typeof raw === 'object' ? raw : {}) as Row;
+  const problems: string[] = [];
+  const objectid = r.objectid;
+  if (!Number.isInteger(objectid) || (objectid as number) <= 0) problems.push('objectid must be a positive integer');
+  else if (r.id !== `nga-${objectid}`) problems.push(`id must be nga-${objectid}`);
+  if (typeof r.group !== 'string' || !STUDY_GROUPS.includes(r.group)) problems.push(`group must be one of ${STUDY_GROUPS.join(', ')}`);
+  if (r.openaccess !== true) problems.push('openaccess must be true');
+  if (!isString(r.accession)) problems.push('accession must be a non-empty string');
+  if (!/^[0-9a-f]{64}$/.test(String(r.sha256))) problems.push('sha256 must be a hex digest');
+  if (!Number.isInteger(r.bytes) || (r.bytes as number) <= 0) problems.push('bytes must be a positive integer');
+  if (problems.length > 0) {
+    console.error(`src/collection.json row ${index} (${String(r.id)}) left out: ${problems.join('; ')}.`);
+    return null;
+  }
+  const medium = String(r.medium);
+  return {
+    id: r.id,
+    title: r.title,
+    aliases: [],
+    artist: r.artist,
+    date: r.date === '' ? 'Undated' : r.date,
+    museum: NGA_MUSEUM,
+    museumIds: ['NGA', `NGA ${objectid}`, String(objectid), r.accession],
+    keywords: ['Open studies', r.group, r.credit],
+    description: `${medium.charAt(0).toUpperCase()}${medium.slice(1)}, ${NGA_MUSEUM}.`,
+    medium: r.medium,
+    credit: r.credit,
+    href: r.href,
+    size: r.size,
+    note: STUDY_NOTE,
+  };
+}
+
 // ---------------------------------------------------------------- the catalogue
 
-/** Every work in gallery order: the core worlds, then the additions in file order. */
-export const worlds: readonly WorldEntry[] = [...coreWorlds, ...parseAdditions(additionsJson as unknown)];
+const taken = new Set<string>(CORE_WORLD_IDS);
+const additions = parseAdditions(additionsJson as unknown, 'src/catalog-additions.json', taken);
+const studies = parseAdditions(collectionJson as unknown, 'src/collection.json', taken, fromCollectionRecord);
+const studyIds = new Set<string>(studies.map((w) => w.id));
+
+/** Every work in gallery order: the core worlds, the additions in file order, then the NGA studies. */
+export const worlds: readonly WorldEntry[] = [...coreWorlds, ...additions, ...studies];
 export const WORLD_IDS: readonly WorldId[] = worlds.map((w) => w.id);
 const byId = new Map<string, WorldEntry>(worlds.map((w) => [w.id, w]));
 
@@ -266,6 +317,11 @@ export const catalog: readonly CatalogEntry[] = [...worlds, ...external];
 
 export function isWorldId(value: string | null): value is WorldId {
   return value !== null && byId.has(value);
+}
+
+/** True only for an NGA study registered from src/collection.json, by exact id. */
+export function isStudy(id: string): boolean {
+  return studyIds.has(id);
 }
 
 /**

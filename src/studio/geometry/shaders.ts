@@ -72,16 +72,23 @@ float innerEdge(vec2 uv) {
 
 const MASS_FRAGMENT = /* glsl */ `
 ${COMMON}
-#ifdef SUBJECT
 uniform vec3 uEye;
-#endif
 void main() {
-  vec2 uv = clamp(plateUvw(vWorld).xy, 0.0, 1.0);
+  vec3 pw = plateUvw(vWorld);
+  vec2 uv = clamp(pw.xy, 0.0, 1.0);
+  // Past the frame's rectangle (seen from the eye) the plate would streak its clamped edge down the solid: there the
+  // paint gives way to the picture's own fill. Fully inside the frame, and at the eye, nothing changes.
+  float spill = pw.z > 0.02 ? max(max(-pw.x, pw.x - 1.0), max(-pw.y, pw.y - 1.0)) : 10.0;
+  float fade = smoothstep(0.0, 0.3, spill);
+  float far = smoothstep(0.3, 2.2, distance(cameraPosition, uEye));
   vec3 m = texture2D(uMasks, uv).rgb;
   vec3 plate = texture2D(uPlate, uv).rgb;
   vec3 fill = texture2D(uFill, uv).rgb;
   vec3 soft = texture2D(uSoft, uv).rgb;
   float g = grain(uv * vec2(uAspect, 1.0) * 5.0, 0.5);
+  // Brush grain laid in world space, so the sides of a solid away from the eye carry paint, not a dark vertical stretch.
+  float wg = 1.0 + (texture2D(uBrush, vec2(vWorld.x + vWorld.z * 0.6, vWorld.y * 1.3 - vWorld.z * 0.2) * 0.23).r - 0.5) * 0.4;
+  float foot = 1.0 - smoothstep(0.0, 1.2, vWorld.y);
 #ifdef TIER_NEAR
   if (m.b < 0.5) discard;
   vec3 front = plate;
@@ -89,7 +96,11 @@ void main() {
   if (m.g < 0.5) discard;
   vec3 front = m.b >= 0.5 ? fill * (0.9 * g) : plate;
 #endif
-  vec3 col = vSide < 0.5 ? front : soft * vShade * g * lit(vNormal);
+  front = mix(front, fill * (0.9 * g), fade);
+  vec3 side = soft * vShade * g * lit(vNormal);
+  side = mix(side, side * wg, far);
+  side = mix(side, fill * (0.9 * wg), foot * far * 0.6);
+  vec3 col = vSide < 0.5 ? front : side;
 #ifdef SUBJECT
   // The confirmed subject is a closed, two-sided body so the joining rim is never culled and the sky cannot show
   // through it. Handle the painted front (vSide < 0.5):
@@ -127,6 +138,28 @@ uniform float uHazeFrom;
 uniform float uHazeTo;
 uniform vec3 uEye;
 void main() {
+#ifdef STUDY_TERRAIN
+  // Study ground: only the ground's own synthesis. No projected picture, no fill, and no clamped edge colour,
+  // so no streaks from the frame's edges; close-up grain and the world brush tile carry the texture.
+  vec2 sxz = vWorld.xz;
+  vec3 sn = texture2D(uBrush, sxz * 0.011).rgb;
+  vec3 sA = texture2D(uTile, sxz / uTilePeriod).rgb;
+  vec2 srot = vec2(sxz.x * 0.8 - sxz.y * 0.6, sxz.x * 0.6 + sxz.y * 0.8);
+  vec3 sB = texture2D(uTile, srot / (uTilePeriod * 2.7) + 0.37).rgb;
+  float sg = grain(sxz * 0.21, 0.35);
+  vec3 stile = mix(sA, sB, smoothstep(0.3, 0.7, sn.g)) * (0.9 + 0.2 * sn.b) * sg;
+  // Value deviation eased to 0.65 so high-contrast works keep their darks; chroma deviation eased less (0.8) so colour holds.
+  vec3 sdev = stile - uTone;
+  float sl = dot(sdev, vec3(0.299, 0.587, 0.114));
+  vec3 pig = clamp(uTone + vec3(sl) * 0.65 + (sdev - vec3(sl)) * 0.8, vec3(0.0), vec3(1.0));
+  float sfine = texture2D(uBrush, sxz * 3.1 + vec2(vWorld.y * 0.5)).r - 0.5;
+  float sstreak = texture2D(uBrush, vec2(sxz.x + sxz.y * 0.6, vWorld.y * 0.8 - sxz.y * 0.3) * 0.7).r - 0.5;
+  pig *= 1.0 + sfine * 0.16 + sstreak * 0.12;
+  pig = mix(pig, uHaze, smoothstep(uHazeFrom, uHazeTo, length(sxz)) * 0.85);
+  gl_FragColor = vec4(clamp(pig, vec3(0.0), vec3(1.0)), 1.0);
+  #include <colorspace_fragment>
+  return;
+#endif
   vec3 q = plateUvw(vWorld);
   bool ahead = q.z > 0.02;
   vec2 uvRaw = ahead ? q.xy : vec2(0.5);
@@ -145,8 +178,14 @@ void main() {
   // Outside the frame: the ground's own grain, carrying the low-frequency colour of the picture's ground at
   // the nearest frame edge (the same distance band), easing toward the ground's mean colour farther round.
   vec3 low = ahead ? texture2D(uLow, clamp(uvRaw, 0.004, 0.996)).rgb : uTone;
-  vec3 synth = max(tile + (mix(low, uTone, smoothstep(0.0, 0.45, outside)) - uTone), vec3(0.0));
+  // Beyond the plate the tile's contrast is eased toward the ground's mean, and the result stays within the paint's range.
+  float beyond = smoothstep(0.0, 0.05, outside);
+  vec3 tileT = uTone + (tile - uTone) * mix(1.0, 0.55, beyond);
+  vec3 synth = clamp(tileT + (mix(low, uTone, smoothstep(0.0, 0.45, outside)) - uTone), vec3(0.0), vec3(1.0));
   synth = mix(synth, uHaze, smoothstep(uHazeFrom, uHazeTo, length(xz)) * 0.85);
+  // Away from the painter's eye the ground carries world-space brush grain, so no dark vertical stretch shows beneath masses.
+  float farG = smoothstep(0.3, 2.2, distance(cameraPosition, uEye));
+  synth *= 1.0 + (texture2D(uBrush, vec2(xz.x + xz.y * 0.5, xz.y * 0.7 - vWorld.y) * 0.19).r - 0.5) * 0.3 * farG;
   // Inside the frame: the picture; under and behind a solid (and its rim), the ground filled from the ground around it.
   // (the fill carries the colour, the ground's own grain is laid over it so it is not a smooth patch)
   float hidden = smoothstep(0.35, 0.75, texture2D(uMasks, uv).a);
@@ -168,6 +207,10 @@ ${COMMON}
 uniform vec3 uEye;
 uniform sampler2D uPano;
 uniform vec2 uPanoRange;
+#ifdef STUDY_TERRAIN
+uniform vec3 uZenith;
+uniform vec3 uHaze;
+#endif
 const float TAU = 6.28318530718;
 void main() {
   vec3 q = plateUvw(vWorld);
@@ -180,9 +223,18 @@ void main() {
   if (q.z > 0.02 && q.x >= 0.0 && q.x <= 1.0 && q.y >= 0.0 && q.y <= 1.0) {
     // Inside the frame: the picture where it shows the far layer, the filled far layer where a solid stood.
     vec2 uv = q.xy;
+#ifdef STUDY_TERRAIN
+    // Study: no second copy of the artwork. A sky gradient from the haze up to the zenith, with the panorama's
+    // grain, eases into the continued panorama at the frame's edge.
+    // Haze at the horizon (elevation 0) rising to the zenith by the actual elevation of the view ray, not the picture's uv.
+    float elev = smoothstep(0.0, 1.0, clamp(theta / 1.2, 0.0, 1.0));
+    vec3 sky = mix(uHaze, uZenith, elev) * grain(uv * vec2(12.0, 3.0), 0.16);
+    col = mix(col, sky, smoothstep(0.004, 0.018, innerEdge(uv)));
+#else
     float hidden = smoothstep(0.35, 0.75, texture2D(uMasks, uv).a);
     vec3 frame = mix(texture2D(uPlate, uv).rgb, texture2D(uFill, uv).rgb, hidden);
     col = mix(col, frame, smoothstep(0.004, 0.018, innerEdge(uv)));
+#endif
   }
   gl_FragColor = vec4(col, 1.0);
   #include <colorspace_fragment>
@@ -205,8 +257,11 @@ void main() {
 
 const MOTIF_FRAGMENT = /* glsl */ `
 uniform sampler2D uBrush;
+uniform sampler2D uTile;
 uniform vec3 uLight;
 uniform float uAmbient;
+uniform vec3 uTone;
+uniform float uTilePeriod;
 uniform vec3 uHaze;
 uniform float uHazeFrom;
 uniform float uHazeTo;
@@ -215,10 +270,28 @@ varying vec3 vNormal;
 varying vec3 vColor;
 void main() {
   vec3 nn = normalize(vNormal);
-  float light = uAmbient + (1.0 - uAmbient) * max(dot(nn, uLight), 0.0) * 1.15;
-  vec2 q = vWorld.xz * 0.45 + vec2(vWorld.y * 0.7, -vWorld.y * 0.3);
-  float g = 1.0 + (texture2D(uBrush, q).r - 0.5) * 0.55;
-  vec3 col = vColor * light * g;
+  float facing = max(dot(nn, uLight), 0.0);
+  float light = uAmbient + (1.0 - uAmbient) * facing * 1.15;
+  // World-locked, two scales of the ground's own tile: only its muted deviation from the ground mean is used,
+  // as pigment value and chroma, never as a picture.
+  vec2 xz = vWorld.xz;
+  vec3 tA = texture2D(uTile, xz / uTilePeriod).rgb;
+  vec3 tB = texture2D(uTile, (xz * 0.5 + vec2(vWorld.y * 0.4, -vWorld.y * 0.2)) / (uTilePeriod * 2.7) + 0.21).rgb;
+  vec3 dev = (mix(tA, tB, 0.5) - uTone) * 0.35;
+  // Directional brush grain at two world scales, fixed in world space (no time term, so no shimmer).
+  float streak = texture2D(uBrush, vec2(xz.x + xz.y * 0.6, vWorld.y * 0.8 - xz.y * 0.3) * 0.9).r - 0.5;
+  float fine = texture2D(uBrush, xz * 2.3 + vec2(vWorld.y * 0.5)).r - 0.5;
+  // Pigment: value follows the tile's luminosity, saturation follows its warm/cool deviation.
+  float lum = dot(dev, vec3(0.299, 0.587, 0.114));
+  float sat = clamp(1.0 + (dev.r - dev.b) * 2.0, 0.85, 1.15);
+  float baseL = dot(vColor, vec3(0.299, 0.587, 0.114));
+  vec3 col = mix(vec3(baseL), vColor, sat);
+  col *= (1.0 + lum * 1.2) * (1.0 + streak * 0.22 + fine * 0.12);
+  // Occlusion at the base by world height; it lifts toward the top rather than flattening the form to black.
+  float ao = mix(0.72, 1.0, smoothstep(0.0, 0.9, vWorld.y));
+  col *= light * ao;
+  // A soft highlight on the forms that face the light.
+  col = mix(col, vec3(1.0), smoothstep(0.8, 1.0, facing) * 0.08);
   col = mix(col, uHaze, smoothstep(uHazeFrom, uHazeTo, length(vWorld.xz)) * 0.85);
   gl_FragColor = vec4(col, 1.0);
   #include <colorspace_fragment>
@@ -250,6 +323,8 @@ export interface MaterialOptions {
   hazeTo: number;
   /** measured key light; anything missing or not finite falls back to a soft frontal light */
   light?: Partial<Light> | null;
+  /** study terrain: ground and shell show only synthesis and a haze gradient, never the projected picture. Default false. */
+  studyTerrain?: boolean;
 }
 
 export const DEFAULT_LIGHT: Light = { dir: [0.25, 0.75, 0.6], ambient: 0.62 };
@@ -266,6 +341,7 @@ export function safeLight(light: Partial<Light> | null | undefined): Light {
 
 export function makeMaterials(paint: Paint, o: MaterialOptions): Materials {
   const light = safeLight(o.light);
+  const study = o.studyTerrain === true;
   const shared = {
     uPlateVP: { value: o.plateVP },
     uPlate: { value: paint.plate },
@@ -279,9 +355,9 @@ export function makeMaterials(paint: Paint, o: MaterialOptions): Materials {
   const make = (fragmentShader: string, uniforms: Record<string, THREE.IUniform>, extra: THREE.ShaderMaterialParameters = {}): THREE.ShaderMaterial =>
     new THREE.ShaderMaterial({ vertexShader: VERTEX, fragmentShader, uniforms: { ...shared, ...uniforms }, fog: false, ...extra });
 
-  const near = make(MASS_FRAGMENT, { uFill: { value: paint.midFill }, uSoft: { value: paint.objSoft } }, { defines: { TIER_NEAR: 1 } });
+  const near = make(MASS_FRAGMENT, { uFill: { value: paint.midFill }, uSoft: { value: paint.objSoft }, uEye: { value: o.eye } }, { defines: { TIER_NEAR: 1 } });
   const subject = make(MASS_FRAGMENT, { uFill: { value: paint.midFill }, uSoft: { value: paint.objSoft }, uEye: { value: o.eye } }, { defines: { TIER_NEAR: 1, SUBJECT: 1 }, side: THREE.DoubleSide });
-  const mid = make(MASS_FRAGMENT, { uFill: { value: paint.midFill }, uSoft: { value: paint.objSoft } });
+  const mid = make(MASS_FRAGMENT, { uFill: { value: paint.midFill }, uSoft: { value: paint.objSoft }, uEye: { value: o.eye } });
   const haze = {
     uHaze: { value: paint.haze },
     uHazeFrom: { value: o.hazeFrom },
@@ -296,7 +372,7 @@ export function makeMaterials(paint: Paint, o: MaterialOptions): Materials {
     uEye: { value: o.eye },
     uTilePeriod: { value: o.tilePeriod },
     ...haze,
-  });
+  }, study ? { defines: { STUDY_TERRAIN: 1 } } : undefined);
   const shell = make(
     SHELL_FRAGMENT,
     {
@@ -305,13 +381,22 @@ export function makeMaterials(paint: Paint, o: MaterialOptions): Materials {
       uEye: { value: o.eye },
       uPano: { value: paint.pano },
       uPanoRange: { value: new THREE.Vector2(...paint.panoRange) },
+      ...(study ? { uZenith: { value: paint.zenith }, uHaze: { value: paint.haze } } : {}),
     },
-    { side: THREE.BackSide },
+    { side: THREE.BackSide, ...(study ? { defines: { STUDY_TERRAIN: 1 } } : {}) },
   );
   const motif = new THREE.ShaderMaterial({
     vertexShader: MOTIF_VERTEX,
     fragmentShader: MOTIF_FRAGMENT,
-    uniforms: { uBrush: shared.uBrush, uLight: shared.uLight, uAmbient: shared.uAmbient, ...haze },
+    uniforms: {
+      uBrush: shared.uBrush,
+      uLight: shared.uLight,
+      uAmbient: shared.uAmbient,
+      uTile: { value: paint.tile },
+      uTone: { value: paint.groundTone },
+      uTilePeriod: { value: o.tilePeriod },
+      ...haze,
+    },
     fog: false,
   });
   const all = [near, subject, mid, ground, shell, motif];
