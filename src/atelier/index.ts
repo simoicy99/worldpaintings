@@ -10,6 +10,7 @@ import { convexHull, reliefGeometry, type ReliefShape } from './relief';
 import { makeGrain, painterUniforms, reliefMaterial, studyHorizon, type ShaderShared } from './shaders';
 import { loadSky, skyUniforms } from './sky';
 import { registerSurround, surroundComposite, surroundGuide, surroundRect, type SurroundRect } from './surround';
+import { underfoot } from './underfoot';
 
 export type { TreeStyle } from './flora';
 export type { ReliefShape } from './relief';
@@ -470,6 +471,7 @@ async function createAtelierWorld(scene: THREE.Scene, spec: AtelierSpec): Promis
 
   try {
     await spec.build(ctx);
+    underfoot(ctx, spec.id);
 
     /* ----- clean plate: erase every declared object from the background paint ----- */
     const canvas = document.createElement('canvas');

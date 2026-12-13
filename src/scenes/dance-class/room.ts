@@ -9,6 +9,8 @@ const WOOD = '#6a5637';
 const WOOD_DARK = '#4a3a22';
 const BRASS = '#8f7034';
 const CASE = '#2b1b10';
+const PINE = '#c4a574';
+const SHADOW = '#262b22';
 
 /** windows in the right-hand wall: [t0, t1] */
 export const WINDOWS: Array<[number, number]> = [
@@ -88,6 +90,8 @@ export function buildShell(a: AtelierContext, room: THREE.Group): void {
   p.box([0, 0, L - 0.025], [W, 0.14, L], WALL, 0.66, 0.66);
   p.box([0, 0.98, L - 0.035], [W, 1.03, L], WALL, 1.25, 1.18, 0.8);
   p.box([W - 0.025, 0, 0], [W, 0.14, L], WALL, 0.6, 0.6);
+  // pine cap moulding on the skirting of the mirror wall, from the tribune to the entrance
+  a.box('skirting:cap', [0.03, 0.15, (LOW.t + L) / 2], [0.02, 0.02, L - LOW.t], PINE, room);
 
   p.mesh(a, 'hall:shell', room, false);
 
@@ -103,6 +107,13 @@ export function buildShell(a: AtelierContext, room: THREE.Group): void {
       a.box('window:rail', [s, y, mid], [0.05, 0.045, t1 - t0], bar, room);
     }
     a.box('window:sill', [ROOM.W - 0.02, SILL - 0.025, mid], [0.12, 0.05, t1 - t0 + 0.12], '#7d8672', room);
+    // frame shadow: a dark band down each jamb inside the reveal, where the light falls off
+    for (const [t, off] of [
+      [t0, 0.006],
+      [t1, -0.006],
+    ] as Array<[number, number]>) {
+      a.box('window:reveal-shadow', [W + 0.03, (SILL + HEAD) / 2, t + off], [0.06, HEAD - SILL, 0.012], SHADOW, room);
+    }
   }
 }
 
@@ -116,6 +127,8 @@ export function buildTribune(a: AtelierContext, room: THREE.Group): void {
   p.box([0, 0, MID.t], [end, LOW.y + 0.02, LOW.t], BOARDS, 0.96, riser);
   // nosings: a darker lip on each step edge
   for (const st of [TOP, MID, LOW]) p.box([0, st.y - 0.02, st.t], [end, st.y + 0.025, st.t + 0.03], BOARDS, 0.8, 0.5, 0.45);
+  // bullnose lips projecting from each step edge, centred on the tread so they sit on the step
+  for (const st of [TOP, MID, LOW]) a.limb('tribune:nosing', [0.012, st.y + 0.012, st.t + 0.002], [end - 0.012, st.y + 0.012, st.t + 0.002], 0.012, 0.012, WOOD, room);
 
   const run = (STAIR.foot - TOP.t) / STAIR.risers;
   const rise = TOP.y / STAIR.risers;
@@ -177,6 +190,11 @@ export function buildFittings(a: AtelierContext, room: THREE.Group): void {
   a.ellipsoid('piano:candle-cup', [0.6, 0.93, 9.9], [0.035, 0.012, 0.035], BRASS, piano);
   a.limb('piano:candle', [0.6, 0.93, 9.9], [0.6, 1.08, 9.9], 0.011, 0.01, '#d9d1b4', piano);
   for (const t of [8.8, 9.3, 9.8]) blockRoom(0.36, t, 0.36);
+  // brass piano hinges: knuckles under the lid's front edge, each on a butt plate on the fall board
+  for (const t of [8.8, 9.3, 9.8]) {
+    a.limb('piano:hinge', [0.712, 0.87, t - 0.06], [0.712, 0.87, t + 0.06], 0.008, 0.008, BRASS, piano);
+    a.box('piano:hinge-plate', [0.708, 0.85, t], [0.008, 0.05, 0.05], BRASS, piano);
+  }
 
   /* ----- wall barre along the windows ----- */
   const barre = new THREE.Group();
@@ -189,6 +207,8 @@ export function buildFittings(a: AtelierContext, room: THREE.Group): void {
     a.limb('barre:bracket', [W, 0.98, t], [bs, 1.06, t], 0.013, 0.013, BRASS, barre);
     a.limb('barre:bracket', [W, 0.74, t], [bs, 0.82, t], 0.013, 0.013, BRASS, barre);
     a.limb('barre:stay', [bs, 0.82, t], [bs, 1.06, t], 0.011, 0.011, BRASS, barre);
+    // brass backplate screwed to the wall behind each bracket pair
+    a.box('barre:plate', [W - 0.008, 0.9, t], [0.016, 0.36, 0.05], BRASS, barre);
   }
   // a towel thrown over the rail
   a.box('barre:towel', [bs, 0.9, 10.35], [0.07, 0.36, 0.3], '#bdb8a2', barre);

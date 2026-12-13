@@ -170,6 +170,10 @@ function buildLamp(paint: Paint, parent: THREE.Group): { group: THREE.Group; loo
     clay,
     g,
   );
+  // a bronze ferrule fitted round the neck of the stem, half sunk in the clay below the bowl
+  const ferrule = mesh('vanitas:lamp:ferrule', new THREE.TorusGeometry(0.095, 0.016, 10, 48), paint.material('#5b4a2e', { pattern: 'metal', roughness: 0.4, metalness: 0.55, reflect: 0.9, mask: MASK_ID.lamp }), g);
+  ferrule.rotation.x = Math.PI / 2;
+  ferrule.position.y = 0.52;
   // the bowl, thrown a little crooked: it leans 12° toward the painter as its painted ellipse shows
   const bowl = new THREE.Group();
   bowl.name = 'vanitas:lamp:bowl';
@@ -261,6 +265,19 @@ function buildBook(paint: Paint, parent: THREE.Group, name: string, at: THREE.Ve
     const band = mesh(`${name}:band-${i}`, new THREE.TorusGeometry(spineR + 0.002, 0.009, 6, 20, Math.PI), leather, g);
     band.position.set(0.012, H / 2, z);
     band.rotation.set(0, 0, Math.PI / 2);
+  }
+  // red silk headbands tucked at the head and tail of the spine, bound over the boards
+  const headband = paint.material('#7a2a1c', { pattern: 'leather', roughness: 0.6, mask: MASK_ID.book });
+  for (const z of [-0.03, -D + 0.03]) {
+    const hb = mesh(`${name}:headband-${z > -D / 2 ? 'head' : 'tail'}`, new THREE.TorusGeometry(spineR * 0.92, 0.01, 6, 18, Math.PI), headband, g, false);
+    hb.position.set(0.012, H / 2, z);
+    hb.rotation.set(0, 0, Math.PI / 2);
+  }
+  // page striations: thin dark lines where the leaves stack up along the fore-edge
+  const leaf = paint.material('#7a5526', { pattern: 'pages', roughness: 0.6, mask: MASK_ID.book });
+  for (const y of [0.03, 0.045, 0.06, 0.075]) {
+    const s = mesh(`${name}:striation-${y}`, box(0.004, 0.0025, D - 0.06), leaf, g, false);
+    s.position.set(L - 0.013, y, -D / 2);
   }
   return { group: g, pages };
 }
@@ -422,6 +439,13 @@ function buildInk(paint: Paint, parent: THREE.Group): { inkwell: THREE.Group; ca
     hole.position.set(Math.cos(a) * 0.085, 0.302, Math.sin(a) * 0.085);
     hole.rotation.x = -Math.PI / 2;
   }
+  // the open well in the lid: black ink standing in the cup, with one small wet glint on it
+  const inkSurf = mesh('vanitas:inkwell:ink', new THREE.CircleGeometry(0.026, 28), paint.material('#0b0a08', { roughness: 0.12, mask: MASK_ID.inkwell }), ink, false);
+  inkSurf.rotation.x = -Math.PI / 2;
+  inkSurf.position.y = 0.2915;
+  const glint = mesh('vanitas:inkwell:glint', new THREE.CircleGeometry(0.0055, 10), new THREE.MeshBasicMaterial({ color: '#d8d2bd' }), ink, false);
+  glint.rotation.x = -Math.PI / 2;
+  glint.position.set(0.008, 0.2932, -0.006);
   // its cap, lying on the boards beside it
   const cap = mesh('vanitas:inkwell:cap', lathe([[0, 0], [0.05, 0], [0.056, 0.01], [0.056, 0.07], [0.04, 0.075], [0, 0.075]], 28), pewterOf(MASK_ID.cap), parent);
   alignY(cap, v3(-0.965, 0.056, -3.63), v3(0.5, 0, 0.87));
@@ -462,6 +486,19 @@ function buildDish(paint: Paint, parent: THREE.Group): THREE.Group {
     const ph = Math.atan2(z, x) - 0.35;
     const k = Math.exp(-((Math.atan2(Math.sin(ph), Math.cos(ph)) / 0.3) ** 2));
     pos.setXYZ(i, x * (1 + 0.12 * k), y + 0.012 * k, z * (1 + 0.12 * k));
+  }
+  // a chip bitten from the rim on the side away from the lip: the glaze and the clay under it are gone
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i);
+    const y = pos.getY(i);
+    const z = pos.getZ(i);
+    const r = Math.hypot(x, z);
+    if (r < 0.4 || y < 0.15) continue;
+    let dp = Math.atan2(z, x) + 1.9;
+    dp = Math.atan2(Math.sin(dp), Math.cos(dp));
+    const kc = Math.exp(-((dp / 0.11) ** 2)) * Math.min(1, (y - 0.15) / 0.04);
+    const nr = r - 0.022 * kc;
+    pos.setXYZ(i, (x / r) * nr, y - 0.01 * kc, (z / r) * nr);
   }
   pos.needsUpdate = true;
   geo.computeVertexNormals();

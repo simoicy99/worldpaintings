@@ -52,6 +52,13 @@ export function buildChandelier(a: AtelierContext, s: ChandelierSpec): THREE.Gro
   const stem = new THREE.LatheGeometry(prof.map(([r, y]) => new THREE.Vector2(r, y)), 20);
   stem.translate(s.x, 0, s.z);
   brass.push(stem);
+  // turned collars: flat brass rings clamped round the stem between its swells
+  for (const f of [0.35, 0.66, 0.88]) {
+    const collar = new THREE.TorusGeometry(0.03 * k + 0.004, 0.006 * k + 0.002, 5, 14);
+    collar.rotateX(Math.PI / 2);
+    collar.translate(s.x, s.y0 + f * h, s.z);
+    brass.push(collar);
+  }
   for (let t = 0; t < s.tiers; t++) {
     const yA = s.y0 + h * (0.28 + 0.23 * t);
     const R = (s.span / 2) * (1 - 0.18 * t);
@@ -83,6 +90,10 @@ export function buildChandelier(a: AtelierContext, s: ChandelierSpec): THREE.Gro
       const candle = new THREE.CylinderGeometry(0.011, 0.012, 0.11 * k, 7);
       candle.translate(s.x + dx * R, yA + 0.13 * k + 0.055 * k + 0.009, s.z + dz * R);
       wax.push(candle);
+      // the wax cup: a short drip-ring of wax on the pan, the candle standing in it
+      const cupWax = new THREE.CylinderGeometry(0.02 * k, 0.014 * k, 0.012, 8);
+      cupWax.translate(s.x + dx * R, yA + 0.13 * k + 0.015, s.z + dz * R);
+      wax.push(cupWax);
     }
   }
   // crown of small scrolls round the top of the stem

@@ -97,6 +97,8 @@ function burner(s: Studio, parent: THREE.Object3D, x: number, y: number, z: numb
   cup.position.set(x, y, z);
   cup.castShadow = true;
   parent.add(cup);
+  // brass collar ring where the flame's cup meets the burner
+  a.ellipsoid('burner:collar', [x, y + 0.002, z], [0.036, 0.008, 0.036], BRASS, parent);
 }
 
 export function buildBooth(s: Studio): THREE.Group {
@@ -257,6 +259,8 @@ export function buildBooth(s: Studio): THREE.Group {
   for (let x = STAGE.x0 + 0.6; x < STAGE.x1; x += 1.9) {
     if (Math.abs(x - 0.05) < 2.4) continue; // keep the painted front clear
     a.box('stage:post', [x, 0.66, STAGE.front + 0.03], [0.1, 1.32, 0.06], '#3a2e48', booth);
+    // aged ochre trim riding on the post's side, touching it along its length
+    a.box('stage:post-trim', [x + 0.055, 0.66, STAGE.front + 0.03], [0.02, 1.2, 0.07], '#7d6240', booth);
   }
   s.wall.box([PEDESTAL.x0, STAGE.top - 0.02, PEDESTAL.z0], [PEDESTAL.x1, PEDESTAL.top, PEDESTAL.z1], frameMap([0, 1], [0, 1], [0.86, 0.99]), { top: 0.9, side: 0.62 });
   a.rectBlock(PEDESTAL.x0, PEDESTAL.z0, PEDESTAL.x1, PEDESTAL.z1);
@@ -533,6 +537,9 @@ function buildOffice(
   const cTop = O.y0;
   box('office:counter', [cx, cTop - 0.025, (inner - 0.5 + fw + 0.32) / 2], [ow + 0.2, 0.05, fw + 0.32 - (inner - 0.5)], '#5a3e36', 0.01);
   box('office:counter-nosing', [cx, cTop - 0.035, fw + 0.32], [ow + 0.24, 0.07, 0.04], '#4a322c', 0.012);
+  // shadow under the lip, and an amber line along its front edge where the gas catches it
+  box('office:counter-lip-shadow', [cx, cTop - 0.075, fw + 0.3], [ow + 0.2, 0.012, 0.09], '#1e1622', 0.01);
+  box('office:counter-amber', [cx, cTop - 0.03, fw + 0.343], [ow + 0.22, 0.012, 0.006], '#d89a40', 0.008);
   box('office:desk-apron', [cx, (cTop - 0.05) / 2, inner - 0.48], [ow + 0.2, cTop - 0.05, 0.03], '#3e2c2e', 0.012);
   for (const dx of [-0.32, 0.32]) {
     // turned console brackets under the outer sill
@@ -561,6 +568,28 @@ function buildOffice(
     const t = box('office:loose-ticket', [O.x1 - 0.2 + i * 0.03, cTop + 0.002 + i * 0.001, inner - 0.25 + i * 0.02], [0.06, 0.002, 0.035], i === 1 ? '#d9c39a' : '#c8584a', 0.006);
     t.rotation.y = 0.3 * i - 0.2;
   }
+  // ticket stock on the sill: stepped pads whose layered edges show each ticket's cut
+  for (let i = 0; i < 4; i++) {
+    const pad = box('office:ticket-stock', [O.x1 - 0.28 + (i % 2) * 0.006, cTop + 0.003 + i * 0.0045, sillZ + 0.02 + (i % 3) * 0.004], [0.1 - i * 0.004, 0.004, 0.06 - i * 0.003], i % 2 ? '#e0d0a8' : '#c8584a', 0.006);
+    pad.rotation.y = 0.08 * i;
+  }
+  // a short torn strip of ochre ticket, its far end ragged where it was torn from the roll
+  const tear = new THREE.Shape();
+  tear.moveTo(0, 0);
+  tear.lineTo(0.09, 0);
+  tear.lineTo(0.09, 0.022);
+  tear.lineTo(0.078, 0.014);
+  tear.lineTo(0.066, 0.024);
+  tear.lineTo(0.054, 0.012);
+  tear.lineTo(0.04, 0.02);
+  tear.lineTo(0.028, 0.01);
+  tear.lineTo(0, 0.018);
+  tear.closePath();
+  const strip = new THREE.Mesh(new THREE.ShapeGeometry(tear), pg('#c8963e', 0.008));
+  strip.rotation.set(-Math.PI / 2, 0, 0.2);
+  strip.position.set(O.x0 + 0.2, cTop + 0.004, sillZ + 0.06);
+  strip.name = 'office:ticket-torn';
+  w.add(strip);
 
   /* ----- window joinery: architrave, head moulding with keystone, colonnettes ----- */
   const fr = '#2e2236';

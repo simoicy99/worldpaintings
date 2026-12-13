@@ -52,19 +52,24 @@ export function buildBottle(a: AtelierContext, eye: Eye, depth: DepthPass): { c:
   for (const r of body) prof.push(new THREE.Vector2(r.r, r.y));
   const lip = body[body.length - 1];
   prof.push(new THREE.Vector2(lip.r * 0.92, lip.y + 0.012));
-  prof.push(new THREE.Vector2(lip.r * 0.62, lip.y + 0.006));
+  prof.push(new THREE.Vector2(lip.r * 0.78, lip.y + 0.008)); // the rounded lip
+  prof.push(new THREE.Vector2(lip.r * 0.66, lip.y - 0.03)); // the mouth sunk below the lip
   prof.push(new THREE.Vector2(lip.r * 0.56, lip.y - 0.05));
   prof.push(new THREE.Vector2(lip.r * 0.5, lip.y - 0.32));
   prof.push(new THREE.Vector2(0.001, lip.y - 0.33));
   const lathe = new THREE.LatheGeometry(prof, 56);
   lathe.translate(cx, 0, cz);
+  // a raised glass collar on the neck, just below the lip, fused onto the wall
+  const collar = new THREE.TorusGeometry(lip.r * 0.6, lip.r * 0.07, 10, 56);
+  collar.rotateX(Math.PI / 2);
+  collar.translate(cx, lip.y - 0.07, cz);
   const geo = new Geo();
   const glass = col('#18241c');
   const olive = col('#55633f');
   const deep = col('#0c120e');
   const light = new THREE.Vector3(-0.75, 0.2, 0.62).normalize();
   geo.append(lathe, (p, n) => {
-    const inside = Math.hypot(p.x - cx, p.z - cz) < lip.r * 0.64 && p.y > lip.y - 0.34;
+    const inside = Math.hypot(p.x - cx, p.z - cz) < lip.r * 0.7 && p.y > lip.y - 0.34;
     if (inside) return deep.clone();
     const facing = Math.max(0, n.dot(light));
     // the painted highlight: a soft vertical streak on the lit shoulder, the cloth's pale reflection low down
@@ -73,6 +78,8 @@ export function buildBottle(a: AtelierContext, eye: Eye, depth: DepthPass): { c:
     const c = glass.clone().lerp(olive, streak * 0.85 + low).multiplyScalar(0.85 + 0.3 * fbm(p.y * 6, Math.atan2(p.z - cz, p.x - cx) * 2));
     return c;
   });
+  geo.append(collar, () => glass.clone().lerp(olive, 0.35));
+  collar.dispose();
   lathe.dispose();
   const mesh = depth.add(addMesh(group, 'bottle:glass', geo.build(), mat));
   blockCircle(cx, cz, rFoot + 0.02);
@@ -134,10 +141,18 @@ export function buildPlate(a: AtelierContext, eye: Eye, depth: DepthPass, sample
     const y = p.y - LEVEL.table;
     let k = glaze.clone();
     if (n.y < -0.2) k.lerp(cool, 0.7);
-    if (rr > 0.9 && rr < 0.97 && y > 0.135) k = k.lerp(band, 0.75);
+    if (rr > 0.8 && y > 0.1 && y < 0.132) k = k.lerp(band, 0.7); // the blue-grey band just below the rim
     if (rr < 0.66 && y > 0.08) k.lerp(cool, 0.18 * fbm(p.x * 5, p.z * 5));
     return k;
   });
+  // the fine shadow the foot throws on the table just beyond the plate's edge
+  const shade = new THREE.RingGeometry(0.44, 0.52, 72);
+  shade.rotateX(-Math.PI / 2);
+  shade.scale(rx, 1, rz);
+  shade.translate(c.x, LEVEL.table + 0.001, c.z);
+  const shadeCol = col('#4f5b62');
+  geo.append(shade, () => shadeCol.clone());
+  shade.dispose();
   lathe.dispose();
   depth.add(addMesh(group, 'plate:dish', geo.build(), mat));
   const ring: [number, number][] = [];
@@ -156,6 +171,8 @@ const CRUST = [col('#c98a4a'), col('#d9a35c'), col('#e9bf86'), col('#c3773f'), c
 const RIM = col('#9a5a2c');
 const UNDER = col('#7e4c27');
 const SUGAR = col('#f3dfb6');
+const CRUMB = col('#7b4a25');
+const BROKEN = col('#6e3c1c');
 
 /** one biscuit: top face, rounded band and flat underside, coloured stroke by stroke */
 function biscuitInto(geo: Geo, b: Slab): void {
@@ -181,6 +198,10 @@ function biscuitInto(geo: Geo, b: Slab): void {
     k.lerp(RIM, 0.55 * smooth(0.0, 1.0, rim) + 0.3 * smooth(0.72, 1.0, endT));
     if (side < 0) k.lerp(UNDER, 0.55);
     if (side > 0 && rim < 0.3 && hash(Math.floor(lx * 90), Math.floor(ly * 90), seed) > 0.9) k.lerp(SUGAR, 0.55);
+    // pressed crumb specks: small dark pinches of crumb set into the top crust
+    if (side > 0 && rim < 0.5 && hash(Math.floor(lx * 140), Math.floor(ly * 140), seed + 5) > 0.97) k.lerp(CRUMB, 0.75);
+    // broken edges: the crust torn back in an uneven, browned break along the rim
+    if (rim > 0.45 && hash(Math.floor(lx * 60), Math.floor(ly * 60), seed + 9) > 0.7) k.lerp(BROKEN, 0.6);
     return k;
   };
   for (const side of [1, -1] as const) {

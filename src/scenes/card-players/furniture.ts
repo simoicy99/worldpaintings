@@ -61,6 +61,8 @@ export function buildTable(a: AtelierContext, P: Paint): Furniture {
   frontRail(dx1, fl[1], ap - T.apron, ap, 'r');
   frontRail(dx0, dx1, ap - 0.014, ap, 't');
   frontRail(dx0, dx1, ap - T.apron, ap - T.apron + 0.012, 'b');
+  // apron moulding: a bead along the bottom edge of the whole front, proud of the rails
+  P.box('card-table:apron-moulding', [(fl[0] + fl[1]) / 2, ap - T.apron + 0.005, frontZ + 0.01], [fl[1] - fl[0], 0.01, 0.012], P.object(TABLE_PAINTED, 0.8, 5), g);
   P.box('card-table:apron-back', [(bl[0] + bl[1]) / 2, apronY, zb + 0.012], [bl[1] - bl[0], T.apron, 0.024], paint, g);
   for (const [n, x0, x1] of [['left', fl[0], bl[0]], ['right', fl[1], bl[1]]] as const) {
     const s = new THREE.BoxGeometry(0.024, T.apron, zf - zb, 1, 1, 4);
@@ -73,6 +75,11 @@ export function buildTable(a: AtelierContext, P: Paint): Furniture {
   const dz = 0.42;
   const dh = T.apron - 0.03;
   const drawer = P.box('card-table:drawer-face', [drawerX, apronY + 0.001, frontZ + 0.008], [drawerW - 0.008, dh, 0.02], P.object('#c4ccce', 0.8, 5), g);
+  // dark corner trim on the drawer face: four small blocks at the corners, proud of the face
+  const trim = P.object('#4a3a2a', 0.7);
+  for (const sx of [-1, 1]) for (const sy of [-1, 1]) {
+    P.box(`card-table:drawer-corner-${sx > 0 ? 'r' : 'l'}${sy > 0 ? 't' : 'b'}`, [drawerX + sx * (drawerW / 2 - 0.012), apronY + 0.001 + sy * (dh / 2 - 0.012), frontZ + 0.02], [0.012, 0.012, 0.006], trim, g);
+  }
   P.box('card-table:drawer-box-l', [dx0 + 0.012, apronY, frontZ - dz / 2], [0.012, dh - 0.01, dz], P.object('#a89a7e'), g);
   P.box('card-table:drawer-box-r', [dx1 - 0.012, apronY, frontZ - dz / 2], [0.012, dh - 0.01, dz], P.object('#a89a7e'), g);
   P.box('card-table:drawer-bottom', [drawerX, apronY - dh / 2 + 0.006, frontZ - dz / 2], [drawerW - 0.02, 0.01, dz], P.object('#a89a7e'), g);
@@ -80,7 +87,9 @@ export function buildTable(a: AtelierContext, P: Paint): Furniture {
   const kg = new THREE.SphereGeometry(0.014, 12, 8);
   kg.scale(1, 1, 0.8);
   kg.translate(knob.x, knob.y, frontZ + 0.03);
-  P.mesh('card-table:knob', kg, P.object('#d7dad6'), g);
+  // worn brass pull on a dark iron-brown backplate
+  P.box('card-table:pull-base', [knob.x, knob.y, frontZ + 0.02], [0.026, 0.02, 0.008], P.object('#2e2a26', 0.6), g);
+  P.mesh('card-table:knob', kg, P.object('#a98246', 0.45), g);
   a.erase(TABLE_PAINT);
   P.claim(5, TABLE_PAINT, 3.5);
   // the top itself: what the arms and hands leave of it (their nearer claims win)
@@ -120,6 +129,11 @@ export function buildTable(a: AtelierContext, P: Paint): Furniture {
   pg.rotateY(0.55);
   pg.translate(paper.x, topY + 0.006, paper.z);
   P.mesh('card-table:tobacco-paper', pg, P.object('#5a5c60', 0.8), g);
+  // deck strata: a squared packet of card edges beside the pale card, alternating stock layers
+  const packet = P.onPlaneY(806 / 1680, 1000 / 1325, topY);
+  const stockPale = P.object('#f1ecde', 0.85);
+  const stockDark = P.object('#c9c2ae', 0.85);
+  for (let i = 0; i < 4; i++) P.box(`card-table:deck-strata-${i}`, [packet.x, topY + 0.00045 + i * 0.0009, packet.z], [0.06, 0.0009, 0.09], i % 2 ? stockDark : stockPale, g);
   // clay pipe lying on its side, bowl toward the painter at the table edge
   const stemEnd = P.onPlaneY(860 / 1680, 899 / 1325, topY + 0.007);
   const bowlC = P.onPlaneY(913 / 1680, 922 / 1325, topY + 0.019);
@@ -149,6 +163,7 @@ export function ladderChair(P: Paint, name: string, parent: THREE.Object3D, x: n
   const back = o.back ?? 0.98;
   const rake = o.rake ?? 0.09;
   const wood = P.object(o.wood ?? WOOD, 0.85);
+  const dowel = P.object('#d2b07c', 0.8);
   const hw = 0.2;
   const fz = 0.19;
   const bz = -0.18;
@@ -158,6 +173,8 @@ export function ladderChair(P: Paint, name: string, parent: THREE.Object3D, x: n
     P.chain(`${name}:back-post-${sx > 0 ? 'r' : 'l'}`, [[sx, 0, bz], [sx, seat, bz - rake * 0.15], [sx * 0.97, back, bz - rake]], [r, r, r * 0.8], wood, c, 8);
     P.ellipsoid(`${name}:finial-${sx > 0 ? 'r' : 'l'}`, [sx * 0.97, back + 0.02, bz - rake], [0.02, 0.028, 0.02], wood, c);
     for (const y of [0.14, 0.27]) P.limb(`${name}:side-rung`, [sx, y, fz], [sx, y, bz], 0.011, 0.011, wood, c, 6);
+    // tenons of the front rungs, pegged through the front leg
+    for (const y of [0.12, 0.25]) P.ellipsoid(`${name}:front-tenon`, [sx * 1.1, y, fz], [0.008, 0.008, 0.009], dowel, c);
   }
   for (const y of [0.12, 0.25]) P.limb(`${name}:front-rung`, [-hw, y, fz], [hw, y, fz], 0.011, 0.011, wood, c, 6);
   P.limb(`${name}:back-rung`, [-hw, 0.2, bz], [hw, 0.2, bz], 0.011, 0.011, wood, c, 6);
@@ -171,6 +188,8 @@ export function ladderChair(P: Paint, name: string, parent: THREE.Object3D, x: n
     sg.computeVertexNormals();
     sg.translate(0, y, zz);
     P.mesh(`${name}:slat-${i}`, sg, wood, c);
+    // round dowel ends where each slat is pinned through the raked posts
+    for (const sx of [-hw, hw]) P.ellipsoid(`${name}:slat-dowel-${i}`, [sx * 1.1, y, zz], [0.008, 0.009, 0.008], dowel, c);
   }
   // rush seat: a slightly dished pad wider at the front
   const shape = new THREE.Shape([new THREE.Vector2(-hw - 0.02, fz + 0.02), new THREE.Vector2(hw + 0.02, fz + 0.02), new THREE.Vector2(hw, bz), new THREE.Vector2(-hw, bz)]);

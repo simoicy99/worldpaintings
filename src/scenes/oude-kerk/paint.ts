@@ -633,7 +633,21 @@ void main() {
   float border = grave * (1.0 - min(min(smoothstep(0.05, 0.065, fx), smoothstep(0.95, 0.935, fx)), min(smoothstep(0.07, 0.09, fy), smoothstep(0.93, 0.91, fy))));
   border *= step(0.04, fx) * step(fx, 0.96) * step(0.06, fy) * step(fy, 0.94);
   stone *= 1.0 - 0.25 * border;
+  // a small brass plate let into the centre of each grave slab
+  float plateX = (fx - 0.5) * len;
+  float plateY = (fy - 0.5) * rowW;
+  float plate = grave * (1.0 - smoothstep(0.1, 0.115, abs(plateX))) * (1.0 - smoothstep(0.1, 0.115, abs(plateY)));
+  stone = mix(stone, vec3(0.6, 0.46, 0.22) * (0.9 + 0.2 * noise(vW.xz * 30.0)), plate * 0.9);
   stone *= 0.88 + 0.2 * noise(vW.xz * 2.3) + 0.06 * noise(vW.xz * 11.0);
+  // rubbing wear: slab centres polished pale where feet cross them, the edges left darker
+  float rub = smoothstep(0.35, 0.8, noise(vW.xz * 0.9 + 2.0)) * smoothstep(0.08, 0.45, fx * (1.0 - fx)) * smoothstep(0.08, 0.45, fy * (1.0 - fy));
+  stone = mix(stone, stone * 1.14 + 0.012, rub * 0.7);
+  // stone chips: one slab corner in two has a crumbled notch, fresh pale stone about 3 cm in
+  float cornerX = step(0.5, hash(vec2(row + 0.5, col + 9.0)));
+  float cornerY = step(0.5, hash(vec2(row + 3.0, col + 0.5)));
+  float chipOn = step(0.45, hash(vec2(row, col + 9.0)));
+  float chipD = length(vec2(abs(fx - cornerX) * len, abs(fy - cornerY) * rowW) - vec2(0.03));
+  stone = mix(stone, stone * 1.3 + 0.02, chipOn * (1.0 - smoothstep(0.012, 0.02, chipD)));
   vec3 c = mix(uJoint, stone, joint);
   // bands of window light laid across the floor from the windows behind and left
   vec2 sd = normalize(vec2(uSun.x, uSun.z));

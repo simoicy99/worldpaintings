@@ -99,6 +99,9 @@ export function buildLamps(a: AtelierContext, pt: Painter3): Lamps {
   metal.add(boss, new THREE.Color('#2e2210'));
   boss.dispose();
   // the glass lamps, each on three fine chains from the disc
+  // gilt lips on the glass cups, and a small bronze bead at the middle of each suspension chain
+  const gilt = new Builder();
+  const beadGeo = new THREE.SphereGeometry(0.009, 5, 4);
   let pendant: THREE.Vector3 | null = null;
   for (const [u, v, dd] of CUPS) {
     const c = px(u, v, D + dd);
@@ -109,13 +112,23 @@ export function buildLamps(a: AtelierContext, pt: Painter3): Lamps {
     cg.translate(c.x, c.y, c.z);
     glass.add(cg, vary('#4e4d33', r(), 0.15));
     cg.dispose();
+    const lip = new THREE.TorusGeometry(0.124, 0.0065, 5, 16);
+    lip.rotateX(Math.PI / 2);
+    lip.translate(c.x, top.y, c.z);
+    gilt.add(lip, '#b48a34');
+    lip.dispose();
     for (let k = 0; k < 3; k++) {
       const ang = (k / 3) * Math.PI * 2 + r();
       const rim = top.clone().add(new THREE.Vector3(Math.cos(ang) * 0.12, 0, Math.sin(ang) * 0.12));
       const above = new THREE.Vector3(discC.x + (c.x - discC.x) * 0.85, discC.y - 0.02, discC.z + (c.z - discC.z) * 0.85);
       chain(metal, rim, above, 0.005);
+      const mid = rim.clone().lerp(above, 0.5);
+      const bead = beadGeo.clone().translate(mid.x, mid.y, mid.z);
+      metal.add(bead, '#3a2a14');
+      bead.dispose();
     }
   }
+  beadGeo.dispose();
   // the low central pendant (the anchor): a tall cylindrical glass with a bronze finial
   const pc = px(0.5507, 0.1727, D);
   pendant = pc;
@@ -133,6 +146,7 @@ export function buildLamps(a: AtelierContext, pt: Painter3): Lamps {
   chain(metal, px(0.565, 0.3, D + 0.5), low, 0.01);
   pt.mesh('chandelier:bronze', metal.build(), pt.mat('#3a2a14', 'object', { vc: true, face: 0 }), g);
   const glassMesh = pt.mesh('chandelier:glass', glass.build(), pt.mat('#4e4d33', 'object', { vc: true, face: 0, rough: 0.35 }), g);
+  pt.mesh('chandelier:gilt lips', gilt.build(), pt.mat('#b48a34', 'object', { vc: true, face: 0, rough: 0.3 }), g);
 
   // the other painted lamps: a low ring chandelier left of the aisle, a bronze bell, a dark globe
   const erase: Array<Array<[number, number]>> = [CHANDELIER_OUT];
@@ -405,6 +419,41 @@ export function buildFloorings(a: AtelierContext, pt: Painter3): Floorings {
       chain(skirt, b0, b1, 0.006, '#d6c08a');
     }
   }
+  // on the pile, just above the rug: a woven header tape where the fringe is knotted on, a row of
+  // diamonds along the two long borders, and the walked near edge faded to a pale tan
+  const lift = 0.0158;
+  const at = (s: number, t: number) => bil(s, t).setY(lift);
+  const flat = (p: THREE.Vector3, q: THREE.Vector3, r: THREE.Vector3, s: THREE.Vector3) => {
+    const up = new THREE.Vector3().subVectors(q, p).cross(new THREE.Vector3().subVectors(r, p));
+    if (up.y < 0) skirt.quad(p, s, r, q);
+    else skirt.quad(p, q, r, s);
+  };
+  for (const [p, q, out] of [
+    [corners[0], corners[1], -1],
+    [corners[3], corners[2], 1],
+  ] as const) {
+    const side = q.clone().sub(p);
+    const inward = new THREE.Vector3(-side.z, 0, side.x).normalize().multiplyScalar(-out * 0.024);
+    for (let k = 0; k < 24; k++) {
+      const a0 = p.clone().lerp(q, k / 24).setY(lift);
+      const a1 = p.clone().lerp(q, (k + 1) / 24).setY(lift);
+      skirt.color(k % 2 ? '#7a2418' : '#c49a46');
+      flat(a0, a1, a1.clone().add(inward), a0.clone().add(inward));
+    }
+  }
+  const Wd = corners[0].distanceTo(corners[3]);
+  const Ld = corners[0].distanceTo(corners[1]);
+  const da = 0.045 / Wd;
+  const db = 0.04 / Ld;
+  skirt.color('#e2c46e');
+  for (const t of [0.075, 0.9]) {
+    for (let i = 0; i < 9; i++) {
+      const s = 0.1 + (i / 8) * 0.8;
+      flat(at(s, t - db), at(s + da, t), at(s, t + db), at(s - da, t));
+    }
+  }
+  skirt.color('#b59466');
+  for (let k = 0; k < 12; k++) flat(at(k / 12, 0.965), at((k + 1) / 12, 0.965), at((k + 1) / 12, 1), at(k / 12, 1));
   pt.mesh('prayer rug:edge', skirt.build(), pt.mat('#8a6420', 'object', { vc: true, face: 0 }), g, false);
 
   // saff carpets over the prayer floor in the bays left of the aisle, where the painter does not look

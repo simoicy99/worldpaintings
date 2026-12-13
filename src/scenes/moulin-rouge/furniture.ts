@@ -8,6 +8,7 @@ export const CANE = '#8c6a33';
 export const MARBLE = '#cfc6b2';
 export const IRON = '#1f1a16';
 export const BRASS = '#a7843a';
+const FOIL = '#b89a46';
 
 /** Tube along a smooth 3D curve, in the parent's local frame. */
 export function tube(name: string, pts: THREE.Vector3[], r: number, mat: THREE.Material, parent: THREE.Object3D, closed = false): THREE.Mesh {
@@ -53,6 +54,8 @@ export function bentwood(a: AtelierContext, name: string, x: number, z: number, 
   // front legs, splayed
   for (const sx of [-1, 1]) {
     a.limb(`${name}:leg`, [sx * 0.13, 0.45, -0.13], [sx * 0.17, 0, -0.18], 0.017, 0.013, wood, g);
+    // brass shoe capping each splayed foot, sitting on the floor
+    a.ellipsoid(`${name}:shoe`, [sx * 0.17, 0.014, -0.18], [0.02, 0.014, 0.02], BRASS, g);
   }
   const ring = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.009, 6, 30), mat);
   ring.rotation.x = Math.PI / 2;
@@ -71,10 +74,18 @@ export function cafeTable(a: AtelierContext, name: string, x: number, z: number,
   top.position.y = 0.72;
   top.castShadow = top.receiveShadow = true;
   g.add(top);
-  const edge = new THREE.Mesh(new THREE.TorusGeometry(r, 0.012, 6, 40), a.material(BRASS));
-  edge.rotation.x = Math.PI / 2;
-  edge.position.y = 0.72;
-  g.add(edge);
+  // rolled rim: the marble turned over a half-round bead at the edge
+  const roll = new THREE.Mesh(new THREE.TorusGeometry(r - 0.004, 0.017, 8, 40), a.material(MARBLE));
+  roll.rotation.x = Math.PI / 2;
+  roll.position.y = 0.72;
+  roll.castShadow = roll.receiveShadow = true;
+  g.add(roll);
+  // grey veins laid just over the marble top, kept inside the disc
+  const vein = a.material('#8d8775');
+  const P = (u: number, w: number) => new THREE.Vector3(u * r, 0.7365, w * r);
+  tube(`${name}:vein`, [P(-0.85, -0.25), P(-0.4, -0.05), P(0, 0.15), P(0.45, 0.05), P(0.8, 0.3)], 0.0028, vein, g);
+  tube(`${name}:vein`, [P(-0.2, -0.85), P(0, -0.5), P(0.12, -0.2), P(0.05, 0.1)], 0.0018, vein, g);
+  tube(`${name}:vein`, [P(0.45, 0.05), P(0.6, -0.2), P(0.75, -0.45)], 0.0018, vein, g);
   a.limb(`${name}:pedestal`, [0, 0.06, 0], [0, 0.7, 0], 0.035, 0.022, IRON, g);
   a.ellipsoid(`${name}:knop`, [0, 0.36, 0], [0.045, 0.06, 0.045], IRON, g);
   for (let k = 0; k < 3; k++) {
@@ -124,12 +135,18 @@ export function bottle(a: AtelierContext, name: string, at: THREE.Vector3, h: nu
   const label = new THREE.Mesh(new THREE.CylinderGeometry(r * 1.01, r * 1.01, h * 0.22, 16, 1, true), a.material(hash(seed, 5) > 0.5 ? '#d9c9a0' : '#b8473a'));
   label.position.set(at.x, at.y + h * 0.36, at.z);
   parent.add(label);
+  // tin-foil capsule over the neck, turned over at the lip
+  const foil: Array<[number, number]> = [[r * 0.3, h * 0.8], [r * 0.41, h * 0.83], [r * 0.42, h * 0.93], [r * 0.46, h * 0.955], [r * 0.4, h * 0.97], [0, h * 0.97]];
+  const cap = new THREE.Mesh(lathe(foil, at, 16), a.material(FOIL));
+  cap.name = `${name}:foil`;
+  cap.castShadow = true;
+  parent.add(cap);
 }
 
 /** Small stemmed glass or tumbler. */
 export function smallGlass(a: AtelierContext, at: THREE.Vector3, parent: THREE.Object3D, stem = true): void {
   const prof: Array<[number, number]> = stem
-    ? [[0, 0], [0.03, 0.002], [0.004, 0.012], [0.004, 0.07], [0.03, 0.1], [0.034, 0.15]]
+    ? [[0, 0], [0.026, 0], [0.031, 0.004], [0.031, 0.009], [0.024, 0.012], [0.004, 0.02], [0.004, 0.07], [0.03, 0.1], [0.034, 0.15]]
     : [[0, 0], [0.032, 0.002], [0.036, 0.1]];
   const m = new THREE.Mesh(lathe(prof, at, 16), glassMaterial(a));
   m.name = 'glass';
