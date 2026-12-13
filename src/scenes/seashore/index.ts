@@ -21,6 +21,7 @@ export const createWorld = makeAtelier({
   fov: CAM.fov,
   pitch: CAM.pitch,
   kind: 'outdoor',
+  canopyEdge: true,
   sky: ['#6f93c8', '#cfd0d4', '#a9b8c2'],
   floor: ['#8f8c72', '#5c6a58'],
   horizon: CAM.horizon,

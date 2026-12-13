@@ -63,6 +63,8 @@ export interface QuadOpts {
   feather?: boolean;
   /** horns (cows): tip offsets in head frame [side, up, fwd] */
   horns?: boolean;
+  /** horses only: tapered cheek, slim leather bridle, dark pointed ears (opt-in) */
+  bridle?: boolean;
 }
 
 const V = () => new THREE.Vector3();
@@ -142,22 +144,27 @@ export function quadPrims(j: QuadJoints, R: QuadRegions, o: QuadOpts = {}): Prim
     // dorsal of the neck: toward the crest (away from the breast side)
     const depthR = ((cow ? 0.3 : 0.28) - 0.13 * t) * s;
     const sideR = ((cow ? 0.2 : 0.17) - 0.07 * t) * s;
+    // bridle horses: the upper neck narrows toward the poll (to about 55% of its depth there), so the ears stand proud of it
+    const taper = (u: number): number => (o.bridle && !cow ? 1 - 0.45 * u : 1);
+    const N1 = nk.length - 1;
     const n = Math.max(2, Math.ceil(len / (0.12 * s)));
     for (let k = 0; k <= n; k++) {
       const p = a.clone().lerp(b, k / n);
-      out.push(ellipsoid(p, [sideR, depthR, Math.max(sideR, len / n)], { ...coat, k: 0.1, axes: ax }));
+      const f = taper(t + k / n / N1);
+      out.push(ellipsoid(p, [sideR * f, depthR * f, Math.max(sideR * f, len / n)], { ...coat, k: 0.1, axes: ax }));
     }
     // crest and mane along the dorsal edge
     if (o.mane && !cow) {
+      const f = taper(t + 0.5 / N1);
       const up = ax[1].clone();
       // the mane lies on the side of the neck facing away from the breast
       const toBreast = j.breast.clone().sub(p0(a, b));
       if (up.dot(toBreast) > 0) up.negate();
-      const m0 = a.clone().addScaledVector(up, depthR * 0.85);
-      const m1 = b.clone().addScaledVector(up, depthR * 0.75);
-      out.push(cone(m0, m1, 0.07 * s, 0.06 * s, { region: R.mane, k: 0.04, disp: strands(up.clone().add(dir.clone().multiplyScalar(0.3)), 140, 0.012, i * 3.1) }));
+      const m0 = a.clone().addScaledVector(up, depthR * f * 0.85);
+      const m1 = b.clone().addScaledVector(up, depthR * f * 0.75);
+      out.push(cone(m0, m1, 0.07 * s * f, 0.06 * s * f, { region: R.mane, k: 0.04, disp: strands(up.clone().add(dir.clone().multiplyScalar(0.3)), 140, 0.012, i * 3.1) }));
       const hang = m0.clone().lerp(m1, 0.5).addScaledVector(L, 0.07 * s).addScaledVector(up, -0.05 * s);
-      out.push(ellipsoid(hang, [0.03 * s, 0.11 * s, Math.max(0.05, len * 0.45)], { region: R.mane, k: 0.04, axes: ax, disp: strands(up, 120, 0.01, i) }));
+      out.push(ellipsoid(hang, [0.03 * s * f, 0.11 * s * f, Math.max(0.05, len * 0.45)], { region: R.mane, k: 0.04, axes: ax, disp: strands(up, 120, 0.01, i) }));
     }
   }
 
@@ -173,7 +180,26 @@ export function quadPrims(j: QuadJoints, R: QuadRegions, o: QuadOpts = {}): Prim
   out.push(ellipsoid(at(0.14, -0.02), [(cow ? 0.13 : 0.105) * s, 0.1 * s, 0.13 * s], { ...coat, k: 0.05, axes: hAx }));
   out.push(ellipsoid(at(0.36, -0.07), [(cow ? 0.12 : 0.1) * s, 0.12 * s, 0.15 * s], { ...coat, k: 0.06, axes: hAx }));
   out.push(cone(at(0.2, 0.02), at(0.86, -0.01), (cow ? 0.1 : 0.075) * s, (cow ? 0.085 : 0.06) * s, { ...coat, k: 0.06 }));
-  out.push(ellipsoid(at(0.9, -0.04), [(cow ? 0.1 : 0.075) * s, (cow ? 0.08 : 0.075) * s, 0.08 * s], { region: R.muzzle, k: 0.04, axes: hAx }));
+  // bridle horses: a fuller muzzle bulb (x1.2)
+  const mb = o.bridle && !cow ? 1.2 : 1;
+  out.push(ellipsoid(at(0.9, -0.04), [(cow ? 0.1 : 0.075) * s * mb, (cow ? 0.08 : 0.075) * s * mb, 0.08 * s * mb], { region: R.muzzle, k: 0.04, axes: hAx }));
+  if (o.bridle && !cow) {
+    // a tapered cheek and jaw under the cranium, so the skull is not dwarfed by the neck
+    for (const sg of [-1, 1]) out.push(ellipsoid(at(0.5, -0.13, sg * 0.07), [0.065 * s, 0.07 * s, 0.11 * s], { ...coat, k: 0.04, axes: hAx }));
+    // dark accent on each nostril
+    for (const sg of [-1, 1]) out.push(ellipsoid(at(0.98, 0.0, sg * 0.04), [0.012 * s, 0.02 * s, 0.014 * s], { region: R.eye, k: 0.004, axes: hAx }));
+    // slim dark leather: browband over the poll, cheek straps, noseband round the muzzle
+    const leather = { region: R.muzzle, k: 0.008 };
+    out.push(cone(at(0.06, 0.1, -0.1), at(0.06, 0.1, 0.1), 0.011 * s, 0.011 * s, leather));
+    out.push(cone(at(0.76, -0.03, -0.085), at(0.76, -0.03, 0.085), 0.01 * s, 0.01 * s, leather));
+    for (const sg of [-1, 1]) {
+      out.push(cone(at(0.08, 0.06, sg * 0.1), at(0.74, -0.03, sg * 0.085), 0.008 * s, 0.008 * s, leather));
+      // dark inner ear pointing up and out, contrasting with the coat
+      const eb = at(0.06, 0.04, sg * 0.05);
+      const etip = eb.clone().addScaledVector(fUp, 0.05 * s).addScaledVector(hd, -0.12 * s).addScaledVector(hSide, sg * 0.03 * s);
+      out.push(cone(eb.clone().addScaledVector(fUp, 0.02 * s), etip, 0.02 * s, 0.004 * s, { region: R.muzzle, k: 0.008 }));
+    }
+  }
   for (const sg of [-1, 1]) {
     // eyes, set out under a bony brow
     out.push(ellipsoid(at(0.3, 0.02, sg * (cow ? 0.115 : 0.095)), [0.024 * s, 0.022 * s, 0.03 * s], { region: R.eye, k: 0.008, axes: hAx }));
@@ -184,7 +210,7 @@ export function quadPrims(j: QuadJoints, R: QuadRegions, o: QuadOpts = {}): Prim
     const eb = at(0.06, 0.04, sg * (cow ? 0.1 : 0.05));
     const tip = cow
       ? eb.clone().addScaledVector(hSide, sg * 0.17 * s).addScaledVector(hd, 0.04 * s).addScaledVector(fUp, -0.02 * s)
-      : eb.clone().addScaledVector(fUp, 0.05 * s).addScaledVector(hd, -0.12 * s).addScaledVector(hSide, sg * 0.03 * s);
+      : eb.clone().addScaledVector(fUp, (o.bridle ? 0.075 : 0.05) * s).addScaledVector(hd, -0.12 * s).addScaledVector(hSide, sg * 0.03 * s);
     out.push(cone(eb, tip, (cow ? 0.045 : 0.035) * s, 0.01 * s, { ...coat, k: 0.015 }));
     if (cow && o.horns) {
       const hb = at(0.02, 0.07, sg * 0.08);

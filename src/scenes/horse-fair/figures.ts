@@ -103,10 +103,11 @@ export const PROCESSION: Figure[] = [
       croup: J(0.418, 0.585, 10.4),
       dock: J(0.403, 0.605, 10.45),
       breast: J(0.498, 0.565, 9.85),
-      neck: [J(0.478, 0.47, 9.9), J(0.482, 0.425, 9.88)],
-      poll: J(0.49, 0.38, 9.85),
-      muzzle: J(0.501, 0.457, 9.75),
-      face: new THREE.Vector3(0.55, 0.25, 0.8),
+      // neck leaves the withers and rises to the poll; the head hangs forward from it, its muzzle nearer the painter
+      neck: [J(0.478, 0.47, 9.92), J(0.472, 0.431, 9.95)],
+      poll: J(0.493, 0.388, 9.82),
+      muzzle: J(0.498, 0.47, 9.565),
+      face: new THREE.Vector3(0.45, 0.1, 1).normalize(),
       left: new THREE.Vector3(0, 0, 1),
       legs: [
         { fore: true, top: J(0.497, 0.585, 9.75), knee: J(0.519, 0.64, 9.72), fetlock: J(0.508, 0.672, 9.72), hoof: J(0.499, 0.688, 9.72) },
@@ -195,15 +196,18 @@ export function buildProcession(a: AtelierContext, occluders: THREE.Object3D[]):
     const own = new Outline(view, parts.map(([r]) => r));
     const field = new Field(0.08);
     const raw = !!(globalThis as { __rigRaw?: boolean }).__rigRaw && !!f.rig;
-    if (!raw) for (const [ring, depth] of parts) field.add(inflate(parts.length > 1 ? new Outline(view, [ring]) : own, { depth, k: f.rig ? 0.3 : kAt(f), pad, region: COAT, blend: 0.05 }));
+    // white-rearing: the anatomical quad rig alone carries the forehand, so its inflated hull (which filled a second head behind the real one) is dropped
+    const noHull = !!f.rig && f.name === 'white-rearing';
+    if (!raw && !noHull) for (const [ring, depth] of parts) field.add(inflate(parts.length > 1 ? new Outline(view, [ring]) : own, { depth, k: f.rig ? 0.3 : kAt(f), pad, region: COAT, blend: 0.05 }));
     if (f.rig) {
       const J = (u: number, v: number, d: number) => view.at(u, v, d);
       const G = (u: number, v: number) => -a.fromGround(u, v).z;
-      field.add(quadPrims(f.rig(J, G), { coat: COAT, mane: MANE, hoof: HOOF, eye: EYE, muzzle: MUZZLE }, { mane: true, feather: true }));
+      field.add(quadPrims(f.rig(J, G), { coat: COAT, mane: MANE, hoof: HOOF, eye: EYE, muzzle: MUZZLE }, { mane: true, feather: true, bridle: noHull }));
     }
     const hull = new Outline(view, [...parts.map(([r]) => r), ...(f.behind ?? [])]);
     // (review: ?rig-raw shows the anatomy untrimmed)
-    field.clip = raw ? null : hull.hull(pad);
+    // the rig-only white horse is not trimmed, so its upper head and ears pass through the outline hull
+    field.clip = raw || noHull ? null : hull.hull(pad);
     const extra: Prim[] = [];
     if (f.mass) {
       const [u, v, dd, rx, ry, rz] = f.mass;

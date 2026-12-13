@@ -381,17 +381,21 @@ float scIn = step(1e-3, scC.z) * smoothstep(0.0, 0.003, min(min(scUv.x, 1.0 - sc
 vec2 scT = vec2(clamp(scUv.x, 0.0, 1.0), 1.0 - clamp(scUv.y, 0.0, 1.0));
 float scDm = texture2D(uDepth, scT).r;
 float scE = uEps.x + uEps.y * scZ;
-float scVis = 1.0 - smoothstep(scE, 2.0 * scE, scZ - scDm);
+float scVis = 1.0 - smoothstep(scE, 3.0 * scE, scZ - scDm);
 vec3 scToEye = normalize(uEyeP - vSW);
-vec3 scFn = normalize(cross(dFdx(vSW), dFdy(vSW)));
-scFn *= dot(scFn, vSN) < 0.0 ? -1.0 : 1.0;
-float scFace = smoothstep(0.06, 0.32, dot(scFn, scToEye));
-float scOff = smoothstep(0.0004, 0.008, 1.0 - dot(normalize(cameraPosition - vSW), scToEye));
+// smooth interpolated normal: triangle derivatives zigzag along source-projection edges
+vec3 scFn = normalize(vSN);
+float scFace = smoothstep(0.0, 0.45, dot(scFn, scToEye));
+// the canvas is abandoned earlier on approach: fully baked by ~2.4 m, starting at ~4 m
+float scNear = 1.0 - smoothstep(2.4, 4.0, length(cameraPosition - vSW));
+float scOff = max(smoothstep(0.0004, 0.008, 1.0 - dot(normalize(cameraPosition - vSW), scToEye)), scNear);
 float scOwn = smoothstep(0.3, 0.9, vOwn);
 float scAng = 1.0 - dot(normalize(cameraPosition - vSW), scToEye);
 // well off the painter's line the canvas would smear across the form: its colours are baked into the surface instead
 float scFar = 1.0 - smoothstep(0.035, 0.13, scAng);
-float scFront = uCanvasOn * scIn * scVis * clamp(vProj, 0.0, 1.0) * mix(1.0, scFace * scOwn * scFar, scOff);
+// baked chest and skull masks (aProj = 1 + mask): the source projection fades off there as the visitor moves, kept at the starting view
+float scMk = clamp(vProj - 1.0, 0.0, 1.0);
+float scFront = uCanvasOn * scIn * scVis * clamp(vProj, 0.0, 1.0) * mix(1.0, scFace * scOwn * scFar, scOff) * (1.0 - scMk * scOff);
 vec3 scPaint = texture2D(uOrig, scT).rgb;
 // brush grain on the baked colour: soft strokes in world space
 float scG = scNoise(vSW * vec3(9.0, 23.0, 9.0)) * 0.6 + scNoise(vSW * 41.0) * 0.4;
@@ -726,6 +730,17 @@ export class Canvas {
     const q = new THREE.Vector3();
     const known = new Uint8Array(n);
     const rgb = new Float32Array(n * 3);
+    // white-rearing only: a pearl-grey chest and a warm dark skull behind the muzzle, feathered, past depth 9.70 so the real head stays clear
+    const white = r.spec.name === 'white-rearing:sculpt';
+    const mask = new Float32Array(n);
+    const tone = new Uint8Array(n);
+    const sm = (a: number, b: number, t: number): number => {
+      const k = Math.min(1, Math.max(0, (t - a) / (b - a)));
+      return k * k * (3 - 2 * k);
+    };
+    const fract = (x: number): number => x - Math.floor(x);
+    const grain = new Float32Array(n);
+    const PEARL = new THREE.Color(0.9, 0.84, 0.72), WARM = new THREE.Color(0.36, 0.25, 0.16);
     const regs = r.spec.regions;
     const base = new Map<number, THREE.Color>();
     for (const [k, rp] of Object.entries(regs)) base.set(Number(k), new THREE.Color(rp.color));
@@ -736,6 +751,18 @@ export class Canvas {
       p.fromBufferAttribute(pa, i).applyMatrix4(M);
       q.fromBufferAttribute(na, i).applyMatrix3(N3).normalize();
       const [u, vv, z] = v.uvz(p.x, p.y, p.z);
+      if (white) {
+        const dk = sm(9.695, 9.733, z);
+        // an oval falloff: full inside the inner ellipse, fading smoothly out to the outer one, with a little irregular jitter
+        const ex = (u - 0.498) / 0.019, ey = (vv - 0.477) / 0.021;
+        const jig = 1 + 0.08 * (fract(Math.sin(u * 431.7 + vv * 267.1) * 43758.5453) - 0.5);
+        const chest = 1 - sm(1.0, 2.6, Math.hypot(ex, ey) * jig);
+        const mane = sm(0.446, 0.46, u) * (1 - sm(0.508, 0.522, u)) * (1 - sm(0.376, 0.39, vv));
+        mask[i] = dk * Math.max(chest, mane);
+        tone[i] = mane > chest ? 1 : 0;
+        // irregular coat grain, a few percent either way
+        grain[i] = 1 + 0.05 * (fract(Math.sin(p.x * 613.1 + p.y * 287.7 + p.z * 91.3) * 43758.5453) - 0.5);
+      }
       const reg = r.region[i];
       const rp = regs[reg];
       const ownK = r.spec.own ? this.owns(ri, u, vv) : 0;
@@ -840,6 +867,13 @@ export class Canvas {
         const w = Math.min(1, dist[i] / 0.35);
         c.lerp(m, 0.3 + 0.6 * w);
       } else c.copy(m);
+      if (white && mask[i] > 0) {
+        // shaded by the surface normal and AO, so no hard edge; the source projection fades off here when the visitor moves
+        q.fromBufferAttribute(na, i).applyMatrix3(N3).normalize();
+        const lit = 0.8 + 0.2 * (0.5 + 0.5 * q.y) - 0.15 * (1 - r.ao[i]);
+        c.lerp(tone[i] ? WARM : PEARL, mask[i]).multiplyScalar(lit * grain[i]);
+        proj.setX(i, 1 + mask[i]);
+      }
       const k = 1 - strength * (1 - r.ao[i]) * 0.6;
       col.setXYZ(i, c.r * k, c.g * k, c.b * k);
     }

@@ -4,9 +4,26 @@ import { BANK, bounded, dustSkin, hayCart, height, litter, PADDOCK, planeTree, r
 import { buildHorse, type HorseOptions } from './horse';
 import { buildPerson } from './people';
 import { buildProcession } from './figures';
-import { ell, exposed, fitBehind, onGround, seeded, type V3 } from './sculpt';
+import { exposed, fitBehind, onGround, seeded, type V3 } from './sculpt';
 import * as T from './traces';
 import type { Ring } from './traces';
+import { leafCrown } from '../../atelier/flora';
+
+/** A physical leaf crown (shared flora kit) with the same name, seat and radii an ellipsoid mass had. */
+function leafMass(name: string, c: V3, radii: V3, color: string, parent: THREE.Object3D, crownMaterial: THREE.Material): THREE.Mesh {
+  const masses = [
+    { center: [0, 0, 0] as V3, radius: radii },
+    { center: [radii[0] * 0.5, -radii[1] * 0.2, radii[2] * 0.3] as V3, radius: [radii[0] * 0.6, radii[1] * 0.6, radii[2] * 0.6] as V3 },
+    { center: [-radii[0] * 0.45, radii[1] * 0.25, -radii[2] * 0.3] as V3, radius: [radii[0] * 0.55, radii[1] * 0.5, radii[2] * 0.55] as V3 },
+  ];
+  const m = new THREE.Mesh(leafCrown(masses, color, `horse-fair:${name}:${c.map((v) => v.toFixed(2)).join(',')}`), crownMaterial);
+  m.name = name;
+  m.castShadow = true;
+  m.receiveShadow = true;
+  m.position.set(...c);
+  parent.add(m);
+  return m;
+}
 
 /**
  * Rosa Bonheur, The Horse Fair (1852–55). The Metropolitan Museum of Art, 87.25.
@@ -132,6 +149,8 @@ const headingOf = (dx: number, dz: number) => Math.atan2(-dz, dx);
 /* ------------------------------------------------------------------ build */
 
 function build(a: AtelierContext): void {
+  // one crown material for this build only, shared by its crowns and released with it
+  const crownMat = new THREE.MeshStandardMaterial({ color: '#ffffff', vertexColors: true, roughness: 1, side: THREE.DoubleSide });
   const groups: Record<string, THREE.Group> = {};
   const relief = (p: Painted) => {
     const g = a.relief({ name: p.name, outline: p.ring, depth: p.depth, thickness: p.thickness, color: p.color, shape: p.shape ?? 'rounded', base: p.base });
@@ -210,8 +229,9 @@ function build(a: AtelierContext): void {
       [0.968, 24],
     ] as const) {
       const p0 = a.pixel(u, 0, d);
-      p0.y += 0.5;
-      const p1 = p0.clone().add(new THREE.Vector3(0.2, 4.2, -0.3));
+      // base sunk 1.7 m into the crown; the top stays where it was
+      p0.y -= 1.2;
+      const p1 = p0.clone().add(new THREE.Vector3(0.2, 5.9, -0.3));
       a.limb('avenue-trunk-upper', arr(p0), arr(p1), 0.36, 0.26, '#4a4638', crown);
       for (let b = 0; b < 4; b++) {
         const ang = rr() * Math.PI * 2;
@@ -219,21 +239,31 @@ function build(a: AtelierContext): void {
         a.limb('avenue-bough', arr(p0.clone().lerp(p1, 0.5 + rr() * 0.5)), arr(q), 0.2, 0.07, '#4f4a3a', crown);
         for (let f = 0; f < 3; f++) {
           const c = q.clone().add(new THREE.Vector3((rr() - 0.5) * 2.4, (rr() - 0.2) * 1.6, (rr() - 0.5) * 2.4));
-          const m = ell(a, 'avenue-leaf-mass', arr(c), [1.4 + rr(), 1.0 + rr() * 0.6, 1.4 + rr()], rr() > 0.5 ? '#4f5537' : '#5d6240', crown, true);
+          const m = leafMass('avenue-leaf-mass', arr(c), [1.4 + rr(), 1.0 + rr() * 0.6, 1.4 + rr()], rr() > 0.5 ? '#4f5537' : '#5d6240', crown, crownMat);
           fitBehind(a, m, c, [], 0.2);
         }
       }
     }
     // the crown carries on above the top of the canvas: leaf masses seated just over the frame line
     for (let i = 0; i < 34; i++) {
-      const u = 0.66 + rr() * 0.36;
-      const d = 19 + rr() * 9;
-      const ry = 0.9 + rr() * 0.8;
+      // the first nineteen are seated on the top edge of the 6 m relief at D 18-19 (about -0.45..0.40 m from its line), smaller and unfitted; the rest rise into the branches as before
+      const seat = i < 19;
+      const u = seat ? 0.7 + rr() * 0.315 : 0.66 + rr() * 0.36;
+      const d = seat ? 18 + rr() * 1.0 : 19 + rr() * 9;
+      const ry = seat ? 0.55 + rr() * 0.35 : 0.9 + rr() * 0.8;
       const c = a.pixel(u, 0, d);
-      c.y += ry + 0.35 + rr() * 4.5;
-      const m = ell(a, 'avenue-leaf-mass', arr(c), [1.3 + rr() * 1.1, ry, 1.3 + rr() * 1.1], rr() > 0.5 ? '#4f5537' : rr() > 0.5 ? '#5d6240' : '#464b31', crown, true);
+      c.y += seat ? -0.45 + rr() * 0.85 : ry + 0.35 + rr() * 4.5;
+      const size: [number, number, number] = seat ? [0.8 + rr() * 0.5, ry, 0.8 + rr() * 0.5] : [1.3 + rr() * 1.1, ry, 1.3 + rr() * 1.1];
+      const m = leafMass('avenue-leaf-mass', arr(c), size, rr() > 0.5 ? '#4f5537' : rr() > 0.5 ? '#5d6240' : '#464b31', crown, crownMat);
       m.rotation.y = rr() * Math.PI;
-      fitBehind(a, m, c, [], 0.3);
+      if (!seat) fitBehind(a, m, c, [], 0.3);
+    }
+    // fourteen overlapping clumps seated over the top of the crown-right relief, so no sky shows between it and the leaves
+    for (let i = 0; i < 14; i++) {
+      const u = 0.705 + ((1.03 - 0.705) * i) / 13 + (rr() - 0.5) * 0.02;
+      const c = a.pixel(u, 0.01 + (rr() - 0.5) * 0.036, 16.9);
+      const r = 0.8 + rr() * 0.3;
+      leafMass('avenue-leaf-clump', arr(c), [r, r * 0.8, r], rr() > 0.5 ? '#4f5537' : '#5d6240', crown, crownMat);
     }
   }
 
@@ -419,6 +449,7 @@ const spec: AtelierSpec = {
   fov: FOV,
   pitch: PITCH,
   kind: 'outdoor',
+  canopyEdge: true,
   // storm-grey zenith, the pale band over the dome, warm dust light low down
   sky: ['#575a5c', '#b6b2a5', '#cdc5ae'],
   floor: ['#8e7752', '#5a4a34'],

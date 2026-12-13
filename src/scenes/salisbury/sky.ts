@@ -224,8 +224,10 @@ export function buildSky(t: Tools): void {
         // walks off, when the trees and the church leave their painted places and stand on their own.
         float away = smoothstep(0.6, 4.5, distance(cameraPosition.xz, uEye.xz));
         // off the easel the canvas has no border either: its last tenth dissolves into the wider sky
-        float rim = smoothstep(0.0, 0.11, uv.x) * smoothstep(0.0, 0.11, 1.0 - uv.x) * smoothstep(0.0, 0.14, uv.y);
-        float open = inside * mix(1.0, rim, away) * (1.0 - away * texture2D(uMask, cuv).r);
+        // the irregular rim is on at every distance: a narrow feather on the top and both sides only
+        float wob = 0.01 * (vnoise(d.xy * 37.0 + 2.3) * 2.0 - 1.0);
+        float rim = smoothstep(0.012 + wob, 0.077 + wob, uv.x) * smoothstep(0.012 + wob, 0.077 + wob, 1.0 - uv.x) * smoothstep(0.014 + wob, 0.092 + wob, uv.y);
+        float open = inside * rim * (1.0 - away * texture2D(uMask, cuv).r);
         vec3 col = mix(empty, texture2D(uOrig, vec2(cuv.x, 1.0 - cuv.y)).rgb, open);
 
         float alpha = (1.0 - smoothstep(0.66, 1.08, abs(az))) * (1.0 - smoothstep(0.8, 1.22, el));

@@ -34,6 +34,22 @@ export function buildCathedral(t: Tools): void {
   const RUSSET = ['#4f4526', '#6a5a34', '#84703c', '#9a8a50'];
   t.leaves('meadow:west-thicket:body', P(0.335, 0.722, 124.5), [3.0, 4.1, 3.2], RUSSET);
   t.leaves('meadow:west-thicket:foot', P(0.33, 0.748, 123.5), [3.2, 2.2, 3.4], RUSSET);
+  // a natural clump of russet foliage behind the elder elm, 4-6 m masses, that softens the stone's exposed edge against the stream
+  t.leaves('meadow:west-thicket:clump-a', P(0.343, 0.727, 122), [5.0, 4.0, 4.6], RUSSET);
+  t.leaves('meadow:west-thicket:clump-b', P(0.352, 0.715, 121.5), [4.2, 3.4, 4.0], RUSSET);
+  t.leaves('meadow:west-thicket:clump-c', P(0.334, 0.744, 122.6), [4.8, 3.2, 4.4], RUSSET);
+  // a hedgerow of uneven russet and olive thickets at depth ~150, from u .31 to .526, on the true ground (centre at ground + 0.7r);
+  // it casts over the dark branch ends behind the small tree and runs the west thicket's jagged end into the meadow
+  const HEDGE = ['#5f5a2c', '#6d5a30', '#4e4a26', '#7c6634'];
+  for (let i = 0; i < 14; i++) {
+    const u = 0.31 + 0.216 * ((i * 0.41) % 1);
+    const v = 0.709 + 0.041 * ((i * 0.67) % 1);
+    const d = 148 + 4 * ((i * 0.23) % 1);
+    const r = 3 + 4 * ((i * 0.37) % 1);
+    const c = P(u, v, d);
+    c.y = a.ground(c.x, c.z) + 0.7 * r;
+    t.leaves(`meadow:west-hedge:${i}`, c, [r, r * 0.8, r], HEDGE, g);
+  }
   const wall = a.relief({ name: 'cathedral:garden-wall', outline: GARDEN_WALL, depth: 215, thickness: 1.2, color: '#b3a27e', shape: 'hard', base: false });
   g.add(wall);
   // coping and three piers along the garden wall, behind its painted face
@@ -196,6 +212,38 @@ export function buildCathedral(t: Tools): void {
   door.position.set(pc.x, (pc.y + 0.6 + sill) / 2, pc.z - 0.5);
   portal.add(door);
   a.mark('portal', door, P(0.579167, 0.711903, FACE - 0.4));
+
+  /* ----- clothing: the nave, aisle, buttresses, pinnacles and lead roofs carry the museum's own paint ----- */
+  // golden limestone and weathered lead, each sampled from its own patch of the original and tinted for depth
+  // unlit, so the nave's shadow side keeps its own paint rather than going dark under the west side
+  const stoneMat = new THREE.MeshBasicMaterial({ map: a.original, color: '#fff4df' });
+  const leadMat = new THREE.MeshBasicMaterial({ map: a.original, color: '#eef2ff' });
+  // remap the painted position of each vertex (a.project) linearly onto the chosen patch of the original;
+  // the stone takes a taller weathered slice (v .64-.731) over the nave's painted band (v .635-.766)
+  const patchUV = (pos: THREE.BufferAttribute, lead: boolean): Float32Array => {
+    const [u0, u1, v0, v1] = lead ? [0.448, 0.536, 0.611, 0.64] : [0.507, 0.555, 0.64, 0.731];
+    const [pv0, pv1] = lead ? [0.36, 0.77] : [0.635, 0.766];
+    const uv = new Float32Array(pos.count * 2);
+    for (let i = 0; i < pos.count; i++) {
+      const q = a.project(new THREE.Vector3(pos.getX(i), pos.getY(i), pos.getZ(i)));
+      const su = q ? Math.min(1, Math.max(0, (q.u - 0.3) / 0.35)) : 0.5;
+      const sv = q ? Math.min(1, Math.max(0, (q.v - pv0) / (pv1 - pv0))) : 0.5;
+      const tu = u0 + su * (u1 - u0);
+      const tv = v0 + sv * (v1 - v0);
+      uv[i * 2] = tu;
+      uv[i * 2 + 1] = 1 - tv;
+    }
+    return uv;
+  };
+  g.traverse((o) => {
+    const m = o as THREE.Mesh;
+    if (!m.isMesh || m.name.includes('lancet')) return;
+    if (!(m.name.startsWith('nave:') || m.name.startsWith('west-front'))) return;
+    const lead = m.name.includes('roof');
+    const pos = m.geometry.getAttribute('position') as THREE.BufferAttribute;
+    m.geometry.setAttribute('uv', new THREE.BufferAttribute(patchUV(pos, lead), 2));
+    m.material = lead ? leadMat : stoneMat;
+  });
 }
 
 /** Six faces of a block whose near and far ends share the image rect [u0, u1] x [v0, v1]. */

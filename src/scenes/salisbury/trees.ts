@@ -9,6 +9,12 @@ const DARK_LEAF = ['#2c3220', '#3a4126', '#4b502d', '#5f5932'];
 const OAK_LEAF = ['#3d4b24', '#50602c', '#667033', '#7c7a3a'];
 const WILLOW_LEAF = ['#5b6a2c', '#7a8438', '#98a049', '#b0b060'];
 
+/** A seeded stream, so the leaf clumps that break the frame's edges are the same on every build. */
+function seededRandom(seed: number): () => number {
+  let s = seed;
+  return () => (s = (s * 16807) % 2147483647) / 2147483647;
+}
+
 /** The leaning elm: traced trunk, four traced crown masses at their own depths, real boughs and leaf masses in depth. */
 export function buildLeaningElm(t: Tools): void {
   const { a, P } = t;
@@ -69,6 +75,26 @@ export function buildSmallTree(t: Tools): void {
   // twigs reaching back and forward out of the painted plane
   t.limbs('small-tree:twig-a', [P(0.47, 0.712, D), P(0.48, 0.68, D + 1.3), P(0.485, 0.655, D + 2)], 0.07, 0.02, '#4f4434', g);
   t.limbs('small-tree:twig-b', [P(0.42, 0.745, D), P(0.425, 0.7, D + 2.2), P(0.44, 0.668, D + 3.2)], 0.07, 0.02, '#4f4434', g);
+  // russet and olive clumps breaking the semicircular rim, in front of the nave's painted crown only
+  const clumpTones = [['#6b5a2e', '#7a6434'], ['#5e5a2a', '#6f5b30'], ['#7b5630', '#65602e']];
+  // each clump hangs from the curved twig it grows from (a bough, then a short twig into the mass), so none floats free
+  const anchors = [P(0.475, 0.69, D + 1.0), P(0.425, 0.72, D + 1.1)];
+  for (let i = 0; i < 8; i++) {
+    const u = 0.4 + 0.1 * ((i * 0.37) % 1);
+    const v = 0.665 + 0.04 * ((i * 0.61) % 1);
+    const d = D + 1.2 + 1.2 * ((i * 0.53) % 1);
+    const r = 0.6 + 0.45 * ((i * 0.29) % 1);
+    const c = P(u, v, d);
+    const anchor = anchors[i % 2];
+    t.limbs(`small-tree:clump-${i}-bough`, [anchor, anchor.clone().lerp(c, 0.5), c], 0.06, 0.025, '#4f4434', g);
+    t.leaves(`small-tree:clump-${i}`, c, [r, r * 0.8, r] as V3, clumpTones[i % 3], g);
+  }
+  // the low branch's visible end comes down to the ground: a bent root and a short stub
+  const base = P(0.372, 0.835, D);
+  const g0 = a.ground(base.x + 0.3, base.z + 0.1) - 0.05;
+  a.limb('small-tree:root', [base.x, base.y, base.z], [base.x + 0.12, (base.y + g0) / 2 + 0.05, base.z + 0.05], 0.08, 0.05, '#4f4434', g);
+  a.limb('small-tree:root-ground', [base.x + 0.12, (base.y + g0) / 2 + 0.05, base.z + 0.05], [base.x + 0.3, g0, base.z + 0.1], 0.05, 0.03, '#4f4434', g);
+  a.limb('small-tree:stub', [base.x, base.y, base.z], [base.x - 0.08, base.y + 0.25, base.z - 0.06], 0.05, 0.02, '#4f4434', g);
 }
 
 /** The ivy-clad elm on the right: trunk and right fork traced, ivy wrapped round it, bough and crown in depth. */
@@ -86,9 +112,11 @@ export function buildRightElm(t: Tools): void {
     a.limb('right-elm:root', [foot.x + dx * 0.2, foot.y + 0.4, foot.z + dz * 0.2], [foot.x + dx, a.ground(foot.x + dx, foot.z + dz) - 0.05, foot.z + dz], r, r * 0.4, BARK, g);
   }
   // stems continuing above the top of the canvas and a bough reaching back over the water
-  t.limbs('right-elm:leader', [P(0.842, -0.005, D), P(0.835, -0.1, D + 0.2), P(0.82, -0.24, D + 0.6)], 0.15, 0.05, BARK, g);
-  t.limbs('right-elm:fork', [P(0.961, -0.005, D), P(0.975, -0.08, D - 0.3), P(1.0, -0.2, D - 0.8)], 0.08, 0.03, BARK, g);
-  t.limbs('right-elm:outer-bough', [P(0.705, -0.005, D + 0.1), P(0.69, -0.07, D + 0.2), P(0.66, -0.15, D)], 0.11, 0.04, BARK, g);
+  t.limbs('right-elm:leader', [P(0.842, 0.04, D), P(0.835, -0.1, D + 0.2), P(0.82, -0.24, D + 0.6)], 0.15, 0.05, BARK, g);
+  t.limbs('right-elm:fork', [P(0.961, 0.04, D), P(0.975, -0.08, D - 0.3), P(1.0, -0.2, D - 0.8)], 0.08, 0.03, BARK, g);
+  t.limbs('right-elm:outer-bough', [P(0.705, 0.04, D + 0.1), P(0.69, -0.07, D + 0.2), P(0.66, -0.15, D)], 0.11, 0.04, BARK, g);
+  // the leader joins the spindly stems so they grow from one trunk
+  t.limbs('right-elm:leader-link', [P(0.835, -0.1, D + 0.2), P(0.9, -0.14, D), P(0.96, -0.1, D - 0.2)], 0.06, 0.02, BARK, g);
   t.limbs('right-elm:back-bough', [P(0.9, 0.36, D + 0.3), P(0.93, 0.32, D + 1.8), P(0.98, 0.29, D + 3.2), P(1.06, 0.22, D + 4.4)], 0.16, 0.05, BARK, g);
   t.limbs('right-elm:side-bough', [P(0.95, 0.4, D), P(1.04, 0.33, D + 0.4), P(1.13, 0.3, D + 0.2)], 0.13, 0.04, BARK, g);
 
@@ -104,6 +132,23 @@ export function buildRightElm(t: Tools): void {
     [1.03, 0.5, D + 0.6, [0.55, 1.6, 0.8], DARK_LEAF],
   ];
   crown.forEach(([u, v, d, r, tones], i) => t.leaves(`right-elm:leaves-${i}`, P(u, v, d), r, tones, g));
+  // tufts along the broken top edge where the right stems start, and on the right crop seam
+  const rnd = seededRandom(11);
+  for (let k = 0; k < 6; k++) {
+    const r = 0.7 + 0.15 * rnd();
+    t.leaves(`right-elm:edge-${k}`, P(0.71 + k * 0.0186, (rnd() - 0.5) * 0.03, 10.5 + rnd()), [r, r * 0.9, r] as V3, ELM_LEAF, g);
+  }
+  // two forked, gnarled laterals grow out of the right trunk and link to the leafy bough above the frame
+  t.limbs('right-elm:seam-link', [P(0.961, 0.04, D), P(0.95, 0.15, D + 0.1), P(0.91, 0.32, D)], 0.06, 0.035, BARK, g);
+  t.limbs('right-elm:seam-fork-a', [P(0.91, 0.32, D), P(0.955, 0.25, D + 0.3), P(0.98, 0.2, D + 0.45), P(1.02, 0.17, D + 0.6), P(1.08, 0.07, D + 0.9)], 0.07, 0.02, BARK, g);
+  t.limbs('right-elm:seam-fork-b', [P(0.93, 0.46, D), P(0.96, 0.36, D + 0.25), P(0.99, 0.3, D + 0.4), P(1.03, 0.29, D + 0.55), P(1.11, 0.25, D + 0.7)], 0.065, 0.02, BARK, g);
+  t.limbs('right-elm:seam-droop', [P(0.99, 0.2, D + 0.5), P(1.02, 0.28, D + 0.6), P(1.03, 0.36, D + 0.4)], 0.03, 0.01, BARK, g);
+  // irregular elongated leaf clusters overlapping the boughs; they spill over the edge at u=1 between v 0 and .36
+  const seamClusters: Array<[number, number, number, number]> = [
+    [0.93, 0.3, 11.2, 0.9], [0.95, 0.22, 11.5, 0.62], [0.99, 0.14, 10.9, 1.05], [1.0, 0.05, 11.6, 0.5],
+    [0.97, 0.02, 11.1, 0.43], [1.01, 0.28, 11.3, 0.78], [0.92, 0.38, 10.7, 0.66], [1.04, 0.1, 11.7, 0.58],
+  ];
+  seamClusters.forEach(([u, v, d, r], i) => t.leaves(`right-elm:crop-seam-${i}`, P(u, v, d), [r, r * 0.85, r] as V3, i % 2 ? DARK_LEAF : ELM_LEAF, g));
 }
 
 /** The wood on the left: four traced reliefs at 16 to 38 m with modelled stems, and trees beyond the frame. */
@@ -113,6 +158,22 @@ export function buildLeftWood(t: Tools): void {
   g.add(a.relief({ name: 'left-wood:ivy-trunk', outline: T.LEFT_TRUNK, depth: 15.6, thickness: 0.7, color: BARK_DARK, shape: 'rounded', relief: 0.5 }));
   g.add(a.relief({ name: 'left-wood:near', outline: T.LEFT_WOOD_NEAR, depth: 17.5, thickness: 3.2, color: DARK_LEAF[1], shape: 'foliage', base: false }));
   g.add(a.relief({ name: 'left-wood:top', outline: T.LEFT_WOOD_TOP, depth: 19.2, thickness: 3, color: ELM_LEAF[1], shape: 'foliage', relief: 0.4, base: false }));
+  // overlapping clumps in front of the broken top edge, from the left crop to the elm: they hide the straight line at the frame top
+  const rnd = seededRandom(7);
+  const clumpR: number[] = [1.35, 1.14, 1.26];
+  for (let k = 0; k <= 11; k++) {
+    const u = k * 0.05;
+    const d = u < 0.2 ? 16 : u < 0.385 ? 18 : 20;
+    const r = clumpR[k % 3] * (0.9 + 0.2 * rnd());
+    const v = -0.008 + (rnd() - 0.5) * 0.07;
+    t.leaves(`frame-top:clump-${k}`, P(u, v, d), [r, r * 0.85, r] as V3, k % 2 ? ELM_LEAF : DARK_LEAF, g);
+  }
+  // the left crop seam: tufts on the outer edge so the wood merges round the sky
+  [[0.0, 0.1, 16.5, 0.9], [0.0, 0.16, 16.4, 0.8], [0.0, 0.05, 16.6, 0.7]].forEach(([u, v, d, r], i) => t.leaves(`left-wood:crop-seam-${i}`, P(u, v, d), [r, r * 0.9, r] as V3, DARK_LEAF, g));
+  // an irregular bough from the ivy trunk up to the outer upper left, and tufts down the left crop in front of the relief
+  t.limbs('left-wood:crop-bough', [P(0.04, 0.4, 15.6), P(0.05, 0.31, 15.2), P(0.02, 0.22, 15.9), P(-0.01, 0.12, 16.3), P(-0.03, 0.06, 16.8)], 0.09, 0.03, BARK_DARK, g);
+  const cropTufts: Array<[number, number, number, number]> = [[0.0, 0.2, 14, 1.4], [0.005, 0.29, 14, 0.95], [0.0, 0.38, 14, 1.15], [0.008, 0.46, 14, 0.85], [0.0, 0.54, 14, 1.25]];
+  cropTufts.forEach(([u, v, d, r], i) => t.leaves(`left-wood:crop-tuft-${i}`, P(u, v, d), [r, r * 0.85, r] as V3, i % 2 ? DARK_LEAF : ELM_LEAF, g));
   g.add(a.relief({ name: 'left-wood:far', outline: T.LEFT_WOOD_FAR, depth: 38, thickness: 7, color: '#4d4f2a', shape: 'foliage', base: false }));
   const bush = a.relief({ name: 'rose-bush', outline: T.ROSE_BUSH, depth: 11.6, thickness: 1.6, color: DARK_LEAF[1], shape: 'foliage', base: false });
   g.add(bush);
@@ -143,6 +204,14 @@ export function buildLeftWood(t: Tools): void {
     [-0.09, 0.62, 19.5, [1.6, 1.8, 1.6], DARK_LEAF],
   ];
   masses.forEach(([u, v, d, r, tones], i) => t.leaves(`left-wood:leaves-${i}`, P(u, v, d), r, tones, g));
+  // understorey beneath the far wood, at its own depth (38 m), low in its painted mass
+  const under: Array<[number, number, number, V3, string[]]> = [
+    [0.1, 0.66, 38.6, [1.4, 0.9, 1.3], DARK_LEAF],
+    [0.19, 0.7, 38.4, [1.2, 0.8, 1.1], OAK_LEAF],
+    [0.27, 0.68, 38.8, [1.0, 0.7, 1.0], DARK_LEAF],
+  ];
+  under.forEach(([u, v, d, r, tones], i) => t.leaves(`left-wood:understorey-${i}`, P(u, v, d), r, tones, g));
+  t.limbs('left-wood:understorey-branch', [P(0.12, 0.72, 38.5), P(0.18, 0.7, 38.8), P(0.26, 0.69, 38.9)], 0.05, 0.015, '#3a3024', g);
 
   // the wood continues to the left of the frame on the bank
   a.tree('left-wood:tree-a', -14, -14, 13, '#465028');

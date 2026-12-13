@@ -114,6 +114,8 @@ export function buildPainted(a: AtelierContext, S: Studio): { sail: THREE.Object
     shade: 0.62,
   });
   leafCards(S, 'tall shrubs: leaves', far, T.BANK_FAR, [-0.45, -0.45, 0.32, 0.43], 520, 0.16, P.foliage, bank);
+  // loose clusters and little shoots along the rolling top of the shrubs, so the edge breaks up in depth
+  leafCards(S, 'tall shrubs: edge shoots', far, T.BANK_FAR, [-0.1, -0.39, 0.3, -0.05], 180, 0.06, P.foliage, bank);
   leafCards(S, 'pale shrubs: leaves', near, T.BANK_NEAR, [-0.3, 0.27, 0.19, 0.46], 200, 0.09, P.pale, bank);
   a.block(-2.3, -6.9, 1.25);
   a.block(-1.45, -6.9, 0.45);

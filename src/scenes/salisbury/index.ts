@@ -23,6 +23,7 @@ const spec: AtelierSpec = {
   fov: FOV,
   pitch: PITCH,
   kind: 'outdoor',
+  canopyEdge: true,
   sky: ['#5c7c9c', '#b7bcc2', '#c8c2b4'],
   floor: ['#565a30', '#2e3320'],
   horizon: HORIZON,
