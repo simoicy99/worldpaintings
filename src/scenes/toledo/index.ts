@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { makeAtelier, type AtelierContext } from '../../atelier';
 import { bounded, height, LOOKOUT, onSteps, RANGE, REAR_END, rearX, RIVER, RIVER_LINE, shore, sm, STEPS, trackY, trackZ } from './ground';
 import { leafCrown } from '../../atelier/flora';
-import { C, cypress, fbm, flagPaint, inRing, join, leafMass, noise3, prep, rock, sequence, tube, tuftGeometry, V } from './parts';
+import { C, cypress, fbm, flagPaint, inRing, join, leafMass, noise3, oliveBough, prep, rock, sequence, tube, tuftGeometry, V } from './parts';
 import * as T from './traces';
 import { TOLEDO_LANDSCAPE } from './landscape';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
@@ -877,11 +877,30 @@ async function build(a: AtelierContext): Promise<void> {
     const rand = sequence(141);
     const isCrag = (x: number, z: number) => z - trackZ(x) > 1.3 && x - rearX(z) > 1.1;
     let n = 0;
-    const put = (x: number, z: number, r: number, tall: number) => {
+    const put = (x0: number, z0: number, r: number, tall: number) => {
+      // keep the walk clear: push the stone out of the track and rear-track half-widths plus its own reach
+      const x = Math.max(x0, rearX(z0) + 1.11 + r);
+      const z = Math.max(z0, trackZ(x0) + 1.28 + r);
       if (!isCrag(x, z) || nearSteps(x, z) < 1.8) return;
-      const p = onGround(x, z, r * 0.1);
+      const p = onGround(x, z, -0.12);
       if (inFrame(p, 0.05)) return;
-      parts.push(rock(p, V(r * 1.15 * (0.8 + rand() * 0.6), r * tall * (0.7 + rand() * 0.5), r), 150 + n, { base: C('#3e4340'), light: C('#9a988a'), moss: LICHEN, mossy: 0.6, seat: 0.3, detail: 3, weather: 0.85, block: 0.35 }));
+      // exposure varies along each row by deterministic noise, so the tiers do not share one height
+      const expo = 0.75 + 0.5 * noise3(x * 0.8 + 3, 0.2, z * 0.8);
+      const sx = r * 1.15 * (0.8 + rand() * 0.6);
+      const hy = r * tall * expo * (0.7 + rand() * 0.5);
+      const g = rock(p, V(sx, hy, r), 150 + n, { base: C('#3e4340'), light: C('#9a988a'), moss: LICHEN, mossy: 0.6, seat: 0.99, detail: 3, weather: 0.85, block: 0.5 });
+      // weld the underside into the slope: each vertex sinks toward the ground at its own x/z
+      const wp = g.getAttribute('position');
+      const top = p.y + 0.28 * hy;
+      const bottom = p.y - 0.48 * hy;
+      for (let i = 0; i < wp.count; i++) {
+        const y = wp.getY(i);
+        const blend = sm(top, bottom, y);
+        const ground = height(wp.getX(i), wp.getZ(i)) - 0.35;
+        wp.setY(i, y - Math.max(0, y - ground) * blend);
+      }
+      g.computeVertexNormals();
+      parts.push(g);
       n++;
     };
     for (let x = 1.5; x <= 26; x += 1.5) for (const s of [2.2, 3.7]) put(x + (rand() - 0.5) * 0.8, trackZ(x) + s + (rand() - 0.5) * 0.5, 0.55 + rand() * 0.6, s < 3 ? 1.3 : 0.8);
@@ -895,6 +914,48 @@ async function build(a: AtelierContext): Promise<void> {
       parts.push(rock(onGround(x, z, r * 0.15), V(r * 1.5, r * 0.75, r * 1.1), 190 + i, { base: C('#3e4340'), light: C('#9a988a'), moss: LICHEN, mossy: 0.7, seat: 0.35, detail: 3, weather: 0.9, block: 0.35 }));
       a.block(x, z, r);
     });
+    // a rough bank between the rocks: one triangulated face over the steep slope beside both tracks
+    const CELL = 0.26;
+    const bankD = (x: number, z: number) => Math.min(z - trackZ(x) - 1.3, x - rearX(z) - 1.1);
+    const bankAt = (x: number, z: number) => {
+      const d = Math.max(0, Math.min(3, bankD(x, z)));
+      const f = Math.min(sm(0, 0.45, d), 1 - sm(2.55, 3, d));
+      const lift = 0.13 + 0.12 * noise3(x * 2.3, 0.5, z * 2.3) + 0.08 * noise3(x * 0.6 + 5, 0.5, z * 0.6);
+      const y = height(x, z) + lift * f - 0.18 * (1 - f);
+      // mossy olive slate and cool shadow grey, pale veins, wet earth at the foot near the grasses
+      const col = C('#4d5634').lerp(C('#5d6367'), noise3(x * 3.1, 0.3, z * 3.1));
+      col.lerp(C('#a3a596'), Math.max(0, noise3(x * 7, 1.1, z * 7) - 0.7) * 2);
+      col.lerp(C('#3a3a2a'), (1 - sm(0, 0.8, d)) * 0.6);
+      return { p: [x, y, z], c: [col.r, col.g, col.b] };
+    };
+    const bankPos: number[] = [];
+    const bankCol: number[] = [];
+    const emit = (v: { p: number[]; c: number[] }) => {
+      bankPos.push(v.p[0], v.p[1], v.p[2]);
+      bankCol.push(v.c[0], v.c[1], v.c[2]);
+    };
+    for (let x = -8; x < 28; x += CELL) {
+      for (let z = 1; z < 22; z += CELL) {
+        const cx = x + CELL / 2;
+        const cz = z + CELL / 2;
+        const d = bankD(cx, cz);
+        if (d <= 0 || d >= 3 || nearSteps(cx, cz) < 1.2) continue;
+        const a = bankAt(x, z);
+        const b = bankAt(x + CELL, z);
+        const c = bankAt(x + CELL, z + CELL);
+        const e = bankAt(x, z + CELL);
+        // winding (a, e, b) and (b, e, c) both face +Y
+        for (const v of [a, e, b, b, e, c]) emit(v);
+      }
+    }
+    if (bankPos.length) {
+      const bank = new THREE.BufferGeometry();
+      bank.setAttribute('position', new THREE.Float32BufferAttribute(bankPos, 3));
+      bank.setAttribute('color', new THREE.Float32BufferAttribute(bankCol, 3));
+      bank.setAttribute('uv', new THREE.Float32BufferAttribute(new Array((bankPos.length / 3) * 2).fill(0), 2));
+      bank.computeVertexNormals();
+      parts.push(bank);
+    }
     lit('crag:stones', parts.map(contactShade), crag, stone);
   }
   {
@@ -1047,13 +1108,13 @@ async function build(a: AtelierContext): Promise<void> {
       for (let k = 0; k < 3; k++) {
         const c = end.clone().add(V((rand() - 0.5) * 1.2, (rand() - 0.2) * 0.6, (rand() - 0.5) * 1.2));
         const r = h * (0.12 + rand() * 0.06);
-        leaves.push(leafMass(c, V(r * 1.25, r * 0.8, r * 1.25), seed * 7 + i * 3 + k, OLIVE_DARK, OLIVE_LIT));
+        leaves.push(oliveBough(c, r, seed * 7 + i * 3 + k));
       }
     }
     const g = a.group(name);
     trees.add(g);
     lit(`${name}:wood`, wood, g);
-    lit(`${name}:leaves`, leaves, g);
+    lit(`${name}:leaves`, leaves, g, vc2);
     a.block(x, z, 0.45);
   };
   olive('olive:bank-1', -12.5, 4.2, 4.6, 401);

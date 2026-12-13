@@ -259,6 +259,84 @@ export function leafMass(c: THREE.Vector3, r: THREE.Vector3, seed: number, dark:
   });
 }
 
+/** olive crown: a soft organic core under a dense golden-angle cloud of silvery leaf clusters, full underneath (~1140 tris) */
+export function oliveBough(c: THREE.Vector3, r: number, seed: number): THREE.BufferGeometry {
+  const E = V(r * 1.25, r * 0.8, r * 1.25);
+  const sun = V(-0.45, 0.75, 0.45).normalize();
+  const dark = C('#374537');
+  const mid = C('#728069');
+  const sage = C('#8c9b7d');
+  const silver = C('#b4bfa6');
+  const tmp = new THREE.Color();
+  const shade = (q: THREE.Vector3, n: THREE.Vector3) => {
+    const s = Math.max(0, n.dot(sun));
+    tmp.copy(dark).lerp(mid, Math.min(1, 0.15 + 0.5 * s + 0.35 * (noise3(q.x * 3 + seed, q.y * 3, q.z * 3) - 0.5)));
+    if (n.y < 0) tmp.lerp(sage, 0.35);
+    tmp.lerp(silver, Math.max(0, s - 0.55) * 0.6);
+    return tmp.clone();
+  };
+
+  // smooth organic core: icosahedron detail 2, noise-warped, radial normals (no faceting)
+  const ico = new THREE.IcosahedronGeometry(1, 2);
+  const ip = ico.getAttribute('position');
+  const cp: number[] = [];
+  const cn: number[] = [];
+  const u = new THREE.Vector3();
+  for (let i = 0; i < ip.count; i++) {
+    u.fromBufferAttribute(ip, i);
+    const k = 0.7 * (0.78 + 0.45 * noise3(u.x * 2.2 + seed, u.y * 2.2, u.z * 2.2 - seed) + 0.1 * Math.sin(u.y * 3 + seed));
+    cp.push(c.x + u.x * E.x * k, c.y + u.y * E.y * k, c.z + u.z * E.z * k);
+    const n = V(u.x / E.x, u.y / E.y, u.z / E.z).normalize();
+    cn.push(n.x, n.y, n.z);
+  }
+  ico.dispose();
+  const core = new THREE.BufferGeometry();
+  core.setAttribute('position', new THREE.Float32BufferAttribute(cp, 3));
+  core.setAttribute('normal', new THREE.Float32BufferAttribute(cn, 3));
+  const coreP = paintVerts(core, shade);
+
+  // 120 leaf clusters on a golden-angle sphere, each 4 diamond leaves joined at one root
+  const GA = 2.399963;
+  const N = 120;
+  const rand = sequence(seed * 53 + 11);
+  const lp: number[] = [];
+  const ln: number[] = [];
+  const d = new THREE.Vector3();
+  for (let i = 0; i < N; i++) {
+    const y = 1 - (2 * (i + 0.5)) / N;
+    const ring = Math.sqrt(Math.max(0, 1 - y * y));
+    const th = i * GA;
+    d.set(Math.cos(th) * ring, y, Math.sin(th) * ring);
+    const jit = 0.9 + 0.2 * rand();
+    const root = c.clone().add(V(d.x * E.x, d.y * E.y, d.z * E.z).multiplyScalar(0.7 * jit));
+    for (let k = 0; k < 4; k++) {
+      const dir = d.clone().multiplyScalar(0.9).add(V((rand() - 0.5) * 0.8, (rand() - 0.5) * 0.5 + 0.2, (rand() - 0.5) * 0.8)).normalize();
+      const droop = rand() < 0.35;
+      if (droop) dir.y -= 0.55;
+      dir.normalize();
+      const len = (0.22 + 0.16 * rand()) * (droop ? 0.9 : 1);
+      const B = root;
+      const T = B.clone().addScaledVector(dir, len);
+      const M = B.clone().addScaledVector(dir, len * 0.45);
+      const s = new THREE.Vector3().crossVectors(dir, Math.abs(dir.y) < 0.9 ? V(0, 1, 0) : V(1, 0, 0)).normalize();
+      const hw = 0.04 + 0.04 * rand();
+      const M1 = M.clone().addScaledVector(s, hw);
+      const M2 = M.clone().addScaledVector(s, -hw);
+      // outward radial + up normal, shared by the leaf
+      const nN = V(d.x * 0.6, d.y * 0.6 + 0.45, d.z * 0.6).normalize();
+      for (const p of [B, M1, T, B, T, M2]) {
+        lp.push(p.x, p.y, p.z);
+        ln.push(nN.x, nN.y, nN.z);
+      }
+    }
+  }
+  const leaves = new THREE.BufferGeometry();
+  leaves.setAttribute('position', new THREE.Float32BufferAttribute(lp, 3));
+  leaves.setAttribute('normal', new THREE.Float32BufferAttribute(ln, 3));
+  const leafP = paintVerts(leaves, shade);
+  return join([coreP, leafP]);
+}
+
 /** tapered round limb along a smooth curve through `pts` */
 export function tube(pts: THREE.Vector3[], r0: number, r1: number, color: THREE.Color, light: THREE.Color, radial = 8, gnarl = 0.15, seed = 1): THREE.BufferGeometry {
   const curve = new THREE.CatmullRomCurve3(pts, false, 'centripetal');
