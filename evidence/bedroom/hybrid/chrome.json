@@ -14,7 +14,7 @@
     "initial": {
       "renderer": {
         "drawCalls": 40,
-        "trianglesDrawn": 96127,
+        "trianglesDrawn": 100607,
         "geometries": 24,
         "textures": 7,
         "programs": 10
@@ -39,11 +39,11 @@
       "error": null
     },
     "walk": {
-      "distance_m": 2.0752,
+      "distance_m": 2.1203,
       "before": {
         "renderer": {
           "drawCalls": 40,
-          "trianglesDrawn": 96127,
+          "trianglesDrawn": 100607,
           "geometries": 24,
           "textures": 7,
           "programs": 10
@@ -70,7 +70,7 @@
       "after": {
         "renderer": {
           "drawCalls": 38,
-          "trianglesDrawn": 93161,
+          "trianglesDrawn": 97641,
           "geometries": 24,
           "textures": 7,
           "programs": 10
@@ -80,7 +80,7 @@
         "position": [
           0,
           1.25,
-          -2.0752
+          -2.1203
         ],
         "headroom": null,
         "yaw": 0,
@@ -102,7 +102,7 @@
       "after": {
         "renderer": {
           "drawCalls": 30,
-          "trianglesDrawn": 81917,
+          "trianglesDrawn": 86397,
           "geometries": 24,
           "textures": 7,
           "programs": 10
@@ -112,7 +112,7 @@
         "position": [
           0,
           1.25,
-          -2.0752
+          -2.1203
         ],
         "headroom": null,
         "yaw": -35.1,
@@ -129,12 +129,12 @@
     },
     "jump": {
       "peak_offset_m": 0.6,
-      "peak_t_ms": 358,
+      "peak_t_ms": 373,
       "grounded_end": true,
       "apex_state": {
         "renderer": {
           "drawCalls": 30,
-          "trianglesDrawn": 81917,
+          "trianglesDrawn": 86397,
           "geometries": 24,
           "textures": 7,
           "programs": 10
@@ -144,7 +144,7 @@
         "position": [
           0,
           1.7923,
-          -2.0752
+          -2.1203
         ],
         "headroom": null,
         "yaw": -35.1,
@@ -161,7 +161,7 @@
       "end_state": {
         "renderer": {
           "drawCalls": 30,
-          "trianglesDrawn": 81917,
+          "trianglesDrawn": 86397,
           "geometries": 24,
           "textures": 7,
           "programs": 10
@@ -171,7 +171,7 @@
         "position": [
           0,
           1.25,
-          -2.0752
+          -2.1203
         ],
         "headroom": null,
         "yaw": -35.1,
@@ -187,422 +187,427 @@
       },
       "offset_samples": [
         {
-          "t": 8,
+          "t": 6,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 25,
+          "t": 23,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 42,
+          "t": 39,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 58,
+          "t": 56,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 75,
+          "t": 73,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 92,
+          "t": 89,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 108,
+          "t": 106,
+          "offset": 0,
+          "grounded": true
+        },
+        {
+          "t": 123,
           "offset": 0.0731,
           "grounded": false
         },
         {
-          "t": 125,
-          "offset": 0.1414,
+          "t": 139,
+          "offset": 0.141,
           "grounded": false
         },
         {
-          "t": 142,
+          "t": 156,
           "offset": 0.2046,
           "grounded": false
         },
         {
-          "t": 158,
-          "offset": 0.2634,
+          "t": 173,
+          "offset": 0.2631,
           "grounded": false
         },
         {
-          "t": 175,
-          "offset": 0.3176,
+          "t": 189,
+          "offset": 0.3173,
           "grounded": false
         },
         {
-          "t": 192,
+          "t": 206,
           "offset": 0.3667,
           "grounded": false
         },
         {
-          "t": 208,
-          "offset": 0.4113,
+          "t": 223,
+          "offset": 0.4111,
           "grounded": false
         },
         {
-          "t": 225,
-          "offset": 0.4513,
+          "t": 239,
+          "offset": 0.451,
           "grounded": false
         },
         {
-          "t": 242,
-          "offset": 0.4864,
+          "t": 256,
+          "offset": 0.486,
           "grounded": false
         },
         {
-          "t": 258,
-          "offset": 0.5167,
+          "t": 273,
+          "offset": 0.5165,
           "grounded": false
         },
         {
-          "t": 275,
+          "t": 289,
           "offset": 0.5423,
           "grounded": false
         },
         {
-          "t": 308,
+          "t": 306,
+          "offset": 0.5632,
+          "grounded": false
+        },
+        {
+          "t": 323,
           "offset": 0.5796,
           "grounded": false
         },
         {
-          "t": 325,
+          "t": 339,
           "offset": 0.5911,
           "grounded": false
         },
         {
-          "t": 342,
+          "t": 356,
           "offset": 0.5979,
           "grounded": false
         },
         {
-          "t": 358,
+          "t": 373,
           "offset": 0.6,
           "grounded": false
         },
         {
-          "t": 375,
-          "offset": 0.5973,
+          "t": 389,
+          "offset": 0.5974,
           "grounded": false
         },
         {
-          "t": 392,
+          "t": 406,
           "offset": 0.59,
           "grounded": false
         },
         {
-          "t": 408,
-          "offset": 0.5779,
+          "t": 423,
+          "offset": 0.578,
           "grounded": false
         },
         {
-          "t": 425,
+          "t": 439,
           "offset": 0.5611,
           "grounded": false
         },
         {
-          "t": 442,
-          "offset": 0.5396,
+          "t": 456,
+          "offset": 0.5397,
           "grounded": false
         },
         {
-          "t": 458,
-          "offset": 0.5133,
+          "t": 473,
+          "offset": 0.5134,
           "grounded": false
         },
         {
-          "t": 475,
+          "t": 489,
           "offset": 0.4824,
           "grounded": false
         },
         {
-          "t": 492,
+          "t": 506,
           "offset": 0.4467,
           "grounded": false
         },
         {
-          "t": 508,
+          "t": 523,
           "offset": 0.4062,
           "grounded": false
         },
         {
-          "t": 525,
+          "t": 539,
           "offset": 0.3612,
           "grounded": false
         },
         {
-          "t": 542,
+          "t": 556,
           "offset": 0.3112,
           "grounded": false
         },
         {
-          "t": 558,
-          "offset": 0.2565,
+          "t": 573,
+          "offset": 0.2569,
           "grounded": false
         },
         {
-          "t": 575,
-          "offset": 0.1971,
+          "t": 589,
+          "offset": 0.1975,
           "grounded": false
         },
         {
-          "t": 592,
+          "t": 606,
           "offset": 0.1333,
           "grounded": false
         },
         {
-          "t": 608,
-          "offset": 0.0644,
+          "t": 623,
+          "offset": 0.0649,
           "grounded": false
         },
         {
-          "t": 625,
+          "t": 639,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 642,
+          "t": 656,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 658,
+          "t": 673,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 675,
+          "t": 689,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 692,
+          "t": 706,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 708,
+          "t": 723,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 725,
+          "t": 739,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 742,
+          "t": 756,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 758,
+          "t": 773,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 775,
+          "t": 789,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 792,
+          "t": 806,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 808,
+          "t": 823,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 825,
+          "t": 839,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 842,
+          "t": 856,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 858,
+          "t": 873,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 875,
+          "t": 889,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 892,
+          "t": 906,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 908,
+          "t": 923,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 925,
+          "t": 939,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 942,
+          "t": 956,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 958,
+          "t": 973,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 975,
+          "t": 989,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 992,
+          "t": 1006,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 1008,
+          "t": 1023,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 1025,
+          "t": 1039,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 1042,
+          "t": 1056,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 1058,
+          "t": 1073,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 1075,
+          "t": 1089,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 1092,
+          "t": 1106,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 1108,
+          "t": 1123,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 1125,
+          "t": 1139,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 1142,
+          "t": 1156,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 1158,
+          "t": 1173,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 1175,
+          "t": 1189,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 1192,
+          "t": 1206,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 1208,
+          "t": 1223,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 1225,
+          "t": 1239,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 1242,
+          "t": 1256,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 1258,
+          "t": 1273,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 1275,
+          "t": 1289,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 1292,
+          "t": 1306,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 1308,
+          "t": 1323,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 1325,
+          "t": 1339,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 1342,
+          "t": 1356,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 1358,
+          "t": 1373,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 1375,
+          "t": 1389,
           "offset": 0,
           "grounded": true
         },
         {
-          "t": 1392,
-          "offset": 0,
-          "grounded": true
-        },
-        {
-          "t": 1408,
+          "t": 1406,
           "offset": 0,
           "grounded": true
         }
@@ -611,14 +616,14 @@
     "renderer": {
       "initial": {
         "drawCalls": 40,
-        "trianglesDrawn": 96127,
+        "trianglesDrawn": 100607,
         "geometries": 24,
         "textures": 7,
         "programs": 10
       },
       "after_4_5s": {
         "drawCalls": 30,
-        "trianglesDrawn": 81917,
+        "trianglesDrawn": 86397,
         "geometries": 24,
         "textures": 7,
         "programs": 10
@@ -627,7 +632,7 @@
       "snapshot": {
         "renderer": {
           "drawCalls": 30,
-          "trianglesDrawn": 81917,
+          "trianglesDrawn": 86397,
           "geometries": 24,
           "textures": 7,
           "programs": 10
@@ -637,7 +642,7 @@
         "position": [
           0,
           1.25,
-          -2.0752
+          -2.1203
         ],
         "headroom": null,
         "yaw": -35.1,
@@ -655,11 +660,11 @@
   },
   "frame_intervals": {
     "walk": {
-      "count": 54,
+      "count": 55,
       "mean_ms": 16.67,
       "median_ms": 16.7,
       "p95_ms": 16.7,
-      "max_ms": 16.7
+      "max_ms": 16.8
     },
     "view": {
       "count": 58,
@@ -670,17 +675,10 @@
     },
     "jump": {
       "count": 156,
-      "mean_ms": 16.77,
+      "mean_ms": 16.67,
       "median_ms": 16.7,
       "p95_ms": 16.7,
-      "max_ms": 33.4
-    },
-    "idle": {
-      "count": 1,
-      "mean_ms": 16.7,
-      "median_ms": 16.7,
-      "p95_ms": 16.7,
-      "max_ms": 16.7
+      "max_ms": 16.8
     }
   },
   "transfer": {
@@ -690,9 +688,9 @@
       "decodedBodySize": 15500,
       "type": "navigate"
     },
-    "resource_count": 20,
-    "total_transfer_bytes": 2917808,
-    "total_encoded_body_bytes": 2911508,
+    "resource_count": 17,
+    "total_transfer_bytes": 2868428,
+    "total_encoded_body_bytes": 2863028,
     "resources": [
       {
         "name": "http://127.0.0.1:46821/fonts/baskervville-latin-400.woff2",
@@ -707,37 +705,13 @@
         "transferSize": 30143
       },
       {
-        "name": "http://127.0.0.1:46821/assets/index-CQjEXHe1.js",
+        "name": "http://127.0.0.1:46821/assets/index-MQrTY5rA.js",
         "initiatorType": "script",
         "encodedBodySize": 73427,
         "transferSize": 73727
       },
       {
-        "name": "http://127.0.0.1:46821/fonts/instrument-sans-latin-400.woff2",
-        "initiatorType": "css",
-        "encodedBodySize": 17252,
-        "transferSize": 17552
-      },
-      {
-        "name": "http://127.0.0.1:46821/fonts/baskervville-italic-latin-400.woff2",
-        "initiatorType": "css",
-        "encodedBodySize": 19888,
-        "transferSize": 20188
-      },
-      {
-        "name": "http://127.0.0.1:46821/fonts/instrument-sans-latin-500.woff2",
-        "initiatorType": "css",
-        "encodedBodySize": 17672,
-        "transferSize": 17972
-      },
-      {
-        "name": "http://127.0.0.1:46821/fonts/instrument-sans-latin-600.woff2",
-        "initiatorType": "css",
-        "encodedBodySize": 17788,
-        "transferSize": 18088
-      },
-      {
-        "name": "http://127.0.0.1:46821/assets/viewer-QfPp6FYr.js",
+        "name": "http://127.0.0.1:46821/assets/viewer-DD86CCPh.js",
         "initiatorType": "script",
         "encodedBodySize": 20723,
         "transferSize": 21023
@@ -785,16 +759,22 @@
         "transferSize": 813
       },
       {
+        "name": "http://127.0.0.1:46821/assets/bedroom-CoQKJtPD.js",
+        "initiatorType": "script",
+        "encodedBodySize": 62852,
+        "transferSize": 63152
+      },
+      {
         "name": "http://127.0.0.1:46821/favicon.svg",
         "initiatorType": "other",
         "encodedBodySize": 349,
         "transferSize": 649
       },
       {
-        "name": "http://127.0.0.1:46821/assets/bedroom-CnuzF10C.js",
-        "initiatorType": "script",
-        "encodedBodySize": 56520,
-        "transferSize": 56820
+        "name": "http://127.0.0.1:46821/assets/wall-mY80GILw.webp",
+        "initiatorType": "img",
+        "encodedBodySize": 46712,
+        "transferSize": 47012
       },
       {
         "name": "http://127.0.0.1:46821/assets/floor-C8wijXmi.webp",
@@ -809,10 +789,10 @@
         "transferSize": 546982
       },
       {
-        "name": "http://127.0.0.1:46821/assets/wall-mY80GILw.webp",
-        "initiatorType": "img",
-        "encodedBodySize": 46712,
-        "transferSize": 47012
+        "name": "http://127.0.0.1:46821/fonts/instrument-sans-latin-600.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 17788,
+        "transferSize": 18088
       }
     ]
   },

@@ -27,7 +27,18 @@
   "door-air",
   "door-land",
   "side-left",
-  "side-right"
+  "side-right",
+  "footboard",
+  "fabric",
+  "fabric-air",
+  "fabric-land",
+  "crest",
+  "rail",
+  "rail-air",
+  "rail-land",
+  "foot",
+  "foot-air",
+  "foot-land"
  ],
  "checks": [
   {
@@ -51,6 +62,21 @@
    "detail": "xz=-0.3888,-1.1232 -> -0.3888,-1.1232"
   },
   {
+   "name": "cover-land same Y",
+   "ok": true,
+   "detail": "y=1.25 -> 1.25"
+  },
+  {
+   "name": "cover-air apex differs from cover takeoff",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "cover-land matches cover takeoff",
+   "ok": true,
+   "detail": ""
+  },
+  {
    "name": "jug-air grounded before jump",
    "ok": true,
    "detail": ""
@@ -69,6 +95,21 @@
    "name": "jug-land same XZ and pose",
    "ok": true,
    "detail": "xz=-1.4256,-2.6352 -> -1.4256,-2.6352"
+  },
+  {
+   "name": "jug-land same Y",
+   "ok": true,
+   "detail": "y=1.25 -> 1.25"
+  },
+  {
+   "name": "jug-air apex differs from jug takeoff",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "jug-land matches jug takeoff",
+   "ok": true,
+   "detail": ""
   },
   {
    "name": "path1 wash end region",
@@ -96,6 +137,21 @@
    "detail": "xz=-0.3024,-2.7648 -> -0.3024,-2.7648"
   },
   {
+   "name": "pillow-land same Y",
+   "ok": true,
+   "detail": "y=1.25 -> 1.25"
+  },
+  {
+   "name": "pillow-air apex differs from pillow takeoff",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pillow-land matches pillow takeoff",
+   "ok": true,
+   "detail": ""
+  },
+  {
    "name": "path2 door end region",
    "ok": true,
    "detail": "0.006 m, radius 0.35"
@@ -121,9 +177,164 @@
    "detail": "xz=-0.3024,-2.7648 -> -0.3024,-2.7648"
   },
   {
+   "name": "door-land same Y",
+   "ok": true,
+   "detail": "y=1.25 -> 1.25"
+  },
+  {
+   "name": "door-air apex differs from door takeoff",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "door-land matches door takeoff",
+   "ok": true,
+   "detail": ""
+  },
+  {
    "name": "side lateral travel",
    "ok": true,
    "detail": "2.074 m"
+  },
+  {
+   "name": "path4 footboard approach measured XZ move",
+   "ok": true,
+   "detail": "1.037 m (dx=0.000, dz=-1.037), min 0.2"
+  },
+  {
+   "name": "path4 bedside walk measured XZ move",
+   "ok": true,
+   "detail": "0.626 m (dx=0.103, dz=-0.617), min 0.2"
+  },
+  {
+   "name": "fabric-air grounded before jump",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "fabric-air rise > 0.56",
+   "ok": true,
+   "detail": "0.5997"
+  },
+  {
+   "name": "fabric-land grounded and standable",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "fabric-land same XZ and pose",
+   "ok": true,
+   "detail": "xz=0.1029,-1.6538 -> 0.1029,-1.6538"
+  },
+  {
+   "name": "fabric-land same Y",
+   "ok": true,
+   "detail": "y=1.25 -> 1.25"
+  },
+  {
+   "name": "fabric-air apex differs from fabric takeoff",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "fabric-land matches fabric takeoff",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "path4 rail retreat measured XZ move",
+   "ok": true,
+   "detail": "0.691 m (dx=-0.435, dz=-0.537), min 0.2"
+  },
+  {
+   "name": "rail-air grounded before jump",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "rail-air rise > 0.56",
+   "ok": true,
+   "detail": "0.5997"
+  },
+  {
+   "name": "rail-land grounded and standable",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "rail-land same XZ and pose",
+   "ok": true,
+   "detail": "xz=-0.3321,-2.1909 -> -0.3321,-2.1909"
+  },
+  {
+   "name": "rail-land same Y",
+   "ok": true,
+   "detail": "y=1.25 -> 1.25"
+  },
+  {
+   "name": "rail-air apex differs from rail takeoff",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "rail-land matches rail takeoff",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "path4 foot approach measured XZ move",
+   "ok": true,
+   "detail": "1.668 m (dx=0.994, dz=-1.339), min 0.2"
+  },
+  {
+   "name": "foot-air grounded before jump",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "foot-air rise > 0.56",
+   "ok": true,
+   "detail": "0.5997"
+  },
+  {
+   "name": "foot-land grounded and standable",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "foot-land same XZ and pose",
+   "ok": true,
+   "detail": "xz=0.9936,-1.3392 -> 0.9936,-1.3392"
+  },
+  {
+   "name": "foot-land same Y",
+   "ok": true,
+   "detail": "y=1.25 -> 1.25"
+  },
+  {
+   "name": "foot-air apex differs from foot takeoff",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "foot-land matches foot takeoff",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "all frame cameras finite",
+   "ok": true,
+   "detail": "53 samples; failures: none"
+  },
+  {
+   "name": "all frame positions standable",
+   "ok": true,
+   "detail": "53 samples; failures: none"
+  },
+  {
+   "name": "all frame ground y zero",
+   "ok": true,
+   "detail": "53 samples; failures: none"
   }
  ],
  "errors": []

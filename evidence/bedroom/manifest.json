@@ -2,7 +2,7 @@
   "worlds": [
     {
       "id": "bedroom",
-      "revision": "74fc717c53d55ef3e53f76207176d87bc9623442",
+      "revision": "e948c09ac0b68029d7398dafff3b7532d55c89b2",
       "status": "passed",
       "sky_mode": "interior",
       "issues": [],
@@ -17,7 +17,7 @@
         {
           "feature": "Yellow bed and red cover",
           "source_basis": "The nearly full-height footboard, two pale pillows and red cover occupy the right of the museum canvas.",
-          "implementation": "A paneled footboard, side rails and raised pillows occupy one walkable room. Shadows under the feet and cover hem separate the bed from the floor, and the red blanket rolls past the seam.",
+          "implementation": "The yellow footboard has a solid arched top rail flush with its post, raised rails and recessed boards. The red blanket has individual folds, visible strokes on the curved drop toward the aisle and a cream rolled sheet. Darker shading sits under both raised pillows.",
           "passed": true
         },
         {
@@ -153,9 +153,9 @@
             0
           ],
           "end": [
-            -1.4394,
+            -1.4396,
             1.25,
-            -2.6549
+            -2.6554
           ],
           "file": "capture/route-1-washstand.jpg",
           "inspected": true,
@@ -173,7 +173,7 @@
           "end": [
             -0.3151,
             1.25,
-            -2.7899
+            -2.7896
           ],
           "file": "capture/route-2-bedpost.jpg",
           "inspected": true,
@@ -196,7 +196,7 @@
         },
         "hero_detail": {
           "passed": true,
-          "note": "Both pillows are visible above the blanket, and a walk beside them reveals a bed with depth and a separate frame. At the washstand the window leaves, jug, basin and table stand apart. Across the aisle, the jump check shows the rush seat with four supported corners and four sections, and jump checks are kept separate in the hybrid directory."
+          "note": "Both pillows are visible above the blanket, and a walk beside them reveals a bed with depth and a separate frame. Seen from near the footboard, the crest hides more of the red until you jump. At the washstand the window leaves, jug, basin and table stand apart. Across the aisle, the jump check shows the rush seat with four supported corners and four sections, and jump checks are kept separate in the hybrid directory."
         },
         "runtime": {
           "passed": true,
@@ -213,7 +213,7 @@
         },
         "lighting": {
           "passed": true,
-          "note": "The warm bedding and painted footboard stand out against the cool wall in the opening view. Shadows under the feet and cover hem add depth. As the player approaches the green shutters, a softer shadow stays beneath the washstand while the blue vessels keep dark glaze inside and a lit edge facing the shutters.",
+          "note": "The warm bedding and painted footboard stand out against the cool wall in the opening view. Darker shading under both raised pillows adds depth. As the player approaches, the green shutters bring in cool light, a gleam sits on the blue vessels and shadows fall across the table.",
           "file": "capture/dir-front.jpg",
           "moved_file": "capture/route-1-washstand.jpg"
         }
