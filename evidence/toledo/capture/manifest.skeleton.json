@@ -3,7 +3,7 @@
   "worlds": [
     {
       "id": "toledo",
-      "revision": "d2a081c",
+      "revision": "1cfff09",
       "status": "needs-work",
       "sky_mode": "outdoor",
       "issues": [
@@ -32,8 +32,8 @@
           "yaw": 0,
           "pitch": 4,
           "viewport": [
-            974,
-            1100
+            850,
+            960
           ],
           "inspected": false,
           "passed": null,
@@ -50,8 +50,8 @@
           "yaw": 90,
           "pitch": 4,
           "viewport": [
-            974,
-            1100
+            850,
+            960
           ],
           "inspected": false,
           "passed": null,
@@ -68,8 +68,8 @@
           "yaw": -90,
           "pitch": 4,
           "viewport": [
-            974,
-            1100
+            850,
+            960
           ],
           "inspected": false,
           "passed": null,
@@ -86,8 +86,8 @@
           "yaw": 180,
           "pitch": 4,
           "viewport": [
-            974,
-            1100
+            850,
+            960
           ],
           "inspected": false,
           "passed": null,
@@ -104,8 +104,8 @@
           "yaw": 0,
           "pitch": 62,
           "viewport": [
-            974,
-            1100
+            850,
+            960
           ],
           "inspected": false,
           "passed": null,
@@ -122,8 +122,8 @@
           "yaw": 0,
           "pitch": 84,
           "viewport": [
-            974,
-            1100
+            850,
+            960
           ],
           "inspected": false,
           "passed": null,
@@ -140,9 +140,9 @@
             0
           ],
           "end": [
-            2.5074,
-            0.6707,
-            -6.8314
+            2.4558,
+            0.6718,
+            -6.8051
           ],
           "file": "capture/route-1-down-the-spur.jpg",
           "inspected": false,
@@ -151,16 +151,16 @@
         },
         {
           "purpose": "Behind and over: turn round onto the rear track above the open river bend, climb the rock-cut stair up the crag and step onto the lookout bastion, then look back over the parapet across the gorge to the whole city, bridge and Alcázar from above the painter's view.",
-          "input": "Real input from toledo.json: R reset, then walk to (0.4, 0.6) by W holds and stage-drag turns; walk to (0.3, 4.4) by W holds and stage-drag turns; walk to (1.6, 5.6) by W holds and stage-drag turns; walk to (3.4, 7.8) by W holds and stage-drag turns; walk to (5, 10.4) by W holds and stage-drag turns; walk to (6, 11.6) by W holds and stage-drag turns; face (0, 18, -400) by mouse drag; stop 500 ms; snapshot up-to-the-lookout-view; stop 300 ms",
+          "input": "Real input from toledo.json: R reset, then walk to (0.4, 0.6) by W holds and stage-drag turns; walk to (0.3, 4.4) by W holds and stage-drag turns; walk to (1.6, 5.6) by W holds and stage-drag turns; face (5, 4.9, 10.4) by mouse drag; walk to (3.4, 7.8) by W holds and stage-drag turns; walk to (5, 10.4) by W holds and stage-drag turns; walk to (6, 11.6) by W holds and stage-drag turns; face (0, 18, -400) by mouse drag; stop 500 ms; snapshot up-to-the-lookout-view; stop 300 ms",
           "start": [
             0,
             1.65,
             0
           ],
           "end": [
-            6.0719,
+            5.9161,
             6.25,
-            11.6882
+            11.4976
           ],
           "file": "capture/route-2-up-to-the-lookout.jpg",
           "inspected": false,
