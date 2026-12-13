@@ -1,0 +1,1602 @@
+[
+  {
+    "id": "nga-52178",
+    "sha256": "db0fd4cfd134c81e40327342d780677b949813378a992e8eb3ff83b1015e3188",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      238
+    ],
+    "salience_size": [
+      320,
+      240
+    ],
+    "bytes": 153444,
+    "bin_sha256": "925fce1baaf771da9d9fb0b87add0d973dbd4a69ea294e8103095aedb82bd18b"
+  },
+  {
+    "id": "nga-52189",
+    "sha256": "56915ad9a9198bc1f120177b416f885e98992ca2ecab0ae3b45e65eecb6cb031",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      252,
+      322
+    ],
+    "salience_size": [
+      0,
+      0
+    ],
+    "bytes": 81152,
+    "bin_sha256": "806837ec6ca5d9abd750510410c31310ee3fc51da39d96e4f340887b8f3635a9"
+  },
+  {
+    "id": "nga-52198",
+    "sha256": "c9f223775c0fbb74c3882ea289a7b083851ea173b0f89b0a1b55397b98e4f47e",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      252
+    ],
+    "salience_size": [
+      320,
+      255
+    ],
+    "bytes": 162752,
+    "bin_sha256": "2dfab40b5ddce8e2dbd47322cd3e0051c078e0da24f970bbb75b21560cae0601"
+  },
+  {
+    "id": "nga-46627",
+    "sha256": "85b3105f7cada834f6b37afcbb73ada839717ab44977580077fe918d9b2df144",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      252
+    ],
+    "salience_size": [
+      320,
+      252
+    ],
+    "bytes": 161792,
+    "bin_sha256": "33a6f6a8bee0fd8584cb8b3e3746fc654d471514dddc344eb87db97c75fa54e4"
+  },
+  {
+    "id": "nga-61371",
+    "sha256": "c276e835a8eb434819cef263d6e692d6df988da06ae68f862f2b69a2fddca40d",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      238
+    ],
+    "salience_size": [
+      320,
+      234
+    ],
+    "bytes": 151524,
+    "bin_sha256": "a33d752ff3e34598e4702a96448b3538124ef51cece3596bd4d0e2815cfbc851"
+  },
+  {
+    "id": "nga-72138",
+    "sha256": "cd70ba34d9056c1c936ac5f2ef69e6b06116d516f64538a9e76cb6f3f1d660d0",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      238
+    ],
+    "salience_size": [
+      0,
+      0
+    ],
+    "bytes": 76644,
+    "bin_sha256": "13e2ac286935d4851690158fc1fc81c26cd7476e3c97993a84463a64998c8a7f"
+  },
+  {
+    "id": "nga-110067",
+    "sha256": "1af26137fd6090586376e38c26210c0cfb8a4ff05f05058d6a2a3ce629584048",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      224,
+      322
+    ],
+    "salience_size": [
+      229,
+      320
+    ],
+    "bytes": 145416,
+    "bin_sha256": "37888ddbd3cb7c9c863a95bb5a646ee3455069eac1fa9730d1480e405a04925f"
+  },
+  {
+    "id": "nga-103172",
+    "sha256": "65dff784c44cfedf9ef53b7d01775f5405f211303fbafaa14f937a38c7c9b1db",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      266
+    ],
+    "salience_size": [
+      0,
+      0
+    ],
+    "bytes": 85660,
+    "bin_sha256": "ef1fe82b711aa34fff607678c68ce52453e6ea87fa965d08e5ad8e2241071a72"
+  },
+  {
+    "id": "nga-52195",
+    "sha256": "66a8a786d2206e01d55194ab556d2e5095ec2ed512c8f08f96dd4ef0bd3e733a",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      266
+    ],
+    "salience_size": [
+      0,
+      0
+    ],
+    "bytes": 85660,
+    "bin_sha256": "7f2fb24d3aa15a72e61704262699f52f547a8185d0330dd0fe38acc13f872080"
+  },
+  {
+    "id": "nga-52205",
+    "sha256": "c20f9cf602edc7e0388eb64ecc46cb4b65f154c6073c9b6fcb31302cbca14e12",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      266
+    ],
+    "salience_size": [
+      320,
+      267
+    ],
+    "bytes": 171100,
+    "bin_sha256": "d6859a633a64e5ebed0f08e5009886f7af81b47f7b4487e03c11fc89e97a7974"
+  },
+  {
+    "id": "nga-61374",
+    "sha256": "efbabe9ba38a276b23715faefb4531a2eb71fedc5a580dc422a7d3b80ebcc628",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      238
+    ],
+    "salience_size": [
+      320,
+      240
+    ],
+    "bytes": 153444,
+    "bin_sha256": "c3bd2d1a3222ee133b18fa0cc2c18103a9eee00e3dd0e8498eb22dd649af05db"
+  },
+  {
+    "id": "nga-52186",
+    "sha256": "1aa9f562620d3a17346938e50ea87e5ba1cd48a737cda515683510e70d31d0e4",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      252
+    ],
+    "salience_size": [
+      0,
+      0
+    ],
+    "bytes": 81152,
+    "bin_sha256": "0365972c3b93d99669910d9c9e313a8f587f5ab5cb3f468494092baca8176e23"
+  },
+  {
+    "id": "nga-52187",
+    "sha256": "0ee08fe2ec5ea42445634d522ea39f17cb51c18e375cdba2755e015eaa8c4809",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      266
+    ],
+    "salience_size": [
+      320,
+      260
+    ],
+    "bytes": 168860,
+    "bin_sha256": "4473725f91caa220bdd5799b1d477963bad78fe600694812967bdb9550e3256a"
+  },
+  {
+    "id": "nga-52188",
+    "sha256": "2693e1353550e4996af1fa87c7354e48aeef231dee0b6339237f05b6e238aa02",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      238
+    ],
+    "salience_size": [
+      320,
+      241
+    ],
+    "bytes": 153764,
+    "bin_sha256": "254bdc9cdb67e5f4f6fb17640fc801ed6555aa6a3c5faf8dc2c486855a94dcf1"
+  },
+  {
+    "id": "nga-46655",
+    "sha256": "ac6d00d4e242eb81ef16f588808d3bd785abf2260becd06637184b43dbdd7713",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      266
+    ],
+    "salience_size": [
+      320,
+      258
+    ],
+    "bytes": 168220,
+    "bin_sha256": "276c7a8c3ba9e7d04beabd00580c5e17de59ef2d6be02f9d9eee171ab0c57c1c"
+  },
+  {
+    "id": "nga-46652",
+    "sha256": "5891356d514276d1a8945c635d8fa74b91ff3222979b17766919e14799c2d591",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      238
+    ],
+    "salience_size": [
+      0,
+      0
+    ],
+    "bytes": 76644,
+    "bin_sha256": "16fbd1189a51ea3a0c2109ab956c3cd822a351e1d73feb69f9fc00f25880910b"
+  },
+  {
+    "id": "nga-46653",
+    "sha256": "0fb74934b29cc0d4adf96ec1ca04d1bd6cfd14a2b9d8bbe0c1208963bc646e17",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      238,
+      322
+    ],
+    "salience_size": [
+      0,
+      0
+    ],
+    "bytes": 76644,
+    "bin_sha256": "5edb03304808a1905e252be3723c0b5db9336c1c2864b2042f0bb2d8ed0f395a"
+  },
+  {
+    "id": "nga-39759",
+    "sha256": "202e49a8f772d23cec3202e1e45e1fe1ab6f6e4cf5c4aa7c01afffe56bcf664a",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      266
+    ],
+    "salience_size": [
+      320,
+      260
+    ],
+    "bytes": 168860,
+    "bin_sha256": "c3ade2afc1a1585e48b4eff8077b1262d4f70d1454defaec67bf668720aedffd"
+  },
+  {
+    "id": "nga-66404",
+    "sha256": "2ddc404f2fe938464fe4d841df8e267ad1378a36938d4eda7179ac9c2eb351b7",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      252
+    ],
+    "salience_size": [
+      320,
+      244
+    ],
+    "bytes": 159232,
+    "bin_sha256": "a2cc51b3530159051794e35a6e7abff22cee45f75c30e5ed50fea8fa065e9c48"
+  },
+  {
+    "id": "nga-52203",
+    "sha256": "4015ed2af01f7554bfd06650fbf8ca61d64c2cb9a9cdbc394cb15413ccb1a1b1",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      224
+    ],
+    "salience_size": [
+      0,
+      0
+    ],
+    "bytes": 72136,
+    "bin_sha256": "4547d5fd76f667d1433c68f70f110291b33c1a51916ac6792a7dcb9bc50eecf7"
+  },
+  {
+    "id": "nga-52202",
+    "sha256": "672b739f4709b1ed8b276fc954a5dcc67c0a3b60712053db384bc264ba33d905",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      252
+    ],
+    "salience_size": [
+      0,
+      0
+    ],
+    "bytes": 81152,
+    "bin_sha256": "da2f586e266f7e253a6007e662517a0fa74b39f2f958086e900771dbe58ddfcb"
+  },
+  {
+    "id": "nga-46673",
+    "sha256": "1264d8171bc5a49be68e57b9e437df90a7fa13f35c7302c2bb686c2ea9bdbb08",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      252
+    ],
+    "salience_size": [
+      320,
+      256
+    ],
+    "bytes": 163072,
+    "bin_sha256": "13f5c17774f0b0844ed482916b543c31b87580ed1e8ceb31b4b9d34e6b9ca41d"
+  },
+  {
+    "id": "nga-30115",
+    "sha256": "4bbb1082b25989787eccef22690ca5acc5b0e84bcbf73164d637d1568b9d6bd6",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      266,
+      322
+    ],
+    "salience_size": [
+      262,
+      320
+    ],
+    "bytes": 169500,
+    "bin_sha256": "a05e3e2580422d7db04d4984d870d9c421c71a922658701c81cc87223cd180c5"
+  },
+  {
+    "id": "nga-52199",
+    "sha256": "1d3c6118ec9dd9a2fc2eb5b8aa986db6fdf15ac11b0976fd42a7786fa981b02a",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      266
+    ],
+    "salience_size": [
+      0,
+      0
+    ],
+    "bytes": 85660,
+    "bin_sha256": "ffa9d1990625230753e90350902712262d4bcd488d2211c94195c82f503c13a7"
+  },
+  {
+    "id": "nga-52375",
+    "sha256": "38c15f5e404a118336cd4f05df47624be66f926f47a58f73a6f1fce1635ad91b",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      238,
+      322
+    ],
+    "salience_size": [
+      240,
+      320
+    ],
+    "bytes": 153444,
+    "bin_sha256": "c9172ec178a05b9a99199c4fd97943eefa12be686ed1b25743cc9c50d73be629"
+  },
+  {
+    "id": "nga-52446",
+    "sha256": "9ab79ff2a6aa7107a0d969936f34953942e15279fabf2bb35e87e3538ba69cb2",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      266
+    ],
+    "salience_size": [
+      0,
+      0
+    ],
+    "bytes": 85660,
+    "bin_sha256": "7a732d77b2edbe16744461e01b000dc86d74f58979b61b4d0ca5712ae376507f"
+  },
+  {
+    "id": "nga-53595",
+    "sha256": "b4fac292c75c2abc1936cb7db10cd3842c09c4b3e1955c8ec7f64923ecfe0bc4",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      196
+    ],
+    "salience_size": [
+      320,
+      202
+    ],
+    "bytes": 127760,
+    "bin_sha256": "d67f5cae0a6a3209b9b4bc47f1ccd55d78d0cc106aaa82dc446d62cd01de4714"
+  },
+  {
+    "id": "nga-89681",
+    "sha256": "457f6cbaf0f048005d7c4fed158e41da3fec99d492aa02fb6d484ca985dcf6db",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      196
+    ],
+    "salience_size": [
+      320,
+      197
+    ],
+    "bytes": 126160,
+    "bin_sha256": "cb6ba6e121c16d06a711d3501c8877cadd0a50cf5a9e13595e6abcaa013a99e3"
+  },
+  {
+    "id": "nga-54132",
+    "sha256": "a08a44f1acd0f3ee9e9245ae5307d6f1e94bee7aab480f5394faa18662fb4b64",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      266
+    ],
+    "salience_size": [
+      320,
+      263
+    ],
+    "bytes": 169820,
+    "bin_sha256": "3d88a3e9cb3d2779d7a1f41c13a677806408b132695d7c7b32c9a5a720049211"
+  },
+  {
+    "id": "nga-135093",
+    "sha256": "9f78aca7f2e51aad30909cbaf29b6378cfab93cc9511811019c035aed166aa03",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      280
+    ],
+    "salience_size": [
+      0,
+      0
+    ],
+    "bytes": 90168,
+    "bin_sha256": "d64dbd0e6bb75eb1361c3b5284556cbf1921d12e58fdb1913ea30bc69c2ea769"
+  },
+  {
+    "id": "nga-61253",
+    "sha256": "c64293000d89e0d8993c23055784e86d14384e9bd93f658e677359156068a081",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      252
+    ],
+    "salience_size": [
+      320,
+      256
+    ],
+    "bytes": 163072,
+    "bin_sha256": "fd1df638eef366a6679476ef8af7f9fe6082e98f6c878979ae30581f308f04c4"
+  },
+  {
+    "id": "nga-46690",
+    "sha256": "a7e0b37516cbdd3628b10e93016442f42a376af3d04fe8961c08ea6fbf8062a1",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      266
+    ],
+    "salience_size": [
+      320,
+      266
+    ],
+    "bytes": 170780,
+    "bin_sha256": "4337f3addf4c86fbc74a937902674cc2b8723ecb97a91ce203d803fd5ec3c64c"
+  },
+  {
+    "id": "nga-1219",
+    "sha256": "71c34b6aff750536484a74e346e85cbf5a7e5483967290b6fda7150e2deff240",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      252
+    ],
+    "salience_size": [
+      320,
+      255
+    ],
+    "bytes": 162752,
+    "bin_sha256": "787061aac3da5dd8e8f70fa20d877e70c9b532e241c93dc623f8c1bc2781fda0"
+  },
+  {
+    "id": "nga-1149",
+    "sha256": "9b4df5e37d14e5039a97cee6e47306c7fdfd35796f1badf94c5e6d2430a68e01",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      266,
+      322
+    ],
+    "salience_size": [
+      258,
+      320
+    ],
+    "bytes": 168220,
+    "bin_sha256": "b73f2ac3041bfaa97e9a61845ecd1d0cba18478663b7663464f07a73df8a56c7"
+  },
+  {
+    "id": "nga-46584",
+    "sha256": "8c84ac75d8fe5fa77210680ce05f66dcfe6b49a66fb0a0a88262ed83dd76740b",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      238
+    ],
+    "salience_size": [
+      0,
+      0
+    ],
+    "bytes": 76644,
+    "bin_sha256": "5bfe14a83ff269ac54e641ed397c9e18337e913f76109023731480b59e1c455e"
+  },
+  {
+    "id": "nga-46585",
+    "sha256": "f8bee24734e4617cf7f96dc9a7fffa9cdc276cfe76d4a97dfa6d31a3cb5705fa",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      252
+    ],
+    "salience_size": [
+      320,
+      247
+    ],
+    "bytes": 160192,
+    "bin_sha256": "27359a3f07aaded0c09863b0d43e9c526628f1a793730d9b26fce4fa0d096205"
+  },
+  {
+    "id": "nga-56571",
+    "sha256": "83984bab461f914e376d4713de7aee0463c9425345ba741d9c10e29f65c7be66",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      238,
+      322
+    ],
+    "salience_size": [
+      237,
+      320
+    ],
+    "bytes": 152484,
+    "bin_sha256": "f13e7fd0cbf023e8992dedc3af1fa5b197d21c8dee569a3aeed7030e7f6145de"
+  },
+  {
+    "id": "nga-74993",
+    "sha256": "cae935a8453fbdfcdfe0c2ac1bf1558d8e5c26e516e3968ff57ab08eb7e093ed",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      210
+    ],
+    "salience_size": [
+      320,
+      214
+    ],
+    "bytes": 136108,
+    "bin_sha256": "ce7304e81ae700aa7ae8502c7f6b333fc2e59740f82cc1681a4dfdca196cd0b2"
+  },
+  {
+    "id": "nga-53138",
+    "sha256": "93c222fe4e12230cde59a8bc9b115f40071cf41ec468bc38c7bb96714879b6f2",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      252,
+      322
+    ],
+    "salience_size": [
+      252,
+      320
+    ],
+    "bytes": 161792,
+    "bin_sha256": "670c436eb199f9e4634fd9af67831da65b9dd6fdfb55ca328e8f80f485718476"
+  },
+  {
+    "id": "nga-30231",
+    "sha256": "12e9c1ccda5bec8992b6f37bf133f34ac6c8f006f3110c129f54212e49fb57d9",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      238
+    ],
+    "salience_size": [
+      0,
+      0
+    ],
+    "bytes": 76644,
+    "bin_sha256": "03c5d6fd784a4416bd26eee3a5aefddc4ccc722e9dd41a84976f20d0dc0e7647"
+  },
+  {
+    "id": "nga-50727",
+    "sha256": "f649b103d376262a981ebbc60e5d47e4c9f26f2469f570497a3459b6d116bec2",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      210
+    ],
+    "salience_size": [
+      320,
+      208
+    ],
+    "bytes": 134188,
+    "bin_sha256": "15f92e9cb508bcfe78890f6c2d048db94e139536c7a0f563c9599420b4c4adcd"
+  },
+  {
+    "id": "nga-71025",
+    "sha256": "3134e3295be95cb372ddb13d021663fbca6167fc220b4ec682d894fb1dc6231a",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      224
+    ],
+    "salience_size": [
+      320,
+      229
+    ],
+    "bytes": 145416,
+    "bin_sha256": "b9df253138da9694c18d3fb5a8ead03e03c4dd59f6ea982ea7dbc3572ed10ce7"
+  },
+  {
+    "id": "nga-71503",
+    "sha256": "bf6b5503c36ae02ae592b0defb94f343ec48ca46ed8e2bcf67468563ce7c043f",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      196
+    ],
+    "salience_size": [
+      0,
+      0
+    ],
+    "bytes": 63120,
+    "bin_sha256": "d6d83910675b49a142971d9b99e8153d095fa9cf0d5ee237409ec9a60c1c2524"
+  },
+  {
+    "id": "nga-82648",
+    "sha256": "0b045c9ed7fab5aabd1ddf583f94e0b1ab79df442fa32b477e1a5dbfc6a2cb29",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      126
+    ],
+    "salience_size": [
+      320,
+      127
+    ],
+    "bytes": 81220,
+    "bin_sha256": "bc8f3a07d28ab6d74091ec164336f04bbc92ac9c449913eb5c469b22105a1a91"
+  },
+  {
+    "id": "nga-50299",
+    "sha256": "36566e7a9feadc5bf67b61b9e9d7a64e08affd0bb9462429e72c5a4854fc3d05",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      210
+    ],
+    "salience_size": [
+      0,
+      0
+    ],
+    "bytes": 67628,
+    "bin_sha256": "0368294a1a61e7a4edb21d0ec7196ca439653c97bf40c6ba2b5ab5c723073ccc"
+  },
+  {
+    "id": "nga-127219",
+    "sha256": "279378249cfeeccb0d8b63801f5a8b5deaa15184b46d256943be5a09522fb74d",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      252
+    ],
+    "salience_size": [
+      0,
+      0
+    ],
+    "bytes": 81152,
+    "bin_sha256": "70b620d29618c77c8cc79344ae76a158905663a6d6355c20a31723bfd785e8ad"
+  },
+  {
+    "id": "nga-73436",
+    "sha256": "ea50e8c0ee70d85dfa96b257a019182c3bef3ece8eefb52398b0b7e2043ff185",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      196
+    ],
+    "salience_size": [
+      320,
+      196
+    ],
+    "bytes": 125840,
+    "bin_sha256": "5804b9b26c1b4dca71a22d9cea0ad0b0aa644669926bb12b869d9839e8651459"
+  },
+  {
+    "id": "nga-130555",
+    "sha256": "46b3a31a3b13ce7eca7c900313f66e2248c54c050195eca989f35c36dccc298b",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      238
+    ],
+    "salience_size": [
+      320,
+      230
+    ],
+    "bytes": 150244,
+    "bin_sha256": "88f226d6389c20e693cd9fbaa592c46269b5514ef202e911bd950344121a8087"
+  },
+  {
+    "id": "nga-74990",
+    "sha256": "ad2bbc8a61373341486a8a16a06770c532e05d76e0d09601d1a0afd1b5b48285",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      252
+    ],
+    "salience_size": [
+      320,
+      251
+    ],
+    "bytes": 161472,
+    "bin_sha256": "633447472c82353fc90fe21157cd677008c614b4d0dc58c43d91007c03ac0d1f"
+  },
+  {
+    "id": "nga-56570",
+    "sha256": "78a9b1db22fef011cf7b6c243f15102bdc5c17382b8872e8dfc69066edcab15e",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      210
+    ],
+    "salience_size": [
+      320,
+      210
+    ],
+    "bytes": 134828,
+    "bin_sha256": "381ee60c2d5d4245c130c9d19d26a39454130f9adcb0cd2912fc2b2879a9d141"
+  },
+  {
+    "id": "nga-66425",
+    "sha256": "cfde7df61bfcd0ac2f53d9f9a27421c09818e99f87b3b9b77fde2414161b1430",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      196
+    ],
+    "salience_size": [
+      320,
+      191
+    ],
+    "bytes": 124240,
+    "bin_sha256": "3f63d15e62393c873bb29de786e473eb5c4578e48a9476efdd6c7b9ce499e809"
+  },
+  {
+    "id": "nga-46485",
+    "sha256": "03ed8b3b6310cb8c229ca94dd641cc1934a556f6d80bc0b19727dfbb1b73428e",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      210
+    ],
+    "salience_size": [
+      320,
+      214
+    ],
+    "bytes": 136108,
+    "bin_sha256": "662d0bd9b2fc40893d337eb4ceaf8882dafd6cfa207356cf6d2ac3016d49cd30"
+  },
+  {
+    "id": "nga-66408",
+    "sha256": "ea60e8206b8edfdd327ffde2f28e46bcb28fcf07806cf33ef3bc312a3447df5a",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      266
+    ],
+    "salience_size": [
+      0,
+      0
+    ],
+    "bytes": 85660,
+    "bin_sha256": "8d8c71148bedf521e2f3efd9f5a2e15b47e8f535bfda2b3ec660b1bcacd0aa53"
+  },
+  {
+    "id": "nga-53125",
+    "sha256": "99abadb5dd682f8a988483f967a660ac95678e80103bb162c39f3ec010726bf6",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      224
+    ],
+    "salience_size": [
+      320,
+      225
+    ],
+    "bytes": 144136,
+    "bin_sha256": "6794304987390e88686710bb2d2ac019a2825f086861ebbb74cc540c33d6598f"
+  },
+  {
+    "id": "nga-50729",
+    "sha256": "0a6a80b80e5168e80b8e8483e996275de065df736017f3029a93103620295d42",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      126
+    ],
+    "salience_size": [
+      320,
+      128
+    ],
+    "bytes": 81540,
+    "bin_sha256": "de0a94edf87d1991340010f17518941ed1618d83f5c78530b7b389608ad5a616"
+  },
+  {
+    "id": "nga-126131",
+    "sha256": "7ee1f19dc962407fc99a1fc5e7fb28df12685030929b39da3aec0be92611b1d8",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      224
+    ],
+    "salience_size": [
+      320,
+      216
+    ],
+    "bytes": 141256,
+    "bin_sha256": "af7181562ae006d5ea4df4f5266625005d8defe9690b9a5bbad47a33be3991b6"
+  },
+  {
+    "id": "nga-126132",
+    "sha256": "e7010d820fbfa76e3e676587db25ceebd56a865908e2ae0f914f12d4dedd3035",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      238
+    ],
+    "salience_size": [
+      320,
+      240
+    ],
+    "bytes": 153444,
+    "bin_sha256": "af78e4e540397ebbd4466881133e13471f98476523b4c6b2b676519cfd12a158"
+  },
+  {
+    "id": "nga-61361",
+    "sha256": "ba406c55c157b81d4ed5fb45f14541ee46e55ef9fbf2f4b97f13c3435defd824",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      224
+    ],
+    "salience_size": [
+      320,
+      226
+    ],
+    "bytes": 144456,
+    "bin_sha256": "8a25a50c7b9a5d108a9c9376de907afc3d7d4fee96c93eeda61367a1cf29cefc"
+  },
+  {
+    "id": "nga-52261",
+    "sha256": "ed6785cc172e1496df7fd47be0904f14dc28793cf91c3c955603d979126cda03",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      154
+    ],
+    "salience_size": [
+      320,
+      154
+    ],
+    "bytes": 98876,
+    "bin_sha256": "56a81c2150477011a16ae9852dffdd3555f589012622c301e4222c903a2daa62"
+  },
+  {
+    "id": "nga-82649",
+    "sha256": "d813ba0f4cb83d7f6a4aa848e2e890bb83f52e37a66cef506c349dded292ad38",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      238
+    ],
+    "salience_size": [
+      320,
+      235
+    ],
+    "bytes": 151844,
+    "bin_sha256": "f01160a764f76bb4a2a8e3217257dbf433868ac642ac2a70c1121b399d35039c"
+  },
+  {
+    "id": "nga-46657",
+    "sha256": "a75b5d9a22b4c5d4a4138651a573908bd18b743221dffa3b184d2789703598de",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      238
+    ],
+    "salience_size": [
+      320,
+      243
+    ],
+    "bytes": 154404,
+    "bin_sha256": "e1ce3ebb0dd28dfc735d441a873fadf426e80eb1affd170bc82f6a85eee2a627"
+  },
+  {
+    "id": "nga-117",
+    "sha256": "d4ae12cf507488b226a7ef1a7194ea34264d5c5769fae017fb3e6478de816937",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      210
+    ],
+    "salience_size": [
+      320,
+      212
+    ],
+    "bytes": 135468,
+    "bin_sha256": "004abbd731e6bd6288c65b8cb2998d7ca00c0c47ce1942dfa7614e1ddadbc7dd"
+  },
+  {
+    "id": "nga-1224",
+    "sha256": "c9d9dd2b590f683153846c5cb1bb0e775fa2cfdf41f6dfc5da929a4e1fc598df",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      238
+    ],
+    "salience_size": [
+      320,
+      237
+    ],
+    "bytes": 152484,
+    "bin_sha256": "706ac603a333eb0da0d54b201f2377f87efd684f5524eaa6a692d0e6a1b5148d"
+  },
+  {
+    "id": "nga-46089",
+    "sha256": "884cc625700c363a49eed83b686f133f4ce0a1f2aa43bea593927c3e310ccfe2",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      210
+    ],
+    "salience_size": [
+      320,
+      212
+    ],
+    "bytes": 135468,
+    "bin_sha256": "06984a40259530fb39095a2f78724185a4f42148236c42e70fc54ac620beffc1"
+  },
+  {
+    "id": "nga-119184",
+    "sha256": "e37b8fb88fecda573fb578ec1fe1141f140a0009a4e9728b7227b191f598bffb",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      238
+    ],
+    "salience_size": [
+      320,
+      234
+    ],
+    "bytes": 151524,
+    "bin_sha256": "6ac27be24a27b9840663240a442a72694584698b0f26b0a0f6034c773bccd27d"
+  },
+  {
+    "id": "nga-53579",
+    "sha256": "0fbee015c74331c85b715ff8655dfe3965ba12e4c4f47bb87397d070f70c66b6",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      280
+    ],
+    "salience_size": [
+      320,
+      282
+    ],
+    "bytes": 180408,
+    "bin_sha256": "dbcad5e64281eb73b259f92df8622f49a7d48e6edc7b6320aa76367abfe3275d"
+  },
+  {
+    "id": "nga-130890",
+    "sha256": "4bcc0193500ce0e7675eb22a949048df6524d018868321fc272aa01780b87776",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      210
+    ],
+    "salience_size": [
+      320,
+      210
+    ],
+    "bytes": 134828,
+    "bin_sha256": "2f2f431671073cc469b167e53df5e11df1fce310dc7d28fe80bcc2a40909385d"
+  },
+  {
+    "id": "nga-130891",
+    "sha256": "7a93456475297f7cb99b292b7109d19cb4262dbe38e344a89d656b463b439187",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      210
+    ],
+    "salience_size": [
+      320,
+      212
+    ],
+    "bytes": 135468,
+    "bin_sha256": "f58a83415865ff14476bd60b5af6b820db919d65d58b1a86803a64341863b936"
+  },
+  {
+    "id": "nga-71554",
+    "sha256": "81594d6e106727e3e9de7a819dc0bc959c6fa593550484037946cf0343663444",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      252
+    ],
+    "salience_size": [
+      320,
+      255
+    ],
+    "bytes": 162752,
+    "bin_sha256": "6aceb1c29cd4e630259a8642cda466c821a18b8790f548a2cb013fc0a55aecb2"
+  },
+  {
+    "id": "nga-61360",
+    "sha256": "cd2252aae3e5bdf9d005afedaca564d37654c082a88c50c4275d91c681558bcd",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      224
+    ],
+    "salience_size": [
+      320,
+      218
+    ],
+    "bytes": 141896,
+    "bin_sha256": "cbce16db0dae581d6636d4430fcd1dd040d5cb9659ccb46e43b45cf9a99ee84d"
+  },
+  {
+    "id": "nga-46523",
+    "sha256": "aa199a8aedf0d77b06af479697ac05c52692fd617e8a41aada2a66b211bcc716",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      280
+    ],
+    "salience_size": [
+      0,
+      0
+    ],
+    "bytes": 90168,
+    "bin_sha256": "c397e533f75b1c8af9246f2bdce1b4a46989238176d68760435278caf0e4f8e7"
+  },
+  {
+    "id": "nga-61377",
+    "sha256": "08dad2067283e17827c5208c65cf5c83a3303f3235c4468de406b7ae840e3679",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      210
+    ],
+    "salience_size": [
+      0,
+      0
+    ],
+    "bytes": 67628,
+    "bin_sha256": "d542e312dbe634613bd9e3de36ae5e051070d259dcc0faded10386ce9d148c9b"
+  },
+  {
+    "id": "nga-1225",
+    "sha256": "3538c1abf2cfc0a593a660da2242942a2d6eea86823651b5558cce0edbc9393e",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      238
+    ],
+    "salience_size": [
+      320,
+      238
+    ],
+    "bytes": 152804,
+    "bin_sha256": "e5000a467a999a9d93ca3a355f7dd31b9acfb56729291b6f45be19e980ccf0d8"
+  },
+  {
+    "id": "nga-71369",
+    "sha256": "8ddfc3d026b18c5b258dd1a1c88a1a8695fc5ad5fcd08e768a49cc7e2beddc61",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      224
+    ],
+    "salience_size": [
+      320,
+      228
+    ],
+    "bytes": 145096,
+    "bin_sha256": "d9860a8a356c8b267d98fb22b9dbffc1fe74d11a9278b290a798fadfae6cf954"
+  },
+  {
+    "id": "nga-54127",
+    "sha256": "b0ef760958f45664ac24d991d6ee269b234557453d233b5d24275e8b7ff482c8",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      238
+    ],
+    "salience_size": [
+      320,
+      234
+    ],
+    "bytes": 151524,
+    "bin_sha256": "4306cb74d45036f05305475078a2083a7d022c1e0b68cb4c466a69588021e963"
+  },
+  {
+    "id": "nga-50281",
+    "sha256": "ee467ad438630c05ef0ef27bf041389031b40058cdc6a90e02045bbef585f1d5",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      154
+    ],
+    "salience_size": [
+      320,
+      158
+    ],
+    "bytes": 100156,
+    "bin_sha256": "b6834df22c1f38d2c6950e6dae6e91b021634a0b0591052b921fc5ae63c2945c"
+  },
+  {
+    "id": "nga-47184",
+    "sha256": "62143c83d9f29bd4dccbdd85103d35248eb145ec563abf3b61372712c98d4931",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      224
+    ],
+    "salience_size": [
+      0,
+      0
+    ],
+    "bytes": 72136,
+    "bin_sha256": "7b0eeb0ef8a01beb6157fd0989728ffd26441abe31c0b2c77dd3c3836fe03902"
+  },
+  {
+    "id": "nga-106339",
+    "sha256": "e1b0c17e30da05be37225f3babc85deab4fe4684a8d49076f2ed4ce5eff87b05",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      224
+    ],
+    "salience_size": [
+      320,
+      219
+    ],
+    "bytes": 142216,
+    "bin_sha256": "cb8bf494d021cac396efe7a5c1df1e2217e3491be057f463031db1a5bbd1b88e"
+  },
+  {
+    "id": "nga-98647",
+    "sha256": "75a41d7cf4079e6c8e9649f9f17730e2c75b2b7ffd412bcfc21525a9d18fc0d2",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      210
+    ],
+    "salience_size": [
+      320,
+      209
+    ],
+    "bytes": 134508,
+    "bin_sha256": "9135671dad7c073e297d4884d5fb3ffad2411919b6d460c432217a8502a4ad32"
+  },
+  {
+    "id": "nga-45872",
+    "sha256": "1fe29fba496623f4f4ddb31f8405ddfa86fe6474cdf4c4da1173c15fc8eadae3",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      252
+    ],
+    "salience_size": [
+      0,
+      0
+    ],
+    "bytes": 81152,
+    "bin_sha256": "64d9e6e2fbf4066854dcc928dd705fd887d66dc520622736889e9c8345fef5e1"
+  },
+  {
+    "id": "nga-1146",
+    "sha256": "07760cdc2ace20043f88e33929718118da947993028afdd5da1338018794d5e5",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      224
+    ],
+    "salience_size": [
+      0,
+      0
+    ],
+    "bytes": 72136,
+    "bin_sha256": "fa926fa456e1ad09ac56fe81fa6ab6e59d3a4ab184ca2c9a1a2469cdb94c0828"
+  },
+  {
+    "id": "nga-1147",
+    "sha256": "780c5eabc078e2fadc02d5539ce967f8e9f68a16d10a71133ce5bbf1ef0acc0d",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      168
+    ],
+    "salience_size": [
+      0,
+      0
+    ],
+    "bytes": 54104,
+    "bin_sha256": "587862045fe5e1e03909922c20ccbd6f09b3100e79af0aaa0898fbf323290ab8"
+  },
+  {
+    "id": "nga-62641",
+    "sha256": "69c127f56c70717027f597f0dde0de8b36f5ce05e4ffe82d3fd96621e3ca596a",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      238
+    ],
+    "salience_size": [
+      0,
+      0
+    ],
+    "bytes": 76644,
+    "bin_sha256": "54fff6bbf61ebfe48aa4d4b2b53c2b256d48e721b55112c08c4331aae9644195"
+  },
+  {
+    "id": "nga-52221",
+    "sha256": "236362eae2ecef394c72c8050766e07e015357ae16cdbeca5d5e21aa393e1b33",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      182
+    ],
+    "salience_size": [
+      320,
+      177
+    ],
+    "bytes": 115252,
+    "bin_sha256": "68a4efea23bce25eebf64f3efb52f3d4be52e43e04f0368d557e7b146217c387"
+  },
+  {
+    "id": "nga-54129",
+    "sha256": "0da782e9fd587638e2d5da46294176efeae032a582e1e1afe07296d6b6d7edcf",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      252
+    ],
+    "salience_size": [
+      320,
+      254
+    ],
+    "bytes": 162432,
+    "bin_sha256": "51f6aea49c155dd68e817fef824bf3aea58ab70679e302e6111e9a5e36d43e25"
+  },
+  {
+    "id": "nga-66406",
+    "sha256": "ecdcd8292468c0f0fbf3f8cf2ea73d1312b6fba9fc412b80f4123398d6c9e008",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      266,
+      322
+    ],
+    "salience_size": [
+      258,
+      320
+    ],
+    "bytes": 168220,
+    "bin_sha256": "98ef02c94eb736806d081f4155f8e3690fca8fbaa9aa8b4cab83d241811a70c4"
+  },
+  {
+    "id": "nga-66429",
+    "sha256": "75ff519af5cc804341344e6760e534d2da53e841838a031f0d0ac7dfec8f1099",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      266
+    ],
+    "salience_size": [
+      320,
+      263
+    ],
+    "bytes": 169820,
+    "bin_sha256": "bfab1ee995350a2c71adac889eaad4f66ac99ee93a2419939ed71a7a66e0dea4"
+  },
+  {
+    "id": "nga-56572",
+    "sha256": "ec37874b2dc9c140d8a11fe14f4c80b42bdb19da8285d00a853fe940aabd08d8",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      210
+    ],
+    "salience_size": [
+      320,
+      215
+    ],
+    "bytes": 136428,
+    "bin_sha256": "f14a55ec3e09bc8bc5b8229b1eec11c8d5fec4cdcafb9b41da60099277be3a5d"
+  },
+  {
+    "id": "nga-116570",
+    "sha256": "4b326cc502dcdb19ebff99ba887f4613d1ecd350fcca6f68a5539010f56e0dd1",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      266,
+      322
+    ],
+    "salience_size": [
+      260,
+      320
+    ],
+    "bytes": 168860,
+    "bin_sha256": "a4e9403b2f142dc97d222fe3a0b4c7f64d1d21817c4a6e3e8a0901623514a9c1"
+  },
+  {
+    "id": "nga-46005",
+    "sha256": "a644bc713bbd2d2903b2ac8a34311139f2a0849712e1541f5f13facac8f7534f",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      252
+    ],
+    "salience_size": [
+      320,
+      250
+    ],
+    "bytes": 161152,
+    "bin_sha256": "11878ca186d74d28d268f91f78aac0fbde7564668c9a30765bda3b090fb652a7"
+  },
+  {
+    "id": "nga-30228",
+    "sha256": "62d6890913cf696a77943501196b814847c22cd7ba95dc4ea0e12559ec58f792",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      196
+    ],
+    "salience_size": [
+      320,
+      201
+    ],
+    "bytes": 127440,
+    "bin_sha256": "2c334d78adb809b5ca5f809fcb7ad49cc75caa2142d8d2dfaa37ccbab4621dc3"
+  },
+  {
+    "id": "nga-61383",
+    "sha256": "1fb98c8c2facade35593a2e18507801b1f584e31c831d2751176cffb483ba46b",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      266
+    ],
+    "salience_size": [
+      320,
+      260
+    ],
+    "bytes": 168860,
+    "bin_sha256": "dab9cad29c49669f2dae1b29f960ff6b69c92a2c0d9d2c3ddc2f5dce09edc76a"
+  },
+  {
+    "id": "nga-52244",
+    "sha256": "0386ff2c4fb7e24c16b52310119433941f3ae1b40c67eddd81482562be5ae468",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      294,
+      322
+    ],
+    "salience_size": [
+      294,
+      320
+    ],
+    "bytes": 188756,
+    "bin_sha256": "b1c980300eb324f5bd14b994cf0cea53316fc0c6c5923a26bc8570b4ed3095a0"
+  },
+  {
+    "id": "nga-62640",
+    "sha256": "6b99a968d3a7cadd5fbbbd72e3fea77c622f98aa15e6eeed6b299a6573ee08ca",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      224
+    ],
+    "salience_size": [
+      320,
+      228
+    ],
+    "bytes": 145096,
+    "bin_sha256": "b25e21115d81f341bc0e0690afeed7ae442b6b7d57cd872aa0c245e7c8a84ff1"
+  },
+  {
+    "id": "nga-52166",
+    "sha256": "a71497ed7f51870657624c931ec10395354e91781f077b9e48edbab96a9e2f05",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      238
+    ],
+    "salience_size": [
+      320,
+      235
+    ],
+    "bytes": 151844,
+    "bin_sha256": "75cd947dcd1afd343413506a0f1df7df5c92ddea5864aa47f1ced5b7edd8bc57"
+  },
+  {
+    "id": "nga-52160",
+    "sha256": "0ed9ccad23e416afc36383e0cf55e6474ccaa1d8fa2ffd730951d0352cd37958",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      266,
+      322
+    ],
+    "salience_size": [
+      259,
+      320
+    ],
+    "bytes": 168540,
+    "bin_sha256": "65de35b9a8dfc26ff15862961339aeff264acefaa3497db10256d7d84e8810e8"
+  },
+  {
+    "id": "nga-46689",
+    "sha256": "f6568d73a446a6bedc5033e3f30d08b35768498e00ecae69a999573dc555082b",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      266
+    ],
+    "salience_size": [
+      320,
+      265
+    ],
+    "bytes": 170460,
+    "bin_sha256": "2c89dd1c3358d51bbe6a6ed675a205f93c1facbc56f942e2b2d5943f2c17d615"
+  },
+  {
+    "id": "nga-66436",
+    "sha256": "8cbf61c8d6be4665b1d6638377a2c01de92e8442863161a535a4da7104dba0d0",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      238
+    ],
+    "salience_size": [
+      320,
+      238
+    ],
+    "bytes": 152804,
+    "bin_sha256": "19be8e1ab5ba108ec897453edfb15847d38fec39cdc4f26ee577b6d3c0f46608"
+  },
+  {
+    "id": "nga-61379",
+    "sha256": "00d566e5e67dc85555319843430e58d5d5b3bc9745aca0c1a9c2e1e404accbc4",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      266,
+      322
+    ],
+    "salience_size": [
+      258,
+      320
+    ],
+    "bytes": 168220,
+    "bin_sha256": "390af2f03a4965995211ac733fd7e7be0e40e131b15ddf33d2f85a97c6ef8cdd"
+  },
+  {
+    "id": "nga-43430",
+    "sha256": "e15dcbd7ff4b855f9b308a83ee6d5180eae1bfd6a0a4588565f81955429905fc",
+    "success": true,
+    "error": null,
+    "depth_size": [
+      322,
+      238
+    ],
+    "salience_size": [
+      320,
+      242
+    ],
+    "bytes": 154084,
+    "bin_sha256": "6d1abb3453fe1a3048e6ccdd238b5160a9adf4a0f9f0bdcc8b92739ddec882af"
+  }
+]
