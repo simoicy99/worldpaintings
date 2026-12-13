@@ -1,296 +1,329 @@
 {
   "site": "https://simoicy99.github.io/worldpaintings/",
-  "verifiedAt": "2026-12-12T08:13:08.403375+00:00",
-  "source": "0eaac56881abb819407cb6bb22d7fc3d9e896743",
-  "publishedPages": "b57fb8846ad69a8c64c1e9675010cd4ba9b954eb",
+  "verifiedAt": "2026-12-13T01:15:17Z",
+  "source": "64c278daf516b6696cb8023829e3a56a2508e3a7",
+  "publishedPages": "bc35564e8f200dbdfe9af4a0fe28b316fd680c18",
   "matchingPublicFiles": [
     "index.html",
     "review/walkaround/review.json",
+    "review/walkaround/toledo.jpg",
+    "review/toledo/compare-front.jpg",
+    "review/walkaround/sky-5.jpg",
+    "review/walkaround/sky-6.jpg",
+    "review/walkaround/sky-7.jpg",
+    "review/toledo/walks.mp4",
+    "review/toledo/mobile.mp4",
+    "assets/andes-DkKjbM96.js",
+    "assets/atelier-Dx_1GXhr.js",
+    "assets/dutch-arbor-5GS-VgCr.js",
+    "assets/giverny-wiq083Q3.js",
+    "assets/grande-jatte-DrzelxjJ.js",
+    "assets/horse-fair-DGgHohzD.js",
+    "assets/index-BFpt9rsP.js",
+    "assets/knitting-BreMtXDI.js",
+    "assets/landers-peak-BXQFstCK.js",
+    "assets/moonwatchers-Do9x8xAa.js",
+    "assets/oxbow-mpMk2HPf.js",
+    "assets/salisbury-CTarZ8_9.js",
+    "assets/seashore-DEouuoXE.js",
+    "assets/snap-the-whip-Btjwq3CV.js",
+    "assets/song-lark-BslvNX8a.js",
+    "assets/toledo-BI-gqpUX.js",
+    "assets/viewer-CjZTbA8k.js",
+    "review/walkaround/horse-fair.jpg",
+    "review/walkaround/giverny.jpg",
+    "review/walkaround/salisbury.jpg",
+    "review/jump-report.json",
     "art/circus-sideshow/seller.bin",
     "art/flowering-orchard/sky.webp",
-    "review/walkaround/sky-2.jpg"
+    "review/walkaround/sky-2.jpg",
+    "review/walkaround/index.html",
+    "review/index.html",
+    "review/toledo/route-1-end.jpg",
+    "review/toledo/route-2-end.jpg",
+    "review/toledo/anchor-check.jpg"
   ],
   "namedViews": {
     "paris/walkaround": {
-      "positionErrorMetres": 0.0,
+      "positionErrorMetres": 0,
       "standing": true,
-      "yawErrorDegrees": 0.0,
-      "pitchErrorDegrees": 0.0
+      "yawErrorDegrees": 0,
+      "pitchErrorDegrees": 0
     },
     "bedroom/walkaround": {
-      "positionErrorMetres": 0.0,
+      "positionErrorMetres": 0,
       "standing": true,
-      "yawErrorDegrees": 0.0,
-      "pitchErrorDegrees": 0.0
+      "yawErrorDegrees": 0,
+      "pitchErrorDegrees": 0
     },
     "vermeer/walkaround": {
-      "positionErrorMetres": 0.0,
+      "positionErrorMetres": 0,
       "standing": true,
-      "yawErrorDegrees": 0.0,
-      "pitchErrorDegrees": 0.0
+      "yawErrorDegrees": 0,
+      "pitchErrorDegrees": 0
     },
     "hiroshige/walkaround": {
-      "positionErrorMetres": 0.0054,
+      "positionErrorMetres": 0.003,
       "standing": true,
-      "yawErrorDegrees": 0.0,
-      "pitchErrorDegrees": 0.0
+      "yawErrorDegrees": 0,
+      "pitchErrorDegrees": 0
     },
     "giverny/walkaround": {
       "positionErrorMetres": 0.0006,
       "standing": true,
-      "yawErrorDegrees": 0.0,
-      "pitchErrorDegrees": 0.0
+      "yawErrorDegrees": 0,
+      "pitchErrorDegrees": 0
     },
     "moonwatchers/walkaround": {
-      "positionErrorMetres": 0.0013,
+      "positionErrorMetres": 0.0026,
       "standing": true,
-      "yawErrorDegrees": 0.0,
-      "pitchErrorDegrees": 0.0
+      "yawErrorDegrees": 0,
+      "pitchErrorDegrees": 0
     },
     "grande-jatte/walkaround": {
-      "positionErrorMetres": 0.0,
+      "positionErrorMetres": 0,
       "standing": true,
-      "yawErrorDegrees": 0.0,
-      "pitchErrorDegrees": 0.0
+      "yawErrorDegrees": 0,
+      "pitchErrorDegrees": 0
     },
     "wheat-cypresses/walkaround": {
-      "positionErrorMetres": 0.0006,
+      "positionErrorMetres": 0.0017,
       "standing": true,
-      "yawErrorDegrees": 0.0,
-      "pitchErrorDegrees": 0.0
+      "yawErrorDegrees": 0,
+      "pitchErrorDegrees": 0
     },
     "trouville/walkaround": {
-      "positionErrorMetres": 0.0,
+      "positionErrorMetres": 0,
       "standing": true,
-      "yawErrorDegrees": 0.0,
-      "pitchErrorDegrees": 0.0
+      "yawErrorDegrees": 0,
+      "pitchErrorDegrees": 0
     },
     "oxbow/walkaround": {
-      "positionErrorMetres": 0.0,
+      "positionErrorMetres": 0,
       "standing": true,
-      "yawErrorDegrees": 0.0,
-      "pitchErrorDegrees": 0.0
+      "yawErrorDegrees": 0,
+      "pitchErrorDegrees": 0
     },
     "landers-peak/walkaround": {
       "positionErrorMetres": 0.0016,
       "standing": true,
-      "yawErrorDegrees": 0.0,
-      "pitchErrorDegrees": 0.0
+      "yawErrorDegrees": 0,
+      "pitchErrorDegrees": 0
     },
     "andes/walkaround": {
-      "positionErrorMetres": 0.0026,
+      "positionErrorMetres": 0.0047,
       "standing": true,
-      "yawErrorDegrees": 0.0,
-      "pitchErrorDegrees": 0.0
+      "yawErrorDegrees": 0,
+      "pitchErrorDegrees": 0
     },
     "snap-the-whip/walkaround": {
-      "positionErrorMetres": 0.0,
+      "positionErrorMetres": 0,
       "standing": true,
-      "yawErrorDegrees": 0.0,
-      "pitchErrorDegrees": 0.0
+      "yawErrorDegrees": 0,
+      "pitchErrorDegrees": 0
     },
     "dance-class/walkaround": {
-      "positionErrorMetres": 0.0,
+      "positionErrorMetres": 0,
       "standing": true,
-      "yawErrorDegrees": 0.0,
-      "pitchErrorDegrees": 0.0
+      "yawErrorDegrees": 0,
+      "pitchErrorDegrees": 0
     },
     "winter-boulevard/walkaround": {
-      "positionErrorMetres": 0.0,
+      "positionErrorMetres": 0,
       "standing": true,
-      "yawErrorDegrees": 0.0,
-      "pitchErrorDegrees": 0.0
+      "yawErrorDegrees": 0,
+      "pitchErrorDegrees": 0
     },
     "campo-angelo/walkaround": {
-      "positionErrorMetres": 0.0,
+      "positionErrorMetres": 0,
       "standing": true,
-      "yawErrorDegrees": 0.0,
-      "pitchErrorDegrees": 0.0
+      "yawErrorDegrees": 0,
+      "pitchErrorDegrees": 0
     },
     "salisbury/walkaround": {
-      "positionErrorMetres": 0.0,
+      "positionErrorMetres": 0,
       "standing": true,
-      "yawErrorDegrees": 0.0,
-      "pitchErrorDegrees": 0.0
+      "yawErrorDegrees": 0,
+      "pitchErrorDegrees": 0
     },
     "lion-repast/walkaround": {
-      "positionErrorMetres": 0.0,
+      "positionErrorMetres": 0,
       "standing": true,
-      "yawErrorDegrees": 0.0,
-      "pitchErrorDegrees": 0.0
+      "yawErrorDegrees": 0,
+      "pitchErrorDegrees": 0
     },
     "sainte-victoire/walkaround": {
-      "positionErrorMetres": 0.0,
+      "positionErrorMetres": 0,
       "standing": true,
-      "yawErrorDegrees": 0.0,
-      "pitchErrorDegrees": 0.0
+      "yawErrorDegrees": 0,
+      "pitchErrorDegrees": 0
     },
     "dutch-arbor/walkaround": {
-      "positionErrorMetres": 0.0,
+      "positionErrorMetres": 0,
       "standing": true,
-      "yawErrorDegrees": 0.0,
-      "pitchErrorDegrees": 0.0
+      "yawErrorDegrees": 0,
+      "pitchErrorDegrees": 0
     },
     "calves/walkaround": {
-      "positionErrorMetres": 0.0,
+      "positionErrorMetres": 0,
       "standing": true,
-      "yawErrorDegrees": 0.0,
-      "pitchErrorDegrees": 0.0
+      "yawErrorDegrees": 0,
+      "pitchErrorDegrees": 0
     },
     "seashore/walkaround": {
-      "positionErrorMetres": 0.0,
+      "positionErrorMetres": 0,
       "standing": true,
-      "yawErrorDegrees": 0.0,
-      "pitchErrorDegrees": 0.0
+      "yawErrorDegrees": 0,
+      "pitchErrorDegrees": 0
     },
     "knitting/walkaround": {
-      "positionErrorMetres": 0.0,
+      "positionErrorMetres": 0,
       "standing": true,
-      "yawErrorDegrees": 0.0,
-      "pitchErrorDegrees": 0.0
+      "yawErrorDegrees": 0,
+      "pitchErrorDegrees": 0
     },
     "childs-bath/walkaround": {
-      "positionErrorMetres": 0.0,
+      "positionErrorMetres": 0,
       "standing": true,
-      "yawErrorDegrees": 0.0,
-      "pitchErrorDegrees": 0.0
+      "yawErrorDegrees": 0,
+      "pitchErrorDegrees": 0
     },
     "villeneuve-bridge/walkaround": {
       "positionErrorMetres": 0.0003,
       "standing": true,
-      "yawErrorDegrees": 0.0,
-      "pitchErrorDegrees": 0.0
+      "yawErrorDegrees": 0,
+      "pitchErrorDegrees": 0
     },
     "harvesters/walkaround": {
-      "positionErrorMetres": 0.0,
+      "positionErrorMetres": 0,
       "standing": true,
-      "yawErrorDegrees": 0.0,
-      "pitchErrorDegrees": 0.0
+      "yawErrorDegrees": 0,
+      "pitchErrorDegrees": 0
     },
     "toledo/walkaround": {
-      "positionErrorMetres": 0.0,
+      "positionErrorMetres": 0,
       "standing": true,
-      "yawErrorDegrees": 0.0,
-      "pitchErrorDegrees": 0.0
+      "yawErrorDegrees": 0,
+      "pitchErrorDegrees": 0
     },
     "delaware-crossing/walkaround": {
-      "positionErrorMetres": 0.0294,
+      "positionErrorMetres": 0.0262,
       "standing": true,
-      "yawErrorDegrees": 0.0,
-      "pitchErrorDegrees": 0.0
+      "yawErrorDegrees": 0,
+      "pitchErrorDegrees": 0
     },
     "socrates/walkaround": {
-      "positionErrorMetres": 0.0,
+      "positionErrorMetres": 0,
       "standing": true,
-      "yawErrorDegrees": 0.0,
-      "pitchErrorDegrees": 0.0
+      "yawErrorDegrees": 0,
+      "pitchErrorDegrees": 0
     },
     "madame-x/walkaround": {
-      "positionErrorMetres": 0.0,
+      "positionErrorMetres": 0,
       "standing": true,
-      "yawErrorDegrees": 0.0,
-      "pitchErrorDegrees": 0.0
+      "yawErrorDegrees": 0,
+      "pitchErrorDegrees": 0
     },
     "card-players/walkaround": {
-      "positionErrorMetres": 0.0,
+      "positionErrorMetres": 0,
       "standing": true,
-      "yawErrorDegrees": 0.0,
-      "pitchErrorDegrees": 0.0
+      "yawErrorDegrees": 0,
+      "pitchErrorDegrees": 0
     },
     "horse-fair/walkaround": {
-      "positionErrorMetres": 0.0,
+      "positionErrorMetres": 0,
       "standing": true,
-      "yawErrorDegrees": 0.0,
-      "pitchErrorDegrees": 0.0
+      "yawErrorDegrees": 0,
+      "pitchErrorDegrees": 0
     },
     "circus-sideshow/walkaround": {
-      "positionErrorMetres": 0.0,
+      "positionErrorMetres": 0,
       "standing": true,
-      "yawErrorDegrees": 0.0,
-      "pitchErrorDegrees": 0.0
+      "yawErrorDegrees": 0,
+      "pitchErrorDegrees": 0
     },
     "circus-sideshow/ticket-window": {
-      "positionErrorMetres": 0.0,
+      "positionErrorMetres": 0,
       "standing": true,
-      "yawErrorDegrees": 0.0,
-      "pitchErrorDegrees": 0.0
+      "yawErrorDegrees": 0,
+      "pitchErrorDegrees": 0
     },
     "circus-sideshow/seller-profile": {
-      "positionErrorMetres": 0.0,
+      "positionErrorMetres": 0,
       "standing": true,
-      "yawErrorDegrees": 0.0,
-      "pitchErrorDegrees": 0.0
+      "yawErrorDegrees": 0,
+      "pitchErrorDegrees": 0
     },
     "oude-kerk/walkaround": {
-      "positionErrorMetres": 0.0,
+      "positionErrorMetres": 0,
       "standing": true,
-      "yawErrorDegrees": 0.0,
-      "pitchErrorDegrees": 0.0
+      "yawErrorDegrees": 0,
+      "pitchErrorDegrees": 0
     },
     "island-dead/walkaround": {
-      "positionErrorMetres": 0.0,
+      "positionErrorMetres": 0,
       "standing": true,
-      "yawErrorDegrees": 0.0,
-      "pitchErrorDegrees": 0.0
+      "yawErrorDegrees": 0,
+      "pitchErrorDegrees": 0
     },
     "basket-apples/walkaround": {
-      "positionErrorMetres": 0.0,
+      "positionErrorMetres": 0,
       "standing": true,
-      "yawErrorDegrees": 0.0,
-      "pitchErrorDegrees": 0.0
+      "yawErrorDegrees": 0,
+      "pitchErrorDegrees": 0
     },
     "song-lark/walkaround": {
-      "positionErrorMetres": 0.0158,
+      "positionErrorMetres": 0.0089,
       "standing": true,
-      "yawErrorDegrees": 0.0,
-      "pitchErrorDegrees": 0.0
+      "yawErrorDegrees": 0,
+      "pitchErrorDegrees": 0
     },
     "eight-bridges/walkaround": {
-      "positionErrorMetres": 0.0,
+      "positionErrorMetres": 0,
       "standing": true,
-      "yawErrorDegrees": 0.0,
-      "pitchErrorDegrees": 0.0
+      "yawErrorDegrees": 0,
+      "pitchErrorDegrees": 0
     },
     "gulf-stream/walkaround": {
       "positionErrorMetres": 0.0101,
       "standing": true,
-      "yawErrorDegrees": 0.0,
-      "pitchErrorDegrees": 0.0
+      "yawErrorDegrees": 0,
+      "pitchErrorDegrees": 0
     },
     "improvisation-30/walkaround": {
       "positionErrorMetres": 0.0016,
       "standing": true,
-      "yawErrorDegrees": 0.0,
-      "pitchErrorDegrees": 0.0
+      "yawErrorDegrees": 0,
+      "pitchErrorDegrees": 0
     },
     "moulin-rouge/walkaround": {
-      "positionErrorMetres": 0.0,
+      "positionErrorMetres": 0,
       "standing": true,
-      "yawErrorDegrees": 0.0,
-      "pitchErrorDegrees": 0.0
+      "yawErrorDegrees": 0,
+      "pitchErrorDegrees": 0
     },
     "flowering-orchard/walkaround": {
-      "positionErrorMetres": 0.0,
+      "positionErrorMetres": 0,
       "standing": true,
-      "yawErrorDegrees": 0.0,
-      "pitchErrorDegrees": 0.0
+      "yawErrorDegrees": 0,
+      "pitchErrorDegrees": 0
     },
     "vanitas/walkaround": {
-      "positionErrorMetres": 0.0,
+      "positionErrorMetres": 0,
       "standing": true,
-      "yawErrorDegrees": 0.0,
-      "pitchErrorDegrees": 0.0
+      "yawErrorDegrees": 0,
+      "pitchErrorDegrees": 0
     },
     "prayer-mosque/walkaround": {
-      "positionErrorMetres": 0.0,
+      "positionErrorMetres": 0,
       "standing": true,
-      "yawErrorDegrees": 0.0,
-      "pitchErrorDegrees": 0.0
+      "yawErrorDegrees": 0,
+      "pitchErrorDegrees": 0
     },
     "govardhan/walkaround": {
-      "positionErrorMetres": 0.0,
+      "positionErrorMetres": 0,
       "standing": true,
-      "yawErrorDegrees": 0.0,
+      "yawErrorDegrees": 0,
       "pitchErrorDegrees": 0
     }
   },
@@ -535,7 +568,7 @@
     }
   },
   "reviewPage": {
-    "linksChecked": 142,
+    "linksChecked": 145,
     "allHTTP200": true,
     "films": {
       "counter-walk.mp4": {
@@ -545,7 +578,7 @@
           1092,
           658
         ],
-        "meanFrameDifference": 26.97
+        "meanFrameDifference": 27.05
       },
       "stage-walk.mp4": {
         "url": "https://simoicy99.github.io/worldpaintings/review/walkaround/stage-walk.mp4",
@@ -554,7 +587,7 @@
           1092,
           658
         ],
-        "meanFrameDifference": 27.76
+        "meanFrameDifference": 27.26
       }
     },
     "phoneWidth": {
@@ -566,15 +599,22 @@
     "chromium": {
       "device": "iPhone 13 (emulated)",
       "worlds": {
-        "circus-sideshow": {
-          "joystickDisplacementMetres": 1.1249,
+        "toledo": {
+          "joystickDisplacementMetres": 1.0803,
           "dragYawDegrees": 8.64,
           "jumpApexMetres": 0.6,
           "landed": true,
           "passed": true
         },
-        "wheat-cypresses": {
-          "joystickDisplacementMetres": 1.1252,
+        "giverny": {
+          "joystickDisplacementMetres": 1.1352,
+          "dragYawDegrees": 8.64,
+          "jumpApexMetres": 0.6,
+          "landed": true,
+          "passed": true
+        },
+        "circus-sideshow": {
+          "joystickDisplacementMetres": 1.1249,
           "dragYawDegrees": 8.64,
           "jumpApexMetres": 0.6,
           "landed": true,
@@ -585,8 +625,18 @@
     "webkit": {
       "device": "iPhone 13 (emulated)",
       "worlds": {
+        "toledo": {
+          "jumpApexMetres": 0.6,
+          "landed": true,
+          "passed": true
+        },
+        "giverny": {
+          "jumpApexMetres": 0.6,
+          "landed": true,
+          "passed": true
+        },
         "circus-sideshow": {
-          "jumpApexMetres": 0.5994,
+          "jumpApexMetres": 0.5998,
           "landed": true,
           "passed": true
         }
