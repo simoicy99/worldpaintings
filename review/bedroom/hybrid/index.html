@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Bedroom, Vincent van Gogh, 1889</title>
+<style>
+  :root {
+    --ivory: #f7f2e6;
+    --ink: #1d1c19;
+    --muted: #5f5d54;
+    --accent: #4d6b62;
+    --line: #d4cab4;
+    --serif: Baskervville, Georgia, "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--ivory);
+    color: var(--ink);
+    font-family: var(--serif);
+  }
+  main {
+    width: min(100%, 1156px, max(352px, calc((100svh - 210px) * 1124 / 880 + 32px)));
+    margin: 0 auto;
+    padding: 16px 16px 24px;
+  }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 20px;
+  }
+  h1 {
+    margin: 0;
+    font-weight: 400;
+    font-style: italic;
+    font-size: clamp(28px, 4vw, 40px);
+    line-height: 1.1;
+  }
+  .byline {
+    margin: 2px 0 0;
+    font-family: var(--sans);
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .enter {
+    font-family: var(--sans);
+    font-size: 15px;
+    color: var(--ivory);
+    background: var(--accent);
+    padding: 10px 18px;
+    border-radius: 999px;
+    text-decoration: none;
+  }
+  .enter:hover, .enter:focus-visible { background: var(--ink); }
+
+  .views {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 14px 0 12px;
+  }
+  .views button {
+    font-family: var(--sans);
+    font-size: 13px;
+    line-height: 1.2;
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 12px;
+    cursor: pointer;
+  }
+  .views button[aria-pressed="true"] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--ivory);
+  }
+
+  .stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1124 / 880;
+    margin: 0 auto;
+    overflow: hidden;
+    background: #ebe4d1;
+    touch-action: pan-y;
+    transition: opacity 0.2s ease;
+    --p: 38;
+  }
+  .stage.loading { opacity: 0.25; }
+  .layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+  .layer.after { clip-path: inset(0 0 0 calc(var(--p) * 1%)); }
+
+  .wipe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+    touch-action: pan-y;
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    border: 0;
+  }
+  .wipe::-webkit-slider-runnable-track { height: 100%; background: transparent; border: 0; }
+  .wipe::-webkit-slider-thumb { -webkit-appearance: none; width: 1px; height: 100%; background: transparent; border: 0; }
+  .wipe::-moz-range-track { height: 100%; background: transparent; border: 0; }
+  .wipe::-moz-range-thumb { width: 1px; height: 100%; background: transparent; border: 0; }
+
+  .knob {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--p) * 1%);
+    width: 2px;
+    margin-left: -1px;
+    background: #fffdf7;
+    pointer-events: none;
+  }
+  .grip {
+    position: absolute;
+    top: 50%;
+    left: clamp(0px, calc(var(--p) * 1% - 18px), calc(100% - 36px));
+    width: 36px;
+    height: 36px;
+    margin-top: -18px;
+    border-radius: 50%;
+    background: #fffdf7;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+    pointer-events: none;
+  }
+  .grip svg { display: block; width: 36px; height: 36px; }
+  .stage:has(.wipe:focus-visible) .grip {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .tag {
+    position: absolute;
+    top: 10px;
+    padding: 3px 8px;
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink);
+    background: rgba(247, 242, 230, 0.85);
+    border-radius: 3px;
+    pointer-events: none;
+  }
+  .tag.before { left: 10px; }
+  .tag.after { right: 10px; }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin-top: 14px;
+    font-family: var(--sans);
+    font-size: 13px;
+  }
+  .links a { color: var(--accent); }
+
+  @media (max-width: 560px) {
+    main { width: 100%; padding: 12px 10px 20px; }
+    .views {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .views button {
+      min-width: 0;
+      font-size: 12px;
+      padding: 7px 4px;
+      text-align: center;
+    }
+    .tag { font-size: 10px; padding: 2px 6px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>The Bedroom</h1>
+      <p class="byline">Vincent van Gogh, 1889</p>
+    </div>
+    <a class="enter" href="../../../?world=bedroom">Enter room</a>
+  </header>
+
+  <div class="views">
+    <button type="button" data-view="jug" aria-pressed="true">Washstand</button>
+    <button type="button" data-view="seat" aria-pressed="false">Woven chair</button>
+    <button type="button" data-view="pillow-air" aria-pressed="false">Pillows mid-jump</button>
+    <button type="button" data-view="cover-air" aria-pressed="false">Blanket mid-jump</button>
+    <button type="button" data-view="door-air" aria-pressed="false">Turn back</button>
+    <button type="button" data-view="front" aria-pressed="false">Room</button>
+  </div>
+
+  <div class="stage" id="stage">
+    <img class="layer" id="before" src="jug-before.jpg" alt="Before">
+    <img class="layer after" id="after" src="jug-after.jpg" alt="After">
+    <input class="wipe" id="wipe" type="range" min="0" max="100" step="1" value="38" aria-label="Wipe between before and after">
+    <div class="knob"></div>
+    <div class="grip" aria-hidden="true">
+      <svg viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
+        <path d="M15 12.5 9.5 18l5.5 5.5M21 12.5 26.5 18 21 23.5" fill="none" stroke="#1d1c19" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <span class="tag before" id="tag-before">Before</span>
+    <span class="tag after" id="tag-after">After</span>
+  </div>
+
+  <nav class="links">
+    <a href="washstand.mp4">Washstand walk with jumps</a>
+    <a href="bedside.mp4">Bedside walk with jumps</a>
+    <a href="../compare-front.jpg">Original and render</a>
+    <a href="phone.jpg">Touch jump, emulated</a>
+  </nav>
+</main>
+<script>
+(function () {
+  var stage = document.getElementById('stage');
+  var before = document.getElementById('before');
+  var after = document.getElementById('after');
+  var wipe = document.getElementById('wipe');
+  var tagBefore = document.getElementById('tag-before');
+  var tagAfter = document.getElementById('tag-after');
+  var buttons = document.querySelectorAll('[data-view]');
+  var token = 0;
+
+  function setPos(v) {
+    var n = Math.max(0, Math.min(100, Number(v)));
+    stage.style.setProperty('--p', n);
+    wipe.value = n;
+    tagBefore.hidden = n < 15;
+    tagAfter.hidden = n > 85;
+  }
+
+  function finish(mine) {
+    if (mine !== token) return;
+    stage.classList.remove('loading');
+  }
+
+  function show(name, btn) {
+    var mine = ++token;
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].setAttribute('aria-pressed', buttons[i] === btn ? 'true' : 'false');
+    }
+    stage.classList.add('loading');
+    before.src = name + '-before.jpg';
+    after.src = name + '-after.jpg';
+    setPos(38);
+    Promise.all([before.decode(), after.decode()]).then(function () {
+      finish(mine);
+    }, function () {
+      // Decode failed or was aborted by a newer selection; only the latest request may clear the state.
+      finish(mine);
+    });
+  }
+
+  wipe.addEventListener('input', function () {
+    setPos(wipe.value);
+  });
+
+  for (var j = 0; j < buttons.length; j++) {
+    buttons[j].addEventListener('click', function (e) {
+      show(e.currentTarget.getAttribute('data-view'), e.currentTarget);
+    });
+  }
+
+  setPos(38);
+  show('jug', buttons[0]);
+})();
+</script>
+</body>
+</html>

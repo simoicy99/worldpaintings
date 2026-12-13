@@ -1,7 +1,7 @@
 world: bedroom
-manifest revision: 63b631a60ea989b413afe2ab509a71dcc918e7aa
-capture git head: 63b631a60ea989b413afe2ab509a71dcc918e7aa
-capture dirty paths: 105
-capture finished: 2026-12-11T04:21:23+00:00
+manifest revision: 74fc717c53d55ef3e53f76207176d87bc9623442
+capture git head: 74fc717c53d55ef3e53f76207176d87bc9623442
+capture dirty paths: 0
+capture finished: 2026-12-13T02:21:38+00:00
 plan sha256: d53cab73c777d0b2a383b8e8cfffa86c5559ab429ac19318917b27a1545fd5cd
 validation: validation.json passed
