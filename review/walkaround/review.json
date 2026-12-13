@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "method": "Each of the 45 paintings was opened in Chrome. Both recorded routes were followed with the walking keys before a sidestep and jump. The matched sky views use the same camera angles, including a second position reached on foot. The counter and stage films show ordinary keyboard and mouse movement. The phone image is from touch emulation. Each revised-world comparison includes the museum image and the current opening in the painting’s aspect ratio. The study pages also carry the date and revision of their full acceptance captures. Eighteen skies use newly measured patches of open paint from the museum images and their directional studies. Their textures were finished locally.",
+  "method": "We followed two routes in each of the 45 paintings using the walking keys, then stepped sideways and jumped. The sky checks cover seven angles at the start and one after walking. For 14 landscapes, the comparisons show the previous public release beside the revised view from the same spot. The remaining studies keep their earlier comparison images. The phone checks use touch emulation. The two films at the ticket window and stage show keyboard and mouse movement.",
   "worlds": [
     {
       "id": "paris",
@@ -106,20 +106,20 @@
     {
       "id": "giverny",
       "status": "repaired",
-      "observation": "The near bank and bridge give two different views through the willow foliage. Cool daylight shows through gaps between the boughs.",
+      "observation": "Above the footbridge, the hanging branches meet uneven clumps of leaves. The railings and planks separate as you step onto the bridge. The far trees still look flatter than the willows.",
       "routes": [
         {
           "id": "route-1-east-bank",
-          "metres": 18.446,
-          "endpointErrorMetres": 0.031,
+          "metres": 18.749,
+          "endpointErrorMetres": 0.214,
           "sideTravelMetres": 1.037,
           "jumpApexMetres": 0.599,
           "landed": true
         },
         {
           "id": "route-2-deck",
-          "metres": 24.451,
-          "endpointErrorMetres": 0.145,
+          "metres": 24.408,
+          "endpointErrorMetres": 0.037,
           "sideTravelMetres": 1.037,
           "jumpApexMetres": 0.599,
           "landed": true
@@ -127,12 +127,13 @@
       ],
       "skyViews": 8,
       "skyMovedMetres": 12.441,
-      "comparison": "giverny.jpg"
+      "comparison": "giverny.jpg",
+      "baselineRevision": "fbe39de22972e9742a8df1aa80edbe186569c498"
     },
     {
       "id": "moonwatchers",
       "status": "repaired",
-      "observation": "The oblique path now passes a sloping rock face with irregular edges. The two watchers remain visible through a gap between the trees.",
+      "observation": "The oak now branches above the two figures and the small limb on the right joins the trunk. Up close the change from painted bark to the upper branches is still visible.",
       "routes": [
         {
           "id": "route-1",
@@ -153,12 +154,13 @@
       ],
       "skyViews": 8,
       "skyMovedMetres": 3.337,
-      "comparison": "moonwatchers.jpg"
+      "comparison": "moonwatchers.jpg",
+      "baselineRevision": "fbe39de22972e9742a8df1aa80edbe186569c498"
     },
     {
       "id": "grande-jatte",
       "status": "repaired",
-      "observation": "The upright trunks move against a pale, stippled daytime sky when you walk up the bank. The river stays visible between them.",
+      "observation": "The trunks along the bank shift against a stippled sky. The far trees form distinct clusters of green and gold as you turn.",
       "routes": [
         {
           "id": "route-1-central-tree",
@@ -179,7 +181,8 @@
       ],
       "skyViews": 8,
       "skyMovedMetres": 8.814,
-      "comparison": "grande-jatte.jpg"
+      "comparison": "grande-jatte.jpg",
+      "baselineRevision": "fbe39de22972e9742a8df1aa80edbe186569c498"
     },
     {
       "id": "wheat-cypresses",
@@ -236,7 +239,7 @@
     {
       "id": "oxbow",
       "status": "repaired",
-      "observation": "The ridge continues to the flank of the overlook. The river valley stays below the far hills as you descend from the shoulder.",
+      "observation": "Looking up from the broken limb reveals clusters of leaves on fine twigs beside the trunk. From the path the river catches the light beyond the storm.",
       "routes": [
         {
           "id": "route-1",
@@ -257,12 +260,13 @@
       ],
       "skyViews": 8,
       "skyMovedMetres": 10.451,
-      "comparison": "oxbow.jpg"
+      "comparison": "oxbow.jpg",
+      "baselineRevision": "fbe39de22972e9742a8df1aa80edbe186569c498"
     },
     {
       "id": "landers-peak",
       "status": "repaired",
-      "observation": "The lodge poles hold their shape from the trail. Small warm clouds break up the blue above the lake. From the side the distant snowy ridge remains more uniform than Bierstadt’s mountains.",
+      "observation": "Turning right above the camp reveals snow along the distant ridge beyond the cottonwoods. From the side, the rock is still softer than the cliffs behind the waterfall.",
       "routes": [
         {
           "id": "route-1",
@@ -283,12 +287,13 @@
       ],
       "skyViews": 8,
       "skyMovedMetres": 22.253,
-      "comparison": "landers-peak.jpg"
+      "comparison": "landers-peak.jpg",
+      "baselineRevision": "fbe39de22972e9742a8df1aa80edbe186569c498"
     },
     {
       "id": "andes",
       "status": "repaired",
-      "observation": "The canopy over the path breaks into smaller clusters with daylight between them. The waterfall remains visible beyond the near rocks.",
+      "observation": "The path recedes between shaded trunks toward a broken line of trees. Open blue sky shows through the hanging vines.",
       "routes": [
         {
           "id": "route-1",
@@ -309,12 +314,13 @@
       ],
       "skyViews": 8,
       "skyMovedMetres": 20.056,
-      "comparison": "andes.jpg"
+      "comparison": "andes.jpg",
+      "baselineRevision": "fbe39de22972e9742a8df1aa80edbe186569c498"
     },
     {
       "id": "snap-the-whip",
       "status": "repaired",
-      "observation": "The schoolhouse and children stay on distinct planes when you cross the field. Looking back reveals the painted cloud field beyond them.",
+      "observation": "The children and the schoolhouse separate as you cross the field. Behind the fence, small branches stand out against streaks of cloud.",
       "routes": [
         {
           "id": "route-1-handclasp",
@@ -327,7 +333,7 @@
         {
           "id": "route-2-oak-bar-way",
           "metres": 12.528,
-          "endpointErrorMetres": 0.0,
+          "endpointErrorMetres": 0,
           "sideTravelMetres": 1.037,
           "jumpApexMetres": 0.599,
           "landed": true
@@ -335,7 +341,8 @@
       ],
       "skyViews": 8,
       "skyMovedMetres": 3.287,
-      "comparison": "snap-the-whip.jpg"
+      "comparison": "snap-the-whip.jpg",
+      "baselineRevision": "fbe39de22972e9742a8df1aa80edbe186569c498"
     },
     {
       "id": "dance-class",
@@ -418,7 +425,7 @@
     {
       "id": "salisbury",
       "status": "repaired",
-      "observation": "The blue-gray clouds break irregularly above the trees. From across the stream the cathedral stays grounded, but a distant treetop can still show a flat cut.",
+      "observation": "The two elms now continue into the sky above the spire. From the stream, the nave and garden wall appear behind low trees. The grass by the cows still has visible streaks.",
       "routes": [
         {
           "id": "route-1",
@@ -439,7 +446,8 @@
       ],
       "skyViews": 8,
       "skyMovedMetres": 15.634,
-      "comparison": "salisbury.jpg"
+      "comparison": "salisbury.jpg",
+      "baselineRevision": "fbe39de22972e9742a8df1aa80edbe186569c498"
     },
     {
       "id": "lion-repast",
@@ -496,7 +504,7 @@
     {
       "id": "dutch-arbor",
       "status": "repaired",
-      "observation": "The nearest seated figure keeps a head, shoulders and a coat when seen from the reverse. The arbor remains much darker than the clearing.",
+      "observation": "Small branches now interrupt the treeline behind the arbor. The post beside the far seat can block the view if you step to the right.",
       "routes": [
         {
           "id": "route-1-threshold",
@@ -517,7 +525,8 @@
       ],
       "skyViews": 8,
       "skyMovedMetres": 2.943,
-      "comparison": "dutch-arbor.jpg"
+      "comparison": "dutch-arbor.jpg",
+      "baselineRevision": "fbe39de22972e9742a8df1aa80edbe186569c498"
     },
     {
       "id": "calves",
@@ -548,7 +557,7 @@
     {
       "id": "seashore",
       "status": "repaired",
-      "observation": "From the side of the chair the sitter has a profile, bonnet and sleeves. The garden foliage breaks up the background behind her.",
+      "observation": "The sitter’s profile, bonnet and sleeves come into view beside the chair. Above her, the shrubs taper toward a blue headland beyond the trees.",
       "routes": [
         {
           "id": "route-1-portrait-at-the-knee",
@@ -561,7 +570,7 @@
         {
           "id": "route-2-round-the-chair-to-the-terrace-edge",
           "metres": 6.178,
-          "endpointErrorMetres": 0.0,
+          "endpointErrorMetres": 0,
           "sideTravelMetres": 0.75,
           "jumpApexMetres": 0.599,
           "landed": true
@@ -569,12 +578,13 @@
       ],
       "skyViews": 8,
       "skyMovedMetres": 1.967,
-      "comparison": "seashore.jpg"
+      "comparison": "seashore.jpg",
+      "baselineRevision": "fbe39de22972e9742a8df1aa80edbe186569c498"
     },
     {
       "id": "knitting",
       "status": "repaired",
-      "observation": "The chair, skirt and knitting arms separate when you walk behind the sitter. Above the garden, the lavender and cream sky picks up the nearby brushwork.",
+      "observation": "Walking around the sitter separates the chair, sleeves and skirt. Turn toward the bench to see the long branches over the garden.",
       "routes": [
         {
           "id": "route-1",
@@ -595,7 +605,8 @@
       ],
       "skyViews": 8,
       "skyMovedMetres": 2.168,
-      "comparison": "knitting.jpg"
+      "comparison": "knitting.jpg",
+      "baselineRevision": "fbe39de22972e9742a8df1aa80edbe186569c498"
     },
     {
       "id": "childs-bath",
@@ -678,7 +689,7 @@
     {
       "id": "toledo",
       "status": "repaired",
-      "observation": "The silver and teal storm continues around the lookout. From the side of the track, the city hillside still ends in a straight edge against the open terrain.",
+      "observation": "From the lookout the town now continues downhill in two rows of stone buildings. Rolling fields extend under the storm to both sides. The last roofs are more regular than those in the old town.",
       "routes": [
         {
           "id": "route-1-down-the-spur",
@@ -699,7 +710,8 @@
       ],
       "skyViews": 8,
       "skyMovedMetres": 7.333,
-      "comparison": "toledo.jpg"
+      "comparison": "toledo.jpg",
+      "baselineRevision": "fbe39de22972e9742a8df1aa80edbe186569c498"
     },
     {
       "id": "delaware-crossing",
@@ -805,12 +817,12 @@
     {
       "id": "horse-fair",
       "status": "repaired",
-      "observation": "Up close the horses have modeled muzzles and necks beneath the riders. The crowd still reads more clearly from the painter’s distance.",
+      "observation": "The grey horse’s ears, cheek and muzzle now stand out against its neck. The riders in the next row still look flat when you walk close and look across the group.",
       "routes": [
         {
           "id": "route-1",
           "metres": 7.906,
-          "endpointErrorMetres": 0.0,
+          "endpointErrorMetres": 0,
           "sideTravelMetres": 1.037,
           "jumpApexMetres": 0.599,
           "landed": true
@@ -826,7 +838,8 @@
       ],
       "skyViews": 8,
       "skyMovedMetres": 7.904,
-      "comparison": "horse-fair.jpg"
+      "comparison": "horse-fair.jpg",
+      "baselineRevision": "fbe39de22972e9742a8df1aa80edbe186569c498"
     },
     {
       "id": "circus-sideshow",
@@ -935,7 +948,7 @@
     {
       "id": "song-lark",
       "status": "repaired",
-      "observation": "The ochre field continues past the figure, with a warm band of evening light above the far ground.",
+      "observation": "The last light over the field gives way to a pale grey-green sky. Turning away from the sun no longer reveals the rim of the sky overhead.",
       "routes": [
         {
           "id": "route-1",
@@ -956,7 +969,8 @@
       ],
       "skyViews": 8,
       "skyMovedMetres": 2.937,
-      "comparison": "song-lark.jpg"
+      "comparison": "song-lark.jpg",
+      "baselineRevision": "fbe39de22972e9742a8df1aa80edbe186569c498"
     },
     {
       "id": "eight-bridges",
@@ -1183,10 +1197,22 @@
     {
       "file": "sky-4.jpg",
       "label": "Canopies and painted space"
+    },
+    {
+      "file": "sky-5.jpg",
+      "label": "The storm, the moon and the last light"
+    },
+    {
+      "file": "sky-6.jpg",
+      "label": "Beyond the painted treetops"
+    },
+    {
+      "file": "sky-7.jpg",
+      "label": "From the mountains to the garden"
     }
   ],
-  "verifiedAt": "2026-12-12T08:07:21.488248+00:00",
-  "sourceRevision": "7583c66e5cc37b32b43a1c526e3abe9baa8f04fe",
+  "verifiedAt": "2026-12-13T01:11:09Z",
+  "sourceRevision": "1cfff09ffe49cbbe18388a3b2004a5bf39c9ec5b",
   "baselineRevision": "914b91bd8929425004121322a6903ecee76a9f48",
   "sourceOfSeller": "Reconstructed off-frame box office suggested by the queue at right. Source: https://www.metmuseum.org/art/collection/search/437654",
   "films": {

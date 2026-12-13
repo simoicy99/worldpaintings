@@ -4,7 +4,7 @@
     "paris": {
       "keyboard": {
         "height_samples_m": [
-          0.0,
+          0,
           0.2542,
           0.4389,
           0.5539,
@@ -13,20 +13,20 @@
           0.481,
           0.3175,
           0.0843,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         "apex_m": 0.5992,
         "airborne_while_walking_m": 0.5539,
@@ -47,14 +47,14 @@
           "height": 66.296875
         },
         "airborne_scene_mean_diff_0_255": 23.709,
-        "after_landing_scene_mean_diff_0_255": 0.0
+        "after_landing_scene_mean_diff_0_255": 0
       },
       "status": "passed"
     },
     "bedroom": {
       "keyboard": {
         "height_samples_m": [
-          0.0,
+          0,
           0.2542,
           0.4389,
           0.5539,
@@ -63,20 +63,20 @@
           0.481,
           0.3175,
           0.0843,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         "apex_m": 0.5992,
         "airborne_while_walking_m": 0.5539,
@@ -97,14 +97,14 @@
           "height": 66.296875
         },
         "airborne_scene_mean_diff_0_255": 31.487,
-        "after_landing_scene_mean_diff_0_255": 0.0
+        "after_landing_scene_mean_diff_0_255": 0
       },
       "status": "passed"
     },
     "vermeer": {
       "keyboard": {
         "height_samples_m": [
-          0.0,
+          0,
           0.2542,
           0.4389,
           0.5539,
@@ -113,20 +113,20 @@
           0.481,
           0.3175,
           0.0843,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         "apex_m": 0.5992,
         "airborne_while_walking_m": 0.5539,
@@ -147,14 +147,14 @@
           "height": 66.296875
         },
         "airborne_scene_mean_diff_0_255": 35.478,
-        "after_landing_scene_mean_diff_0_255": 0.0
+        "after_landing_scene_mean_diff_0_255": 0
       },
       "status": "passed"
     },
     "hiroshige": {
       "keyboard": {
         "height_samples_m": [
-          0.0,
+          0,
           0.2542,
           0.4389,
           0.5539,
@@ -163,20 +163,20 @@
           0.481,
           0.3175,
           0.0843,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         "apex_m": 0.5992,
         "airborne_while_walking_m": 0.5539,
@@ -197,14 +197,14 @@
           "height": 66.296875
         },
         "airborne_scene_mean_diff_0_255": 19.187,
-        "after_landing_scene_mean_diff_0_255": 0.0
+        "after_landing_scene_mean_diff_0_255": 0
       },
       "status": "passed"
     },
     "giverny": {
       "keyboard": {
         "height_samples_m": [
-          0.0,
+          0,
           0.2542,
           0.4389,
           0.5539,
@@ -213,20 +213,20 @@
           0.481,
           0.3175,
           0.0843,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         "apex_m": 0.5992,
         "airborne_while_walking_m": 0.5549,
@@ -246,15 +246,15 @@
           "width": 66.296875,
           "height": 66.296875
         },
-        "airborne_scene_mean_diff_0_255": 29.14,
-        "after_landing_scene_mean_diff_0_255": 0.0
+        "airborne_scene_mean_diff_0_255": 29.609,
+        "after_landing_scene_mean_diff_0_255": 0
       },
       "status": "passed"
     },
     "moonwatchers": {
       "keyboard": {
         "height_samples_m": [
-          0.0,
+          0,
           0.2542,
           0.4389,
           0.5539,
@@ -263,20 +263,20 @@
           0.481,
           0.3175,
           0.0843,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         "apex_m": 0.5992,
         "airborne_while_walking_m": 0.542,
@@ -296,15 +296,15 @@
           "width": 66.296875,
           "height": 66.296875
         },
-        "airborne_scene_mean_diff_0_255": 19.241,
-        "after_landing_scene_mean_diff_0_255": 0.0
+        "airborne_scene_mean_diff_0_255": 19.198,
+        "after_landing_scene_mean_diff_0_255": 0
       },
       "status": "passed"
     },
     "grande-jatte": {
       "keyboard": {
         "height_samples_m": [
-          0.0,
+          0,
           0.2542,
           0.4389,
           0.5539,
@@ -313,70 +313,20 @@
           0.481,
           0.3175,
           0.0843,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
-        ],
-        "apex_m": 0.5992,
-        "airborne_while_walking_m": 0.5539,
-        "walked_m": 0.5184,
-        "ground_at_landing_m": -0.0,
-        "mid_after_second_press_m": 0.5992,
-        "reset_midair": true
-      },
-      "touch": {
-        "viewport": [
-          390,
-          844
-        ],
-        "jump_button_css": {
-          "x": 155.109375,
-          "y": 744.453125,
-          "width": 66.296875,
-          "height": 66.296875
-        },
-        "airborne_scene_mean_diff_0_255": 24.812,
-        "after_landing_scene_mean_diff_0_255": 0.0
-      },
-      "status": "passed"
-    },
-    "wheat-cypresses": {
-      "keyboard": {
-        "height_samples_m": [
-          0.0,
-          0.2542,
-          0.4389,
-          0.5539,
-          0.5992,
-          0.5749,
-          0.481,
-          0.3175,
-          0.0843,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         "apex_m": 0.5992,
         "airborne_while_walking_m": 0.5539,
@@ -396,15 +346,15 @@
           "width": 66.296875,
           "height": 66.296875
         },
-        "airborne_scene_mean_diff_0_255": 13.02,
-        "after_landing_scene_mean_diff_0_255": 0.0
+        "airborne_scene_mean_diff_0_255": 24.96,
+        "after_landing_scene_mean_diff_0_255": 0
       },
       "status": "passed"
     },
-    "trouville": {
+    "wheat-cypresses": {
       "keyboard": {
         "height_samples_m": [
-          0.0,
+          0,
           0.2542,
           0.4389,
           0.5539,
@@ -413,20 +363,70 @@
           0.481,
           0.3175,
           0.0843,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "apex_m": 0.5992,
+        "airborne_while_walking_m": 0.5539,
+        "walked_m": 0.5184,
+        "ground_at_landing_m": 0,
+        "mid_after_second_press_m": 0.5992,
+        "reset_midair": true
+      },
+      "touch": {
+        "viewport": [
+          390,
+          844
+        ],
+        "jump_button_css": {
+          "x": 155.109375,
+          "y": 744.453125,
+          "width": 66.296875,
+          "height": 66.296875
+        },
+        "airborne_scene_mean_diff_0_255": 12.821,
+        "after_landing_scene_mean_diff_0_255": 0
+      },
+      "status": "passed"
+    },
+    "trouville": {
+      "keyboard": {
+        "height_samples_m": [
+          0,
+          0.2542,
+          0.4389,
+          0.5539,
+          0.5992,
+          0.5749,
+          0.481,
+          0.3175,
+          0.0843,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         "apex_m": 0.5992,
         "airborne_while_walking_m": 0.5539,
@@ -447,14 +447,14 @@
           "height": 66.296875
         },
         "airborne_scene_mean_diff_0_255": 9.977,
-        "after_landing_scene_mean_diff_0_255": 0.0
+        "after_landing_scene_mean_diff_0_255": 0
       },
       "status": "passed"
     },
     "oxbow": {
       "keyboard": {
         "height_samples_m": [
-          0.0,
+          0,
           0.2542,
           0.4389,
           0.5539,
@@ -463,20 +463,20 @@
           0.481,
           0.3175,
           0.0843,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         "apex_m": 0.5992,
         "airborne_while_walking_m": 0.5539,
@@ -496,15 +496,15 @@
           "width": 66.296875,
           "height": 66.296875
         },
-        "airborne_scene_mean_diff_0_255": 5.135,
-        "after_landing_scene_mean_diff_0_255": 0.0
+        "airborne_scene_mean_diff_0_255": 5.269,
+        "after_landing_scene_mean_diff_0_255": 0
       },
       "status": "passed"
     },
     "landers-peak": {
       "keyboard": {
         "height_samples_m": [
-          0.0,
+          0,
           0.2542,
           0.4389,
           0.5539,
@@ -513,20 +513,20 @@
           0.481,
           0.3175,
           0.0843,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         "apex_m": 0.5992,
         "airborne_while_walking_m": 0.5589,
@@ -546,15 +546,15 @@
           "width": 66.296875,
           "height": 66.296875
         },
-        "airborne_scene_mean_diff_0_255": 3.457,
-        "after_landing_scene_mean_diff_0_255": 0.0
+        "airborne_scene_mean_diff_0_255": 3.307,
+        "after_landing_scene_mean_diff_0_255": 0
       },
       "status": "passed"
     },
     "andes": {
       "keyboard": {
         "height_samples_m": [
-          0.0,
+          0,
           0.2542,
           0.4389,
           0.5539,
@@ -563,20 +563,20 @@
           0.481,
           0.3175,
           0.0843,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         "apex_m": 0.5992,
         "airborne_while_walking_m": 0.5539,
@@ -596,15 +596,15 @@
           "width": 66.296875,
           "height": 66.296875
         },
-        "airborne_scene_mean_diff_0_255": 7.691,
-        "after_landing_scene_mean_diff_0_255": 0.0
+        "airborne_scene_mean_diff_0_255": 7.412,
+        "after_landing_scene_mean_diff_0_255": 0
       },
       "status": "passed"
     },
     "snap-the-whip": {
       "keyboard": {
         "height_samples_m": [
-          0.0,
+          0,
           0.2542,
           0.4389,
           0.5539,
@@ -613,20 +613,20 @@
           0.481,
           0.3175,
           0.0843,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         "apex_m": 0.5992,
         "airborne_while_walking_m": 0.5539,
@@ -646,15 +646,15 @@
           "width": 66.296875,
           "height": 66.296875
         },
-        "airborne_scene_mean_diff_0_255": 12.437,
-        "after_landing_scene_mean_diff_0_255": 0.0
+        "airborne_scene_mean_diff_0_255": 12.339,
+        "after_landing_scene_mean_diff_0_255": 0
       },
       "status": "passed"
     },
     "dance-class": {
       "keyboard": {
         "height_samples_m": [
-          0.0,
+          0,
           0.2542,
           0.4389,
           0.5539,
@@ -663,20 +663,20 @@
           0.481,
           0.3175,
           0.0843,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         "apex_m": 0.5992,
         "airborne_while_walking_m": 0.5539,
@@ -697,14 +697,14 @@
           "height": 66.296875
         },
         "airborne_scene_mean_diff_0_255": 24.751,
-        "after_landing_scene_mean_diff_0_255": 0.0
+        "after_landing_scene_mean_diff_0_255": 0
       },
       "status": "passed"
     },
     "winter-boulevard": {
       "keyboard": {
         "height_samples_m": [
-          0.0,
+          0,
           0.2542,
           0.4389,
           0.5539,
@@ -713,20 +713,20 @@
           0.481,
           0.3175,
           0.0843,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         "apex_m": 0.5992,
         "airborne_while_walking_m": 0.5539,
@@ -746,15 +746,15 @@
           "width": 66.296875,
           "height": 66.296875
         },
-        "airborne_scene_mean_diff_0_255": 9.934,
-        "after_landing_scene_mean_diff_0_255": 0.0
+        "airborne_scene_mean_diff_0_255": 10.11,
+        "after_landing_scene_mean_diff_0_255": 0
       },
       "status": "passed"
     },
     "campo-angelo": {
       "keyboard": {
         "height_samples_m": [
-          0.0,
+          0,
           0.2542,
           0.4389,
           0.5539,
@@ -763,20 +763,20 @@
           0.481,
           0.3175,
           0.0843,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         "apex_m": 0.5992,
         "airborne_while_walking_m": 0.5539,
@@ -796,15 +796,15 @@
           "width": 66.296875,
           "height": 66.296875
         },
-        "airborne_scene_mean_diff_0_255": 5.141,
-        "after_landing_scene_mean_diff_0_255": 0.0
+        "airborne_scene_mean_diff_0_255": 4.832,
+        "after_landing_scene_mean_diff_0_255": 0
       },
       "status": "passed"
     },
     "salisbury": {
       "keyboard": {
         "height_samples_m": [
-          0.0,
+          0,
           0.2542,
           0.4389,
           0.5539,
@@ -813,20 +813,20 @@
           0.481,
           0.3175,
           0.0843,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         "apex_m": 0.5992,
         "airborne_while_walking_m": 0.5539,
@@ -846,15 +846,15 @@
           "width": 66.296875,
           "height": 66.296875
         },
-        "airborne_scene_mean_diff_0_255": 14.625,
-        "after_landing_scene_mean_diff_0_255": 0.0
+        "airborne_scene_mean_diff_0_255": 17.222,
+        "after_landing_scene_mean_diff_0_255": 0
       },
       "status": "passed"
     },
     "lion-repast": {
       "keyboard": {
         "height_samples_m": [
-          0.0,
+          0,
           0.2542,
           0.4389,
           0.5539,
@@ -863,20 +863,20 @@
           0.481,
           0.3175,
           0.0843,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         "apex_m": 0.5992,
         "airborne_while_walking_m": 0.5539,
@@ -897,14 +897,14 @@
           "height": 66.296875
         },
         "airborne_scene_mean_diff_0_255": 17.695,
-        "after_landing_scene_mean_diff_0_255": 0.0
+        "after_landing_scene_mean_diff_0_255": 0
       },
       "status": "passed"
     },
     "sainte-victoire": {
       "keyboard": {
         "height_samples_m": [
-          0.0,
+          0,
           0.2542,
           0.4389,
           0.5539,
@@ -913,20 +913,20 @@
           0.481,
           0.3175,
           0.0843,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         "apex_m": 0.5992,
         "airborne_while_walking_m": 0.5666,
@@ -947,14 +947,14 @@
           "height": 66.296875
         },
         "airborne_scene_mean_diff_0_255": 12.423,
-        "after_landing_scene_mean_diff_0_255": 0.0
+        "after_landing_scene_mean_diff_0_255": 0
       },
       "status": "passed"
     },
     "dutch-arbor": {
       "keyboard": {
         "height_samples_m": [
-          0.0,
+          0,
           0.2542,
           0.4389,
           0.5539,
@@ -963,20 +963,20 @@
           0.481,
           0.3175,
           0.0843,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         "apex_m": 0.5992,
         "airborne_while_walking_m": 0.5539,
@@ -996,15 +996,15 @@
           "width": 66.296875,
           "height": 66.296875
         },
-        "airborne_scene_mean_diff_0_255": 22.056,
-        "after_landing_scene_mean_diff_0_255": 0.0
+        "airborne_scene_mean_diff_0_255": 18.574,
+        "after_landing_scene_mean_diff_0_255": 0
       },
       "status": "passed"
     },
     "calves": {
       "keyboard": {
         "height_samples_m": [
-          0.0,
+          0,
           0.2542,
           0.4388,
           0.5538,
@@ -1013,20 +1013,20 @@
           0.481,
           0.3174,
           0.0843,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         "apex_m": 0.5992,
         "airborne_while_walking_m": 0.554,
@@ -1047,14 +1047,14 @@
           "height": 66.296875
         },
         "airborne_scene_mean_diff_0_255": 11.218,
-        "after_landing_scene_mean_diff_0_255": 0.0
+        "after_landing_scene_mean_diff_0_255": 0
       },
       "status": "passed"
     },
     "seashore": {
       "keyboard": {
         "height_samples_m": [
-          0.0,
+          0,
           0.2542,
           0.4389,
           0.5539,
@@ -1063,20 +1063,20 @@
           0.481,
           0.3175,
           0.0843,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         "apex_m": 0.5992,
         "airborne_while_walking_m": 0.5539,
@@ -1096,15 +1096,15 @@
           "width": 66.296875,
           "height": 66.296875
         },
-        "airborne_scene_mean_diff_0_255": 24.191,
-        "after_landing_scene_mean_diff_0_255": 0.0
+        "airborne_scene_mean_diff_0_255": 24.171,
+        "after_landing_scene_mean_diff_0_255": 0
       },
       "status": "passed"
     },
     "knitting": {
       "keyboard": {
         "height_samples_m": [
-          0.0,
+          0,
           0.2542,
           0.4389,
           0.5539,
@@ -1113,20 +1113,20 @@
           0.481,
           0.3175,
           0.0843,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         "apex_m": 0.5992,
         "airborne_while_walking_m": 0.5539,
@@ -1146,15 +1146,15 @@
           "width": 66.296875,
           "height": 66.296875
         },
-        "airborne_scene_mean_diff_0_255": 28.898,
-        "after_landing_scene_mean_diff_0_255": 0.0
+        "airborne_scene_mean_diff_0_255": 29.411,
+        "after_landing_scene_mean_diff_0_255": 0
       },
       "status": "passed"
     },
     "childs-bath": {
       "keyboard": {
         "height_samples_m": [
-          0.0,
+          0,
           0.2542,
           0.4389,
           0.5539,
@@ -1163,20 +1163,20 @@
           0.481,
           0.3175,
           0.0843,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         "apex_m": 0.5992,
         "airborne_while_walking_m": 0.5539,
@@ -1197,14 +1197,14 @@
           "height": 66.296875
         },
         "airborne_scene_mean_diff_0_255": 45.979,
-        "after_landing_scene_mean_diff_0_255": 0.0
+        "after_landing_scene_mean_diff_0_255": 0
       },
       "status": "passed"
     },
     "villeneuve-bridge": {
       "keyboard": {
         "height_samples_m": [
-          0.0,
+          0,
           0.2542,
           0.4389,
           0.5539,
@@ -1213,20 +1213,20 @@
           0.481,
           0.3175,
           0.0843,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         "apex_m": 0.5992,
         "airborne_while_walking_m": 0.5539,
@@ -1246,15 +1246,15 @@
           "width": 66.296875,
           "height": 66.296875
         },
-        "airborne_scene_mean_diff_0_255": 11.874,
-        "after_landing_scene_mean_diff_0_255": 0.0
+        "airborne_scene_mean_diff_0_255": 11.611,
+        "after_landing_scene_mean_diff_0_255": 0
       },
       "status": "passed"
     },
     "harvesters": {
       "keyboard": {
         "height_samples_m": [
-          0.0,
+          0,
           0.2542,
           0.4389,
           0.5539,
@@ -1263,20 +1263,20 @@
           0.481,
           0.3175,
           0.0843,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         "apex_m": 0.5992,
         "airborne_while_walking_m": 0.5977,
@@ -1297,14 +1297,14 @@
           "height": 66.296875
         },
         "airborne_scene_mean_diff_0_255": 23.891,
-        "after_landing_scene_mean_diff_0_255": 0.0
+        "after_landing_scene_mean_diff_0_255": 0
       },
       "status": "passed"
     },
     "toledo": {
       "keyboard": {
         "height_samples_m": [
-          0.0,
+          0,
           0.2542,
           0.4389,
           0.5539,
@@ -1313,20 +1313,20 @@
           0.481,
           0.3175,
           0.0843,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         "apex_m": 0.5992,
         "airborne_while_walking_m": 0.5539,
@@ -1346,15 +1346,15 @@
           "width": 66.296875,
           "height": 66.296875
         },
-        "airborne_scene_mean_diff_0_255": 2.693,
-        "after_landing_scene_mean_diff_0_255": 0.0
+        "airborne_scene_mean_diff_0_255": 2.679,
+        "after_landing_scene_mean_diff_0_255": 0
       },
       "status": "passed"
     },
     "delaware-crossing": {
       "keyboard": {
         "height_samples_m": [
-          0.0,
+          0,
           0.2542,
           0.4389,
           0.5539,
@@ -1363,20 +1363,20 @@
           0.481,
           0.3175,
           0.0843,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         "apex_m": 0.5992,
         "airborne_while_walking_m": 0.5539,
@@ -1396,15 +1396,15 @@
           "width": 66.296875,
           "height": 66.296875
         },
-        "airborne_scene_mean_diff_0_255": 16.058,
-        "after_landing_scene_mean_diff_0_255": 0.0
+        "airborne_scene_mean_diff_0_255": 15.949,
+        "after_landing_scene_mean_diff_0_255": 0
       },
       "status": "passed"
     },
     "socrates": {
       "keyboard": {
         "height_samples_m": [
-          0.0,
+          0,
           0.2542,
           0.4389,
           0.5539,
@@ -1413,20 +1413,20 @@
           0.481,
           0.3175,
           0.0843,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         "apex_m": 0.5992,
         "airborne_while_walking_m": 0.5539,
@@ -1447,14 +1447,14 @@
           "height": 66.296875
         },
         "airborne_scene_mean_diff_0_255": 14.893,
-        "after_landing_scene_mean_diff_0_255": 0.0
+        "after_landing_scene_mean_diff_0_255": 0
       },
       "status": "passed"
     },
     "madame-x": {
       "keyboard": {
         "height_samples_m": [
-          0.0,
+          0,
           0.2542,
           0.4389,
           0.5539,
@@ -1463,20 +1463,20 @@
           0.481,
           0.3175,
           0.0843,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         "apex_m": 0.5992,
         "airborne_while_walking_m": 0.5539,
@@ -1497,14 +1497,14 @@
           "height": 66.296875
         },
         "airborne_scene_mean_diff_0_255": 35.782,
-        "after_landing_scene_mean_diff_0_255": 0.0
+        "after_landing_scene_mean_diff_0_255": 0
       },
       "status": "passed"
     },
     "card-players": {
       "keyboard": {
         "height_samples_m": [
-          0.0,
+          0,
           0.2542,
           0.4389,
           0.5539,
@@ -1513,20 +1513,20 @@
           0.481,
           0.3175,
           0.0843,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         "apex_m": 0.5992,
         "airborne_while_walking_m": 0.5539,
@@ -1547,14 +1547,14 @@
           "height": 66.296875
         },
         "airborne_scene_mean_diff_0_255": 40.809,
-        "after_landing_scene_mean_diff_0_255": 0.0
+        "after_landing_scene_mean_diff_0_255": 0
       },
       "status": "passed"
     },
     "horse-fair": {
       "keyboard": {
         "height_samples_m": [
-          0.0,
+          0,
           0.2542,
           0.4389,
           0.5539,
@@ -1563,20 +1563,20 @@
           0.481,
           0.3175,
           0.0843,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         "apex_m": 0.5992,
         "airborne_while_walking_m": 0.5539,
@@ -1596,15 +1596,15 @@
           "width": 66.296875,
           "height": 66.296875
         },
-        "airborne_scene_mean_diff_0_255": 16.586,
-        "after_landing_scene_mean_diff_0_255": 0.0
+        "airborne_scene_mean_diff_0_255": 17.319,
+        "after_landing_scene_mean_diff_0_255": 0
       },
       "status": "passed"
     },
     "circus-sideshow": {
       "keyboard": {
         "height_samples_m": [
-          0.0,
+          0,
           0.2542,
           0.4389,
           0.5539,
@@ -1613,20 +1613,20 @@
           0.481,
           0.3175,
           0.0843,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         "apex_m": 0.5992,
         "airborne_while_walking_m": 0.5539,
@@ -1647,14 +1647,14 @@
           "height": 66.296875
         },
         "airborne_scene_mean_diff_0_255": 25.449,
-        "after_landing_scene_mean_diff_0_255": 0.0
+        "after_landing_scene_mean_diff_0_255": 0
       },
       "status": "passed"
     },
     "oude-kerk": {
       "keyboard": {
         "height_samples_m": [
-          0.0,
+          0,
           0.2542,
           0.4389,
           0.5539,
@@ -1663,20 +1663,20 @@
           0.481,
           0.3175,
           0.0843,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         "apex_m": 0.5992,
         "airborne_while_walking_m": 0.5539,
@@ -1697,14 +1697,14 @@
           "height": 66.296875
         },
         "airborne_scene_mean_diff_0_255": 16.367,
-        "after_landing_scene_mean_diff_0_255": 0.0
+        "after_landing_scene_mean_diff_0_255": 0
       },
       "status": "passed"
     },
     "island-dead": {
       "keyboard": {
         "height_samples_m": [
-          0.0,
+          0,
           0.2542,
           0.4389,
           0.5539,
@@ -1713,20 +1713,20 @@
           0.481,
           0.3175,
           0.0843,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         "apex_m": 0.5992,
         "airborne_while_walking_m": 0.5539,
@@ -1747,14 +1747,14 @@
           "height": 66.296875
         },
         "airborne_scene_mean_diff_0_255": 3.039,
-        "after_landing_scene_mean_diff_0_255": 0.0
+        "after_landing_scene_mean_diff_0_255": 0
       },
       "status": "passed"
     },
     "basket-apples": {
       "keyboard": {
         "height_samples_m": [
-          0.0,
+          0,
           0.2542,
           0.4389,
           0.5539,
@@ -1763,20 +1763,20 @@
           0.481,
           0.3175,
           0.0843,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         "apex_m": 0.5992,
         "airborne_while_walking_m": 0.5539,
@@ -1797,14 +1797,14 @@
           "height": 66.296875
         },
         "airborne_scene_mean_diff_0_255": 28.467,
-        "after_landing_scene_mean_diff_0_255": 0.0
+        "after_landing_scene_mean_diff_0_255": 0
       },
       "status": "passed"
     },
     "song-lark": {
       "keyboard": {
         "height_samples_m": [
-          0.0,
+          0,
           0.2542,
           0.4389,
           0.5539,
@@ -1813,20 +1813,20 @@
           0.481,
           0.3175,
           0.0843,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         "apex_m": 0.5992,
         "airborne_while_walking_m": 0.5539,
@@ -1847,14 +1847,14 @@
           "height": 66.296875
         },
         "airborne_scene_mean_diff_0_255": 13.764,
-        "after_landing_scene_mean_diff_0_255": 0.0
+        "after_landing_scene_mean_diff_0_255": 0
       },
       "status": "passed"
     },
     "eight-bridges": {
       "keyboard": {
         "height_samples_m": [
-          0.0,
+          0,
           0.2542,
           0.4389,
           0.5539,
@@ -1863,20 +1863,20 @@
           0.481,
           0.3175,
           0.0843,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         "apex_m": 0.5992,
         "airborne_while_walking_m": 0.5539,
@@ -1897,14 +1897,14 @@
           "height": 66.296875
         },
         "airborne_scene_mean_diff_0_255": 39.095,
-        "after_landing_scene_mean_diff_0_255": 0.0
+        "after_landing_scene_mean_diff_0_255": 0
       },
       "status": "passed"
     },
     "gulf-stream": {
       "keyboard": {
         "height_samples_m": [
-          0.0,
+          0,
           0.2542,
           0.4389,
           0.5539,
@@ -1913,20 +1913,20 @@
           0.481,
           0.3175,
           0.0843,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         "apex_m": 0.5992,
         "airborne_while_walking_m": 0.5539,
@@ -1946,15 +1946,15 @@
           "width": 66.296875,
           "height": 66.296875
         },
-        "airborne_scene_mean_diff_0_255": 12.369,
-        "after_landing_scene_mean_diff_0_255": 0.0
+        "airborne_scene_mean_diff_0_255": 12.266,
+        "after_landing_scene_mean_diff_0_255": 0
       },
       "status": "passed"
     },
     "improvisation-30": {
       "keyboard": {
         "height_samples_m": [
-          0.0,
+          0,
           0.2542,
           0.4389,
           0.5539,
@@ -1963,20 +1963,20 @@
           0.481,
           0.3175,
           0.0843,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         "apex_m": 0.5992,
         "airborne_while_walking_m": 0.5529,
@@ -1997,14 +1997,14 @@
           "height": 66.296875
         },
         "airborne_scene_mean_diff_0_255": 22.629,
-        "after_landing_scene_mean_diff_0_255": 0.0
+        "after_landing_scene_mean_diff_0_255": 0
       },
       "status": "passed"
     },
     "moulin-rouge": {
       "keyboard": {
         "height_samples_m": [
-          0.0,
+          0,
           0.2542,
           0.4389,
           0.5539,
@@ -2013,20 +2013,20 @@
           0.481,
           0.3175,
           0.0843,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         "apex_m": 0.5992,
         "airborne_while_walking_m": 0.5539,
@@ -2047,14 +2047,14 @@
           "height": 66.296875
         },
         "airborne_scene_mean_diff_0_255": 23.06,
-        "after_landing_scene_mean_diff_0_255": 0.0
+        "after_landing_scene_mean_diff_0_255": 0
       },
       "status": "passed"
     },
     "flowering-orchard": {
       "keyboard": {
         "height_samples_m": [
-          0.0,
+          0,
           0.2542,
           0.4389,
           0.5539,
@@ -2063,20 +2063,20 @@
           0.481,
           0.3175,
           0.0843,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         "apex_m": 0.5992,
         "airborne_while_walking_m": 0.5539,
@@ -2096,15 +2096,15 @@
           "width": 66.296875,
           "height": 66.296875
         },
-        "airborne_scene_mean_diff_0_255": 33.325,
-        "after_landing_scene_mean_diff_0_255": 0.0
+        "airborne_scene_mean_diff_0_255": 33.326,
+        "after_landing_scene_mean_diff_0_255": 0
       },
       "status": "passed"
     },
     "vanitas": {
       "keyboard": {
         "height_samples_m": [
-          0.0,
+          0,
           0.2542,
           0.4389,
           0.5539,
@@ -2113,20 +2113,20 @@
           0.481,
           0.3175,
           0.0843,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         "apex_m": 0.5992,
         "airborne_while_walking_m": 0.5539,
@@ -2147,14 +2147,14 @@
           "height": 66.296875
         },
         "airborne_scene_mean_diff_0_255": 20.222,
-        "after_landing_scene_mean_diff_0_255": 0.0
+        "after_landing_scene_mean_diff_0_255": 0
       },
       "status": "passed"
     },
     "prayer-mosque": {
       "keyboard": {
         "height_samples_m": [
-          0.0,
+          0,
           0.2542,
           0.4389,
           0.5539,
@@ -2163,20 +2163,20 @@
           0.481,
           0.3175,
           0.0843,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         "apex_m": 0.5992,
         "airborne_while_walking_m": 0.5539,
@@ -2197,14 +2197,14 @@
           "height": 66.296875
         },
         "airborne_scene_mean_diff_0_255": 26.008,
-        "after_landing_scene_mean_diff_0_255": 0.0
+        "after_landing_scene_mean_diff_0_255": 0
       },
       "status": "passed"
     },
     "govardhan": {
       "keyboard": {
         "height_samples_m": [
-          0.0,
+          0,
           0.2542,
           0.4389,
           0.5539,
@@ -2213,20 +2213,20 @@
           0.481,
           0.3175,
           0.0843,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         "apex_m": 0.5992,
         "airborne_while_walking_m": 0.5539,
@@ -2247,7 +2247,7 @@
           "height": 66.296875
         },
         "airborne_scene_mean_diff_0_255": 25.008,
-        "after_landing_scene_mean_diff_0_255": 0.0
+        "after_landing_scene_mean_diff_0_255": 0
       },
       "status": "passed"
     }
