@@ -357,7 +357,10 @@ void main() {
   // (inside the frame only once the visitor has left the painter's place: there the canvas's own sky stands)
   vec4 land = plateAt(d);
   float gone = smoothstep(uFade.x, uFade.y, distance(cameraPosition, uEye));
-  float framed = front * step(0.0, min(min(uv.x, 1.0 - uv.x), min(uv.y, 1.0 - uv.y)));
+  // the canvas's edge is no hard frame: a wide, gentle fade either side of it, and the line itself
+  // wanders with multi-scale mottle in d, so turning toward the pines never shows a 90 degree corner
+  float wander = (mottle(d * 7.0) - 0.5) * 0.05 + (mottle(d * 19.0 + 3.1) - 0.5) * 0.025 + (mottle(d * 53.0 + 7.7) - 0.5) * 0.01;
+  float framed = front * smoothstep(-0.07, 0.07, min(min(uv.x, 1.0 - uv.x), min(uv.y, 1.0 - uv.y)) + wander);
   sky = mix(sky, land.rgb, land.a * mix(1.0 - framed, 1.0, gone) * (1.0 - smoothstep(0.1, 0.17, uHzElev - elev)));
 
   // the canvas itself, from the painter's place only

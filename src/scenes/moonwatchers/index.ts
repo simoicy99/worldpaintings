@@ -309,7 +309,16 @@ void main() {
       above(0.55, 4.6, -1.2),
     ];
     wood.push(limb(leader, 0.3, 0.05, { ...barkPaint, radial: 10, seed: 3 }));
-    const stem2 = a.pixel(0.985, 0.0, D.oak + 0.25);
+    // bark over the join of the leader: two narrow chevron ribs and a tapered twig rising from .835,-.009
+    wood.push(limb([a.pixel(0.8, 0.02, D.oak + 0.3), a.pixel(0.835, -0.02, D.oak + 0.35), a.pixel(0.87, -0.07, D.oak + 0.3)], 0.07, 0.03, { ...barkPaint, radial: 6, seed: 5 }));
+    wood.push(limb([a.pixel(0.86, -0.02, D.oak + 0.3), a.pixel(0.9, -0.075, D.oak + 0.35), a.pixel(0.93, -0.08, D.oak + 0.3)], 0.06, 0.025, { ...barkPaint, radial: 6, seed: 6 }));
+    const twigBase = a.pixel(0.835, -0.009, D.oak + 0.2);
+    wood.push(limb([twigBase.clone(), twigBase.clone().add(V(0.15, 0.5, 0.05)), twigBase.clone().add(V(0.35, 1.0, -0.1))], 0.07, 0.012, { ...barkPaint, radial: 5, seed: 8 }));
+    // fork of the right arm going back into the trunk
+    wood.push(limb([a.pixel(0.81, 0.332, D.oak), a.pixel(0.89, 0.302, 7.62), a.pixel(0.95, 0.27, 7.62)], 0.14, 0.06, { ...barkPaint, radial: 7, seed: 7 }));
+    // the second stem starts inside the trunk top, its top covered by a short cap
+    const stem2 = a.pixel(0.973, 0.105, D.oak + 0.25);
+    wood.push(limb([stem2.clone(), a.pixel(0.985, -0.03, D.oak + 0.25)], 0.12, 0.05, { ...barkPaint, radial: 6, seed: 4 }));
     const spread: Array<{ from: THREE.Vector3; via: P3[]; r: number }> = [
       // toward the painter, out over the men
       { from: leader[2], via: [[-0.8, 1.9, 1.4], [-2.2, 2.4, 2.7], [-3.5, 2.2, 3.7]], r: 0.15 },
@@ -318,13 +327,13 @@ void main() {
       // straight back over the drop
       { from: leader[3], via: [[0.5, 2.8, -2.0], [0.6, 3.2, -3.7]], r: 0.12 },
       // right, out over the boulder
-      { from: leader[2], via: [[1.7, 1.6, -0.4], [3.2, 2.0, -0.1], [4.5, 1.7, 0.5]], r: 0.15 },
-      // right and toward the painter
-      { from: leader[3], via: [[1.4, 2.8, 1.1], [2.5, 3.3, 2.5]], r: 0.12 },
+      { from: leader[2], via: [[1.45, 1.9, -0.2], [2.3, 1.45, 0.05], [3.1, 2.25, -0.25], [4.3, 1.55, 0.7]], r: 0.15 },
+      // right and toward the painter, a shorter staggered arm
+      { from: leader[3], via: [[1.1, 2.9, 0.8], [1.9, 3.0, 2.0], [2.2, 3.8, 2.9]], r: 0.12 },
       // up and left
       { from: leader[4], via: [[-0.8, 4.1, -0.4], [-1.9, 4.8, 0.3]], r: 0.1 },
       // from the second stem at the right edge
-      { from: stem2, via: [[1.0, 1.3, -0.5], [1.7, 2.6, -1.2], [2.6, 3.4, -1.0]], r: 0.2 },
+      { from: stem2, via: [[1.25, 1.1, -0.7], [1.55, 2.2, -1.5], [2.0, 2.9, -1.1], [2.9, 3.0, -1.6]], r: 0.2 },
     ];
     let sprays = 0;
     let masses = 0;
@@ -402,6 +411,25 @@ void main() {
     body(T.limbU1, [[0.81, 0.1], [0.76, 0.085], [0.705, 0.062], [0.64, 0.062], [0.56, 0.086], [0.47, 0.095]], 7.71, 0.11, 0.035, 82);
     body(T.limbU2, [[0.81, 0.212], [0.75, 0.212], [0.716, 0.165], [0.69, 0.134], [0.64, 0.131], [0.6, 0.15]], 7.84, 0.1, 0.05, 83);
     body(T.limbRight, [[0.845, 0.32], [0.9, 0.307], [0.96, 0.305], [1.04, 0.314]], 7.72, 0.11, 0.08, 84);
+    {
+      // past the frame edge the right limb is two contorted arms, graded to fine twigs
+      const arms: Array<[number, number][]> = [
+        [[0.95, 0.27], [1.02, 0.255], [1.12, 0.25], [1.2, 0.244], [1.28, 0.24]],
+        [[0.95, 0.3], [1.02, 0.302], [1.12, 0.292], [1.2, 0.298], [1.28, 0.3]],
+      ];
+      arms.forEach((path, i) => {
+        const pts = path.map(([u, v], k) => a.pixel(u, v, 7.62 + 0.06 * Math.sin((k / (path.length - 1)) * Math.PI) * (i ? -1 : 1)));
+        wood.push(limb(pts, 0.1 - 0.01 * i, 0.012, { ...barkPaint, radial: 8, gnarl: 0.25, seed: 1907 + i, step: 0.1 }));
+        for (const idx of [2, 3]) {
+          // crooked twigs graded from the arm, each with a kink
+          const up = i ? -0.03 : 0.03;
+          const [u0, v0] = path[idx];
+          const mid = a.pixel(u0 + 0.03, v0 + up * 0.5, 7.62);
+          const end = a.pixel(u0 + 0.07, v0 + up + (idx === 2 ? 0.02 : -0.02), 7.62);
+          wood.push(limb([pts[idx].clone(), mid, end], 0.03, 0.006, { bark: OAK_BARK, gnarl: 0.15, radial: 5, seed: 1910 + 2 * i + idx }));
+        }
+      });
+    }
     body(T.limbArc, [[0.49, 0.256], [0.45, 0.19], [0.39, 0.156], [0.3, 0.138], [0.2, 0.111], [0.13, 0.088]], 7.14, 0.065, 0.02, 85);
     // the low dead limb is all modelled: two arms and three stubs, taken off the painted sky
     a.erase(T.lowLimbZone, 4);

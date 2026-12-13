@@ -51,6 +51,7 @@ export const createWorld = makeAtelier({
   fov: 30,
   pitch: -17,
   kind: 'outdoor',
+  canopyEdge: true,
   sky: ['#8fb2d4', '#dfe7e2', '#c9d3c0'],
   floor: ['#cdbb9f', '#a89b7e'],
   // the canvas shows no distance: its top edge is still lawn, 45 m away

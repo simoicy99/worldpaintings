@@ -809,6 +809,7 @@ export const createWorld = makeAtelier({
   fov: 38,
   pitch: -3.15,
   kind: 'outdoor',
+  canopyEdge: true,
   sky: ['#6d8192', '#c2c4b6', '#5e5a40'],
   // one grey-blue Dutch sky over every direction, its clouds lit from the left like the panel's patch
   continuity: { cloud: '#d2cdb9', shade: '#8a918c' },

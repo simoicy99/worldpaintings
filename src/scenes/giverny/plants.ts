@@ -7,6 +7,7 @@ import type { Blob, Dab } from './garden';
 import { C, Mesher, clamp, lerp, mixC, mulC, noise, rng, smooth, type RGB } from './geo';
 import { BOUNDS, BRIDGE, IMG_H, IMG_W, PATHS, POND, SHRUBS, SKY_GAPS, TREES, canStand, deckY, pathDist, pondDist, terrainY } from './layout';
 import { buildSky } from './sky';
+import { leafCrown } from '../../atelier/flora';
 
 type Kind = 'reed' | 'grass' | 'iris';
 interface Clump { kind: Kind; x: number; y: number; z: number; s: number; yaw: number; c: RGB }
@@ -261,8 +262,29 @@ export function buildPlanting(tex: Textures, plate: Sampler, paintMat: THREE.Mat
 
   // ---- leaf cards: canopy clusters and hanging willow strands -------------------------------
   const cell = (u0: number, v0: number, u1: number, v1: number, w = 1, h = 1, hang = false): THREE.BufferGeometry => {
-    const g = new THREE.PlaneGeometry(w, h);
-    if (hang) g.translate(0, -h / 2, 0);
+    const g = hang ? new THREE.PlaneGeometry(w, h, 8, 7) : new THREE.PlaneGeometry(w, h);
+    if (hang) {
+      g.translate(0, -h / 2, 0);
+      // a willow strand: narrow where it hangs from the branch, a ragged scalloped top, a gentle bow and sweep that die out above the low tip
+      const pos = g.getAttribute('position') as THREE.BufferAttribute;
+      const smooth = (a: number, b: number, t: number): number => {
+        const k = clamp((t - a) / (b - a), 0, 1);
+        return k * k * (3 - 2 * k);
+      };
+      for (let i = 0; i < pos.count; i += 1) {
+        const col = i % 9;
+        const tt = -pos.getY(i) / h;
+        const u = col / 8 - 0.5;
+        const sc = Math.abs(Math.sin(col * 7.31 + u0 * 40));
+        const taper = 0.24 + 0.76 * smooth(0, 0.27, tt);
+        const wgt = 1 - smooth(0.2, 0.35, tt);
+        const dip = 0.065 * h * sc * Math.max(0, 1 - tt / 0.25);
+        const x = u * w * taper + wgt * 0.1 * w * tt * Math.sin(tt * Math.PI * 2.2 + u0 * 20);
+        const z = wgt * (0.09 * Math.sin(tt * Math.PI) + 0.12 * u * Math.sin(tt * Math.PI));
+        pos.setXYZ(i, x, -tt * h - dip, z);
+      }
+      pos.needsUpdate = true;
+    }
     const uv = g.getAttribute('uv') as THREE.BufferAttribute;
     for (let i = 0; i < uv.count; i += 1) uv.setXY(i, lerp(u0, u1, uv.getX(i)), lerp(v0, v1, uv.getY(i)));
     return g;
@@ -327,9 +349,28 @@ export function buildPlanting(tex: Textures, plate: Sampler, paintMat: THREE.Mat
     }
   });
   // the curtain behind the bridge: the vertical strokes that close the top of the canvas
+  // six irregular bunches for the curtain's roots; each card keeps its random draws and is then drawn in
+  const BUNCH = [-8.2, -4.9, -1.6, 1.8, 5.0, 8.1];
+  const bunchOf = (x: number): number => {
+    let b = 0;
+    for (let j = 1; j < BUNCH.length; j += 1) if (Math.abs(x - BUNCH[j]) < Math.abs(x - BUNCH[b])) b = j;
+    return b;
+  };
   for (let i = 0; i < 46; i += 1) {
     const x = lerp(-9.5, 9.5, (i + r()) / 46);
+    const lens = strands.map((l) => l.length);
     strand(x, lerp(-18.2, -17.3, r()), lerp(6.0, 7.0, r()), lerp(2.25, 3.3, r()), lerp(1.2, 1.7, r()));
+    const j = strands[0].length > lens[0] ? 0 : 1;
+    const c = strands[j][strands[j].length - 1];
+    // roots drawn toward the bunch centre, the attachment arching up in its middle, bowing in z, tapering at the edges;
+    // the low tip stays where it was painted
+    const b = bunchOf(x);
+    const t = clamp((x - BUNCH[b]) / 1.65, -1, 1);
+    const arch = 1 - t * t;
+    const top = c.p.y + 0.9 * arch - 0.3 + 0.35 * noise(x * 0.7 + 5, 2.3);
+    const y0 = c.p.y - c.s.y;
+    c.p.set(BUNCH[b] + (x - BUNCH[b]) * 0.5, top, c.p.z + 0.3 * arch);
+    c.s.set(c.s.x * (0.45 + 0.55 * arch), top - y0, 1);
   }
   const fill = (list: Card[], geo: THREE.BufferGeometry, name: string): void => {
     const mesh = new THREE.InstancedMesh(geo, cardMat, list.length);
@@ -350,24 +391,25 @@ export function buildPlanting(tex: Textures, plate: Sampler, paintMat: THREE.Mat
   const T_VIR: RGB = [0.26, 0.5, 0.62], T_COOL: RGB = [0.5, 0.74, 0.74], T_MOSS: RGB = [0.84, 0.86, 0.58], T_LIT: RGB = [1.1, 1.2, 0.8], T_OCHRE: RGB = [1.9, 1.4, 0.6];
   const Z1 = new THREE.Vector3(0, 0, 1);
   const dir = new THREE.Vector3(), nrm = new THREE.Vector3();
-  const tuft = (cx: number, cy: number, cz: number, rad: number, n: number, flat: number, floor: number, overPath = false): void => {
+  // rnd: the draw source (the planting's own generator unless a caller passes a local one); lift brightens the leaves toward the sun tint
+  const tuft = (cx: number, cy: number, cz: number, rad: number, n: number, flat: number, floor: number, overPath = false, rnd: () => number = r, lift = 0): void => {
     for (let i = 0; i < n; i += 1) {
-      const a = r() * 6.283, up = lerp(-0.45, 1, r());
+      const a = rnd() * 6.283, up = lerp(-0.45, 1, rnd());
       const h = Math.sqrt(Math.max(0, 1 - up * up));
       dir.set(Math.cos(a) * h, up, Math.sin(a) * h);
-      const d = rad * lerp(0.2, 1.08, Math.sqrt(r()));
+      const d = rad * lerp(0.2, 1.08, Math.sqrt(rnd()));
       const x = cx + dir.x * d, y = cy + dir.y * d * flat, z = cz + dir.z * d;
       if (y < floor + 0.12 || (!overPath && pathDist(x, z) < 1.14)) continue;
-      nrm.set(dir.x + (r() - 0.5) * 1.5, dir.y + (r() - 0.5) * 1.5, dir.z + (r() - 0.5) * 1.5).normalize();
-      const q = new THREE.Quaternion().setFromUnitVectors(Z1, nrm).multiply(new THREE.Quaternion().setFromAxisAngle(Z1, r() * 6.283));
-      const lit = clamp(0.5 + 0.42 * dir.dot(SUN) + (noise(x * 1.7 + 3, z * 1.7 + y * 1.3) - 0.5) * 0.7 - (1 - d / rad) * 0.25, 0, 1);
+      nrm.set(dir.x + (rnd() - 0.5) * 1.5, dir.y + (rnd() - 0.5) * 1.5, dir.z + (rnd() - 0.5) * 1.5).normalize();
+      const q = new THREE.Quaternion().setFromUnitVectors(Z1, nrm).multiply(new THREE.Quaternion().setFromAxisAngle(Z1, rnd() * 6.283));
+      const lit = clamp(0.5 + 0.42 * dir.dot(SUN) + (noise(x * 1.7 + 3, z * 1.7 + y * 1.3) - 0.5) * 0.7 - (1 - d / rad) * 0.25 + lift, 0, 1);
       let c: RGB = lit < 0.38 ? mixC(T_VIR, T_COOL, lit / 0.38) : lit < 0.72 ? mixC(T_COOL, T_MOSS, (lit - 0.38) / 0.34) : mixC(T_MOSS, T_LIT, (lit - 0.72) / 0.28);
-      const fleck = r();
+      const fleck = rnd();
       if (fleck < 0.07) c = mixC(c, T_OCHRE, 0.7);
-      else if (fleck < 0.2) c = mixC(c, r() < 0.5 ? T_VIR : T_MOSS, 0.5);
-      c = mulC(c, lerp(0.82, 1.16, r()));
-      const size = rad * lerp(0.7, 1.45, r());
-      bush[Math.floor(r() * 4) % 4].push({ p: new THREE.Vector3(x, y, z), q, s: new THREE.Vector3(size, size * lerp(0.75, 1.05, r()), 1), c });
+      else if (fleck < 0.2) c = mixC(c, rnd() < 0.5 ? T_VIR : T_MOSS, 0.5);
+      c = mulC(c, lerp(0.82, 1.16, rnd()));
+      const size = rad * lerp(0.7, 1.45, rnd());
+      bush[Math.floor(rnd() * 4) % 4].push({ p: new THREE.Vector3(x, y, z), q, s: new THREE.Vector3(size, size * lerp(0.75, 1.05, rnd()), 1), c });
     }
   };
   // dark hearts: small noisy lumps well inside the leaves so the sprays never read as see-through
@@ -442,6 +484,20 @@ export function buildPlanting(tex: Textures, plate: Sampler, paintMat: THREE.Mat
   });
   // the climbers on the arches arrive as small masses from garden.ts
   for (const b of extraBlobs) tuft(b.x, b.y, b.z, b.s, Math.round(5 + b.s * 12), 0.9, -9, true);
+  // willow sprays on their own generator, so the planting's sequence is untouched: each strand's attachment gets a loose spray
+  // that rises unevenly and droops; the curtain in front of the bridge gets a second, higher and lighter one leaning to the nearest tree
+  const sprayRng = rng(7351);
+  strands.forEach((list) => list.forEach((c) => {
+    const offset = lerp(0.05, 0.45, sprayRng());
+    tuft(c.p.x, c.p.y + offset, c.p.z + 0.15, lerp(0.36, 0.75, sprayRng()), 10, 0.85, -1, true, sprayRng);
+    if (Math.abs(c.p.x) < 8 && c.p.z > -21 && c.p.z < -11) {
+      let near = TREES[0];
+      for (const tr of TREES) if (Math.hypot(tr.x - c.p.x, tr.z - c.p.z) < Math.hypot(near.x - c.p.x, near.z - c.p.z)) near = tr;
+      const dl = Math.max(0.01, Math.hypot(near.x - c.p.x, near.z - c.p.z));
+      const lx = c.p.x + ((near.x - c.p.x) / dl) * 0.3, lz = c.p.z + 0.15 + ((near.z - c.p.z) / dl) * 0.3;
+      tuft(lx, c.p.y + offset + 0.55, lz, lerp(0.45, 0.85, sprayRng()), 10, 0.85, -1, true, sprayRng, 0.2);
+    }
+  }));
   bush.forEach((l, i) => fill(l, cardGeos[i], 'shrub-cards-' + i));
   const hearts = new THREE.Mesh(core.build(), paintMat);
   hearts.name = 'leaf-masses';
@@ -528,14 +584,116 @@ export function buildPlanting(tex: Textures, plate: Sampler, paintMat: THREE.Mat
   group.add(hedges);
 
   // ---- distant ring of trees and the sky seen through the gaps -------------------------------
-  const ringGeo = new THREE.CylinderGeometry(27, 27, 15.5, 56, 1, true);
+  // a ring of treetops, not a cylinder: the top edge is uneven in height (crowns, low gaps, small
+  // lobes at several scales) and the radius wanders with angle; periodic in angle, bottom below ground
+  const RING_R = 27, RING_H = 15.5, RING_Y = 7.2;
+  const sstep = (a: number, b: number, x: number): number => {
+    const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
+    return t * t * (3 - 2 * t);
+  };
+  // treetop height above the ring's centre (metres) at angle th
+  // gaps get small irregular ripples and smaller crowns too, so no long flat bottoms show
+  const treetop = (th: number): number => {
+    const crown = sstep(0.3, 0.62, 0.5 + 0.25 * Math.sin(5 * th + 0.4) + 0.14 * Math.sin(11 * th + 2.1) + 0.08 * Math.sin(23 * th + 0.9));
+    const small = sstep(0.5, 0.9, 0.5 + 0.5 * Math.sin(13 * th + 1.1));
+    const ripple = 0.22 * Math.sin(41 * th + 0.7) + 0.12 * Math.sin(97 * th + 1.9);
+    return -1.0 + ripple + 2.2 * small * (1 - crown) + crown * (8.0 + 0.6 * Math.sin(61 * th + 1.3) + 0.25 * Math.sin(157 * th + 0.2));
+  };
+  const ringGeo = new THREE.CylinderGeometry(RING_R, RING_R, RING_H, 1024, 6, true);
+  const rpos = ringGeo.getAttribute('position') as THREE.BufferAttribute;
   const ruv = ringGeo.getAttribute('uv') as THREE.BufferAttribute;
-  for (let i = 0; i < ruv.count; i += 1) ruv.setXY(i, ruv.getX(i) * 6, 0.63 + 0.36 * ruv.getY(i));
+  for (let i = 0; i < rpos.count; i += 1) {
+    const th = Math.atan2(rpos.getX(i), rpos.getZ(i));
+    const t = (rpos.getY(i) + RING_H / 2) / RING_H; // 0 at the bottom row, 1 at the top
+    const rad = RING_R * (1 + 0.035 * Math.sin(9 * th + 0.6) + 0.02 * Math.sin(29 * th + 2.3));
+    const top = treetop(th);
+    rpos.setXYZ(i, rad * Math.sin(th), -RING_H / 2 + (top + RING_H / 2) * t, rad * Math.cos(th));
+    // u stays monotonic in angle (9 repeats, tiny warp); v is the same scale at every height
+    ruv.setXY(i, ruv.getX(i) * 9 + 0.003 * Math.sin(37 * th), 0.63 + 0.36 * ruv.getY(i));
+  }
+  rpos.needsUpdate = true;
+  ruv.needsUpdate = true;
   const ringMat = new THREE.MeshBasicMaterial({ map: tex.plate, side: THREE.BackSide, color: new THREE.Color(0.8, 0.88, 0.82) });
   const ring = new THREE.Mesh(ringGeo, ringMat);
-  ring.position.y = 7.2;
+  ring.position.y = RING_Y;
   ring.name = 'far-trees';
   group.add(ring);
+
+  // loose groups of dappled leaves along the ring's edge, from about 1.6 m below the treetops to
+  // just above them; celadon and blue-green clusters of varied size (eight meshes, deterministic)
+  const fringeMat = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
+  const FR_SECTORS = 8, FR_PER = 8;
+  const FR_COLORS = ['#9bb99c', '#6f9a8f', '#84a98a', '#5f8f8c'];
+  for (let s = 0; s < FR_SECTORS; s += 1) {
+    const masses: Array<{ center: [number, number, number]; radius: [number, number, number] }> = [];
+    for (let k = 0; k < FR_PER; k += 1) {
+      const n = s * FR_PER + k;
+      const th = (n + 0.35 * Math.sin(n * 1.9)) * ((Math.PI * 2) / (FR_SECTORS * FR_PER));
+      const rad = RING_R * 0.94;
+      // attached just under the treetop (about 1.1 m below, varied), not floating above it
+      const top = RING_Y + treetop(th);
+      const y = top - 1.1 + 0.55 * Math.sin(n * 2.3);
+      const x = Math.sin(th) * rad;
+      const z = Math.cos(th) * rad;
+      const rr = 1.2 + 0.5 * (0.5 + 0.5 * Math.sin(n * 1.7));
+      // a reaching mass from the clump down to 3.5 m below the treetop, meeting the body
+      masses.push({ center: [x, top - 2.52, z], radius: [0.98, 0.98, 0.98] });
+      const tx = Math.cos(th) * rr * 0.8;
+      const tz = -Math.sin(th) * rr * 0.8;
+      masses.push(
+        { center: [x, y, z], radius: [rr, rr * 0.7, rr] },
+        { center: [x + tx, y - 0.4, z + tz], radius: [rr * 0.7, rr * 0.5, rr * 0.7] },
+        { center: [x, y + 0.9, z], radius: [rr * 0.6, rr * 0.45, rr * 0.6] },
+      );
+    }
+    const fringe = new THREE.Mesh(leafCrown(masses, FR_COLORS[s % FR_COLORS.length], `giverny-far-fringe-${s}`), fringeMat);
+    fringe.name = 'far-trees-fringe';
+    group.add(fringe);
+  }
+
+  // extra willow foliage: branches spring from the three willows and arch out above their strands to hold
+  // leaf clusters that break the cut-off. Its own seed, so no earlier draw changes.
+  {
+    const fr = rng(7331);
+    const WILLOWS: Array<[number, number]> = [[-8.9, -15.4], [0.8, -20.6], [9.0, -14.2]];
+    const branchMat = new THREE.MeshLambertMaterial({ color: '#4d4232' });
+    const crowns: Array<Array<{ center: [number, number, number]; radius: [number, number, number] }>> = [[], [], []];
+    WILLOWS.forEach(([tx, tz], t) => {
+      const masses = crowns[t];
+      for (const b of [2 * t, 2 * t + 1]) {
+        const ex = BUNCH[b] + (fr() - 0.5) * 0.6;
+        const ez = -17.6 + (fr() - 0.5) * 0.6;
+        const curve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(tx, 3.4, tz),
+          new THREE.Vector3(tx + (ex - tx) * 0.35, 5.4 + fr() * 0.6, tz + (ez - tz) * 0.35),
+          new THREE.Vector3(tx + (ex - tx) * 0.7, 6.6 + fr() * 0.5, tz + (ez - tz) * 0.7),
+          new THREE.Vector3(ex, 6.8, ez),
+        ]);
+        const branch = new THREE.Mesh(new THREE.TubeGeometry(curve, 18, 0.07, 4, false), branchMat);
+        branch.name = 'willow-branch';
+        group.add(branch);
+        for (let k = 0; k < 6; k += 1) {
+          const p = curve.getPointAt(0.3 + k * 0.12);
+          const rr = 0.9 + fr() * 0.5;
+          masses.push({ center: [p.x + (fr() - 0.5) * 0.4, p.y + 0.2 + fr() * 0.5, p.z + (fr() - 0.5) * 0.4], radius: [rr, rr * 0.7, rr] });
+        }
+        for (let k = 0; k < 4; k += 1) {
+          const rr = 1.0 + fr() * 0.5;
+          masses.push({ center: [ex + (fr() - 0.5) * 2.2, 5.9 + fr() * 1.4, ez + (fr() - 0.5) * 0.8], radius: [rr, rr * 0.6, rr * 0.8] });
+        }
+      }
+      // caps over the strands' cut-off in front of each willow
+      for (let k = 0; k < 4; k += 1) {
+        const ang = (k / 4) * Math.PI * 2 + fr() * 0.6;
+        masses.push({ center: [tx + Math.cos(ang) * 2.2, 6.6 + fr() * 0.4, tz + Math.sin(ang) * 2.2], radius: [1.1, 0.7, 1.1] });
+      }
+    });
+    crowns.forEach((masses, t) => {
+      const mesh = new THREE.Mesh(leafCrown(masses, FR_COLORS[t % FR_COLORS.length], `giverny-willow-extra-${t}`), fringeMat);
+      mesh.name = 'willow-extra-foliage';
+      group.add(mesh);
+    });
+  }
 
   const sky = buildSky();
   group.add(sky);
@@ -545,5 +703,5 @@ export function buildPlanting(tex: Textures, plate: Sampler, paintMat: THREE.Mat
   group.add(canopy.group);
   Object.assign(counts, canopy.counts);
 
-  return { group, materials: [bladeMat, dabMat, cardMat, hedgeMat, ringMat, sky.material as THREE.Material, ...canopy.materials], iris: irisAnchor.clone(), counts };
+  return { group, materials: [bladeMat, dabMat, cardMat, hedgeMat, ringMat, fringeMat, sky.material as THREE.Material, ...canopy.materials], iris: irisAnchor.clone(), counts };
 }

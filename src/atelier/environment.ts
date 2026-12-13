@@ -62,11 +62,12 @@ export function buildOutdoorShell(
   surface: (x: number, z: number) => number,
   uniforms: Record<string, THREE.IUniform>,
   shadowRadius: number,
+  landscape?: string,
 ): Shell {
   const group = new THREE.Group();
   group.name = 'atelier:environment';
-  const ground = envMaterial(uniforms, 0);
-  const far = envMaterial(uniforms, 1);
+  const ground = envMaterial(uniforms, 0, landscape);
+  const far = envMaterial(uniforms, 1, landscape);
 
   const radii = ringRadii(R);
   const terrain = new THREE.Mesh(polarDisc(radii, radii.length, surface), ground);

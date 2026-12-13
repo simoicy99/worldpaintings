@@ -227,6 +227,18 @@ export function height(x: number, z: number): number {
     if (wide > 0) land += wide * sm(25, 150, d) * (7 + 14 * noise2(x * 0.011 + 3.1, z * 0.011)) * (0.6 + 0.4 * noise2(x * 0.03, z * 0.03));
   }
   land = offFrame(x, z, land);
+  // the countryside past the right edge: one continuous rounded hill, only for f in 178..445 m and
+  // x/f in .34..73. Its crest runs from the right edge, peaks near f = 300 and sinks quadratically
+  // either side; it is smax-ed into the existing height, so the walk and the central anchors are untouched.
+  if (f > 178 && f < 445) {
+    const k = x / f;
+    const w = sm(0.34, 0.4, k) * (1 - sm(0.59, 0.73, k));
+    if (w > 0) {
+      const roll = 0.007 * (2 * noise2(x * 0.01 + 2.3, f * 0.01) - 1);
+      const crest = 1.65 + f * (0.073 - 0.26 * (k - 0.4) + roll) - 0.0028 * (f - 300) * (f - 300);
+      land = mix(land, smax(land, crest, 4), w);
+    }
+  }
   if (d <= 0) return RIVER - Math.min(1.6, 0.3 - d * 0.35);
   // the bank: level at the water's edge, steepening to the land above
   const rise = Math.max(0, land - RIVER);

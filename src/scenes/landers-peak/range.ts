@@ -98,6 +98,8 @@ uniform vec4 uPainter;   // cosP, sinP, tanH, tanV
 uniform vec3 uHaze;
 uniform vec3 uHazeLow;
 uniform float uHazeK;
+uniform sampler2D uStudy; // the artist's study right.webp (top-left uv, flipped as uSur)
+uniform float uStudyOn;
 uniform sampler2D uSur;  // the canvas's own registered continuation (surround.webp)
 uniform float uSurOn;
 uniform vec4 uSurRect;   // the canvas inside it: left, top, right, bottom (top-left uv)
@@ -111,6 +113,21 @@ float n3(vec3 p) {
   f = f * f * (3.0 - 2.0 * f);
   return mix(mix(mix(h3(i), h3(i + vec3(1, 0, 0)), f.x), mix(h3(i + vec3(0, 1, 0)), h3(i + vec3(1, 1, 0)), f.x), f.y),
              mix(mix(h3(i + vec3(0, 0, 1)), h3(i + vec3(1, 0, 1)), f.x), mix(h3(i + vec3(0, 1, 1)), h3(i + vec3(1, 1, 1)), f.x), f.y), f.z);
+}
+// measured snow skyline of the study (900x540, top-left v) along u, and the foot of each relief
+float skyTop(float u) {
+  const float X[11] = float[11](0.025, 0.06, 0.113, 0.17, 0.25, 0.32, 0.4, 0.45, 0.52, 0.6, 0.68);
+  const float Y[11] = float[11](0.205, 0.16, 0.085, 0.16, 0.19, 0.212, 0.23, 0.19, 0.223, 0.192, 0.157);
+  float r = Y[0];
+  for (int i = 0; i < 10; i++) if (u >= X[i]) r = mix(Y[i], Y[i + 1], clamp((u - X[i]) / (X[i + 1] - X[i]), 0.0, 1.0));
+  return r;
+}
+float footV(float u) {
+  const float X[5] = float[5](0.025, 0.2, 0.34, 0.4, 1.0);
+  const float Y[5] = float[5](0.399, 0.275, 0.28, 0.34, 0.34);
+  float r = Y[0];
+  for (int i = 0; i < 4; i++) if (u >= X[i]) r = mix(Y[i], Y[i + 1], clamp((u - X[i]) / (X[i + 1] - X[i]), 0.0, 1.0));
+  return r;
 }
 void main() {
   // the painter's frame: the canvas stands there, so nothing of this range may cover it
@@ -140,6 +157,21 @@ void main() {
   // mixed in display (painted) values, not linear light, so a breath of haze stays a breath
   vec3 hzc = pow(mix(uHazeLow, uHaze, smoothstep(0.0, 0.6, vFrac)), vec3(1.0 / 2.2));
   col = pow(mix(pow(max(col, vec3(0.0)), vec3(1.0 / 2.2)), hzc, clamp(hz, 0.0, 0.95)), vec3(2.2));
+  // the artist's study (right.webp) laid over both reliefs: azimuth picks the study column, height
+  // (vFrac) runs from each relief's foot up to its skyline; the lit and shaded base keeps 12% of the tone
+  if (uStudyOn > 0.5) {
+    float azd = mod(atan(d.x, -d.z) + 6.2831853, 6.2831853) * 57.2957795;
+    bool far = uHazeK > 0.15;
+    float su = far ? clamp(0.025 + (azd - 42.0) / 170.0 * 0.655, 0.025, 0.68)
+      : clamp(0.565 + (azd - 35.0) / 155.0 * 0.353, 0.565, 0.918);
+    float top = far ? skyTop(su) + 0.016 + (n3(vec3(su * 140.0, 2.0, 4.0)) - 0.5) * 0.012
+      : mix(0.397, 0.19, (su - 0.565) / 0.353);
+    float foot = far ? footV(su) : 0.55;
+    vec3 pig = textureLod(uStudy, vec2(su, 1.0 - mix(foot, top, vFrac)), 0.3).rgb;
+    float lumC = dot(col, vec3(0.3, 0.59, 0.11));
+    float lumP = max(dot(pig, vec3(0.3, 0.59, 0.11)), 0.02);
+    col = mix(pig, pig * clamp(lumC / lumP, 0.5, 1.5), 0.12) * (0.97 + 0.06 * n3(vW * 0.35 + 4.2));
+  }
   // near the canvas the range wears the canvas's own continuation, projected from the painter's
   // eye onto the real ridge (at 400-550 m a walk of a few metres moves it by a fraction of a degree);
   // past the continuation's edge it is the modelled rock, forest and snow above
@@ -242,6 +274,11 @@ export function buildRange(a: AtelierContext, pitchDeg: number, fovDeg: number):
     snowAt: 0.76,
   };
 
+  // the artist's right study, read by azimuth and height over both reliefs
+  const studyOn = { value: 0 };
+  const study = new THREE.TextureLoader().load(artUrl('landers-peak', 'right.webp'), () => (studyOn.value = 1));
+  study.colorSpace = THREE.SRGBColorSpace;
+  study.anisotropy = 4;
   // the registered continuation of the canvas (src/atelier/surrounds.json: landers-peak)
   const surOn = { value: 0 };
   const sur = new THREE.TextureLoader().load(artUrl('landers-peak', 'surround.webp'), () => (surOn.value = 1));
@@ -249,6 +286,8 @@ export function buildRange(a: AtelierContext, pitchDeg: number, fovDeg: number):
   sur.anisotropy = 4;
   const uniforms = (k: number) => ({
     uSur: { value: sur },
+    uStudy: { value: study },
+    uStudyOn: studyOn,
     uSurOn: surOn,
     uSurRect: { value: new THREE.Vector4(0.18, 0.3083333, 0.82, 0.6916667) },
     uEye: { value: eye.clone() },
@@ -338,7 +377,10 @@ export function buildRange(a: AtelierContext, pitchDeg: number, fovDeg: number):
       s.copy(L.paint.rockShade).lerp(L.paint.rock, ss(0.15, 0.75, lit));
       c.lerp(s, rockW);
       // snow in the hollows and ledges near the summits, cream in the sun, blue in shade
-      const snowW = ss(L.snowAt - 0.06, L.snowAt + 0.08, f + 0.18 * (fine - 0.5) + 0.1 * (b - 0.5)) * (1 - ss(0.55, 0.8, steep) * 0.7);
+      // only the irregular tips and broken patches on crags: a noise break keeps it off the bands
+      const snowW = ss(L.snowAt - 0.06, L.snowAt + 0.08, f + 0.18 * (fine - 0.5) + 0.1 * (b - 0.5))
+        * (1 - ss(0.55, 0.8, steep) * 0.7)
+        * ss(0.42, 0.62, noise3(x * 0.16, y * 0.22, z * 0.16 + L.seed + 4));
       s.copy(L.paint.snowShade).lerp(L.paint.snow, ss(0.2, 0.7, lit));
       // snow lies on the ledges and sunward faces; shaded walls stay bare rock
       c.lerp(s, snowW * (0.35 + 0.65 * ss(0.2, 0.55, lit)) * (1 - 0.5 * ss(0.35, 0.6, steep)));

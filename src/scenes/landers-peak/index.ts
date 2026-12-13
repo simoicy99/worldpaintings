@@ -609,14 +609,15 @@ function build(a: AtelierContext): void {
     }
     const masses: Array<{ c: THREE.Vector3; r: number }> = [];
     const mass = (c: THREE.Vector3, r: number, k: number) => {
-      leaves.push(blob(c, V(r, r * 0.78, r), seed * 7 + k, paint));
+      // the blob cores are smaller (about 30%) so the leaf sprays, not smooth balls, carry the crown
+      leaves.push(blob(c, V(r * 0.7, r * 0.55, r * 0.7), seed * 7 + k, paint));
       masses.push({ c, r });
       // two smaller lobes riding on it
       for (let j = 0; j < 2; j++) {
         const ang = rand() * Math.PI * 2;
         const rr = r * (0.5 + rand() * 0.2);
         const cc = c.clone().add(V(Math.cos(ang) * r * 0.7, (rand() - 0.25) * r * 0.6, Math.sin(ang) * r * 0.7));
-        leaves.push(blob(cc, V(rr, rr * 0.8, rr), seed * 9 + k * 5 + j, paint));
+        leaves.push(blob(cc, V(rr * 0.7, rr * 0.56, rr * 0.7), seed * 9 + k * 5 + j, paint));
         masses.push({ c: cc, r: rr });
       }
     };
@@ -638,7 +639,8 @@ function build(a: AtelierContext): void {
     // crown top
     const topR = h * 0.15;
     mass(V(fork.x + lx * 0.3, foot.y + h - topR * 0.7, fork.z + lz * 0.3), topR, 30);
-    mesh(`${name}:leaf-sprays`, leafSprays(masses, 90, seed, { dark: paint.dark.clone().lerp(paint.light, 0.25), light: paint.light.clone().lerp(LEAF_LIT, 0.6) }, 0.36), vc2, g);
+    // more sprays over the same masses and radii, in a wider, shimmering range of greens
+    mesh(`${name}:leaf-sprays`, leafSprays(masses, 140, seed, { dark: paint.dark.clone().lerp(paint.light, 0.1), light: paint.light.clone().lerp(LEAF_LIT, 0.8) }, 0.36), vc2, g);
     add(`${name}:wood`, wood, g);
     add(`${name}:leaves`, leaves, g);
     a.block(x, z, girth + 0.15);
@@ -881,6 +883,7 @@ export const createWorld = makeAtelier({
   fov: FOV,
   pitch: PITCH,
   kind: 'outdoor',
+  canopyEdge: true,
   // clear summer sky: blue overhead, pale haze at the ranges, warm green-grey below
   sky: ['#5c8cc2', '#cfdbe0', '#aab69f'],
   floor: ['#5c6b2e', '#333f1e'],

@@ -44,6 +44,10 @@ export interface AtelierSpec {
   depth: number;
   /** interior: forward distance of the back wall, metres (defaults to depth) */
   backWall?: number;
+  /** outdoor, opt-in: tall crowns break through the top edge of the views into the open sky */
+  canopyEdge?: boolean;
+  /** outdoor, opt-in: a storm's dark top dissolves gradually into the painted sky (no hard cut-off) */
+  stormEdge?: boolean;
   /** ground height; defaults to flat 0 */
   height?: (x: number, z: number) => number;
   /** optional refinement of navigation: return false where walking is not allowed */
@@ -52,6 +56,8 @@ export interface AtelierSpec {
   cast?: [number, number, number];
   /** author the world's own volumes; runs after the original is decoded and before the plate is cleaned */
   build: (a: AtelierContext) => void;
+  /** optional scene GLSL `vec3 landscape(vec3 c, vec3 d)` for the outdoor ground and far field (see envMaterial) */
+  landscape?: string;
   /** additive, interior only: ceiling height above the floor at the painter, metres */
   ceiling?: number;
   /** additive, interior only: half width of the room, metres (defaults to the frame width at the back wall) */
@@ -567,12 +573,14 @@ async function createAtelierWorld(scene: THREE.Scene, spec: AtelierSpec): Promis
       uEnvCloud: { value: new THREE.Color(spec.continuity?.cloud ?? '#ffffff') },
       uEnvShade: { value: new THREE.Color(spec.continuity?.shade ?? '#ffffff') },
       uEnvClear: { value: new THREE.Vector2(...(spec.continuity?.clearRange ?? [0, 0])) },
+      uCanopyEdge: { value: spec.canopyEdge && spec.kind === 'outdoor' ? 1 : 0 },
+      uStormEdge: { value: spec.stormEdge && spec.kind === 'outdoor' ? 1 : 0 },
     };
     const painted = skyUniforms(await skyAssets, painter, W, plate);
     Object.assign(envUniforms, painted.uniforms);
     ownedTextures.push(...painted.textures);
     const shadowRadius = Math.min(70, range + 14);
-    const shell = room ? buildRoom(room, surface, envUniforms) : buildOutdoorShell(painter, R, surface, envUniforms, shadowRadius);
+    const shell = room ? buildRoom(room, surface, envUniforms) : buildOutdoorShell(painter, R, surface, envUniforms, shadowRadius, spec.landscape);
     root.add(shell.group);
 
     /* ----- light: hemisphere from the painted sky and floor, one shadowing key ----- */

@@ -264,17 +264,23 @@ export interface EnvUniforms extends PainterUniforms {
  * only, outdoors), the ground continues in world-space paint that hands over
  * to that band toward the rim, and a sky/ceiling gradient closes the dome.
  */
-export function envMaterial(uniforms: Record<string, THREE.IUniform>, role: 0 | 1): THREE.ShaderMaterial {
+export function envMaterial(uniforms: Record<string, THREE.IUniform>, role: 0 | 1, landscape?: string): THREE.ShaderMaterial {
+  // opt-in: a scene's `vec3 landscape(vec3 c, vec3 d)` is compiled in before main(), which then calls it
+  // in place of the default ground / far field; without one the shader is the shared one unchanged
+  const defines: Record<string, number> = { ATELIER_ROLE: role };
+  if (landscape) defines.ATELIER_LANDSCAPE = 1;
   return new THREE.ShaderMaterial({
     uniforms: { ...uniforms },
     vertexShader: ENV_VERT,
-    fragmentShader: ENV_FRAG,
+    fragmentShader: landscape ? ENV_FRAG.replace(ENV_HOOK, () => landscape as string) : ENV_FRAG,
     side: THREE.DoubleSide,
     fog: false,
     lights: false,
-    defines: { ATELIER_ROLE: role },
+    defines,
   });
 }
+
+const ENV_HOOK = '// @landscape-hook';
 
 /**
  * Image row (top-left v) of the horizon shared by a world's directional studies, where their
@@ -457,6 +463,8 @@ vec2 gWy;
 // Each view (the plate or surround and the three studies) keeps only its land: where the bake keyed
 // it as open sky, this one sky stands instead, so no view's own sky, hue or outline shows.
 uniform float uSkyOn;
+uniform float uStormEdge;  // AtelierSpec.stormEdge: the storm's top dissolves gradually into the painted sky
+uniform float uCanopyEdge;  // AtelierSpec.canopyEdge: tall crowns break through the top edge of the views
 uniform sampler2D uSkyTile;
 uniform sampler2D uSkyKey;     // 2 x 3 cells: [canvas, left], [right, back], [surround, -]
 uniform sampler2D uSkyEdge;    // 32 x 3: the canvas's own sky along its top, left and right edges (a: confidence)
@@ -668,6 +676,17 @@ vec3 skyOver(sampler2D tex, vec3 d, float s, float elev, vec3 sky, bool study, o
   return col;
 }
 
+// Where a canopy breaks through the top edge of a view (image height from the top, top-left origin):
+// broad lobes and gaps from d at 6 and 24 cycles, crown scallops at 97 and twig-sized notches at 300.
+// Stretched in d.y so the line wanders mostly across the view; continuous in d across the wrap.
+float canopyLine(vec3 d) {
+  float f = 0.50 * atNoise(vec3(d.x * 6.0, d.y * 1.2, d.z * 6.0) + 0.5)
+    + 0.32 * atNoise(vec3(d.x * 24.0, d.y * 3.0, d.z * 24.0) + 2.5)
+    + 0.18 * atNoise(vec3(d.x * 97.0, d.y * 9.0, d.z * 97.0) + 4.5)
+    + 0.04 * atNoise(vec3(d.x * 300.0, d.y * 20.0, d.z * 300.0) + 6.5);
+  return mix(-0.14, 0.19, clamp(f, 0.0, 1.0));
+}
+
 // One directional study (or the cleaned plate) seen at its own heading. Outdoors only its
 // distance band is used: sky above, the horizon and a bounded strip below it; the band is
 // clamped below that strip so the study's near ground, rocks or figures never come in (that
@@ -689,6 +708,28 @@ vec3 viewPaint(sampler2D tex, vec3 d, float elev, float heading, float pitch, ve
     // rows over its top edge and anything behind its camera (no projective mirror) are the one sky
     if (p.z < 0.05) return sky;
     float jt = (atFbm(d * vec3(23.0, 9.0, 23.0) + 4.2) - 0.5) * 0.022;
+    if (uCanopyEdge > 0.5 && (study || abs(slot - 4.0) < 0.5) && v < 0.26) {
+      // opt-in canopy: above the top edge the crown's last rows are continued by folding the source
+      // back down (row top + (top - v) * 1.1, never a repeated top row) with a sideways curl; the
+      // source moves only above the top, so the view's centre is untouched. Open sky, as keyed by the
+      // bake, shows between leaf tips, and holes in the leaf mass gather within .025 of the edge.
+      if (v < -0.16) return sky;
+      float past = clamp((top - v) / 0.06, 0.0, 1.0);
+      float wu = (atFbm(d * vec3(60.0, 20.0, 60.0) + 2.0) - 0.5) * 0.075 * past;
+      float wv = ((atNoise(d * vec3(45.0, 15.0, 45.0) + 6.0) - 0.5) * 0.02
+        + (atNoise(d * vec3(160.0, 50.0, 160.0) + 1.3) - 0.5) * 0.02) * past;
+      float srcV = v < top ? top + (top - v) * 1.1 + wv : v;
+      vec2 cuv = vec2(clamp(u + wu, 0.003, 0.997), clamp(srcV, top, 1.0 - top));
+      float cl = canopyLine(d) + (atFbm(d * vec3(45.0, 15.0, 45.0) + 6.0) - 0.5) * 0.012
+        + (atNoise(d * vec3(260.0, 80.0, 260.0) + 3.7) - 0.5) * 0.012;
+      float fe = mix(0.012, 0.02, atNoise(d * 150.0 + 8.0));
+      float hole = smoothstep(0.62, 0.82, atNoise(d * vec3(180.0, 60.0, 180.0) + 9.0))
+        * (1.0 - smoothstep(0.0, 0.025, abs(v - cl)));
+      float crown = smoothstep(cl - fe, cl + fe, v) * (1.0 - hole);
+      vec3 cK = textureLod(tex, atTex(cuv), lod).rgb;
+      float openK = skyKey(slot, cuv);
+      return mix(cK, sky, max(openK, 1.0 - crown));
+    }
     float topOpen = 1.0 - smoothstep(top, top + (study ? 0.05 : 0.03), v + jt);
     if (topOpen >= 1.0) return sky;
     float lowS = min(hz + crop, 1.0 - top);
@@ -942,6 +983,13 @@ vec3 farField(vec3 d, vec3 c, float elev, float az) {
     // at the top the far function is the same plate dissolving into its sky continuation: let it lead
     // (painted sky: clear of the sliver of frame many originals carry along their top edge)
     if (uSurOn < 0.5) w *= uSkyOn > 0.5 ? smoothstep(0.014, 0.06, uv.y + jt) : smoothstep(0.0, 0.045, uv.y + jt);
+    // the storm (Oxbow, uStormEdge): a gradual dissolve over the top 1%..23% of the view, its edge
+    // cloud-shaped and streaked by horizontal wind, so the dark rain runs into the sky without a rule
+    if (uStormEdge > 0.5) {
+      float cloud = (atFbm(d * vec3(7.0, 11.0, 7.0) + 5.7) - 0.5) * 0.06;
+      float wind = (atNoise(d * vec3(2.0, 38.0, 2.0) + 3.3) - 0.5) * 0.012;
+      w *= smoothstep(0.01, 0.23, uv.y + cloud + wind);
+    }
     vec3 p = texture(uPlate, atTex(clamp(uv, 0.0, 1.0))).rgb;
     col = mix(col, p, w);
   }
@@ -1023,6 +1071,7 @@ vec3 ground(vec3 c) {
   return col;
 }
 
+// @landscape-hook
 void main() {
   vec3 c = atCam(vW);
   vec3 col;
@@ -1032,7 +1081,9 @@ void main() {
   gPix = 0.7 * length(fwidth(dEye));
   gWx = dFdx(vW.xz);
   gWy = dFdy(vW.xz);
-#if ATELIER_ROLE == 0
+#ifdef ATELIER_LANDSCAPE
+  col = landscape(c, dEye);
+#elif ATELIER_ROLE == 0
   col = ground(c);
 #else
   vec3 d = normalize(vW - uEye);

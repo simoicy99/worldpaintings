@@ -1,8 +1,11 @@
 import * as THREE from 'three';
 import { makeAtelier, type AtelierContext } from '../../atelier';
 import { bounded, height, LOOKOUT, onSteps, RANGE, REAR_END, rearX, RIVER, RIVER_LINE, shore, sm, STEPS, trackY, trackZ } from './ground';
+import { leafCrown } from '../../atelier/flora';
 import { C, cypress, fbm, flagPaint, inRing, join, leafMass, noise3, prep, rock, sequence, tube, tuftGeometry, V } from './parts';
 import * as T from './traces';
+import { TOLEDO_LANDSCAPE } from './landscape';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
 /**
  * El Greco, View of Toledo (ca. 1599–1600).
@@ -212,6 +215,123 @@ function build(a: AtelierContext): void {
   city.add(a.relief({ name: 'city:lower-town', outline: T.CITY_LOW, depth: 368, thickness: 35, color: '#6a7472', shape: 'hard', base: false }));
 
   {
+    // the outlying quarter past the right edge of the city: masonry blocks in two tiers that step down the
+    // hill. Each block is placed at its analytic painted top (a.pixel at that v) and hangs down to its
+    // painted base, so every volume is continuous with the hillside; the next tier hides the bottoms.
+    // Facades are deep charcoal with narrow lit strips and darker bases; roofs are warm graphite with
+    // pitched ridges, and some carry spires. Deterministic placement from a hash of the block index.
+    const ROOF = C('#4d4a45');
+    const RIDGE = C('#5a544c');
+    const CHIMNEY = C('#6b625a');
+    const GLASS = C('#15181b');
+    const GLASS_LIT = C('#b8a878');
+    const wallMat = new THREE.MeshBasicMaterial({ map: a.original, vertexColors: true });
+    /** a four-sided hip roof on the wall top c (base centre at c.y - rise/2), w by d, rising by rise */
+    const roofOf = (c: THREE.Vector3, w: number, d: number, rotY: number, rise: number) => {
+      const g = new THREE.ConeGeometry(1, 1, 4, 1);
+      g.rotateY(Math.PI / 4);
+      g.scale(w / 1.414, rise, d / 1.414);
+      g.rotateY(rotY);
+      g.translate(c.x, c.y, c.z);
+      return g;
+    };
+    /**
+     * one masonry block: each of its six faces paints a small weathered patch of the museum original
+     * (top-left v .374..45), tinted per vertex: a darker base (.75) rising to near-white, a little
+     * lighter or darker by the real normal.x, and a random gain per face
+     */
+    const wallOf = (c: THREE.Vector3, w: number, h: number, d: number, rotY: number, seed: number): THREE.BufferGeometry => {
+      const g = new THREE.BoxGeometry(w, h, d);
+      g.rotateY(rotY);
+      g.translate(c.x, c.y, c.z);
+      const pos = g.getAttribute('position') as THREE.BufferAttribute;
+      const nor = g.getAttribute('normal') as THREE.BufferAttribute;
+      const src = g.getAttribute('uv') as THREE.BufferAttribute;
+      const uv = new Float32Array(pos.count * 2);
+      const col = new Float32Array(pos.count * 3);
+      const rnd = (k: number) => {
+        const s = Math.sin((seed * 7.13 + k) * 127.1 + 311.7) * 43758.5453;
+        return s - Math.floor(s);
+      };
+      for (let i = 0; i < pos.count; i++) {
+        const face = Math.floor(i / 4);
+        const fr = (k: number) => rnd(face * 5 + k);
+        const uw = 0.023 + 0.02 * fr(1);
+        const vh = 0.03;
+        const u0 = 0.9 + (0.994 - 0.9 - uw) * fr(2);
+        const v0 = 0.374 + (0.45 - 0.374 - vh) * fr(3);
+        const v = v0 + (1 - src.getY(i)) * vh;
+        uv[i * 2] = u0 + src.getX(i) * uw;
+        uv[i * 2 + 1] = 1 - v;
+        const hf = Math.min(1, Math.max(0, (pos.getY(i) - (c.y - h / 2)) / h));
+        const k = (0.82 + 0.31 * fr(4)) * (0.75 + 0.25 * hf) * (1 + 0.08 * nor.getX(i));
+        col.set([k, k * 0.97, k * 0.9], i * 3);
+      }
+      g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+      g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+      return g;
+    };
+    const tiers: Array<{ n: number; u0: number; u1: number; D: number; top: [number, number]; drop: [number, number] | null; bot: [number, number] | null }> = [
+      { n: 12, u0: 0.992, u1: 1.142, D: 450, top: [0.365, 0.447], drop: [0.091, 0.12], bot: null },
+      { n: 9, u0: 0.987, u1: 1.17, D: 350, top: [0.42, 0.49], drop: null, bot: [0.536, 0.575] },
+    ];
+    let block = 0;
+    tiers.forEach((t, ti) => {
+      const walls: THREE.BufferGeometry[] = [];
+      const parts: THREE.BufferGeometry[] = [];
+      for (let i = 0; i < t.n; i++) {
+        block++;
+        const r = (k: number) => {
+          const s = Math.sin((block * 7.13 + k) * 127.1 + 311.7) * 43758.5453;
+          return s - Math.floor(s);
+        };
+        const f = (i + 0.5) / t.n;
+        const uC = t.u0 + (t.u1 - t.u0) * f + 0.004 * (r(1) - 0.5);
+        const top = t.top[0] + (t.top[1] - t.top[0]) * f + (r(2) - 0.5) * 0.018;
+        const bottom = t.drop ? top + t.drop[0] + (t.drop[1] - t.drop[0]) * r(3) : t.bot![0] + (t.bot![1] - t.bot![0]) * r(3);
+        const D = t.D + (r(4) - 0.5) * 8;
+        const w = 0.82 * 0.024 * D * (0.9 + 0.2 * r(5));
+        const dd = 3 + 3 * r(6);
+        const rot = (r(7) - 0.5) * 0.08;
+        const p = a.pixel(uC, top, D);
+        const q = a.pixel(uC, bottom, D);
+        const h = Math.max(1.5, p.y - q.y);
+        // the wall, a stone cornice course on its top, and windows scattered over the face toward the painter
+        walls.push(wallOf(V(p.x, p.y - h / 2, p.z), w, h, dd, rot, block * 3));
+        walls.push(wallOf(V(p.x, p.y - 0.11, p.z), w * 1.06, 0.22, dd * 1.06, rot, block * 3 + 1));
+        const nWin = 2 + Math.floor(3 * r(8));
+        for (let k = 0; k < nWin; k++) {
+          const sx = (r(20 + k) - 0.5) * w * 0.7;
+          const sy = p.y - h * (0.22 + 0.6 * r(30 + k));
+          const warm = r(40 + k) > 0.6;
+          parts.push(shade(box(V(p.x + sx, sy, p.z + dd / 2 + 0.05), V(w * 0.14, Math.min(1.1, h * 0.12), 0.06), rot), () => (warm ? GLASS_LIT : GLASS).clone()));
+        }
+        // pitched roof of varied height and depth, a ridge along it, and sometimes a chimney
+        const rise = 1.0 + 2.6 * r(9);
+        const rw = w * (0.9 + 0.3 * r(14));
+        const rd = dd * (0.95 + 0.35 * r(15));
+        parts.push(shade(roofOf(V(p.x, p.y + rise / 2, p.z), rw * 1.04, rd * 1.1, rot, rise), () => ROOF.clone()));
+        parts.push(shade(box(V(p.x, p.y + rise + 0.12, p.z), V(rw * 0.9, 0.25, 0.3), rot), () => RIDGE.clone()));
+        if (r(16) > 0.45) {
+          const ch = 1.2 + 1.4 * r(17);
+          parts.push(shade(box(V(p.x + (r(18) - 0.5) * w * 0.5, p.y + rise * 0.5 + ch / 2, p.z - dd * 0.2), V(0.45, ch, 0.45), rot), () => CHIMNEY.clone()));
+        }
+        if (ti === 0 && r(10) > 0.7) {
+          // a spire on the high town
+          const sh = 4 + 3 * r(11);
+          const sp = new THREE.ConeGeometry(w * 0.1, sh, 6, 1);
+          sp.translate(p.x, p.y + rise + sh / 2, p.z);
+          parts.push(shade(sp, () => ROOF.clone()));
+        }
+      }
+      const masonry = mergeGeometries(walls, false)!;
+      walls.forEach((g) => g.dispose());
+      mesh(`city:outskirts-${ti}`, masonry, wallMat, city, false);
+      lit(`city:outskirts-roofs-${ti}`, parts, city);
+    });
+  }
+
+  {
     // the cathedral: octagonal belfry stages, pinnacles at each, the needle spire
     const D = 500;
     const mat = paintOf('cathedral', T.SPIRE, D, '#8e9a98');
@@ -351,6 +471,16 @@ function build(a: AtelierContext): void {
     const D = depthAt(0.06, 0.68);
     const mat = paintOf('farmhouse', T.HOUSE, D, '#7c8580');
     painted('farmhouse', [prism(T.HOUSE, () => D, 9, [10, 11, 12], STONE_WET, STONE, 31)], a.group('farmhouse'), mat);
+    // low pasture and scrub take over around the farmhouse, running off the left cut of the canvas
+    const parts: THREE.BufferGeometry[] = [];
+    for (let i = 0; i < 9; i++) {
+      const p = a.pixel(-0.14 + (0.26 * i) / 8, 0.7 + 0.03 * ((i * 5) % 3), D + 4 * (i % 3));
+      p.y = a.ground(p.x, p.z);
+      const r = 0.7 + (0.5 * ((i * 7) % 4)) / 3;
+      parts.push(leafMass(V(p.x, p.y + r * 0.6, p.z), V(r * 1.3, r * 0.8, r * 1.2), 600 + i, C('#2c3720'), C('#7c8048')));
+      parts.push(tuftGeometry(600 + i, 9).translate(p.x, p.y, p.z));
+    }
+    lit('farmhouse-pasture', parts, a.group('farmhouse-pasture'));
   }
 
   /* ================================================================== the green hill: its trees */
@@ -649,6 +779,22 @@ function build(a: AtelierContext): void {
       }
       lit(`${name}:flowers`, flowers, g);
     }
+    // brush crowns carrying the left thicket past the frame edge: about fifteen mass centres in one
+    // volume (u -.18..12, v .86..1.06, 11-12 m deep), in two vertex-coloured leaf crowns
+    type Mass = { center: [number, number, number]; radius: [number, number, number] };
+    const crownDark: Mass[] = [];
+    const crownDeep: Mass[] = [];
+    const rb = sequence(4417);
+    for (let k = 0; k < 15; k++) {
+      const u = -0.18 + rb() * 0.3;
+      const v = 0.86 + rb() * 0.2;
+      const c = a.pixel(u, v, 11 + rb() * 1);
+      c.y = a.ground(c.x, c.z) + 0.6 + rb() * 1.8;
+      const r = 0.42 + rb() * 0.54;
+      const m: Mass = { center: [c.x, c.y, c.z], radius: [r, r * 0.8, r] };
+      (k % 2 ? crownDark : crownDeep).push(m);
+    }
+    lit('thicket:left:brush', [leafCrown(crownDark, '#415027', 'toledo-brush-olive'), leafCrown(crownDeep, '#303d21', 'toledo-brush-deep')], spur);
     const stems: THREE.BufferGeometry[] = [];
     T.THICKET_STEMS.forEach((s, i) => {
       const d = i < 1 ? 13.9 : 12.5;
@@ -1205,4 +1351,5 @@ export const createWorld = makeAtelier({
   // one storm sky over every turn; the side studies' repeats of the city and its pale bridge are cleared to it
   continuity: { cloud: '#a9b8b3', shade: '#2a3b3c', clearRange: [0.95, 0.8] },
   build,
+  landscape: TOLEDO_LANDSCAPE,
 });

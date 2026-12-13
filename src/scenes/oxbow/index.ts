@@ -461,10 +461,10 @@ async function build(a: AtelierContext): Promise<void> {
     const crown = foliage('crown', T.crown, D.crown, 0.3);
     a.mark('storm-tree', crown, px(T.ANCHOR.stormTree, D.crown - 0.08));
     const sprays = [
-      foliage('spray-high', T.sprayHigh, D.sprayHigh, 0.16),
-      foliage('spray-right', T.sprayRight, D.sprayRight, 0.16),
-      foliage('spray-left', T.sprayLeft, D.sprayLeft, 0.16),
-      foliage('spray-low', T.sprayLow, D.sprayLow, 0.16),
+      foliage('spray-high', T.sprayHigh, D.sprayHigh, 0.05),
+      foliage('spray-right', T.sprayRight, D.sprayRight, 0.05),
+      foliage('spray-left', T.sprayLeft, D.sprayLeft, 0.05),
+      foliage('spray-low', T.sprayLow, D.sprayLow, 0.05),
     ];
     tree.add(trunk, leader, bent, cross, crown, ...sprays);
     // their closed sides and backs wear Cole's bark rather than one mean colour
@@ -525,6 +525,88 @@ async function build(a: AtelierContext): Promise<void> {
     leaves.push(...behind(T.sprayLeft, D.sprayLeft, 1.2, 8, 0.15, 740));
     leaves.push(...behind(T.sprayHigh, D.sprayHigh, 1.0, 6, 0.13, 760));
     leaves.push(...behind(T.sprayLow, D.sprayLow, 1.0, 8, 0.15, 780));
+    // the sprays hang from the painted trunk: each gets a curved stem into its mass and two forked twigs through it
+    const centre = (o: T.Outline): [number, number] => {
+      let su = 0;
+      let sv = 0;
+      for (const [u, v] of o) {
+        su += u;
+        sv += v;
+      }
+      return [su / o.length, sv / o.length];
+    };
+    const nearest = (o: T.Outline, cu: number, cv: number): [number, number] => {
+      let best: [number, number] = [o[0][0], o[0][1]];
+      let bd = Infinity;
+      for (const [u, v] of o) {
+        const dd = (u - cu) ** 2 + (v - cv) ** 2;
+        if (dd < bd) {
+          bd = dd;
+          best = [u, v];
+        }
+      }
+      return best;
+    };
+    // leaf clouds across a spray's front, ragged edge clouds, and short hanging shoots from its lower edge
+    const wrap = (o: T.Outline, d: number, seed: number, c: [number, number], wood: THREE.BufferGeometry[], leaves: THREE.BufferGeometry[]): void => {
+      const rand = sequence(seed);
+      const [cu, cv] = c;
+      let u0 = 1;
+      let u1 = 0;
+      let v0 = 1;
+      let v1 = 0;
+      for (const [u, v] of o) {
+        u0 = Math.min(u0, u);
+        u1 = Math.max(u1, u);
+        v0 = Math.min(v0, v);
+        v1 = Math.max(v1, v);
+      }
+      let placed = 0;
+      for (let i = 0; i < 900 && placed < 24; i++) {
+        const u = u0 + rand() * (u1 - u0);
+        const v = v0 + rand() * (v1 - v0);
+        const r = 0.13 + rand() * 0.15;
+        const du = r / (1.07 * d);
+        const dv = (r * 0.75) / (0.73 * d);
+        if (!inPoly(o, u, v) || !inPoly(o, u - du, v) || !inPoly(o, u + du, v) || !inPoly(o, u, v - dv) || !inPoly(o, u, v + dv)) continue;
+        placed++;
+        leaves.push(leafCloud(a.pixel(u, v, d + 0.1), V(r, r * 0.7, r * 1.3), 150, seed + i, LEAF, 0.034, LEAF_WARM));
+      }
+      for (let k = 0; k < 14; k++) {
+        const [eu, ev] = o[Math.floor(rand() * o.length)];
+        const r = 0.13 + rand() * 0.12;
+        const iu = eu + (cu - eu) * 0.12;
+        const iv = ev + (cv - ev) * 0.12;
+        leaves.push(leafCloud(a.pixel(iu, iv, d + 0.04), V(r, r * 0.7, r * 1.3), 150, seed + 500 + k, LEAF, 0.034, LEAF_WARM));
+        if (ev > cv && k % 2 === 0) {
+          const len = 0.011 + rand() * 0.016;
+          const sdu = (rand() * 2 - 1) * 0.018;
+          const tipU = eu + sdu;
+          const tipV = ev + len;
+          wood.push(uvLimb([[eu, ev, d], [eu + sdu * 0.5, ev + len * 0.5, d + 0.03], [tipU, tipV, d + 0.05]], 0.014, 0.004, BARK, seed + 600 + k));
+          leaves.push(leafCloud(a.pixel(tipU, tipV, d + 0.05), V(0.08, 0.055, 0.09), 150, seed + 700 + k, LEAF, 0.034, LEAF_WARM));
+        }
+      }
+    };
+    const spraySet: Array<{ o: T.Outline; d: number; seed: number }> = [
+      { o: T.sprayHigh, d: D.sprayHigh, seed: 800 },
+      { o: T.sprayRight, d: D.sprayRight, seed: 820 },
+      { o: T.sprayLeft, d: D.sprayLeft, seed: 840 },
+      { o: T.sprayLow, d: D.sprayLow, seed: 860 },
+    ];
+    for (const s of spraySet) {
+      const c = centre(s.o);
+      const [tu, tv] = nearest(T.trunk, c[0], c[1]);
+      const rand = sequence(s.seed);
+      const mid: UVD = [(tu + c[0]) / 2 + (rand() - 0.5) * 0.02, (tv + c[1]) / 2, (D.trunk + s.d) / 2];
+      wood.push(uvLimb([[tu, tv, D.trunk - 0.05], mid, [c[0], c[1], s.d - 0.1]], 0.06, 0.022, BARK, s.seed + 1));
+      for (let k = 0; k < 2; k++) {
+        const eu = c[0] + (k === 0 ? -1 : 1) * (0.04 + rand() * 0.04);
+        const ev = c[1] + (rand() - 0.5) * 0.05;
+        wood.push(uvLimb([mid, [(mid[0] + eu) / 2, (mid[1] + ev) / 2 - 0.02, s.d - 0.05], [eu, ev, s.d - 0.05]], 0.03, 0.008, BARK, s.seed + 3 + k));
+      }
+      wrap(s.o, s.d, s.seed, c, wood, leaves);
+    }
     // past the left edge of the canvas the tree goes on: two crown boughs, the left bough and the torn end of the bent stem
     const outside: Array<{ path: UVD[]; r0: number; r1: number; leafy: boolean }> = [
       { path: [[0.02, 0.2, 12.4], [-0.02, 0.17, 12.5], [-0.06, 0.15, 12.3], [-0.1, 0.16, 12.0]], r0: 0.06, r1: 0.015, leafy: true },
@@ -1002,6 +1084,8 @@ export const createWorld = makeAtelier({
   fov: FOV,
   pitch: PITCH,
   kind: 'outdoor',
+  canopyEdge: true,
+  stormEdge: true,
   // the storm passing off to the left, clearing sky over the valley, warm haze at the horizon
   sky: ['#666b70', '#d3c9b4', '#8a876c'],
   floor: ['#56532f', '#2b2d1d'],

@@ -328,11 +328,15 @@ export function buildSky(a: AtelierContext, f: Frame): void {
   for (let i = 0; i <= 40; i++) rows.push(hzEl - 0.6 * DEG + Math.pow(i / 40, 1.7) * (90 * DEG - hzEl + 0.6 * DEG));
   const pos: number[] = [];
   const e = a.eye;
+  // the dome keeps SKY_R down to the hedgerow's height, then eases to 185 m by 30 degrees, so the far
+  // shell overhead never cuts a disk into the sky; rays (directions) are unchanged by the radius
+  const domeR = (el: number): number => SKY_R + (185 - SKY_R) * smooth(10 * DEG, 30 * DEG, el);
   for (const el of rows) {
+    const R = domeR(el);
     for (let j = 0; j <= SEG; j++) {
       const az = (j / SEG) * Math.PI * 2;
       const ce = Math.cos(el);
-      pos.push(e.x + SKY_R * Math.sin(az) * ce, e.y + SKY_R * Math.sin(el), e.z - SKY_R * Math.cos(az) * ce);
+      pos.push(e.x + R * Math.sin(az) * ce, e.y + R * Math.sin(el), e.z - R * Math.cos(az) * ce);
     }
   }
   const idx: number[] = [];

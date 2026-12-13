@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import type { AtelierContext } from '../../atelier';
+import { leafCrown } from '../../atelier/flora';
 import { Batch, bar, blade, blob, box, dressFoliage, groundSheet, inOpening, leafy, reliefMaterialOf, rose, seeded, tube, wearPaint, type V3 } from './shapes';
 import * as T from './traces';
 
@@ -519,7 +520,7 @@ export function buildTrees(a: AtelierContext): void {
   const tz = 6.2;
   a.tree('shade-tree', tx, tz, 8.5, '#5f7f50', 'broadleaf');
   const wood = new Batch(rnd);
-  const leaves = new Batch(rnd);
+  const leafMasses: Array<{ center: [number, number, number]; radius: [number, number, number] }> = [];
   const boughs: V3[][] = [
     [[tx + 0.1, 2.3, tz + 0.05], [tx + 1.3, 3.2, tz + 0.5], [tx + 2.6, 3.7, tz + 1.1], [tx + 3.7, 3.65, tz + 1.6]],
     [[tx - 0.05, 2.7, tz - 0.1], [tx - 0.5, 3.5, tz - 1.2], [tx - 0.3, 4.0, tz - 2.3], [tx + 0.3, 4.1, tz - 3.1]],
@@ -530,7 +531,8 @@ export function buildTrees(a: AtelierContext): void {
       const [px, py, pz] = pts[i];
       for (let k = 0; k < 3; k++) {
         const r = 0.55 + rnd() * 0.35;
-        leaves.add(blob([px + (rnd() - 0.5) * 1.1, py + 0.25 + rnd() * 0.5, pz + (rnd() - 0.5) * 1.1], [r * 1.2, r * 0.7, r * 1.1], rnd, 0.4, 2), '#5f7f50', 0.16, rnd() < 0.5 ? '#789460' : '#4c6b45');
+        // a leaf mass fed to the shared crown builder (brushed, not a smooth ball)
+        leafMasses.push({ center: [px + (rnd() - 0.5) * 1.1, py + 0.25 + rnd() * 0.5, pz + (rnd() - 0.5) * 1.1], radius: [r * 1.2, r * 0.7, r * 1.1] });
       }
       // a twig from the bough up into each leaf mass
       wood.add(bar([px, py, pz], [px + (rnd() - 0.5) * 0.4, py + 0.6, pz + (rnd() - 0.5) * 0.4], 0.03, 0.01, 5), '#5a4a38', 0.12);
@@ -538,7 +540,9 @@ export function buildTrees(a: AtelierContext): void {
   }
   const g = a.group('shade-tree-boughs');
   wood.mesh(a, 'shade-tree:boughs', g);
-  leaves.mesh(a, 'shade-tree:bough-leaves', g);
+  const leafMesh = new THREE.Mesh(leafCrown(leafMasses, '#5f7f50', 'shade-tree:bough-leaves'), new THREE.MeshStandardMaterial({ color: 0xffffff, vertexColors: true, side: THREE.DoubleSide }));
+  leafMesh.name = 'shade-tree:bough-leaves';
+  g.add(leafMesh);
 
   // orchard trees east of the path, all outside the frame
   a.tree('orchard-1', 8.4, -9.5, 4.6, '#6c8b57', 'broadleaf');

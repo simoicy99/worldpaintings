@@ -295,6 +295,7 @@ export const createWorld = makeAtelier({
   fov: 44,
   pitch: -13.41,
   kind: 'outdoor',
+  canopyEdge: true,
   sky: ['#8fa0b8', '#b2b8b6', '#9aa08c'],
   floor: ['#98925e', '#566b52'],
   horizon: 0.212,
