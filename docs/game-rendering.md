@@ -41,6 +41,8 @@ These ideas come from studying the sources below. No game assets were ported.
 - [Bruno Simon's foliage](https://github.com/brunosimon/folio-2025/blob/70764a94756cc4de564e493c8ba46c4b5fe03ed1/sources/Game/World/Foliage.js#L33-L88) builds many small planes with blended normals, so leafy volumes read as one mass. The cypresses try the same idea with directional shading and clustered sprays in our own geometry.
 - [Epic's Digital Humans](https://dev.epicgames.com/documentation/en-us/unreal-engine/digital-humans?application_version=4.27) fits eye geometry to its materials. The fitted-detail approach for the horse follows this idea.
 
+The same question of turning a single picture into a walkable room, including splat-based rooms and their costs, is covered in [the field report on building a walkable world from one picture](world-labs.md).
+
 ## Cost and checks
 
 Use small shared textures and merged meshes. Each new material or draw call needs to justify its cost.

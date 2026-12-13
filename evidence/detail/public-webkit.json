@@ -1,0 +1,186 @@
+{
+  "toledo": {
+    "url": "https://simoicy99.github.io/worldpaintings/?world=toledo&view=steps&review=1&joystick=1",
+    "initial": {
+      "position": [
+        1.6068,
+        1.5794,
+        5.6063
+      ],
+      "yaw": -141,
+      "pitch": 25,
+      "ground": {
+        "y": -0.0706,
+        "canStand": true
+      },
+      "eyeHeight": 1.65,
+      "jump": {
+        "grounded": true,
+        "offset": 0,
+        "velocity": 0,
+        "apex": 0.6,
+        "jumps": 0,
+        "headroom": null
+      }
+    },
+    "rest": {
+      "position": [
+        1.6068,
+        1.5794,
+        5.6063
+      ],
+      "yaw": -141,
+      "pitch": 25,
+      "ground": {
+        "y": -0.0706,
+        "canStand": true
+      },
+      "eyeHeight": 1.65,
+      "jump": {
+        "grounded": true,
+        "offset": 0,
+        "velocity": 0,
+        "apex": 0.6,
+        "jumps": 0,
+        "headroom": null
+      }
+    },
+    "air": {
+      "position": [
+        1.6068,
+        2.0933,
+        5.6063
+      ],
+      "yaw": -141,
+      "pitch": 25,
+      "ground": {
+        "y": -0.0706,
+        "canStand": true
+      },
+      "eyeHeight": 1.65,
+      "jump": {
+        "grounded": false,
+        "offset": 0.5138,
+        "velocity": 1.7116,
+        "apex": 0.6,
+        "jumps": 1,
+        "headroom": 0.6
+      }
+    },
+    "landed": {
+      "position": [
+        1.6068,
+        1.5794,
+        5.6063
+      ],
+      "yaw": -141,
+      "pitch": 25,
+      "ground": {
+        "y": -0.0706,
+        "canStand": true
+      },
+      "eyeHeight": 1.65,
+      "jump": {
+        "grounded": true,
+        "offset": 0,
+        "velocity": 0,
+        "apex": 0.6,
+        "jumps": 1,
+        "headroom": 0.6
+      }
+    },
+    "errors": []
+  },
+  "horse-fair": {
+    "url": "https://simoicy99.github.io/worldpaintings/?world=horse-fair&view=walkaround&review=1&joystick=1",
+    "initial": {
+      "position": [
+        0.7868,
+        1.6,
+        -7.9002
+      ],
+      "yaw": 27.405,
+      "pitch": 11.297,
+      "ground": {
+        "y": 0,
+        "canStand": true
+      },
+      "eyeHeight": 1.6,
+      "jump": {
+        "grounded": true,
+        "offset": 0,
+        "velocity": 0,
+        "apex": 0.6,
+        "jumps": 0,
+        "headroom": null
+      }
+    },
+    "rest": {
+      "position": [
+        0.7868,
+        1.6,
+        -7.9002
+      ],
+      "yaw": 27.405,
+      "pitch": 11.297,
+      "ground": {
+        "y": 0,
+        "canStand": true
+      },
+      "eyeHeight": 1.6,
+      "jump": {
+        "grounded": true,
+        "offset": 0,
+        "velocity": 0,
+        "apex": 0.6,
+        "jumps": 0,
+        "headroom": null
+      }
+    },
+    "air": {
+      "position": [
+        0.7868,
+        2.1361,
+        -7.9002
+      ],
+      "yaw": 27.405,
+      "pitch": 11.297,
+      "ground": {
+        "y": 0,
+        "canStand": true
+      },
+      "eyeHeight": 1.6,
+      "jump": {
+        "grounded": false,
+        "offset": 0.5361,
+        "velocity": 1.4736,
+        "apex": 0.6,
+        "jumps": 1,
+        "headroom": 0.6
+      }
+    },
+    "landed": {
+      "position": [
+        0.7868,
+        1.6,
+        -7.9002
+      ],
+      "yaw": 27.405,
+      "pitch": 11.297,
+      "ground": {
+        "y": 0,
+        "canStand": true
+      },
+      "eyeHeight": 1.6,
+      "jump": {
+        "grounded": true,
+        "offset": 0,
+        "velocity": 0,
+        "apex": 0.6,
+        "jumps": 1,
+        "headroom": 0.6
+      }
+    },
+    "errors": []
+  }
+}
