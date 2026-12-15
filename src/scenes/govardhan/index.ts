@@ -4,10 +4,11 @@ import * as C from './crowd';
 import { Bundle, leafTexture, rain, shrub, twistedTree } from './field';
 import { bounded, height, KRISHNA_ROCK } from './ground';
 import { villager, zebu } from './life';
-import { buildCrowdBank, buildGroundRocks, buildMountain, roofE } from './mountain';
+import { buildCrowdBank, buildGroundRocks, buildKrishnaTop, buildMountain, roofE } from './mountain';
 import { fit, groupHidden, rand, seen, type Cover } from './rock';
 import * as T from './traces';
 import type { Ring } from './traces';
+import { buildKrishnaRear } from './krishna';
 
 /**
  * "Krishna Holds Up Mount Govardhan to Shelter the Villagers of Braj", folio from a
@@ -204,7 +205,8 @@ function build(a: AtelierContext): void {
   for (const [name, list] of Object.entries(BODIES)) {
     const p = BRAJ.find((q) => q.name === name);
     const g = groups[name];
-    if (!p || !g) continue;
+    // Krishna's back is the sculpted mantle in krishna.ts, not these loose blobs
+    if (!p || !g || name === 'krishna') continue;
     const own: Cover[] = [{ ring: p.ring, depth: p.depth }];
     list.forEach(([u, v, dd, rx, ry, rz, color], i) => {
       const c = a.pixel(u, Math.min(v, 0.995), p.depth + dd);
@@ -233,8 +235,12 @@ function build(a: AtelierContext): void {
   a.limb('krishna:staff', [s0.x, s0.y, s0.z], [s1.x, s1.y, s1.z], 0.016, 0.014, '#b4432c', kg);
   a.erase([[0.553, 0.684], [0.559, 0.684], [0.666, 0.846], [0.658, 0.848]], 3);
 
+  /* ----- Krishna from behind: one sculpted back from nape to hem, with head, hair and arm (krishna.ts) ----- */
+  buildKrishnaRear(a, a.group('krishna:rear'));
+
   const mountain = buildMountain(a, [...faceCovers, { ring: T.KRISHNA, depth: 9.3 }]);
   buildGroundRocks(a, brajCovers);
+  buildKrishnaTop(a, allCovers);
   buildCrowdBank(a, allCovers);
   a.block(KRISHNA_ROCK.x, KRISHNA_ROCK.z, KRISHNA_ROCK.r * 0.8);
 

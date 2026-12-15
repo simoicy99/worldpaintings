@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<title>Walking the collection</title>
+<style>
+  :root {
+    --cream: #f4eee0;
+    --paper: #fbf7ec;
+    --ink: #1f1b16;
+    --muted: #5b5247;
+    --ochre: #a84b2a;
+    --rule: #d6ccb6;
+    --serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font: 17px/1.55 var(--serif);
+  }
+  a { color: var(--ochre); text-underline-offset: 3px; }
+  a:focus-visible, input:focus-visible, select:focus-visible, button:focus-visible {
+    outline: 2px solid var(--ochre);
+    outline-offset: 3px;
+  }
+  .skip {
+    position: absolute; left: -9999px; top: 0;
+    background: var(--ink); color: var(--cream); padding: 8px 12px;
+  }
+  .skip:focus { left: 8px; top: 8px; z-index: 10; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  header.top { padding: 36px 0 16px; border-bottom: 1px solid var(--rule); }
+  h1 { font-weight: normal; font-size: clamp(28px, 5vw, 40px); margin: 0 0 8px; letter-spacing: 0.01em; }
+  .lede { color: var(--muted); margin: 0 0 14px; max-width: 62ch; }
+  .nav { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 15px; }
+  .controls {
+    display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 16px;
+    padding: 18px 0 8px;
+  }
+  .field { display: flex; flex-direction: column; font-size: 14px; color: var(--muted); min-width: 0; }
+  .field.search { flex: 1 1 260px; }
+  .field input, .field select {
+    font: 16px var(--serif); color: var(--ink);
+    background: var(--paper); border: 1px solid var(--rule);
+    padding: 7px 9px; min-height: 40px; border-radius: 0;
+  }
+  .check { display: flex; align-items: center; gap: 8px; font-size: 15px; min-height: 40px; }
+  .check input { width: 18px; height: 18px; margin: 0; }
+  button {
+    font: 15px var(--serif); color: var(--ink);
+    background: var(--paper); border: 1px solid var(--ink);
+    padding: 8px 16px; min-height: 40px; cursor: pointer;
+  }
+  button:hover { background: #fff; }
+  .help { color: var(--muted); font-size: 15px; margin: 4px 0 0; }
+  .status { color: var(--muted); padding: 14px 0 0; min-height: 1.5em; margin: 0; font-size: 15px; }
+  .status.error { color: var(--ochre); }
+  .works { list-style: none; padding: 0; margin: 0 0 40px; }
+  .work { padding: 24px 0; border-bottom: 1px solid var(--rule); }
+  .work[hidden] { display: none; }
+  .work h2 { font-weight: normal; font-size: 21px; margin: 0; line-height: 1.25; }
+  .work h2 a { color: var(--ink); text-decoration-color: var(--ochre); }
+  .meta { margin: 2px 0 12px; color: var(--muted); font-size: 15px; display: flex; flex-wrap: wrap; gap: 2px 14px; }
+  .meta .artist { font-style: italic; }
+  .views { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .view { margin: 0; background: var(--paper); border: 1px solid var(--rule); padding: 6px; min-width: 0; }
+  .view a { display: block; }
+  .view a:focus-visible { outline: 2px solid var(--ochre); outline-offset: 2px; }
+  .view img {
+    display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain;
+    background: #ece4cf;
+  }
+  .view figcaption { font-size: 14px; color: var(--muted); padding-top: 6px; }
+  .ph { display: none; font-size: 14px; color: var(--muted); padding: 10px 0; }
+  figure.missing .ph { display: block; }
+  figure.missing img { display: none; }
+  .links { margin: 8px 0 0; font-size: 15px; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+  .credit { font-size: 13px; color: var(--muted); padding: 24px 0 40px; border-top: 1px solid var(--rule); }
+  .credit p { margin: 0 0 8px; }
+  .credit a { color: var(--muted); }
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    .views { gap: 6px; }
+    .view { padding: 4px; }
+    .view figcaption { font-size: 12px; }
+    .work h2 { font-size: 19px; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#works">Skip to the works</a>
+<div class="wrap">
+  <header class="top">
+    <h1>Walking the collection</h1>
+    <p class="lede">Choose a painting to enter its world. Select “See the other side” to start across from the painter, looking back.</p>
+    <nav class="nav" aria-label="Site">
+      <a href="../../">Back to the gallery</a>
+      <a href="../characters/">Characters</a>
+      <a href="../studies/">Studies</a>
+    </nav>
+  </header>
+
+  <form class="controls" id="filters" role="search" aria-label="Filter the works">
+    <div class="field search">
+      <label for="q">Title or artist</label>
+      <input id="q" name="q" type="search" autocomplete="off" placeholder="Search by title or artist">
+    </div>
+    <div class="field">
+      <label for="group">Group</label>
+      <select id="group" name="group">
+        <option value="">All groups</option>
+        <option value="Authored worlds">Authored worlds</option>
+        <option value="NGA open access">NGA open access</option>
+      </select>
+    </div>
+    <div class="field">
+      <span class="check">
+        <input id="figure" name="figure" type="checkbox">
+        <label for="figure">Figure walks only</label>
+      </span>
+    </div>
+    <button type="button" id="reset">Reset</button>
+  </form>
+  <p class="help">Click or tap to step · Drag to look · WASD to walk · Space to jump · T to turn around · R to reset. On phones, use the walk pad and Jump.</p>
+
+  <p class="status" id="statusLine" role="status" aria-live="polite">Loading the works…</p>
+  <ol class="works" id="works"></ol>
+
+  <footer class="credit">
+    <p>Depth for the studies is inferred from one image. Stretched edges and hidden sides are interpretations, and distant crowds remain paint. The checks measure movement, such as walk distance and jump height. They do not measure artistic accuracy.</p>
+    <p>Each card links to its museum record. NGA works come from the National Gallery of Art Open Access collection.</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var list = document.getElementById('works');
+  var statusLine = document.getElementById('statusLine');
+  var form = document.getElementById('filters');
+  var query = document.getElementById('q');
+  var group = document.getElementById('group');
+  var figureOnly = document.getElementById('figure');
+  var reset = document.getElementById('reset');
+  var entries = [];
+
+  function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = text;
+    return node;
+  }
+
+  function fold(value) {
+    var text = String(value || '').toLowerCase();
+    return typeof text.normalize === 'function' ? text.normalize('NFD').replace(/[̀-ͯ]/g, '') : text;
+  }
+
+  function localHref(value) {
+    return typeof value === 'string' && value.indexOf('../') === 0 ? value : null;
+  }
+
+  function externalHref(value) {
+    return typeof value === 'string' && /^https:\/\//.test(value) ? value : null;
+  }
+
+  function card(rec) {
+    var item = el('li', 'work');
+    item.id = rec.id;
+
+    var head = el('div', 'head');
+    var heading = el('h2');
+    var title = el('a', '', rec.title || 'Untitled');
+    title.href = localHref(rec.scene) || '#';
+    heading.appendChild(title);
+    head.appendChild(heading);
+
+    var meta = el('p', 'meta');
+    meta.appendChild(el('span', 'artist', rec.artist || ''));
+    if (rec.date) meta.appendChild(el('span', 'date', rec.date));
+    meta.appendChild(el('span', 'group', rec.group || ''));
+    head.appendChild(meta);
+    item.appendChild(head);
+
+    var views = el('div', 'views');
+    rec.views.forEach(function (view, index) {
+      var fig = el('figure', 'view');
+      var img = el('img');
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.src = localHref(view.src) || view.src;
+      img.alt = index === 0 ? 'Original painting, ' + rec.title : view.label + ' view, ' + rec.title;
+      img.addEventListener('error', function () { fig.classList.add('missing'); });
+      var reverse = index > 0 && rec.figure ? localHref(rec.reverse) : null;
+      var name = reverse ? 'Open ' + rec.title + ' from the other side' : 'Enter ' + rec.title;
+      var picture = el('a');
+      picture.href = reverse || localHref(rec.scene) || '#';
+      picture.title = name;
+      picture.setAttribute('aria-label', name);
+      picture.appendChild(img);
+      fig.appendChild(picture);
+      fig.appendChild(el('span', 'ph', 'Image unavailable'));
+      fig.appendChild(el('figcaption', '', view.label));
+      views.appendChild(fig);
+    });
+    item.appendChild(views);
+
+    var links = el('p', 'links');
+    if (rec.figure && localHref(rec.reverse)) {
+      var other = el('a', '', 'See the other side');
+      other.href = rec.reverse;
+      links.appendChild(other);
+    }
+    if (externalHref(rec.record)) {
+      var record = el('a', '', 'Museum record');
+      record.href = rec.record;
+      record.rel = 'noopener';
+      links.appendChild(record);
+    }
+    if (links.childNodes.length) item.appendChild(links);
+    return item;
+  }
+
+  function matches(rec, text, groupValue, onlyFigures) {
+    if (groupValue && rec.group !== groupValue) return false;
+    if (onlyFigures && !rec.figure) return false;
+    if (text && rec.search.indexOf(text) === -1) return false;
+    return true;
+  }
+
+  function apply() {
+    var text = fold(query.value).trim();
+    var groupValue = group.value;
+    var onlyFigures = figureOnly.checked;
+    var shown = 0;
+    entries.forEach(function (entry) {
+      var ok = matches(entry.rec, text, groupValue, onlyFigures);
+      entry.node.hidden = !ok;
+      if (ok) shown += 1;
+    });
+    statusLine.className = 'status';
+    if (shown === 0) {
+      statusLine.textContent = 'No works match. Reset the filters to see all ' + entries.length + '.';
+    } else if (shown === entries.length) {
+      statusLine.textContent = 'Showing all ' + entries.length + ' works';
+    } else {
+      statusLine.textContent = 'Showing ' + shown + ' of ' + entries.length + ' works';
+    }
+  }
+
+  function load() {
+    fetch('data.json', { cache: 'no-cache' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (items) {
+        if (!Array.isArray(items) || items.length === 0) throw new Error('empty');
+        var frag = document.createDocumentFragment();
+        items.forEach(function (rec) {
+          if (!rec || typeof rec.id !== 'string' || !Array.isArray(rec.views)) return;
+          rec.search = fold((rec.title || '') + ' ' + (rec.artist || ''));
+          var node = card(rec);
+          entries.push({ rec: rec, node: node });
+          frag.appendChild(node);
+        });
+        list.appendChild(frag);
+        apply();
+      })
+      .catch(function () {
+        statusLine.className = 'status error';
+        statusLine.textContent = 'The walks could not be loaded. Reload the page to try again.';
+      });
+  }
+
+  form.addEventListener('submit', function (event) { event.preventDefault(); });
+  query.addEventListener('input', apply);
+  group.addEventListener('change', apply);
+  figureOnly.addEventListener('change', apply);
+  reset.addEventListener('click', function () {
+    query.value = '';
+    group.value = '';
+    figureOnly.checked = false;
+    apply();
+    query.focus();
+  });
+
+  load();
+})();
+</script>
+</body>
+</html>

@@ -49,7 +49,7 @@ export function studyFactory(id: string): WorldFactory {
       throw new Error(`${id}: original.jpg is ${image.naturalWidth}×${image.naturalHeight}; the catalogue says ${entry.size[0]}×${entry.size[1]}.`);
     }
     const horizon = Object.prototype.hasOwnProperty.call(CURATED_HORIZON, entry.title) ? CURATED_HORIZON[entry.title] : undefined;
-    return createImageWorld(scene, image, { title: entry.title, studyGroup: entry.keywords[1], horizon, precomputed: decodeDepth(bytes, entry.size) });
+    return createImageWorld(scene, image, { title: entry.title, studyId: id, studyGroup: entry.keywords[1], horizon, precomputed: decodeDepth(bytes, entry.size) });
   };
 }
 

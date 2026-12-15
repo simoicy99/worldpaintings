@@ -233,6 +233,14 @@ kbd {
   color: var(--ink-mute);
 }
 
+.masthead-walks {
+  margin-left: 1.1rem;
+  color: var(--oxblood);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
 .finder {
   grid-area: finder;
   position: relative;

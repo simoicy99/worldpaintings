@@ -1,0 +1,1982 @@
+{
+  "card-players": {
+    "rear_angle_deg": 111.5,
+    "rear_distance_m": 1.392,
+    "rear_endpoint_error_m": 0.015,
+    "quarter_strafe_error_m": null,
+    "quarter_endpoint_error_m": null,
+    "apex_rise_m": 0.5997,
+    "airborne": true,
+    "landing": {
+      "landed": true,
+      "grounded": true,
+      "canStand": true,
+      "drift_m": 0.0
+    },
+    "walked_m": 4.708,
+    "canvas": [
+      820,
+      540
+    ],
+    "rear": {
+      "position": [
+        -1.2153,
+        1.58,
+        -4.2744
+      ],
+      "yaw": -112.576,
+      "pitch": -22.62,
+      "jumpOffset": 0,
+      "grounded": true,
+      "canStand": true
+    },
+    "air": {
+      "position": [
+        -1.2153,
+        2.1792,
+        -4.2744
+      ],
+      "yaw": -112.576,
+      "pitch": -40.269,
+      "jumpOffset": 0.5992,
+      "grounded": false,
+      "canStand": true
+    }
+  },
+  "childs-bath": {
+    "rear_angle_deg": 143.2,
+    "rear_distance_m": 1.953,
+    "rear_endpoint_error_m": 0.002,
+    "quarter_strafe_error_m": 0.016,
+    "quarter_endpoint_error_m": 0.016,
+    "apex_rise_m": 0.5997,
+    "airborne": true,
+    "landing": {
+      "landed": true,
+      "grounded": true,
+      "canStand": true,
+      "drift_m": 0.0
+    },
+    "walked_m": 5.692,
+    "canvas": [
+      820,
+      540
+    ],
+    "rear": {
+      "position": [
+        -1.2667,
+        1.45,
+        -4.1761
+      ],
+      "yaw": -141.848,
+      "pitch": -20.491,
+      "jumpOffset": 0,
+      "grounded": true,
+      "canStand": true
+    },
+    "air": {
+      "position": [
+        -1.2667,
+        2.0492,
+        -4.1761
+      ],
+      "yaw": -141.848,
+      "pitch": -34.234,
+      "jumpOffset": 0.5992,
+      "grounded": false,
+      "canStand": true
+    }
+  },
+  "circus-sideshow": {
+    "rear_angle_deg": 133.9,
+    "rear_distance_m": 1.672,
+    "rear_endpoint_error_m": 0.017,
+    "quarter_strafe_error_m": 0.143,
+    "quarter_endpoint_error_m": 0.013,
+    "apex_rise_m": 0.5997,
+    "airborne": true,
+    "landing": {
+      "landed": true,
+      "grounded": true,
+      "canStand": true,
+      "drift_m": 0.0
+    },
+    "walked_m": 12.226,
+    "canvas": [
+      820,
+      540
+    ],
+    "rear": {
+      "position": [
+        6.4938,
+        1.62,
+        -6.5215
+      ],
+      "yaw": 173.687,
+      "pitch": -12.807,
+      "jumpOffset": 0,
+      "grounded": true,
+      "canStand": true
+    },
+    "air": {
+      "position": [
+        6.4938,
+        2.2192,
+        -6.5215
+      ],
+      "yaw": 173.687,
+      "pitch": -30.361,
+      "jumpOffset": 0.5992,
+      "grounded": false,
+      "canStand": true
+    }
+  },
+  "dance-class": {
+    "rear_angle_deg": 165.2,
+    "rear_distance_m": 2.225,
+    "rear_endpoint_error_m": 0.021,
+    "quarter_strafe_error_m": 0.073,
+    "quarter_endpoint_error_m": 0.013,
+    "apex_rise_m": 0.5997,
+    "airborne": true,
+    "landing": {
+      "landed": true,
+      "grounded": true,
+      "canStand": true,
+      "drift_m": 0.0
+    },
+    "walked_m": 6.48,
+    "canvas": [
+      820,
+      540
+    ],
+    "rear": {
+      "position": [
+        1.664,
+        1.62,
+        -6.1344
+      ],
+      "yaw": 174.48,
+      "pitch": -10.691,
+      "jumpOffset": 0,
+      "grounded": true,
+      "canStand": true
+    },
+    "air": {
+      "position": [
+        1.664,
+        2.2192,
+        -6.1344
+      ],
+      "yaw": 174.48,
+      "pitch": -24.614,
+      "jumpOffset": 0.5992,
+      "grounded": false,
+      "canStand": true
+    }
+  },
+  "delaware-crossing": {
+    "rear_angle_deg": 179.7,
+    "rear_distance_m": 4.488,
+    "rear_endpoint_error_m": 0.019,
+    "quarter_strafe_error_m": 0.034,
+    "quarter_endpoint_error_m": 0.034,
+    "apex_rise_m": 0.5997,
+    "airborne": true,
+    "landing": {
+      "landed": true,
+      "grounded": true,
+      "canStand": true,
+      "drift_m": 0.0
+    },
+    "walked_m": 23.2,
+    "canvas": [
+      820,
+      540
+    ],
+    "rear": {
+      "position": [
+        -0.9487,
+        1.62,
+        -15.1885
+      ],
+      "yaw": -176.184,
+      "pitch": 4.078,
+      "jumpOffset": 0,
+      "grounded": true,
+      "canStand": true
+    },
+    "air": {
+      "position": [
+        -0.9487,
+        2.2192,
+        -15.1885
+      ],
+      "yaw": -176.184,
+      "pitch": -3.559,
+      "jumpOffset": 0.5992,
+      "grounded": false,
+      "canStand": true
+    }
+  },
+  "dutch-arbor": {
+    "rear_angle_deg": 179.5,
+    "rear_distance_m": 3.077,
+    "rear_endpoint_error_m": 0.002,
+    "quarter_strafe_error_m": 0.021,
+    "quarter_endpoint_error_m": 0.021,
+    "apex_rise_m": 0.5997,
+    "airborne": true,
+    "landing": {
+      "landed": true,
+      "grounded": true,
+      "canStand": true,
+      "drift_m": 0.0
+    },
+    "walked_m": 9.677,
+    "canvas": [
+      820,
+      540
+    ],
+    "rear": {
+      "position": [
+        -0.2634,
+        1.3,
+        -6.8452
+      ],
+      "yaw": -178.074,
+      "pitch": -0.745,
+      "jumpOffset": 0,
+      "grounded": true,
+      "canStand": true
+    },
+    "air": {
+      "position": [
+        -0.2634,
+        1.8992,
+        -6.8452
+      ],
+      "yaw": -178.074,
+      "pitch": -11.736,
+      "jumpOffset": 0.5992,
+      "grounded": false,
+      "canStand": true
+    }
+  },
+  "govardhan": {
+    "rear_angle_deg": 179.7,
+    "rear_distance_m": 3.462,
+    "rear_endpoint_error_m": 0.009,
+    "quarter_strafe_error_m": 0.021,
+    "quarter_endpoint_error_m": 0.021,
+    "apex_rise_m": 0.5997,
+    "airborne": true,
+    "landing": {
+      "landed": true,
+      "grounded": true,
+      "canStand": true,
+      "drift_m": 0.0
+    },
+    "walked_m": 14.515,
+    "canvas": [
+      820,
+      540
+    ],
+    "rear": {
+      "position": [
+        0.292,
+        3.2054,
+        -12.9109
+      ],
+      "yaw": 178.477,
+      "pitch": -3.725,
+      "jumpOffset": 0,
+      "grounded": true,
+      "canStand": true
+    },
+    "air": {
+      "position": [
+        0.292,
+        3.8178,
+        -12.9109
+      ],
+      "yaw": 178.477,
+      "pitch": -13.604,
+      "jumpOffset": 0.5992,
+      "grounded": false,
+      "canStand": true
+    }
+  },
+  "grande-jatte": {
+    "rear_angle_deg": 179.6,
+    "rear_distance_m": 3.364,
+    "rear_endpoint_error_m": 0.021,
+    "quarter_strafe_error_m": 0.04,
+    "quarter_endpoint_error_m": 0.04,
+    "apex_rise_m": 0.5997,
+    "airborne": true,
+    "landing": {
+      "landed": true,
+      "grounded": true,
+      "canStand": true,
+      "drift_m": 0.0
+    },
+    "walked_m": 7.171,
+    "canvas": [
+      820,
+      540
+    ],
+    "rear": {
+      "position": [
+        2.6458,
+        1.7,
+        -6.2855
+      ],
+      "yaw": 156.971,
+      "pitch": -6.446,
+      "jumpOffset": 0,
+      "grounded": true,
+      "canStand": true
+    },
+    "air": {
+      "position": [
+        2.6458,
+        2.2992,
+        -6.2855
+      ],
+      "yaw": 156.971,
+      "pitch": -16.231,
+      "jumpOffset": 0.5992,
+      "grounded": false,
+      "canStand": true
+    }
+  },
+  "gulf-stream": {
+    "rear_angle_deg": 176.9,
+    "rear_distance_m": 2.008,
+    "rear_endpoint_error_m": 0.018,
+    "quarter_strafe_error_m": 0.024,
+    "quarter_endpoint_error_m": 0.024,
+    "apex_rise_m": 0.5997,
+    "airborne": true,
+    "landing": {
+      "landed": true,
+      "grounded": true,
+      "canStand": true,
+      "drift_m": 0.0
+    },
+    "walked_m": 12.053,
+    "canvas": [
+      820,
+      540
+    ],
+    "rear": {
+      "position": [
+        1.3426,
+        1.9937,
+        -10.0566
+      ],
+      "yaw": 169.886,
+      "pitch": -13.814,
+      "jumpOffset": 0,
+      "grounded": true,
+      "canStand": true
+    },
+    "air": {
+      "position": [
+        1.3426,
+        2.589,
+        -10.0566
+      ],
+      "yaw": 169.886,
+      "pitch": -28.475,
+      "jumpOffset": 0.5992,
+      "grounded": false,
+      "canStand": true
+    }
+  },
+  "harvesters": {
+    "rear_angle_deg": 179.7,
+    "rear_distance_m": 3.81,
+    "rear_endpoint_error_m": 0.02,
+    "quarter_strafe_error_m": 0.012,
+    "quarter_endpoint_error_m": 0.012,
+    "apex_rise_m": 0.5997,
+    "airborne": true,
+    "landing": {
+      "landed": true,
+      "grounded": true,
+      "canStand": true,
+      "drift_m": 0.0
+    },
+    "walked_m": 13.133,
+    "canvas": [
+      820,
+      540
+    ],
+    "rear": {
+      "position": [
+        2.6403,
+        -1.4708,
+        -11.5613
+      ],
+      "yaw": 166.949,
+      "pitch": -3.892,
+      "jumpOffset": 0,
+      "grounded": true,
+      "canStand": true
+    },
+    "air": {
+      "position": [
+        2.6403,
+        -0.8841,
+        -11.5613
+      ],
+      "yaw": 166.949,
+      "pitch": -12.519,
+      "jumpOffset": 0.5992,
+      "grounded": false,
+      "canStand": true
+    }
+  },
+  "hiroshige": {
+    "rear_angle_deg": 132.5,
+    "rear_distance_m": 2.47,
+    "rear_endpoint_error_m": 0.018,
+    "quarter_strafe_error_m": null,
+    "quarter_endpoint_error_m": null,
+    "apex_rise_m": 0.5997,
+    "airborne": true,
+    "landing": {
+      "landed": true,
+      "grounded": true,
+      "canStand": true,
+      "drift_m": 0.0
+    },
+    "walked_m": 32.659,
+    "canvas": [
+      820,
+      540
+    ],
+    "rear": {
+      "position": [
+        -1.3988,
+        6.9938,
+        -14.1936
+      ],
+      "yaw": 145.432,
+      "pitch": -15.477,
+      "jumpOffset": 0,
+      "grounded": true,
+      "canStand": true
+    },
+    "air": {
+      "position": [
+        -1.3988,
+        7.586,
+        -14.1936
+      ],
+      "yaw": 145.432,
+      "pitch": -27.325,
+      "jumpOffset": 0.5992,
+      "grounded": false,
+      "canStand": true
+    }
+  },
+  "horse-fair": {
+    "rear_angle_deg": 172.3,
+    "rear_distance_m": 5.114,
+    "rear_endpoint_error_m": 0.019,
+    "quarter_strafe_error_m": 0.018,
+    "quarter_endpoint_error_m": 0.018,
+    "apex_rise_m": 0.5997,
+    "airborne": true,
+    "landing": {
+      "landed": true,
+      "grounded": true,
+      "canStand": true,
+      "drift_m": 0.0
+    },
+    "walked_m": 19.051,
+    "canvas": [
+      820,
+      540
+    ],
+    "rear": {
+      "position": [
+        -1.1579,
+        1.6,
+        -15.4733
+      ],
+      "yaw": 179.08,
+      "pitch": 7.574,
+      "jumpOffset": 0,
+      "grounded": true,
+      "canStand": true
+    },
+    "air": {
+      "position": [
+        -1.1579,
+        2.1992,
+        -15.4733
+      ],
+      "yaw": 179.08,
+      "pitch": 0.905,
+      "jumpOffset": 0.5992,
+      "grounded": false,
+      "canStand": true
+    }
+  },
+  "knitting": {
+    "rear_angle_deg": 177.0,
+    "rear_distance_m": 1.638,
+    "rear_endpoint_error_m": 0.008,
+    "quarter_strafe_error_m": 0.017,
+    "quarter_endpoint_error_m": 0.017,
+    "apex_rise_m": 0.5997,
+    "airborne": true,
+    "landing": {
+      "landed": true,
+      "grounded": true,
+      "canStand": true,
+      "drift_m": 0.0
+    },
+    "walked_m": 4.406,
+    "canvas": [
+      820,
+      540
+    ],
+    "rear": {
+      "position": [
+        -0.1195,
+        1.57,
+        -3.9784
+      ],
+      "yaw": 179.983,
+      "pitch": -19.183,
+      "jumpOffset": 0,
+      "grounded": true,
+      "canStand": true
+    },
+    "air": {
+      "position": [
+        -0.1195,
+        2.1692,
+        -3.9784
+      ],
+      "yaw": 179.983,
+      "pitch": -35.513,
+      "jumpOffset": 0.5992,
+      "grounded": false,
+      "canStand": true
+    }
+  },
+  "madame-x": {
+    "rear_angle_deg": 179.7,
+    "rear_distance_m": 1.642,
+    "rear_endpoint_error_m": 0.017,
+    "quarter_strafe_error_m": 0.012,
+    "quarter_endpoint_error_m": 0.012,
+    "apex_rise_m": 0.5997,
+    "airborne": true,
+    "landing": {
+      "landed": true,
+      "grounded": true,
+      "canStand": true,
+      "drift_m": 0.0
+    },
+    "walked_m": 6.87,
+    "canvas": [
+      820,
+      540
+    ],
+    "rear": {
+      "position": [
+        0.1317,
+        1.6,
+        -5.9416
+      ],
+      "yaw": 178.545,
+      "pitch": -8.997,
+      "jumpOffset": 0,
+      "grounded": true,
+      "canStand": true
+    },
+    "air": {
+      "position": [
+        0.1317,
+        2.1992,
+        -5.9416
+      ],
+      "yaw": 178.545,
+      "pitch": -27.62,
+      "jumpOffset": 0.5992,
+      "grounded": false,
+      "canStand": true
+    }
+  },
+  "moonwatchers": {
+    "rear_angle_deg": 170.9,
+    "rear_distance_m": 1.745,
+    "rear_endpoint_error_m": 0.021,
+    "quarter_strafe_error_m": 0.059,
+    "quarter_endpoint_error_m": 0.015,
+    "apex_rise_m": 0.5997,
+    "airborne": true,
+    "landing": {
+      "landed": true,
+      "grounded": true,
+      "canStand": true,
+      "drift_m": 0.0
+    },
+    "walked_m": 9.504,
+    "canvas": [
+      820,
+      540
+    ],
+    "rear": {
+      "position": [
+        -1.5604,
+        2.4946,
+        -7.951
+      ],
+      "yaw": -176.044,
+      "pitch": -12.741,
+      "jumpOffset": 0,
+      "grounded": true,
+      "canStand": true
+    },
+    "air": {
+      "position": [
+        -1.5604,
+        3.0786,
+        -7.951
+      ],
+      "yaw": -176.044,
+      "pitch": -29.282,
+      "jumpOffset": 0.5992,
+      "grounded": false,
+      "canStand": true
+    }
+  },
+  "moulin-rouge": {
+    "rear_angle_deg": 134.0,
+    "rear_distance_m": 3.254,
+    "rear_endpoint_error_m": 0.019,
+    "quarter_strafe_error_m": 0.075,
+    "quarter_endpoint_error_m": 0.012,
+    "apex_rise_m": 0.5997,
+    "airborne": true,
+    "landing": {
+      "landed": true,
+      "grounded": true,
+      "canStand": true,
+      "drift_m": 0.0
+    },
+    "walked_m": 6.264,
+    "canvas": [
+      820,
+      540
+    ],
+    "rear": {
+      "position": [
+        2.0915,
+        1.6,
+        -4.2567
+      ],
+      "yaw": 137.431,
+      "pitch": -10.446,
+      "jumpOffset": 0,
+      "grounded": true,
+      "canStand": true
+    },
+    "air": {
+      "position": [
+        2.0915,
+        2.1992,
+        -4.2567
+      ],
+      "yaw": 137.431,
+      "pitch": -20.228,
+      "jumpOffset": 0.5992,
+      "grounded": false,
+      "canStand": true
+    }
+  },
+  "nga-110067": {
+    "rear_angle_deg": 179.8,
+    "rear_distance_m": 2.148,
+    "rear_endpoint_error_m": 0.007,
+    "quarter_strafe_error_m": 0.039,
+    "quarter_endpoint_error_m": 0.039,
+    "apex_rise_m": 0.5997,
+    "airborne": true,
+    "landing": {
+      "landed": true,
+      "grounded": true,
+      "canStand": true,
+      "drift_m": 0.0
+    },
+    "walked_m": 9.028,
+    "canvas": [
+      820,
+      540
+    ],
+    "rear": {
+      "position": [
+        -2.1842,
+        1.6,
+        -8.4901
+      ],
+      "yaw": -165.439,
+      "pitch": -18.415,
+      "jumpOffset": 0,
+      "grounded": true,
+      "canStand": true
+    },
+    "air": {
+      "position": [
+        -2.1842,
+        2.1992,
+        -8.4901
+      ],
+      "yaw": -165.439,
+      "pitch": -31.461,
+      "jumpOffset": 0.5992,
+      "grounded": false,
+      "canStand": true
+    }
+  },
+  "nga-116570": {
+    "rear_angle_deg": 178.8,
+    "rear_distance_m": 2.162,
+    "rear_endpoint_error_m": 0.008,
+    "quarter_strafe_error_m": 0.028,
+    "quarter_endpoint_error_m": 0.028,
+    "apex_rise_m": 0.5997,
+    "airborne": true,
+    "landing": {
+      "landed": true,
+      "grounded": true,
+      "canStand": true,
+      "drift_m": 0.0
+    },
+    "walked_m": 7.516,
+    "canvas": [
+      820,
+      540
+    ],
+    "rear": {
+      "position": [
+        -1.7134,
+        1.6,
+        -6.9153
+      ],
+      "yaw": -165.249,
+      "pitch": -13.86,
+      "jumpOffset": 0,
+      "grounded": true,
+      "canStand": true
+    },
+    "air": {
+      "position": [
+        -1.7134,
+        2.1992,
+        -6.9153
+      ],
+      "yaw": -165.249,
+      "pitch": -27.651,
+      "jumpOffset": 0.5992,
+      "grounded": false,
+      "canStand": true
+    }
+  },
+  "nga-39759": {
+    "rear_angle_deg": 178.8,
+    "rear_distance_m": 2.205,
+    "rear_endpoint_error_m": 0.0,
+    "quarter_strafe_error_m": 0.055,
+    "quarter_endpoint_error_m": 0.012,
+    "apex_rise_m": 0.5997,
+    "airborne": true,
+    "landing": {
+      "landed": true,
+      "grounded": true,
+      "canStand": true,
+      "drift_m": 0.0
+    },
+    "walked_m": 5.702,
+    "canvas": [
+      820,
+      540
+    ],
+    "rear": {
+      "position": [
+        -0.5876,
+        1.6,
+        -5.3386
+      ],
+      "yaw": -174.407,
+      "pitch": -13.595,
+      "jumpOffset": 0,
+      "grounded": true,
+      "canStand": true
+    },
+    "air": {
+      "position": [
+        -0.5876,
+        2.1992,
+        -5.3386
+      ],
+      "yaw": -174.407,
+      "pitch": -27.181,
+      "jumpOffset": 0.5992,
+      "grounded": false,
+      "canStand": true
+    }
+  },
+  "nga-43430": {
+    "rear_angle_deg": 178.9,
+    "rear_distance_m": 2.192,
+    "rear_endpoint_error_m": 0.015,
+    "quarter_strafe_error_m": 0.066,
+    "quarter_endpoint_error_m": 0.02,
+    "apex_rise_m": 0.5997,
+    "airborne": true,
+    "landing": {
+      "landed": true,
+      "grounded": true,
+      "canStand": true,
+      "drift_m": 0.0
+    },
+    "walked_m": 8.942,
+    "canvas": [
+      820,
+      540
+    ],
+    "rear": {
+      "position": [
+        -0.9437,
+        1.6,
+        -8.6257
+      ],
+      "yaw": -174.565,
+      "pitch": -27.07,
+      "jumpOffset": 0,
+      "grounded": true,
+      "canStand": true
+    },
+    "air": {
+      "position": [
+        -0.9437,
+        2.1992,
+        -8.6257
+      ],
+      "yaw": -174.565,
+      "pitch": -38.112,
+      "jumpOffset": 0.5992,
+      "grounded": false,
+      "canStand": true
+    }
+  },
+  "nga-46627": {
+    "rear_angle_deg": 179.7,
+    "rear_distance_m": 2.205,
+    "rear_endpoint_error_m": 0.0,
+    "quarter_strafe_error_m": 0.052,
+    "quarter_endpoint_error_m": 0.009,
+    "apex_rise_m": 0.5997,
+    "airborne": true,
+    "landing": {
+      "landed": true,
+      "grounded": true,
+      "canStand": true,
+      "drift_m": 0.0
+    },
+    "walked_m": 6.567,
+    "canvas": [
+      820,
+      540
+    ],
+    "rear": {
+      "position": [
+        0.555,
+        1.6,
+        -6.2625
+      ],
+      "yaw": 174.732,
+      "pitch": -25.975,
+      "jumpOffset": 0,
+      "grounded": true,
+      "canStand": true
+    },
+    "air": {
+      "position": [
+        0.555,
+        2.1992,
+        -6.2625
+      ],
+      "yaw": 174.732,
+      "pitch": -37.198,
+      "jumpOffset": 0.5992,
+      "grounded": false,
+      "canStand": true
+    }
+  },
+  "nga-46653": {
+    "rear_angle_deg": 179.9,
+    "rear_distance_m": 2.206,
+    "rear_endpoint_error_m": 0.002,
+    "quarter_strafe_error_m": 0.052,
+    "quarter_endpoint_error_m": 0.009,
+    "apex_rise_m": 0.5997,
+    "airborne": true,
+    "landing": {
+      "landed": true,
+      "grounded": true,
+      "canStand": true,
+      "drift_m": 0.0
+    },
+    "walked_m": 9.806,
+    "canvas": [
+      820,
+      540
+    ],
+    "rear": {
+      "position": [
+        0.9934,
+        1.6,
+        -9.2605
+      ],
+      "yaw": 173.801,
+      "pitch": -15.316,
+      "jumpOffset": 0,
+      "grounded": true,
+      "canStand": true
+    },
+    "air": {
+      "position": [
+        0.9934,
+        2.1992,
+        -9.2605
+      ],
+      "yaw": 173.801,
+      "pitch": -28.61,
+      "jumpOffset": 0.5992,
+      "grounded": false,
+      "canStand": true
+    }
+  },
+  "nga-47184": {
+    "rear_angle_deg": 158.5,
+    "rear_distance_m": 2.729,
+    "rear_endpoint_error_m": 0.015,
+    "quarter_strafe_error_m": 0.078,
+    "quarter_endpoint_error_m": 0.009,
+    "apex_rise_m": 0.5997,
+    "airborne": true,
+    "landing": {
+      "landed": true,
+      "grounded": true,
+      "canStand": true,
+      "drift_m": 0.0
+    },
+    "walked_m": 9.244,
+    "canvas": [
+      820,
+      540
+    ],
+    "rear": {
+      "position": [
+        1.8758,
+        1.6,
+        -8.9342
+      ],
+      "yaw": 152.919,
+      "pitch": -18.794,
+      "jumpOffset": 0,
+      "grounded": true,
+      "canStand": true
+    },
+    "air": {
+      "position": [
+        1.8758,
+        2.1992,
+        -8.9342
+      ],
+      "yaw": 152.919,
+      "pitch": -29.245,
+      "jumpOffset": 0.5992,
+      "grounded": false,
+      "canStand": true
+    }
+  },
+  "nga-52178": {
+    "rear_angle_deg": 179.3,
+    "rear_distance_m": 2.185,
+    "rear_endpoint_error_m": 0.0,
+    "quarter_strafe_error_m": 0.06,
+    "quarter_endpoint_error_m": 0.017,
+    "apex_rise_m": 0.5997,
+    "airborne": true,
+    "landing": {
+      "landed": true,
+      "grounded": true,
+      "canStand": true,
+      "drift_m": 0.0
+    },
+    "walked_m": 9.115,
+    "canvas": [
+      820,
+      540
+    ],
+    "rear": {
+      "position": [
+        -2.7241,
+        1.6,
+        -8.3921
+      ],
+      "yaw": -162.561,
+      "pitch": -24.143,
+      "jumpOffset": 0,
+      "grounded": true,
+      "canStand": true
+    },
+    "air": {
+      "position": [
+        -2.7241,
+        2.1992,
+        -8.3921
+      ],
+      "yaw": -162.561,
+      "pitch": -35.845,
+      "jumpOffset": 0.5992,
+      "grounded": false,
+      "canStand": true
+    }
+  },
+  "nga-52189": {
+    "rear_angle_deg": 179.1,
+    "rear_distance_m": 2.208,
+    "rear_endpoint_error_m": 0.002,
+    "quarter_strafe_error_m": 0.051,
+    "quarter_endpoint_error_m": 0.008,
+    "apex_rise_m": 0.5997,
+    "airborne": true,
+    "landing": {
+      "landed": true,
+      "grounded": true,
+      "canStand": true,
+      "drift_m": 0.0
+    },
+    "walked_m": 8.812,
+    "canvas": [
+      820,
+      540
+    ],
+    "rear": {
+      "position": [
+        0.7758,
+        1.6,
+        -8.5082
+      ],
+      "yaw": 174.087,
+      "pitch": -24.907,
+      "jumpOffset": 0,
+      "grounded": true,
+      "canStand": true
+    },
+    "air": {
+      "position": [
+        0.7758,
+        2.1992,
+        -8.5082
+      ],
+      "yaw": 174.087,
+      "pitch": -36.342,
+      "jumpOffset": 0.5992,
+      "grounded": false,
+      "canStand": true
+    }
+  },
+  "nga-52198": {
+    "rear_angle_deg": 178.8,
+    "rear_distance_m": 2.201,
+    "rear_endpoint_error_m": 0.005,
+    "quarter_strafe_error_m": 0.052,
+    "quarter_endpoint_error_m": 0.009,
+    "apex_rise_m": 0.5997,
+    "airborne": true,
+    "landing": {
+      "landed": true,
+      "grounded": true,
+      "canStand": true,
+      "drift_m": 0.0
+    },
+    "walked_m": 9.158,
+    "canvas": [
+      820,
+      540
+    ],
+    "rear": {
+      "position": [
+        0.9919,
+        1.6,
+        -8.7337
+      ],
+      "yaw": 174.389,
+      "pitch": -24.118,
+      "jumpOffset": 0,
+      "grounded": true,
+      "canStand": true
+    },
+    "air": {
+      "position": [
+        0.9919,
+        2.1992,
+        -8.7337
+      ],
+      "yaw": 174.389,
+      "pitch": -35.751,
+      "jumpOffset": 0.5992,
+      "grounded": false,
+      "canStand": true
+    }
+  },
+  "nga-52202": {
+    "rear_angle_deg": 179.4,
+    "rear_distance_m": 2.185,
+    "rear_endpoint_error_m": 0.018,
+    "quarter_strafe_error_m": 0.017,
+    "quarter_endpoint_error_m": 0.017,
+    "apex_rise_m": 0.5997,
+    "airborne": true,
+    "landing": {
+      "landed": true,
+      "grounded": true,
+      "canStand": true,
+      "drift_m": 0.0
+    },
+    "walked_m": 8.035,
+    "canvas": [
+      820,
+      540
+    ],
+    "rear": {
+      "position": [
+        0.3462,
+        1.6,
+        -7.1936
+      ],
+      "yaw": 176.811,
+      "pitch": -28.62,
+      "jumpOffset": 0,
+      "grounded": true,
+      "canStand": true
+    },
+    "air": {
+      "position": [
+        0.3462,
+        2.1992,
+        -7.1936
+      ],
+      "yaw": 176.811,
+      "pitch": -39.349,
+      "jumpOffset": 0.5992,
+      "grounded": false,
+      "canStand": true
+    }
+  },
+  "nga-52205": {
+    "rear_angle_deg": 178.8,
+    "rear_distance_m": 2.184,
+    "rear_endpoint_error_m": 0.016,
+    "quarter_strafe_error_m": 0.038,
+    "quarter_endpoint_error_m": 0.038,
+    "apex_rise_m": 0.5997,
+    "airborne": true,
+    "landing": {
+      "landed": true,
+      "grounded": true,
+      "canStand": true,
+      "drift_m": 0.0
+    },
+    "walked_m": 8.122,
+    "canvas": [
+      820,
+      540
+    ],
+    "rear": {
+      "position": [
+        -0.4619,
+        1.6,
+        -7.8097
+      ],
+      "yaw": -177.465,
+      "pitch": -13.449,
+      "jumpOffset": 0,
+      "grounded": true,
+      "canStand": true
+    },
+    "air": {
+      "position": [
+        -0.4619,
+        2.1992,
+        -7.8097
+      ],
+      "yaw": -177.465,
+      "pitch": -27.18,
+      "jumpOffset": 0.5992,
+      "grounded": false,
+      "canStand": true
+    }
+  },
+  "nga-52244": {
+    "rear_angle_deg": 161.3,
+    "rear_distance_m": 2.755,
+    "rear_endpoint_error_m": 0.018,
+    "quarter_strafe_error_m": 0.029,
+    "quarter_endpoint_error_m": 0.029,
+    "apex_rise_m": 0.5997,
+    "airborne": true,
+    "landing": {
+      "landed": true,
+      "grounded": true,
+      "canStand": true,
+      "drift_m": 0.0
+    },
+    "walked_m": 8.986,
+    "canvas": [
+      820,
+      540
+    ],
+    "rear": {
+      "position": [
+        -0.4288,
+        1.6,
+        -8.7245
+      ],
+      "yaw": -164.301,
+      "pitch": -19.099,
+      "jumpOffset": 0,
+      "grounded": true,
+      "canStand": true
+    },
+    "air": {
+      "position": [
+        -0.4288,
+        2.1992,
+        -8.7245
+      ],
+      "yaw": -164.301,
+      "pitch": -29.413,
+      "jumpOffset": 0.5992,
+      "grounded": false,
+      "canStand": true
+    }
+  },
+  "nga-52375": {
+    "rear_angle_deg": 178.7,
+    "rear_distance_m": 2.225,
+    "rear_endpoint_error_m": 0.007,
+    "quarter_strafe_error_m": 0.017,
+    "quarter_endpoint_error_m": 0.017,
+    "apex_rise_m": 0.5997,
+    "airborne": true,
+    "landing": {
+      "landed": true,
+      "grounded": true,
+      "canStand": true,
+      "drift_m": 0.0
+    },
+    "walked_m": 9.201,
+    "canvas": [
+      820,
+      540
+    ],
+    "rear": {
+      "position": [
+        1.7609,
+        1.6,
+        -8.8407
+      ],
+      "yaw": 169.733,
+      "pitch": -26.362,
+      "jumpOffset": 0,
+      "grounded": true,
+      "canStand": true
+    },
+    "air": {
+      "position": [
+        1.7609,
+        2.1992,
+        -8.8407
+      ],
+      "yaw": 169.733,
+      "pitch": -37.414,
+      "jumpOffset": 0.5992,
+      "grounded": false,
+      "canStand": true
+    }
+  },
+  "nga-54132": {
+    "rear_angle_deg": 178.5,
+    "rear_distance_m": 2.213,
+    "rear_endpoint_error_m": 0.017,
+    "quarter_strafe_error_m": 0.01,
+    "quarter_endpoint_error_m": 0.01,
+    "apex_rise_m": 0.5997,
+    "airborne": true,
+    "landing": {
+      "landed": true,
+      "grounded": true,
+      "canStand": true,
+      "drift_m": 0.0
+    },
+    "walked_m": 8.078,
+    "canvas": [
+      820,
+      540
+    ],
+    "rear": {
+      "position": [
+        -0.5001,
+        1.6,
+        -7.8264
+      ],
+      "yaw": -177.447,
+      "pitch": -17.771,
+      "jumpOffset": 0,
+      "grounded": true,
+      "canStand": true
+    },
+    "air": {
+      "position": [
+        -0.5001,
+        2.1992,
+        -7.8264
+      ],
+      "yaw": -177.447,
+      "pitch": -30.592,
+      "jumpOffset": 0.5992,
+      "grounded": false,
+      "canStand": true
+    }
+  },
+  "nga-61379": {
+    "rear_angle_deg": 179.7,
+    "rear_distance_m": 2.189,
+    "rear_endpoint_error_m": 0.01,
+    "quarter_strafe_error_m": 0.019,
+    "quarter_endpoint_error_m": 0.019,
+    "apex_rise_m": 0.5997,
+    "airborne": true,
+    "landing": {
+      "landed": true,
+      "grounded": true,
+      "canStand": true,
+      "drift_m": 0.0
+    },
+    "walked_m": 5.832,
+    "canvas": [
+      820,
+      540
+    ],
+    "rear": {
+      "position": [
+        0.2302,
+        1.6,
+        -5.2631
+      ],
+      "yaw": 177.336,
+      "pitch": -11.08,
+      "jumpOffset": 0,
+      "grounded": true,
+      "canStand": true
+    },
+    "air": {
+      "position": [
+        0.2302,
+        2.1992,
+        -5.2631
+      ],
+      "yaw": 177.336,
+      "pitch": -25.152,
+      "jumpOffset": 0.5992,
+      "grounded": false,
+      "canStand": true
+    }
+  },
+  "nga-66404": {
+    "rear_angle_deg": 154.6,
+    "rear_distance_m": 2.825,
+    "rear_endpoint_error_m": 0.013,
+    "quarter_strafe_error_m": 0.029,
+    "quarter_endpoint_error_m": 0.029,
+    "apex_rise_m": 0.5997,
+    "airborne": true,
+    "landing": {
+      "landed": true,
+      "grounded": true,
+      "canStand": true,
+      "drift_m": 0.0
+    },
+    "walked_m": 7.257,
+    "canvas": [
+      820,
+      540
+    ],
+    "rear": {
+      "position": [
+        -0.765,
+        1.6,
+        -7.1872
+      ],
+      "yaw": -158.156,
+      "pitch": -10.168,
+      "jumpOffset": 0,
+      "grounded": true,
+      "canStand": true
+    },
+    "air": {
+      "position": [
+        -0.765,
+        2.1992,
+        -7.1872
+      ],
+      "yaw": -158.156,
+      "pitch": -21.378,
+      "jumpOffset": 0.5992,
+      "grounded": false,
+      "canStand": true
+    }
+  },
+  "nga-66429": {
+    "rear_angle_deg": 179.4,
+    "rear_distance_m": 2.25,
+    "rear_endpoint_error_m": 0.021,
+    "quarter_strafe_error_m": 0.014,
+    "quarter_endpoint_error_m": 0.014,
+    "apex_rise_m": 0.5997,
+    "airborne": true,
+    "landing": {
+      "landed": true,
+      "grounded": true,
+      "canStand": true,
+      "drift_m": 0.0
+    },
+    "walked_m": 8.985,
+    "canvas": [
+      820,
+      540
+    ],
+    "rear": {
+      "position": [
+        1.6667,
+        1.6,
+        -8.6244
+      ],
+      "yaw": 169.501,
+      "pitch": -23.685,
+      "jumpOffset": 0,
+      "grounded": true,
+      "canStand": true
+    },
+    "air": {
+      "position": [
+        1.6667,
+        2.1992,
+        -8.6244
+      ],
+      "yaw": 169.501,
+      "pitch": -35.182,
+      "jumpOffset": 0.5992,
+      "grounded": false,
+      "canStand": true
+    }
+  },
+  "nga-74990": {
+    "rear_angle_deg": 179.6,
+    "rear_distance_m": 2.165,
+    "rear_endpoint_error_m": 0.011,
+    "quarter_strafe_error_m": 0.025,
+    "quarter_endpoint_error_m": 0.025,
+    "apex_rise_m": 0.5997,
+    "airborne": true,
+    "landing": {
+      "landed": true,
+      "grounded": true,
+      "canStand": true,
+      "drift_m": 0.0
+    },
+    "walked_m": 9.115,
+    "canvas": [
+      820,
+      540
+    ],
+    "rear": {
+      "position": [
+        -2.2115,
+        1.6,
+        -8.5382
+      ],
+      "yaw": -165.21,
+      "pitch": -23.952,
+      "jumpOffset": 0,
+      "grounded": true,
+      "canStand": true
+    },
+    "air": {
+      "position": [
+        -2.2115,
+        2.1992,
+        -8.5382
+      ],
+      "yaw": -165.21,
+      "pitch": -35.792,
+      "jumpOffset": 0.5992,
+      "grounded": false,
+      "canStand": true
+    }
+  },
+  "nga-89681": {
+    "rear_angle_deg": 178.5,
+    "rear_distance_m": 2.205,
+    "rear_endpoint_error_m": 0.019,
+    "quarter_strafe_error_m": 0.044,
+    "quarter_endpoint_error_m": 0.044,
+    "apex_rise_m": 0.5997,
+    "airborne": true,
+    "landing": {
+      "landed": true,
+      "grounded": true,
+      "canStand": true,
+      "drift_m": 0.0
+    },
+    "walked_m": 9.159,
+    "canvas": [
+      820,
+      540
+    ],
+    "rear": {
+      "position": [
+        2.5479,
+        1.6,
+        -8.477
+      ],
+      "yaw": 162.179,
+      "pitch": -26.1,
+      "jumpOffset": 0,
+      "grounded": true,
+      "canStand": true
+    },
+    "air": {
+      "position": [
+        2.5479,
+        2.1992,
+        -8.477
+      ],
+      "yaw": 162.179,
+      "pitch": -37.296,
+      "jumpOffset": 0.5992,
+      "grounded": false,
+      "canStand": true
+    }
+  },
+  "oude-kerk": {
+    "rear_angle_deg": 147.2,
+    "rear_distance_m": 2.126,
+    "rear_endpoint_error_m": 0.012,
+    "quarter_strafe_error_m": 0.03,
+    "quarter_endpoint_error_m": 0.03,
+    "apex_rise_m": 0.5997,
+    "airborne": true,
+    "landing": {
+      "landed": true,
+      "grounded": true,
+      "canStand": true,
+      "drift_m": 0.0
+    },
+    "walked_m": 10.066,
+    "canvas": [
+      820,
+      540
+    ],
+    "rear": {
+      "position": [
+        -1.4634,
+        1.6,
+        -8.7461
+      ],
+      "yaw": -145.204,
+      "pitch": -15.006,
+      "jumpOffset": 0,
+      "grounded": true,
+      "canStand": true
+    },
+    "air": {
+      "position": [
+        -1.4634,
+        2.1992,
+        -8.7461
+      ],
+      "yaw": -145.204,
+      "pitch": -28.805,
+      "jumpOffset": 0.5992,
+      "grounded": false,
+      "canStand": true
+    }
+  },
+  "paris": {
+    "rear_angle_deg": 168.0,
+    "rear_distance_m": 1.646,
+    "rear_endpoint_error_m": 0.001,
+    "quarter_strafe_error_m": 0.012,
+    "quarter_endpoint_error_m": 0.012,
+    "apex_rise_m": 0.5997,
+    "airborne": true,
+    "landing": {
+      "landed": true,
+      "grounded": true,
+      "canStand": true,
+      "drift_m": 0.0
+    },
+    "walked_m": 4.666,
+    "canvas": [
+      820,
+      540
+    ],
+    "rear": {
+      "position": [
+        0.5557,
+        1.7,
+        -4.4461
+      ],
+      "yaw": -179.502,
+      "pitch": -7.612,
+      "jumpOffset": 0,
+      "grounded": true,
+      "canStand": true
+    },
+    "air": {
+      "position": [
+        0.5557,
+        2.2992,
+        -4.4461
+      ],
+      "yaw": -179.502,
+      "pitch": -26.457,
+      "jumpOffset": 0.5992,
+      "grounded": false,
+      "canStand": true
+    }
+  },
+  "prayer-mosque": {
+    "rear_angle_deg": 169.2,
+    "rear_distance_m": 1.649,
+    "rear_endpoint_error_m": 0.02,
+    "quarter_strafe_error_m": 0.031,
+    "quarter_endpoint_error_m": 0.031,
+    "apex_rise_m": 0.5997,
+    "airborne": true,
+    "landing": {
+      "landed": true,
+      "grounded": true,
+      "canStand": true,
+      "drift_m": 0.0
+    },
+    "walked_m": 9.893,
+    "canvas": [
+      820,
+      540
+    ],
+    "rear": {
+      "position": [
+        1.0852,
+        1.55,
+        -7.7394
+      ],
+      "yaw": -179.486,
+      "pitch": -10.644,
+      "jumpOffset": 0,
+      "grounded": true,
+      "canStand": true
+    },
+    "air": {
+      "position": [
+        1.0852,
+        2.1492,
+        -7.7394
+      ],
+      "yaw": -179.486,
+      "pitch": -28.864,
+      "jumpOffset": 0.5992,
+      "grounded": false,
+      "canStand": true
+    }
+  },
+  "seashore": {
+    "rear_angle_deg": 159.2,
+    "rear_distance_m": 2.294,
+    "rear_endpoint_error_m": 0.007,
+    "quarter_strafe_error_m": 0.056,
+    "quarter_endpoint_error_m": 0.013,
+    "apex_rise_m": 0.5997,
+    "airborne": true,
+    "landing": {
+      "landed": true,
+      "grounded": true,
+      "canStand": true,
+      "drift_m": 0.0
+    },
+    "walked_m": 4.277,
+    "canvas": [
+      820,
+      540
+    ],
+    "rear": {
+      "position": [
+        -0.5519,
+        1.3,
+        -3.766
+      ],
+      "yaw": -163.227,
+      "pitch": -6.467,
+      "jumpOffset": 0,
+      "grounded": true,
+      "canStand": true
+    },
+    "air": {
+      "position": [
+        -0.5519,
+        1.8992,
+        -3.766
+      ],
+      "yaw": -163.227,
+      "pitch": -20.536,
+      "jumpOffset": 0.5992,
+      "grounded": false,
+      "canStand": true
+    }
+  },
+  "snap-the-whip": {
+    "rear_angle_deg": 178.6,
+    "rear_distance_m": 1.65,
+    "rear_endpoint_error_m": 0.007,
+    "quarter_strafe_error_m": 0.231,
+    "quarter_endpoint_error_m": 0.015,
+    "apex_rise_m": 0.5997,
+    "airborne": true,
+    "landing": {
+      "landed": true,
+      "grounded": true,
+      "canStand": true,
+      "drift_m": 0.0
+    },
+    "walked_m": 8.986,
+    "canvas": [
+      820,
+      540
+    ],
+    "rear": {
+      "position": [
+        -0.1106,
+        1.05,
+        -6.1796
+      ],
+      "yaw": -179.979,
+      "pitch": -1.736,
+      "jumpOffset": 0,
+      "grounded": true,
+      "canStand": true
+    },
+    "air": {
+      "position": [
+        -0.1106,
+        1.6492,
+        -6.1796
+      ],
+      "yaw": -179.979,
+      "pitch": -21.482,
+      "jumpOffset": 0.5992,
+      "grounded": false,
+      "canStand": true
+    }
+  },
+  "socrates": {
+    "rear_angle_deg": 180.0,
+    "rear_distance_m": 2.649,
+    "rear_endpoint_error_m": 0.003,
+    "quarter_strafe_error_m": 0.053,
+    "quarter_endpoint_error_m": 0.01,
+    "apex_rise_m": 0.5997,
+    "airborne": true,
+    "landing": {
+      "landed": true,
+      "grounded": true,
+      "canStand": true,
+      "drift_m": 0.0
+    },
+    "walked_m": 12.096,
+    "canvas": [
+      820,
+      540
+    ],
+    "rear": {
+      "position": [
+        0.8883,
+        1.55,
+        -8.6851
+      ],
+      "yaw": 174.186,
+      "pitch": -6.462,
+      "jumpOffset": 0,
+      "grounded": true,
+      "canStand": true
+    },
+    "air": {
+      "position": [
+        0.8883,
+        2.1492,
+        -8.6851
+      ],
+      "yaw": 174.186,
+      "pitch": -18.752,
+      "jumpOffset": 0.5992,
+      "grounded": false,
+      "canStand": true
+    }
+  },
+  "song-lark": {
+    "rear_angle_deg": 178.2,
+    "rear_distance_m": 1.655,
+    "rear_endpoint_error_m": 0.012,
+    "quarter_strafe_error_m": 0.02,
+    "quarter_endpoint_error_m": 0.02,
+    "apex_rise_m": 0.5997,
+    "airborne": true,
+    "landing": {
+      "landed": true,
+      "grounded": true,
+      "canStand": true,
+      "drift_m": 0.0
+    },
+    "walked_m": 5.444,
+    "canvas": [
+      820,
+      540
+    ],
+    "rear": {
+      "position": [
+        0.1091,
+        1.219,
+        -5.1749
+      ],
+      "yaw": -179.969,
+      "pitch": -0.658,
+      "jumpOffset": 0,
+      "grounded": true,
+      "canStand": true
+    },
+    "air": {
+      "position": [
+        0.1091,
+        1.8149,
+        -5.1749
+      ],
+      "yaw": -179.969,
+      "pitch": -20.383,
+      "jumpOffset": 0.5992,
+      "grounded": false,
+      "canStand": true
+    }
+  },
+  "trouville": {
+    "rear_angle_deg": 176.2,
+    "rear_distance_m": 2.223,
+    "rear_endpoint_error_m": 0.018,
+    "quarter_strafe_error_m": 0.073,
+    "quarter_endpoint_error_m": 0.014,
+    "apex_rise_m": 0.5997,
+    "airborne": true,
+    "landing": {
+      "landed": true,
+      "grounded": true,
+      "canStand": true,
+      "drift_m": 0.0
+    },
+    "walked_m": 12.787,
+    "canvas": [
+      820,
+      540
+    ],
+    "rear": {
+      "position": [
+        -1.9208,
+        1.08,
+        -12.4119
+      ],
+      "yaw": -174.299,
+      "pitch": 3.86,
+      "jumpOffset": 0,
+      "grounded": true,
+      "canStand": true
+    },
+    "air": {
+      "position": [
+        -1.9208,
+        1.6792,
+        -12.4119
+      ],
+      "yaw": -174.299,
+      "pitch": -11.424,
+      "jumpOffset": 0.5992,
+      "grounded": false,
+      "canStand": true
+    }
+  },
+  "vermeer": {
+    "rear_angle_deg": 176.3,
+    "rear_distance_m": 1.534,
+    "rear_endpoint_error_m": 0.008,
+    "quarter_strafe_error_m": 0.041,
+    "quarter_endpoint_error_m": 0.041,
+    "apex_rise_m": 0.5997,
+    "airborne": true,
+    "landing": {
+      "landed": true,
+      "grounded": true,
+      "canStand": true,
+      "drift_m": 0.0
+    },
+    "walked_m": 5.486,
+    "canvas": [
+      820,
+      540
+    ],
+    "rear": {
+      "position": [
+        -0.0986,
+        1.2,
+        -3.9806
+      ],
+      "yaw": -176.314,
+      "pitch": 1.121,
+      "jumpOffset": 0,
+      "grounded": true,
+      "canStand": true
+    },
+    "air": {
+      "position": [
+        -0.0986,
+        1.7992,
+        -3.9806
+      ],
+      "yaw": -176.314,
+      "pitch": -20.36,
+      "jumpOffset": 0.5992,
+      "grounded": false,
+      "canStand": true
+    }
+  }
+}

@@ -220,7 +220,8 @@ export function buildFigures(a: AtelierContext): Sculptor {
       wrap: { x: -0.06, z: -2.8, n: 10, h: 0.24 },
       span: { o: [0.7, 0.62], a: [0.15, -0.0635], s: [0.08, 0.082] },
       beyond: [0.08, 0.082],
-      cell: 0.012,
+      // finer mesh so each triangle stays inside one mirror fold of the unseen back
+      cell: 0.005,
       backShade: 0.74,
     },
     mother,
@@ -237,7 +238,7 @@ export function buildFigures(a: AtelierContext): Sculptor {
       round: 0.1,
       fill: [0.13, 0.3, 0.3, 0.52],
       wrap: { x: -0.12, z: -2.86, n: 10, h: 0.34 },
-      cell: 0.012,
+      cell: 0.005,
       backShade: 0.74,
     },
     mother,

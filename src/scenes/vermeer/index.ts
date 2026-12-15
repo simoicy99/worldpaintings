@@ -4,15 +4,20 @@ import { loadTextures } from './assets';
 import { ASPECT, CAL, ray } from './calib';
 import { buildWoman, WOMAN } from './figure';
 import { paintMaterial } from './geo';
-import { BENCH, buildRoom, LEDGE_X, X1, Z0, Z1 } from './room';
-import { buildStill, CHAIR2, TABLE } from './still';
+import { BENCH, buildRoom, LEDGE_X, X0, X1, Z1, ZB, ZP } from './room';
+import { buildStill, CHAIR, CHAIR2, TABLE } from './still';
 
-/** Collision: room bounds inset by a body radius, minus furniture and the figure. */
+/** Collision: room bounds inset by a body radius, minus the table, the chair behind it, the woman and the bench. */
 const BODY = 0.25;
 export function canStand(x: number, z: number): boolean {
-  if (!(x > LEDGE_X + BODY && x < X1 - BODY && z > Z0 + 0.28 && z < Z1 - 0.28)) return false;
-  // table, the woman at its corner and the chair behind it form one block against the back wall
-  if (z < TABLE.zf + 0.24 && x < TABLE.x1 + 0.22) return false;
+  // behind the painted back plane the window side and the far side run on along the sight lines through their corners
+  const behind = z < ZP;
+  const left = behind ? X0 * (z / ZP) : LEDGE_X;
+  const right = behind ? X1 * (z / ZP) : X1;
+  if (!(x > left + BODY && x < right - BODY && z > ZB + 0.28 && z < Z1 - 0.28)) return false;
+  // the table itself, then the chair behind it (footprint about 0.46 by 0.42 m)
+  if (x > TABLE.x0 - BODY && x < TABLE.x1 + BODY && z > TABLE.zb - BODY && z < TABLE.zf + BODY) return false;
+  if (Math.abs(x - CHAIR.x) < 0.23 + BODY && Math.abs(z - CHAIR.z) < 0.21 + BODY) return false;
   if (Math.hypot(x - WOMAN.x, z - WOMAN.z) < WOMAN.r + BODY) return false;
   if (x > CHAIR2.x - 0.4 && Math.abs(z - CHAIR2.z) < 0.43) return false; // chair on the dim wall
   if (x > BENCH.x0 - 0.22 && x < BENCH.x1 + 0.22 && z > BENCH.z0 - 0.22) return false; // bench by the door

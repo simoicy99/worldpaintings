@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { ray } from './calib';
 import { Builder, type Rect, type Skin } from './geo';
-import { Z0 } from './room';
+import { PUSH, ZP } from './room';
 
 const V = (x: number, y: number, z: number): THREE.Vector3 => new THREE.Vector3(x, y, z);
 
@@ -155,10 +155,12 @@ export function buildStill(paint: THREE.Material): StillLife {
 
   // ---- wall map on its blue roller: the left finial is the measured anchor --------------------
   const rollerFinial = ray(904, 586, 2.865);
-  const mz = Z0 + 0.016;
+  const mz = ZP + 0.016;
   const mx0 = ray(968, 578, -mz).x, mx1 = 0.95;
   const my0 = ray(968, 578, -mz).y, my1 = 2.14;
+  // the map and roller are pushed along their sight lines with the rear wall, so they keep their place and apparent size
   const mb = new Builder();
+  mb.matrix.copy(PUSH);
   mb.quad(V(mx0, my0, mz), V(mx1, my0, mz), V(mx0, my1, mz), { swatch: SW.map, proj: 1, facing: false }, 10, 10, 0.006);
   const rz = rollerFinial.z, ryy = rollerFinial.y;
   const rod: Skin = { swatch: SW.roller, proj: 1 };
@@ -171,5 +173,5 @@ export function buildStill(paint: THREE.Material): StillLife {
   const map = mb.build(paint, 'map');
   group.add(map);
 
-  return { group, basin, pitcher, map, basinEdge, pitcherRim, rollerFinial, pitcherHandle: hOut };
+  return { group, basin, pitcher, map, basinEdge, pitcherRim, rollerFinial: rollerFinial.clone().applyMatrix4(PUSH), pitcherHandle: hOut };
 }

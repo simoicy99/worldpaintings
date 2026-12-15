@@ -1,5 +1,7 @@
 # Character backs in the walkable paintings
 
+Historical note from 14 December 2026. This report covers the 20 scenes in the first survey. The collection-wide recheck of all 145 works is in [collection-recheck.md](collection-recheck.md).
+
 Source baseline is commit 1a6d25e, and the survey date is December 14 2026.
 
 ## Diagnosis

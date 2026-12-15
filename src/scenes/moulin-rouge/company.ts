@@ -242,9 +242,10 @@ export async function buildGroup(a: AtelierContext): Promise<Studio> {
     fig.head(H, head);
     const hp = (x: number, y: number, z: number) => headPoint(head, V(x, y, z));
     const up = hp(0, 1, 0).sub(hp(0, 0, 0)).normalize();
-    const hat = hp(0, 0.42, -0.03);
+    // the felt hat sits on the crown of the hair (radii in metres: a 6 cm crown, an 8.5 cm brim), not through it
+    const hat = hp(0, 0.34, -0.03);
     const FELT = brushed('#2a1f17', '#3d2e22', 18, 0.6);
-    fig.body([limb(hat, hat.clone().addScaledVector(up, 0.09), 0.095, 0.08, FELT, { k: 0.025 }), cylinder(hat.clone().addScaledVector(up, -0.006), hat.clone().addScaledVector(up, 0.008), 0.17, FELT, 0.006)], 0.008);
+    fig.body([cylinder(hat, hat.clone().addScaledVector(up, 0.06), 0.06, FELT, 0.01, 0.012), cylinder(hat.clone().addScaledVector(up, -0.004), hat.clone().addScaledVector(up, 0.004), 0.085, FELT, 0.003)], 0.008);
     const CAPE = brushed('#5c1f16', '#3c120c', 14, 0.6, [1, 0.4, 1]);
     const rows = rowsFromOutline(a, T.DUJARDIN, [[0.3, 0.1, 0.12], [0.33, 0.14, 0.16], [0.38, 0.17, 0.19], [0.44, 0.18, 0.2], [0.49, 0.18, 0.2]], D, [0.1, 0.33], 0.95);
     const low = rows[rows.length - 1];
@@ -280,24 +281,32 @@ export async function buildGroup(a: AtelierContext): Promise<Studio> {
       bow: 0.45,
       roll: 0.1,
       height: 0.2,
-      paint: { skin: '#e0b894', shade: '#8a8a64', lip: '#c05040', brow: '#b05a20', iris: '#4a5a52', cheek: '#e09070', hair: { color: '#c0602a', alt: '#e08a3a', thick: 0.045, line: 0.32, nape: -0.38 } },
+      paint: { skin: '#e0b894', shade: '#8a8a64', lip: '#c05040', brow: '#b05a20', iris: '#4a5a52', cheek: '#e09070', hair: { color: '#7a3018', alt: '#a84e26', thick: 0.05, line: 0.32, nape: -0.38 } },
     };
     fig.head(H, head);
     const hp = (x: number, y: number, z: number) => headPoint(head, V(x, y, z));
-    const HAIR = brushed('#c4622a', '#e8943e', 22, 0.7, [1, 0.5, 1]);
-    // the carrot-orange hair swept up into a twisted knot of two lobes, the little crown and black plume
-    fig.body(
-      [
-        ellipsoid(hp(0, 0.35, -0.25), [0.1, 0.09, 0.1], HAIR, 0.03),
-        ellipsoid(hp(0.08, 0.2, -0.38), [0.085, 0.075, 0.08], HAIR, 0.03),
-        ellipsoid(hp(-0.06, 0.12, -0.36), [0.07, 0.065, 0.07], HAIR, 0.03),
-        limb(hp(-0.3, 0.05, -0.2), hp(0.05, 0.35, -0.42), 0.035, 0.03, HAIR, { k: 0.03 }),
-        limb(hp(0.05, 0.5, 0), hp(-0.15, 0.62, -0.15), 0.018, 0.012, '#1a1512', { k: 0.01 }),
-        limb(hp(-0.15, 0.62, -0.15), hp(-0.4, 0.6, -0.1), 0.02, 0.008, '#1a1512', { k: 0.01 }),
-        cylinder(hp(0, 0.47, 0.05), hp(0, 0.53, 0.05), 0.03, '#8a7a5a', 0.004, 0.006),
-      ],
-      0.007,
-    );
+    // local offsets in metres (the head's turn and scale applied, no position)
+    const dv = (x: number, y: number, z: number) => hp(x, y, z).sub(hp(0, 0, 0));
+    // auburn hair: brushed streaks running down the skull, a lighter sheen on the chignon, a darker nape
+    const AUBURN = brushed('#7a3018', '#b8582a', 60, 0.8, [1, 0.12, 1]);
+    const AUBURN_HI = brushed('#a04a22', '#d89050', 90, 0.6, [1, 0.1, 1]);
+    const NAPE = brushed('#4a2212', '#6a3420', 40, 0.5, [1, 0.3, 1]);
+    const knot = hp(0, 0.2, -0.52);
+    const hairPrims: Prim[] = [
+      // the crown and back of the skull, a little fuller than the skin's own hair layer
+      ellipsoid(hp(0, 0.12, -0.1), [0.08, 0.084, 0.084], AUBURN, 0.02),
+      // the chignon: a core wound round by five lobes
+      ellipsoid(knot, [0.028, 0.026, 0.03], AUBURN_HI, 0.012),
+      // the nape under the knot, in shadow
+      ellipsoid(hp(0, -0.2, -0.42), [0.045, 0.04, 0.03], NAPE, 0.02),
+      // a gilt pin standing out of the knot, its root buried in it
+      limb(knot.clone().add(dv(0.02, 0.05, 0)), knot.clone().add(dv(0.1, 0.12, -0.14)), 0.004, 0.003, '#c8a050', { k: 0.004, rank: 2 }),
+    ];
+    for (let k = 0; k < 5; k++) {
+      const t = (k / 5) * Math.PI * 2 + 0.3;
+      hairPrims.push(ellipsoid(knot.clone().add(dv(Math.cos(t) * 0.1, Math.sin(t) * 0.1, -0.02)), [0.02, 0.018, 0.02], AUBURN_HI, 0.01));
+    }
+    fig.body(hairPrims, 0.007);
     const DRESS = brushed('#584a60', '#3e3346', 16, 0.6, [1, 0.4, 1]);
     const FUR = (p: THREE.Vector3) => new THREE.Color('#6a3420').lerp(new THREE.Color('#9a5432'), noise3(p.x * 70, p.y * 70, p.z * 70) * 0.9);
     const rows = rowsFromOutline(a, T.RED_BODY, [[0.45, 0.1, 0.12], [0.5, 0.15, 0.17], [0.56, 0.17, 0.19], [0.63, 0.18, 0.2], [0.7, 0.18, 0.2]], D, [0.32, 0.56], 0.93);
@@ -314,16 +323,30 @@ export async function buildGroup(a: AtelierContext): Promise<Studio> {
     }
     const waist = P(0.44, 0.72, D);
     const st = behind(a, waist, 0.1);
+    // garnet velvet collar round the throat
+    const GARNET = brushed('#4a1a14', '#6a2a1e', 30, 0.5);
+    const collar: Prim[] = [];
+    for (let k = 0; k < 10; k++) {
+      const t = (k / 10) * Math.PI * 2;
+      collar.push(ellipsoid(neck.clone().add(V(Math.cos(t) * 0.05, 0, Math.sin(t) * 0.05)), [0.016, 0.013, 0.016], GARNET, 0.01, undefined, 1));
+    }
+    // each sleeve: a puff at the shoulder under the boa, the arm with soft folds, a fur cuff at the end
+    const sleeve = (s: THREE.Vector3, e: THREE.Vector3): Prim[] => [
+      limb(s, e, 0.055, 0.045, DRESS, { k: 0.03, folds: { n: 6, amp: 0.004 } }),
+      ellipsoid(s, [0.064, 0.06, 0.064], DRESS, 0.02),
+      ellipsoid(e, [0.05, 0.03, 0.05], FUR, 0.012),
+    ];
     fig.body(
       [
-        column(rows, DRESS, { k: 0.04, round: 0.04 }),
+        column(rows, DRESS, { k: 0.04, round: 0.04, folds: { n: 6, amp: 0.006 } }),
         ...furPrims,
+        ...collar,
         limb(hp(0, -0.45, -0.02), neck, 0.042, 0.046, '#d8b090', { k: 0.02 }),
         // the skirt spreading over the stool to the floor
         limb(V(st.x, 0.02, st.z), V(st.x, 0.55, st.z), 0.3, 0.2, brushed('#4a3d52', '#33293a', 14, 0.5), { k: 0.05, folds: { n: 10, amp: 0.015 } }),
         // arms forward to the table
-        limb(V(boa.x - 0.16, boa.y - 0.09, boa.z - 0.04), V(boa.x - 0.22, 0.75, boa.z - 0.2), 0.055, 0.045, DRESS, { k: 0.03 }),
-        limb(V(boa.x + 0.16, boa.y - 0.09, boa.z - 0.04), V(boa.x + 0.08, 0.76, boa.z - 0.26), 0.055, 0.045, DRESS, { k: 0.03 }),
+        ...sleeve(V(boa.x - 0.16, boa.y - 0.09, boa.z - 0.04), V(boa.x - 0.22, 0.75, boa.z - 0.2)),
+        ...sleeve(V(boa.x + 0.16, boa.y - 0.09, boa.z - 0.04), V(boa.x + 0.08, 0.76, boa.z - 0.26)),
       ],
       0.012,
     );

@@ -103,6 +103,8 @@ export function quadPrims(j: QuadJoints, R: QuadRegions, o: QuadOpts = {}): Prim
     const c = along(t).addScaledVector(bAx[1], -drop);
     out.push(ellipsoid(c, [w * s, h * s, a * s], { ...coat, k: 0.12, axes: bAx }));
   }
+  // the withers stand up over the shoulder blades, the bony line the back falls from
+  if (!cow) out.push(ellipsoid(j.withers.clone().addScaledVector(bAx[1], 0.02 * s), [0.14 * s, 0.14 * s, 0.22 * s], { ...coat, k: 0.1, axes: bAx }));
   // the spine's own ridge so the back line follows the joints
   for (let i = 0; i + 1 < spine.length; i++) out.push(cone(spine[i].clone().addScaledVector(bAx[1], -0.06 * s), spine[i + 1].clone().addScaledVector(bAx[1], -0.06 * s), 0.12 * s, 0.12 * s, { ...coat, k: 0.08 }));
   // breast and the shoulder masses
@@ -125,9 +127,18 @@ export function quadPrims(j: QuadJoints, R: QuadRegions, o: QuadOpts = {}): Prim
     for (let i = 0; i + 1 < j.tail.length; i++) {
       const t0 = i / (j.tail.length - 1);
       const t1 = (i + 1) / (j.tail.length - 1);
-      const r0 = cow ? 0.03 * s : (0.075 - 0.02 * t0) * s;
-      const r1 = cow ? (i + 2 === j.tail.length ? 0.06 * s : 0.025 * s) : (0.075 - 0.02 * t1) * s;
-      out.push(cone(j.tail[i], j.tail[i + 1], r0, r1, { region: cow && i + 2 < j.tail.length ? R.coat : R.mane, k: 0.03, disp: cow ? undefined : strands(j.tail[i + 1].clone().sub(j.tail[i]), 160, 0.006, i) }));
+      // a horse's tail is slim at the dock and full toward the tip
+      const r0 = cow ? 0.03 * s : (0.065 + 0.03 * t0) * s;
+      const r1 = cow ? (i + 2 === j.tail.length ? 0.06 * s : 0.025 * s) : (0.065 + 0.03 * t1) * s;
+      const dir = j.tail[i + 1].clone().sub(j.tail[i]);
+      out.push(cone(j.tail[i], j.tail[i + 1], r0, r1, { region: cow && i + 2 < j.tail.length ? R.coat : R.mane, k: 0.03, disp: cow ? undefined : strands(dir, 160, 0.008, i) }));
+      if (cow) continue;
+      // two falls of hair either side of the centre line, so the tail has body from behind
+      for (const sg of [-1, 1]) {
+        const o0 = L.clone().multiplyScalar(sg * (0.035 + 0.02 * t0) * s);
+        const o1 = L.clone().multiplyScalar(sg * (0.035 + 0.02 * t1) * s);
+        out.push(cone(j.tail[i].clone().add(o0), j.tail[i + 1].clone().add(o1), r0 * 0.7, r1 * 0.7, { region: R.mane, k: 0.03, disp: strands(dir, 140, 0.008, i + 3 * sg) }));
+      }
     }
   }
 

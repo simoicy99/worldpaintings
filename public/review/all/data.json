@@ -1,0 +1,3527 @@
+[
+ {
+  "id": "paris",
+  "title": "Paris Street; Rainy Day",
+  "artist": "Gustave Caillebotte",
+  "date": "1877",
+  "group": "Authored worlds",
+  "figure": true,
+  "scene": "../../?world=paris",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/paris/thumb.webp"
+   },
+   {
+    "label": "Other side",
+    "src": "paris-rear.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "paris-air.jpg"
+   }
+  ],
+  "reverse": "../../?world=paris&view=reverse",
+  "record": "https://www.artic.edu/artworks/20684"
+ },
+ {
+  "id": "bedroom",
+  "title": "The Bedroom",
+  "artist": "Vincent van Gogh",
+  "date": "1889",
+  "group": "Authored worlds",
+  "figure": false,
+  "scene": "../../?world=bedroom",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/bedroom/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "bedroom-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "bedroom-air.jpg"
+   }
+  ],
+  "record": "https://www.artic.edu/artworks/28560/the-bedroom"
+ },
+ {
+  "id": "vermeer",
+  "title": "Young Woman with a Water Pitcher",
+  "artist": "Johannes Vermeer",
+  "date": "ca. 1662",
+  "group": "Authored worlds",
+  "figure": true,
+  "scene": "../../?world=vermeer",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/vermeer/thumb.webp"
+   },
+   {
+    "label": "Other side",
+    "src": "vermeer-rear.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "vermeer-air.jpg"
+   }
+  ],
+  "reverse": "../../?world=vermeer&view=reverse",
+  "record": "https://www.metmuseum.org/art/collection/search/437881"
+ },
+ {
+  "id": "hiroshige",
+  "title": "Sudden Shower over Shin-Ōhashi Bridge and Atake",
+  "artist": "Utagawa Hiroshige",
+  "date": "1857",
+  "group": "Authored worlds",
+  "figure": true,
+  "scene": "../../?world=hiroshige",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/hiroshige/thumb.webp"
+   },
+   {
+    "label": "Other side",
+    "src": "hiroshige-rear.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "hiroshige-air.jpg"
+   }
+  ],
+  "reverse": "../../?world=hiroshige&view=reverse",
+  "record": "https://www.metmuseum.org/art/collection/search/37386"
+ },
+ {
+  "id": "giverny",
+  "title": "The Japanese Footbridge",
+  "artist": "Claude Monet",
+  "date": "1899",
+  "group": "Authored worlds",
+  "figure": false,
+  "scene": "../../?world=giverny",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/giverny/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "giverny-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "giverny-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/artworks/74796-japanese-footbridge"
+ },
+ {
+  "id": "moonwatchers",
+  "title": "Two Men Contemplating the Moon",
+  "artist": "Caspar David Friedrich",
+  "date": "ca. 1825–30",
+  "group": "Authored worlds",
+  "figure": true,
+  "scene": "../../?world=moonwatchers",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/moonwatchers/thumb.webp"
+   },
+   {
+    "label": "Other side",
+    "src": "moonwatchers-rear.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "moonwatchers-air.jpg"
+   }
+  ],
+  "reverse": "../../?world=moonwatchers&view=reverse",
+  "record": "https://www.metmuseum.org/art/collection/search/438417"
+ },
+ {
+  "id": "grande-jatte",
+  "title": "A Sunday on La Grande Jatte",
+  "artist": "Georges Seurat",
+  "date": "1884–86, border added 1888–89",
+  "group": "Authored worlds",
+  "figure": true,
+  "scene": "../../?world=grande-jatte",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/grande-jatte/thumb.webp"
+   },
+   {
+    "label": "Other side",
+    "src": "grande-jatte-rear.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "grande-jatte-air.jpg"
+   }
+  ],
+  "reverse": "../../?world=grande-jatte&view=reverse",
+  "record": "https://www.artic.edu/artworks/27992"
+ },
+ {
+  "id": "wheat-cypresses",
+  "title": "Wheat Field with Cypresses",
+  "artist": "Vincent van Gogh",
+  "date": "1889",
+  "group": "Authored worlds",
+  "figure": false,
+  "scene": "../../?world=wheat-cypresses",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/wheat-cypresses/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "wheat-cypresses-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "wheat-cypresses-air.jpg"
+   }
+  ],
+  "record": "https://www.metmuseum.org/art/collection/search/436535"
+ },
+ {
+  "id": "trouville",
+  "title": "On the Beach at Trouville",
+  "artist": "Eugène Boudin",
+  "date": "1863",
+  "group": "Authored worlds",
+  "figure": true,
+  "scene": "../../?world=trouville",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/trouville/thumb.webp"
+   },
+   {
+    "label": "Other side",
+    "src": "trouville-rear.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "trouville-air.jpg"
+   }
+  ],
+  "reverse": "../../?world=trouville&view=reverse",
+  "record": "https://www.metmuseum.org/art/collection/search/435749"
+ },
+ {
+  "id": "oxbow",
+  "title": "The Oxbow",
+  "artist": "Thomas Cole",
+  "date": "1836",
+  "group": "Authored worlds",
+  "figure": false,
+  "scene": "../../?world=oxbow",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/oxbow/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "oxbow-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "oxbow-air.jpg"
+   }
+  ],
+  "record": "https://www.metmuseum.org/art/collection/search/10497"
+ },
+ {
+  "id": "landers-peak",
+  "title": "The Rocky Mountains, Lander's Peak",
+  "artist": "Albert Bierstadt",
+  "date": "1863",
+  "group": "Authored worlds",
+  "figure": false,
+  "scene": "../../?world=landers-peak",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/landers-peak/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "landers-peak-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "landers-peak-air.jpg"
+   }
+  ],
+  "record": "https://www.metmuseum.org/art/collection/search/10154"
+ },
+ {
+  "id": "andes",
+  "title": "Heart of the Andes",
+  "artist": "Frederic Edwin Church",
+  "date": "1859",
+  "group": "Authored worlds",
+  "figure": false,
+  "scene": "../../?world=andes",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/andes/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "andes-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "andes-air.jpg"
+   }
+  ],
+  "record": "https://www.metmuseum.org/art/collection/search/10481"
+ },
+ {
+  "id": "snap-the-whip",
+  "title": "Snap the Whip",
+  "artist": "Winslow Homer",
+  "date": "1872",
+  "group": "Authored worlds",
+  "figure": true,
+  "scene": "../../?world=snap-the-whip",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/snap-the-whip/thumb.webp"
+   },
+   {
+    "label": "Other side",
+    "src": "snap-the-whip-rear.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "snap-the-whip-air.jpg"
+   }
+  ],
+  "reverse": "../../?world=snap-the-whip&view=reverse",
+  "record": "https://www.metmuseum.org/art/collection/search/11140"
+ },
+ {
+  "id": "dance-class",
+  "title": "The Dance Class",
+  "artist": "Edgar Degas",
+  "date": "1874",
+  "group": "Authored worlds",
+  "figure": true,
+  "scene": "../../?world=dance-class",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/dance-class/thumb.webp"
+   },
+   {
+    "label": "Other side",
+    "src": "dance-class-rear.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "dance-class-air.jpg"
+   }
+  ],
+  "reverse": "../../?world=dance-class&view=reverse",
+  "record": "https://www.metmuseum.org/art/collection/search/438817"
+ },
+ {
+  "id": "winter-boulevard",
+  "title": "The Boulevard Montmartre on a Winter Morning",
+  "artist": "Camille Pissarro",
+  "date": "1897",
+  "group": "Authored worlds",
+  "figure": false,
+  "scene": "../../?world=winter-boulevard",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/winter-boulevard/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "winter-boulevard-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "winter-boulevard-air.jpg"
+   }
+  ],
+  "record": "https://www.metmuseum.org/art/collection/search/437310"
+ },
+ {
+  "id": "campo-angelo",
+  "title": "Campo Sant'Angelo, Venice",
+  "artist": "Canaletto (Giovanni Antonio Canal)",
+  "date": "1730s",
+  "group": "Authored worlds",
+  "figure": false,
+  "scene": "../../?world=campo-angelo",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/campo-angelo/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "campo-angelo-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "campo-angelo-air.jpg"
+   }
+  ],
+  "record": "https://www.metmuseum.org/art/collection/search/438103"
+ },
+ {
+  "id": "salisbury",
+  "title": "Salisbury Cathedral from the Bishop's Grounds",
+  "artist": "John Constable",
+  "date": "ca. 1825",
+  "group": "Authored worlds",
+  "figure": false,
+  "scene": "../../?world=salisbury",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/salisbury/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "salisbury-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "salisbury-air.jpg"
+   }
+  ],
+  "record": "https://www.metmuseum.org/art/collection/search/435922"
+ },
+ {
+  "id": "lion-repast",
+  "title": "The Repast of the Lion",
+  "artist": "Henri Rousseau (le Douanier)",
+  "date": "ca. 1907",
+  "group": "Authored worlds",
+  "figure": false,
+  "scene": "../../?world=lion-repast",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/lion-repast/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "lion-repast-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "lion-repast-air.jpg"
+   }
+  ],
+  "record": "https://www.metmuseum.org/art/collection/search/438822"
+ },
+ {
+  "id": "sainte-victoire",
+  "title": "Mont Sainte-Victoire and the Viaduct of the Arc River Valley",
+  "artist": "Paul Cézanne",
+  "date": "1882–85",
+  "group": "Authored worlds",
+  "figure": false,
+  "scene": "../../?world=sainte-victoire",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/sainte-victoire/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "sainte-victoire-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "sainte-victoire-air.jpg"
+   }
+  ],
+  "record": "https://www.metmuseum.org/art/collection/search/435877"
+ },
+ {
+  "id": "dutch-arbor",
+  "title": "A Woman and Two Men in an Arbor",
+  "artist": "Pieter de Hooch",
+  "date": "ca. 1657–58",
+  "group": "Authored worlds",
+  "figure": true,
+  "scene": "../../?world=dutch-arbor",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/dutch-arbor/thumb.webp"
+   },
+   {
+    "label": "Other side",
+    "src": "dutch-arbor-rear.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "dutch-arbor-air.jpg"
+   }
+  ],
+  "reverse": "../../?world=dutch-arbor&view=reverse",
+  "record": "https://www.metmuseum.org/art/collection/search/436679"
+ },
+ {
+  "id": "calves",
+  "title": "Weaning the Calves",
+  "artist": "Rosa Bonheur",
+  "date": "1879",
+  "group": "Authored worlds",
+  "figure": false,
+  "scene": "../../?world=calves",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/calves/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "calves-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "calves-air.jpg"
+   }
+  ],
+  "record": "https://www.metmuseum.org/art/collection/search/435703"
+ },
+ {
+  "id": "seashore",
+  "title": "By the Seashore",
+  "artist": "Auguste Renoir",
+  "date": "1883",
+  "group": "Authored worlds",
+  "figure": true,
+  "scene": "../../?world=seashore",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/seashore/thumb.webp"
+   },
+   {
+    "label": "Other side",
+    "src": "seashore-rear.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "seashore-air.jpg"
+   }
+  ],
+  "reverse": "../../?world=seashore&view=reverse",
+  "record": "https://www.metmuseum.org/art/collection/search/437430"
+ },
+ {
+  "id": "knitting",
+  "title": "Young Woman Knitting",
+  "artist": "Berthe Morisot",
+  "date": "ca. 1883",
+  "group": "Authored worlds",
+  "figure": true,
+  "scene": "../../?world=knitting",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/knitting/thumb.webp"
+   },
+   {
+    "label": "Other side",
+    "src": "knitting-rear.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "knitting-air.jpg"
+   }
+  ],
+  "reverse": "../../?world=knitting&view=reverse",
+  "record": "https://www.metmuseum.org/art/collection/search/437159"
+ },
+ {
+  "id": "childs-bath",
+  "title": "The Child's Bath",
+  "artist": "Mary Cassatt",
+  "date": "1893",
+  "group": "Authored worlds",
+  "figure": true,
+  "scene": "../../?world=childs-bath",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/childs-bath/thumb.webp"
+   },
+   {
+    "label": "Other side",
+    "src": "childs-bath-rear.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "childs-bath-air.jpg"
+   }
+  ],
+  "reverse": "../../?world=childs-bath&view=reverse",
+  "record": "https://www.artic.edu/artworks/111442"
+ },
+ {
+  "id": "villeneuve-bridge",
+  "title": "The Bridge at Villeneuve-la-Garenne",
+  "artist": "Alfred Sisley",
+  "date": "1872",
+  "group": "Authored worlds",
+  "figure": false,
+  "scene": "../../?world=villeneuve-bridge",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/villeneuve-bridge/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "villeneuve-bridge-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "villeneuve-bridge-air.jpg"
+   }
+  ],
+  "record": "https://www.metmuseum.org/art/collection/search/437680"
+ },
+ {
+  "id": "harvesters",
+  "title": "The Harvesters",
+  "artist": "Pieter Bruegel the Elder",
+  "date": "1565",
+  "group": "Authored worlds",
+  "figure": true,
+  "scene": "../../?world=harvesters",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/harvesters/thumb.webp"
+   },
+   {
+    "label": "Other side",
+    "src": "harvesters-rear.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "harvesters-air.jpg"
+   }
+  ],
+  "reverse": "../../?world=harvesters&view=reverse",
+  "record": "https://www.metmuseum.org/art/collection/search/435809"
+ },
+ {
+  "id": "toledo",
+  "title": "View of Toledo",
+  "artist": "El Greco (Domenikos Theotokopoulos)",
+  "date": "ca. 1599–1600",
+  "group": "Authored worlds",
+  "figure": false,
+  "scene": "../../?world=toledo",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/toledo/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "toledo-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "toledo-air.jpg"
+   }
+  ],
+  "record": "https://www.metmuseum.org/art/collection/search/436575"
+ },
+ {
+  "id": "delaware-crossing",
+  "title": "Washington Crossing the Delaware",
+  "artist": "Emanuel Leutze",
+  "date": "1851",
+  "group": "Authored worlds",
+  "figure": true,
+  "scene": "../../?world=delaware-crossing",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/delaware-crossing/thumb.webp"
+   },
+   {
+    "label": "Other side",
+    "src": "delaware-crossing-rear.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "delaware-crossing-air.jpg"
+   }
+  ],
+  "reverse": "../../?world=delaware-crossing&view=reverse",
+  "record": "https://www.metmuseum.org/art/collection/search/11417"
+ },
+ {
+  "id": "socrates",
+  "title": "The Death of Socrates",
+  "artist": "Jacques Louis David",
+  "date": "1787",
+  "group": "Authored worlds",
+  "figure": true,
+  "scene": "../../?world=socrates",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/socrates/thumb.webp"
+   },
+   {
+    "label": "Other side",
+    "src": "socrates-rear.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "socrates-air.jpg"
+   }
+  ],
+  "reverse": "../../?world=socrates&view=reverse",
+  "record": "https://www.metmuseum.org/art/collection/search/436105"
+ },
+ {
+  "id": "madame-x",
+  "title": "Madame X (Virginie Amélie Avegno Gautreau)",
+  "artist": "John Singer Sargent",
+  "date": "1883–84",
+  "group": "Authored worlds",
+  "figure": true,
+  "scene": "../../?world=madame-x",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/madame-x/thumb.webp"
+   },
+   {
+    "label": "Other side",
+    "src": "madame-x-rear.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "madame-x-air.jpg"
+   }
+  ],
+  "reverse": "../../?world=madame-x&view=reverse",
+  "record": "https://www.metmuseum.org/art/collection/search/12127"
+ },
+ {
+  "id": "card-players",
+  "title": "The Card Players",
+  "artist": "Paul Cézanne",
+  "date": "1890–92",
+  "group": "Authored worlds",
+  "figure": true,
+  "scene": "../../?world=card-players",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/card-players/thumb.webp"
+   },
+   {
+    "label": "Other side",
+    "src": "card-players-rear.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "card-players-air.jpg"
+   }
+  ],
+  "reverse": "../../?world=card-players&view=reverse",
+  "record": "https://www.metmuseum.org/art/collection/search/435868"
+ },
+ {
+  "id": "horse-fair",
+  "title": "The Horse Fair",
+  "artist": "Rosa Bonheur",
+  "date": "1852–55",
+  "group": "Authored worlds",
+  "figure": true,
+  "scene": "../../?world=horse-fair",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/horse-fair/thumb.webp"
+   },
+   {
+    "label": "Other side",
+    "src": "horse-fair-rear.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "horse-fair-air.jpg"
+   }
+  ],
+  "reverse": "../../?world=horse-fair&view=reverse",
+  "record": "https://www.metmuseum.org/art/collection/search/435702"
+ },
+ {
+  "id": "circus-sideshow",
+  "title": "Circus Sideshow (Parade de cirque)",
+  "artist": "Georges Seurat",
+  "date": "1887–88",
+  "group": "Authored worlds",
+  "figure": true,
+  "scene": "../../?world=circus-sideshow",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/circus-sideshow/thumb.webp"
+   },
+   {
+    "label": "Other side",
+    "src": "circus-sideshow-rear.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "circus-sideshow-air.jpg"
+   }
+  ],
+  "reverse": "../../?world=circus-sideshow&view=reverse",
+  "record": "https://www.metmuseum.org/art/collection/search/437654"
+ },
+ {
+  "id": "oude-kerk",
+  "title": "Interior of the Oude Kerk, Delft",
+  "artist": "Emanuel de Witte",
+  "date": "probably 1650",
+  "group": "Authored worlds",
+  "figure": true,
+  "scene": "../../?world=oude-kerk",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/oude-kerk/thumb.webp"
+   },
+   {
+    "label": "Other side",
+    "src": "oude-kerk-rear.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "oude-kerk-air.jpg"
+   }
+  ],
+  "reverse": "../../?world=oude-kerk&view=reverse",
+  "record": "https://www.metmuseum.org/art/collection/search/438490"
+ },
+ {
+  "id": "island-dead",
+  "title": "Island of the Dead",
+  "artist": "Arnold Böcklin",
+  "date": "1880",
+  "group": "Authored worlds",
+  "figure": false,
+  "scene": "../../?world=island-dead",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/island-dead/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "island-dead-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "island-dead-air.jpg"
+   }
+  ],
+  "record": "https://www.metmuseum.org/art/collection/search/435683"
+ },
+ {
+  "id": "basket-apples",
+  "title": "The Basket of Apples",
+  "artist": "Paul Cezanne",
+  "date": "c. 1893",
+  "group": "Authored worlds",
+  "figure": false,
+  "scene": "../../?world=basket-apples",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/basket-apples/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "basket-apples-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "basket-apples-air.jpg"
+   }
+  ],
+  "record": "https://www.artic.edu/artworks/111436"
+ },
+ {
+  "id": "song-lark",
+  "title": "The Song of the Lark",
+  "artist": "Jules Breton",
+  "date": "1884",
+  "group": "Authored worlds",
+  "figure": true,
+  "scene": "../../?world=song-lark",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/song-lark/thumb.webp"
+   },
+   {
+    "label": "Other side",
+    "src": "song-lark-rear.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "song-lark-air.jpg"
+   }
+  ],
+  "reverse": "../../?world=song-lark&view=reverse",
+  "record": "https://www.artic.edu/artworks/94841"
+ },
+ {
+  "id": "eight-bridges",
+  "title": "Irises at Yatsuhashi (Eight Bridges)",
+  "artist": "Ogata Kōrin",
+  "date": "after 1709",
+  "group": "Authored worlds",
+  "figure": false,
+  "scene": "../../?world=eight-bridges",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/eight-bridges/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "eight-bridges-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "eight-bridges-air.jpg"
+   }
+  ],
+  "record": "https://www.metmuseum.org/art/collection/search/39664"
+ },
+ {
+  "id": "gulf-stream",
+  "title": "The Gulf Stream",
+  "artist": "Winslow Homer",
+  "date": "1899; reworked by 1906",
+  "group": "Authored worlds",
+  "figure": true,
+  "scene": "../../?world=gulf-stream",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/gulf-stream/thumb.webp"
+   },
+   {
+    "label": "Other side",
+    "src": "gulf-stream-rear.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "gulf-stream-air.jpg"
+   }
+  ],
+  "reverse": "../../?world=gulf-stream&view=reverse",
+  "record": "https://www.metmuseum.org/art/collection/search/11122"
+ },
+ {
+  "id": "improvisation-30",
+  "title": "Improvisation No. 30 (Cannons)",
+  "artist": "Vasily Kandinsky",
+  "date": "1913",
+  "group": "Authored worlds",
+  "figure": false,
+  "scene": "../../?world=improvisation-30",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/improvisation-30/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "improvisation-30-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "improvisation-30-air.jpg"
+   }
+  ],
+  "record": "https://www.artic.edu/artworks/8991"
+ },
+ {
+  "id": "moulin-rouge",
+  "title": "At the Moulin Rouge",
+  "artist": "Henri de Toulouse-Lautrec",
+  "date": "1892–95",
+  "group": "Authored worlds",
+  "figure": true,
+  "scene": "../../?world=moulin-rouge",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/moulin-rouge/thumb.webp"
+   },
+   {
+    "label": "Other side",
+    "src": "moulin-rouge-rear.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "moulin-rouge-air.jpg"
+   }
+  ],
+  "reverse": "../../?world=moulin-rouge&view=reverse",
+  "record": "https://www.artic.edu/artworks/61128"
+ },
+ {
+  "id": "flowering-orchard",
+  "title": "The Flowering Orchard",
+  "artist": "Vincent van Gogh",
+  "date": "1888",
+  "group": "Authored worlds",
+  "figure": false,
+  "scene": "../../?world=flowering-orchard",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/flowering-orchard/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "flowering-orchard-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "flowering-orchard-air.jpg"
+   }
+  ],
+  "record": "https://www.metmuseum.org/art/collection/search/436527"
+ },
+ {
+  "id": "vanitas",
+  "title": "Still Life with a Skull and a Writing Quill",
+  "artist": "Pieter Claesz",
+  "date": "1628",
+  "group": "Authored worlds",
+  "figure": false,
+  "scene": "../../?world=vanitas",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/vanitas/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "vanitas-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "vanitas-air.jpg"
+   }
+  ],
+  "record": "https://www.metmuseum.org/art/collection/search/435904"
+ },
+ {
+  "id": "prayer-mosque",
+  "title": "Prayer in the Mosque",
+  "artist": "Jean-Léon Gérôme",
+  "date": "by 1874",
+  "group": "Authored worlds",
+  "figure": true,
+  "scene": "../../?world=prayer-mosque",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/prayer-mosque/thumb.webp"
+   },
+   {
+    "label": "Other side",
+    "src": "prayer-mosque-rear.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "prayer-mosque-air.jpg"
+   }
+  ],
+  "reverse": "../../?world=prayer-mosque&view=reverse",
+  "record": "https://www.metmuseum.org/art/collection/search/436482"
+ },
+ {
+  "id": "govardhan",
+  "title": "Krishna Lifts Mount Govardhan",
+  "artist": "Mughal court workshop (artist unrecorded)",
+  "date": "ca. 1590–95",
+  "group": "Authored worlds",
+  "figure": true,
+  "scene": "../../?world=govardhan",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/govardhan/thumb.webp"
+   },
+   {
+    "label": "Other side",
+    "src": "govardhan-rear.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "govardhan-air.jpg"
+   }
+  ],
+  "reverse": "../../?world=govardhan&view=reverse",
+  "record": "https://www.metmuseum.org/art/collection/search/448183"
+ },
+ {
+  "id": "nga-52178",
+  "title": "Farmhouse in Provence",
+  "artist": "Vincent van Gogh",
+  "date": "1888",
+  "group": "NGA open access",
+  "figure": true,
+  "scene": "../../?world=nga-52178",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-52178/thumb.webp"
+   },
+   {
+    "label": "Other side",
+    "src": "nga-52178-rear.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "nga-52178-air.jpg"
+   }
+  ],
+  "reverse": "../../?world=nga-52178&view=reverse",
+  "record": "https://www.nga.gov/collection/art-object-page.52178.html"
+ },
+ {
+  "id": "nga-52189",
+  "title": "The Artist's Garden at Vétheuil",
+  "artist": "Claude Monet",
+  "date": "1881",
+  "group": "NGA open access",
+  "figure": true,
+  "scene": "../../?world=nga-52189",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-52189/thumb.webp"
+   },
+   {
+    "label": "Other side",
+    "src": "nga-52189-rear.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "nga-52189-air.jpg"
+   }
+  ],
+  "reverse": "../../?world=nga-52189&view=reverse",
+  "record": "https://www.nga.gov/collection/art-object-page.52189.html"
+ },
+ {
+  "id": "nga-52198",
+  "title": "The Artist's Garden at Eragny",
+  "artist": "Camille Pissarro",
+  "date": "1898",
+  "group": "NGA open access",
+  "figure": true,
+  "scene": "../../?world=nga-52198",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-52198/thumb.webp"
+   },
+   {
+    "label": "Other side",
+    "src": "nga-52198-rear.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "nga-52198-air.jpg"
+   }
+  ],
+  "reverse": "../../?world=nga-52198&view=reverse",
+  "record": "https://www.nga.gov/collection/art-object-page.52198.html"
+ },
+ {
+  "id": "nga-46627",
+  "title": "The Olive Orchard",
+  "artist": "Vincent van Gogh",
+  "date": "1889",
+  "group": "NGA open access",
+  "figure": true,
+  "scene": "../../?world=nga-46627",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-46627/thumb.webp"
+   },
+   {
+    "label": "Other side",
+    "src": "nga-46627-rear.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "nga-46627-air.jpg"
+   }
+  ],
+  "reverse": "../../?world=nga-46627&view=reverse",
+  "record": "https://www.nga.gov/collection/art-object-page.46627.html"
+ },
+ {
+  "id": "nga-61371",
+  "title": "Flower Beds in Holland",
+  "artist": "Vincent van Gogh",
+  "date": "c. 1883",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-61371",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-61371/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-61371-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-61371-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.61371.html"
+ },
+ {
+  "id": "nga-72138",
+  "title": "The Artist's Garden in Argenteuil (A Corner of the Garden with Dahlias)",
+  "artist": "Claude Monet",
+  "date": "1873",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-72138",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-72138/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-72138-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-72138-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.72138.html"
+ },
+ {
+  "id": "nga-110067",
+  "title": "Dahlias, Garden at Petit Gennevilliers",
+  "artist": "Gustave Caillebotte",
+  "date": "1893",
+  "group": "NGA open access",
+  "figure": true,
+  "scene": "../../?world=nga-110067",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-110067/thumb.webp"
+   },
+   {
+    "label": "Other side",
+    "src": "nga-110067-rear.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "nga-110067-air.jpg"
+   }
+  ],
+  "reverse": "../../?world=nga-110067&view=reverse",
+  "record": "https://www.nga.gov/collection/art-object-page.110067.html"
+ },
+ {
+  "id": "nga-103172",
+  "title": "Poppies, Isles of Shoals",
+  "artist": "Childe Hassam",
+  "date": "1891",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-103172",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-103172/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-103172-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-103172-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.103172.html"
+ },
+ {
+  "id": "nga-52195",
+  "title": "Orchard in Bloom, Louveciennes",
+  "artist": "Camille Pissarro",
+  "date": "1872",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-52195",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-52195/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-52195-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-52195-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.52195.html"
+ },
+ {
+  "id": "nga-52205",
+  "title": "Picking Flowers",
+  "artist": "Auguste Renoir",
+  "date": "1875",
+  "group": "NGA open access",
+  "figure": true,
+  "scene": "../../?world=nga-52205",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-52205/thumb.webp"
+   },
+   {
+    "label": "Other side",
+    "src": "nga-52205-rear.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "nga-52205-air.jpg"
+   }
+  ],
+  "reverse": "../../?world=nga-52205&view=reverse",
+  "record": "https://www.nga.gov/collection/art-object-page.52205.html"
+ },
+ {
+  "id": "nga-61374",
+  "title": "The Bridge at Argenteuil",
+  "artist": "Claude Monet",
+  "date": "1874",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-61374",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-61374/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-61374-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-61374-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.61374.html"
+ },
+ {
+  "id": "nga-52186",
+  "title": "Argenteuil",
+  "artist": "Claude Monet",
+  "date": "c. 1872",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-52186",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-52186/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-52186-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-52186-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.52186.html"
+ },
+ {
+  "id": "nga-52187",
+  "title": "Ships Riding on the Seine at Rouen",
+  "artist": "Claude Monet",
+  "date": "1872/1873",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-52187",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-52187/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-52187-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-52187-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.52187.html"
+ },
+ {
+  "id": "nga-52188",
+  "title": "Bridge at Argenteuil on a Gray Day",
+  "artist": "Claude Monet",
+  "date": "c. 1876",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-52188",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-52188/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-52188-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-52188-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.52188.html"
+ },
+ {
+  "id": "nga-46655",
+  "title": "The Seine at Giverny",
+  "artist": "Claude Monet",
+  "date": "1897",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-46655",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-46655/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-46655-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-46655-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.46655.html"
+ },
+ {
+  "id": "nga-46652",
+  "title": "Banks of the Seine, Vétheuil",
+  "artist": "Claude Monet",
+  "date": "1880",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-46652",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-46652/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-46652-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-46652-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.46652.html"
+ },
+ {
+  "id": "nga-46653",
+  "title": "Woman Seated under the Willows",
+  "artist": "Claude Monet",
+  "date": "1880",
+  "group": "NGA open access",
+  "figure": true,
+  "scene": "../../?world=nga-46653",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-46653/thumb.webp"
+   },
+   {
+    "label": "Other side",
+    "src": "nga-46653-rear.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "nga-46653-air.jpg"
+   }
+  ],
+  "reverse": "../../?world=nga-46653&view=reverse",
+  "record": "https://www.nga.gov/collection/art-object-page.46653.html"
+ },
+ {
+  "id": "nga-39759",
+  "title": "Oarsmen at Chatou",
+  "artist": "Auguste Renoir",
+  "date": "1879",
+  "group": "NGA open access",
+  "figure": true,
+  "scene": "../../?world=nga-39759",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-39759/thumb.webp"
+   },
+   {
+    "label": "Other side",
+    "src": "nga-39759-rear.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "nga-39759-air.jpg"
+   }
+  ],
+  "reverse": "../../?world=nga-39759&view=reverse",
+  "record": "https://www.nga.gov/collection/art-object-page.39759.html"
+ },
+ {
+  "id": "nga-66404",
+  "title": "Skiffs",
+  "artist": "Gustave Caillebotte",
+  "date": "1877",
+  "group": "NGA open access",
+  "figure": true,
+  "scene": "../../?world=nga-66404",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-66404/thumb.webp"
+   },
+   {
+    "label": "Other side",
+    "src": "nga-66404-rear.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "nga-66404-air.jpg"
+   }
+  ],
+  "reverse": "../../?world=nga-66404&view=reverse",
+  "record": "https://www.nga.gov/collection/art-object-page.66404.html"
+ },
+ {
+  "id": "nga-52203",
+  "title": "Regatta at Argenteuil",
+  "artist": "Auguste Renoir",
+  "date": "1874",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-52203",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-52203/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-52203-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-52203-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.52203.html"
+ },
+ {
+  "id": "nga-52202",
+  "title": "Pont Neuf, Paris",
+  "artist": "Auguste Renoir",
+  "date": "1872",
+  "group": "NGA open access",
+  "figure": true,
+  "scene": "../../?world=nga-52202",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-52202/thumb.webp"
+   },
+   {
+    "label": "Other side",
+    "src": "nga-52202-rear.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "nga-52202-air.jpg"
+   }
+  ],
+  "reverse": "../../?world=nga-52202&view=reverse",
+  "record": "https://www.nga.gov/collection/art-object-page.52202.html"
+ },
+ {
+  "id": "nga-46673",
+  "title": "Boulevard des Italiens, Morning, Sunlight",
+  "artist": "Camille Pissarro",
+  "date": "1897",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-46673",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-46673/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-46673-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-46673-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.46673.html"
+ },
+ {
+  "id": "nga-30115",
+  "title": "Allies Day, May 1917",
+  "artist": "Childe Hassam",
+  "date": "1917",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-30115",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-30115/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-30115-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-30115-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.30115.html"
+ },
+ {
+  "id": "nga-52199",
+  "title": "Place du Carrousel, Paris",
+  "artist": "Camille Pissarro",
+  "date": "1900",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-52199",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-52199/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-52199-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-52199-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.52199.html"
+ },
+ {
+  "id": "nga-52375",
+  "title": "Amsterdam Street Scene",
+  "artist": "Adrianus Eversen",
+  "date": "Undated",
+  "group": "NGA open access",
+  "figure": true,
+  "scene": "../../?world=nga-52375",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-52375/thumb.webp"
+   },
+   {
+    "label": "Other side",
+    "src": "nga-52375-rear.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "nga-52375-air.jpg"
+   }
+  ],
+  "reverse": "../../?world=nga-52375&view=reverse",
+  "record": "https://www.nga.gov/collection/art-object-page.52375.html"
+ },
+ {
+  "id": "nga-52446",
+  "title": "Madison Square, Snow",
+  "artist": "Allen Tucker",
+  "date": "1904",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-52446",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-52446/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-52446-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-52446-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.52446.html"
+ },
+ {
+  "id": "nga-53595",
+  "title": "City Hall at Thorn",
+  "artist": "Eduard Gaertner",
+  "date": "1848",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-53595",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-53595/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-53595-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-53595-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.53595.html"
+ },
+ {
+  "id": "nga-89681",
+  "title": "View of the Louvre",
+  "artist": "Stanislas Lépine",
+  "date": "1880/1886",
+  "group": "NGA open access",
+  "figure": true,
+  "scene": "../../?world=nga-89681",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-89681/thumb.webp"
+   },
+   {
+    "label": "Other side",
+    "src": "nga-89681-rear.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "nga-89681-air.jpg"
+   }
+  ],
+  "reverse": "../../?world=nga-89681&view=reverse",
+  "record": "https://www.nga.gov/collection/art-object-page.89681.html"
+ },
+ {
+  "id": "nga-54132",
+  "title": "Volendam Street Scene",
+  "artist": "Robert Henri",
+  "date": "1910",
+  "group": "NGA open access",
+  "figure": true,
+  "scene": "../../?world=nga-54132",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-54132/thumb.webp"
+   },
+   {
+    "label": "Other side",
+    "src": "nga-54132-rear.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "nga-54132-air.jpg"
+   }
+  ],
+  "reverse": "../../?world=nga-54132&view=reverse",
+  "record": "https://www.nga.gov/collection/art-object-page.54132.html"
+ },
+ {
+  "id": "nga-135093",
+  "title": "View Down a Dutch Canal",
+  "artist": "Jan van der Heyden",
+  "date": "c. 1670",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-135093",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-135093/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-135093-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-135093-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.135093.html"
+ },
+ {
+  "id": "nga-61253",
+  "title": "Tropical Forest with Monkeys",
+  "artist": "Henri Rousseau",
+  "date": "1910",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-61253",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-61253/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-61253-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-61253-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.61253.html"
+ },
+ {
+  "id": "nga-46690",
+  "title": "The Road in the Woods",
+  "artist": "Alfred Sisley",
+  "date": "1879",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-46690",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-46690/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-46690-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-46690-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.46690.html"
+ },
+ {
+  "id": "nga-1219",
+  "title": "Forest Scene",
+  "artist": "Jacob van Ruisdael",
+  "date": "c. 1655",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-1219",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-1219/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-1219-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-1219-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.1219.html"
+ },
+ {
+  "id": "nga-1149",
+  "title": "The Forest of Coubron",
+  "artist": "Jean-Baptiste-Camille Corot",
+  "date": "1872",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-1149",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-1149/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-1149-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-1149-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.1149.html"
+ },
+ {
+  "id": "nga-46584",
+  "title": "Forest of Fontainebleau",
+  "artist": "Jean-Baptiste-Camille Corot",
+  "date": "1834",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-46584",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-46584/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-46584-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-46584-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.46584.html"
+ },
+ {
+  "id": "nga-46585",
+  "title": "Rocks in the Forest of Fontainebleau",
+  "artist": "Jean-Baptiste-Camille Corot",
+  "date": "1860/1865",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-46585",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-46585/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-46585-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-46585-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.46585.html"
+ },
+ {
+  "id": "nga-56571",
+  "title": "Forest in the Morning Light",
+  "artist": "Asher Brown Durand",
+  "date": "c. 1855",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-56571",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-56571/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-56571-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-56571-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.56571.html"
+ },
+ {
+  "id": "nga-74993",
+  "title": "Forest Interior with a Waterfall, Papigno",
+  "artist": "André Giroux",
+  "date": "1825/1830",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-74993",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-74993/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-74993-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-74993-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.74993.html"
+ },
+ {
+  "id": "nga-53138",
+  "title": "Rendezvous in the Forest",
+  "artist": "Henri Rousseau",
+  "date": "1889",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-53138",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-53138/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-53138-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-53138-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.53138.html"
+ },
+ {
+  "id": "nga-30231",
+  "title": "The Stream (Le Ruisseau du Puits-Noir; vallée de la Loue)",
+  "artist": "Gustave Courbet",
+  "date": "1855",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-30231",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-30231/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-30231-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-30231-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.30231.html"
+ },
+ {
+  "id": "nga-50727",
+  "title": "A View of the Mountain Pass Called the Notch of the White Mountains (Crawford Notch)",
+  "artist": "Thomas Cole",
+  "date": "1839",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-50727",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-50727/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-50727-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-50727-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.50727.html"
+ },
+ {
+  "id": "nga-71025",
+  "title": "Sunrise in the Catskills",
+  "artist": "Thomas Cole",
+  "date": "1826",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-71025",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-71025/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-71025-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-71025-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.71025.html"
+ },
+ {
+  "id": "nga-71503",
+  "title": "Lake Lucerne",
+  "artist": "Albert Bierstadt",
+  "date": "1858",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-71503",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-71503/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-71503-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-71503-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.71503.html"
+ },
+ {
+  "id": "nga-82648",
+  "title": "Green River Cliffs, Wyoming",
+  "artist": "Thomas Moran",
+  "date": "1881",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-82648",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-82648/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-82648-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-82648-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.82648.html"
+ },
+ {
+  "id": "nga-50299",
+  "title": "El Rio de Luz (The River of Light)",
+  "artist": "Frederic Edwin Church",
+  "date": "1877",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-50299",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-50299/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-50299-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-50299-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.50299.html"
+ },
+ {
+  "id": "nga-127219",
+  "title": "Swiss Landscape",
+  "artist": "Alexandre Calame",
+  "date": "c. 1830",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-127219",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-127219/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-127219-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-127219-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.127219.html"
+ },
+ {
+  "id": "nga-73436",
+  "title": "Warwick Castle, England",
+  "artist": "Jasper Francis Cropsey",
+  "date": "1857",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-73436",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-73436/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-73436-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-73436-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.73436.html"
+ },
+ {
+  "id": "nga-130555",
+  "title": "Northern Landscape, Spring",
+  "artist": "Caspar David Friedrich",
+  "date": "c. 1825",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-130555",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-130555/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-130555-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-130555-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.130555.html"
+ },
+ {
+  "id": "nga-74990",
+  "title": "View of Bozen with a Painter",
+  "artist": "Jules Coignet",
+  "date": "1837",
+  "group": "NGA open access",
+  "figure": true,
+  "scene": "../../?world=nga-74990",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-74990/thumb.webp"
+   },
+   {
+    "label": "Other side",
+    "src": "nga-74990-rear.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "nga-74990-air.jpg"
+   }
+  ],
+  "reverse": "../../?world=nga-74990&view=reverse",
+  "record": "https://www.nga.gov/collection/art-object-page.74990.html"
+ },
+ {
+  "id": "nga-56570",
+  "title": "View on Lake George",
+  "artist": "John William Casilear",
+  "date": "1857",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-56570",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-56570/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-56570-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-56570-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.56570.html"
+ },
+ {
+  "id": "nga-66425",
+  "title": "Cliffs at Pourville",
+  "artist": "Claude Monet",
+  "date": "1882",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-66425",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-66425/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-66425-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-66425-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.66425.html"
+ },
+ {
+  "id": "nga-46485",
+  "title": "Beach in Normandy",
+  "artist": "Gustave Courbet",
+  "date": "c. 1872/1875",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-46485",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-46485/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-46485-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-46485-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.46485.html"
+ },
+ {
+  "id": "nga-66408",
+  "title": "Calm Sea",
+  "artist": "Gustave Courbet",
+  "date": "1866",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-66408",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-66408/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-66408-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-66408-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.66408.html"
+ },
+ {
+  "id": "nga-53125",
+  "title": "Boats on a Beach, Etretat",
+  "artist": "Gustave Courbet",
+  "date": "c. 1872/1875",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-53125",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-53125/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-53125-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-53125-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.53125.html"
+ },
+ {
+  "id": "nga-50729",
+  "title": "The Much Resounding Sea",
+  "artist": "Thomas Moran",
+  "date": "1884",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-50729",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-50729/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-50729-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-50729-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.50729.html"
+ },
+ {
+  "id": "nga-126131",
+  "title": "Newport Mountain, Mount Desert",
+  "artist": "Frederic Edwin Church",
+  "date": "1851",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-126131",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-126131/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-126131-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-126131-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.126131.html"
+ },
+ {
+  "id": "nga-126132",
+  "title": "Fog off Mount Desert",
+  "artist": "Frederic Edwin Church",
+  "date": "1850",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-126132",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-126132/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-126132-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-126132-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.126132.html"
+ },
+ {
+  "id": "nga-61361",
+  "title": "Coast of Brittany",
+  "artist": "Eugène Boudin",
+  "date": "1870",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-61361",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-61361/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-61361-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-61361-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.61361.html"
+ },
+ {
+  "id": "nga-52261",
+  "title": "Beach near Etretat",
+  "artist": "Jean-Baptiste-Camille Corot",
+  "date": "c. 1872",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-52261",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-52261/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-52261-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-52261-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.52261.html"
+ },
+ {
+  "id": "nga-82649",
+  "title": "Italian Coast Scene with Ruined Tower",
+  "artist": "Thomas Cole",
+  "date": "1838",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-82649",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-82649/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-82649-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-82649-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.82649.html"
+ },
+ {
+  "id": "nga-46657",
+  "title": "Palazzo da Mula, Venice",
+  "artist": "Claude Monet",
+  "date": "1908",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-46657",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-46657/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-46657-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-46657-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.46657.html"
+ },
+ {
+  "id": "nga-117",
+  "title": "Approach to Venice",
+  "artist": "Joseph Mallord William Turner",
+  "date": "1844",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-117",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-117/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-117-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-117-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.117.html"
+ },
+ {
+  "id": "nga-1224",
+  "title": "Venice: The Dogana and San Giorgio Maggiore",
+  "artist": "Joseph Mallord William Turner",
+  "date": "1834",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-1224",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-1224/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-1224-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-1224-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.1224.html"
+ },
+ {
+  "id": "nga-46089",
+  "title": "The Dogana and Santa Maria della Salute, Venice",
+  "artist": "Joseph Mallord William Turner",
+  "date": "1843",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-46089",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-46089/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-46089-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-46089-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.46089.html"
+ },
+ {
+  "id": "nga-119184",
+  "title": "The Grand Canal",
+  "artist": "Richard Parkes Bonington",
+  "date": "1826/1827",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-119184",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-119184/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-119184-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-119184-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.119184.html"
+ },
+ {
+  "id": "nga-53579",
+  "title": "The Flags, Saint Mark's, Venice - Fête Day",
+  "artist": "Eugène Vail",
+  "date": "c. 1903",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-53579",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-53579/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-53579-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-53579-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.53579.html"
+ },
+ {
+  "id": "nga-130890",
+  "title": "The Church of San Trovaso, Venice",
+  "artist": "Jules-Romain Joyant",
+  "date": "c. 1830",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-130890",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-130890/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-130890-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-130890-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.130890.html"
+ },
+ {
+  "id": "nga-130891",
+  "title": "The Scuola di San Marco, Venice",
+  "artist": "Jules-Romain Joyant",
+  "date": "c. 1830",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-130891",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-130891/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-130891-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-130891-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.130891.html"
+ },
+ {
+  "id": "nga-71554",
+  "title": "View of an Italian Port",
+  "artist": "Nicolaes Pietersz Berchem",
+  "date": "early 1660s",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-71554",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-71554/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-71554-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-71554-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.71554.html"
+ },
+ {
+  "id": "nga-61360",
+  "title": "Festival in the Harbor of Honfleur",
+  "artist": "Eugène Boudin",
+  "date": "1858",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-61360",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-61360/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-61360-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-61360-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.61360.html"
+ },
+ {
+  "id": "nga-46523",
+  "title": "The Houses of Parliament, Sunset",
+  "artist": "Claude Monet",
+  "date": "1903",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-46523",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-46523/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-46523-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-46523-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.46523.html"
+ },
+ {
+  "id": "nga-61377",
+  "title": "Waterloo Bridge, London, at Dusk",
+  "artist": "Claude Monet",
+  "date": "1904",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-61377",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-61377/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-61377-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-61377-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.61377.html"
+ },
+ {
+  "id": "nga-1225",
+  "title": "Keelmen Heaving in Coals by Moonlight",
+  "artist": "Joseph Mallord William Turner",
+  "date": "1835",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-1225",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-1225/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-1225-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-1225-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.1225.html"
+ },
+ {
+  "id": "nga-71369",
+  "title": "Moonlit Landscape with Bridge",
+  "artist": "Aert van der Neer",
+  "date": "probably 1648/1650",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-71369",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-71369/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-71369-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-71369-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.71369.html"
+ },
+ {
+  "id": "nga-54127",
+  "title": "Bay of New York, Sunset",
+  "artist": "Thomas Chambers",
+  "date": "mid 19th century",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-54127",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-54127/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-54127-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-54127-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.54127.html"
+ },
+ {
+  "id": "nga-50281",
+  "title": "Rio de Janeiro Bay",
+  "artist": "Martin Johnson Heade",
+  "date": "1864",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-50281",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-50281/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-50281-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-50281-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.50281.html"
+ },
+ {
+  "id": "nga-47184",
+  "title": "Sunset",
+  "artist": "Winslow Homer",
+  "date": "c. 1875",
+  "group": "NGA open access",
+  "figure": true,
+  "scene": "../../?world=nga-47184",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-47184/thumb.webp"
+   },
+   {
+    "label": "Other side",
+    "src": "nga-47184-rear.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "nga-47184-air.jpg"
+   }
+  ],
+  "reverse": "../../?world=nga-47184&view=reverse",
+  "record": "https://www.nga.gov/collection/art-object-page.47184.html"
+ },
+ {
+  "id": "nga-106339",
+  "title": "River Scene with Windmill and Boats, Evening",
+  "artist": "Anthonie van Borssom",
+  "date": "probably 1655-1660",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-106339",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-106339/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-106339-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-106339-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.106339.html"
+ },
+ {
+  "id": "nga-98647",
+  "title": "Mountain Landscape at Sunset",
+  "artist": "Jean Honoré Fragonard",
+  "date": "c. 1765",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-98647",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-98647/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-98647-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-98647-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.98647.html"
+ },
+ {
+  "id": "nga-45872",
+  "title": "Morning Haze",
+  "artist": "Claude Monet",
+  "date": "1888",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-45872",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-45872/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-45872-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-45872-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.45872.html"
+ },
+ {
+  "id": "nga-1146",
+  "title": "The White Horse",
+  "artist": "John Constable",
+  "date": "1818-1819",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-1146",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-1146/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-1146-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-1146-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.1146.html"
+ },
+ {
+  "id": "nga-1147",
+  "title": "Wivenhoe Park, Essex",
+  "artist": "John Constable",
+  "date": "1816",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-1147",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-1147/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-1147-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-1147-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.1147.html"
+ },
+ {
+  "id": "nga-62641",
+  "title": "First Snow at Veneux-Nadon",
+  "artist": "Alfred Sisley",
+  "date": "1878",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-62641",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-62641/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-62641-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-62641-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.62641.html"
+ },
+ {
+  "id": "nga-52221",
+  "title": "Maison de la Poste, Cagnes",
+  "artist": "Auguste Renoir",
+  "date": "1906/1907",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-52221",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-52221/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-52221-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-52221-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.52221.html"
+ },
+ {
+  "id": "nga-54129",
+  "title": "Houses in Provence: The Riaux Valley near L'Estaque",
+  "artist": "Paul Cezanne",
+  "date": "c. 1883",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-54129",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-54129/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-54129-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-54129-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.54129.html"
+ },
+ {
+  "id": "nga-66406",
+  "title": "The Bend in the Road",
+  "artist": "Paul Cezanne",
+  "date": "1900/1906",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-66406",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-66406/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-66406-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-66406-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.66406.html"
+ },
+ {
+  "id": "nga-66429",
+  "title": "The Fence",
+  "artist": "Camille Pissarro",
+  "date": "1872",
+  "group": "NGA open access",
+  "figure": true,
+  "scene": "../../?world=nga-66429",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-66429/thumb.webp"
+   },
+   {
+    "label": "Other side",
+    "src": "nga-66429-rear.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "nga-66429-air.jpg"
+   }
+  ],
+  "reverse": "../../?world=nga-66429&view=reverse",
+  "record": "https://www.nga.gov/collection/art-object-page.66429.html"
+ },
+ {
+  "id": "nga-56572",
+  "title": "A Pastoral Scene",
+  "artist": "Asher Brown Durand",
+  "date": "1858",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-56572",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-56572/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-56572-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-56572-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.56572.html"
+ },
+ {
+  "id": "nga-116570",
+  "title": "Farmhouse at Le Pouldu",
+  "artist": "Paul Sérusier",
+  "date": "1890",
+  "group": "NGA open access",
+  "figure": true,
+  "scene": "../../?world=nga-116570",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-116570/thumb.webp"
+   },
+   {
+    "label": "Other side",
+    "src": "nga-116570-rear.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "nga-116570-air.jpg"
+   }
+  ],
+  "reverse": "../../?world=nga-116570&view=reverse",
+  "record": "https://www.nga.gov/collection/art-object-page.116570.html"
+ },
+ {
+  "id": "nga-46005",
+  "title": "Country House in a Park",
+  "artist": "Jacob van Ruisdael",
+  "date": "c. 1675",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-46005",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-46005/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-46005-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-46005-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.46005.html"
+ },
+ {
+  "id": "nga-30228",
+  "title": "Breezing Up (A Fair Wind)",
+  "artist": "Winslow Homer",
+  "date": "1873-1876",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-30228",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-30228/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-30228-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-30228-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.30228.html"
+ },
+ {
+  "id": "nga-61383",
+  "title": "The Lighthouse at Honfleur",
+  "artist": "Georges Seurat",
+  "date": "1886",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-61383",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-61383/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-61383-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-61383-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.61383.html"
+ },
+ {
+  "id": "nga-52244",
+  "title": "Oyster Sloop, Cos Cob",
+  "artist": "Childe Hassam",
+  "date": "1902",
+  "group": "NGA open access",
+  "figure": true,
+  "scene": "../../?world=nga-52244",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-52244/thumb.webp"
+   },
+   {
+    "label": "Other side",
+    "src": "nga-52244-rear.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "nga-52244-air.jpg"
+   }
+  ],
+  "reverse": "../../?world=nga-52244&view=reverse",
+  "record": "https://www.nga.gov/collection/art-object-page.52244.html"
+ },
+ {
+  "id": "nga-62640",
+  "title": "Siberian Dogs in the Snow",
+  "artist": "Franz Marc",
+  "date": "1909/1910",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-62640",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-62640/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-62640-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-62640-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.62640.html"
+ },
+ {
+  "id": "nga-52166",
+  "title": "Bridge on the Saône River at Mâcon",
+  "artist": "Jean-Baptiste-Camille Corot",
+  "date": "1834",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-52166",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-52166/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-52166-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-52166-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.52166.html"
+ },
+ {
+  "id": "nga-52160",
+  "title": "Yacht Basin at Trouville-Deauville",
+  "artist": "Eugène Boudin",
+  "date": "probably 1895/1896",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-52160",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-52160/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-52160-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-52160-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.52160.html"
+ },
+ {
+  "id": "nga-46689",
+  "title": "The Banks of the Oise",
+  "artist": "Alfred Sisley",
+  "date": "1877/1878",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-46689",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-46689/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-46689-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-46689-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.46689.html"
+ },
+ {
+  "id": "nga-66436",
+  "title": "Flood at Port-Marly",
+  "artist": "Alfred Sisley",
+  "date": "1872",
+  "group": "NGA open access",
+  "figure": false,
+  "scene": "../../?world=nga-66436",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-66436/thumb.webp"
+   },
+   {
+    "label": "Walk",
+    "src": "../studies/nga-66436-walk.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "../studies/nga-66436-air.jpg"
+   }
+  ],
+  "record": "https://www.nga.gov/collection/art-object-page.66436.html"
+ },
+ {
+  "id": "nga-61379",
+  "title": "Woman with a Parasol - Madame Monet and Her Son",
+  "artist": "Claude Monet",
+  "date": "1875",
+  "group": "NGA open access",
+  "figure": true,
+  "scene": "../../?world=nga-61379",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-61379/thumb.webp"
+   },
+   {
+    "label": "Other side",
+    "src": "nga-61379-rear.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "nga-61379-air.jpg"
+   }
+  ],
+  "reverse": "../../?world=nga-61379&view=reverse",
+  "record": "https://www.nga.gov/collection/art-object-page.61379.html"
+ },
+ {
+  "id": "nga-43430",
+  "title": "Ville-d'Avray",
+  "artist": "Jean-Baptiste-Camille Corot",
+  "date": "c. 1865",
+  "group": "NGA open access",
+  "figure": true,
+  "scene": "../../?world=nga-43430",
+  "views": [
+   {
+    "label": "Original",
+    "src": "../../art/nga-43430/thumb.webp"
+   },
+   {
+    "label": "Other side",
+    "src": "nga-43430-rear.jpg"
+   },
+   {
+    "label": "Jump",
+    "src": "nga-43430-air.jpg"
+   }
+  ],
+  "reverse": "../../?world=nga-43430&view=reverse",
+  "record": "https://www.nga.gov/collection/art-object-page.43430.html"
+ }
+]

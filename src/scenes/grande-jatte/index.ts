@@ -3,7 +3,17 @@ import { makeAtelier, type AtelierContext } from '../../atelier';
 import { buildFarBank, buildParkBackdrop } from './backdrop';
 import { BARK, BARK_SHADE, crown, foliage, parkTree, type Cloud } from './flora';
 import { SUN, stipple, tube, type Part, type V3 } from './make';
-import { buildBenchAndPeople, buildBoats, buildJetty, buildRiver } from './props';
+import {
+  backDepth,
+  buildBenchAndPeople,
+  buildBoats,
+  buildJetty,
+  buildRiver,
+  COMPANION_BACK,
+  dressBack,
+  dressCanopy,
+  PARASOL_LADY_BACK,
+} from './props';
 import { bounded, height } from './terrain';
 import {
   ALLEE,
@@ -13,7 +23,9 @@ import {
   FIGURES,
   LEFT_CROWN,
   LEFT_TRUNK,
+  NEAR_MAN,
   NEAR_PARASOL,
+  NEAR_WOMAN,
   RED_PARASOL,
   RODS,
   type Trace,
@@ -97,10 +109,17 @@ function build(a: AtelierContext): void {
   const nearWoman = get('near-woman');
   const nearParasol = reliefOf(a, NEAR_PARASOL);
   nearWoman.group.add(nearParasol.group);
-  rod(a, 'near-parasol:shaft', RODS.parasolShaft, nearWoman.depth + 0.02, nearParasol.depth, 0.006, '#3a3438', nearParasol.group);
+  // the shaft joins the far sheet of her shoulder to the far sheet of the canopy, so the parasol is held from behind too
+  const [shaftU, shaftV, hubU, hubV] = RODS.parasolShaft;
+  const shaftFrom = backDepth(a, nearWoman.group.getObjectByName('near-woman:volume'), shaftU, shaftV) ?? nearWoman.depth + 0.02;
+  const shaftTo = backDepth(a, nearParasol.group.getObjectByName('near-parasol:volume'), hubU, hubV) ?? nearParasol.depth;
+  rod(a, 'near-parasol:shaft', RODS.parasolShaft, shaftFrom, shaftTo, 0.006, '#3a3438', nearParasol.group);
+  dressCanopy(a, nearParasol.group, 'near-parasol', NEAR_PARASOL.outline, nearParasol.depth, [hubU, hubV]);
   a.mark('parasol', nearParasol.group, a.pixel(0.861905, 0.111901, nearParasol.depth));
+  dressBack(a, nearWoman.group, 'near-woman', NEAR_WOMAN.outline, PARASOL_LADY_BACK);
   const nearMan = get('near-man');
   rod(a, 'near-man:cane', RODS.gentCane, nearMan.depth - 0.1, nearMan.depth + 0.45, 0.0055, '#3a3438', nearMan.group);
+  dressBack(a, nearMan.group, 'near-man', NEAR_MAN.outline, COMPANION_BACK);
 
   // reclining party: the silk hat is the measured landmark; the cane is a real stick
   const topHat = get('top-hat-man');

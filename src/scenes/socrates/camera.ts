@@ -19,7 +19,7 @@ import * as THREE from 'three';
  *
  * Ground contacts (from the painting's feet, block and leg bases):
  *  boy's feet 5.5 m, bed legs 5.9 m, Crito's block 5.2 m, Plato's block
- *  6.1 m, back wall 7.55 m, far arch 15 m.
+ *  6.1 m, painted back wall 7.55 m (built 9.35 m back, see WALL_Z), far arch 15 m.
  */
 export const EYE = 1.55;
 export const FOV = 32;
@@ -27,8 +27,15 @@ export const EYE_LINE = 0.42;
 const TAN_V = Math.tan(((FOV / 2) * Math.PI) / 180);
 export const PITCH = (Math.atan((EYE_LINE - 0.5) * 2 * TAN_V) * 180) / Math.PI;
 
-/** back wall plane (the painted wall), forward distance */
-export const WALL_Z = -7.55;
+/** the painted back wall, forward distance as measured from the eye */
+export const WALL_PAINT_Z = -7.55;
+/**
+ * the built back wall, moved back from the painted plane to leave a walkable aisle behind the
+ * cast. Its door is the painted one scaled about the eye, so the image is unchanged.
+ */
+export const WALL_Z = -9.35;
+/** scale from the painted wall to the built one: a homothety about the eye keeps every ray */
+const HOMO = WALL_Z / WALL_PAINT_Z;
 /** wall thickness at the prison door */
 export const WALL_T = 0.6;
 /** far end of the passage behind the door (the painted far arch) */
@@ -41,7 +48,17 @@ export const SKEW = 0.198;
  * the original: x -0.88 at the foot, 2.58 m at x -0.95, 3.18 m at x -1.46); the left jamb lies
  * in shadow and keeps its first measure.
  */
-export const DOOR = { x0: -2.895, x1: -0.88, spring: 2.16, crown: 3.28 };
+export const DOOR_PAINT = { x0: -2.895, x1: -0.88, spring: 2.16, crown: 3.28 };
+/** the prison door on the built wall: the painted opening scaled about the eye in x and y */
+export const DOOR = {
+  x0: DOOR_PAINT.x0 * HOMO,
+  x1: DOOR_PAINT.x1 * HOMO,
+  spring: EYE + (DOOR_PAINT.spring - EYE) * HOMO,
+  crown: EYE + (DOOR_PAINT.crown - EYE) * HOMO,
+};
+/** the far arch keeps its measured place: the painted passage carried on by the skew to the far end */
+const FAR_SHIFT = SKEW * (FAR_Z - WALL_PAINT_Z);
+export const FAR_ARCH = { x0: DOOR_PAINT.x0 + FAR_SHIFT, x1: DOOR_PAINT.x1 + FAR_SHIFT };
 
 /** the room the painter stands in */
 export const ROOM = { x0: -4.8, x1: 4.8, back: WALL_Z, front: 4.8, ceiling: 4.45 };
@@ -52,10 +69,10 @@ export const COURSE = 0.3136;
 /** left door into the transverse corridor of the left study */
 export const SIDE_DOOR = { z0: -0.2, z1: 1.7, spring: 1.9, crown: 2.75, depth: 1.15 };
 
-/** x of the passage's left and right walls at depth z (z <= WALL_Z) */
+/** x of the passage's left and right walls at depth z: straight from the door to the far arch */
 export function passage(z: number): [number, number] {
-  const s = SKEW * (z - WALL_Z);
-  return [DOOR.x0 + s, DOOR.x1 + s];
+  const t = (z - WALL_Z) / (FAR_Z - WALL_Z);
+  return [DOOR.x0 + (FAR_ARCH.x0 - DOOR.x0) * t, DOOR.x1 + (FAR_ARCH.x1 - DOOR.x1) * t];
 }
 
 /** height of the door's opening above x (0 outside the opening) */

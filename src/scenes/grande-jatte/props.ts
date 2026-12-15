@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { AtelierContext } from '../../atelier';
 import { ball, lathe, place, rng, slab, stipple, tube, type Part, type V3 } from './make';
 import { JETTY, WATER_Y, shoreX } from './terrain';
+import type { Outline } from './traces';
 
 /* ------------------------------------------------------------------ river */
 
@@ -566,4 +567,182 @@ export function buildBenchAndPeople(a: AtelierContext): void {
   stroller.rotation.y = -2.2;
   stipple(a, 'stroller:figure', gentStanding({ coat: ['#b3a48a', '#a39478', '#c0b296'], coatShade: ['#7d7884'], hat: STRAW }), stroller);
   a.block(9.2, 1.6, 0.3);
+}
+
+/* ------------------------------------------------------------------ painted figures seen from behind */
+
+/** How a painted figure's back is dressed: fabric, collar, belt, hair and trims, all dabbed. */
+export interface BackDress {
+  folds: number;
+  coat: string[];
+  light: string[];
+  collar: string[];
+  belt: string[];
+  hair: string[];
+  accent?: string[];
+  bustle?: boolean;
+  tails?: boolean;
+}
+
+export const PARASOL_LADY_BACK: BackDress = {
+  folds: 4,
+  coat: ['#5e5c70', '#6a6880', '#55536a', '#4a4a5c'],
+  light: ['#a9a6bd', '#b8b2c8', '#9b98ae', '#c6bfd0'],
+  collar: ['#e4dfd0', '#cfc9bb', '#f0ead8'],
+  belt: ['#2a2935', '#3a3848', '#58536a'],
+  hair: ['#5a4640', '#4c3c3a', '#6a5248'],
+  accent: ['#a8473f', '#b85a48', '#c9776a'],
+  bustle: true,
+};
+
+export const COMPANION_BACK: BackDress = {
+  folds: 2,
+  coat: ['#5b5866', '#4f4d5c', '#666475'],
+  light: ['#8f8ca0', '#7d7b8e'],
+  collar: ['#e4dfd0', '#d8d2c2'],
+  belt: ['#2b2a33', '#3a3945'],
+  hair: ['#4a3e3e', '#3d3434'],
+  tails: true,
+};
+
+const hitter = new THREE.Raycaster();
+const BOTH_SIDES = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide });
+
+/** Image-ray direction through (u, v), in world space. */
+const rayDir = (a: AtelierContext, u: number, v: number): THREE.Vector3 => a.pixel(u, v, 1).sub(a.eye).normalize();
+
+/** Far sheet of a relief volume along the painter ray through (u, v): the surface seen from behind. */
+function backPoint(a: AtelierContext, volume: THREE.Object3D | null | undefined, u: number, v: number): THREE.Vector3 | null {
+  if (!volume) return null;
+  const proxy = new THREE.Mesh((volume as THREE.Mesh).geometry, BOTH_SIDES);
+  hitter.set(a.eye, rayDir(a, u, v));
+  const hits = hitter.intersectObject(proxy, false);
+  return hits.length ? hits[hits.length - 1].point.clone() : null;
+}
+
+/** Forward depth (metres) of the far sheet at (u, v), in the painter's own terms. */
+export function backDepth(a: AtelierContext, volume: THREE.Object3D | null | undefined, u: number, v: number): number | null {
+  const p = backPoint(a, volume, u, v);
+  return p ? a.eye.z - p.z : null;
+}
+
+/** The far sheet at (u, v), lifted off the surface toward the viewer behind. */
+function skin(a: AtelierContext, volume: THREE.Object3D | null | undefined, u: number, v: number, lift: number): THREE.Vector3 | null {
+  const p = backPoint(a, volume, u, v);
+  return p ? p.addScaledVector(rayDir(a, u, v), lift) : null;
+}
+
+/** Left and right painted edges of an outline on image row v. */
+function rowSpan(outline: Outline, v: number): [number, number] | null {
+  const xs: number[] = [];
+  for (let i = 0, j = outline.length - 1; i < outline.length; j = i++) {
+    const [ua, va] = outline[j];
+    const [ub, vb] = outline[i];
+    if (va > v !== vb > v) xs.push(ua + ((v - va) * (ub - ua)) / (vb - va));
+  }
+  return xs.length < 2 ? null : [Math.min(...xs), Math.max(...xs)];
+}
+
+/** A tube laid over the far sheet through the given painted points. */
+function strand(a: AtelierContext, volume: THREE.Object3D | null | undefined, pts: [number, number][], lift: number, r: number, palette: string[]): Part | null {
+  const world: V3[] = [];
+  for (const [u, v] of pts) {
+    const p = skin(a, volume, u, v, lift);
+    if (p) world.push(p.toArray() as V3);
+  }
+  return world.length < 2 ? null : { geo: tube(world, [r, r * 0.9], 5, 3), palette };
+}
+
+/** A small swelling of cloth or hair on the far sheet. */
+function swell(a: AtelierContext, volume: THREE.Object3D | null | undefined, u: number, v: number, lift: number, radii: V3, palette: string[]): Part | null {
+  const p = skin(a, volume, u, v, lift);
+  return p ? { geo: place(ball(radii[0], radii[1], radii[2]), p.toArray() as V3), palette } : null;
+}
+
+/**
+ * Dresses the back of a painted figure. Every piece is a stipple mesh lifted off
+ * the far sheet of its own relief volume, so it cannot drift from the body, and
+ * none of it adds to the walkable footprint.
+ */
+export function dressBack(a: AtelierContext, parent: THREE.Object3D, name: string, outline: Outline, d: BackDress): void {
+  const volume = parent.getObjectByName(`${name}:volume`);
+  const vs = outline.map(([, v]) => v);
+  const top = Math.min(...vs);
+  const span = Math.max(...vs) - top;
+  const row = (f: number) => top + f * span;
+  // points along an image row across fraction t0 to t1 of its painted width
+  const across = (v: number, t0: number, t1: number, n: number): [number, number][] => {
+    const s = rowSpan(outline, v);
+    if (!s) return [];
+    const out: [number, number][] = [];
+    for (let i = 0; i <= n; i++) out.push([s[0] + (s[1] - s[0]) * (t0 + ((t1 - t0) * i) / n), v]);
+    return out;
+  };
+  // a run down the figure at fraction t of each row's width
+  const down = (t: number, v0: number, v1: number, n: number): [number, number][] => {
+    const out: [number, number][] = [];
+    for (let i = 0; i <= n; i++) {
+      const v = v0 + ((v1 - v0) * i) / n;
+      const s = rowSpan(outline, v);
+      if (s) out.push([s[0] + (s[1] - s[0]) * t, v]);
+    }
+    return out;
+  };
+  const centre = (v: number): number => {
+    const s = rowSpan(outline, v);
+    return s ? (s[0] + s[1]) / 2 : 0;
+  };
+  const parts: Part[] = [];
+  const add = (p: Part | null): void => {
+    if (p) parts.push(p);
+  };
+
+  // pointillist folds down the skirt, light and shade dabs together
+  for (let k = 0; k < d.folds; k++) {
+    add(strand(a, volume, down((k + 1) / (d.folds + 1), row(0.24), row(0.92), 14), 0.016, 0.012, d.light.concat(d.coat)));
+  }
+  // seam up the centre back
+  add(strand(a, volume, down(0.5, row(0.3), row(0.9), 12), 0.01, 0.007, ['#2c2b36', '#34323f']));
+  // waistband, then a collar in two layers standing off the neck
+  add(strand(a, volume, across(row(0.42), 0.03, 0.97, 12), 0.022, 0.018, d.belt));
+  add(strand(a, volume, across(row(0.2), 0.1, 0.9, 10), 0.02, 0.018, d.collar));
+  add(strand(a, volume, across(row(0.235), 0.06, 0.94, 12), 0.04, 0.014, d.light.concat(d.collar)));
+  // shoulders and the sleeves running down either edge
+  for (const t of [0.04, 0.96]) {
+    const s = rowSpan(outline, row(0.27));
+    if (s) add(swell(a, volume, s[0] + (s[1] - s[0]) * t, row(0.27), 0.03, [0.045, 0.04, 0.05], d.coat));
+    add(strand(a, volume, down(t, row(0.28), row(0.5), 6), 0.03, 0.024, d.coat));
+  }
+  if (d.bustle) add(swell(a, volume, centre(row(0.68)), row(0.68), 0.06, [0.12, 0.09, 0.05], d.light));
+  if (d.tails) for (const t of [0.12, 0.88]) add(strand(a, volume, down(t, row(0.6), row(0.95), 6), 0.02, 0.02, d.coat));
+  // hair up at the back of the head, and a ribbon round it
+  add(swell(a, volume, centre(row(0.05)), row(0.05), 0.02, [0.04, 0.035, 0.035], d.hair));
+  if (d.accent) add(strand(a, volume, across(row(0.08), 0.08, 0.92, 10), 0.016, 0.014, d.accent));
+
+  if (parts.length) stipple(a, `${name}:back`, parts, parent);
+}
+
+/** Ribs and two panel seams on the far sheet of a parasol canopy, running from the shaft's end to the rim. */
+export function dressCanopy(a: AtelierContext, parent: THREE.Object3D, name: string, outline: Outline, depth: number, hub: [number, number]): void {
+  const volume = parent.getObjectByName(`${name}:volume`);
+  const rib = ['#5b5a66', '#6c6a78', '#2e2d36', '#b8a36a'];
+  const parts: Part[] = [];
+  const lerp = (p: [number, number], q: [number, number], t: number): [number, number] => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
+  for (let i = 0; i < outline.length; i += 3) {
+    const [ru, rv] = outline[i];
+    const mid = lerp(hub, [ru, rv], 0.5);
+    const h = skin(a, volume, hub[0], hub[1], 0.01);
+    const m = skin(a, volume, mid[0], mid[1], 0.02);
+    if (!h || !m) continue;
+    const r = a.pixel(ru, rv, depth);
+    parts.push({ geo: tube([h.toArray(), m.toArray(), r.toArray()] as V3[], [0.007, 0.006, 0.005], 5, 3), palette: rib });
+  }
+  // two panel seams, each a ring of the canopy scaled in toward the hub
+  for (const f of [0.35, 0.6]) {
+    const ring: [number, number][] = outline.filter((_, i) => i % 2 === 0).map((q) => lerp(hub, q, f));
+    ring.push(ring[0]);
+    const seam = strand(a, volume, ring, 0.012, 0.006, ['#2e2d36', '#3a3946']);
+    if (seam) parts.push(seam);
+  }
+  if (parts.length) stipple(a, `${name}:ribs`, parts, parent);
 }

@@ -33,6 +33,9 @@ import type { WalkableWorld } from '../world';
 import { analyse, rayOf, MID, NEAR, GROUND, type Analysis, type Mass } from './geometry/analyse';
 import { buildGround, buildMasses, buildScatter, buildShell, planLayout, type Layout } from './geometry/build';
 import { buildStudyTerrain, type StudyTerrain } from './geometry/study-terrain';
+import type * as StudyStage from './geometry/study-stage';
+import type { StudyPerson } from './geometry/study-cast';
+import type { buildStudyPeople } from './geometry/study-people';
 import { buildCountryside } from './geometry/countryside';
 import { fallbackDepth } from './geometry/fallback-depth';
 import { NavGrid } from './geometry/nav';
@@ -49,6 +52,8 @@ export interface ImageWorldOptions {
    * are a countryside chosen from the group and title, in place of the soft scatter.
    */
   studyGroup?: string;
+  /** The registered study's id (e.g. 'nga-52178'), which keys its named people. Uploads leave it out. */
+  studyId?: string;
   signal?: AbortSignal;
   /**
    * Depth (and optional saliency) computed ahead of time for this picture, in
@@ -155,6 +160,15 @@ function pickFeatures(an: Analysis, layout: Layout): Mass[] {
   return chosen;
 }
 
+/** Named people of a registered study; loaded only for studies, so uploads never fetch the cast table. */
+async function studyCast(id: string | undefined): Promise<readonly StudyPerson[]> {
+  if (id === undefined) return [];
+  const { STUDY_CAST } = await import('./geometry/study-cast');
+  return STUDY_CAST[id] ?? [];
+}
+
+type StudyPeople = ReturnType<typeof buildStudyPeople>;
+
 export async function createImageWorld(scene: THREE.Scene, image: HTMLImageElement, options: ImageWorldOptions = {}): Promise<ImageWorld> {
   const { signal } = options;
   const started = performance.now();
@@ -180,6 +194,11 @@ export async function createImageWorld(scene: THREE.Scene, image: HTMLImageEleme
   let paint: Paint | null = null;
   let materials: Materials | null = null;
   let terrain: StudyTerrain | null = null;
+  let people: StudyPeople | null = null;
+  let repaired: THREE.Texture | null = null;
+  let stage: typeof StudyStage | null = null;
+  let cast: readonly StudyPerson[] = [];
+  let stageNote: string | null = null;
   const group = new THREE.Group();
   group.name = `studio:${options.title ?? 'picture'}`;
   let disposed = false;
@@ -193,6 +212,8 @@ export async function createImageWorld(scene: THREE.Scene, image: HTMLImageEleme
     group.clear();
     materials?.dispose();
     terrain?.dispose();
+    people?.dispose();
+    repaired?.dispose();
     paint?.dispose();
     releaseCanvas(plateCanvas);
     plateCanvas = null;
@@ -267,7 +288,15 @@ export async function createImageWorld(scene: THREE.Scene, image: HTMLImageEleme
     }
     if (options.studyGroup !== undefined) {
       // Curated study: the horizon sets the pitch (the curated value, else the fitted one clamped); the analysis holds the same horizon.
-      const horizon = options.horizon ?? clamp(an.horizon, 0.36, 0.67);
+      let horizon = options.horizon ?? clamp(an.horizon, 0.36, 0.67);
+      // Named people stand on the floor: the horizon moves so their feet sit below it with a walkable gap.
+      cast = await studyCast(options.studyId);
+      if (cast.length) {
+        stage = await import('./geometry/study-stage');
+        const staged = stage.stageHorizon(cast, an.view.tan, horizon);
+        horizon = staged.horizon;
+        stageNote = staged.note;
+      }
       an.horizon = horizon;
       an.view.pitch = Math.atan((horizon - 0.5) * 2 * an.view.tan);
     }
@@ -301,7 +330,15 @@ export async function createImageWorld(scene: THREE.Scene, image: HTMLImageEleme
     const nav = new NavGrid(layout.walkCentre[0], layout.walkCentre[1], layout.walkRadius);
     const occupy = (x: number, z: number, r: number): void => nav.occupy(x, z, r);
     // Curated studies: one terrain surface replaces the separate solids, which are not built at all.
-    terrain = options.studyGroup !== undefined ? buildStudyTerrain(an, depth, layout, paint.plate, occupy) : null;
+    // Named people are solids of their own, drawn from the original plate. The terrain is cleared behind them and
+    // repainted from a copy of the plate, so the picture does not show each figure twice when the walker moves.
+    if (cast.length && stage) {
+      people = (await import('./geometry/study-people')).buildStudyPeople(an, cast, paint.plate, occupy);
+      group.add(people.group);
+      if (plateCanvas) repaired = stage.repairPlate(plateCanvas, cast, paint.plate);
+    }
+    const lanes = people ? people.targets.map((t) => ({ x: t[0], depth: -t[2] })) : [];
+    terrain = options.studyGroup !== undefined ? buildStudyTerrain(an, depth, layout, paint.plate, occupy, { lanes, repaired: repaired ?? undefined }) : null;
     const massMeshes = terrain ? new Map<number, THREE.Mesh>() : buildMasses(an, materials, occupy);
     await breathe(signal);
     const ground = buildGround(an, layout, materials.ground);
@@ -384,6 +421,18 @@ export async function createImageWorld(scene: THREE.Scene, image: HTMLImageEleme
       landmarks[mark.name] = mark;
     });
 
+    // Named people: one landmark per figure's feet. The people group is the identity transform, so targets are world positions.
+    const figures = people;
+    if (figures) {
+      figures.targets.forEach((target, k) => {
+        const mark = new THREE.Object3D();
+        mark.name = `person-${k + 1}`;
+        mark.position.set(target[0], target[1], target[2]);
+        figures.group.add(mark);
+        landmarks[mark.name] = mark;
+      });
+    }
+
     // ---- two separate places to walk to: either side of the main feature, else either side of the view
     const main = features.find((f) => (f.kind === 'mass' || f.kind === 'terrain') && nav.inside(f.at.x, f.at.z));
     const targets: [number, number][] = [];
@@ -446,7 +495,7 @@ export async function createImageWorld(scene: THREE.Scene, image: HTMLImageEleme
       walkableArea: Math.round(nav.reachableArea),
       routes,
       buildMs: Math.round(performance.now() - started),
-      notes: [subjects.note, ...an.notes, ...(terrain ? ['one curved surface from measured depth, no separate solids'] : []), ...(scatter.motifs.length ? [`${scatter.motifs.length} soft motifs in the picture's colours round the other bearings`] : [])],
+      notes: [subjects.note, ...an.notes, ...(terrain ? ['one curved surface from measured depth, with the picture\'s own solids not built separately'] : []), ...(stageNote ? [stageNote] : []), ...(people ? [`${cast.length} named people placed as solids, ${people.targets.length} person landmarks, ground repainted behind them`] : []),...(scatter.motifs.length ? [`${scatter.motifs.length} soft motifs in the picture's colours round the other bearings`] : [])],
     };
     if (import.meta.env.DEV) console.info('[studio] built', JSON.stringify(info));
 

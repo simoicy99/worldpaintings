@@ -9,9 +9,9 @@ import { buildRoom } from './room';
 /**
  * Jacques Louis David, The Death of Socrates (1787), The Metropolitan Museum of Art.
  *
- * One stone cell (camera.ts): the painted back wall 7.55 m ahead with the
- * prison door, whose passage runs on, skewed to the left, to the far arch over
- * the stair 15 m away; the bed, blocks and figures between 5.2 and 7.4 m; a
+ * One stone cell (camera.ts): the back wall 9.35 m ahead (painted at 7.55 m)
+ * with the prison door, whose passage runs on to the far arch over the stair
+ * 15 m away; a rear aisle walkable behind the figures; the bed, blocks and figures between 5.2 and 7.4 m; a
  * side door to the dark transverse corridor on the left, buttress piers and a
  * stool on the right, and behind the painter the reverse wall with its high
  * barred daylight recess over a stone seat. Light falls from high on the left,

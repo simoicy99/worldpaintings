@@ -191,7 +191,8 @@ export function buildWoman(paint: THREE.Material, handAtCasement: THREE.Vector3,
     squash: 0.8, seg: 36, sub: 4, wobble: (u, v) => 1 + 0.035 * (1 - v) * Math.sin(u * Math.PI * 22),
   });
   // jacket: peplum and bodice take paint only where the canvas shows them (the mantle's slit and below its hem)
-  const jacket: Skin = { swatch: PAINT.sleeve, proj: 1, mask: bodiceMask, shade: clothLight };
+  // the face gate is tighter than the default so the bodice's sideways and back faces keep their swatch, not painted front canvas
+  const jacket: Skin = { swatch: PAINT.sleeve, proj: 1, mask: bodiceMask, shade: clothLight, face: [0.2, 0.6] };
   b.lathe([[0.218, 0.92], [0.197, 0.985], [0.16, 1.06]], () => [X(694), zw], jacket, { squash: 0.8, seg: 28, wobble: (u) => 1 + 0.03 * Math.sin(u * Math.PI * 16) });
   b.lathe([[0.16, 1.03], [0.17, 1.2], [0.15, 1.29], [0.085, 1.35]], (y) => [X(700), zw + 0.05 * (y - 1.03)], jacket, { squash: 0.72, seg: 24 });
 
@@ -246,7 +247,10 @@ export function buildWoman(paint: THREE.Material, handAtCasement: THREE.Vector3,
   const hoodIn: Skin = { swatch: PAINT.linenShade, proj: 1, mask: hoodMask, shade: liningLight };
   const INSET = 0.004;
   b.surface(56, 24, (u, v) => hoodAt(u, v, 0), hoodOut, { mirrorU: true, orient: (p) => p.clone().sub(hoodC) });
-  b.surface(56, 24, (u, v) => hoodAt(u, v, INSET), hoodIn, { mirrorU: true, orient: (p) => hoodC.clone().sub(p) });
+  // the lining's back cap faces the head, not the painter, so it takes no projected canvas paint (that was the navy at the nape)
+  const liningBack: Skin = { swatch: PAINT.linenShade, shade: (p, n) => { const c = liningLight(p, n); return [c[0] * 0.7, c[1] * 0.7, c[2] * 0.72]; } };
+  b.surface(56, 14, (u, v) => hoodAt(u, 0.6 * v, INSET), liningBack, { mirrorU: true, orient: (p) => hoodC.clone().sub(p) });
+  b.surface(56, 10, (u, v) => hoodAt(u, 0.6 + 0.4 * v, INSET), hoodIn, { mirrorU: true, orient: (p) => hoodC.clone().sub(p) });
   b.surface(56, 1, (u, v) => hoodAt(u, 1, INSET * v).addScaledVector(fwd, 0.003 * Math.sin(Math.PI * v)), hoodOut, { mirrorU: true, orient: () => fwd });
 
   // ---- mantle: linen draped from the neck over both shoulders, slit down the front ------------------
@@ -307,6 +311,24 @@ export function buildWoman(paint: THREE.Material, handAtCasement: THREE.Vector3,
   b.surface(120, 14, (u, v) => mantleAt(u, v, INSET), mantleIn, { mirrorU: true, orient: (p) => low.clone().sub(p) });
   // the hem turned under: a narrow rounded roll joining the two faces
   b.surface(120, 2, (u, v) => mantleAt(u, 1, INSET * v).setY(mantleAt(u, 1, INSET * v).y - 0.002 * Math.sin(Math.PI * v)), mantleIn, { mirrorU: true, orient: () => V(0, -1, 0) });
+
+  // ---- rear panel: closed ivory linen from the hood's lower back down over the mantle collar ----------
+  // unprojected: the linen swatch under a plain window shade, no canvas paint.  It stands a little out
+  // from the dark gap between the hood and the mantle, so it stays outside the head and mantle at y 1.4.
+  // Two layers overlap as folds; the second is clipped to the rear half and tucks under the first's edge.
+  const back = fwd.clone().negate();
+  const panelTop = hc.clone().addScaledVector(back, 0.15);
+  const panelBot = V(-0.02, 1.345, -2.555).addScaledVector(back, 0.02);
+  const panelAt = (s: number, t: number, layer: number): V3 => {
+    const c = panelTop.clone().lerp(panelBot, t);
+    const width = 0.1 + 0.03 * t;
+    const crease = 0.5 + 0.5 * Math.sin(Math.PI * 1.5 * (s + 1) + 0.4);
+    const off = 0.022 - 0.012 * s * s + 0.007 * crease * (1 - 0.4 * t) + layer * (0.01 + 0.006 * crease) * (1 - s * s);
+    return c.addScaledVector(side, width * s).addScaledVector(back, off);
+  };
+  const panelSkin: Skin = { swatch: PAINT.linen, shade: (_p, n) => mix3([0.66, 0.67, 0.73], [1.12, 1.1, 1.04], key(n)) };
+  b.surface(36, 12, (u, v) => panelAt(2 * u - 1, v, 0), panelSkin, { orient: () => back });
+  b.surface(20, 12, (u, v) => panelAt(-1 + 1.3 * u, v, 1), panelSkin, { orient: () => back });
 
   // ---- window arm: wide sleeve, cuff with its lining, forearm tapering to the wrist, hand round the stile ----
   const sleeve = (mask: Mask): Skin => ({ swatch: PAINT.sleeve, proj: 1, mask, shade: clothLight });

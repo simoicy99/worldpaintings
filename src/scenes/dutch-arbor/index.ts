@@ -29,7 +29,21 @@ const SPRING = 1.98;
 const RISE = 0.75;
 const RAIL = 0.98;
 const ZM = -4.75;
-const WIN = { x0: CX - 0.5, x1: CX + 0.5, y0: 1.02, y1: 1.82 };
+/* rear opening: an arch set left of the bower axis, so the painter's sightline behind the back wall passes clear through it */
+const WIN = { x0: -0.69, x1: 0.83, y0: 1.02, sy: 1.94, y1: 2.3 };
+const WCX = (WIN.x0 + WIN.x1) / 2;
+const WA = (WIN.x1 - WIN.x0) / 2;
+const WB = WIN.y1 - WIN.sy;
+/** inside the arched rear opening, grown by pad metres */
+function inOpening(x: number, y: number, pad = 0): boolean {
+  if (x < WIN.x0 - pad || x > WIN.x1 + pad || y < WIN.y0 - pad || y > WIN.y1 + pad) return false;
+  if (y <= WIN.sy) return true;
+  return ((x - WCX) / (WA + pad)) ** 2 + ((y - WIN.sy) / (WB + pad)) ** 2 <= 1;
+}
+/** the painter's sightline through the rear opening: the window's column and the strip of wall and vault that frames it */
+function inSight(p: THREE.Vector3): boolean {
+  return p.x > WIN.x0 - 0.12 && p.x < WIN.x1 + 0.12 && p.y > WIN.y0 - 0.1 && p.y < WIN.y1 + 0.3;
+}
 /* green walk behind it */
 const TX0 = -3.4;
 const TX1 = 4.0;
@@ -37,7 +51,7 @@ const TZ0 = -6.08;
 const TZ1 = -7.5;
 const TCZ = (TZ0 + TZ1) / 2;
 const THW = (TZ0 - TZ1) / 2;
-const TSPRING = 1.75;
+const TSPRING = 2.27;
 const TRISE = 0.6;
 const TRIBS = [-3.4, -2.15, -1.25, -0.42, 0.78, 1.85, 2.9, 4.0];
 /* garden */
@@ -339,17 +353,20 @@ async function build(a: AtelierContext): Promise<void> {
 
   /* ================================================================ the bower */
   const arbor = a.group('arbor');
-  const post = (name: string, x: number, z: number, h: number, parent: THREE.Object3D, w = 0.09): void => {
+  const post = (name: string, x: number, z: number, h: number, parent: THREE.Object3D, w = 0.09, pull = 0): void => {
+    // pull: the moulded trims stop this far short of the window side, so they stay out of the opening
+    const cx = x - pull / 2;
     a.box(`${name}:shaft`, [x, h / 2, z], [w, h, w], WOOD, parent);
     a.box(`${name}:plinth`, [x, 0.06, z], [w + 0.04, 0.12, w + 0.04], WOOD_D, parent);
     a.box(`${name}:plinth-cap`, [x, 0.13, z], [w + 0.02, 0.025, w + 0.02], WOOD_L, parent);
-    a.box(`${name}:collar`, [x, 1.45, z], [w + 0.05, 0.05, w + 0.05], WOOD_L, parent);
-    a.box(`${name}:collar-bead`, [x, 1.41, z], [w + 0.025, 0.025, w + 0.025], WOOD_D, parent);
-    a.box(`${name}:neck`, [x, h - 0.05, z], [w + 0.03, 0.04, w + 0.03], WOOD_D, parent);
-    a.box(`${name}:capital`, [x, h - 0.005, z], [w + 0.07, 0.05, w + 0.07], WOOD_L, parent);
+    a.box(`${name}:collar`, [cx, 1.45, z], [w + 0.05 - pull, 0.05, w + 0.05], WOOD_L, parent);
+    a.box(`${name}:collar-bead`, [cx, 1.41, z], [w + 0.025 - pull, 0.025, w + 0.025], WOOD_D, parent);
+    a.box(`${name}:neck`, [cx, h - 0.05, z], [w + 0.03 - pull, 0.04, w + 0.03], WOOD_D, parent);
+    a.box(`${name}:capital`, [cx, h - 0.005, z], [w + 0.07 - pull, 0.05, w + 0.07], WOOD_L, parent);
   };
   for (const z of [Z0, ZM, Z1]) {
-    post(`arbor:post-L${z}`, XL, z, SPRING, arbor);
+    // the rear left post stands at the new window edge, so its trims are pulled in
+    post(`arbor:post-L${z}`, XL, z, SPRING, arbor, 0.09, z === Z1 ? 0.04 : 0);
     post(`arbor:post-R${z}`, XR, z, SPRING, arbor);
   }
   // front arch: double elliptical rib joined by struts, keystone block
@@ -360,13 +377,18 @@ async function build(a: AtelierContext): Promise<void> {
   // vault: ribs, long laths, crossing diagonals
   const ribs = [Z0, -4.7, -5.35, Z1];
   for (const z of ribs.slice(1)) arc(`arbor:rib${z}`, (t) => vault(t * Math.PI, z), 20, 0.02, WOOD_D, arbor);
-  for (const d of [15, 40, 65, 90, 115, 140, 165]) limb('arbor:lath', vault((d * Math.PI) / 180, Z0), vault((d * Math.PI) / 180, Z1), 0.012, 0.012, LATH, arbor);
+  // laths and cross-timbers that cross the sightline through the opening are left out, the rest stay
+  for (const d of [15, 40, 65, 90, 115, 140, 165]) {
+    const th = (d * Math.PI) / 180;
+    if (!inSight(vault(th, Z0))) limb('arbor:lath', vault(th, Z0), vault(th, Z1), 0.012, 0.012, LATH, arbor);
+  }
   for (let b = 0; b + 1 < ribs.length; b++) {
+    const seen = (t0: number, t1: number) => inSight(vault(t0, ribs[b]).add(vault(t1, ribs[b + 1])).multiplyScalar(0.5));
     for (let k = 0; k < 8; k++) {
       const t0 = (k / 8) * Math.PI;
       const t1 = ((k + 1) / 8) * Math.PI;
-      limb('arbor:cross', vault(t0, ribs[b]), vault(t1, ribs[b + 1]), 0.008, 0.008, LATH, arbor);
-      limb('arbor:cross', vault(t1, ribs[b]), vault(t0, ribs[b + 1]), 0.008, 0.008, LATH, arbor);
+      if (!seen(t0, t1)) limb('arbor:cross', vault(t0, ribs[b]), vault(t1, ribs[b + 1]), 0.008, 0.008, LATH, arbor);
+      if (!seen(t1, t0)) limb('arbor:cross', vault(t1, ribs[b]), vault(t0, ribs[b + 1]), 0.008, 0.008, LATH, arbor);
     }
   }
   // side walls: boarded dado, rails, diamond lattice
@@ -382,17 +404,19 @@ async function build(a: AtelierContext): Promise<void> {
   {
     a.box('arbor:rail-back', [CX, RAIL, Z1], [XR - XL, 0.05, 0.075], WOOD_L, arbor);
     a.box('arbor:midrail-back', [CX, 0.45, Z1], [XR - XL, 0.045, 0.05], WOOD_D, arbor);
-    a.box('arbor:tie-back', [CX, SPRING, Z1], [XR - XL, 0.05, 0.06], WOOD, arbor);
+    // tie beam only on the solid wall either side of the opening, no crossbar across it
+    a.box('arbor:tie-back-L', [(XL + WIN.x0) / 2, SPRING, Z1], [WIN.x0 - XL, 0.05, 0.06], WOOD, arbor);
+    a.box('arbor:tie-back-R', [(WIN.x1 + XR) / 2, SPRING, Z1], [XR - WIN.x1, 0.05, 0.06], WOOD, arbor);
     let i = 0;
     for (let x = XL + 0.12; x < XR - 0.06; x += 0.15) a.box('arbor:board-back', [x, 0.5, Z1], [0.135, 0.92, 0.02], i++ % 2 ? '#232318' : '#29281c', arbor);
-    const wl = WIN.x0 - XL;
-    lattice('arbor:lattice-back-L', (s, t) => V(XL + s, RAIL + t, Z1), wl, SPRING - RAIL, 0.2, arbor);
-    lattice('arbor:lattice-back-R', (s, t) => V(WIN.x1 + s, RAIL + t, Z1), XR - WIN.x1, SPRING - RAIL, 0.2, arbor);
-    for (const x of [WIN.x0, WIN.x1]) a.box('arbor:window-jamb', [x, (RAIL + SPRING) / 2, Z1], [0.05, SPRING - RAIL, 0.06], WOOD, arbor);
-    a.box('arbor:window-sill', [CX, WIN.y0 - 0.01, Z1], [WIN.x1 - WIN.x0 + 0.12, 0.03, 0.12], WOOD_L, arbor);
-    arc('arbor:window-head', (t) => V(WIN.x0 + t * (WIN.x1 - WIN.x0), WIN.y1 - 0.14 + 0.14 * Math.sin(t * Math.PI), Z1), 12, 0.02, WOOD, arbor);
-    for (let k = 1; k < 8; k++) limb('arbor:fan', V(CX, SPRING + 0.02, Z1), vault((k / 8) * Math.PI, Z1), 0.01, 0.01, LATH, arbor);
-    a.ellipsoid('arbor:fan-boss', [CX, SPRING + 0.03, Z1], [0.06, 0.06, 0.03], WOOD_L, arbor);
+    // solid planking either side of the opening, no laths across the rear
+    a.box('arbor:panel-back-L', [(XL + WIN.x0) / 2, (RAIL + SPRING) / 2, Z1], [WIN.x0 - XL, SPRING - RAIL, 0.04], WOOD_D, arbor);
+    a.box('arbor:panel-back-R', [(WIN.x1 + XR) / 2, (RAIL + SPRING) / 2, Z1], [XR - WIN.x1, SPRING - RAIL, 0.04], WOOD_D, arbor);
+    // framed rim: jambs, a moulded arch on the springing line, sill and crown keystone
+    for (const x of [WIN.x0, WIN.x1]) a.box('arbor:window-jamb', [x, (WIN.y0 + WIN.sy) / 2, Z1], [0.05, WIN.sy - WIN.y0, 0.06], WOOD, arbor);
+    a.box('arbor:window-sill', [WCX, WIN.y0 - 0.01, Z1], [WIN.x1 - WIN.x0 + 0.12, 0.03, 0.12], WOOD_L, arbor);
+    arc('arbor:window-head', (t) => V(WCX - WA * Math.cos(t * Math.PI), WIN.sy + WB * Math.sin(t * Math.PI), Z1), 16, 0.022, WOOD, arbor);
+    a.box('arbor:window-keystone', [WCX, WIN.y1 + 0.01, Z1], [0.08, 0.08, 0.06], WOOD_L, arbor);
   }
   // benches: a U of planks on slab supports
   {
@@ -414,18 +438,21 @@ async function build(a: AtelierContext): Promise<void> {
     const inn = new Soup();
     const roofF = (e: number) => (u: number, v: number) => vault(u * Math.PI, Z0 - 0.02 + v * (Z1 - Z0 + 0.04), e);
     const roofN = (u: number) => V(-Math.cos(u * Math.PI), Math.sin(u * Math.PI), 0);
-    blanket(out, roofF(0.08), roofN, 24, 12, { amp: 0.06, hole: 0.1, pal: GREEN_SUN, seed: 3, leaf: 0.7, leafSize: 0.11 });
-    blanket(inn, roofF(0.035), roofN, 24, 12, { amp: 0.025, hole: 0.1, pal: DARK, seed: 3 });
+    const sight = (_u: number, _v: number, p: THREE.Vector3) => inSight(p);
+    blanket(out, roofF(0.08), roofN, 24, 12, { amp: 0.06, hole: 0.1, pal: GREEN_SUN, seed: 3, leaf: 0.7, leafSize: 0.11, skip: sight });
+    blanket(inn, roofF(0.035), roofN, 24, 12, { amp: 0.025, hole: 0.1, pal: DARK, seed: 3, skip: sight });
     for (const [x, sgn, seed] of [[XL, -1, 5], [XR, 1, 7]] as const) {
       const f = (off: number) => (u: number, v: number) => V(x + sgn * off, RAIL + 0.04 + v * (SPRING - RAIL), Z0 + 0.04 + u * (Z1 - Z0 - 0.08));
+      // the left inner cladding sits 1 cm from the window jamb, so its rear run is cleared
+      const rearSide = (_u: number, _v: number, p: THREE.Vector3) => p.z < Z1 + 0.9 && inSight(p);
       blanket(out, f(0.06), () => V(sgn, 0, 0), 14, 8, { amp: 0.085, hole: 0.06, pal: sgn < 0 ? GREEN_SUN : GREEN, seed, leaf: 0.8 });
-      blanket(inn, f(-0.035), () => V(-sgn, 0, 0), 14, 8, { amp: 0.02, hole: 0.06, pal: DARK, seed });
+      blanket(inn, f(-0.035), () => V(-sgn, 0, 0), 14, 8, { amp: 0.02, hole: 0.06, pal: DARK, seed, skip: sgn < 0 ? rearSide : undefined });
     }
     const backF = (off: number) => (u: number, v: number) => {
       const x = XL + u * (XR - XL);
       return V(x, RAIL + 0.04 + v * (vaultY(x) * 0.99 - RAIL - 0.04), Z1 + off);
     };
-    const inWindow = (_u: number, _v: number, p: THREE.Vector3) => p.x > WIN.x0 - 0.06 && p.x < WIN.x1 + 0.06 && p.y < WIN.y1 + 0.02;
+    const inWindow = (_u: number, _v: number, p: THREE.Vector3) => inOpening(p.x, p.y, 0.06);
     blanket(inn, backF(0.035), () => V(0, 0, 1), 16, 12, { amp: 0.02, hole: 0, pal: DARK, seed: 9, skip: inWindow });
     blanket(inn, backF(-0.045), () => V(0, 0, -1), 16, 12, { amp: 0.04, hole: 0, pal: DARK, seed: 9, skip: inWindow, leaf: 0.3, leafPal: HEDGE });
     // leafy ring over the front of the arch, outside the double rib
@@ -562,6 +589,8 @@ async function build(a: AtelierContext): Promise<void> {
     for (const x of TRIBS) {
       arc(`walk:rib${x}`, (t) => tv(t * Math.PI, x), 16, 0.02, WOOD_D, walk);
       for (const z of [TZ0, TZ1]) {
+        // no south post in the bower's back span: it stood in the view through the rear opening
+        if (z === TZ0 && x > XL - 0.05 && x < XR + 0.05) continue;
         a.box('walk:post', [x, TSPRING / 2, z], [0.07, TSPRING, 0.07], WOOD, walk);
         a.box('walk:post-cap', [x, TSPRING, z], [0.11, 0.04, 0.11], WOOD_L, walk);
       }
@@ -607,7 +636,7 @@ async function build(a: AtelierContext): Promise<void> {
     a.box('walk:bench:seat', [2.1, 0.445, -7.28], [1.8, 0.05, 0.28], '#6b6950', walk);
     for (const x of [1.3, 2.1, 2.9]) a.box('walk:bench:support', [x, 0.21, -7.28], [0.05, 0.42, 0.24], '#4f4d38', walk);
     a.rectBlock(1.2, -7.42, 3.0, -7.14);
-    tube('walk:vine', [V(-2.15, 0, TZ0 + 0.06), V(-2.1, 0.6, TZ0 + 0.09), V(-2.2, 1.2, TZ0 + 0.06), V(-2.12, 1.75, TZ0 + 0.05), tv(0.5, -2.3, 0.05), tv(1.1, -2.6, 0.05)], 0.016, '#3a2e1e', walk);
+    tube('walk:vine', [V(-2.15, 0, TZ0 + 0.06), V(-2.1, 0.6, TZ0 + 0.09), V(-2.2, 1.2, TZ0 + 0.06), V(-2.12, TSPRING, TZ0 + 0.05), tv(0.5, -2.3, 0.05), tv(1.1, -2.6, 0.05)], 0.016, '#3a2e1e', walk);
   }
 
   /* ================================================================ garden ground behind the fence line */

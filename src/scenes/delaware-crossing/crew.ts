@@ -29,6 +29,8 @@ interface Figure {
   hat?: { kind: Hat; u: number; v: number; r: number; yaw?: number; tilt?: number; color: string };
   limbs?: Array<{ a: UVD; b: UVD; r0: number; r1: number }>;
   block?: { at: [number, number]; r: number };
+  /** a queue of hair tied behind, hanging from the nape */
+  queue?: boolean;
 }
 
 const FIGS: Figure[] = [
@@ -61,6 +63,7 @@ const FIGS: Figure[] = [
     shape: 'cloth',
     head: { u: 0.286, v: 0.612, r: 0.105 },
     hat: { kind: 'round', u: 0.286, v: 0.585, r: 0.1, color: '#2a2622' },
+    queue: true,
     limbs: [
       { a: [0.272, 0.665, 10.25], b: [0.268, 0.73, 10.12], r0: 0.055, r1: 0.045 },
       { a: [0.315, 0.66, 10.25], b: [0.31, 0.605, 10.1], r0: 0.055, r1: 0.045 },
@@ -88,6 +91,7 @@ const FIGS: Figure[] = [
     shape: 'cloth',
     head: { u: 0.421, v: 0.352, r: 0.112 },
     hat: { kind: 'tricorne', u: 0.427, v: 0.324, r: 0.11, color: '#1d1b1a', yaw: 0.35 },
+    queue: true,
     limbs: [
       // raised left knee and boot on the chest, the other leg behind
       { a: [0.378, 0.548, 10.32], b: [0.366, 0.585, 10.12], r0: 0.09, r1: 0.075 },
@@ -109,6 +113,7 @@ const FIGS: Figure[] = [
     shape: 'cloth',
     head: { u: 0.497, v: 0.388, r: 0.105 },
     hat: { kind: 'tricorne', u: 0.508, v: 0.363, r: 0.105, color: '#1c1a1a', yaw: -0.3 },
+    queue: true,
     limbs: [
       { a: [0.52, 0.415, 10.82], b: [0.536, 0.432, 10.92], r0: 0.055, r1: 0.045 },
       { a: [0.49, 0.42, 10.8], b: [0.52, 0.47, 10.9], r0: 0.055, r1: 0.045 },
@@ -124,6 +129,7 @@ const FIGS: Figure[] = [
     shape: 'cloth',
     head: { u: 0.545, v: 0.47, r: 0.105 },
     hat: { kind: 'fur', u: 0.546, v: 0.456, r: 0.1, color: '#4a3826' },
+    queue: true,
     limbs: [
       { a: [0.53, 0.495, 10.5], b: [0.497, 0.512, 10.38], r0: 0.065, r1: 0.05 },
       { a: [0.57, 0.5, 10.55], b: [0.58, 0.54, 10.7], r0: 0.065, r1: 0.05 },
@@ -203,6 +209,7 @@ const FIGS: Figure[] = [
     shape: 'cloth',
     head: { u: 0.874, v: 0.53, r: 0.11 },
     hat: { kind: 'fur', u: 0.885, v: 0.494, r: 0.12, color: '#6b4d2e', tilt: -0.15 },
+    queue: true,
     limbs: [
       { a: [0.892, 0.57, 10.38], b: [0.913, 0.527, 10.25], r0: 0.065, r1: 0.05 },
       { a: [0.885, 0.6, 10.4], b: [0.921, 0.665, 10.22], r0: 0.065, r1: 0.05 },
@@ -213,6 +220,111 @@ const FIGS: Figure[] = [
     block: { at: [2.92, -10.35], r: 0.28 },
   },
 ];
+
+const HAIR = '#2b221b';
+const WARM = '#6b4a2c';
+const COOL = '#2e3b4a';
+/** the hair of the men, from a dark queue to powdered grey, one tone each */
+const HAIR_TONES = [HAIR, '#4a3a2a', '#6b3a22', '#8a7a66', '#b8a27a', '#d6d0c4'];
+const GORGET = '#2b2620';
+const RIBBON = '#1a1717';
+const STRIPE_RED = '#7a2e24';
+const STRIPE_CREAM = '#b9ab88';
+const FOLD_SHADE = '#5a4128';
+/** overcoat and trim from behind, for the men whose coat differs from their painted front */
+const COATS: Partial<Record<string, [string, string]>> = {
+  'crew: George Washington': ['#18375a', '#c9b27c'],
+  'crew: officer with the colours': ['#2f4d3e', '#d8c08a'],
+  'crew: buckskin man at the staff': ['#6b5a40', '#3a2c1e'],
+};
+/** how far a hat's origin sits above the skull top, in its own radii, so its base never sinks into the head */
+const HAT_LIFT: Record<Hat, number> = { tricorne: 0.05, fur: 0.55, helmet: 0.02, slouch: 0.05, bicorne: 0.3, round: 0.05 };
+
+/** depth of a relief's back sheet: the far side of its volume, where the rear parts begin */
+function backPlane(f: Figure): number {
+  return f.depth + f.thick * (1 - (f.front ?? 0.35));
+}
+
+/** the traced outline's extent on row v, in canvas u (Infinity and -Infinity when the row misses it) */
+function rowSpan(ring: T.Ring, v: number): [number, number] {
+  let lo = Infinity;
+  let hi = -Infinity;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [ui, vi] = ring[i];
+    const [uj, vj] = ring[j];
+    if (vi > v !== vj > v) {
+      const u = uj + ((v - vj) * (ui - uj)) / (vi - vj);
+      lo = Math.min(lo, u);
+      hi = Math.max(hi, u);
+    }
+  }
+  return [lo, hi];
+}
+
+/** the back of a coat: the front colour lifted and warmed, so the rear reads as worn cloth */
+function backCoat(c: string): string {
+  return '#' + new THREE.Color(c).multiplyScalar(1.3).lerp(new THREE.Color('#6a4a2e'), 0.15).getHexString();
+}
+
+/**
+ * the back of a long overcoat: a tailored shoulder narrowing to the traced span of its row, the skirt lofted
+ * out below it, pleats running down the cloth. Returns the cloth and its buff seam, hem and shoulder line.
+ */
+function coatBack(a: AtelierContext, outline: T.Ring, u: number, v: number, back: number): { cloth: THREE.BufferGeometry; trim: THREE.BufferGeometry[] } {
+  const rows = 6;
+  const cols = 10;
+  const grid: THREE.Vector3[][] = [];
+  const pos: number[] = [];
+  for (let i = 0; i <= rows; i++) {
+    const s = i / rows;
+    const vr = v + 0.05 + s * 0.3;
+    const [lo0, hi0] = rowSpan(outline, vr);
+    const ok = hi0 > lo0;
+    const lo = ok ? lo0 : u - 0.05;
+    const hi = ok ? hi0 : u + 0.05;
+    const mid = (lo + hi) / 2;
+    // tailored at the shoulder, flaring out to the skirt
+    const k = 0.9 + 0.22 * s;
+    const row: THREE.Vector3[] = [];
+    for (let j = 0; j <= cols; j++) {
+      const t = j / cols;
+      const uu = mid + (lo - mid + (hi - lo) * t) * k;
+      // a bulge toward the rear with three pleats falling down it
+      const pleat = 0.012 * Math.sin(3 * Math.PI * t) * (1 - 0.4 * s);
+      const p = a.pixel(uu, vr, back + 0.02 + 0.03 * Math.sin(Math.PI * t) + pleat);
+      row.push(p);
+      pos.push(p.x, p.y, p.z);
+    }
+    grid.push(row);
+  }
+  const idx: number[] = [];
+  for (let i = 0; i < rows; i++) {
+    for (let j = 0; j < cols; j++) {
+      const p0 = i * (cols + 1) + j;
+      const p1 = p0 + cols + 1;
+      idx.push(p0, p1, p0 + 1, p0 + 1, p1, p1 + 1);
+    }
+  }
+  const cloth = new THREE.BufferGeometry();
+  cloth.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  cloth.setIndex(idx);
+  cloth.computeVertexNormals();
+  // wound so the cloth faces the rear, away from the painter
+  const centre = (rows >> 1) * (cols + 1) + (cols >> 1);
+  if ((cloth.getAttribute('normal') as THREE.BufferAttribute).getZ(centre) > 0) {
+    for (let i = 0; i < idx.length; i += 3) {
+      const t0 = idx[i + 1];
+      idx[i + 1] = idx[i + 2];
+      idx[i + 2] = t0;
+    }
+    cloth.setIndex(idx);
+    cloth.computeVertexNormals();
+  }
+  const seam = limbGeometry(grid[0][cols >> 1], grid[rows][cols >> 1], 0.009, 0.009, 6);
+  const hem = limbGeometry(grid[rows][0], grid[rows][cols], 0.011, 0.011, 8);
+  const line = limbGeometry(grid[0][0], grid[0][cols], 0.011, 0.011, 8);
+  return { cloth, trim: [seam, hem, line] };
+}
 
 export interface Crew {
   washington: THREE.Group;
@@ -227,45 +339,131 @@ export function buildCrew(a: AtelierContext): Crew {
   const root = a.group('crew');
   const rnd = seeded(1776);
 
-  // everything inside the gunwale no single figure claims: far-side men, packs, stocks. Rounded as a
-  // soft cloth mass (not a hard flat card) and wearing the hull's warm shadow on its back and base,
-  // so from off the painter's axis it reads as a huddled mass of men, not a flat black rectangle with
-  // a straight cut base standing behind the rowers.
-  const crowd = relief(a, 'crew: far-side crowd', T.CROWD, 10.9, 0.45, '#39312a', 'cloth', 0.32);
+  // everything inside the gunwale no single figure claims: far-side men, packs, stocks. A strip above
+  // the gunwale, a 3 cm sheet at 10.2 m: its painted front is the canvas, and from a rear camera it
+  // sits behind the back of every man deeper than it (Washington, the officer, the rowers), so it no
+  // longer stands as a slab between the viewer and the crew.
+  const crowd = relief(a, 'crew: far-side crowd', T.CROWD, 10.2, 0.03, '#39312a', 'cloth', 0.5);
   const crowdMat = materialOf(crowd) ?? a.material('#39312a');
 
   const groups: Record<string, THREE.Group> = {};
   let hatMesh: THREE.Mesh | null = null;
+  // one material per colour, shared by all the rear parts (the scene owns and disposes them)
+  const mats = new Map<string, THREE.Material>();
+  const matOf = (c: string): THREE.Material => {
+    let m = mats.get(c);
+    if (!m) mats.set(c, (m = a.material(c)));
+    return m;
+  };
   for (const f of FIGS) {
     const g = relief(a, f.name, f.outline, f.depth, f.thick, f.color, f.shape, f.front);
     groups[f.name] = g;
     const mat = materialOf(g) ?? a.material(f.color);
-    const add = (name: string, geo: THREE.BufferGeometry) => {
+    const add = (name: string, geo: THREE.BufferGeometry, m: THREE.Material = mat): THREE.Mesh => {
       clampToOutline(a, geo, f.outline);
-      const m = paintedMesh(`${f.name}: ${name}`, geo, mat, g);
-      paintToward(m, eye);
-      return m;
+      const mesh = paintedMesh(`${f.name}: ${name}`, geo, m, g);
+      paintToward(mesh, eye);
+      return mesh;
     };
-    if (f.head) {
-      const c = a.pixel(f.head.u, f.head.v, f.depth + 0.03);
-      const geo = new THREE.SphereGeometry(f.head.r, 18, 14);
-      geo.scale(0.95, 1.15, 1.05);
-      geo.translate(c.x, c.y, c.z);
-      add('head', geo);
-      // neck down into the coat
-      add('neck', limbGeometry(c.clone().add(new THREE.Vector3(0, -0.06, 0.01)), c.clone().add(new THREE.Vector3(0, -0.22, 0.03)), f.head.r * 0.55, f.head.r * 0.7, 10));
+    // parts of one colour merged into one mesh; their own geometry is released once merged
+    const bundle = (name: string, parts: THREE.BufferGeometry[], m: THREE.Material) => {
+      add(name, mergeSimple(parts), m);
+      for (const p of parts) p.dispose();
+    };
+    // head, hat, neck and limbs sit behind the coat's back sheet: the painter's front is unchanged
+    // (the painting covers them there anyway) and they read from behind, where they used to vanish
+    // inside the volume
+    const back = backPlane(f);
+    const hr = f.head?.r ?? 0.1;
+    const hc = f.head ? a.pixel(f.head.u, f.head.v, back + hr * 0.5) : null;
+    const tone = HAIR_TONES[(FIGS.indexOf(f) * 7) % HAIR_TONES.length];
+    const hairM = matOf(tone);
+    if (f.head && hc) {
+      const { u, v, r } = f.head;
+      const head = new THREE.SphereGeometry(r, 18, 14);
+      head.scale(0.95, 1.15, 1.05);
+      head.translate(hc.x, hc.y, hc.z);
+      add('head', head);
+      // hair capping the crown and falling behind the skull to the nape, in this man's own tone
+      const hair = new THREE.SphereGeometry(r * 1.06, 16, 12);
+      hair.scale(0.98, 1, 1.1);
+      hair.translate(hc.x, hc.y + r * 0.08, hc.z - r * 0.32);
+      add('hair', hair, hairM);
+      const nape = a.pixel(u, v + 0.035, back + 0.03);
+      add('neck', limbGeometry(hc.clone().add(new THREE.Vector3(0, -0.03, 0)), nape, r * 0.5, r * 0.62, 10));
+      // a tapered gorget of dark leather at the nape
+      const gorget = new THREE.CylinderGeometry(r * 0.5, r * 0.74, r * 0.5, 14, 1, true);
+      gorget.translate(nape.x, nape.y - r * 0.12, nape.z);
+      add('gorget', gorget, matOf(GORGET));
+      // the overcoat, lofted from the shoulders down the back, in its own colour with buff trim
+      const [coatC, trimC] = COATS[f.name] ?? [backCoat(f.color), '#8a6f4a'];
+      const coat = coatBack(a, f.outline, u, v, back);
+      add('overcoat', coat.cloth, matOf(coatC));
+      // a standing collar round the neck, with the seam, hem and shoulder line, all in the trim colour
+      const collar = new THREE.CylinderGeometry(r * 0.8, r * 0.92, r * 0.36, 18, 1, true);
+      collar.translate(nape.x, nape.y - r * 0.5, nape.z);
+      bundle('coat trim', [collar, ...coat.trim], matOf(trimC));
+      // styled locks over the ears for Washington, and a queue tied at the nape
+      const locks: THREE.BufferGeometry[] = [];
+      if (f.name === 'crew: George Washington') {
+        for (const s of [-1, 1]) {
+          const lock = new THREE.SphereGeometry(r * 0.24, 10, 8);
+          lock.translate(hc.x + s * r * 0.88, hc.y - r * 0.1, hc.z - r * 0.5);
+          locks.push(lock);
+        }
+      }
+      if (f.queue) locks.push(limbGeometry(a.pixel(u, v + 0.005, back + r * 1.2), a.pixel(u, v + 0.25, back + 0.08), r * 0.2, r * 0.13, 8));
+      if (locks.length) bundle('hair locks and queue', locks, hairM);
+      if (f.queue) {
+        const bow = a.pixel(u, v + 0.03, back + r * 1.15);
+        const ribbon: THREE.BufferGeometry[] = [];
+        for (const s of [-1, 1]) {
+          const loop = new THREE.SphereGeometry(r * 0.2, 8, 6);
+          loop.scale(1.3, 0.8, 0.5);
+          loop.translate(bow.x + s * r * 0.22, bow.y, bow.z);
+          ribbon.push(loop);
+        }
+        const knot = new THREE.SphereGeometry(r * 0.1, 8, 6);
+        knot.translate(bow.x, bow.y, bow.z);
+        ribbon.push(knot);
+        bundle('queue ribbon', ribbon, matOf(RIBBON));
+      }
     }
-    if (f.hat) {
-      const c = a.pixel(f.hat.u, f.hat.v, f.depth + 0.03);
-      const geo = hatGeometry(f.hat.kind, f.hat.r, rnd);
+    if (f.hat && hc) {
+      const { u, v, r, kind } = f.hat;
+      const c = a.pixel(u, v, back + hr * 0.5);
+      if (kind === 'tricorne') {
+        // a flat wig crown under the hat, its top level with the brim, so the brim rests on hair
+        const top = hc.y + hr * 1.2;
+        const crown = new THREE.CylinderGeometry(hr * 0.95, hr * 1.0, hr * 0.4, 18);
+        crown.translate(c.x, top - hr * 0.2, c.z);
+        bundle('wig crown', [crown], hairM);
+        c.y = top - r * 0.02;
+      } else {
+        // never sunk into the skull: the crown stands on its top, whatever the traced offset says
+        c.y = Math.max(c.y, hc.y + hr * 1.12 + r * HAT_LIFT[kind]);
+      }
+      const geo = hatGeometry(kind, r, rnd);
       geo.rotateZ(f.hat.tilt ?? 0);
       geo.rotateY(f.hat.yaw ?? 0);
       geo.translate(c.x, c.y, c.z);
-      const m = add('hat', geo);
+      const m = add('hat', geo, matOf(f.hat.color));
       if (f.name === 'crew: George Washington') hatMesh = m;
+      if (kind === 'tricorne' || kind === 'fur' || kind === 'slouch' || kind === 'round') {
+        // a band round the crown, warm on the soft hats and cool on the tricorne and slouch
+        const band = new THREE.TorusGeometry(r * (kind === 'fur' ? 1.12 : 0.9), r * 0.07, 6, 20);
+        band.rotateX(Math.PI / 2);
+        band.translate(0, r * 0.12, 0);
+        band.rotateZ(f.hat.tilt ?? 0);
+        band.rotateY(f.hat.yaw ?? 0);
+        band.translate(c.x, c.y, c.z);
+        bundle('hat band', [band], matOf(kind === 'fur' || kind === 'round' ? WARM : COOL));
+      }
     }
     for (const [k, l] of (f.limbs ?? []).entries()) {
-      add(`limb ${k}`, limbGeometry(a.pixel(l.a[0], l.a[1], l.a[2]), a.pixel(l.b[0], l.b[1], l.b[2]), l.r0, l.r1, 10));
+      // no limb may sit inside the coat, where it could not be seen: each end is carried behind the back sheet
+      const at = (p: UVD) => a.pixel(p[0], p[1], Math.max(p[2], back + 0.05));
+      add(`limb ${k}`, limbGeometry(at(l.a), at(l.b), l.r0, l.r1, 10));
     }
     if (f.block) a.block(f.block.at[0], f.block.at[1], f.block.r);
     root.add(g);
@@ -377,12 +575,14 @@ export function buildCrew(a: AtelierContext): Crew {
   }
 
   /* ---------------- the colours: cloth relief on a staff with spear and tassels */
-  const flag = relief(a, 'crew: the colours', T.FLAG, 10.95, 0.45, '#7a5f42', 'cloth', 0.35);
+  // a thin cloth whose folds run through both sheets; its back wears the flag's own darker fabric
+  const flag = relief(a, 'crew: the colours', T.FLAG, 10.42, 0.14, '#6a5238', 'cloth', 0.5);
   {
-    const fin = paintOf(a, 'crew: finial', T.FINIAL, 11.0, '#6b5a35');
-    const top = a.pixel(0.667, 0.112, 11.0);
-    // staff runs down behind the colours and the officer to the floor behind Washington
-    const foot = a.pixel(0.4, 0.81, 10.78);
+    // the staff and spear sit in the colours' own plane, so the cloth hangs from the pole
+    const fin = paintOf(a, 'crew: finial', T.FINIAL, 10.4, '#6b5a35');
+    const top = a.pixel(0.667, 0.112, 10.4);
+    // the staff runs down in that plane to the floor by Washington's chest, hidden from behind by his back
+    const foot = a.pixel(0.4, 0.81, 10.4);
     foot.y = FLOOR;
     const staff = paintedMesh('crew: flag staff', limbGeometry(foot, top, 0.03, 0.025, 8), fin, flag);
     paintToward(staff, eye);
@@ -393,9 +593,42 @@ export function buildCrew(a: AtelierContext): Crew {
     head.translate(hp.x, hp.y, hp.z);
     paintToward(paintedMesh('crew: spearhead', head, fin, flag), eye);
     for (const [u, v] of [[0.68, 0.152], [0.676, 0.165], [0.66, 0.168]] as Array<[number, number]>) {
-      const t0 = a.pixel(0.662, 0.142, 11.0);
-      const t1 = a.pixel(u, v, 11.05);
+      const t0 = a.pixel(0.662, 0.142, 10.4);
+      const t1 = a.pixel(u, v, 10.44);
       paintToward(paintedMesh('crew: tassel', limbGeometry(t0, t1, 0.018, 0.03, 6), fin, flag), eye);
+    }
+  }
+
+  {
+    // the rear of the colours: bands of faded stripe and the folds of the cloth, raised on its back sheet
+    const fb = 10.42 + 0.14 * 0.5 + 0.01;
+    const band = (k: number, v0: number, v1: number) => {
+      const vm = (v0 + v1) / 2;
+      const [lo, hi] = rowSpan(T.FLAG, vm);
+      if (!(hi > lo)) return;
+      const A = a.pixel(lo, vm, fb);
+      const B = a.pixel(hi, vm, fb);
+      const h = a.pixel(lo, v1, fb).distanceTo(a.pixel(lo, v0, fb));
+      const geo = new THREE.BoxGeometry(A.distanceTo(B), h, 0.012);
+      geo.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(1, 0, 0), B.clone().sub(A).normalize()));
+      geo.translate((A.x + B.x) / 2, (A.y + B.y) / 2, (A.z + B.z) / 2);
+      clampToOutline(a, geo, T.FLAG);
+      paintToward(paintedMesh(`crew: colours rear stripe ${k}`, geo, matOf(k % 2 ? STRIPE_CREAM : STRIPE_RED), flag), eye);
+    };
+    for (let k = 0; k < 10; k++) band(k, 0.16 + k * 0.07, 0.16 + (k + 1) * 0.07 - 0.01);
+    // four folds falling down the cloth, each a shallow S so the fabric reads as hung
+    const [lo, hi] = rowSpan(T.FLAG, 0.5);
+    if (hi > lo) {
+      for (const [k, fx] of [0.2, 0.4, 0.6, 0.8].entries()) {
+        const u = lo + (hi - lo) * fx;
+        const sway = k % 2 ? 0.012 : -0.012;
+        const top = a.pixel(u, 0.16, fb);
+        const mid = a.pixel(u + sway, 0.5, fb + 0.004);
+        const bot = a.pixel(u, 0.84, fb);
+        const geo = mergeSimple([limbGeometry(top, mid, 0.014, 0.014, 6), limbGeometry(mid, bot, 0.014, 0.014, 6)]);
+        clampToOutline(a, geo, T.FLAG);
+        paintToward(paintedMesh(`crew: colours rear fold ${k}`, geo, matOf(FOLD_SHADE), flag), eye);
+      }
     }
   }
 
@@ -407,7 +640,7 @@ export function buildCrew(a: AtelierContext): Crew {
       const seat = new THREE.Vector3(x, 0.14, z);
       const parts: THREE.BufferGeometry[] = [];
       const torso = new THREE.SphereGeometry(0.21, 16, 12);
-      torso.scale(0.9, 1.45, 0.75);
+      torso.scale(0.8, 1.3, 0.6);
       torso.rotateZ(-0.35);
       torso.translate(x + 0.05, 0.52, z);
       parts.push(torso);
@@ -426,9 +659,12 @@ export function buildCrew(a: AtelierContext): Crew {
         const hand = new THREE.Vector3(x + 0.42, 0.5, z + s * 0.08);
         parts.push(limbGeometry(sh, hand, 0.055, 0.045, 8));
       }
-      const mat = crowdMat;
+      // coat, skin and hat each keep their own colour (parts: torso, head, hat, then limbs)
+      const coat = matOf(k ? '#2c3646' : '#4f3d2b');
+      const skin = matOf('#4a3527');
+      const hatM = matOf(k ? '#1b1a1a' : '#4a3e2e');
       for (const [j, geo] of parts.entries()) {
-        const m = paintedMesh(`crew: far-side soldier ${k} part ${j}`, geo, mat, root);
+        const m = paintedMesh(`crew: far-side soldier ${k} part ${j}`, geo, j === 1 ? skin : j === 2 ? hatM : coat, root);
         paintToward(m, eye);
       }
       // kept inboard of the running board, which stays clear to walk
@@ -484,7 +720,7 @@ function hatGeometry(kind: Hat, r: number, rnd: () => number): THREE.BufferGeome
       for (let i = 0; i <= segs; i++) {
         const th = (i / segs) * Math.PI * 2;
         const c3 = Math.cos(3 * th);
-        const rOut = r * (1.55 + 0.3 * c3);
+        const rOut = r * (1.7 + 0.3 * c3);
         const up = r * (0.45 + 0.35 * c3);
         pos.push(Math.cos(th) * rIn, 0, Math.sin(th) * rIn);
         pos.push(Math.cos(th) * rOut, up, Math.sin(th) * rOut);

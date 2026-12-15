@@ -137,25 +137,42 @@ uniform float uTilePeriod;
 uniform float uHazeFrom;
 uniform float uHazeTo;
 uniform vec3 uEye;
+#ifdef STUDY_TERRAIN
+// Brush values sit in a narrow band around mid grey: stretch them so the patches carry a real range.
+float wideRange(float v) {
+  return clamp((v - 0.5) * 2.2 + 0.5, 0.0, 1.0);
+}
+#endif
 void main() {
 #ifdef STUDY_TERRAIN
   // Study ground: only the ground's own synthesis. No projected picture, no fill, and no clamped edge colour,
   // so no streaks from the frame's edges; close-up grain and the world brush tile carry the texture.
   vec2 sxz = vWorld.xz;
   vec3 sn = texture2D(uBrush, sxz * 0.011).rgb;
+  // Three samplings of the one tile: plain, turned by a slow angle field, and jittered per patch, so the repeat never locks to a grid.
+  float sa = (sn.b - 0.5) * 1.2;
+  mat2 spin = mat2(cos(sa), -sin(sa), sin(sa), cos(sa));
   vec3 sA = texture2D(uTile, sxz / uTilePeriod).rgb;
   vec2 srot = vec2(sxz.x * 0.8 - sxz.y * 0.6, sxz.x * 0.6 + sxz.y * 0.8);
   vec3 sB = texture2D(uTile, srot / (uTilePeriod * 2.7) + 0.37).rgb;
+  vec3 sC = texture2D(uTile, spin * sxz / (uTilePeriod * 1.7) + (sn.rg - 0.5) * 0.8 + 0.61).rgb;
+  vec3 stile = mix(sA, sB, smoothstep(0.3, 0.7, sn.g));
+  stile = mix(stile, sC, smoothstep(0.4, 0.6, sn.r) * 0.6);
   float sg = grain(sxz * 0.21, 0.35);
-  vec3 stile = mix(sA, sB, smoothstep(0.3, 0.7, sn.g)) * (0.9 + 0.2 * sn.b) * sg;
+  stile *= (0.9 + 0.2 * sn.b) * sg;
   // Value deviation eased to 0.65 so high-contrast works keep their darks; chroma deviation eased less (0.8) so colour holds.
   vec3 sdev = stile - uTone;
   float sl = dot(sdev, vec3(0.299, 0.587, 0.114));
   vec3 pig = clamp(uTone + vec3(sl) * 0.65 + (sdev - vec3(sl)) * 0.8, vec3(0.0), vec3(1.0));
-  float sfine = texture2D(uBrush, sxz * 3.1 + vec2(vWorld.y * 0.5)).r - 0.5;
-  float sstreak = texture2D(uBrush, vec2(sxz.x + sxz.y * 0.6, vWorld.y * 0.8 - sxz.y * 0.3) * 0.7).r - 0.5;
-  pig *= 1.0 + sfine * 0.16 + sstreak * 0.12;
-  pig = mix(pig, uHaze, smoothstep(uHazeFrom, uHazeTo, length(sxz)) * 0.85);
+  // Gentle low-frequency patches over the whole floor, then the finer grain on top.
+  float sbroad = (wideRange(sn.r) - 0.5) * 0.3;
+  float sfine = wideRange(texture2D(uBrush, sxz * 3.1 + vec2(vWorld.y * 0.5)).r) - 0.5;
+  float sstreak = wideRange(texture2D(uBrush, vec2(sxz.x + sxz.y * 0.6, vWorld.y * 0.8 - sxz.y * 0.3) * 0.7).r) - 0.5;
+  pig *= 1.0 + sbroad + sfine * 0.1 + sstreak * 0.08;
+  // Atmospheric falloff: haze keeps building with distance rather than stopping at the haze band's edges.
+  float dist = length(sxz);
+  float air = max(smoothstep(uHazeFrom, uHazeTo, dist), (1.0 - exp(-dist * 0.02)) * 0.7);
+  pig = mix(pig, uHaze, air * 0.85);
   gl_FragColor = vec4(clamp(pig, vec3(0.0), vec3(1.0)), 1.0);
   #include <colorspace_fragment>
   return;
@@ -210,9 +227,81 @@ uniform vec2 uPanoRange;
 #ifdef STUDY_TERRAIN
 uniform vec3 uZenith;
 uniform vec3 uHaze;
+// Brush values sit in a narrow band around mid grey: stretch them so wisps and banks carry a real range.
+float wideRange(float v) {
+  return clamp((v - 0.5) * 2.2 + 0.5, 0.0, 1.0);
+}
+// The brush texture projected along the three axes and blended by the direction: seamless across the wrap and at the
+// poles, with no uv to stretch into streaks.
+float skyNoise(vec3 p, vec3 w) {
+  return texture2D(uBrush, p.xy).r * w.z + texture2D(uBrush, p.yz + 0.37).r * w.x + texture2D(uBrush, p.zx + 0.71).r * w.y;
+}
+// Hashed lattice value noise: no texture reads, so the cloud masses have no tile to repeat.
+float hash3(vec3 p) {
+  vec3 q = fract(p * 0.1031);
+  q += dot(q, q.zyx + 31.32);
+  return fract((q.x + q.y) * q.z);
+}
+float vnoise(vec3 p) {
+  vec3 i = floor(p);
+  vec3 f = fract(p);
+  f = f * f * (3.0 - 2.0 * f);
+  vec4 k = vec4(hash3(i), hash3(i + vec3(1.0, 0.0, 0.0)), hash3(i + vec3(0.0, 1.0, 0.0)), hash3(i + vec3(1.0, 1.0, 0.0)));
+  vec4 m = vec4(hash3(i + vec3(0.0, 0.0, 1.0)), hash3(i + vec3(1.0, 0.0, 1.0)), hash3(i + vec3(0.0, 1.0, 1.0)), hash3(i + vec3(1.0, 1.0, 1.0)));
+  vec4 bl = mix(k, m, f.z);
+  return mix(mix(bl.x, bl.y, f.x), mix(bl.z, bl.w, f.x), f.y);
+}
+// Cloud density over the dome: broad clusters, a mid octave and a fine one, stretched from their narrow mean band.
+float cloudField(vec3 d) {
+  float c = vnoise(d * 2.2 + vec3(3.1, 0.0, 1.7)) * 0.5 + vnoise(d * 5.4 + vec3(7.3, 2.0, 4.1)) * 0.3;
+  c += vnoise(d * 11.0 + vec3(1.9, 5.5, 9.2)) * 0.2;
+  return clamp(0.5 + (c - 0.5) * 2.5, 0.0, 1.0);
+}
+// A painted dome from the view direction alone: scene haze at the horizon rising to the zenith, the panorama's average
+// pigment as a light tint, low cloud banks with sunlit upper edges and cooler undersides, fine directional wisps, and a
+// faint glow toward the key light. Clouds swing as far as the source's own luminance spread allows and fade in the dark.
+vec3 studySky(vec3 d) {
+  vec3 w = pow(abs(d), vec3(4.0));
+  w /= w.x + w.y + w.z;
+  vec3 lw = vec3(0.299, 0.587, 0.114);
+  vec3 pig = texture2D(uPano, vec2(0.5), 6.0).rgb;
+  // The source's level sets the day and night dampening; its spread (mean against a finer mip) sets the cloud swing.
+  float level = dot(pig, lw);
+  float spread = abs(level - dot(texture2D(uPano, vec2(0.5), 2.0).rgb, lw));
+  float busy = smoothstep(0.01, 0.12, spread);
+  float day = smoothstep(0.12, 0.4, level);
+  vec3 pale = mix(uHaze, pig, 0.2);
+  vec3 base = mix(pale, mix(uZenith, pig, 0.1), smoothstep(0.0, 0.9, d.y));
+  // Banks live in the low elevations (about 0.01 to 0.4 radians), dimmed in the dark and under a flat overcast.
+  float band = smoothstep(0.0, 0.02, d.y) * (1.0 - smoothstep(0.3, 0.6, d.y));
+  float amp = band * mix(0.35, 1.0, day) * mix(0.45, 1.0, busy);
+  float c = cloudField(d) * 0.8 + wideRange(skyNoise(d * 1.4, w)) * 0.2;
+  float sunward = cloudField(d + uLight * 0.12);
+  float mass = smoothstep(0.5, 0.7, c) * amp;
+  // Thin toward the key light means a sunlit edge; the far side of a cloud falls into a cooler, slightly darker tone.
+  float lit = clamp(0.5 + (c - sunward) * 3.0, 0.0, 1.0);
+  float swing = mix(0.03, 0.16, busy) * day;
+  vec3 sunlit = min(base + swing, vec3(1.0));
+  vec3 under = max(base * vec3(0.94, 0.97, 1.0) - swing * 0.6, vec3(0.0));
+  vec3 cloud = mix(under, sunlit, lit);
+  float wisp = wideRange(skyNoise(d * vec3(0.8, 4.5, 0.8), w));
+  float streak = smoothstep(0.55, 0.85, wisp) * smoothstep(0.0, 0.3, d.y) * amp;
+  vec3 col = mix(base, base * 0.93, streak * (1.0 - mass) * 0.5);
+  col = mix(col, cloud, mass * 0.85);
+  vec3 bright = min(base * 1.1 + 0.04, vec3(1.0));
+  col = mix(col, bright, pow(max(dot(d, uLight), 0.0), 6.0) * 0.25);
+  col *= 1.0 + (wisp - 0.5) * 0.05;
+  return clamp(col, 0.0, 1.0);
+}
 #endif
 const float TAU = 6.28318530718;
 void main() {
+#ifdef STUDY_TERRAIN
+  // Study: the sky is synthesised from the view direction only, so no panorama or picture lookup can smear it.
+  gl_FragColor = vec4(studySky(normalize(vWorld - uEye)), 1.0);
+  #include <colorspace_fragment>
+  return;
+#endif
   vec3 q = plateUvw(vWorld);
   // Round the circle: the far layer continued by angle (see panorama.ts), seen from the painter's eye.
   vec3 d = normalize(vWorld - uEye);
@@ -223,18 +312,9 @@ void main() {
   if (q.z > 0.02 && q.x >= 0.0 && q.x <= 1.0 && q.y >= 0.0 && q.y <= 1.0) {
     // Inside the frame: the picture where it shows the far layer, the filled far layer where a solid stood.
     vec2 uv = q.xy;
-#ifdef STUDY_TERRAIN
-    // Study: no second copy of the artwork. A sky gradient from the haze up to the zenith, with the panorama's
-    // grain, eases into the continued panorama at the frame's edge.
-    // Haze at the horizon (elevation 0) rising to the zenith by the actual elevation of the view ray, not the picture's uv.
-    float elev = smoothstep(0.0, 1.0, clamp(theta / 1.2, 0.0, 1.0));
-    vec3 sky = mix(uHaze, uZenith, elev) * grain(uv * vec2(12.0, 3.0), 0.16);
-    col = mix(col, sky, smoothstep(0.004, 0.018, innerEdge(uv)));
-#else
     float hidden = smoothstep(0.35, 0.75, texture2D(uMasks, uv).a);
     vec3 frame = mix(texture2D(uPlate, uv).rgb, texture2D(uFill, uv).rgb, hidden);
     col = mix(col, frame, smoothstep(0.004, 0.018, innerEdge(uv)));
-#endif
   }
   gl_FragColor = vec4(col, 1.0);
   #include <colorspace_fragment>

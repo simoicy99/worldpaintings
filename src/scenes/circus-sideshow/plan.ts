@@ -39,6 +39,18 @@ export const STAIR = { x0: 3.2, x1: 4.4, foot: -4.9, top: -7.1, risers: 6 } as c
 /** ticket wing projecting from the booth toward the crowd on the right */
 export const WING = { x0: 4.9, x1: 7.4, z0: -8.9, z1: -4.6, h: 3.5 } as const;
 export const WING_STEP = { x0: 5.0, x1: 7.3, z0: -4.6, z1: -4.22, h: 0.16 } as const;
+/**
+ * Staff door cut through the wing's right wall (x 6.95 to 7.4), behind the ticket counter. The jambs
+ * are the opening's edges in z, `jamb` thick; the head sits at `top`. Walkers pass between the jambs.
+ */
+export const OFFICE_DOOR = { x0: 6.95, x1: 7.4, z0: -6.85, z1: -5.52, jamb: 0.06, top: 2.62 } as const;
+/**
+ * The strip inside the office a walker can stand on: behind the counter and stool (0.25 m clear of the
+ * stool's seat), in front of the shelves, and 0.25 m off the side wall.
+ */
+export const OFFICE_STRIP = { x0: 5.84, x1: 6.68, z0: -6.68, z1: -5.64 } as const;
+/** the walk from the strip through the staff door, 0.25 m clear of both jambs */
+export const OFFICE_PASS = { x0: 6.68, z0: -6.54, z1: -5.83 } as const;
 /** iron railing along the promenade behind the crowd, open in the middle */
 export const RAILING = { z: 7.4, gap: 1.6, reach: 11.5 } as const;
 
@@ -71,6 +83,10 @@ export function bounded(x: number, z: number): boolean {
   if (z < -6.85) return false;
   // stair stringers and the space under the steps
   if (x >= 2.95 && x <= 4.65 && z < -4.65) return false;
+  // staff door: the walk through the gap between the jambs, from the approach outside into the office
+  if (x >= OFFICE_PASS.x0 && x <= WING.x1 + 0.25 && z >= OFFICE_PASS.z0 && z <= OFFICE_PASS.z1) return true;
+  // the office strip, behind the counter and stool, in front of the shelves
+  if (x >= OFFICE_STRIP.x0 && x <= OFFICE_STRIP.x1 && z >= OFFICE_STRIP.z0 && z <= OFFICE_STRIP.z1) return true;
   // ticket wing
   if (x >= 4.65 && x <= 7.65 && z < -4.4) return false;
   return true;

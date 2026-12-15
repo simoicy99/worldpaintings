@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import type { AtelierContext } from '../../atelier';
-import { DOOR, FAR_Z, ROOM, SIDE_DOOR, SKEW, WALL_T, WALL_Z, WINDOW } from './camera';
+import { DOOR, FAR_Z, passage as passageAt, ROOM, SIDE_DOOR, WALL_T, WALL_Z, WINDOW } from './camera';
 import { mesh, type Paint } from './paint';
 
 type P2 = [number, number];
@@ -108,19 +108,22 @@ export function buildRoom(a: AtelierContext, paint: Paint): Room {
   const mid = (DOOR.x0 + DOOR.x1) / 2;
   const half = (DOOR.x1 - DOOR.x0) / 2;
   const rise = DOOR.crown - DOOR.spring;
-  /** profile point i at depth z, moved `inset` metres into the opening */
+  /** profile point i at depth z, moved `inset` metres into the opening; the opening tapers to the far arch */
   const at = (i: number, z: number, inset = 0) => {
     const [x, y] = prof[i];
+    const [l, r] = passageAt(z);
+    const cm = (l + r) / 2;
+    const ch = (r - l) / 2;
     let xi = x;
     let yi = y;
     if (y > DOOR.spring + 1e-6) {
       const t = Math.atan2((y - DOOR.spring) / rise, (x - mid) / half);
-      xi = mid + (half - inset) * Math.cos(t);
+      xi = cm + (ch - inset) * Math.cos(t);
       yi = DOOR.spring + (rise - inset) * Math.sin(t);
     } else {
-      xi = x + (x < mid ? inset : -inset);
+      xi = x < mid ? l + inset : r - inset;
     }
-    return new THREE.Vector3(xi + SKEW * (z - WALL_Z), yi, z);
+    return new THREE.Vector3(xi, yi, z);
   };
   // the wall's own thickness first: the reveal round the opening, lit on its right side where
   // the painter shows the stone's bevel; then the vault on to the far arch

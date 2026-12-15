@@ -14,7 +14,8 @@ This checks camera position only. It never checks whether the subject is visible
 gets one classification, printed apart from the movement checks:
   FAIL       a movement check failed (rear endpoint, rear angle, airborne apex, landing, quarter
              endpoint), a browser error, a Vite error overlay, or a missing or stale route
-  BLOCKED    movement passed, but OBSTRUCTED holds a manual survey finding that the subject is hidden
+  BLOCKED    movement passed, and the route is the historical OBSTRUCTED pair (target and endpoint
+             within 0.1 m of evidence/character-backs/routes.json), so the subject is hidden
   POSE ONLY  movement passed and no finding is recorded, pending visual inspection
 Exit status is 1 if any world is FAIL or BLOCKED, and 0 only when every world is POSE ONLY.
 """
@@ -64,6 +65,17 @@ OBSTRUCTED = {
     'harvesters': 'blocked by other geometry',
     'delaware-crossing': 'blocked by other geometry',
 }
+# The historical target and route endpoint (last waypoint, XZ) for each OBSTRUCTED id, copied from
+# evidence/character-backs/routes.json. A finding applies only while the target and endpoint stay
+# within OBSTRUCTED_TOL_M of these, so a repaired route to a different spot is not marked obstructed.
+HISTORICAL_PAIRS = {
+    'circus-sideshow': ([6.31, 1.24, -4.86], [7.8149999999999995, -6.614999999999999]),
+    'dutch-arbor': ([-0.16, 1.26, -3.77], [1.6049999999999995, -5.414999999999999]),
+    'horse-fair': ([-0.24, 1.5, -9.88], [-0.23500000000000032, -11.635000000000002]),
+    'harvesters': ([0.8, -1.87, -7.25], [0.665, -9.004999999999999]),
+    'delaware-crossing': ([-0.59, 1.65, -10.34], [-2.0149999999999997, -11.325]),
+}
+OBSTRUCTED_TOL_M = 0.1
 CLOCK_START = datetime(2026, 12, 12, 11, tzinfo=timezone.utc)
 VIEWPORT = {'width': 820, 'height': 540}
 LAUNCH_ARGS = ['--disable-background-timer-throttling', '--disable-renderer-backgrounding']
@@ -94,17 +106,26 @@ SHOT = '''([yaw, pitch]) => {
   return { url: canvas.toDataURL('image/jpeg', 0.92), w: canvas.width, h: canvas.height, reading: api.read() };
 }'''
 # Runs in the planning page only. Builds the world for canStand, then disposes it.
-PLAN = '''async ([wid, target, pad, cell]) => {
+PLAN = '''async ([wid, target, pad, cell, ordinal]) => {
   const THREE = await import('/node_modules/.vite/deps/three.js');
   const { loadWorldFactory } = await import('/src/world.ts');
   const scene = new THREE.Scene();
   const world = await (await loadWorldFactory(wid))(scene);
   try {
+    const landmarks = {};
+    for (const [name, o] of Object.entries(world.landmarks ?? {})) {
+      if (!name.startsWith('person-')) continue;
+      const p = o.getWorldPosition(new THREE.Vector3());
+      const xyz = [p.x, p.y, p.z];
+      landmarks[name] = xyz.every(Number.isFinite) ? xyz : null;
+    }
+    const tgt = target ?? landmarks[`person-${ordinal ?? 1}`];
+    if (!tgt || !tgt.every(Number.isFinite)) throw new Error(`no finite person-${ordinal ?? 1} landmark`);
     const s = world.start;
-    const x0 = Math.min(s.position[0], target[0]) - pad;
-    const x1 = Math.max(s.position[0], target[0]) + pad;
-    const z0 = Math.min(s.position[2], target[2]) - pad;
-    const z1 = Math.max(s.position[2], target[2]) + pad;
+    const x0 = Math.min(s.position[0], tgt[0]) - pad;
+    const x1 = Math.max(s.position[0], tgt[0]) + pad;
+    const z0 = Math.min(s.position[2], tgt[2]) - pad;
+    const z1 = Math.max(s.position[2], tgt[2]) + pad;
     const nx = Math.ceil((x1 - x0) / cell);
     const nz = Math.ceil((z1 - z0) / cell);
     const rows = [];
@@ -114,7 +135,7 @@ PLAN = '''async ([wid, target, pad, cell]) => {
       for (let i = 0; i < nx; i++) row += world.canStand(x0 + (i + 0.5) * cell, z) ? '1' : '0';
       rows.push(row);
     }
-    return { start: { position: s.position, yaw: s.yaw, pitch: s.pitch }, origin: [x0, z0], cell, rows };
+    return { start: { position: s.position, yaw: s.yaw, pitch: s.pitch }, origin: [x0, z0], cell, rows, target: tgt, landmarks };
   } finally {
     world.dispose?.();
     scene.traverse((o) => {
@@ -155,8 +176,11 @@ def pose(r):
             'grounded': r['jump']['grounded'], 'canStand': r['ground']['canStand']}
 
 
-def plan_route(data, target):
-    """Waypoints from the canStand grid, preferring a camera directly behind the target (decreasing Z)."""
+def plan_route(data, target, candidates=None):
+    """Waypoints from the canStand grid, preferring a camera directly behind the target (decreasing Z).
+
+    candidates, when given, replaces the default fan of camera points with (x, z) pairs tried in order.
+    """
     cell, (ox, oz), rows = data['cell'], data['origin'], data['rows']
     height, width = len(rows), len(rows[0])
     base = [[ch == '1' for ch in row] for row in rows]
@@ -259,10 +283,13 @@ def plan_route(data, target):
 
     # Camera candidates at RADIUS from the target, fanning out from directly behind (0 degrees).
     cands = []
-    for deg in range(0, 91, 10):
-        for sign in ((1, -1) if deg else (1,)):
-            a = math.radians(deg * sign)
-            cands.append((tx + RADIUS * math.sin(a), tz - RADIUS * math.cos(a)))
+    if candidates is None:
+        for deg in range(0, 91, 10):
+            for sign in ((1, -1) if deg else (1,)):
+                a = math.radians(deg * sign)
+                cands.append((tx + RADIUS * math.sin(a), tz - RADIUS * math.cos(a)))
+    else:
+        cands = [(float(x), float(z)) for x, z in candidates]
 
     # First pass wants a rear angle of at least REAR_MIN_DEG. The second accepts a side view.
     for need in (True, False):
@@ -278,6 +305,18 @@ def plan_route(data, target):
                 if path:
                     return finish(path, mask, name, need)
     raise RuntimeError('no reachable rear position')
+
+
+def obstructed_note(wid, target, route):
+    """The manual finding, only when the target and endpoint are the historical pair within OBSTRUCTED_TOL_M."""
+    note, pair = OBSTRUCTED.get(wid), HISTORICAL_PAIRS.get(wid)
+    if not note or not pair or not route or not route.get('waypoints'):
+        return None
+    old_target, old_end = pair
+    end = route['waypoints'][-1]
+    same_target = math.dist(target, old_target) <= OBSTRUCTED_TOL_M
+    same_end = math.dist(end, old_end) <= OBSTRUCTED_TOL_M
+    return note if same_target and same_end else None
 
 
 def attach(page, errors):
@@ -440,7 +479,7 @@ def open_world(page, base, wid):
 
 def run_world(browser, base, out, wid, route):
     report = {'id': wid, 'ok': False, 'failures': [], 'errors': [], 'target': TARGETS[wid],
-              'planned': route, 'actual': {}, 'metrics': {}, 'blocked': OBSTRUCTED.get(wid)}
+              'planned': route, 'actual': {}, 'metrics': {}, 'blocked': None}
     if not route or 'waypoints' not in route:
         reason = (route or {}).get('error', 'not in the routes file, pass --plan-url to plan it')
         report['failures'].append(f'no route ({reason})')
@@ -448,6 +487,7 @@ def run_world(browser, base, out, wid, route):
         report['failures'].append(f"cached route target {route.get('target')} differs from {TARGETS[wid]}, "
                                   'delete the route to re-plan')
     else:
+        report['blocked'] = obstructed_note(wid, TARGETS[wid], route)
         page = browser.new_page(viewport=VIEWPORT, device_scale_factor=1)
         page.clock.install(time=CLOCK_START)
         attach(page, report['errors'])

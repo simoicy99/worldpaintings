@@ -238,6 +238,26 @@ export function buildCrowdBank(a: AtelierContext, covers: Cover[]): THREE.Group 
 
 /* ------------------------------------------------------------------ rocks on the ground */
 
+/** Krishna's rock top: a few flat, textured stones on the plateau under his feet, so the floor reads as rock from behind */
+export function buildKrishnaTop(a: AtelierContext, covers: Cover[]): THREE.Group {
+  const g = a.group('krishna:top');
+  const r = rand(1212);
+  const top = new Mass(a, 'krishna:top', 1212, covers, 0.05);
+  for (let i = 0; i < 7; i++) {
+    const t = (i / 7) * Math.PI * 2 + r() * 0.4;
+    const rr = KRISHNA_ROCK.r * (0.45 + r() * 0.35);
+    top.add({
+      c: [KRISHNA_ROCK.x + Math.sin(t) * rr, KRISHNA_ROCK.y - 0.04, KRISHNA_ROCK.z + Math.cos(t) * rr],
+      r: [0.2 + r() * 0.12, 0.1 + r() * 0.04, 0.18 + r() * 0.12],
+      yaw: t,
+      color: pick(r, GROUND_PALETTE),
+      shelf: 0.5,
+    });
+  }
+  top.build(g);
+  return g;
+}
+
 export function buildGroundRocks(a: AtelierContext, frontCovers: Cover[]): THREE.Group {
   const g = a.group('govardhan:ground-rocks');
   const r = rand(91);

@@ -275,8 +275,12 @@ export function buildCast(a: AtelierContext, room: THREE.Group): void {
     j.shoulders = [add(shc, mul(left, -0.17)), add(shc, mul(left, 0.17))];
     const caneTop = P(0.83, 0.402, 3.92);
     j.elbows = [P(0.85, 0.45, 4.05), P(0.87, 0.455, 3.9)];
-    j.wrists = [add(caneTop, [0.02, 0.02, -0.04]), add(caneTop, [0.03, 0.0, 0.03])];
-    j.tips = [add(caneTop, [-0.05, 0.0, -0.03]), add(caneTop, [-0.04, -0.02, 0.05])];
+    // both hands close on the shaft a little below the crook, the forearms resting on the cane
+    const shaft = norm(sub(G(0.837, 0.698), caneTop));
+    const grip = add(caneTop, mul(shaft, 0.05));
+    j.wrists = [add(grip, [0.02, 0.0, -0.03]), add(grip, [0.03, -0.01, 0.03])];
+    j.tips = [add(grip, add(mul(shaft, 0.04), [-0.03, 0.0, -0.03])), add(grip, add(mul(shaft, 0.035), [-0.04, -0.01, 0.04]))];
+    j.sleeves = true;
     j.hips = [add(j.pelvis, mul(left, -0.09)), add(j.pelvis, mul(left, 0.09))];
     j.ankles = [at(heelR, 0.08), at(heelL, 0.08)];
     j.toes = [at(G(0.836, 0.672), 0.03), at(G(0.91, 0.714), 0.03)];

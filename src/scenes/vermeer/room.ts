@@ -1,10 +1,20 @@
 import * as THREE from 'three';
 import type { Textures } from './assets';
-import { ROOM, ray } from './calib';
-import { Builder, kitMaterial, sheet, type Skin } from './geo';
+import { EYE, ROOM, ray } from './calib';
+import { Builder, kitMaterial, paintMaterial, sheet, type Skin } from './geo';
 import { buildJoinery, leadedGlass, lightSpill, sstep, stainedWood, windowLight } from './roomkit';
 
-export const X0 = ROOM.x0, X1 = ROOM.x1, Z0 = ROOM.z0, Z1 = ROOM.z1, CEIL = ROOM.ceil;
+export const X0 = ROOM.x0, X1 = ROOM.x1, ZP = ROOM.z0, Z1 = ROOM.z1, CEIL = ROOM.ceil;
+/** Rear wall after the extension. ZP is the painted back plane; both are metres with -Z away from the painter. */
+export const ZB = -4.4;
+const K = ZB / ZP;
+/** Homothety about the painter's eye: every point moves along its own sight line, so the picture it makes is unchanged. */
+export const PUSH = new THREE.Matrix4()
+  .makeTranslation(0, EYE.y, 0)
+  .multiply(new THREE.Matrix4().makeScale(K, K, K))
+  .multiply(new THREE.Matrix4().makeTranslation(0, -EYE.y, 0));
+/** x of a side wall at depth z: the wall runs on along the sight line through its corner. */
+const wallX = (x: number, z: number): number => x * (z / ZP);
 export const LEDGE_X = ROOM.ledgeX, LEDGE_Y = ROOM.ledgeY;
 /** Entrance door opening on the wall behind the painter (x range) and bench footprint. */
 export const DOOR: [number, number] = [-0.45, 0.35];
@@ -25,10 +35,35 @@ export function buildRoom(tex: Textures): { group: THREE.Group; materials: THREE
   const mTiles = kitMaterial(tex.tiles);
 
   // ---- baked shell: one painted texture per plane -------------------------------------
-  group.add(sheet(V(X0, 0, Z1), V(X1, 0, Z1), V(X0, 0, Z0), mFloor, 'floor'));
-  group.add(sheet(V(X0, 0, Z0), V(X1, 0, Z0), V(X0, CEIL, Z0), mBack, 'wall-back'));
-  group.add(sheet(V(X1, 0, Z0), V(X1, 0, Z1), V(X1, CEIL, Z0), mRight, 'wall-right'));
+  group.add(sheet(V(X0, 0, Z1), V(X1, 0, Z1), V(X0, 0, ZP), mFloor, 'floor'));
+  // the painted back wall, pushed along its sight lines to ZB: the same picture at a greater depth
+  group.add(sheet(
+    V(X0, 0, ZP).applyMatrix4(PUSH), V(X1, 0, ZP).applyMatrix4(PUSH), V(X0, CEIL, ZP).applyMatrix4(PUSH), mBack, 'wall-back',
+  ));
+  group.add(sheet(V(X1, 0, ZP), V(X1, 0, Z1), V(X1, CEIL, ZP), mRight, 'wall-right'));
   group.add(sheet(V(X1, 0, Z1), V(X0, 0, Z1), V(X1, CEIL, Z1), mEntry, 'wall-entry', [1, 0, 0, 1]));
+
+  // ---- rear extension from ZP to ZB: floor band, side walls and ceiling run on; the baked pieces above keep their mapping
+  // The floor band lies where the painter saw the back wall, so it takes the canvas paint projected from the eye.
+  const paintRoom = paintMaterial(tex.paint);
+  const rearFloor = new Builder();
+  rearFloor.surface(6, 6, (u, v) => {
+    const z = ZP + (ZB - ZP) * v, xl = wallX(X0, z), xr = wallX(X1, z);
+    return V(xl + (xr - xl) * u, 0, z);
+  }, { swatch: [760, 1330, 1400, 1590], proj: 1, face: [0, 0.1] }, { normal: V(0, 1, 0) });
+  group.add(rearFloor.build(paintRoom, 'floor-rear'));
+  // the window side and the far side continue along the corner sight lines, so they are edge-on from the painter's eye
+  const rearWalls = new Builder();
+  const rw: Skin = { world: [0.9, 0.9], tint: [0.9, 0.86, 0.76] };
+  rearWalls.surface(2, 2, (u, v) => { const z = ZP + (ZB - ZP) * u; return V(wallX(X0, z), CEIL * v, z); }, rw, { normal: V(1, 0, 0) });
+  rearWalls.surface(2, 2, (u, v) => { const z = ZP + (ZB - ZP) * u; return V(wallX(X1, z), CEIL * v, z); }, rw, { normal: V(-1, 0, 0) });
+  group.add(rearWalls.build(mPlaster, 'walls-rear'));
+  const rearCeil = new Builder();
+  rearCeil.surface(1, 1, (u, v) => {
+    const z = ZP + (ZB - ZP) * v, xl = wallX(X0 - 0.3, z), xr = wallX(X1, z);
+    return V(xl + (xr - xl) * u, CEIL, z);
+  }, { world: [0.5, 2.2], tint: [0.34, 0.3, 0.25], flat: true }, { normal: V(0, -1, 0) });
+  group.add(rearCeil.build(mWood, 'ceiling-rear'));
   // the street beyond runs the whole length of the window: the same view mirrored on, closed by sky and end returns
   tex.outside.wrapS = THREE.MirroredRepeatWrapping;
   tex.outside.needsUpdate = true;
@@ -46,8 +81,8 @@ export function buildRoom(tex: Textures): { group: THREE.Group; materials: THREE
   const [up0, up1] = ROOM.upp as number[];
   const wz0 = bays[0][0] - 0.06, wz1 = bays[bays.length - 1][1] + 0.06; // window opening in the wall
   const OUT = X0 - 0.30;
-  plaster.box(OUT, 0, Z0, LEDGE_X, LEDGE_Y, Z1, { world: [0.9, 0.9], tint: [0.8, 0.75, 0.63] }, 6); // ledge / thicker lower wall
-  plaster.box(OUT, LEDGE_Y, Z0 - 0.3, X0, CEIL, wz0, pl, 2); // pier by the corner
+  plaster.box(OUT, 0, ZP, LEDGE_X, LEDGE_Y, Z1, { world: [0.9, 0.9], tint: [0.8, 0.75, 0.63] }, 6); // ledge / thicker lower wall
+  plaster.box(OUT, LEDGE_Y, ZP, X0, CEIL, wz0, pl, 2); // pier by the corner, ending on the painted back plane
   plaster.box(OUT, LEDGE_Y, wz1, X0, CEIL, Z1 + 0.3, pl, 6);
   plaster.box(OUT, up1 + 0.06, wz0, X0, CEIL, wz1, pl, 2); // head
   plaster.box(OUT, LEDGE_Y, wz0, X0 - 0.12, LEDGE_Y + 0.035, wz1, plLit, 2); // lit sill inside the reveal
@@ -117,10 +152,10 @@ export function buildRoom(tex: Textures): { group: THREE.Group; materials: THREE
 
   // ceiling: dark planks over five oak beams
   const plank: Skin = { world: [0.5, 2.2], tint: [0.34, 0.3, 0.25], flat: true };
-  wood.surface(1, 1, (u, v) => V(X0 - 0.3 + u * (X1 - X0 + 0.3), CEIL, Z0 + v * (Z1 - Z0)), plank, { normal: V(0, -1, 0) });
+  wood.surface(1, 1, (u, v) => V(X0 - 0.3 + u * (X1 - X0 + 0.3), CEIL, ZP + v * (Z1 - ZP)), plank, { normal: V(0, -1, 0) });
   const beam: Skin = { world: W, tint: [0.5, 0.42, 0.31] };
   for (const bz of [-2.35, -1.15, 0.05, 1.25, 2.45]) wood.box(X0 - 0.3, CEIL - 0.2, bz - 0.085, X1, CEIL, bz + 0.085, beam);
-  for (let jx = X0 + 0.35; jx < X1; jx += 0.7) wood.box(jx - 0.035, CEIL - 0.07, Z0, jx + 0.035, CEIL, Z1, { world: [0.5, 1.6], tint: [0.4, 0.34, 0.26] });
+  for (let jx = X0 + 0.35; jx < X1; jx += 0.7) wood.box(jx - 0.035, CEIL - 0.07, ZP, jx + 0.035, CEIL, Z1, { world: [0.5, 1.6], tint: [0.4, 0.34, 0.26] });
 
   // entrance: stained, panelled door set back in its casing, and the bench beside it
   const [dx0, dx1] = DOOR;
@@ -134,11 +169,11 @@ export function buildRoom(tex: Textures): { group: THREE.Group; materials: THREE
   const T = 0.11, D = 0.012;
   // the corner under the window lies in the ledge's shade, as on the canvas
   const dim = (k: number): Skin => ({ world: tk.world, tint: [0.84 * k, 0.84 * k, 0.8 * k] });
-  tiles.box(LEDGE_X, 0, Z0, -0.33, T, Z0 + D, dim(0.3));
-  tiles.box(-0.33, 0, Z0, 1.32, T, Z0 + D, dim(0.55));
-  tiles.box(1.32, 0, Z0, X1, T, Z0 + D, tk);
-  tiles.box(X1 - D, 0, Z0, X1, T, Z1, tk);
-  tiles.box(LEDGE_X, 0, Z0, LEDGE_X + D, T, -2.35, dim(0.3));
+  tiles.box(LEDGE_X, 0, ZP, -0.33, T, ZP + D, dim(0.3));
+  tiles.box(-0.33, 0, ZP, 1.32, T, ZP + D, dim(0.55));
+  tiles.box(1.32, 0, ZP, X1, T, ZP + D, tk);
+  tiles.box(X1 - D, 0, ZP, X1, T, Z1, tk);
+  tiles.box(LEDGE_X, 0, ZP, LEDGE_X + D, T, -2.35, dim(0.3));
   tiles.box(LEDGE_X, 0, -2.35, LEDGE_X + D, T, -1.8, dim(0.5));
   tiles.box(LEDGE_X, 0, -1.8, LEDGE_X + D, T, -1.25, dim(0.74));
   tiles.box(LEDGE_X, 0, -1.25, LEDGE_X + D, T, Z1, tk);
@@ -148,7 +183,7 @@ export function buildRoom(tex: Textures): { group: THREE.Group; materials: THREE
 
   // ---- window light lying on the far plaster: thin additive washes just off each wall --------------
   // right wall: the same mapping as its baked glow, strongest toward the map wall, raked off by the ledge
-  const sz0 = Z0, sz1 = 1.5, sy0 = 0.15, sy1 = 2.75;
+  const sz0 = ZP, sz1 = 1.5, sy0 = 0.15, sy1 = 2.75;
   const mSpillRight = lightSpill(448, 264, [78, 61, 34], (u, v) => {
     const z = sz0 + u * (sz1 - sz0), y = sy0 + v * (sy1 - sy0);
     const rake = sstep(-0.12, 0.12, y - (1.0 - 0.8 * Math.max(z + 1.1, -0.25)));
@@ -166,7 +201,7 @@ export function buildRoom(tex: Textures): { group: THREE.Group; materials: THREE
 
   return {
     group,
-    materials: [mFloor, mBack, mRight, mEntry, mOutside, mGlassUp, mGlassLow, mGlassLeaf, mPlaster, mWood, mTiles, mStain, mSpillRight, mSpillEntry],
+    materials: [mFloor, mBack, mRight, mEntry, mOutside, mGlassUp, mGlassLow, mGlassLeaf, mPlaster, mWood, mTiles, mStain, mSpillRight, mSpillEntry, paintRoom],
     casementCorner: corner,
     casement,
   };

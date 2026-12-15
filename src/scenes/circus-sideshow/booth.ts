@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import type { AtelierContext } from '../../atelier';
 import { fold, frameMap, Paint, type Mapping, type V3 } from './paint';
-import { D, PARAPET, PEDESTAL, STAGE, STAIR, WING, WING_STEP } from './plan';
+import { D, OFFICE_DOOR, PARAPET, PEDESTAL, STAGE, STAIR, WING, WING_STEP } from './plan';
 import { DOOR, FLAMES, flameOutline, GLOBE_R, GLOBES, PILASTERS, POSTER, RAIL_V } from './traces';
 import { pigment } from './divisionism';
 import { sellerMesh, type SellerAsset } from './seller';
@@ -362,15 +362,25 @@ function buildWing(s: Studio, parent: THREE.Object3D, flameStep: number): void {
   parent.add(w);
   const { x0, x1, z0, z1, h } = WING;
   const fz = z1; // front face
-  // The wing is hollow where the ticket office is: a lit room 1.3 m deep behind an open window, so the
+  // The wing is hollow where the ticket office is: a lit room 2.7 m deep behind an open window, so the
   // seller sits in real space (her face is 0.2 m inside the opening, her hands pass out over the sill).
   const fw = -4.66; // outer face of the front wall
   const wt = 0.1; // wall thickness
-  const K = { x0: 5.5, x1: 6.95, z0: -6.15, top: 2.3 }; // the room
+  const K = { x0: 5.5, x1: 6.95, z0: -7.44, top: 2.78 }; // the room
   const O = { x0: 5.92, x1: 6.66, y0: 1.02, y1: 1.96 }; // the window opening
   const wallC = '#5a3a4c';
   a.box('wing:body-left', [(x0 + K.x0) / 2, h / 2, (z0 + fw - wt) / 2 - 0.0], [K.x0 - x0, h, fw - wt - z0], wallC, w);
-  a.box('wing:body-right', [(K.x1 + x1) / 2, h / 2, (z0 + fw - wt) / 2], [x1 - K.x1, h, fw - wt - z0], wallC, w);
+  // right wall cut for the staff door: wall behind and in front of the opening, and the head over it
+  const OD = OFFICE_DOOR;
+  const rx = (K.x1 + x1) / 2;
+  const rw = x1 - K.x1;
+  a.box('wing:body-right', [rx, h / 2, (z0 + OD.z0) / 2], [rw, h, OD.z0 - z0], wallC, w);
+  a.box('wing:body-right-front', [rx, h / 2, (OD.z1 + fw - wt) / 2], [rw, h, fw - wt - OD.z1], wallC, w);
+  a.box('wing:body-right-head', [rx, (OD.top + h) / 2, (OD.z0 + OD.z1) / 2], [rw, h - OD.top, OD.z1 - OD.z0], wallC, w);
+  // dark painted jambs at the opening's edges, a header board over the opening, and a flush threshold
+  for (const jz of [OD.z0 + OD.jamb / 2, OD.z1 - OD.jamb / 2]) a.box('wing:door-jamb', [rx, OD.top / 2, jz], [rw, OD.top, OD.jamb], '#2d2238', w);
+  a.box('wing:door-header', [rx + 0.02, OD.top + 0.05, (OD.z0 + OD.z1) / 2], [rw + 0.04, 0.1, OD.z1 - OD.z0], '#2d2238', w);
+  a.box('wing:door-threshold', [rx, 0.01, (OD.z0 + OD.z1) / 2], [rw, 0.02, OD.z1 - OD.z0], '#1e1622', w);
   a.box('wing:body-back', [(K.x0 + K.x1) / 2, h / 2, (z0 + K.z0) / 2], [K.x1 - K.x0, h, K.z0 - z0], wallC, w);
   a.box('wing:body-over', [(K.x0 + K.x1) / 2, (K.top + h) / 2, (K.z0 + fw) / 2], [K.x1 - K.x0, h - K.top, fw - K.z0], wallC, w);
   // front wall round the opening
@@ -510,7 +520,10 @@ function buildOffice(
   /* ----- the room: back and side walls in worn distemper, floor, ceiling ----- */
   box('office:back-wall', [(K.x0 + K.x1) / 2, K.top / 2, K.z0 + 0.03], [K.x1 - K.x0, K.top, 0.06], '#6a4a5c', 0.012);
   box('office:side-left', [K.x0 + 0.03, K.top / 2, (K.z0 + inner) / 2], [0.06, K.top, inner - K.z0], '#5e4256', 0.012);
-  box('office:side-right', [K.x1 - 0.03, K.top / 2, (K.z0 + inner) / 2], [0.06, K.top, inner - K.z0], '#5e4256', 0.012);
+  // the right wall, open between the staff door's jambs, with the head of the opening over it
+  box('office:side-right', [K.x1 - 0.03, K.top / 2, (K.z0 + OFFICE_DOOR.z0) / 2], [0.06, K.top, OFFICE_DOOR.z0 - K.z0], '#5e4256', 0.012);
+  box('office:side-right-front', [K.x1 - 0.03, K.top / 2, (OFFICE_DOOR.z1 + inner) / 2], [0.06, K.top, inner - OFFICE_DOOR.z1], '#5e4256', 0.012);
+  box('office:side-right-head', [K.x1 - 0.03, (OFFICE_DOOR.top + K.top) / 2, (OFFICE_DOOR.z0 + OFFICE_DOOR.z1) / 2], [0.06, K.top - OFFICE_DOOR.top, OFFICE_DOOR.z1 - OFFICE_DOOR.z0], '#5e4256', 0.012);
   box('office:ceiling', [(K.x0 + K.x1) / 2, K.top - 0.03, (K.z0 + inner) / 2], [K.x1 - K.x0, 0.06, inner - K.z0], '#3e2c40', 0.012);
   box('office:floor', [(K.x0 + K.x1) / 2, 0.02, (K.z0 + inner) / 2], [K.x1 - K.x0, 0.04, inner - K.z0], '#3a2c30', 0.012);
   // a dado rail and a striped paper above it on the back wall

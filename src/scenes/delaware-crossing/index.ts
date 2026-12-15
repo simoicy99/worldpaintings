@@ -59,7 +59,7 @@ const spec: AtelierSpec = {
     await cleanStudies(a);
 
     markOn(a, 'hat', 0.425595, 0.325866, crew.washington, crew.hatMesh ? [crew.hatMesh] : [crew.washington], 10.28);
-    markOn(a, 'flag', 0.61369, 0.270876, crew.flag, [crew.flag], 10.95);
+    markOn(a, 'flag', 0.61369, 0.270876, crew.flag, [crew.flag], 10.42);
     markOn(a, 'rower', 0.279762, 0.553971, crew.rower, [crew.rower], 10.4);
     markOn(a, 'ice', 0.408333, 0.829939, ice.pile, ice.pileMeshes, 9.5);
   },

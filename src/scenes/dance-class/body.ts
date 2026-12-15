@@ -103,6 +103,18 @@ export function dancer(j: DancerJoints): Prim[] {
   for (const sh of j.shoulders) out.push(ellipsoid(sh, [0.042 * g, 0.042 * g, 0.042 * g], cloth, 0.035));
   // ruffled neckline of the bodice
   out.push(ellipsoid(lerp(j.chest, j.neck, 0.18), [0.122 * g, 0.022, 0.084 * g], P.bodice, 0.015, T));
+  if (j.dressed) {
+    // the coat's back: a yoke over the shoulder blades that bridges the shoulders to the spine
+    const back = mul(T[2], -1);
+    out.push(ellipsoid(add(lerp(j.chest, j.neck, 0.4), mul(back, 0.045 * g)), [0.15 * g, 0.07 * g, 0.06 * g], P.bodice, 0.03, T));
+    // two soft folds falling from the yoke over the back of the coat
+    for (const sd of [-1, 1]) {
+      const at = add(add(lerp(j.chest, j.waist, 0.5), mul(back, 0.07 * g)), mul(T[0], sd * 0.04 * g));
+      out.push(limb(at, add(at, mul(up, -0.2 * g)), 0.02 * g, 0.026 * g, P.bodice, 0.015));
+    }
+    // the stand-up collar at the back of the neck, a band a little wider than the neck
+    out.push(limb(add(j.neck, mul(back, 0.035 * g)), add(lerp(j.neck, j.chest, 0.12), mul(back, 0.045 * g)), 0.058 * g, 0.06 * g, P.bodice, 0.012));
+  }
   if (j.sash) {
     out.push(ellipsoid(lerp(j.waist, j.pelvis, 0.25), [0.095 * g, 0.03, 0.078 * g], P.sash, 0.01, T));
     const back = mul(T[2], -1);

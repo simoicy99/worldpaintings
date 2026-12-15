@@ -165,6 +165,15 @@ export const PANS: Pan[] = [
     margin: 0.3,
     poly: [[-6.0, 0.6], [-2.95, 0.3], [-2.6, 3.2], [-3.3, 6.2], [-5.6, 6.8], [-6.9, 4.2]],
   },
+  {
+    // walkable ice behind the far gunwale: joins the stern shelf (overlap near (-3.5, -11.6)) and
+    // gives the rear view of Washington, around x -0.7 to -1 and z -14 to -16, clear of the hull
+    id: 'far-ice',
+    label: 'Ice behind the far gunwale, for the view of Washington from behind',
+    top: 0.12,
+    margin: 0.3,
+    poly: [[-4.0, -10.9], [-3.9, -12.4], [-2.6, -12.6], [-1.2, -12.6], [0.8, -12.9], [2.4, -12.8], [3.4, -12.9], [3.4, -14.4], [2.2, -15.6], [0.2, -16.8], [-1.6, -17.0], [-3.0, -16.2], [-4.1, -13.6], [-4.1, -12.0]],
+  },
 ];
 
 /* ------------------------------------------------------------------ boat walking surfaces */

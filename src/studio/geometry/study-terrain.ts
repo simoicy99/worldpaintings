@@ -4,16 +4,25 @@
  * pixel lands where it was painted. Bottom rows run into the physical floor; the edges feather out.
  */
 import * as THREE from 'three';
-import { rayOf, type Analysis } from './analyse';
+import { rayOf, type Analysis, type View } from './analyse';
 import type { Layout, Occupy } from './build';
 import { boxBlur, clamp, smoothstep } from './raster';
 
 const EYE = 1.6;
 const FLOOR = 0.012;
+/** Corridor behind a named person's feet: AISLE_CLEAR deep (2.5 m is the need), full width within AISLE_FULL, none past AISLE_EDGE sideways. */
+const AISLE_CLEAR = 3.6;
+const AISLE_FULL = 2;
+const AISLE_EDGE = 5;
 /** Inverse camera depth (1/m) at normalised depth 0 and 1 (larger = nearer). */
 const FAR_INV = 1 / 30;
 const NEAR_INV = 1 / 4.8;
 const FEATHER = 0.035;
+/** Painted floor is fully kept while the view ray agrees with the painted ray (dot at or above FADE_KEEP), and gone when reversed (at or below FADE_GONE). */
+const FADE_KEEP = 0.68;
+const FADE_GONE = -0.2;
+/** Metres above the physical floor over which the painted ground fades out. */
+const FADE_HEIGHT = 0.05;
 /** Wing columns beyond each side of the picture (fraction of its width), and the feather row above its top. */
 const WING = 0.18;
 const WING_SEG = 3;
@@ -45,6 +54,18 @@ export interface StudyTerrain {
   dispose(): void;
 }
 
+/** A named person's feet: world x, and camera-axis depth in metres. */
+export interface AisleLane {
+  x: number;
+  depth: number;
+}
+
+/** Named people for the terrain: the lanes to clear, and the plate with the ground behind them refilled (the original plate if absent). */
+export interface TerrainStage {
+  lanes?: readonly AisleLane[];
+  repaired?: THREE.Texture | undefined;
+}
+
 function relax(a: Float32Array, i: number, j: number, step: number): void {
   const n = a[j] as number;
   a[i] = clamp(a[i] as number, n - step, n + step);
@@ -64,7 +85,37 @@ function bound(a: Float32Array, w: number, h: number, step: number): void {
   }
 }
 
-export function buildStudyTerrain(an: Analysis, depth: Float32Array, layout: Layout, plate: THREE.Texture, occupy: Occupy): StudyTerrain {
+/**
+ * Pushes the surface back along each ray that crosses a named person's corridor, for every depth on that ray (so the
+ * terrain in front of a figure moves behind it and cannot merge with it). The corridor runs from their feet to
+ * AISLE_CLEAR behind them. A ray is measured sideways where it crosses the feet's depth and where it reaches the far
+ * end of the corridor, so rays at an angle are kept as far as their full span: full weight within AISLE_FULL, none past
+ * AISLE_EDGE. Inverse depth is capped at the far end, with a smooth weight. Along a ray this is an offset only, so the
+ * picture from the start pose is unchanged; the floor clamp in point() still applies afterwards.
+ */
+function clearAisles(smooth: Float32Array, w: number, h: number, view: View, lanes: readonly AisleLane[]): void {
+  const ray: [number, number, number] = [0, 0, 0];
+  for (const lane of lanes) {
+    const far = lane.depth + AISLE_CLEAR;
+    const cap = 1 / far;
+    for (let y = 0; y < h; y += 1) {
+      for (let x = 0; x < w; x += 1) {
+        const [rx, , rz] = rayOf(view, (x + 0.5) / w, (y + 0.5) / h, ray);
+        // Sideways position per metre of depth along this ray: x = depth * slope.
+        const slope = rx / Math.max(-rz, 1e-3);
+        const xa = lane.depth * slope;
+        const xb = far * slope;
+        const side = Math.max(0, Math.min(xa, xb) - lane.x, lane.x - Math.max(xa, xb));
+        const i = y * w + x;
+        const current = smooth[i] as number;
+        const weight = 1 - smoothstep(AISLE_FULL, AISLE_EDGE, side);
+        if (weight > 0) smooth[i] = current + (Math.min(current, cap) - current) * weight;
+      }
+    }
+  }
+}
+
+export function buildStudyTerrain(an: Analysis, depth: Float32Array, layout: Layout, plate: THREE.Texture, occupy: Occupy, stage: TerrainStage = {}): StudyTerrain {
   const { w, h, view } = an;
 
   // Inverse camera depth from the normalised depth, smoothed with a few box passes, then bounded per cell.
@@ -73,8 +124,11 @@ export function buildStudyTerrain(an: Analysis, depth: Float32Array, layout: Lay
     const d = clamp(depth[i] as number, 0, 1);
     inv[i] = FAR_INV + (NEAR_INV - FAR_INV) * d ** 1.4;
   }
+  // Bounded before the aisles are cleared: bound() relaxes each cell toward its neighbours, which would otherwise pull
+  // the cleared corridor back toward the nearer surface around it and undo the clearance behind the feet.
   const smooth = boxBlur(inv, w, h, 1, 3);
   bound(smooth, w, h, 0.7 / h);
+  clearAisles(smooth, w, h, view, stage.lanes ?? []);
 
   const ray: [number, number, number] = [0, 0, 0];
   const shellReach = layout.shellRadius * 0.9;
@@ -133,17 +187,27 @@ export function buildStudyTerrain(an: Analysis, depth: Float32Array, layout: Lay
   geometry.setIndex(new THREE.BufferAttribute(index, 1));
 
   const material = new THREE.ShaderMaterial({
-    uniforms: { map: { value: plate }, feather: { value: FEATHER } },
+    uniforms: {
+      map: { value: plate },
+      repaired: { value: stage.repaired ?? plate },
+      repairOn: { value: stage.repaired ? 1 : 0 },
+      feather: { value: FEATHER },
+    },
     vertexShader: `
       varying vec2 vUv;
+      varying vec3 vWorld;
       void main() {
         vUv = uv;
+        vWorld = (modelMatrix * vec4(position, 1.0)).xyz;
         gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
       }`,
     fragmentShader: `
       uniform sampler2D map;
+      uniform sampler2D repaired;
+      uniform float repairOn;
       uniform float feather;
       varying vec2 vUv;
+      varying vec3 vWorld;
       void main() {
         // Inside the picture the pixels are the plate's own. Wings and the top feather take the nearest edge's pigment,
         // averaged over a few staggered taps that spread slowly outward, and fade to the atmosphere at their outer limit.
@@ -158,11 +222,20 @@ export function buildStudyTerrain(an: Analysis, depth: Float32Array, layout: Lay
         edgePaint += texture2D(map, clamp(e + tang * sp * (0.6 - wob), 0.0, 1.0)).rgb * 0.3;
         edgePaint += texture2D(map, clamp(e + tang * sp * 1.4 + inward, 0.0, 1.0)).rgb * 0.2;
         edgePaint += texture2D(map, clamp(e - tang * sp * 1.8 + inward * 2.0, 0.0, 1.0)).rgb * 0.1;
-        vec3 base = texture2D(map, e).rgb;
+        // The opening view shows the picture's own plate; the refilled ground takes over across the first 0.9 m of travel.
+        float repair = repairOn * smoothstep(0.0, 0.9, length(cameraPosition.xz));
+        vec3 base = mix(texture2D(map, e).rgb, texture2D(repaired, e).rgb, repair);
         vec3 col = mix(base, edgePaint, ow);
         float ax = smoothstep(${-WING}, feather, vUv.x) * smoothstep(${-WING}, feather, 1.0 - vUv.x);
         float ay = smoothstep(${-TOP}, feather, vUv.y) * smoothstep(0.0, feather, 1.0 - vUv.y);
-        gl_FragColor = vec4(col, ax * ay);
+        // Named studies only. Painted ground within FADE_HEIGHT of the floor fades as the view ray turns from the painted ray
+        // (compared in XZ from the opening eye at the origin: 1 at home). Walls, mountains and figures sit above that band.
+        float onFloor = 1.0 - smoothstep(${FLOOR}, ${FLOOR + FADE_HEIGHT}, vWorld.y);
+        vec2 painted = vWorld.xz;
+        vec2 seen = vWorld.xz - cameraPosition.xz;
+        float agree = dot(seen, painted) / max(length(seen) * length(painted), 1e-6);
+        float keep = smoothstep(${FADE_GONE}, ${FADE_KEEP}, agree);
+        gl_FragColor = vec4(col, ax * ay * mix(1.0, keep, onFloor * repairOn));
         #include <colorspace_fragment>
       }`,
     transparent: true,

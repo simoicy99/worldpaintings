@@ -4,10 +4,10 @@ import { FAR_Z, ROOM, SIDE_DOOR, WALL_Z, passage } from './camera';
 const EDGE = 0.3;
 
 /**
- * Walkable floor: the cell, the prison door and the skewed passage behind it
- * up to the foot of the far arch, and the threshold of the left side door.
- * Figures, bed, blocks, lamp, seat and piers are obstacles registered in the
- * build.
+ * Walkable floor: the cell, including the rear aisle between the cast and the
+ * built back wall, the prison door and the passage behind it (tapering to the
+ * far arch), and the threshold of the left side door. Figures, bed, blocks,
+ * lamp, seat and piers are obstacles registered in the build.
  */
 export function bounded(x: number, z: number): boolean {
   if (z < WALL_Z + EDGE) {

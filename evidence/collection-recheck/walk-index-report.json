@@ -1,0 +1,1489 @@
+{
+  "generated": "2026-12-14T17:58:57",
+  "base_url": "http://127.0.0.1:47610",
+  "expected": {
+    "works": 145,
+    "figure_walks": 45,
+    "reverse_links": 45
+  },
+  "data_counts": {
+    "works": 145,
+    "unique_ids": 145,
+    "figure_walks": 45
+  },
+  "failures": [],
+  "index": [
+    {
+      "name": "desktop",
+      "checks": {
+        "viewport": {
+          "width": 1200,
+          "height": 800
+        },
+        "status": "Showing all 145 works",
+        "cards": 145,
+        "visible_at_load": 145,
+        "images": 435,
+        "broken_images": 0,
+        "broken_image_urls": [],
+        "overflow_px": 0,
+        "figure_walks": {
+          "visible": 45,
+          "status": "Showing 45 of 145 works"
+        },
+        "search": {
+          "query": "Paris Street; Rainy Day",
+          "visible": 1
+        },
+        "no_match": {
+          "visible": 0,
+          "status": "No works match. Reset the filters to see all 145."
+        },
+        "after_reset_visible": 145,
+        "deep_links": {
+          "cards": 145,
+          "unique_deep_links": 190,
+          "expected_unique_deep_links": 190,
+          "deep_links_match": true
+        },
+        "errors": []
+      },
+      "failures": []
+    },
+    {
+      "name": "phone",
+      "checks": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "status": "Showing all 145 works",
+        "cards": 145,
+        "visible_at_load": 145,
+        "images": 435,
+        "broken_images": 0,
+        "broken_image_urls": [],
+        "overflow_px": 0,
+        "figure_walks": {
+          "visible": 45,
+          "status": "Showing 45 of 145 works"
+        },
+        "search": {
+          "query": "Paris Street; Rainy Day",
+          "visible": 1
+        },
+        "no_match": {
+          "visible": 0,
+          "status": "No works match. Reset the filters to see all 145."
+        },
+        "after_reset_visible": 145,
+        "deep_links": {
+          "cards": 145,
+          "unique_deep_links": 190,
+          "expected_unique_deep_links": 190,
+          "deep_links_match": true
+        },
+        "errors": []
+      },
+      "failures": []
+    }
+  ],
+  "routes": [
+    {
+      "checks": {
+        "url": "http://127.0.0.1:47610/?world=paris&view=reverse&review=1",
+        "pose_checked": true,
+        "status": "ready",
+        "pose": {
+          "position": [
+            0.5557,
+            1.7,
+            -4.4461
+          ],
+          "yaw": -179.502,
+          "pitch": -7.612
+        },
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "airborne": true,
+          "landed": true,
+          "peak_offset": 0.5997,
+          "jumps_before": 0,
+          "jumps_after": 1,
+          "final_offset": 0
+        },
+        "errors": []
+      },
+      "failures": [],
+      "id": "paris"
+    },
+    {
+      "checks": {
+        "url": "http://127.0.0.1:47610/?world=vermeer&view=reverse&review=1",
+        "pose_checked": true,
+        "status": "ready",
+        "pose": {
+          "position": [
+            -0.0986,
+            1.2,
+            -3.9806
+          ],
+          "yaw": -176.314,
+          "pitch": 1.121
+        },
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "airborne": true,
+          "landed": true,
+          "peak_offset": 0.5997,
+          "jumps_before": 0,
+          "jumps_after": 1,
+          "final_offset": 0
+        },
+        "errors": []
+      },
+      "failures": [],
+      "id": "vermeer"
+    },
+    {
+      "checks": {
+        "url": "http://127.0.0.1:47610/?world=hiroshige&view=reverse&review=1",
+        "pose_checked": true,
+        "status": "ready",
+        "pose": {
+          "position": [
+            -1.3988,
+            6.9893,
+            -14.1936
+          ],
+          "yaw": 145.432,
+          "pitch": -15.477
+        },
+        "ground": {
+          "y": 5.3866,
+          "canStand": true
+        },
+        "jump": {
+          "airborne": true,
+          "landed": true,
+          "peak_offset": 0.5992,
+          "jumps_before": 0,
+          "jumps_after": 1,
+          "final_offset": 0
+        },
+        "errors": []
+      },
+      "failures": [],
+      "id": "hiroshige"
+    },
+    {
+      "checks": {
+        "url": "http://127.0.0.1:47610/?world=moonwatchers&view=reverse&review=1",
+        "pose_checked": true,
+        "status": "ready",
+        "pose": {
+          "position": [
+            -1.5604,
+            2.4845,
+            -7.951
+          ],
+          "yaw": -176.044,
+          "pitch": -12.741
+        },
+        "ground": {
+          "y": 0.8789,
+          "canStand": true
+        },
+        "jump": {
+          "airborne": true,
+          "landed": true,
+          "peak_offset": 0.5997,
+          "jumps_before": 0,
+          "jumps_after": 1,
+          "final_offset": 0
+        },
+        "errors": []
+      },
+      "failures": [],
+      "id": "moonwatchers"
+    },
+    {
+      "checks": {
+        "url": "http://127.0.0.1:47610/?world=grande-jatte&view=reverse&review=1",
+        "pose_checked": true,
+        "status": "ready",
+        "pose": {
+          "position": [
+            2.6458,
+            1.7,
+            -6.2855
+          ],
+          "yaw": 156.971,
+          "pitch": -6.446
+        },
+        "ground": {
+          "y": -0.0,
+          "canStand": true
+        },
+        "jump": {
+          "airborne": true,
+          "landed": true,
+          "peak_offset": 0.5992,
+          "jumps_before": 0,
+          "jumps_after": 1,
+          "final_offset": 0
+        },
+        "errors": []
+      },
+      "failures": [],
+      "id": "grande-jatte"
+    },
+    {
+      "checks": {
+        "url": "http://127.0.0.1:47610/?world=trouville&view=reverse&review=1",
+        "pose_checked": true,
+        "status": "ready",
+        "pose": {
+          "position": [
+            -1.9208,
+            1.08,
+            -12.4119
+          ],
+          "yaw": -174.299,
+          "pitch": 3.86
+        },
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "airborne": true,
+          "landed": true,
+          "peak_offset": 0.5992,
+          "jumps_before": 0,
+          "jumps_after": 1,
+          "final_offset": 0
+        },
+        "errors": []
+      },
+      "failures": [],
+      "id": "trouville"
+    },
+    {
+      "checks": {
+        "url": "http://127.0.0.1:47610/?world=snap-the-whip&view=reverse&review=1",
+        "pose_checked": true,
+        "status": "ready",
+        "pose": {
+          "position": [
+            -0.1106,
+            1.05,
+            -6.1796
+          ],
+          "yaw": -179.979,
+          "pitch": -1.736
+        },
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "airborne": true,
+          "landed": true,
+          "peak_offset": 0.5997,
+          "jumps_before": 0,
+          "jumps_after": 1,
+          "final_offset": 0
+        },
+        "errors": []
+      },
+      "failures": [],
+      "id": "snap-the-whip"
+    },
+    {
+      "checks": {
+        "url": "http://127.0.0.1:47610/?world=dance-class&view=reverse&review=1",
+        "pose_checked": true,
+        "status": "ready",
+        "pose": {
+          "position": [
+            1.664,
+            1.62,
+            -6.1344
+          ],
+          "yaw": 174.48,
+          "pitch": -10.691
+        },
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "airborne": true,
+          "landed": true,
+          "peak_offset": 0.5992,
+          "jumps_before": 0,
+          "jumps_after": 1,
+          "final_offset": 0
+        },
+        "errors": []
+      },
+      "failures": [],
+      "id": "dance-class"
+    },
+    {
+      "checks": {
+        "url": "http://127.0.0.1:47610/?world=dutch-arbor&view=reverse&review=1",
+        "pose_checked": true,
+        "status": "ready",
+        "pose": {
+          "position": [
+            -0.2634,
+            1.3,
+            -6.8452
+          ],
+          "yaw": -178.074,
+          "pitch": -0.745
+        },
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "airborne": true,
+          "landed": true,
+          "peak_offset": 0.5958,
+          "jumps_before": 0,
+          "jumps_after": 1,
+          "final_offset": 0
+        },
+        "errors": []
+      },
+      "failures": [],
+      "id": "dutch-arbor"
+    },
+    {
+      "checks": {
+        "url": "http://127.0.0.1:47610/?world=seashore&view=reverse&review=1",
+        "pose_checked": true,
+        "status": "ready",
+        "pose": {
+          "position": [
+            -0.5519,
+            1.3,
+            -3.766
+          ],
+          "yaw": -163.227,
+          "pitch": -6.467
+        },
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "airborne": true,
+          "landed": true,
+          "peak_offset": 0.5997,
+          "jumps_before": 0,
+          "jumps_after": 1,
+          "final_offset": 0
+        },
+        "errors": []
+      },
+      "failures": [],
+      "id": "seashore"
+    },
+    {
+      "checks": {
+        "url": "http://127.0.0.1:47610/?world=knitting&view=reverse&review=1",
+        "pose_checked": true,
+        "status": "ready",
+        "pose": {
+          "position": [
+            -0.1195,
+            1.57,
+            -3.9784
+          ],
+          "yaw": 179.983,
+          "pitch": -19.183
+        },
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "airborne": true,
+          "landed": true,
+          "peak_offset": 0.5958,
+          "jumps_before": 0,
+          "jumps_after": 1,
+          "final_offset": 0
+        },
+        "errors": []
+      },
+      "failures": [],
+      "id": "knitting"
+    },
+    {
+      "checks": {
+        "url": "http://127.0.0.1:47610/?world=childs-bath&view=reverse&review=1",
+        "pose_checked": true,
+        "status": "ready",
+        "pose": {
+          "position": [
+            -1.2667,
+            1.45,
+            -4.1761
+          ],
+          "yaw": -141.848,
+          "pitch": -20.491
+        },
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "airborne": true,
+          "landed": true,
+          "peak_offset": 0.5997,
+          "jumps_before": 0,
+          "jumps_after": 1,
+          "final_offset": 0
+        },
+        "errors": []
+      },
+      "failures": [],
+      "id": "childs-bath"
+    },
+    {
+      "checks": {
+        "url": "http://127.0.0.1:47610/?world=harvesters&view=reverse&review=1",
+        "pose_checked": true,
+        "status": "ready",
+        "pose": {
+          "position": [
+            2.6403,
+            -1.4787,
+            -11.5613
+          ],
+          "yaw": 166.949,
+          "pitch": -3.892
+        },
+        "ground": {
+          "y": -3.0837,
+          "canStand": true
+        },
+        "jump": {
+          "airborne": true,
+          "landed": true,
+          "peak_offset": 0.5992,
+          "jumps_before": 0,
+          "jumps_after": 1,
+          "final_offset": 0
+        },
+        "errors": []
+      },
+      "failures": [],
+      "id": "harvesters"
+    },
+    {
+      "checks": {
+        "url": "http://127.0.0.1:47610/?world=delaware-crossing&view=reverse&review=1",
+        "pose_checked": true,
+        "status": "ready",
+        "pose": {
+          "position": [
+            -0.9487,
+            1.62,
+            -15.1885
+          ],
+          "yaw": -176.184,
+          "pitch": 4.078
+        },
+        "ground": {
+          "y": 0.12,
+          "canStand": true
+        },
+        "jump": {
+          "airborne": true,
+          "landed": true,
+          "peak_offset": 0.5992,
+          "jumps_before": 0,
+          "jumps_after": 1,
+          "final_offset": 0
+        },
+        "errors": []
+      },
+      "failures": [],
+      "id": "delaware-crossing"
+    },
+    {
+      "checks": {
+        "url": "http://127.0.0.1:47610/?world=socrates&view=reverse&review=1",
+        "pose_checked": true,
+        "status": "ready",
+        "pose": {
+          "position": [
+            0.8883,
+            1.55,
+            -8.6851
+          ],
+          "yaw": 174.186,
+          "pitch": -6.462
+        },
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "airborne": true,
+          "landed": true,
+          "peak_offset": 0.5997,
+          "jumps_before": 0,
+          "jumps_after": 1,
+          "final_offset": 0
+        },
+        "errors": []
+      },
+      "failures": [],
+      "id": "socrates"
+    },
+    {
+      "checks": {
+        "url": "http://127.0.0.1:47610/?world=madame-x&view=reverse&review=1",
+        "pose_checked": true,
+        "status": "ready",
+        "pose": {
+          "position": [
+            0.1317,
+            1.6,
+            -5.9416
+          ],
+          "yaw": 178.545,
+          "pitch": -8.997
+        },
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "airborne": true,
+          "landed": true,
+          "peak_offset": 0.5992,
+          "jumps_before": 0,
+          "jumps_after": 1,
+          "final_offset": 0
+        },
+        "errors": []
+      },
+      "failures": [],
+      "id": "madame-x"
+    },
+    {
+      "checks": {
+        "url": "http://127.0.0.1:47610/?world=card-players&view=reverse&review=1",
+        "pose_checked": true,
+        "status": "ready",
+        "pose": {
+          "position": [
+            -1.2153,
+            1.58,
+            -4.2744
+          ],
+          "yaw": -112.576,
+          "pitch": -22.62
+        },
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "airborne": true,
+          "landed": true,
+          "peak_offset": 0.5992,
+          "jumps_before": 0,
+          "jumps_after": 1,
+          "final_offset": 0
+        },
+        "errors": []
+      },
+      "failures": [],
+      "id": "card-players"
+    },
+    {
+      "checks": {
+        "url": "http://127.0.0.1:47610/?world=horse-fair&view=reverse&review=1",
+        "pose_checked": true,
+        "status": "ready",
+        "pose": {
+          "position": [
+            -1.1579,
+            1.6,
+            -15.4733
+          ],
+          "yaw": 179.08,
+          "pitch": 7.574
+        },
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "airborne": true,
+          "landed": true,
+          "peak_offset": 0.5958,
+          "jumps_before": 0,
+          "jumps_after": 1,
+          "final_offset": 0
+        },
+        "errors": []
+      },
+      "failures": [],
+      "id": "horse-fair"
+    },
+    {
+      "checks": {
+        "url": "http://127.0.0.1:47610/?world=circus-sideshow&view=reverse&review=1",
+        "pose_checked": true,
+        "status": "ready",
+        "pose": {
+          "position": [
+            6.4938,
+            1.62,
+            -6.5215
+          ],
+          "yaw": 173.687,
+          "pitch": -12.807
+        },
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "airborne": true,
+          "landed": true,
+          "peak_offset": 0.5997,
+          "jumps_before": 0,
+          "jumps_after": 1,
+          "final_offset": 0
+        },
+        "errors": []
+      },
+      "failures": [],
+      "id": "circus-sideshow"
+    },
+    {
+      "checks": {
+        "url": "http://127.0.0.1:47610/?world=oude-kerk&view=reverse&review=1",
+        "pose_checked": true,
+        "status": "ready",
+        "pose": {
+          "position": [
+            -1.4634,
+            1.6,
+            -8.7461
+          ],
+          "yaw": -145.204,
+          "pitch": -15.006
+        },
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "airborne": true,
+          "landed": true,
+          "peak_offset": 0.5997,
+          "jumps_before": 0,
+          "jumps_after": 1,
+          "final_offset": 0
+        },
+        "errors": []
+      },
+      "failures": [],
+      "id": "oude-kerk"
+    },
+    {
+      "checks": {
+        "url": "http://127.0.0.1:47610/?world=song-lark&view=reverse&review=1",
+        "pose_checked": true,
+        "status": "ready",
+        "pose": {
+          "position": [
+            0.1091,
+            1.2168,
+            -5.1749
+          ],
+          "yaw": -179.969,
+          "pitch": -0.658
+        },
+        "ground": {
+          "y": 0.0156,
+          "canStand": true
+        },
+        "jump": {
+          "airborne": true,
+          "landed": true,
+          "peak_offset": 0.5997,
+          "jumps_before": 0,
+          "jumps_after": 1,
+          "final_offset": 0
+        },
+        "errors": []
+      },
+      "failures": [],
+      "id": "song-lark"
+    },
+    {
+      "checks": {
+        "url": "http://127.0.0.1:47610/?world=gulf-stream&view=reverse&review=1",
+        "pose_checked": true,
+        "status": "ready",
+        "pose": {
+          "position": [
+            1.3426,
+            1.9901,
+            -10.0566
+          ],
+          "yaw": 169.886,
+          "pitch": -13.814
+        },
+        "ground": {
+          "y": 0.3897,
+          "canStand": true
+        },
+        "jump": {
+          "airborne": true,
+          "landed": true,
+          "peak_offset": 0.5992,
+          "jumps_before": 0,
+          "jumps_after": 1,
+          "final_offset": 0
+        },
+        "errors": []
+      },
+      "failures": [],
+      "id": "gulf-stream"
+    },
+    {
+      "checks": {
+        "url": "http://127.0.0.1:47610/?world=moulin-rouge&view=reverse&review=1",
+        "pose_checked": true,
+        "status": "ready",
+        "pose": {
+          "position": [
+            2.0915,
+            1.6,
+            -4.2567
+          ],
+          "yaw": 137.431,
+          "pitch": -10.446
+        },
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "airborne": true,
+          "landed": true,
+          "peak_offset": 0.5958,
+          "jumps_before": 0,
+          "jumps_after": 1,
+          "final_offset": 0
+        },
+        "errors": []
+      },
+      "failures": [],
+      "id": "moulin-rouge"
+    },
+    {
+      "checks": {
+        "url": "http://127.0.0.1:47610/?world=prayer-mosque&view=reverse&review=1",
+        "pose_checked": true,
+        "status": "ready",
+        "pose": {
+          "position": [
+            1.0852,
+            1.55,
+            -7.7394
+          ],
+          "yaw": -179.486,
+          "pitch": -10.644
+        },
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "airborne": true,
+          "landed": true,
+          "peak_offset": 0.5997,
+          "jumps_before": 0,
+          "jumps_after": 1,
+          "final_offset": 0
+        },
+        "errors": []
+      },
+      "failures": [],
+      "id": "prayer-mosque"
+    },
+    {
+      "checks": {
+        "url": "http://127.0.0.1:47610/?world=govardhan&view=reverse&review=1",
+        "pose_checked": true,
+        "status": "ready",
+        "pose": {
+          "position": [
+            0.292,
+            3.2144,
+            -12.9109
+          ],
+          "yaw": 178.477,
+          "pitch": -3.725
+        },
+        "ground": {
+          "y": 1.6189,
+          "canStand": true
+        },
+        "jump": {
+          "airborne": true,
+          "landed": true,
+          "peak_offset": 0.5997,
+          "jumps_before": 0,
+          "jumps_after": 1,
+          "final_offset": 0
+        },
+        "errors": []
+      },
+      "failures": [],
+      "id": "govardhan"
+    },
+    {
+      "checks": {
+        "url": "http://127.0.0.1:47610/?world=nga-52178&view=reverse&review=1",
+        "pose_checked": true,
+        "status": "ready",
+        "pose": {
+          "position": [
+            -2.7241,
+            1.6,
+            -8.3921
+          ],
+          "yaw": -162.561,
+          "pitch": -24.143
+        },
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "airborne": true,
+          "landed": true,
+          "peak_offset": 0.5992,
+          "jumps_before": 0,
+          "jumps_after": 1,
+          "final_offset": 0
+        },
+        "errors": []
+      },
+      "failures": [],
+      "id": "nga-52178"
+    },
+    {
+      "checks": {
+        "url": "http://127.0.0.1:47610/?world=nga-52189&view=reverse&review=1",
+        "pose_checked": true,
+        "status": "ready",
+        "pose": {
+          "position": [
+            0.7758,
+            1.6,
+            -8.5082
+          ],
+          "yaw": 174.087,
+          "pitch": -24.907
+        },
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "airborne": true,
+          "landed": true,
+          "peak_offset": 0.5997,
+          "jumps_before": 0,
+          "jumps_after": 1,
+          "final_offset": 0
+        },
+        "errors": []
+      },
+      "failures": [],
+      "id": "nga-52189"
+    },
+    {
+      "checks": {
+        "url": "http://127.0.0.1:47610/?world=nga-52198&view=reverse&review=1",
+        "pose_checked": true,
+        "status": "ready",
+        "pose": {
+          "position": [
+            0.9919,
+            1.6,
+            -8.7337
+          ],
+          "yaw": 174.389,
+          "pitch": -24.118
+        },
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "airborne": true,
+          "landed": true,
+          "peak_offset": 0.5997,
+          "jumps_before": 0,
+          "jumps_after": 1,
+          "final_offset": 0
+        },
+        "errors": []
+      },
+      "failures": [],
+      "id": "nga-52198"
+    },
+    {
+      "checks": {
+        "url": "http://127.0.0.1:47610/?world=nga-46627&view=reverse&review=1",
+        "pose_checked": true,
+        "status": "ready",
+        "pose": {
+          "position": [
+            0.555,
+            1.6,
+            -6.2625
+          ],
+          "yaw": 174.732,
+          "pitch": -25.975
+        },
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "airborne": true,
+          "landed": true,
+          "peak_offset": 0.5997,
+          "jumps_before": 0,
+          "jumps_after": 1,
+          "final_offset": 0
+        },
+        "errors": []
+      },
+      "failures": [],
+      "id": "nga-46627"
+    },
+    {
+      "checks": {
+        "url": "http://127.0.0.1:47610/?world=nga-110067&view=reverse&review=1",
+        "pose_checked": true,
+        "status": "ready",
+        "pose": {
+          "position": [
+            -2.1842,
+            1.6,
+            -8.4901
+          ],
+          "yaw": -165.439,
+          "pitch": -18.415
+        },
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "airborne": true,
+          "landed": true,
+          "peak_offset": 0.5997,
+          "jumps_before": 0,
+          "jumps_after": 1,
+          "final_offset": 0
+        },
+        "errors": []
+      },
+      "failures": [],
+      "id": "nga-110067"
+    },
+    {
+      "checks": {
+        "url": "http://127.0.0.1:47610/?world=nga-52205&view=reverse&review=1",
+        "pose_checked": true,
+        "status": "ready",
+        "pose": {
+          "position": [
+            -0.4619,
+            1.6,
+            -7.8097
+          ],
+          "yaw": -177.465,
+          "pitch": -13.449
+        },
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "airborne": true,
+          "landed": true,
+          "peak_offset": 0.5992,
+          "jumps_before": 0,
+          "jumps_after": 1,
+          "final_offset": 0
+        },
+        "errors": []
+      },
+      "failures": [],
+      "id": "nga-52205"
+    },
+    {
+      "checks": {
+        "url": "http://127.0.0.1:47610/?world=nga-46653&view=reverse&review=1",
+        "pose_checked": true,
+        "status": "ready",
+        "pose": {
+          "position": [
+            0.9934,
+            1.6,
+            -9.2605
+          ],
+          "yaw": 173.801,
+          "pitch": -15.316
+        },
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "airborne": true,
+          "landed": true,
+          "peak_offset": 0.5997,
+          "jumps_before": 0,
+          "jumps_after": 1,
+          "final_offset": 0
+        },
+        "errors": []
+      },
+      "failures": [],
+      "id": "nga-46653"
+    },
+    {
+      "checks": {
+        "url": "http://127.0.0.1:47610/?world=nga-39759&view=reverse&review=1",
+        "pose_checked": true,
+        "status": "ready",
+        "pose": {
+          "position": [
+            -0.5876,
+            1.6,
+            -5.3386
+          ],
+          "yaw": -174.407,
+          "pitch": -13.595
+        },
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "airborne": true,
+          "landed": true,
+          "peak_offset": 0.5992,
+          "jumps_before": 0,
+          "jumps_after": 1,
+          "final_offset": 0
+        },
+        "errors": []
+      },
+      "failures": [],
+      "id": "nga-39759"
+    },
+    {
+      "checks": {
+        "url": "http://127.0.0.1:47610/?world=nga-66404&view=reverse&review=1",
+        "pose_checked": true,
+        "status": "ready",
+        "pose": {
+          "position": [
+            -0.765,
+            1.6,
+            -7.1872
+          ],
+          "yaw": -158.156,
+          "pitch": -10.168
+        },
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "airborne": true,
+          "landed": true,
+          "peak_offset": 0.5997,
+          "jumps_before": 0,
+          "jumps_after": 1,
+          "final_offset": 0
+        },
+        "errors": []
+      },
+      "failures": [],
+      "id": "nga-66404"
+    },
+    {
+      "checks": {
+        "url": "http://127.0.0.1:47610/?world=nga-52202&view=reverse&review=1",
+        "pose_checked": true,
+        "status": "ready",
+        "pose": {
+          "position": [
+            0.3462,
+            1.6,
+            -7.1936
+          ],
+          "yaw": 176.811,
+          "pitch": -28.62
+        },
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "airborne": true,
+          "landed": true,
+          "peak_offset": 0.5997,
+          "jumps_before": 0,
+          "jumps_after": 1,
+          "final_offset": 0
+        },
+        "errors": []
+      },
+      "failures": [],
+      "id": "nga-52202"
+    },
+    {
+      "checks": {
+        "url": "http://127.0.0.1:47610/?world=nga-52375&view=reverse&review=1",
+        "pose_checked": true,
+        "status": "ready",
+        "pose": {
+          "position": [
+            1.7609,
+            1.6,
+            -8.8407
+          ],
+          "yaw": 169.733,
+          "pitch": -26.362
+        },
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "airborne": true,
+          "landed": true,
+          "peak_offset": 0.5958,
+          "jumps_before": 0,
+          "jumps_after": 1,
+          "final_offset": 0
+        },
+        "errors": []
+      },
+      "failures": [],
+      "id": "nga-52375"
+    },
+    {
+      "checks": {
+        "url": "http://127.0.0.1:47610/?world=nga-89681&view=reverse&review=1",
+        "pose_checked": true,
+        "status": "ready",
+        "pose": {
+          "position": [
+            2.5479,
+            1.6,
+            -8.477
+          ],
+          "yaw": 162.179,
+          "pitch": -26.1
+        },
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "airborne": true,
+          "landed": true,
+          "peak_offset": 0.5992,
+          "jumps_before": 0,
+          "jumps_after": 1,
+          "final_offset": 0
+        },
+        "errors": []
+      },
+      "failures": [],
+      "id": "nga-89681"
+    },
+    {
+      "checks": {
+        "url": "http://127.0.0.1:47610/?world=nga-54132&view=reverse&review=1",
+        "pose_checked": true,
+        "status": "ready",
+        "pose": {
+          "position": [
+            -0.5001,
+            1.6,
+            -7.8264
+          ],
+          "yaw": -177.447,
+          "pitch": -17.771
+        },
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "airborne": true,
+          "landed": true,
+          "peak_offset": 0.5997,
+          "jumps_before": 0,
+          "jumps_after": 1,
+          "final_offset": 0
+        },
+        "errors": []
+      },
+      "failures": [],
+      "id": "nga-54132"
+    },
+    {
+      "checks": {
+        "url": "http://127.0.0.1:47610/?world=nga-74990&view=reverse&review=1",
+        "pose_checked": true,
+        "status": "ready",
+        "pose": {
+          "position": [
+            -2.2115,
+            1.6,
+            -8.5382
+          ],
+          "yaw": -165.21,
+          "pitch": -23.952
+        },
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "airborne": true,
+          "landed": true,
+          "peak_offset": 0.5997,
+          "jumps_before": 0,
+          "jumps_after": 1,
+          "final_offset": 0
+        },
+        "errors": []
+      },
+      "failures": [],
+      "id": "nga-74990"
+    },
+    {
+      "checks": {
+        "url": "http://127.0.0.1:47610/?world=nga-47184&view=reverse&review=1",
+        "pose_checked": true,
+        "status": "ready",
+        "pose": {
+          "position": [
+            1.8758,
+            1.6,
+            -8.9342
+          ],
+          "yaw": 152.919,
+          "pitch": -18.794
+        },
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "airborne": true,
+          "landed": true,
+          "peak_offset": 0.5997,
+          "jumps_before": 0,
+          "jumps_after": 1,
+          "final_offset": 0
+        },
+        "errors": []
+      },
+      "failures": [],
+      "id": "nga-47184"
+    },
+    {
+      "checks": {
+        "url": "http://127.0.0.1:47610/?world=nga-66429&view=reverse&review=1",
+        "pose_checked": true,
+        "status": "ready",
+        "pose": {
+          "position": [
+            1.6667,
+            1.6,
+            -8.6244
+          ],
+          "yaw": 169.501,
+          "pitch": -23.685
+        },
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "airborne": true,
+          "landed": true,
+          "peak_offset": 0.5992,
+          "jumps_before": 0,
+          "jumps_after": 1,
+          "final_offset": 0
+        },
+        "errors": []
+      },
+      "failures": [],
+      "id": "nga-66429"
+    },
+    {
+      "checks": {
+        "url": "http://127.0.0.1:47610/?world=nga-116570&view=reverse&review=1",
+        "pose_checked": true,
+        "status": "ready",
+        "pose": {
+          "position": [
+            -1.7134,
+            1.6,
+            -6.9153
+          ],
+          "yaw": -165.249,
+          "pitch": -13.86
+        },
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "airborne": true,
+          "landed": true,
+          "peak_offset": 0.5958,
+          "jumps_before": 0,
+          "jumps_after": 1,
+          "final_offset": 0
+        },
+        "errors": []
+      },
+      "failures": [],
+      "id": "nga-116570"
+    },
+    {
+      "checks": {
+        "url": "http://127.0.0.1:47610/?world=nga-52244&view=reverse&review=1",
+        "pose_checked": true,
+        "status": "ready",
+        "pose": {
+          "position": [
+            -0.4288,
+            1.6,
+            -8.7245
+          ],
+          "yaw": -164.301,
+          "pitch": -19.099
+        },
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "airborne": true,
+          "landed": true,
+          "peak_offset": 0.5958,
+          "jumps_before": 0,
+          "jumps_after": 1,
+          "final_offset": 0
+        },
+        "errors": []
+      },
+      "failures": [],
+      "id": "nga-52244"
+    },
+    {
+      "checks": {
+        "url": "http://127.0.0.1:47610/?world=nga-61379&view=reverse&review=1",
+        "pose_checked": true,
+        "status": "ready",
+        "pose": {
+          "position": [
+            0.2302,
+            1.6,
+            -5.2631
+          ],
+          "yaw": 177.336,
+          "pitch": -11.08
+        },
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "airborne": true,
+          "landed": true,
+          "peak_offset": 0.5997,
+          "jumps_before": 0,
+          "jumps_after": 1,
+          "final_offset": 0
+        },
+        "errors": []
+      },
+      "failures": [],
+      "id": "nga-61379"
+    },
+    {
+      "checks": {
+        "url": "http://127.0.0.1:47610/?world=nga-43430&view=reverse&review=1",
+        "pose_checked": true,
+        "status": "ready",
+        "pose": {
+          "position": [
+            -0.9437,
+            1.6,
+            -8.6257
+          ],
+          "yaw": -174.565,
+          "pitch": -27.07
+        },
+        "ground": {
+          "y": 0,
+          "canStand": true
+        },
+        "jump": {
+          "airborne": true,
+          "landed": true,
+          "peak_offset": 0.5992,
+          "jumps_before": 0,
+          "jumps_after": 1,
+          "final_offset": 0
+        },
+        "errors": []
+      },
+      "failures": [],
+      "id": "nga-43430"
+    }
+  ],
+  "passed": true
+}

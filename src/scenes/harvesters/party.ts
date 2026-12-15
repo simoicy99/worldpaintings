@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import type { AtelierContext } from '../../atelier';
 import * as T from './traces';
-import { addMesh, clamp, insideRing, merge, paintOf, paintToward, seeded, tone, vcMaterial, type Ring } from './util';
+import { addMesh, clamp, insideRing, loft, merge, paintOf, paintToward, seeded, tone, vcMaterial, type Ring, type Station } from './util';
 
 /**
  * The midday meal under the pear tree.
@@ -11,9 +11,9 @@ import { addMesh, clamp, insideRing, merge, paintOf, paintToward, seeded, tone, 
  * the canvas lifted onto a body of its own height (head and chest propped on
  * the roots, the legs low), so he lies where he lies and his paint stays where
  * it was. The eight seated eaters are cloth reliefs at the depth where each
- * group meets the ground, each with sculpted backs (shoulders, heads, hats)
- * behind the painted fronts, kept inside their outlines so the painter never
- * sees them.
+ * group meets the ground. Each has a thin sheet, and behind it a sculpted back
+ * at true size (neck, ears, shoulders, sleeves, seat, hair or hat) that stands
+ * just beyond the sheet's back face, so nothing reaches the painted plane.
  */
 
 const edgeDist = (ring: Ring, aspect: number, u: number, v: number): number => {
@@ -157,7 +157,10 @@ export function drapedRelief(a: AtelierContext, name: string, ring: Ring, depthH
   return { group, at };
 }
 
-/** Shrinks an object about a pivot until the painter sees it only inside the covering outlines. */
+/**
+ * Shrinks an object about a pivot until the painter sees it only inside the covering outlines.
+ * Each step is 7%, so `tries` bounds how far it may shrink (3 steps keep it at 80% or more).
+ */
 export function fitInside(a: AtelierContext, obj: THREE.Object3D, pivot: THREE.Vector3, cover: Ring[], tries = 16): number {
   const outside = () => {
     obj.updateWorldMatrix(true, true);
@@ -201,6 +204,7 @@ interface Group {
   ring: Ring;
   /** ground contact (u, v) that sets the relief's depth */
   foot: [number, number];
+  /** total front-to-back thickness of the painted sheet (m) */
   thickness: number;
   color: string;
   eaters: Eater[];
@@ -211,7 +215,7 @@ const GROUPS: Group[] = [
     name: 'meal:back-left',
     ring: T.MEAL_BACK_L,
     foot: [0.72, 0.818],
-    thickness: 0.55,
+    thickness: 0.2,
     color: '#5a4636',
     eaters: [
       { head: [0.677, 0.765, 0.1], body: [0.68, 0.8, 0.2], dress: '#36332e', hat: 'black' },
@@ -223,7 +227,7 @@ const GROUPS: Group[] = [
     name: 'meal:bread-cutter',
     ring: T.MEAL_CUTTER,
     foot: [0.69, 0.948],
-    thickness: 0.5,
+    thickness: 0.18,
     color: '#6e6a62',
     eaters: [{ head: [0.697, 0.818, 0.1], body: [0.7, 0.86, 0.21], dress: '#7a7670', hat: 'cap' }],
   },
@@ -231,7 +235,7 @@ const GROUPS: Group[] = [
     name: 'meal:straw-hat-woman',
     ring: T.MEAL_WOMAN,
     foot: [0.785, 0.935],
-    thickness: 0.55,
+    thickness: 0.2,
     color: '#b8a27a',
     eaters: [{ head: [0.772, 0.812, 0.1], body: [0.775, 0.85, 0.23], dress: '#c9b07a', hat: 'straw' }],
   },
@@ -239,7 +243,7 @@ const GROUPS: Group[] = [
     name: 'meal:back-right',
     ring: T.MEAL_BACK_R,
     foot: [0.86, 0.85],
-    thickness: 0.55,
+    thickness: 0.2,
     color: '#4f5a5e',
     eaters: [
       { head: [0.821, 0.755, 0.1], body: [0.82, 0.795, 0.21], dress: '#6b6a62' },
@@ -250,7 +254,7 @@ const GROUPS: Group[] = [
     name: 'meal:boy',
     ring: T.MEAL_BOY,
     foot: [0.858, 0.962],
-    thickness: 0.42,
+    thickness: 0.16,
     color: '#8c8a82',
     eaters: [{ head: [0.843, 0.83, 0.09], body: [0.848, 0.865, 0.18], dress: '#7c7c76' }],
   },
@@ -259,7 +263,8 @@ const GROUPS: Group[] = [
 export interface Party {
   sleeper: THREE.Group;
   sleeperPoint: THREE.Vector3;
-  groups: Record<string, { group: THREE.Group; depth: number }>;
+  /** each group's relief, its depth, and a walk target standing behind it */
+  groups: Record<string, { group: THREE.Group; depth: number; target: THREE.Vector3 }>;
 }
 
 export function buildParty(a: AtelierContext, trunkDepth: number): Party {
@@ -282,47 +287,152 @@ export function buildParty(a: AtelierContext, trunkDepth: number): Party {
     let depth = -foot.z;
     if (G.name === 'meal:back-left') depth = Math.min(depth, trunkDepth - 0.45);
     const g = a.relief({ name: G.name, outline: G.ring, depth, thickness: G.thickness, color: G.color, shape: 'cloth', relief: 0.35 });
-    groups[G.name] = { group: g, depth };
-    // sculpted backs behind the painted fronts
+    // the sheet's back face lies 0.65 of its thickness behind the painted plane; the backs stand just beyond it
+    const dBack = depth + G.thickness * 0.65 + 0.04;
+    let mu = 0;
+    let mv = 0;
     for (const E of G.eaters) {
-      const back = new THREE.Group();
-      back.name = `${G.name}:back`;
-      g.add(back);
-      const parts: THREE.BufferGeometry[] = [];
-      const hd = depth + G.thickness * 0.35 + 0.05;
-      const hc = a.pixel(E.head[0], E.head[1], hd);
-      const bc = a.pixel(E.body[0], E.body[1], hd + 0.04);
-      const dress = tone(E.dress, 0.14, r() * 9);
-      // shoulders and back: an ellipsoid stretched down to the seat
-      const ground = a.ground(bc.x, bc.z);
-      const torso = new THREE.SphereGeometry(1, 16, 12);
-      torso.scale(E.body[2], Math.max(0.2, (bc.y - ground) * 0.75), E.body[2] * 0.7);
-      torso.translate(bc.x, ground + (bc.y - ground) * 0.6, bc.z - 0.06);
-      parts.push(colourise(torso, dress));
-      const head = new THREE.SphereGeometry(1, 14, 10);
-      head.scale(E.head[2] * 0.9, E.head[2] * 1.05, E.head[2] * 0.95);
-      head.translate(hc.x, hc.y, hc.z - 0.03);
-      parts.push(colourise(head, tone(E.hat === 'white' ? '#e4dfd2' : '#4b3626', 0.12, 3)));
-      if (E.hat === 'black' || E.hat === 'straw') {
-        const brim = new THREE.CylinderGeometry(E.head[2] * 2.1, E.head[2] * 2.2, 0.025, 18);
-        brim.translate(hc.x, hc.y + E.head[2] * 0.55, hc.z - 0.03);
-        parts.push(colourise(brim, tone(E.hat === 'black' ? '#23201d' : '#c9a764', 0.12, 4)));
-        const crown = new THREE.SphereGeometry(1, 12, 8);
-        crown.scale(E.head[2] * 0.95, E.head[2] * 0.55, E.head[2] * 0.95);
-        crown.translate(hc.x, hc.y + E.head[2] * 0.6, hc.z - 0.03);
-        parts.push(colourise(crown, tone(E.hat === 'black' ? '#23201d' : '#c9a764', 0.12, 5)));
-      } else if (E.hat === 'cap') {
-        const cap = new THREE.SphereGeometry(1, 12, 8);
-        cap.scale(E.head[2], E.head[2] * 0.6, E.head[2]);
-        cap.translate(hc.x, hc.y + E.head[2] * 0.4, hc.z - 0.03);
-        parts.push(colourise(cap, tone('#8b8780', 0.12, 6)));
-      }
-      addMesh(`${G.name}:sculpted-back`, merge(parts), vcMaterial(a), back, true);
-      fitInside(a, back, bc, [G.ring]);
+      sculptBack(a, g, G.name, E, dBack, G.ring, r);
+      mu += E.body[0] / G.eaters.length;
+      mv += E.body[1] / G.eaters.length;
     }
+    // walk target: 1.2 m behind the sheet, on the ray through the group's mean shoulder line, on the ground
+    const target = a.pixel(mu, mv, dBack + 1.2);
+    target.y = a.ground(target.x, target.z);
+    groups[G.name] = { group: g, depth, target };
   }
 
   return { sleeper: sl.group, sleeperPoint, groups };
+}
+
+/**
+ * A seated eater's back at true size: torso and seat, shoulders and sleeves,
+ * neck, ears, head with hair (or a white bonnet), and the hat when there is one.
+ * Every part lies at or beyond `dBack`, so none pokes through the painted sheet.
+ */
+function sculptBack(a: AtelierContext, g: THREE.Group, name: string, E: Eater, dBack: number, ring: Ring, r: () => number): void {
+  const back = new THREE.Group();
+  back.name = `${name}:back`;
+  g.add(back);
+  const hw = E.body[2];
+  const hr = E.head[2];
+  const dT = dBack + 0.16; // torso centre, its front face just clear of dBack
+  const hc = a.pixel(E.head[0], E.head[1], dT - 0.01);
+  const bc = a.pixel(E.body[0], E.body[1], dT);
+  // horizontal directions: away from the painter (the back faces this way) and across the body
+  const away = new THREE.Vector3(bc.x - a.eye.x, 0, bc.z - a.eye.z).normalize();
+  const side = new THREE.Vector3(-away.z, 0, away.x);
+  const ground = a.ground(bc.x, bc.z);
+  const top = bc.y - 0.04;
+  const seat = ground + clamp((bc.y - ground) * 0.42, 0.34, 0.6);
+  const ph = r() * 6;
+  const fold = (_t: number, ang: number) => 1 + 0.03 * Math.sin(ang * 5 + ph);
+  const dress = tone(E.dress, 0.16, r() * 9);
+  const skin = tone('#a9765a', 0.1, r() * 9);
+  const hairs = ['#2e2219', '#4a3322', '#6b4a2e', '#8a8377'];
+  const hair = tone(hairs[Math.floor(r() * hairs.length)], 0.3, r() * 9);
+  const white = tone('#e4dfd2', 0.12, 3);
+  const parts: THREE.BufferGeometry[] = [];
+
+  // torso from the seat to the shoulders; a vertical loft takes r along the depth and r2 across the body
+  const at = (k: number, dep: number, wid: number): Station => ({ c: new THREE.Vector3(bc.x, seat + (top - seat) * k, bc.z), r: dep, r2: wid });
+  parts.push(loft([at(0, 0.13, hw * 0.82), at(0.35, 0.14, hw * 0.95), at(0.7, 0.14, hw), at(1, 0.11, hw * 0.9)], dress, 16, fold));
+
+  // seated hips on the bench
+  const hips = new THREE.SphereGeometry(1, 14, 10);
+  hips.scale(hw * 0.95, 0.12, 0.15);
+  hips.translate(bc.x, seat + 0.06, bc.z);
+  parts.push(colourise(hips, dress));
+
+  // shoulders and the upper sleeves, elbows bent toward the table
+  for (const s of [-1, 1]) {
+    const sh = new THREE.Vector3(bc.x + side.x * s * hw * 0.8, top - 0.05, bc.z + side.z * s * hw * 0.8);
+    const shoulder = new THREE.SphereGeometry(1, 12, 9);
+    shoulder.scale(0.09, 0.085, 0.09);
+    shoulder.translate(sh.x, sh.y, sh.z);
+    parts.push(colourise(shoulder, dress));
+    const el = new THREE.Vector3(sh.x + side.x * s * 0.05 - away.x * 0.07, seat + 0.3, sh.z + side.z * s * 0.05 - away.z * 0.07);
+    const mid = sh.clone().lerp(el, 0.5);
+    parts.push(
+      loft(
+        [
+          { c: sh, r: 0.075, r2: 0.075 },
+          { c: mid, r: 0.068, r2: 0.068 },
+          { c: el, r: 0.058, r2: 0.058 },
+        ],
+        dress,
+        10,
+        fold,
+      ),
+    );
+  }
+
+  // neck, joined into the shoulders and the head
+  const neckBase = new THREE.Vector3(bc.x, top - 0.03, bc.z);
+  const neckTop = new THREE.Vector3(hc.x, hc.y - hr * 0.8, hc.z);
+  parts.push(
+    loft(
+      [
+        { c: neckBase, r: 0.05, r2: 0.055 },
+        { c: neckTop, r: 0.045, r2: 0.05 },
+      ],
+      skin,
+      10,
+    ),
+  );
+
+  // ears on the sides of the head
+  for (const s of [-1, 1]) {
+    const ear = new THREE.SphereGeometry(1, 8, 6);
+    ear.scale(hr * 0.16, hr * 0.3, hr * 0.12);
+    ear.translate(hc.x + side.x * s * hr * 0.92, hc.y - hr * 0.05, hc.z + side.z * s * hr * 0.92);
+    parts.push(colourise(ear, skin));
+  }
+
+  // head: hair over the back half, skin at the sides; a white bonnet when the sitter wears one
+  const head = new THREE.SphereGeometry(1, 18, 14);
+  head.scale(hr * 0.92, hr * 1.05, hr * 0.95);
+  head.translate(hc.x, hc.y, hc.z);
+  const headPaint = (p: THREE.Vector3, t: number, n: THREE.Vector3) => {
+    if (E.hat === 'white') return white(p, t, n);
+    return n.dot(away) > -0.2 || n.y > 0.6 ? hair(p, t, n) : skin(p, t, n);
+  };
+  parts.push(colourise(head, headPaint));
+  if (!E.hat) {
+    // a loose volume of hair behind the skull
+    const mass = new THREE.SphereGeometry(1, 16, 12);
+    mass.scale(hr * 0.98, hr * 0.92, hr * 0.9);
+    mass.translate(hc.x + away.x * hr * 0.28, hc.y + hr * 0.16, hc.z + away.z * hr * 0.28);
+    parts.push(colourise(mass, hair));
+  }
+
+  if (E.hat === 'black' || E.hat === 'straw') {
+    const band = tone(E.hat === 'black' ? '#23201d' : '#c9a764', 0.12, r() * 9);
+    const crown = new THREE.CylinderGeometry(hr * 0.95, hr * 0.97, hr * 0.56, 18);
+    crown.translate(hc.x, hc.y + hr * 0.78, hc.z);
+    parts.push(colourise(crown, band));
+    const dome = new THREE.SphereGeometry(1, 16, 6, 0, Math.PI * 2, 0, Math.PI / 2);
+    dome.scale(hr * 0.95, hr * 0.14, hr * 0.95);
+    dome.translate(hc.x, hc.y + hr * 1.06, hc.z);
+    parts.push(colourise(dome, band));
+    // brim meets the crown at its base, with a rolled edge
+    const brim = new THREE.CylinderGeometry(hr * 2.1, hr * 2.1, 0.025, 20);
+    brim.translate(hc.x, hc.y + hr * 0.5, hc.z);
+    parts.push(colourise(brim, band));
+    const roll = new THREE.TorusGeometry(hr * 2.08, hr * 0.14, 6, 24);
+    roll.rotateX(Math.PI / 2);
+    roll.translate(hc.x, hc.y + hr * 0.5, hc.z);
+    parts.push(colourise(roll, band));
+  } else if (E.hat === 'cap') {
+    const cap = new THREE.SphereGeometry(1, 14, 8);
+    cap.scale(hr * 1.0, hr * 0.55, hr * 1.0);
+    cap.translate(hc.x, hc.y + hr * 0.4, hc.z);
+    parts.push(colourise(cap, tone('#8b8780', 0.12, 6)));
+  }
+
+  addMesh(`${name}:sculpted-back`, merge(parts), vcMaterial(a), back, true);
+  // the outline check is a safety net only: at most ~20% shrink, and none if every part already fits
+  fitInside(a, back, bc, [ring], 3);
 }
 
 function colourise(g: THREE.BufferGeometry, paint: ReturnType<typeof tone>): THREE.BufferGeometry {

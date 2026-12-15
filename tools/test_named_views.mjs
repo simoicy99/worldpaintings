@@ -55,23 +55,46 @@ assert.equal(steps.yaw, -141, 'toledo/steps yaw');
 assert.equal(steps.pitch, 25, 'toledo/steps pitch');
 for (const world of ['socrates', 'card-players', 'horse-fair', 'paris']) assert.equal(namedView(world, 'steps'), null, `${world} has no steps`);
 
-// 'reverse' views: exact poses from current real browser walks, each tidied and bound to its own world only.
-const REVERSE = {
+// 'reverse' views: the four original poses from current real browser walks, plus every approved pose in
+// src/views-reverse.json (keyed by world id). A recorded pose replaces an original one for the same world.
+const ORIGINAL_REVERSE = {
   knitting: [[-0.1195, 1.57, -3.9784], 179.983, -19.183],
   moonwatchers: [[-1.5604, 2.4946, -7.951], -176.044, -12.741],
   'snap-the-whip': [[-0.1106, 1.05, -6.1796], -179.979, -1.736],
   'prayer-mosque': [[1.0852, 1.55, -7.7394], -179.486, -10.644],
 };
-for (const [world, [position, yaw, pitch]] of Object.entries(REVERSE)) {
-  assert.equal(parseViewName(world, 'reverse'), 'reverse', `${world} reverse parses`);
-  assert.equal(parseViewName(world, ' REVERSE '), 'reverse', `${world} reverse is tidied`);
-  const pose = namedView(world, 'reverse');
-  assert.deepEqual([...pose.position], position, `${world}/reverse position`);
-  assert.equal(pose.yaw, yaw, `${world}/reverse yaw`);
-  assert.equal(pose.pitch, pitch, `${world}/reverse pitch`);
+const recorded = JSON.parse(source('views-reverse.json'));
+const expectedReverse = new Map(
+  Object.entries(ORIGINAL_REVERSE).map(([world, [position, yaw, pitch]]) => [world, { position, yaw, pitch }]),
+);
+for (const [world, pose] of Object.entries(recorded)) expectedReverse.set(world, pose);
+
+// Every recorded pose is a well-formed view, bound to a real world id (the catalogue, or a study listed in collection.json).
+const catalogue = new Set(ids);
+const collection = source('collection.json');
+for (const [world, pose] of Object.entries(recorded)) {
+  assert.ok(catalogue.has(world) || collection.includes(`"${world}"`), `${world} is a known world id`);
+  assert.deepEqual(Object.keys(pose).sort(), ['pitch', 'position', 'yaw'], `${world} reverse fields`);
+  assert.ok(Array.isArray(pose.position) && pose.position.length === 3, `${world} reverse position`);
+  assert.ok([...pose.position, pose.yaw, pose.pitch].every(Number.isFinite), `${world} reverse numbers`);
+  assert.ok(Math.abs(pose.yaw) <= 180 && Math.abs(pose.pitch) < 89, `${world} reverse angles`);
 }
-// Unsupported worlds and worlds without a recorded reverse view reject the name, including inherited keys.
-for (const world of ['socrates', 'card-players', 'madame-x', 'horse-fair', 'paris', 'not-a-world', '__proto__']) {
+// Each recorded or original reverse resolves to exactly its own pose, tidied, and no other world gets one.
+for (const world of new Set([...catalogue, ...expectedReverse.keys()])) {
+  const want = expectedReverse.get(world);
+  assert.equal(parseViewName(world, 'reverse'), want ? 'reverse' : null, `${world} reverse parses only if recorded`);
+  assert.equal(parseViewName(world, ' REVERSE '), want ? 'reverse' : null, `${world} reverse is tidied only if recorded`);
+  const pose = namedView(world, 'reverse');
+  if (want) {
+    assert.deepEqual([...pose.position], [...want.position], `${world}/reverse position`);
+    assert.equal(pose.yaw, want.yaw, `${world}/reverse yaw`);
+    assert.equal(pose.pitch, want.pitch, `${world}/reverse pitch`);
+  } else {
+    assert.equal(pose, null, `${world} has no reverse view`);
+  }
+}
+// Unknown worlds, inherited keys and worlds outside the catalogue reject the name.
+for (const world of ['__proto__', 'constructor', 'toString', 'hasOwnProperty', 'valueOf', '', 'not-a-world', 'nga-99999999']) {
   assert.equal(parseViewName(world, 'reverse'), null, `${world} has no reverse`);
   assert.equal(namedView(world, 'reverse'), null, `${world} has no reverse view`);
 }

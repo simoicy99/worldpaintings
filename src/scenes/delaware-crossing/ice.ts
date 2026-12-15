@@ -420,7 +420,7 @@ export function buildIce(a: AtelierContext): Ice {
     });
 
   /* ---------------- the pans beyond the frame: kit ice you walk on */
-  for (const [k, id] of ['painter-pan', 'left-pan', 'stern-shelf', 'right-pan', 'right-floe', 'wake-pan', 'stake-pan', 'ridge-pan'].entries()) {
+  for (const [k, id] of ['painter-pan', 'left-pan', 'stern-shelf', 'right-pan', 'right-floe', 'wake-pan', 'stake-pan', 'ridge-pan', 'far-ice'].entries()) {
     const p = pan(id);
     kitParts.push(slabGeometry(p.poly, p.top, slabOpts(100 + k * 13, false)));
     // rubble along the outer edge, clear of the walking surface
