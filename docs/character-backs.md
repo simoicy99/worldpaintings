@@ -2,9 +2,13 @@
 
 Source baseline is commit 1a6d25e, and the survey date is December 14 2026.
 
-## Summary
+## Diagnosis
 
-On the routes we tested, the camera reached the rear angles listed below. Those checks do not show that a figure has a convincing back. This report separates what we measured, what we inspected by eye, and what we infer from published methods.
+A figure can look right from the opening view because that is the view the painting was made from. When the camera turns to the reverse, the back has to be built from the same few painted pixels, and parts the painting never showed, such as the back of a head or a hidden shoulder, are simply missing. On the 20 scenes we selected, 13 of the 20 routes gave a usable angle and 7 did not, and this report makes no claim about other scenes.
+
+Projection of a surface patch toward the painting shrinks toward zero as that patch turns edge-on, so a handful of original texels can stretch across a large region as the player moves. For that reason, raising texture resolution cannot reveal surfaces the painting never showed, and painting the back cannot fix detached shoulders, because the gap is in the shape rather than the color. The knitter is the direct example. Its trace cut away hair that the brim hides, so the hair was never in the model. The ticket seller is a different case. That figure exists behind an opaque wall, so the body is there but cannot be seen from the reverse. Turning the camera alone cannot fix either case. In the knitter the hair must be restored to the model, and behind the ticket seller's wall the view stays blocked.
+
+The low-cost priority for future repairs is to complete connected shapes and contacts for nearby characters before painting the back, then add separate, surface-anchored color for hidden regions, and finally a visibility check. This report separates what we measured, what we inspected by eye, and what we infer from published methods.
 
 ## The gap
 
@@ -69,9 +73,10 @@ Published methods solve the same missing-back problem, but they assume different
 - [Shih et al.](https://shihmengli.github.io/3D-Photo-Inpainting/) cut stretched edges and fill disocclusions to support limited camera movement. The method targets scenes rather than full humans.
 - [World Labs](https://worldlabs.ai/blog/marble-world-model) invents missing content and accepts camera angles to guide results. It does not guarantee that a missing person appears. We use Three.js, and no World Labs output is part of this pipeline.
 - [ECON](https://econ.is.tuebingen.mpg.de/) uses a body prior and inferred front and back normals to build clothing.
-- [SiTH](https://openaccess.thecvf.com/content/CVPR2024/papers/Ho_SiTH_Single-view_Textured_Human_Reconstruction_with_Image-Conditioned_Diffusion_CVPR_2024_paper.pdf) hallucinates rear texture separately, then fits it using both views and a body prior.
+- [SiTH](https://sith-diffusion.github.io/) hallucinates rear texture separately, then fits it using both views and a body prior.
 - [ConTex-Human](https://openaccess.thecvf.com/content/CVPR2024/papers/Gao_ConTex-Human_Free-View_Rendering_of_Human_from_a_Single_Image_with_CVPR_2024_paper.pdf) still completes the sides when front and back views are given, which leaves a texture transition.
 - [CHROME](https://openaccess.thecvf.com/content/ICCV2025/papers/Dutta_CHROME_Clothed_Human_Reconstruction_with_Occlusion-Resilience_and_Multiview-Consistency_from_a_ICCV_2025_paper.pdf) uses four pose-guided views for partially occluded figures.
+- [Debevec et al.](https://www.pauldebevec.com/Research/VDTM/) track visibility per polygon before blending source textures, and fill unseen triangles separately.
 
 These are photo benchmarks. They are not validation on period paintings, where the source has one view and no photographic depth.
 
@@ -91,6 +96,23 @@ These are proposals, not verified fixes. Listed in rough priority of cost.
 ## What changed in this pass
 
 The common cloth fallback in the atelier now takes 16 height samples of its assigned source pixels, which adds modest grain and folds on off-axis surfaces. It adds no body anatomy ([shaders.ts](../src/atelier/shaders.ts)). Knitting restores hair geometry under the occluding brim, so the hat sits on the hair ([figure.ts](../src/scenes/knitting/figure.ts)). Moonwatchers adapts two Card Players heads for the faces, so the identities are speculative ([index.ts](../src/scenes/moonwatchers/index.ts)). Snap the Whip fixes gaps in the sleeve connections and braces, but the shapes remain simple ([figures.ts](../src/scenes/snap-the-whip/figures.ts)). Prayer in the Mosque models painted turban and garment regions on three closed reliefs, but it still lacks full anatomy ([figures.ts](../src/scenes/prayer-mosque/figures.ts)).
+
+### Matched camera check
+
+These are local production captures at 820 by 540 in Chrome. Opening, reverse, jump and quarter camera readings matched in all 20 before and after replays. See the [walk measurements](../evidence/character-backs/walks/) and [pixel differences](../evidence/character-backs/pixel-differences.txt). The phrase "geometry unchanged" in the raw pixel log refers only to the camera readings, not to the meshes.
+
+The table covers four matched views, measured from paired JPEGs. Each value is the fraction of pixels where any 8-bit RGB channel changed by more than 20 units, rounded to two decimal places.
+
+| World | Opening | Reverse |
+| --- | --- | --- |
+| knitting | 0.02% | 2.27% |
+| moonwatchers | 0.00% | 2.44% |
+| prayer-mosque | 0.00% | 19.34% |
+| snap-the-whip | 0.19% | 4.30% |
+
+These values measure only the extent of visible change. They are insensitive to smaller changes, JPEG compression may affect them, and they are not a quality score.
+
+On the deployed site, [controls-chrome.json](../evidence/character-backs/controls-chrome.json) and [controls-webkit.json](../evidence/character-backs/controls-webkit.json) each passed 106 control checks on the live site, including mobile emulation, which is not a physical handset. [reverse-links.json](../evidence/character-backs/reverse-links.json) shows that all four reverse links and Reset returned to the recorded poses on desktop and portrait sizes. The phone screenshot is [controls-phone.png](../evidence/character-backs/controls-phone.png).
 
 ## Proposed acceptance protocol
 

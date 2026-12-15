@@ -1,0 +1,537 @@
+{
+ "ok": true,
+ "base": "https://simoicy99.github.io/worldpaintings/",
+ "checks": [
+  {
+   "name": "center click steps about 1.25 m",
+   "ok": true,
+   "detail": "1.250 m at 0.8 s"
+  },
+  {
+   "name": "center click moves smoothly",
+   "ok": true,
+   "detail": "[0.0, 0.434, 0.776, 1.025, 1.2, 1.25, 1.25, 1.25, 1.25]"
+  },
+  {
+   "name": "center click stops",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "side click right moves right",
+   "ok": true,
+   "detail": "forward 1.103, right 0.589 m"
+  },
+  {
+   "name": "side click left moves left",
+   "ok": true,
+   "detail": "forward 1.103, right -0.589 m"
+  },
+  {
+   "name": "drag only looks",
+   "ok": true,
+   "detail": "moved 0.0000 m, turned 0.471 rad"
+  },
+  {
+   "name": "long press does not step",
+   "ok": true,
+   "detail": "0.0000 m"
+  },
+  {
+   "name": "ArrowLeft turns left and ArrowRight turns back",
+   "ok": true,
+   "detail": "left 0.628, right -0.628 rad"
+  },
+  {
+   "name": "ArrowUp walks forward",
+   "ok": true,
+   "detail": "forward 1.080, lateral 0.000 m"
+  },
+  {
+   "name": "ArrowDown walks back",
+   "ok": true,
+   "detail": "forward -1.080 m"
+  },
+  {
+   "name": "T turns around in place",
+   "ok": true,
+   "detail": "turned -180.0 deg, moved 0.0000 m"
+  },
+  {
+   "name": "T leaves pitch level",
+   "ok": true,
+   "detail": "pitch 0.00 deg"
+  },
+  {
+   "name": "Space jumps mid-step",
+   "ok": true,
+   "detail": "offset 0.600 m"
+  },
+  {
+   "name": "Space lands on the ground",
+   "ok": true,
+   "detail": "{'grounded': True, 'offset': 0, 'velocity': 0, 'apex': 0.6, 'jumps': 1, 'headroom': 0.6}"
+  },
+  {
+   "name": "a key press cancels a tap walk",
+   "ok": true,
+   "detail": "0.616 m at 0.15 s, 0.000 m after"
+  },
+  {
+   "name": "blur cancels a tap walk",
+   "ok": true,
+   "detail": "0.000 m after blur"
+  },
+  {
+   "name": "Reset cancels a tap walk and restores home",
+   "ok": true,
+   "detail": "home offset 0.000 m, drift 0.000 m"
+  },
+  {
+   "name": "no step after a held key is released",
+   "ok": true,
+   "detail": "0.000 m after release"
+  },
+  {
+   "name": "a tap while a key is held does not stack",
+   "ok": true,
+   "detail": "key only 2.419 m, with tap 2.419 m"
+  },
+  {
+   "name": "touch tap steps about 1.25 m",
+   "ok": true,
+   "detail": "1.250 m"
+  },
+  {
+   "name": "touch Jump rises",
+   "ok": true,
+   "detail": "{'grounded': False, 'offset': 0.5997, 'velocity': -0.1074, 'apex': 0.6, 'jumps': 1, 'headroom': 0.6}"
+  },
+  {
+   "name": "touch Jump lands in place",
+   "ok": true,
+   "detail": "{'grounded': True, 'offset': 0, 'velocity': 0, 'apex': 0.6, 'jumps': 1, 'headroom': 0.6}"
+  },
+  {
+   "name": "desktop turn-around visible",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "desktop turn-around inside viewport",
+   "ok": true,
+   "detail": "{'x': 1094.96875, 'y': 12, 'width': 133.03125, 'height': 44}"
+  },
+  {
+   "name": "desktop source visible",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "desktop source inside viewport",
+   "ok": true,
+   "detail": "{'x': 1178, 'y': 731, 'width': 44, 'height': 36}"
+  },
+  {
+   "name": "desktop reset visible",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "desktop reset inside viewport",
+   "ok": true,
+   "detail": "{'x': 1018.84375, 'y': 12, 'width': 68.125, 'height': 44}"
+  },
+  {
+   "name": "desktop compare visible",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "desktop compare inside viewport",
+   "ok": true,
+   "detail": "{'x': 919.984375, 'y': 12, 'width': 90.859375, 'height': 44}"
+  },
+  {
+   "name": "desktop toolbar controls do not overlap",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "desktop stage takes focus",
+   "ok": true,
+   "detail": "stage-view"
+  },
+  {
+   "name": "desktop turn-around is not covered",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "desktop turn-around click runs without error",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "desktop compare dialog opens",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "desktop compare dialog closes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "desktop Hide removes the original",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "desktop Original shows again",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "desktop Reset runs and stage stays ready",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "desktop page errors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "phone turn-around visible",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "phone turn-around inside viewport",
+   "ok": true,
+   "detail": "{'x': 260, 'y': 70.65625, 'width': 118, 'height': 44}"
+  },
+  {
+   "name": "phone jump visible",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "phone jump inside viewport",
+   "ok": true,
+   "detail": "{'x': 155.109375, 'y': 744.453125, 'width': 66.296875, 'height': 66.296875}"
+  },
+  {
+   "name": "phone source visible",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "phone source inside viewport",
+   "ok": true,
+   "detail": "{'x': 328, 'y': 787, 'width': 44, 'height': 44}"
+  },
+  {
+   "name": "phone reset visible",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "phone reset inside viewport",
+   "ok": true,
+   "detail": "{'x': 201.796875, 'y': 70.65625, 'width': 53.09375, 'height': 44}"
+  },
+  {
+   "name": "phone compare visible",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "phone compare inside viewport",
+   "ok": true,
+   "detail": "{'x': 120.859375, 'y': 70.65625, 'width': 75.828125, 'height': 44}"
+  },
+  {
+   "name": "phone joystick visible",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "phone joystick inside viewport",
+   "ok": true,
+   "detail": "{'x': 14.390625, 'y': 725.609375, 'width': 104, 'height': 104}"
+  },
+  {
+   "name": "phone toolbar controls do not overlap",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "phone stage takes focus",
+   "ok": true,
+   "detail": "stage-view"
+  },
+  {
+   "name": "phone turn-around is not covered",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "phone turn-around tap runs without error",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "phone compare dialog opens",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "phone compare dialog closes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "phone Hide removes the original",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "phone Original shows again",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "phone Reset runs and stage stays ready",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "phone page errors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "small-phone turn-around visible",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "small-phone turn-around inside viewport",
+   "ok": true,
+   "detail": "{'x': 190, 'y': 70.65625, 'width': 118, 'height': 44}"
+  },
+  {
+   "name": "small-phone jump visible",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "small-phone jump inside viewport",
+   "ok": true,
+   "detail": "{'x': 125.609375, 'y': 542.421875, 'width': 62.390625, 'height': 62.390625}"
+  },
+  {
+   "name": "small-phone source visible",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "small-phone source inside viewport",
+   "ok": true,
+   "detail": "{'x': 206, 'y': 583, 'width': 44, 'height': 44}"
+  },
+  {
+   "name": "small-phone reset visible",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "small-phone reset inside viewport",
+   "ok": true,
+   "detail": "{'x': 131.796875, 'y': 70.65625, 'width': 53.09375, 'height': 44}"
+  },
+  {
+   "name": "small-phone compare visible",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "small-phone compare inside viewport",
+   "ok": true,
+   "detail": "{'x': 50.859375, 'y': 70.65625, 'width': 75.828125, 'height': 44}"
+  },
+  {
+   "name": "small-phone joystick visible",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "small-phone joystick inside viewport",
+   "ok": true,
+   "detail": "{'x': 14.390625, 'y': 521.609375, 'width': 104, 'height': 104}"
+  },
+  {
+   "name": "small-phone toolbar controls do not overlap",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "small-phone stage takes focus",
+   "ok": true,
+   "detail": "stage-view"
+  },
+  {
+   "name": "small-phone turn-around is not covered",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "small-phone turn-around tap runs without error",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "small-phone compare dialog opens",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "small-phone compare dialog closes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "small-phone Hide removes the original",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "small-phone Original shows again",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "small-phone Reset runs and stage stays ready",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "small-phone page errors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "landscape-phone turn-around visible",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "landscape-phone turn-around inside viewport",
+   "ok": true,
+   "detail": "{'x': 698.96875, 'y': 12, 'width': 133.03125, 'height': 44}"
+  },
+  {
+   "name": "landscape-phone jump visible",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "landscape-phone jump inside viewport",
+   "ok": true,
+   "detail": "{'x': 522.265625, 'y': 290.453125, 'width': 66.296875, 'height': 66.296875}"
+  },
+  {
+   "name": "landscape-phone source visible",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "landscape-phone source inside viewport",
+   "ok": true,
+   "detail": "{'x': 782, 'y': 341, 'width': 44, 'height': 36}"
+  },
+  {
+   "name": "landscape-phone reset visible",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "landscape-phone reset inside viewport",
+   "ok": true,
+   "detail": "{'x': 622.84375, 'y': 12, 'width': 68.125, 'height': 44}"
+  },
+  {
+   "name": "landscape-phone compare visible",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "landscape-phone compare inside viewport",
+   "ok": true,
+   "detail": "{'x': 523.984375, 'y': 12, 'width': 90.859375, 'height': 44}"
+  },
+  {
+   "name": "landscape-phone joystick visible",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "landscape-phone joystick inside viewport",
+   "ok": true,
+   "detail": "{'x': 14.390625, 'y': 271.609375, 'width': 104, 'height': 104}"
+  },
+  {
+   "name": "landscape-phone toolbar controls do not overlap",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "landscape-phone stage takes focus",
+   "ok": true,
+   "detail": "stage-view"
+  },
+  {
+   "name": "landscape-phone turn-around is not covered",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "landscape-phone turn-around tap runs without error",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "landscape-phone compare dialog opens",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "landscape-phone compare dialog closes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "landscape-phone Hide removes the original",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "landscape-phone Original shows again",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "landscape-phone Reset runs and stage stays ready",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "landscape-phone page errors",
+   "ok": true,
+   "detail": "[]"
+  }
+ ],
+ "errors": []
+}

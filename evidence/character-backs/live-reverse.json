@@ -1,0 +1,26 @@
+[
+ {
+  "id": "knitting",
+  "classification": "POSE ONLY",
+  "failures": [],
+  "blocked": null
+ },
+ {
+  "id": "moonwatchers",
+  "classification": "POSE ONLY",
+  "failures": [],
+  "blocked": null
+ },
+ {
+  "id": "snap-the-whip",
+  "classification": "POSE ONLY",
+  "failures": [],
+  "blocked": null
+ },
+ {
+  "id": "prayer-mosque",
+  "classification": "POSE ONLY",
+  "failures": [],
+  "blocked": null
+ }
+]

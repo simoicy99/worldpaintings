@@ -1,0 +1,101 @@
+scene card-players
+  front mean R=0.00 G=0.00 B=0.00  changed>20=0.00%
+  rear  mean R=0.00 G=0.00 B=0.00  changed>20=0.00%
+  geometry unchanged
+
+scene childs-bath
+  front mean R=0.00 G=0.00 B=0.00  changed>20=0.00%
+  rear  mean R=0.00 G=0.00 B=0.00  changed>20=0.00%
+  geometry unchanged
+
+scene circus-sideshow
+  front mean R=0.00 G=0.00 B=0.00  changed>20=0.00%
+  rear  mean R=0.00 G=0.00 B=0.00  changed>20=0.00%
+  geometry unchanged
+
+scene dance-class
+  front mean R=0.00 G=0.00 B=0.00  changed>20=0.00%
+  rear  mean R=0.00 G=0.00 B=0.00  changed>20=0.00%
+  geometry unchanged
+
+scene delaware-crossing
+  front mean R=0.00 G=0.00 B=0.00  changed>20=0.00%
+  rear  mean R=4.91 G=2.48 B=2.05  changed>20=3.24%
+  geometry unchanged
+
+scene dutch-arbor
+  front mean R=0.00 G=0.00 B=0.00  changed>20=0.00%
+  rear  mean R=0.00 G=0.00 B=0.00  changed>20=0.00%
+  geometry unchanged
+
+scene grande-jatte
+  front mean R=0.00 G=0.00 B=0.00  changed>20=0.00%
+  rear  mean R=0.24 G=0.25 B=0.33  changed>20=0.00%
+  geometry unchanged
+
+scene gulf-stream
+  front mean R=0.00 G=0.00 B=0.00  changed>20=0.00%
+  rear  mean R=0.00 G=0.00 B=0.00  changed>20=0.00%
+  geometry unchanged
+
+scene harvesters
+  front mean R=0.00 G=0.00 B=0.00  changed>20=0.00%
+  rear  mean R=0.44 G=0.27 B=0.78  changed>20=1.27%
+  geometry unchanged
+
+scene horse-fair
+  front mean R=0.00 G=0.00 B=0.00  changed>20=0.00%
+  rear  mean R=0.00 G=0.00 B=0.00  changed>20=0.00%
+  geometry unchanged
+
+scene knitting
+  front mean R=0.03 G=0.03 B=0.03  changed>20=0.02%
+  rear  mean R=1.36 G=1.34 B=1.27  changed>20=2.27%
+  geometry unchanged
+
+scene madame-x
+  front mean R=0.00 G=0.00 B=0.00  changed>20=0.00%
+  rear  mean R=0.00 G=0.00 B=0.00  changed>20=0.00%
+  geometry unchanged
+
+scene moonwatchers
+  front mean R=0.00 G=0.00 B=0.00  changed>20=0.00%
+  rear  mean R=1.26 G=0.93 B=0.78  changed>20=2.44%
+  geometry unchanged
+
+scene moulin-rouge
+  front mean R=0.00 G=0.00 B=0.00  changed>20=0.00%
+  rear  mean R=0.00 G=0.00 B=0.00  changed>20=0.00%
+  geometry unchanged
+
+scene paris
+  front mean R=0.00 G=0.00 B=0.00  changed>20=0.00%
+  rear  mean R=0.00 G=0.00 B=0.00  changed>20=0.00%
+  geometry unchanged
+
+scene prayer-mosque
+  front mean R=0.00 G=0.00 B=0.00  changed>20=0.00%
+  rear  mean R=10.74 G=7.13 B=4.78  changed>20=19.34%
+  geometry unchanged
+
+scene snap-the-whip
+  front mean R=0.15 G=0.13 B=0.13  changed>20=0.19%
+  rear  mean R=2.41 G=2.47 B=3.29  changed>20=4.30%
+  geometry unchanged
+
+scene socrates
+  front mean R=0.00 G=0.00 B=0.00  changed>20=0.00%
+  rear  mean R=0.00 G=0.00 B=0.00  changed>20=0.00%
+  geometry unchanged
+
+scene song-lark
+  front mean R=0.00 G=0.00 B=0.00  changed>20=0.00%
+  rear  mean R=0.00 G=0.00 B=0.00  changed>20=0.00%
+  geometry unchanged
+
+scene vermeer
+  front mean R=0.00 G=0.00 B=0.00  changed>20=0.00%
+  rear  mean R=0.00 G=0.00 B=0.00  changed>20=0.00%
+  geometry unchanged
+
+images compared: 40
