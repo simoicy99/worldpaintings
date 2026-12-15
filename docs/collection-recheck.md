@@ -20,6 +20,20 @@ Two kinds of evidence are kept apart.
 | Passing geometric checks | 3,080, which is 24 per authored world and 20 per NGA study |
 | Contact sheets | Inspected by Codex from browser captures, for every world |
 
+## Seven difficult walks
+
+On the first survey, seven paintings were either blocked or short of 110 degrees when the camera turned to the reverse view. The table compares what the previous route and the new route let a visitor see. Camera positions differ between the two routes, so this is not a same-camera comparison. Socrates moved from 95.8° to 180.0°, and Vermeer moved from 89.3° to 176.3°.
+
+| Painting | Previous route | New route | Jump |
+| --- | --- | --- | --- |
+| [Circus Sideshow](https://simoicy99.github.io/worldpaintings/?world=circus-sideshow&view=reverse) | ![Circus Sideshow, previous route](../evidence/character-backs/circus-sideshow-rear.jpg) | ![Circus Sideshow, new route](../public/review/all/circus-sideshow-rear.jpg) | ![Circus Sideshow, jump](../public/review/all/circus-sideshow-air.jpg) |
+| [The Death of Socrates](https://simoicy99.github.io/worldpaintings/?world=socrates&view=reverse) | ![The Death of Socrates, previous route](../evidence/character-backs/socrates-rear.jpg) | ![The Death of Socrates, new route](../public/review/all/socrates-rear.jpg) | ![The Death of Socrates, jump](../public/review/all/socrates-air.jpg) |
+| [Young Woman with a Water Pitcher](https://simoicy99.github.io/worldpaintings/?world=vermeer&view=reverse) | ![Young Woman with a Water Pitcher, previous route](../evidence/character-backs/vermeer-rear.jpg) | ![Young Woman with a Water Pitcher, new route](../public/review/all/vermeer-rear.jpg) | ![Young Woman with a Water Pitcher, jump](../public/review/all/vermeer-air.jpg) |
+| [A Woman and Two Men in an Arbor](https://simoicy99.github.io/worldpaintings/?world=dutch-arbor&view=reverse) | ![A Woman and Two Men in an Arbor, previous route](../evidence/character-backs/dutch-arbor-rear.jpg) | ![A Woman and Two Men in an Arbor, new route](../public/review/all/dutch-arbor-rear.jpg) | ![A Woman and Two Men in an Arbor, jump](../public/review/all/dutch-arbor-air.jpg) |
+| [The Horse Fair](https://simoicy99.github.io/worldpaintings/?world=horse-fair&view=reverse) | ![The Horse Fair, previous route](../evidence/character-backs/horse-fair-rear.jpg) | ![The Horse Fair, new route](../public/review/all/horse-fair-rear.jpg) | ![The Horse Fair, jump](../public/review/all/horse-fair-air.jpg) |
+| [The Harvesters](https://simoicy99.github.io/worldpaintings/?world=harvesters&view=reverse) | ![The Harvesters, previous route](../evidence/character-backs/harvesters-rear.jpg) | ![The Harvesters, new route](../public/review/all/harvesters-rear.jpg) | ![The Harvesters, jump](../public/review/all/harvesters-air.jpg) |
+| [Washington Crossing the Delaware](https://simoicy99.github.io/worldpaintings/?world=delaware-crossing&view=reverse) | ![Washington Crossing the Delaware, previous route](../evidence/character-backs/delaware-crossing-rear.jpg) | ![Washington Crossing the Delaware, new route](../public/review/all/delaware-crossing-rear.jpg) | ![Washington Crossing the Delaware, jump](../public/review/all/delaware-crossing-air.jpg) |
+
 ## Figure angle test
 
 Separately from the full run, 45 distinct walks were run to an angle beyond a specific figure.
@@ -56,6 +70,8 @@ These notes come from reading the code.
 - [collection-walk.json](../evidence/collection-recheck/collection-walk.json) records the two walks and two jumps for every painting.
 - [Chrome controls](../evidence/collection-recheck/chrome-controls.json) and [WebKit controls](../evidence/collection-recheck/webkit-controls.json) hold the emulator and layout tests, with 106 checks each.
 - [walk index](../evidence/collection-recheck/walk-index-report.json) records the route results.
+- [Public walking checks](../evidence/collection-recheck/live-walks.json) and [Public reverse links](../evidence/collection-recheck/live-index.json) were read from GitHub Pages revision 3cb6ff5.
+- [phone preview](../evidence/collection-recheck/live-phone.png)
 
 ## Review
 
