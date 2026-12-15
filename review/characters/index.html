@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<title>Behind the figures</title>
+<style>
+  @font-face { font-family: "Baskervville"; src: url("../../fonts/baskervville-latin-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+  @font-face { font-family: "Baskervville"; src: url("../../fonts/baskervville-italic-latin-400.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+  @font-face { font-family: "Instrument Sans"; src: url("../../fonts/instrument-sans-latin-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+  @font-face { font-family: "Instrument Sans"; src: url("../../fonts/instrument-sans-latin-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+  @font-face { font-family: "Instrument Sans"; src: url("../../fonts/instrument-sans-latin-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+
+  :root {
+    --cream: #f4eee0;
+    --paper: #fbf7ec;
+    --ink: #1f1b16;
+    --muted: #5b5247;
+    --ochre: #a84b2a;
+    --rule: #d6ccb6;
+    --serif: "Baskervville", Georgia, "Iowan Old Style", serif;
+    --sans: "Instrument Sans", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--cream); color: var(--ink); font: 18px/1.5 var(--serif); }
+  a { color: var(--ochre); text-underline-offset: 3px; }
+  a:focus-visible, summary:focus-visible { outline: 2px solid var(--ochre); outline-offset: 3px; }
+  .skip { position: absolute; left: -9999px; top: 0; background: var(--ink); color: var(--cream); padding: 8px 12px; }
+  .skip:focus { left: 8px; top: 8px; z-index: 10; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  header { padding-top: 18px; }
+  h1 { font-weight: 400; font-size: clamp(30px, 4.5vw, 44px); line-height: 1.1; margin: 0 0 8px; }
+  h2 { font-weight: 400; font-size: clamp(24px, 3.4vw, 28px); line-height: 1.2; margin: 0; }
+  .lede { color: var(--muted); max-width: 62ch; margin: 0 0 12px; }
+  .nav { display: flex; flex-wrap: wrap; gap: 6px 20px; font: 500 15px/1.4 var(--sans); padding-bottom: 12px; border-bottom: 1px solid var(--rule); }
+  .controls { font: 500 15px/1.4 var(--sans); padding: 10px 0; border-bottom: 1px solid var(--rule); }
+  .controls summary { cursor: pointer; color: var(--ochre); width: max-content; }
+  .controls ul { margin: 10px 0 2px; padding-left: 1.2em; max-width: 60ch; font: 400 17px/1.5 var(--serif); }
+  .controls li { margin-bottom: 3px; }
+  kbd { font: 500 14px/1 var(--sans); background: var(--paper); border: 1px solid var(--rule); border-radius: 3px; padding: 2px 6px; }
+  .world { padding: 18px 0 26px; border-top: 1px solid var(--rule); }
+  .byline { font-style: italic; color: var(--muted); margin: 2px 0 10px; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; font: 500 15px/1.4 var(--sans); margin: 0 0 12px; }
+  .btn { display: inline-block; background: var(--ink); color: var(--cream); padding: 9px 16px; border-radius: 3px; text-decoration: none; }
+  .btn:hover { background: var(--muted); }
+  .btn:focus-visible { outline: 2px solid var(--ochre); outline-offset: 3px; }
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; }
+  .pair figure { margin: 0; background: var(--paper); border: 1px solid var(--rule); padding: 8px; min-width: 0; }
+  .pair img { display: block; width: 100%; height: auto; aspect-ratio: 820 / 540; background: #ece4cf; }
+  .pair figcaption { font: 600 14px/1.4 var(--sans); letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); padding-top: 8px; }
+  .obs { margin: 12px 0 0; max-width: 60ch; }
+  .shots { font: 500 15px/1.4 var(--sans); margin: 6px 0 0; }
+  .caveat { border-top: 1px solid var(--rule); padding: 22px 0 40px; }
+  .caveat h2 { font-size: 22px; margin-bottom: 6px; }
+  .caveat p { max-width: 62ch; margin: 0; color: var(--muted); }
+  @media (max-width: 640px) {
+    body { font-size: 17px; }
+    .pair { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+  <header>
+    <h1>Behind the figures</h1>
+    <p class="lede">Walk behind four figures. Each pair shows the same camera position before and after the repairs.</p>
+    <nav class="nav" aria-label="Related pages">
+      <a href="../../">Back to the gallery</a>
+      <a href="https://github.com/simoicy99/worldpaintings/blob/main/docs/character-backs.md">Research notes on character backs</a>
+    </nav>
+    <details class="controls">
+      <summary>Walking controls</summary>
+      <ul>
+        <li>Tap or click the scene to take a short step.</li>
+        <li>Drag to look around.</li>
+        <li>Up and down arrows walk. Left and right arrows turn.</li>
+        <li><kbd>T</kbd> or Turn around spins in place to face the other way.</li>
+        <li><kbd>Space</kbd> or Jump makes the figure jump.</li>
+        <li><kbd>R</kbd> or Reset returns to the opening view.</li>
+      </ul>
+    </details>
+  </header>
+
+  <main id="main">
+    <article class="world" id="knitting" aria-labelledby="knitting-title">
+      <h2 id="knitting-title">Young Woman Knitting</h2>
+      <p class="byline">Berthe Morisot</p>
+      <p class="actions"><a class="btn" href="../../?world=knitting&amp;view=reverse">Stand here</a><a href="../../?world=knitting">Open the scene</a></p>
+      <div class="pair">
+        <figure>
+          <img src="knitting-before.jpg" width="820" height="540" loading="lazy" alt="Young Woman Knitting from behind, before the hair under the brim was restored">
+          <figcaption>Before</figcaption>
+        </figure>
+        <figure>
+          <img src="knitting-now.jpg" width="820" height="540" loading="lazy" alt="Young Woman Knitting from behind, now with the hair filled in under the brim so the hat sits on the hair">
+          <figcaption>Now</figcaption>
+        </figure>
+      </div>
+      <p class="obs">The hair under the brim is filled in, so the hat now sits on hair instead of a gap.</p>
+      <p class="shots"><a href="knitting-air.jpg">Jump shot</a> and <a href="knitting-front.jpg">Opening shot</a></p>
+    </article>
+
+    <article class="world" id="moonwatchers" aria-labelledby="moonwatchers-title">
+      <h2 id="moonwatchers-title">Two Men Contemplating the Moon</h2>
+      <p class="byline">Caspar David Friedrich</p>
+      <p class="actions"><a class="btn" href="../../?world=moonwatchers&amp;view=reverse">Stand here</a><a href="../../?world=moonwatchers">Open the scene</a></p>
+      <div class="pair">
+        <figure>
+          <img src="moonwatchers-before.jpg" width="820" height="540" loading="lazy" alt="Two Men Contemplating the Moon from behind, before the face change">
+          <figcaption>Before</figcaption>
+        </figure>
+        <figure>
+          <img src="moonwatchers-now.jpg" width="820" height="540" loading="lazy" alt="Two Men Contemplating the Moon from behind, now with speculative faces adapted from two Card Players heads">
+          <figcaption>Now</figcaption>
+        </figure>
+      </div>
+      <p class="obs">The faces are now speculative, adapted from two Card Players heads. The original men face away, so their identities are not known.</p>
+      <p class="shots"><a href="moonwatchers-air.jpg">Jump shot</a> and <a href="moonwatchers-front.jpg">Opening shot</a></p>
+    </article>
+
+    <article class="world" id="snap-the-whip" aria-labelledby="snap-title">
+      <h2 id="snap-title">Snap the Whip</h2>
+      <p class="byline">Winslow Homer</p>
+      <p class="actions"><a class="btn" href="../../?world=snap-the-whip&amp;view=reverse">Stand here</a><a href="../../?world=snap-the-whip">Open the scene</a></p>
+      <div class="pair">
+        <figure>
+          <img src="snap-the-whip-before.jpg" width="820" height="540" loading="lazy" alt="Snap the Whip from behind, before the sleeve and brace change">
+          <figcaption>Before</figcaption>
+        </figure>
+        <figure>
+          <img src="snap-the-whip-now.jpg" width="820" height="540" loading="lazy" alt="Snap the Whip from behind, now with loose sleeves closed and braces reattached to the shirts">
+          <figcaption>Now</figcaption>
+        </figure>
+      </div>
+      <p class="obs">Loose sleeves are closed and the braces are reattached to the shirts. The shapes are still simplified.</p>
+      <p class="shots"><a href="snap-the-whip-air.jpg">Jump shot</a> and <a href="snap-the-whip-front.jpg">Opening shot</a></p>
+    </article>
+
+    <article class="world" id="prayer-mosque" aria-labelledby="prayer-title">
+      <h2 id="prayer-title">Prayer in the Mosque</h2>
+      <p class="byline">Jean-Léon Gérôme</p>
+      <p class="actions"><a class="btn" href="../../?world=prayer-mosque&amp;view=reverse">Stand here</a><a href="../../?world=prayer-mosque">Open the scene</a></p>
+      <div class="pair">
+        <figure>
+          <img src="prayer-mosque-before.jpg" width="820" height="540" loading="lazy" alt="Prayer in the Mosque from behind, before the turban and garment change">
+          <figcaption>Before</figcaption>
+        </figure>
+        <figure>
+          <img src="prayer-mosque-now.jpg" width="820" height="540" loading="lazy" alt="Prayer in the Mosque from behind, now with the turban and garment regions modelled on three closed reliefs">
+          <figcaption>Now</figcaption>
+        </figure>
+      </div>
+      <p class="obs">The turban and garment areas are now modelled on three closed reliefs. Full anatomy is still missing.</p>
+      <p class="shots"><a href="prayer-mosque-air.jpg">Jump shot</a> and <a href="prayer-mosque-front.jpg">Opening shot</a></p>
+    </article>
+  </main>
+
+  <section class="caveat" aria-labelledby="caveat-title">
+    <h2 id="caveat-title">About these views</h2>
+    <p>Each figure is seen from one viewpoint, and the details are inferred. These views make no claim of historical accuracy. Of 20 hand-built scenes, 13 are usable, 5 are blocked and 2 reached only a side view.</p>
+  </section>
+</div>
+</body>
+</html>
