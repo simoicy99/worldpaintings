@@ -1,6 +1,6 @@
 /**
- * Input for walking: keyboard, press-and-drag look, a touch joystick and a
- * touch Jump button.
+ * Input for walking: keyboard, press-and-drag look, a quick click or tap on the
+ * stage (a short step toward it), a touch joystick and a Jump button.
  *
  * The controls only collect intent; the viewer integrates it each frame.
  * Mouse/touch drag uses the "grab the scene" convention of panorama viewers:
@@ -24,6 +24,12 @@ export const JUMP_GRAVITY = 17;
 /** Joystick travel radius as a fraction of its base radius, and dead zone. */
 const JOYSTICK_TRAVEL = 0.62;
 const JOYSTICK_DEAD_ZONE = 0.12;
+/** A click or tap on the stage steps 1.25 m toward it over 0.5 s, easing out. */
+export const TAP_WALK_METRES = 1.25;
+export const TAP_WALK_SECONDS = 0.5;
+/** A press counts as a tap only if it stays within this many CSS pixels and lifts within this time. */
+const TAP_SLOP_PX = 8;
+const TAP_MAX_MS = 350;
 
 const MOVE_KEYS: Record<string, [strafe: number, forward: number]> = {
   KeyW: [0, 1],
@@ -31,13 +37,13 @@ const MOVE_KEYS: Record<string, [strafe: number, forward: number]> = {
   KeyS: [0, -1],
   ArrowDown: [0, -1],
   KeyA: [-1, 0],
-  ArrowLeft: [-1, 0],
   KeyD: [1, 0],
-  ArrowRight: [1, 0],
 };
 const TURN_KEYS: Record<string, [yaw: number, pitch: number]> = {
   KeyQ: [1, 0],
   KeyE: [-1, 0],
+  ArrowLeft: [1, 0],
+  ArrowRight: [-1, 0],
   PageUp: [0, 1],
   PageDown: [0, -1],
 };
@@ -57,6 +63,12 @@ export interface ControlsOptions {
   /** On-screen Jump button, if present. */
   jumpButton?: HTMLElement | null;
   onReset(): void;
+  /** T key: turn around in place. */
+  onTurnAround?(): void;
+  /** Manual input or a pad, look drag, blur and similar: stop any automatic walk. Must not call back into the controls. */
+  onWalkCancel?(): void;
+  /** Whether a quick press on the stage may step now (ready world, no dialog open). Defaults to true. */
+  canTap?(): boolean;
   /** Called on the first touch so the page can reveal touch affordances. */
   onTouchSeen?(): void;
 }
@@ -84,7 +96,19 @@ export class Controls {
   private readonly keys = new Set<string>();
   private lookYaw = 0;
   private lookPitch = 0;
-  private lookPointer: { id: number; x: number; y: number; rate: number } | null = null;
+  private lookPointer: {
+    id: number;
+    x: number;
+    y: number;
+    rate: number;
+    startX: number;
+    startY: number;
+    startedAt: number;
+    /** Moved past the tap slop, or a second pointer arrived: never a tap. */
+    moved: boolean;
+  } | null = null;
+  /** A quick press-and-lift on the stage, not yet used by the viewer. */
+  private pendingTap: { x: number; y: number } | null = null;
   private joystickPointer: number | null = null;
   private joystickVector = { strafe: 0, forward: 0 };
   /** One-shot jump press, consumed by the next frame whether or not it can be used. */
@@ -187,14 +211,38 @@ export class Controls {
     return pressed;
   }
 
+  /** The tap on the stage not yet used, as a client point, or null. */
+  consumeTap(): { x: number; y: number } | null {
+    const tap = this.pendingTap;
+    this.pendingTap = null;
+    return tap;
+  }
+
   isActive(): boolean {
     return this.keys.size > 0 || this.lookPointer !== null || this.joystickPointer !== null || this.jumpPointer !== null;
+  }
+
+  /**
+   * Drops a tap not yet used and invalidates a look press still held, so its
+   * later lift cannot step. Called by the viewer on reset, turn and similar.
+   */
+  cancelTap(): void {
+    this.pendingTap = null;
+    if (this.lookPointer) this.lookPointer.moved = true;
+  }
+
+  /** Manual input or a pad starts: no tap, and any automatic walk stops. */
+  private cancelWalk(): void {
+    this.cancelTap();
+    this.options.onWalkCancel?.();
   }
 
   releaseAll(): void {
     this.keys.clear();
     this.jumpPressed = false;
     this.spaceHeld = false;
+    this.pendingTap = null;
+    this.options.onWalkCancel?.();
     const jump = this.options.jumpButton;
     if (this.jumpPointer !== null && jump) this.releaseCapture(jump, this.jumpPointer);
     this.jumpPointer = null;
@@ -250,6 +298,14 @@ export class Controls {
       e.preventDefault();
       return;
     }
+    if (code === 'KeyT') {
+      if (!e.repeat) {
+        this.cancelWalk();
+        this.options.onTurnAround?.();
+      }
+      e.preventDefault();
+      return;
+    }
     if (code === 'Space') {
       // A focused button, link or control keeps Space for itself.
       if (isSpaceControl(e.target)) return;
@@ -261,6 +317,7 @@ export class Controls {
     }
     if (code in MOVE_KEYS || code in TURN_KEYS) {
       this.keys.add(code);
+      this.cancelWalk();
       e.preventDefault();
     }
   }
@@ -275,6 +332,8 @@ export class Controls {
     const jump = this.options.jumpButton;
     if (!this.enabled || !jump || this.jumpPointer !== null) return;
     if (e.pointerType === 'mouse' && e.button !== 0) return;
+    // Only the concurrent look finger loses its tap; a running automatic step is kept.
+    if (this.lookPointer) this.lookPointer.moved = true;
     // Keep focus (and the keyboard) on the scene; no text selection or callout.
     e.preventDefault();
     this.jumpPointer = e.pointerId;
@@ -294,10 +353,25 @@ export class Controls {
   private onLookDown(e: PointerEvent): void {
     if (e.pointerType === 'touch') this.options.onTouchSeen?.();
     if (!this.enabled) return;
-    if (this.lookPointer !== null) return; // one look pointer at a time
+    if (this.lookPointer !== null) {
+      // A second pointer is multi-touch, never a tap; one look pointer at a time.
+      this.lookPointer.moved = true;
+      return;
+    }
     if (e.pointerType === 'mouse' && e.button !== 0) return;
     const rate = e.pointerType === 'touch' ? TOUCH_LOOK_RADIANS_PER_PX : MOUSE_LOOK_RADIANS_PER_PX;
-    this.lookPointer = { id: e.pointerId, x: e.clientX, y: e.clientY, rate };
+    // A press made while keys or the pad are held, or that is not the primary pointer, is look only.
+    const manualHeld = this.keys.size > 0 || this.joystickPointer !== null;
+    this.lookPointer = {
+      id: e.pointerId,
+      x: e.clientX,
+      y: e.clientY,
+      rate,
+      startX: e.clientX,
+      startY: e.clientY,
+      startedAt: performance.now(),
+      moved: !e.isPrimary || manualHeld,
+    };
     this.options.lookSurface.setPointerCapture(e.pointerId);
     this.options.lookSurface.classList.add('is-dragging');
     // Keep keyboard walking available after a click on the stage.
@@ -316,13 +390,27 @@ export class Controls {
     p.y = e.clientY;
     this.lookYaw += dx * p.rate;
     this.lookPitch += dy * p.rate;
+    if (!p.moved && Math.hypot(e.clientX - p.startX, e.clientY - p.startY) > TAP_SLOP_PX) {
+      // A drag is look only: it stops any automatic walk.
+      p.moved = true;
+      this.cancelWalk();
+    }
   }
 
   private onLookUp(e: PointerEvent): void {
-    if (!this.lookPointer || this.lookPointer.id !== e.pointerId) return;
+    const p = this.lookPointer;
+    if (!p || p.id !== e.pointerId) return;
     this.releaseCapture(this.options.lookSurface, e.pointerId);
     this.lookPointer = null;
     this.options.lookSurface.classList.remove('is-dragging');
+    // Only a lift counts; a cancelled or lost capture never steps. The lift point
+    // is checked too, since a move at the very end may not have been reported.
+    if (e.type !== 'pointerup' || p.moved) return;
+    const lift = Math.hypot(e.clientX - p.startX, e.clientY - p.startY);
+    if (lift > TAP_SLOP_PX || performance.now() - p.startedAt > TAP_MAX_MS) return;
+    if (this.keys.size > 0 || this.joystickPointer !== null) return;
+    if (this.options.canTap?.() === false) return;
+    this.pendingTap = { x: e.clientX, y: e.clientY };
   }
 
   private onStickDown(e: PointerEvent): void {
@@ -330,6 +418,7 @@ export class Controls {
     if (!this.enabled || this.joystickPointer !== null || !this.options.joystick) return;
     if (e.pointerType === 'mouse' && e.button !== 0) return;
     this.joystickPointer = e.pointerId;
+    this.cancelWalk();
     this.options.joystick.setPointerCapture(e.pointerId);
     this.options.joystick.classList.add('is-active');
     this.updateStick(e);

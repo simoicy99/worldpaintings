@@ -1,0 +1,140 @@
+{
+ "id": "socrates",
+ "ok": false,
+ "failures": [
+  "rear angle 96 deg from the original view, minimum 110"
+ ],
+ "errors": [],
+ "target": [
+  0.62,
+  1.25,
+  -6.05
+ ],
+ "planned": {
+  "start": {
+   "position": [
+    0,
+    1.55,
+    0
+   ],
+   "yaw": 0,
+   "pitch": -2.626846008665528
+  },
+  "target": [
+   0.62,
+   1.25,
+   -6.05
+  ],
+  "waypoints": [
+   [
+    0,
+    0
+   ],
+   [
+    2.6450000000000005,
+    -5.9350000000000005
+   ],
+   [
+    2.6450000000000005,
+    -6.045000000000001
+   ]
+  ],
+  "quarter": {
+   "key": "a",
+   "point": [
+    2.6450000000000005,
+    -5.495000000000001
+   ]
+  },
+  "distance_m": 6.608,
+  "clearance": "base",
+  "limited": false,
+  "rear_angle_deg": 95.7
+ },
+ "actual": {
+  "front": {
+   "position": [
+    0,
+    1.55,
+    0
+   ],
+   "yaw": 0,
+   "pitch": -2.627,
+   "jumpOffset": 0,
+   "grounded": true,
+   "canStand": true
+  },
+  "rear": {
+   "position": [
+    2.6452,
+    1.55,
+    -6.0482
+   ],
+   "yaw": 89.949,
+   "pitch": -8.426,
+   "jumpOffset": 0,
+   "grounded": true,
+   "canStand": true
+  },
+  "air": {
+   "position": [
+    2.6452,
+    2.1492,
+    -6.0482
+   ],
+   "yaw": 89.949,
+   "pitch": -23.941,
+   "jumpOffset": 0.5992,
+   "grounded": false,
+   "canStand": true
+  },
+  "quarter": {
+   "position": [
+    2.6447,
+    1.55,
+    -5.4866
+   ],
+   "yaw": 74.45,
+   "pitch": -8.124,
+   "jumpOffset": 0,
+   "grounded": true,
+   "canStand": true
+  }
+ },
+ "metrics": {
+  "rear_angle_deg": 95.8,
+  "rear_distance_m": 2.025,
+  "rear_endpoint_error_m": 0.003,
+  "quarter_strafe_error_m": 0.008,
+  "quarter_endpoint_error_m": 0.008,
+  "apex_rise_m": 0.5997,
+  "airborne": true,
+  "landing": {
+   "landed": true,
+   "grounded": true,
+   "canStand": true,
+   "drift_m": 0.0
+  },
+  "walked_m": 6.61,
+  "legs": [
+   {
+    "label": "leg 1",
+    "planned_m": 6.498,
+    "walked_m": 6.48,
+    "segments": 1
+   },
+   {
+    "label": "leg 2",
+    "planned_m": 0.126,
+    "walked_m": 0.13,
+    "segments": 1
+   }
+  ],
+  "canvas": [
+   820,
+   540
+  ]
+ },
+ "blocked": null,
+ "classification": "FAIL"
+}

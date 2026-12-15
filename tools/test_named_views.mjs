@@ -55,6 +55,27 @@ assert.equal(steps.yaw, -141, 'toledo/steps yaw');
 assert.equal(steps.pitch, 25, 'toledo/steps pitch');
 for (const world of ['socrates', 'card-players', 'horse-fair', 'paris']) assert.equal(namedView(world, 'steps'), null, `${world} has no steps`);
 
+// 'reverse' views: exact poses from current real browser walks, each tidied and bound to its own world only.
+const REVERSE = {
+  knitting: [[-0.1195, 1.57, -3.9784], 179.983, -19.183],
+  moonwatchers: [[-1.5604, 2.4946, -7.951], -176.044, -12.741],
+  'snap-the-whip': [[-0.1106, 1.05, -6.1796], -179.979, -1.736],
+  'prayer-mosque': [[1.0852, 1.55, -7.7394], -179.486, -10.644],
+};
+for (const [world, [position, yaw, pitch]] of Object.entries(REVERSE)) {
+  assert.equal(parseViewName(world, 'reverse'), 'reverse', `${world} reverse parses`);
+  assert.equal(parseViewName(world, ' REVERSE '), 'reverse', `${world} reverse is tidied`);
+  const pose = namedView(world, 'reverse');
+  assert.deepEqual([...pose.position], position, `${world}/reverse position`);
+  assert.equal(pose.yaw, yaw, `${world}/reverse yaw`);
+  assert.equal(pose.pitch, pitch, `${world}/reverse pitch`);
+}
+// Unsupported worlds and worlds without a recorded reverse view reject the name, including inherited keys.
+for (const world of ['socrates', 'card-players', 'madame-x', 'horse-fair', 'paris', 'not-a-world', '__proto__']) {
+  assert.equal(parseViewName(world, 'reverse'), null, `${world} has no reverse`);
+  assert.equal(namedView(world, 'reverse'), null, `${world} has no reverse view`);
+}
+
 // A pose is accepted only where the world can stand, the ground is a number and the eye height agrees.
 const view = namedView('socrates', 'right-aisle');
 const flat = (over = {}) => ({ canStand: () => true, groundY: () => 0, ...over });

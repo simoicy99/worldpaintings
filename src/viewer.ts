@@ -1,5 +1,14 @@
 import * as THREE from 'three';
-import { Controls, JUMP_APEX_METRES, JUMP_GRAVITY, KEY_PITCH_RADIANS_PER_S, KEY_TURN_RADIANS_PER_S, WALK_SPEED } from './controls';
+import {
+  Controls,
+  JUMP_APEX_METRES,
+  JUMP_GRAVITY,
+  KEY_PITCH_RADIANS_PER_S,
+  KEY_TURN_RADIANS_PER_S,
+  TAP_WALK_METRES,
+  TAP_WALK_SECONDS,
+  WALK_SPEED,
+} from './controls';
 import { FrameTimer, disposeSceneGraph, summariseScene, type FrameSummary, type SceneSummary } from './diagnostics';
 import { viewIsStandable, type NamedView } from './views';
 import { assertWalkableWorld, type WalkableWorld, type WorldFactory } from './world';
@@ -24,6 +33,13 @@ const PITCH_LIMIT = 89 * DEG;
 const MAX_FRAME_SECONDS = 0.1;
 /** Collision sub-step so thin obstacles are not skipped at high speed or low fps. */
 const MAX_STEP_METRES = 0.05;
+/** A tap ray whose horizontal part is shorter than this (near vertical) walks the way the view faces. */
+const TAP_MIN_HORIZONTAL = 0.2;
+
+/** Share of a tap walk's distance covered by normalised time u: quadratic ease-out. */
+function easeOutDistance(u: number): number {
+  return 1 - (1 - u) * (1 - u);
+}
 /** How quickly eye height follows kerbs and steps (per second). */
 const GROUND_FOLLOW_RATE = 14;
 /** Take-off speed that peaks at JUMP_APEX_METRES under JUMP_GRAVITY (v² = 2gh). */
@@ -120,6 +136,8 @@ export class Viewer {
   private jumps = 0;
   private lastHeadroom: number | null = null;
   private readonly probeAt = new THREE.Vector2();
+  /** Automatic step from a tap: unit direction and time run so far; null when idle. */
+  private tapWalk: { dx: number; dz: number; elapsed: number } | null = null;
   private overhead: OverheadCandidate[] = [];
   private readonly raycaster = new THREE.Raycaster();
 
@@ -160,6 +178,12 @@ export class Viewer {
       joystick: options.joystick,
       jumpButton: options.jumpButton ?? null,
       onReset: () => this.reset(),
+      onTurnAround: () => this.turnAround(),
+      // Only stops the automatic step; the controls already dropped any tap.
+      onWalkCancel: () => {
+        this.tapWalk = null;
+      },
+      canTap: () => this.canTap(),
       ...(options.onTouchSeen ? { onTouchSeen: options.onTouchSeen } : {}),
     });
 
@@ -256,6 +280,7 @@ export class Viewer {
   /** Returns to the exact start crop, on the ground. */
   reset(): void {
     this.land();
+    this.cancelTapWalk();
     this.controls.consumeJump();
     const world = this.world;
     if (!world) return;
@@ -270,6 +295,7 @@ export class Viewer {
 
   /** Places the visitor at a checked named view; reset() still returns to the start pose. */
   private enter(view: NamedView): void {
+    this.cancelTapWalk();
     const [x, y, z] = view.position;
     this.position.set(x, y, z);
     this.yaw = view.yaw * DEG;
@@ -531,16 +557,37 @@ export class Viewer {
     // Keep yaw readable in (-180°, 180°].
     this.yaw = Math.atan2(Math.sin(this.yaw), Math.cos(this.yaw));
 
+    // Idle frames (no tap, no automatic step) never look at the DOM.
+    const tap = this.controls.consumeTap();
+    if (tap !== null || this.tapWalk !== null) {
+      // An open dialog (compare, original, collection) stops any automatic walk and takes no tap.
+      if (document.querySelector('dialog[open]') !== null) this.cancelTapWalk();
+      else if (tap !== null) this.startTapWalk(tap.x, tap.y);
+    }
     const intent = this.controls.moveIntent();
+    let dx = 0;
+    let dz = 0;
     if (intent.forward !== 0 || intent.strafe !== 0) {
       const sin = Math.sin(this.yaw);
       const cos = Math.cos(this.yaw);
       // Forward is (-sin, -cos); right is (cos, -sin) on the XZ plane.
-      const dx = (-sin * intent.forward + cos * intent.strafe) * WALK_SPEED * dt;
-      const dz = (-cos * intent.forward - sin * intent.strafe) * WALK_SPEED * dt;
+      dx = (-sin * intent.forward + cos * intent.strafe) * WALK_SPEED * dt;
+      dz = (-cos * intent.forward - sin * intent.strafe) * WALK_SPEED * dt;
+    }
+    const walk = this.tapWalk;
+    if (walk !== null) {
+      const metres = this.advanceTapWalk(walk, dt);
+      dx += walk.dx * metres;
+      dz += walk.dz * metres;
+    }
+    if (dx !== 0 || dz !== 0) {
       const steps = Math.max(1, Math.ceil(Math.hypot(dx, dz) / MAX_STEP_METRES));
       for (let i = 0; i < steps; i += 1) {
-        if (!this.step(dx / steps, dz / steps)) break;
+        if (!this.step(dx / steps, dz / steps)) {
+          // Blocked: an automatic walk ends rather than pressing against the wall.
+          this.tapWalk = null;
+          break;
+        }
       }
     }
 
@@ -651,6 +698,64 @@ export class Viewer {
     return false;
   }
 
+  /** Turns 180° in place and levels the view. Never moves the visitor. */
+  turnAround(): void {
+    if (this.status !== 'ready') return;
+    this.cancelTapWalk();
+    this.controls.consumeLook();
+    this.yaw = Math.atan2(Math.sin(this.yaw + Math.PI), Math.cos(this.yaw + Math.PI));
+    this.pitch = 0;
+    this.applyCamera();
+    this.renderNow();
+  }
+
+  /** Stops an automatic walk, drops a tap not yet used and cancels a press still held. */
+  private cancelTapWalk(): void {
+    this.tapWalk = null;
+    this.controls.cancelTap();
+  }
+
+  /** A stage tap may start a step only on a ready world with no dialog open. */
+  private canTap(): boolean {
+    return this.status === 'ready' && document.querySelector('dialog[open]') === null;
+  }
+
+  /**
+   * Starts a short walk toward the point of the stage that was tapped: the
+   * horizontal part of its view ray. A ray that points almost straight up or
+   * down has no useful direction, so the view's own forward is used instead.
+   */
+  private startTapWalk(clientX: number, clientY: number): void {
+    const rect = this.options.view.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return;
+    this.applyCamera();
+    const ndc = new THREE.Vector2(
+      ((clientX - rect.left) / rect.width) * 2 - 1,
+      1 - ((clientY - rect.top) / rect.height) * 2,
+    );
+    this.raycaster.setFromCamera(ndc, this.camera);
+    const direction = this.raycaster.ray.direction;
+    let dx = direction.x;
+    let dz = direction.z;
+    let length = Math.hypot(dx, dz);
+    if (length < TAP_MIN_HORIZONTAL) {
+      dx = -Math.sin(this.yaw);
+      dz = -Math.cos(this.yaw);
+      length = 1;
+    }
+    // A new tap retargets: the walk restarts from rest toward the new point.
+    this.tapWalk = { dx: dx / length, dz: dz / length, elapsed: 0 };
+  }
+
+  /** Metres this frame of the tap walk covers: 1.25 m over 0.5 s, easing out. */
+  private advanceTapWalk(walk: { elapsed: number }, dt: number): number {
+    const before = walk.elapsed / TAP_WALK_SECONDS;
+    walk.elapsed = Math.min(walk.elapsed + dt, TAP_WALK_SECONDS);
+    const after = walk.elapsed / TAP_WALK_SECONDS;
+    if (walk.elapsed >= TAP_WALK_SECONDS) this.tapWalk = null;
+    return TAP_WALK_METRES * (easeOutDistance(after) - easeOutDistance(before));
+  }
+
   private renderNow(): void {
     if (this.scene && this.status !== 'error') this.renderer.render(this.scene, this.camera);
   }
@@ -663,6 +768,7 @@ export class Viewer {
       this.frameHandle = requestAnimationFrame((t) => this.frame(t));
     } else if (!shouldRun) {
       this.stopLoop();
+      this.cancelTapWalk();
       if (this.status !== 'ready') this.controls.releaseAll();
     }
   }

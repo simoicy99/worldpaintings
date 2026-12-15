@@ -8,6 +8,7 @@ import { loft, type LoftSpec } from './figures';
 import { brushTexture, frondTexture, leafTexture, softEdged } from './paint';
 import { brushed, floorSheet, outcrop, yieldGround, type CoverView } from './terrain';
 import { join, leaves, limb, noise3, sequence, spruce, stone, tuft } from './wood';
+import type { CardPlayersVariant, Portraits } from '../../atelier/portrait';
 
 /**
  * Caspar David Friedrich, Two Men Contemplating the Moon (ca. 1825–30).
@@ -32,6 +33,17 @@ import { join, leaves, limb, noise3, sequence, spruce, stone, tuft } from './woo
 
 type P3 = [number, number, number];
 
+/** one man's face: where it is, where it looks, and the image row where his beret's brim ends */
+interface FaceSite {
+  name: string;
+  variant: CardPlayersVariant;
+  centre: THREE.Vector3;
+  facing: THREE.Vector3;
+  height: number;
+  bow: number;
+  hairline: number;
+}
+
 const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 const C = (hex: string) => new THREE.Color(hex);
 
@@ -54,7 +66,7 @@ const HORIZON = 0.645;
 /** forward distances of the painted planes, metres */
 const D = { tall: 6.25, short: 6.45, oak: 7.4, boulder: 8.1, spruce: 5.0, snag: 4.6 };
 
-function build(a: AtelierContext): void {
+async function build(a: AtelierContext): Promise<void> {
   const paint = a.material('#ffffff');
   paint.vertexColors = true;
   paint.roughness = 1;
@@ -180,6 +192,22 @@ void main() {
     };
     m.customProgramCacheKey = () => 'moonwatchers-yield-face';
   };
+  /** the complement of yieldPainted: a built solid or head appears as the visitor steps off the painter's place */
+  const fadeIn = (m: THREE.Material, key: string): void => {
+    const before = m.onBeforeCompile.bind(m);
+    const prior = m.customProgramCacheKey.bind(m);
+    m.onBeforeCompile = (shader, renderer) => {
+      before(shader, renderer);
+      shader.uniforms.uPainter = { value: a.eye.clone() };
+      shader.fragmentShader = shader.fragmentShader.replace(
+        'void main() {',
+        `uniform vec3 uPainter;
+void main() {
+  if (smoothstep(${FADE[0].toFixed(2)}, ${FADE[1].toFixed(2)}, distance(cameraPosition, uPainter)) <= fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))))) discard;`,
+      );
+    };
+    m.customProgramCacheKey = () => `${key}|${prior()}`;
+  };
   /** a painted figure becomes one solid as the visitor steps off the painter's place */
   const solid = (group: THREE.Group, parts: Array<[string, Omit<LoftSpec, 'outline'>]>, outline: T.Outline): void => {
     group.traverse((o) => {
@@ -187,16 +215,7 @@ void main() {
     });
     for (const [name, spec] of parts) {
       const painted = new THREE.MeshBasicMaterial({ map: a.original, vertexColors: true, fog: false });
-      painted.onBeforeCompile = (shader) => {
-        shader.uniforms.uPainter = { value: a.eye.clone() };
-        shader.fragmentShader = shader.fragmentShader.replace(
-          'void main() {',
-          `uniform vec3 uPainter;
-void main() {
-  if (smoothstep(${FADE[0].toFixed(2)}, ${FADE[1].toFixed(2)}, distance(cameraPosition, uPainter)) <= fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))))) discard;`,
-        );
-      };
-      painted.customProgramCacheKey = () => 'moonwatchers-solid-figure';
+      fadeIn(painted, 'moonwatchers-solid-figure');
       const mesh = new THREE.Mesh(loft(a, { ...spec, outline }), painted);
       mesh.name = name;
       group.add(mesh);
@@ -220,22 +239,42 @@ void main() {
   const SKIN = '#a67b5d';
   const CLOAK = '#3b4843';
   const COAT = '#35423e';
+  // subdued moonlit ochre for the portrait heads
+  const HEAD_TINT = C('#a89878');
+  // the men's faces look up at the moon, a little apart; each beret keeps its crown and the brim ends 4.5 cm above the hair
+  const moonAt = a.pixel(T.MOON[0], T.MOON[1], FAR * 0.96);
+  const metresPerRow = (d: number): number => a.pixel(0.5, 0.42, d).distanceTo(a.pixel(0.5, 0.52, d)) / 0.1;
+  // the heads tip back a further 6 degrees (bow is nose down, so negative lifts the gaze)
+  const HEAD_TILT = (6 * Math.PI) / 180;
+  const face = (name: string, variant: CardPlayersVariant, u: number, v: number, d: number, height: number, yaw: number): FaceSite => {
+    const centre = a.pixel(u, v, d);
+    const toMoon = V(moonAt.x - centre.x, 0, moonAt.z - centre.z);
+    const pitch = Math.atan2(moonAt.y - centre.y, toMoon.length());
+    return {
+      name,
+      variant,
+      centre,
+      facing: toMoon.normalize().applyAxisAngle(V(0, 1, 0), yaw),
+      height,
+      bow: -pitch - HEAD_TILT,
+      hairline: v - (height / 2 - 0.045) / metresPerRow(d),
+    };
+  };
+  const tallFace = face('man-tall', 'left-player', 0.276, 0.39, D.tall + 0.14, 0.23, 0.12);
+  const shortFace = face('man-short', 'observer', 0.235, 0.396, D.short + 0.135, 0.22, -0.1);
   const tall = relief({ name: 'man-tall', outline: T.manTall, depth: D.tall, thickness: 0.46, color: '#1b2220', shape: 'cloth' });
   {
     // All of this sits just behind the painted plane: it is the far side of the figure.
     const d = D.tall;
-    // head, beret and cloak are one painted solid each; a face and whiskers on the far side
+    // the beret and the cloak are painted solids; the face is a fitted head set behind the painting (placeFaces)
     solid(
       tall,
       [
-        ['man-tall:head-solid', { from: 0.351, to: 0.4075, depth: d + 0.09, round: 0.95, most: 0.11 }],
+        ['man-tall:head-solid', { from: 0.351, to: tallFace.hairline, depth: d + 0.09, round: 0.95, most: 0.11 }],
         ['man-tall:cloak-solid', { from: 0.4045, to: 0.6015, depth: d + 0.12, round: 0.62, most: 0.2, folds: 0.09 }],
       ],
       T.manTall,
     );
-    a.ellipsoid('man-tall:head', at(0.276, 0.39, d + 0.14), [0.052, 0.066, 0.058], SKIN, tall);
-    a.ellipsoid('man-tall:nose', at(0.276, 0.391, d + 0.197), [0.01, 0.017, 0.013], SKIN, tall);
-    a.ellipsoid('man-tall:whiskers', at(0.276, 0.3985, d + 0.165), [0.044, 0.028, 0.036], '#5a4939', tall);
     a.ellipsoid('man-tall:hand', at(0.333, 0.497, d + 0.09), [0.028, 0.036, 0.032], SKIN, tall);
     // the stick stands free of the cloak: taken off the canvas and set in his hand
     const stickZone: T.Outline = [[0.301, 0.622], [0.316, 0.622], [0.313, 0.673], [0.299, 0.673]];
@@ -253,15 +292,29 @@ void main() {
     solid(
       short,
       [
-        ['man-short:head-solid', { from: 0.3703, to: 0.408, depth: d + 0.09, round: 0.95, most: 0.1 }],
+        ['man-short:head-solid', { from: 0.3703, to: shortFace.hairline, depth: d + 0.09, round: 0.95, most: 0.1 }],
         ['man-short:coat-solid', { from: 0.403, to: 0.576, depth: d + 0.11, round: 0.7, most: 0.17, folds: 0.07 }],
       ],
       T.manShort,
     );
-    a.ellipsoid('man-short:head', at(0.235, 0.396, d + 0.135), [0.049, 0.062, 0.055], SKIN, short);
-    a.ellipsoid('man-short:nose', at(0.235, 0.398, d + 0.19), [0.01, 0.016, 0.012], SKIN, short);
     a.limb('man-short:arm', at(0.222, 0.424, d + 0.1), at(0.262, 0.409, D.tall + 0.16), 0.05, 0.04, COAT, short);
-    a.ellipsoid('man-short:hand', at(0.264, 0.407, D.tall + 0.17), [0.038, 0.028, 0.04], SKIN, short);
+    // the hand: a dark tailored cuff at the wrist, a flat draped palm, four close fingers and a short thumb, in shadow
+    const HAND = '#704b38';
+    const hd = D.tall + 0.17;
+    const perU = a.pixel(0.51, 0.42, hd).distanceTo(a.pixel(0.5, 0.42, hd)) / 0.01; // metres per 0.01 across
+    const perV = metresPerRow(hd) / 10; // metres per 0.01 down
+    // x runs toward +u (across his friend's shoulder), y down the image, z out from the painted plane
+    const hand = (x: number, y: number, z = 0): P3 => {
+      const q = a.pixel(0.264 + (x / perU) * 0.01, 0.407 + (y / perV) * 0.01, hd + z);
+      return [q.x, q.y, q.z];
+    };
+    a.limb('man-short:cuff', at(0.2585, 0.4103, D.tall + 0.155), at(0.2615, 0.4092, D.tall + 0.166), 0.043, 0.041, '#1c2622', short);
+    a.ellipsoid('man-short:hand', hand(0, 0), [0.03, 0.024, 0.012], HAND, short);
+    for (let i = 0; i < 4; i++) {
+      const fy = -0.012 + i * 0.0075;
+      a.limb(`man-short:finger-${i + 1}`, hand(0.02, fy), hand(0.05, fy + 0.02, -0.004), 0.0068, 0.0042, HAND, short);
+    }
+    a.limb('man-short:thumb', hand(-0.012, -0.02, 0.003), hand(0.012, -0.032, 0), 0.0078, 0.0045, HAND, short);
     leg('man-short:leg-left', [0.2112, 0.566], [0.2132, 0.654], d + 0.13, '#27302a', short);
     leg('man-short:leg-right', [0.2202, 0.566], [0.2225, 0.654], d + 0.13, '#2b342d', short);
     a.mark('far-cap', short, a.pixel(T.FAR_CAP[0], T.FAR_CAP[1], d - 0.03));
@@ -790,6 +843,69 @@ void main() {
     beyond.add(valleyGround(a, 13.2, 60));
     beyond.add(valleyForest(a, 12.5, 56, 1150));
   }
+
+  /**
+   * The faces: card-players portrait heads, fetched only for this scene. Each sits behind the painted plane and
+   * appears with the solids' dither, so it shows as the painted face leaves. Without a usable pack each man gets a
+   * plain dusk head in the same place. Heads and stand-in materials are released when the scene is removed.
+   */
+  const placeFaces = async (list: Array<[FaceSite, THREE.Group]>): Promise<void> => {
+    let pack: Portraits<CardPlayersVariant> | null = null;
+    const owned: Array<{ dispose(): void }> = [];
+    let gone = false;
+    a.scene.addEventListener('removed', () => {
+      gone = true;
+      pack?.dispose();
+      for (const o of owned) o.dispose();
+    });
+    try {
+      const mod = await import('../../atelier/portrait');
+      const p = await mod.loadPortraits('card-players');
+      if (p.pack === 'card-players' && p.quality !== 'placeholder') pack = p;
+      else {
+        console.warn(`moonwatchers: portrait pack not usable (pack ${p.pack}, quality ${p.quality}); using plain stand-ins`);
+        p.dispose();
+      }
+    } catch (e) {
+      console.warn('moonwatchers: portrait heads unavailable, using plain stand-ins', e);
+    }
+    if (gone) {
+      pack?.dispose();
+      return;
+    }
+    const tinted = new Set<THREE.Material>();
+    for (const [s, parent] of list) {
+      if (pack) {
+        const head = pack.add(parent, { name: `${s.name}:face`, variant: s.variant, center: s.centre, facing: s.facing, height: s.height, bow: s.bow });
+        head.traverse((o) => {
+          const mesh = o as THREE.Mesh;
+          if (!mesh.isMesh) return;
+          mesh.castShadow = false;
+          const mat = mesh.material as THREE.Material;
+          if (tinted.has(mat)) return;
+          tinted.add(mat);
+          if ('color' in mat) (mat as THREE.MeshStandardMaterial).color.multiply(HEAD_TINT);
+          fadeIn(mat, 'moonwatchers-face-appear');
+        });
+      } else {
+        const mat = new THREE.MeshStandardMaterial({ color: '#4d4032', roughness: 1 });
+        const geo = new THREE.SphereGeometry(1, 16, 12);
+        owned.push(mat, geo);
+        fadeIn(mat, 'moonwatchers-face-appear');
+        const k = s.height / 0.23;
+        const mesh = new THREE.Mesh(geo, mat);
+        mesh.name = `${s.name}:face`;
+        mesh.position.copy(s.centre);
+        mesh.scale.set(0.05 * k, 0.062 * k, 0.056 * k);
+        mesh.castShadow = false;
+        parent.add(mesh);
+      }
+    }
+  };
+  await placeFaces([
+    [tallFace, tall],
+    [shortFace, short],
+  ]);
 }
 
 let context: CoverView | null = null;
@@ -810,9 +926,9 @@ const atelier = makeAtelier({
   bounded,
   // the last light comes from the sky around the moon, ahead of the painter
   cast: [-0.1, 0.6, -1],
-  build: (a) => {
+  build: async (a) => {
     context = { eye: a.eye.clone(), fov: FOV, pitch: PITCH, aspect: a.size.aspect };
-    build(a);
+    await build(a);
   },
 });
 

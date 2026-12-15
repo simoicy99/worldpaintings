@@ -1,0 +1,126 @@
+[
+ {
+  "id": "socrates",
+  "classification": "FAIL",
+  "failures": [
+   "rear angle 96 deg from the original view, minimum 110"
+  ],
+  "blocked": null
+ },
+ {
+  "id": "paris",
+  "classification": "POSE ONLY",
+  "failures": [],
+  "blocked": null
+ },
+ {
+  "id": "vermeer",
+  "classification": "FAIL",
+  "failures": [
+   "rear angle 89 deg from the original view, minimum 110"
+  ],
+  "blocked": null
+ },
+ {
+  "id": "childs-bath",
+  "classification": "POSE ONLY",
+  "failures": [],
+  "blocked": null
+ },
+ {
+  "id": "circus-sideshow",
+  "classification": "BLOCKED",
+  "failures": [],
+  "blocked": "opaque wall hides the ticket seller"
+ },
+ {
+  "id": "snap-the-whip",
+  "classification": "POSE ONLY",
+  "failures": [],
+  "blocked": null
+ },
+ {
+  "id": "horse-fair",
+  "classification": "BLOCKED",
+  "failures": [],
+  "blocked": "blocked by other geometry"
+ },
+ {
+  "id": "madame-x",
+  "classification": "POSE ONLY",
+  "failures": [],
+  "blocked": null
+ },
+ {
+  "id": "dance-class",
+  "classification": "POSE ONLY",
+  "failures": [],
+  "blocked": null
+ },
+ {
+  "id": "knitting",
+  "classification": "POSE ONLY",
+  "failures": [],
+  "blocked": null
+ },
+ {
+  "id": "card-players",
+  "classification": "POSE ONLY",
+  "failures": [],
+  "blocked": null
+ },
+ {
+  "id": "grande-jatte",
+  "classification": "POSE ONLY",
+  "failures": [],
+  "blocked": null
+ },
+ {
+  "id": "dutch-arbor",
+  "classification": "BLOCKED",
+  "failures": [],
+  "blocked": "view is of solid leaves"
+ },
+ {
+  "id": "prayer-mosque",
+  "classification": "POSE ONLY",
+  "failures": [],
+  "blocked": null
+ },
+ {
+  "id": "harvesters",
+  "classification": "BLOCKED",
+  "failures": [],
+  "blocked": "blocked by other geometry"
+ },
+ {
+  "id": "delaware-crossing",
+  "classification": "BLOCKED",
+  "failures": [],
+  "blocked": "blocked by other geometry"
+ },
+ {
+  "id": "moulin-rouge",
+  "classification": "POSE ONLY",
+  "failures": [],
+  "blocked": null
+ },
+ {
+  "id": "song-lark",
+  "classification": "POSE ONLY",
+  "failures": [],
+  "blocked": null
+ },
+ {
+  "id": "moonwatchers",
+  "classification": "POSE ONLY",
+  "failures": [],
+  "blocked": null
+ },
+ {
+  "id": "gulf-stream",
+  "classification": "POSE ONLY",
+  "failures": [],
+  "blocked": null
+ }
+]

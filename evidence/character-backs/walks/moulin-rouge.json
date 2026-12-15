@@ -1,0 +1,188 @@
+{
+ "id": "moulin-rouge",
+ "ok": true,
+ "failures": [],
+ "errors": [],
+ "target": [
+  -0.11,
+  1,
+  -1.86
+ ],
+ "planned": {
+  "start": {
+   "position": [
+    0,
+    1.6,
+    0
+   ],
+   "yaw": 0,
+   "pitch": -20
+  },
+  "target": [
+   -0.11,
+   1,
+   -1.86
+  ],
+  "waypoints": [
+   [
+    0,
+    0
+   ],
+   [
+    0.665,
+    0.5649999999999995
+   ],
+   [
+    0.9950000000000001,
+    0.5649999999999995
+   ],
+   [
+    1.2149999999999999,
+    0.23499999999999943
+   ],
+   [
+    1.545,
+    -1.5250000000000004
+   ],
+   [
+    0.9950000000000001,
+    -2.9550000000000005
+   ],
+   [
+    0.33499999999999996,
+    -3.615
+   ],
+   [
+    -0.10500000000000043,
+    -3.615
+   ]
+  ],
+  "quarter": {
+   "key": "a",
+   "point": [
+    0.4449999999999994,
+    -3.615
+   ]
+  },
+  "distance_m": 6.295,
+  "clearance": "clearance",
+  "limited": false,
+  "rear_angle_deg": 176.5
+ },
+ "actual": {
+  "front": {
+   "position": [
+    0,
+    1.6,
+    0
+   ],
+   "yaw": 0,
+   "pitch": -20,
+   "jumpOffset": 0,
+   "grounded": true,
+   "canStand": true
+  },
+  "rear": {
+   "position": [
+    -0.1074,
+    1.6,
+    -3.6149
+   ],
+   "yaw": 179.915,
+   "pitch": -18.876,
+   "jumpOffset": 0,
+   "grounded": true,
+   "canStand": true
+  },
+  "air": {
+   "position": [
+    -0.1074,
+    2.1992,
+    -3.6149
+   ],
+   "yaw": 179.915,
+   "pitch": -34.346,
+   "jumpOffset": 0.5992,
+   "grounded": false,
+   "canStand": true
+  },
+  "quarter": {
+   "position": [
+    0.4542,
+    1.6,
+    -3.6141
+   ],
+   "yaw": 162.17,
+   "pitch": -18.037,
+   "jumpOffset": 0,
+   "grounded": true,
+   "canStand": true
+  }
+ },
+ "metrics": {
+  "rear_angle_deg": 176.5,
+  "rear_distance_m": 1.755,
+  "rear_endpoint_error_m": 0.002,
+  "quarter_strafe_error_m": 0.009,
+  "quarter_endpoint_error_m": 0.009,
+  "apex_rise_m": 0.5997,
+  "airborne": true,
+  "landing": {
+   "landed": true,
+   "grounded": true,
+   "canStand": true,
+   "drift_m": 0.0
+  },
+  "walked_m": 6.308,
+  "legs": [
+   {
+    "label": "leg 1",
+    "planned_m": 0.873,
+    "walked_m": 0.864,
+    "segments": 1
+   },
+   {
+    "label": "leg 2",
+    "planned_m": 0.337,
+    "walked_m": 0.346,
+    "segments": 1
+   },
+   {
+    "label": "leg 3",
+    "planned_m": 0.392,
+    "walked_m": 0.389,
+    "segments": 1
+   },
+   {
+    "label": "leg 4",
+    "planned_m": 1.794,
+    "walked_m": 1.815,
+    "segments": 1
+   },
+   {
+    "label": "leg 5",
+    "planned_m": 1.514,
+    "walked_m": 1.512,
+    "segments": 1
+   },
+   {
+    "label": "leg 6",
+    "planned_m": 0.936,
+    "walked_m": 0.95,
+    "segments": 1
+   },
+   {
+    "label": "leg 7",
+    "planned_m": 0.43,
+    "walked_m": 0.432,
+    "segments": 1
+   }
+  ],
+  "canvas": [
+   820,
+   540
+  ]
+ },
+ "blocked": null,
+ "classification": "POSE ONLY"
+}

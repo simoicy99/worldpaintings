@@ -1,0 +1,130 @@
+{
+ "id": "card-players",
+ "ok": true,
+ "failures": [],
+ "errors": [],
+ "target": [
+  0.07,
+  1,
+  -3.74
+ ],
+ "planned": {
+  "start": {
+   "position": [
+    0,
+    1.58,
+    0
+   ],
+   "yaw": 0,
+   "pitch": -10.2
+  },
+  "target": [
+   0.07,
+   1,
+   -3.74
+  ],
+  "waypoints": [
+   [
+    0,
+    0
+   ],
+   [
+    -1.4249999999999998,
+    -2.745
+   ],
+   [
+    -1.4249999999999998,
+    -4.065
+   ],
+   [
+    -1.205,
+    -4.285
+   ]
+  ],
+  "quarter": null,
+  "distance_m": 4.724,
+  "clearance": "clearance",
+  "limited": false,
+  "rear_angle_deg": 112.1
+ },
+ "actual": {
+  "front": {
+   "position": [
+    0,
+    1.58,
+    0
+   ],
+   "yaw": 0,
+   "pitch": -10.2,
+   "jumpOffset": 0,
+   "grounded": true,
+   "canStand": true
+  },
+  "rear": {
+   "position": [
+    -1.2153,
+    1.58,
+    -4.2744
+   ],
+   "yaw": -112.576,
+   "pitch": -22.62,
+   "jumpOffset": 0,
+   "grounded": true,
+   "canStand": true
+  },
+  "air": {
+   "position": [
+    -1.2153,
+    2.1792,
+    -4.2744
+   ],
+   "yaw": -112.576,
+   "pitch": -40.269,
+   "jumpOffset": 0.5992,
+   "grounded": false,
+   "canStand": true
+  }
+ },
+ "metrics": {
+  "rear_angle_deg": 111.5,
+  "rear_distance_m": 1.392,
+  "rear_endpoint_error_m": 0.015,
+  "quarter_strafe_error_m": null,
+  "quarter_endpoint_error_m": null,
+  "apex_rise_m": 0.5997,
+  "airborne": true,
+  "landing": {
+   "landed": true,
+   "grounded": true,
+   "canStand": true,
+   "drift_m": 0.0
+  },
+  "walked_m": 4.708,
+  "legs": [
+   {
+    "label": "leg 1",
+    "planned_m": 3.093,
+    "walked_m": 3.11,
+    "segments": 1
+   },
+   {
+    "label": "leg 2",
+    "planned_m": 1.304,
+    "walked_m": 1.296,
+    "segments": 1
+   },
+   {
+    "label": "leg 3",
+    "planned_m": 0.317,
+    "walked_m": 0.302,
+    "segments": 1
+   }
+  ],
+  "canvas": [
+   820,
+   540
+  ]
+ },
+ "blocked": null,
+ "classification": "POSE ONLY"
+}

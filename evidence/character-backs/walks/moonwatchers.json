@@ -1,0 +1,184 @@
+{
+ "id": "moonwatchers",
+ "ok": true,
+ "failures": [],
+ "errors": [],
+ "target": [
+  -1.44,
+  2.1,
+  -6.21
+ ],
+ "planned": {
+  "start": {
+   "position": [
+    0,
+    1.6,
+    0
+   ],
+   "yaw": 0,
+   "pitch": 3
+  },
+  "target": [
+   -1.44,
+   2.1,
+   -6.21
+  ],
+  "waypoints": [
+   [
+    0,
+    0
+   ],
+   [
+    -0.6649999999999991,
+    -4.555000000000001
+   ],
+   [
+    -1.8749999999999991,
+    -5.765000000000001
+   ],
+   [
+    -2.5349999999999997,
+    -5.985000000000001
+   ],
+   [
+    -2.6449999999999996,
+    -6.535000000000001
+   ],
+   [
+    -2.6449999999999996,
+    -6.9750000000000005
+   ],
+   [
+    -1.544999999999999,
+    -7.965000000000001
+   ]
+  ],
+  "quarter": {
+   "key": "d",
+   "point": [
+    -2.0949999999999998,
+    -7.965000000000001
+   ]
+  },
+  "distance_m": 9.491,
+  "clearance": "clearance",
+  "limited": false,
+  "rear_angle_deg": 170.4
+ },
+ "actual": {
+  "front": {
+   "position": [
+    0,
+    1.6,
+    0
+   ],
+   "yaw": 0,
+   "pitch": 3,
+   "jumpOffset": 0,
+   "grounded": true,
+   "canStand": true
+  },
+  "rear": {
+   "position": [
+    -1.5604,
+    2.4946,
+    -7.951
+   ],
+   "yaw": -176.044,
+   "pitch": -12.741,
+   "jumpOffset": 0,
+   "grounded": true,
+   "canStand": true
+  },
+  "air": {
+   "position": [
+    -1.5604,
+    3.0786,
+    -7.951
+   ],
+   "yaw": -176.044,
+   "pitch": -29.282,
+   "jumpOffset": 0.5992,
+   "grounded": false,
+   "canStand": true
+  },
+  "quarter": {
+   "position": [
+    -2.1018,
+    2.5242,
+    -7.9511
+   ],
+   "yaw": -159.188,
+   "pitch": -12.83,
+   "jumpOffset": 0,
+   "grounded": true,
+   "canStand": true
+  }
+ },
+ "metrics": {
+  "rear_angle_deg": 170.9,
+  "rear_distance_m": 1.745,
+  "rear_endpoint_error_m": 0.021,
+  "quarter_strafe_error_m": 0.059,
+  "quarter_endpoint_error_m": 0.015,
+  "apex_rise_m": 0.5997,
+  "airborne": true,
+  "landing": {
+   "landed": true,
+   "grounded": true,
+   "canStand": true,
+   "drift_m": 0.0
+  },
+  "walked_m": 9.504,
+  "legs": [
+   {
+    "label": "leg 1",
+    "planned_m": 4.603,
+    "walked_m": 4.622,
+    "segments": 1
+   },
+   {
+    "label": "leg 2",
+    "planned_m": 1.696,
+    "walked_m": 1.685,
+    "segments": 1
+   },
+   {
+    "label": "leg 3",
+    "planned_m": 0.706,
+    "walked_m": 0.691,
+    "segments": 1
+   },
+   {
+    "label": "leg 4",
+    "planned_m": 0.568,
+    "walked_m": 0.562,
+    "segments": 1
+   },
+   {
+    "label": "leg 5",
+    "planned_m": 0.447,
+    "walked_m": 0.432,
+    "segments": 1
+   },
+   {
+    "label": "leg 6",
+    "planned_m": 1.49,
+    "walked_m": 1.469,
+    "segments": 1
+   },
+   {
+    "label": "quarter fix",
+    "planned_m": 0.059,
+    "walked_m": 0.043,
+    "segments": 1
+   }
+  ],
+  "canvas": [
+   820,
+   540
+  ]
+ },
+ "blocked": null,
+ "classification": "POSE ONLY"
+}

@@ -310,6 +310,8 @@ export interface Trace {
   /** pigment of its unseen sides (the kit mixes 60 % of it into every side colour) */
   own: string;
   meshes: string[];
+  /** painted region of an occluder (the hat) that hides the figure's parts below it: the carve keeps them */
+  open?: ReadonlyArray<readonly [number, number]>;
 }
 
 /**
@@ -460,7 +462,8 @@ export function buildSolids(a: AtelierContext, fr: Frame, traces: Trace[], parts
   lumps.coverMs = String(Math.round(performance.now() - t0));
   // nothing of her may stand outside her painted silhouette at the painter's eye (it would carry the
   // paint of the roses or the gravel behind her): every traced garment is cut to the figure's outline
-  const rings = traces.map((t) => t.outline);
+  // the carve keeps everything inside a painted outline and inside any occluder that hides it
+  const rings: ReadonlyArray<ReadonlyArray<readonly [number, number]>> = traces.flatMap((t) => (t.open ? [t.outline, t.open] : [t.outline]));
   const P = new THREE.Vector3();
   const tanH = Math.tan((15 * Math.PI) / 180) * a.size.aspect;
   // signed distance to the figure's outline, in image widths, sampled once on a grid over the image

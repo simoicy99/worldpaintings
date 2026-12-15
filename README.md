@@ -135,14 +135,20 @@ The world opens at `?studio=<id>` with the same controls as the other worlds: WA
 
 | Input | Action |
 | --- | --- |
-| WASD or arrow keys | Walk and sidestep |
-| Drag the scene, or press Q and E | Turn |
+| W or up arrow, S or down arrow | Walk forward and back |
+| A and D | Sidestep left and right |
+| Q and E, or left and right arrows | Turn left and right |
+| T, or the **Turn around** button | Turn around in place and level the view. It never moves |
+| Drag the scene | Look around |
+| Click or tap the scene | Step 1.25 m toward that point over half a second. Walls and obstacles stop it |
 | Page Up or Page Down | Look up or down |
-| Space on a keyboard, **Jump** button on touch | Jump |
+| Space on a keyboard, **Jump** button on touch | Jump (1.25 m steps are not interrupted by a jump) |
 | R or **Reset** | Return to the opening view |
 | Lower-left touch pad and a second finger | Walk and look at the same time |
 | **Original** or **Compare** | Enlarge the source or move a divider across the source and render |
 | **Gallery** or Escape from the world | Return to the collection |
+
+For the rear views of the characters, see [character backs](docs/character-backs.md) and the [public view comparisons](https://simoicy99.github.io/worldpaintings/review/characters/).
 
 ## What each world has
 

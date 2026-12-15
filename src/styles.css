@@ -1537,8 +1537,21 @@ a.ink-button {
 
 .hud-tools {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   gap: 0.5rem;
   margin-left: auto;
+}
+
+/* Compare, Reset and Turn around stay on one row on small phones (320 px wide). */
+@media (max-width: 400px) {
+  .hud-tools {
+    gap: 0.32rem;
+  }
+
+  .hud-tools .plate-button {
+    padding: 0 0.48rem;
+  }
 }
 
 .stage:not([data-status='ready']) .hud-tools {
@@ -1684,12 +1697,14 @@ a.ink-button {
   position: absolute;
   left: max(0.75rem, env(safe-area-inset-left));
   bottom: max(0.75rem, env(safe-area-inset-bottom));
-  max-width: min(36rem, calc(100% - var(--src-w) - 3rem));
+  max-width: min(24rem, calc(100% - var(--src-w) - 3rem));
   margin: 0;
   padding: 0.45rem 0.7rem;
   background: rgb(243 237 225 / 0.78);
   font: 400 0.8125rem/1.6 var(--sans);
   color: var(--ink-soft);
+  /* Balanced lines: a single word never sits alone on the last line. */
+  text-wrap: balance;
   pointer-events: none;
 }
 

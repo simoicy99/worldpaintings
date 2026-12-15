@@ -647,7 +647,7 @@ function showStatus(status: ViewerStatus, error?: unknown): void {
     return;
   }
   stage.dataset.status = status;
-  for (const button of stage.querySelectorAll<HTMLButtonElement>('[data-reset], #open-compare')) {
+  for (const button of stage.querySelectorAll<HTMLButtonElement>('[data-reset], #open-compare, #turn-around')) {
     button.disabled = status !== 'ready';
   }
   const studio = isStudio();
@@ -993,6 +993,12 @@ for (const button of stage.querySelectorAll<HTMLButtonElement>('[data-reset]')) 
     stageView.focus({ preventScroll: true });
   });
 }
+$('turn-around').addEventListener('click', () => {
+  viewer?.turnAround();
+  // Keep the keyboard on the scene after a click on the tool.
+  if (!reviewMode) stageView.focus({ preventScroll: true });
+});
+
 $('source-hide').addEventListener('click', () => setSourceHidden(true, true));
 $('source-show').addEventListener('click', () => setSourceHidden(false, true));
 

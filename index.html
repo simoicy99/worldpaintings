@@ -196,6 +196,10 @@
         <div class="hud-tools" role="group" aria-label="World">
           <button class="plate-button" type="button" id="open-compare" aria-haspopup="dialog" disabled>Compare</button>
           <button class="plate-button" type="button" data-reset aria-keyshortcuts="R" disabled>Reset</button>
+          <button class="plate-button turn-around" type="button" id="turn-around" aria-keyshortcuts="T" disabled>
+            <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 6.5h5a3.5 3.5 0 0 1 0 7H8" /><path d="M9.5 4 7 6.5l2.5 2.5" /></svg>
+            <span>Turn around</span>
+          </button>
         </div>
         </div>
 
@@ -212,8 +216,8 @@
         <button class="plate-button source-show" type="button" id="source-show" aria-controls="source" hidden>Original</button>
 
         <p class="hud-help" id="controls-help">
-          <span class="for-keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> walk · drag to look · <kbd>Space</kbd> jump · <kbd>Q</kbd><kbd>E</kbd> turn · <kbd>R</kbd> reset · <kbd>Esc</kbd> gallery</span>
-          <span class="for-touch">Hold the pad to walk · drag with another finger to look · tap Jump</span>
+          <span class="for-keys">Click to step · Drag to look · <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or <kbd>↑</kbd><kbd>↓</kbd> walk · <kbd>Q</kbd><kbd>E</kbd> or <kbd>←</kbd><kbd>→</kbd> turn · <kbd>Space</kbd> jump · <kbd>T</kbd> turn around</span>
+          <span class="for-touch">Tap to step · Drag to look · Hold pad to walk</span>
         </p>
 
         <div class="joystick" id="joystick" role="group" aria-label="Walk pad: drag to walk" aria-describedby="controls-help">

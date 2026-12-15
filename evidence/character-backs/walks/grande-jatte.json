@@ -1,0 +1,148 @@
+{
+ "id": "grande-jatte",
+ "ok": true,
+ "failures": [],
+ "errors": [],
+ "target": [
+  1.33,
+  1.32,
+  -3.19
+ ],
+ "planned": {
+  "start": {
+   "position": [
+    0,
+    1.7,
+    0
+   ],
+   "yaw": 0,
+   "pitch": -13.41
+  },
+  "target": [
+   1.33,
+   1.32,
+   -3.19
+  ],
+  "waypoints": [
+   [
+    0,
+    0
+   ],
+   [
+    2.205,
+    -2.744999999999999
+   ],
+   [
+    2.205,
+    -3.624999999999999
+   ],
+   [
+    1.545,
+    -4.504999999999999
+   ]
+  ],
+  "quarter": {
+   "key": "a",
+   "point": [
+    2.0949999999999998,
+    -4.395
+   ]
+  },
+  "distance_m": 5.501,
+  "clearance": "clearance",
+  "limited": false,
+  "rear_angle_deg": 166.7
+ },
+ "actual": {
+  "front": {
+   "position": [
+    0,
+    1.7,
+    0
+   ],
+   "yaw": 0,
+   "pitch": -13.41,
+   "jumpOffset": 0,
+   "grounded": true,
+   "canStand": true
+  },
+  "rear": {
+   "position": [
+    1.5567,
+    1.7,
+    -4.4894
+   ],
+   "yaw": 170.103,
+   "pitch": -16.071,
+   "jumpOffset": 0,
+   "grounded": true,
+   "canStand": true
+  },
+  "air": {
+   "position": [
+    1.5567,
+    2.2992,
+    -4.4894
+   ],
+   "yaw": 170.103,
+   "pitch": -36.589,
+   "jumpOffset": 0.5992,
+   "grounded": false,
+   "canStand": true
+  },
+  "quarter": {
+   "position": [
+    2.11,
+    1.7,
+    -4.3929
+   ],
+   "yaw": 147.039,
+   "pitch": -14.845,
+   "jumpOffset": 0,
+   "grounded": true,
+   "canStand": true
+  }
+ },
+ "metrics": {
+  "rear_angle_deg": 167.3,
+  "rear_distance_m": 1.319,
+  "rear_endpoint_error_m": 0.019,
+  "quarter_strafe_error_m": 0.015,
+  "quarter_endpoint_error_m": 0.015,
+  "apex_rise_m": 0.5997,
+  "airborne": true,
+  "landing": {
+   "landed": true,
+   "grounded": true,
+   "canStand": true,
+   "drift_m": 0.0
+  },
+  "walked_m": 5.486,
+  "legs": [
+   {
+    "label": "leg 1",
+    "planned_m": 3.521,
+    "walked_m": 3.542,
+    "segments": 1
+   },
+   {
+    "label": "leg 2",
+    "planned_m": 0.863,
+    "walked_m": 0.864,
+    "segments": 1
+   },
+   {
+    "label": "leg 3",
+    "planned_m": 1.1,
+    "walked_m": 1.08,
+    "segments": 1
+   }
+  ],
+  "canvas": [
+   820,
+   540
+  ]
+ },
+ "blocked": null,
+ "classification": "POSE ONLY"
+}

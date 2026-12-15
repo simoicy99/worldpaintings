@@ -73,9 +73,9 @@ While a world loads, `#stage-poster` shows the original fitted exactly where the
 | Place | Control |
 | --- | --- |
 | Top left | **Gallery** (back; icon only on phones), title plate with artist and date |
-| Top right | **Compare**, **Reset**. Hidden until the world is ready |
+| Top right | **Compare**, **Reset**, **Turn around**. Hidden until the world is ready |
 | Bottom right | The original (click to enlarge). **Hide** collapses it to an **Original** button, and the choice is kept for the session |
-| Bottom left | One-line key guide (includes **Space** jump); on touch a short pad hint above the pad |
+| Bottom left | A short tap or click and key guide, which can wrap (includes **Space** jump). On touch, a short pad hint sits above the pad |
 | Lower left (touch) | Walk pad |
 | Bottom, left of the original (touch) | **Jump**, a round button level with the pad, shown whenever the pad is |
 
@@ -87,13 +87,16 @@ Overlays are `pointer-events: none` except their buttons, so drags anywhere else
 
 | Input | Action | Rate |
 | --- | --- | --- |
-| W A S D / arrows | walk / strafe; diagonals normalised | 2.7 m/s |
+| W / S, up / down arrows | walk forward / back; diagonals normalised | 2.7 m/s |
+| A / D | sidestep left / right; diagonals normalised | 2.7 m/s |
 | Mouse/pen drag | look ("grab the scene": drag right turns left, drag down looks up) | π rad per 800 CSS px |
 | Touch drag | look | π rad per 500 CSS px |
-| Q / E | turn left / right | 90°/s |
+| Q / E, left / right arrows | turn left / right | 90°/s |
+| T, or the **Turn around** button | turn around in place (180°, view levelled, never moves) | — |
 | Page Up / Page Down | look up / down | 60°/s |
 | Space | jump (only from the ground; one jump per press, held keys and auto-repeat never jump again) | peak 0.6 m, about 0.53 s in the air |
-| Jump button (touch) | jump on finger down, usable as a second or third finger while the pad is held and another finger looks | same |
+| Jump button (touch) | jump on finger down. It cancels only a look finger's tap, not a step already under way | same |
+| Click or tap on the stage | step toward that point. A press counts only if it lifts within 8 px and 350 ms, with no keys, pad, second finger or dialog involved. Walls and obstacles block it | 1.25 m over 0.5 s, easing out |
 | R | reset to the exact start crop | — |
 | Esc | close the open dialog, otherwise return to the gallery | — |
 | Touch pad (lower left) | walk; works together with a second-finger drag look | 2.7 m/s at full deflection, 12% dead zone |

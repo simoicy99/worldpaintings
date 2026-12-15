@@ -1,0 +1,148 @@
+{
+ "id": "song-lark",
+ "ok": true,
+ "failures": [],
+ "errors": [],
+ "target": [
+  0.11,
+  1.2,
+  -3.52
+ ],
+ "planned": {
+  "start": {
+   "position": [
+    0,
+    1.2,
+    0
+   ],
+   "yaw": 0,
+   "pitch": -5.4
+  },
+  "target": [
+   0.11,
+   1.2,
+   -3.52
+  ],
+  "waypoints": [
+   [
+    0,
+    0
+   ],
+   [
+    0.7750000000000004,
+    -3.5149999999999997
+   ],
+   [
+    0.7750000000000004,
+    -4.0649999999999995
+   ],
+   [
+    0.11500000000000021,
+    -5.164999999999999
+   ]
+  ],
+  "quarter": {
+   "key": "d",
+   "point": [
+    -0.4349999999999996,
+    -5.164999999999999
+   ]
+  },
+  "distance_m": 5.432,
+  "clearance": "clearance",
+  "limited": false,
+  "rear_angle_deg": 178.4
+ },
+ "actual": {
+  "front": {
+   "position": [
+    0,
+    1.2,
+    0
+   ],
+   "yaw": 0,
+   "pitch": -5.4,
+   "jumpOffset": 0,
+   "grounded": true,
+   "canStand": true
+  },
+  "rear": {
+   "position": [
+    0.1091,
+    1.219,
+    -5.1749
+   ],
+   "yaw": -179.969,
+   "pitch": -0.658,
+   "jumpOffset": 0,
+   "grounded": true,
+   "canStand": true
+  },
+  "air": {
+   "position": [
+    0.1091,
+    1.8149,
+    -5.1749
+   ],
+   "yaw": -179.969,
+   "pitch": -20.383,
+   "jumpOffset": 0.5992,
+   "grounded": false,
+   "canStand": true
+  },
+  "quarter": {
+   "position": [
+    -0.4525,
+    1.2065,
+    -5.1746
+   ],
+   "yaw": -161.224,
+   "pitch": -0.213,
+   "jumpOffset": 0,
+   "grounded": true,
+   "canStand": true
+  }
+ },
+ "metrics": {
+  "rear_angle_deg": 178.2,
+  "rear_distance_m": 1.655,
+  "rear_endpoint_error_m": 0.012,
+  "quarter_strafe_error_m": 0.02,
+  "quarter_endpoint_error_m": 0.02,
+  "apex_rise_m": 0.5997,
+  "airborne": true,
+  "landing": {
+   "landed": true,
+   "grounded": true,
+   "canStand": true,
+   "drift_m": 0.0
+  },
+  "walked_m": 5.444,
+  "legs": [
+   {
+    "label": "leg 1",
+    "planned_m": 3.599,
+    "walked_m": 3.586,
+    "segments": 1
+   },
+   {
+    "label": "leg 2",
+    "planned_m": 0.564,
+    "walked_m": 0.562,
+    "segments": 1
+   },
+   {
+    "label": "leg 3",
+    "planned_m": 1.284,
+    "walked_m": 1.296,
+    "segments": 1
+   }
+  ],
+  "canvas": [
+   820,
+   540
+  ]
+ },
+ "blocked": null,
+ "classification": "POSE ONLY"
+}

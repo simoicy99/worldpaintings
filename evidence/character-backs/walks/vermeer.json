@@ -1,0 +1,140 @@
+{
+ "id": "vermeer",
+ "ok": false,
+ "failures": [
+  "rear angle 89 deg from the original view, minimum 110"
+ ],
+ "errors": [],
+ "target": [
+  0,
+  1.23,
+  -2.45
+ ],
+ "planned": {
+  "start": {
+   "position": [
+    0,
+    1.2,
+    0
+   ],
+   "yaw": 0,
+   "pitch": -1.7852645022302165
+  },
+  "target": [
+   0,
+   1.23,
+   -2.45
+  ],
+  "waypoints": [
+   [
+    0,
+    0
+   ],
+   [
+    1.545,
+    -1.5650000000000004
+   ],
+   [
+    1.545,
+    -2.4450000000000003
+   ]
+  ],
+  "quarter": {
+   "key": "a",
+   "point": [
+    1.545,
+    -1.8950000000000005
+   ]
+  },
+  "distance_m": 3.079,
+  "clearance": "clearance",
+  "limited": false,
+  "rear_angle_deg": 89.8
+ },
+ "actual": {
+  "front": {
+   "position": [
+    0,
+    1.2,
+    0
+   ],
+   "yaw": 0,
+   "pitch": -1.785,
+   "jumpOffset": 0,
+   "grounded": true,
+   "canStand": true
+  },
+  "rear": {
+   "position": [
+    1.5451,
+    1.2,
+    -2.4319
+   ],
+   "yaw": 89.329,
+   "pitch": 1.112,
+   "jumpOffset": 0,
+   "grounded": true,
+   "canStand": true
+  },
+  "air": {
+   "position": [
+    1.5451,
+    1.7992,
+    -2.4319
+   ],
+   "yaw": 89.329,
+   "pitch": -20.222,
+   "jumpOffset": 0.5992,
+   "grounded": false,
+   "canStand": true
+  },
+  "quarter": {
+   "position": [
+    1.5385,
+    1.2,
+    -1.8703
+   ],
+   "yaw": 69.354,
+   "pitch": 1.045,
+   "jumpOffset": 0,
+   "grounded": true,
+   "canStand": true
+  }
+ },
+ "metrics": {
+  "rear_angle_deg": 89.3,
+  "rear_distance_m": 1.545,
+  "rear_endpoint_error_m": 0.013,
+  "quarter_strafe_error_m": 0.026,
+  "quarter_endpoint_error_m": 0.026,
+  "apex_rise_m": 0.5997,
+  "airborne": true,
+  "landing": {
+   "landed": true,
+   "grounded": true,
+   "canStand": true,
+   "drift_m": 0.0
+  },
+  "walked_m": 3.067,
+  "legs": [
+   {
+    "label": "leg 1",
+    "planned_m": 2.199,
+    "walked_m": 2.203,
+    "segments": 1
+   },
+   {
+    "label": "leg 2",
+    "planned_m": 0.877,
+    "walked_m": 0.864,
+    "segments": 1
+   }
+  ],
+  "canvas": [
+   820,
+   540
+  ]
+ },
+ "blocked": null,
+ "classification": "FAIL"
+}

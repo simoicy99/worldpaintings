@@ -183,11 +183,38 @@ export function kitMaterial(
  * background (sky between twigs, ground between legs: the cleaned plate there
  * matches the original).
  */
+/** colour nodes of a cloth relief along its height (linear RGB, three floats per node) */
+export const CLOTH_NODES = 16;
+
+/** a cloth relief's sides and back: its height-banded colour nodes, and 1 once the source has been read */
+export interface ClothPaint {
+  bins: THREE.IUniform<Float32Array>;
+  on: THREE.IUniform<number>;
+}
+
+const CLOTH_DECL = /* glsl */ `
+uniform vec3 uBins[${CLOTH_NODES}];
+uniform float uCloth;
+varying float vBand;`;
+
+// the garment's colour along its height, with restrained world-space variation and fold strokes (noise
+// stretched down the drape, never a regular stripe). It only replaces the side paint off the painter's
+// line of sight (atOff), so the opening keeps the plain side paint exactly.
+const CLOTH_SIDE = /* glsl */ `
+        float atBt = clamp(vBand, 0.0, 1.0) * ${CLOTH_NODES - 1}.0;
+        int atBi = int(min(floor(atBt), ${CLOTH_NODES - 2}.0));
+        vec3 atCl = mix(uBins[atBi], uBins[atBi + 1], atBt - float(atBi));
+        float atVar = atFbm(vAtW * vec3(2.2, 0.9, 2.2) + 3.0) - 0.5;
+        float atFold = smoothstep(0.6, 0.82, atNoise(vAtW * vec3(7.0, 2.2, 7.0) + 5.0));
+        atCl *= 1.0 + 0.12 * atVar - 0.08 * atFold;
+        atSide = mix(atSide, atCl * atGrain(), uCloth * atOff * 0.9);`;
+
 export function reliefMaterial(
   shared: ShaderShared,
   color: THREE.Color,
   rankU: THREE.IUniform<number>,
   ownU: THREE.IUniform<THREE.Color> = { value: color.clone() },
+  cloth?: ClothPaint,
 ): THREE.MeshStandardMaterial {
   const m = new THREE.MeshStandardMaterial({ color, roughness: 0.9, metalness: 0 });
   m.onBeforeCompile = (shader) => {
@@ -199,17 +226,25 @@ export function reliefMaterial(
     shader.uniforms.uBg = shared.plate;
     shader.uniforms.uRank = rankU;
     shader.uniforms.uOwn = ownU;
+    if (cloth) {
+      shader.uniforms.uBins = cloth.bins;
+      shader.uniforms.uCloth = cloth.on;
+    }
     Object.assign(shader.uniforms, shared.painter);
     patchVertexWorld(shader);
     shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', '#include <common>\nattribute float aPaint;\nvarying float vAtPaint;')
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvAtPaint = aPaint;');
+      .replace(
+        '#include <common>',
+        `#include <common>\nattribute float aPaint;\nvarying float vAtPaint;${cloth ? '\nattribute float aBand;\nvarying float vBand;' : ''}`,
+      )
+      .replace('#include <begin_vertex>', `#include <begin_vertex>\nvAtPaint = aPaint;${cloth ? ' vBand = aBand;' : ''}`);
     shader.fragmentShader = shader.fragmentShader
       .replace(
         '#include <common>',
         `#include <common>
         ${GRAIN_GLSL}
         ${PAINTER_GLSL}
+        ${cloth ? NOISE_GLSL + CLOTH_DECL : ''}
         uniform sampler2D uOrig;
         uniform sampler2D uIdMap;
         uniform sampler2D uBg;
@@ -236,7 +271,7 @@ export function reliefMaterial(
         vec2 atUv = atUV(vec3(atC.xy, max(atC.z, 1e-3)));
         float atIn = smoothstep(0.0, 0.012, min(min(atUv.x, 1.0 - atUv.x), min(atUv.y, 1.0 - atUv.y)));
         float atFront = clamp(vAtPaint, 0.0, 1.0) * (1.0 - atHidden) * step(1e-3, atC.z) * atIn * mix(1.0, atFace * atObj, atOff);
-        vec3 atSide = mix(diffuseColor.rgb, uOwn, 0.6) * atGrain();
+        vec3 atSide = mix(diffuseColor.rgb, uOwn, 0.6) * atGrain();${cloth ? CLOTH_SIDE : ''}
         diffuseColor.rgb = mix(atSide, atPaint, atFront);`,
       )
       .replace(
@@ -247,7 +282,7 @@ export function reliefMaterial(
         #include <opaque_fragment>`,
       );
   };
-  m.customProgramCacheKey = () => 'atelier-relief';
+  m.customProgramCacheKey = () => (cloth ? 'atelier-relief-cloth' : 'atelier-relief');
   m.fog = false;
   return m;
 }

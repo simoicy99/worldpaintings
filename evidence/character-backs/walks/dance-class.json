@@ -1,0 +1,120 @@
+{
+ "id": "dance-class",
+ "ok": true,
+ "failures": [],
+ "errors": [],
+ "target": [
+  1.45,
+  1.2,
+  -3.92
+ ],
+ "planned": {
+  "start": {
+   "position": [
+    0,
+    1.62,
+    0
+   ],
+   "yaw": 0,
+   "pitch": -11
+  },
+  "target": [
+   1.45,
+   1.2,
+   -3.92
+  ],
+  "waypoints": [
+   [
+    0,
+    0
+   ],
+   [
+    0.8849999999999998,
+    -4.465
+   ],
+   [
+    1.4349999999999996,
+    -5.5649999999999995
+   ]
+  ],
+  "quarter": null,
+  "distance_m": 5.782,
+  "clearance": "clearance",
+  "limited": false,
+  "rear_angle_deg": 159.2
+ },
+ "actual": {
+  "front": {
+   "position": [
+    0,
+    1.62,
+    0
+   ],
+   "yaw": 0,
+   "pitch": -11,
+   "jumpOffset": 0,
+   "grounded": true,
+   "canStand": true
+  },
+  "rear": {
+   "position": [
+    1.4384,
+    1.62,
+    -5.5719
+   ],
+   "yaw": -179.598,
+   "pitch": -14.265,
+   "jumpOffset": 0,
+   "grounded": true,
+   "canStand": true
+  },
+  "air": {
+   "position": [
+    1.4384,
+    2.2192,
+    -5.5719
+   ],
+   "yaw": -179.598,
+   "pitch": -31.673,
+   "jumpOffset": 0.5992,
+   "grounded": false,
+   "canStand": true
+  }
+ },
+ "metrics": {
+  "rear_angle_deg": 159.3,
+  "rear_distance_m": 1.652,
+  "rear_endpoint_error_m": 0.008,
+  "quarter_strafe_error_m": null,
+  "quarter_endpoint_error_m": null,
+  "apex_rise_m": 0.5997,
+  "airborne": true,
+  "landing": {
+   "landed": true,
+   "grounded": true,
+   "canStand": true,
+   "drift_m": 0.0
+  },
+  "walked_m": 5.789,
+  "legs": [
+   {
+    "label": "leg 1",
+    "planned_m": 4.552,
+    "walked_m": 4.536,
+    "segments": 1
+   },
+   {
+    "label": "leg 2",
+    "planned_m": 1.245,
+    "walked_m": 1.253,
+    "segments": 1
+   }
+  ],
+  "canvas": [
+   820,
+   540
+  ]
+ },
+ "blocked": null,
+ "classification": "POSE ONLY"
+}

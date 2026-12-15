@@ -1,0 +1,138 @@
+{
+ "id": "paris",
+ "ok": true,
+ "failures": [],
+ "errors": [],
+ "target": [
+  0.57,
+  1.48,
+  -2.8
+ ],
+ "planned": {
+  "start": {
+   "position": [
+    0,
+    1.7,
+    0
+   ],
+   "yaw": 0,
+   "pitch": -3.56
+  },
+  "target": [
+   0.57,
+   1.48,
+   -2.8
+  ],
+  "waypoints": [
+   [
+    0,
+    0
+   ],
+   [
+    -0.21499999999999986,
+    -3.125
+   ],
+   [
+    0.5549999999999997,
+    -4.445
+   ]
+  ],
+  "quarter": {
+   "key": "d",
+   "point": [
+    0.004999999999999893,
+    -4.445
+   ]
+  },
+  "distance_m": 4.661,
+  "clearance": "clearance",
+  "limited": false,
+  "rear_angle_deg": 168.0
+ },
+ "actual": {
+  "front": {
+   "position": [
+    0,
+    1.7,
+    0
+   ],
+   "yaw": 0,
+   "pitch": -3.56,
+   "jumpOffset": 0,
+   "grounded": true,
+   "canStand": true
+  },
+  "rear": {
+   "position": [
+    0.5557,
+    1.7,
+    -4.4461
+   ],
+   "yaw": -179.502,
+   "pitch": -7.612,
+   "jumpOffset": 0,
+   "grounded": true,
+   "canStand": true
+  },
+  "air": {
+   "position": [
+    0.5557,
+    2.2992,
+    -4.4461
+   ],
+   "yaw": -179.502,
+   "pitch": -26.457,
+   "jumpOffset": 0.5992,
+   "grounded": false,
+   "canStand": true
+  },
+  "quarter": {
+   "position": [
+    -0.0059,
+    1.7,
+    -4.4412
+   ],
+   "yaw": -160.664,
+   "pitch": -7.209,
+   "jumpOffset": 0,
+   "grounded": true,
+   "canStand": true
+  }
+ },
+ "metrics": {
+  "rear_angle_deg": 168.0,
+  "rear_distance_m": 1.646,
+  "rear_endpoint_error_m": 0.001,
+  "quarter_strafe_error_m": 0.012,
+  "quarter_endpoint_error_m": 0.012,
+  "apex_rise_m": 0.5997,
+  "airborne": true,
+  "landing": {
+   "landed": true,
+   "grounded": true,
+   "canStand": true,
+   "drift_m": 0.0
+  },
+  "walked_m": 4.666,
+  "legs": [
+   {
+    "label": "leg 1",
+    "planned_m": 3.132,
+    "walked_m": 3.154,
+    "segments": 1
+   },
+   {
+    "label": "leg 2",
+    "planned_m": 1.511,
+    "walked_m": 1.512,
+    "segments": 1
+   }
+  ],
+  "canvas": [
+   820,
+   540
+  ]
+ },
+ "blocked": null,
+ "classification": "POSE ONLY"
+}

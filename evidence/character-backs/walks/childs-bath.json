@@ -1,0 +1,158 @@
+{
+ "id": "childs-bath",
+ "ok": true,
+ "failures": [],
+ "errors": [],
+ "target": [
+  -0.06,
+  0.72,
+  -2.64
+ ],
+ "planned": {
+  "start": {
+   "position": [
+    0,
+    1.45,
+    0
+   ],
+   "yaw": 0,
+   "pitch": -23.5
+  },
+  "target": [
+   -0.06,
+   0.72,
+   -2.64
+  ],
+  "waypoints": [
+   [
+    0,
+    0
+   ],
+   [
+    1.0450000000000008,
+    -1.8650000000000002
+   ],
+   [
+    1.0450000000000008,
+    -3.075
+   ],
+   [
+    0.3850000000000007,
+    -3.625000000000001
+   ],
+   [
+    0.16500000000000004,
+    -3.625000000000001
+   ]
+  ],
+  "quarter": {
+   "key": "a",
+   "point": [
+    0.7150000000000007,
+    -3.5150000000000006
+   ]
+  },
+  "distance_m": 4.427,
+  "clearance": "clearance",
+  "limited": false,
+  "rear_angle_deg": 165.8
+ },
+ "actual": {
+  "front": {
+   "position": [
+    0,
+    1.45,
+    0
+   ],
+   "yaw": 0,
+   "pitch": -23.5,
+   "jumpOffset": 0,
+   "grounded": true,
+   "canStand": true
+  },
+  "rear": {
+   "position": [
+    0.1745,
+    1.45,
+    -3.6248
+   ],
+   "yaw": 166.606,
+   "pitch": -35.796,
+   "jumpOffset": 0,
+   "grounded": true,
+   "canStand": true
+  },
+  "air": {
+   "position": [
+    0.1745,
+    2.0492,
+    -3.6248
+   ],
+   "yaw": 166.606,
+   "pitch": -52.707,
+   "jumpOffset": 0.5992,
+   "grounded": false,
+   "canStand": true
+  },
+  "quarter": {
+   "position": [
+    0.7208,
+    1.45,
+    -3.4947
+   ],
+   "yaw": 137.587,
+   "pitch": -32.235,
+   "jumpOffset": 0,
+   "grounded": true,
+   "canStand": true
+  }
+ },
+ "metrics": {
+  "rear_angle_deg": 165.3,
+  "rear_distance_m": 1.012,
+  "rear_endpoint_error_m": 0.01,
+  "quarter_strafe_error_m": 0.021,
+  "quarter_endpoint_error_m": 0.021,
+  "apex_rise_m": 0.5997,
+  "airborne": true,
+  "landing": {
+   "landed": true,
+   "grounded": true,
+   "canStand": true,
+   "drift_m": 0.0
+  },
+  "walked_m": 4.407,
+  "legs": [
+   {
+    "label": "leg 1",
+    "planned_m": 2.138,
+    "walked_m": 2.117,
+    "segments": 1
+   },
+   {
+    "label": "leg 2",
+    "planned_m": 1.228,
+    "walked_m": 1.21,
+    "segments": 1
+   },
+   {
+    "label": "leg 3",
+    "planned_m": 0.871,
+    "walked_m": 0.864,
+    "segments": 1
+   },
+   {
+    "label": "leg 4",
+    "planned_m": 0.225,
+    "walked_m": 0.216,
+    "segments": 1
+   }
+  ],
+  "canvas": [
+   820,
+   540
+  ]
+ },
+ "blocked": null,
+ "classification": "POSE ONLY"
+}

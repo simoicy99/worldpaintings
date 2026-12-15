@@ -1,0 +1,184 @@
+{
+ "id": "horse-fair",
+ "ok": true,
+ "failures": [],
+ "errors": [],
+ "target": [
+  -0.24,
+  1.5,
+  -9.88
+ ],
+ "planned": {
+  "start": {
+   "position": [
+    0,
+    1.6,
+    0
+   ],
+   "yaw": 0,
+   "pitch": 0.46056081564454354
+  },
+  "target": [
+   -0.24,
+   1.5,
+   -9.88
+  ],
+  "waypoints": [
+   [
+    0,
+    0
+   ],
+   [
+    -4.745,
+    -8.115000000000002
+   ],
+   [
+    -4.745,
+    -13.725000000000001
+   ],
+   [
+    -4.305,
+    -13.945
+   ],
+   [
+    -2.2150000000000003,
+    -13.945
+   ],
+   [
+    -1.5550000000000002,
+    -13.395000000000001
+   ],
+   [
+    -0.23500000000000032,
+    -11.635000000000002
+   ]
+  ],
+  "quarter": {
+   "key": "a",
+   "point": [
+    0.09499999999999975,
+    -11.855
+   ]
+  },
+  "distance_m": 20.652,
+  "clearance": "clearance",
+  "limited": false,
+  "rear_angle_deg": 178.4
+ },
+ "actual": {
+  "front": {
+   "position": [
+    0,
+    1.6,
+    0
+   ],
+   "yaw": 0,
+   "pitch": 0.461,
+   "jumpOffset": 0,
+   "grounded": true,
+   "canStand": true
+  },
+  "rear": {
+   "position": [
+    -0.2473,
+    1.6,
+    -11.6514
+   ],
+   "yaw": -179.764,
+   "pitch": -3.231,
+   "jumpOffset": 0,
+   "grounded": true,
+   "canStand": true
+  },
+  "air": {
+   "position": [
+    -0.2473,
+    2.1992,
+    -11.6514
+   ],
+   "yaw": -179.764,
+   "pitch": -21.54,
+   "jumpOffset": 0.5992,
+   "grounded": false,
+   "canStand": true
+  },
+  "quarter": {
+   "position": [
+    0.1004,
+    1.6,
+    -11.8488
+   ],
+   "yaw": 170.191,
+   "pitch": -2.865,
+   "jumpOffset": 0,
+   "grounded": true,
+   "canStand": true
+  }
+ },
+ "metrics": {
+  "rear_angle_deg": 178.8,
+  "rear_distance_m": 1.771,
+  "rear_endpoint_error_m": 0.02,
+  "quarter_strafe_error_m": 0.267,
+  "quarter_endpoint_error_m": 0.008,
+  "apex_rise_m": 0.5997,
+  "airborne": true,
+  "landing": {
+   "landed": true,
+   "grounded": true,
+   "canStand": true,
+   "drift_m": 0.0
+  },
+  "walked_m": 20.909,
+  "legs": [
+   {
+    "label": "leg 1",
+    "planned_m": 9.4,
+    "walked_m": 9.418,
+    "segments": 1
+   },
+   {
+    "label": "leg 2",
+    "planned_m": 5.595,
+    "walked_m": 5.616,
+    "segments": 1
+   },
+   {
+    "label": "leg 3",
+    "planned_m": 0.483,
+    "walked_m": 0.475,
+    "segments": 1
+   },
+   {
+    "label": "leg 4",
+    "planned_m": 2.097,
+    "walked_m": 2.117,
+    "segments": 1
+   },
+   {
+    "label": "leg 5",
+    "planned_m": 0.844,
+    "walked_m": 0.864,
+    "segments": 1
+   },
+   {
+    "label": "leg 6",
+    "planned_m": 2.181,
+    "walked_m": 2.16,
+    "segments": 1
+   },
+   {
+    "label": "quarter fix",
+    "planned_m": 0.267,
+    "walked_m": 0.259,
+    "segments": 1
+   }
+  ],
+  "canvas": [
+   820,
+   540
+  ]
+ },
+ "blocked": "blocked by other geometry",
+ "classification": "BLOCKED"
+}

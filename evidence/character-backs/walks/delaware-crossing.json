@@ -1,0 +1,160 @@
+{
+ "id": "delaware-crossing",
+ "ok": true,
+ "failures": [],
+ "errors": [],
+ "target": [
+  -0.59,
+  1.65,
+  -10.34
+ ],
+ "planned": {
+  "start": {
+   "position": [
+    0,
+    1.62,
+    0
+   ],
+   "yaw": 0,
+   "pitch": -1.0370636338672476
+  },
+  "target": [
+   -0.59,
+   1.65,
+   -10.34
+  ],
+  "waypoints": [
+   [
+    0,
+    0
+   ],
+   [
+    -3.885,
+    -7.145
+   ],
+   [
+    -5.095,
+    -9.785
+   ],
+   [
+    -4.984999999999999,
+    -10.774999999999999
+   ],
+   [
+    -4.545,
+    -11.215
+   ],
+   [
+    -2.125,
+    -11.215
+   ],
+   [
+    -2.0149999999999997,
+    -11.325
+   ]
+  ],
+  "quarter": null,
+  "distance_m": 15.231,
+  "clearance": "clearance",
+  "limited": false,
+  "rear_angle_deg": 127.9
+ },
+ "actual": {
+  "front": {
+   "position": [
+    0,
+    1.62,
+    0
+   ],
+   "yaw": 0,
+   "pitch": -1.037,
+   "jumpOffset": 0,
+   "grounded": true,
+   "canStand": true
+  },
+  "rear": {
+   "position": [
+    -2.0003,
+    1.7691,
+    -11.3405
+   ],
+   "yaw": -125.353,
+   "pitch": -3.94,
+   "jumpOffset": 0,
+   "grounded": true,
+   "canStand": true
+  },
+  "air": {
+   "position": [
+    -2.0003,
+    2.3497,
+    -11.3405
+   ],
+   "yaw": -125.353,
+   "pitch": -22.031,
+   "jumpOffset": 0.5992,
+   "grounded": false,
+   "canStand": true
+  }
+ },
+ "metrics": {
+  "rear_angle_deg": 128.6,
+  "rear_distance_m": 1.729,
+  "rear_endpoint_error_m": 0.021,
+  "quarter_strafe_error_m": null,
+  "quarter_endpoint_error_m": null,
+  "apex_rise_m": 0.5997,
+  "airborne": true,
+  "landing": {
+   "landed": true,
+   "grounded": true,
+   "canStand": true,
+   "drift_m": 0.0
+  },
+  "walked_m": 15.25,
+  "legs": [
+   {
+    "label": "leg 1",
+    "planned_m": 8.133,
+    "walked_m": 8.122,
+    "segments": 1
+   },
+   {
+    "label": "leg 2",
+    "planned_m": 2.915,
+    "walked_m": 2.894,
+    "segments": 1
+   },
+   {
+    "label": "leg 3",
+    "planned_m": 1.014,
+    "walked_m": 0.994,
+    "segments": 1
+   },
+   {
+    "label": "leg 4",
+    "planned_m": 0.638,
+    "walked_m": 0.648,
+    "segments": 1
+   },
+   {
+    "label": "leg 5",
+    "planned_m": 2.413,
+    "walked_m": 2.419,
+    "segments": 1
+   },
+   {
+    "label": "leg 6",
+    "planned_m": 0.151,
+    "walked_m": 0.173,
+    "segments": 1
+   }
+  ],
+  "canvas": [
+   820,
+   540
+  ]
+ },
+ "blocked": "blocked by other geometry",
+ "classification": "BLOCKED"
+}

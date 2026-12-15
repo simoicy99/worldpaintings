@@ -192,15 +192,21 @@ export function buildSitterBody(a: AtelierContext, fr: Frame, hat: { centre: THR
     limb(add(K, [0, -0.06, -0.02], 1), [0.205, 0.97, 0.165], 0.042, 0.045),
   );
   part('face and neck', 'head', blend(0.02, skull, face), brush(SKIN, [0.2, 1, 0.3], 0.025, 0.008, 31));
-  const hair: Sdf = (x, y, z) => Math.max(ell(add(K, [-0.012, 0.006, -0.018], 1), [0.088, 0.094, 0.092])(x, y, z), (z - K[2]) * 0.86 + (y - K[1]) * 0.5 - 0.01);
-  const bun = ell(add(K, [-0.03, -0.042, -0.062], 1), [0.052, 0.046, 0.046]);
-  part('hair', 'head', lumpy(blend(0.02, hair, bun), 0.008, 0.02, 9), brush(HAIR, [0.3, -1, -0.3], 0.03, 0.006, 32));
+  // the hair follows the head's own axes (up along the hat's normal, back opposite the face): a cap that
+  // rises into the underside of the brim, a nape lobe tapering down into the neck, and a low bun behind
+  const back0: V3 = [-fd[0], -fd[1], -fd[2]];
+  const bk = norm(add(back0, hu, -(back0[0] * hu[0] + back0[1] * hu[1] + back0[2] * hu[2])));
+  const cap = ell(add(add(K, hu, 0.002), bk, -0.006), [0.092, 0.092, 0.095], bk, hu);
+  const nape = ell(add(add(K, hu, -0.035), bk, 0.045), [0.062, 0.05, 0.07], bk, hu);
+  const bun = ell(add(add(K, hu, -0.02), bk, 0.1), [0.046, 0.04, 0.05], bk, hu);
+  part('hair', 'head', lumpy(blend(0.02, cap, nape, bun), 0.006, 0.02, 9), brush(HAIR, [0.3, -1, -0.3], 0.03, 0.006, 32));
 
   /* ----- mesh, cover the painted silhouettes, wear the canvas where she was seen ----- */
   const traces: Trace[] = [
     { name: 'work-basket', outline: T.BASKET, depth: 1.9, span: [1.65, 2.25], own: '#b98a5e', meshes: ['basket'] },
     { name: 'sitter-skirt', outline: LAP_BELOW, depth: 2.03, span: [1.75, 2.45], own: '#c9b6ad', meshes: ['skirt'] },
-    { name: 'sitter', outline: FIGURE, depth: 2.26, span: [1.95, 2.62], own: '#b9a47c', meshes: ['torso', 'hands', 'head'] },
+    // the head's hair runs up under the brim, so the hat's silhouette is open to the carve
+    { name: 'sitter', outline: FIGURE, depth: 2.26, span: [1.95, 2.62], own: '#b9a47c', meshes: ['torso', 'hands', 'head'], open: T.HAT },
   ];
   const built = buildSolids(a, fr, traces, parts, {
     skirt: { lo: [-0.16, 0, -0.05], hi: [0.52, 0.76, 0.86], step: 0.011 },

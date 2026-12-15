@@ -1,0 +1,158 @@
+{
+ "id": "prayer-mosque",
+ "ok": true,
+ "failures": [],
+ "errors": [],
+ "target": [
+  1.1,
+  1.24,
+  -6.09
+ ],
+ "planned": {
+  "start": {
+   "position": [
+    0,
+    1.55,
+    0
+   ],
+   "yaw": 0,
+   "pitch": 9.251471738937054
+  },
+  "target": [
+   1.1,
+   1.24,
+   -6.09
+  ],
+  "waypoints": [
+   [
+    0,
+    0
+   ],
+   [
+    2.9749999999999996,
+    -3.665
+   ],
+   [
+    2.865,
+    -6.635
+   ],
+   [
+    2.0949999999999998,
+    -7.515
+   ],
+   [
+    1.1050000000000004,
+    -7.734999999999999
+   ]
+  ],
+  "quarter": {
+   "key": "d",
+   "point": [
+    0.5549999999999997,
+    -7.734999999999999
+   ]
+  },
+  "distance_m": 9.876,
+  "clearance": "clearance",
+  "limited": false,
+  "rear_angle_deg": 169.9
+ },
+ "actual": {
+  "front": {
+   "position": [
+    0,
+    1.55,
+    0
+   ],
+   "yaw": 0,
+   "pitch": 9.251,
+   "jumpOffset": 0,
+   "grounded": true,
+   "canStand": true
+  },
+  "rear": {
+   "position": [
+    1.0852,
+    1.55,
+    -7.7394
+   ],
+   "yaw": -179.486,
+   "pitch": -10.644,
+   "jumpOffset": 0,
+   "grounded": true,
+   "canStand": true
+  },
+  "air": {
+   "position": [
+    1.0852,
+    2.1492,
+    -7.7394
+   ],
+   "yaw": -179.486,
+   "pitch": -28.864,
+   "jumpOffset": 0.5992,
+   "grounded": false,
+   "canStand": true
+  },
+  "quarter": {
+   "position": [
+    0.5237,
+    1.55,
+    -7.7344
+   ],
+   "yaw": -160.686,
+   "pitch": -10.088,
+   "jumpOffset": 0,
+   "grounded": true,
+   "canStand": true
+  }
+ },
+ "metrics": {
+  "rear_angle_deg": 169.2,
+  "rear_distance_m": 1.649,
+  "rear_endpoint_error_m": 0.02,
+  "quarter_strafe_error_m": 0.031,
+  "quarter_endpoint_error_m": 0.031,
+  "apex_rise_m": 0.5997,
+  "airborne": true,
+  "landing": {
+   "landed": true,
+   "grounded": true,
+   "canStand": true,
+   "drift_m": 0.0
+  },
+  "walked_m": 9.893,
+  "legs": [
+   {
+    "label": "leg 1",
+    "planned_m": 4.72,
+    "walked_m": 4.709,
+    "segments": 1
+   },
+   {
+    "label": "leg 2",
+    "planned_m": 2.981,
+    "walked_m": 2.981,
+    "segments": 1
+   },
+   {
+    "label": "leg 3",
+    "planned_m": 1.169,
+    "walked_m": 1.166,
+    "segments": 1
+   },
+   {
+    "label": "leg 4",
+    "planned_m": 1.017,
+    "walked_m": 1.037,
+    "segments": 1
+   }
+  ],
+  "canvas": [
+   820,
+   540
+  ]
+ },
+ "blocked": null,
+ "classification": "POSE ONLY"
+}

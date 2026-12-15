@@ -1,0 +1,138 @@
+{
+ "id": "circus-sideshow",
+ "ok": true,
+ "failures": [],
+ "errors": [],
+ "target": [
+  6.31,
+  1.24,
+  -4.86
+ ],
+ "planned": {
+  "start": {
+   "position": [
+    0,
+    1.62,
+    0
+   ],
+   "yaw": 0,
+   "pitch": 7.75
+  },
+  "target": [
+   6.31,
+   1.24,
+   -4.86
+  ],
+  "waypoints": [
+   [
+    0,
+    0
+   ],
+   [
+    7.8149999999999995,
+    -4.305
+   ],
+   [
+    7.8149999999999995,
+    -6.614999999999999
+   ]
+  ],
+  "quarter": {
+   "key": "a",
+   "point": [
+    8.255,
+    -6.284999999999999
+   ]
+  },
+  "distance_m": 11.232,
+  "clearance": "clearance",
+  "limited": false,
+  "rear_angle_deg": 168.2
+ },
+ "actual": {
+  "front": {
+   "position": [
+    0,
+    1.62,
+    0
+   ],
+   "yaw": 0,
+   "pitch": 7.75,
+   "jumpOffset": 0,
+   "grounded": true,
+   "canStand": true
+  },
+  "rear": {
+   "position": [
+    7.8151,
+    1.62,
+    -6.6042
+   ],
+   "yaw": 139.209,
+   "pitch": -9.366,
+   "jumpOffset": 0,
+   "grounded": true,
+   "canStand": true
+  },
+  "air": {
+   "position": [
+    7.8151,
+    2.2192,
+    -6.6042
+   ],
+   "yaw": 139.209,
+   "pitch": -23.027,
+   "jumpOffset": 0.5992,
+   "grounded": false,
+   "canStand": true
+  },
+  "quarter": {
+   "position": [
+    8.2403,
+    1.62,
+    -6.2373
+   ],
+   "yaw": 125.508,
+   "pitch": -9.104,
+   "jumpOffset": 0,
+   "grounded": true,
+   "canStand": true
+  }
+ },
+ "metrics": {
+  "rear_angle_deg": 168.4,
+  "rear_distance_m": 2.304,
+  "rear_endpoint_error_m": 0.011,
+  "quarter_strafe_error_m": 0.05,
+  "quarter_endpoint_error_m": 0.05,
+  "apex_rise_m": 0.5997,
+  "airborne": true,
+  "landing": {
+   "landed": true,
+   "grounded": true,
+   "canStand": true,
+   "drift_m": 0.0
+  },
+  "walked_m": 11.232,
+  "legs": [
+   {
+    "label": "leg 1",
+    "planned_m": 8.922,
+    "walked_m": 8.942,
+    "segments": 1
+   },
+   {
+    "label": "leg 2",
+    "planned_m": 2.3,
+    "walked_m": 2.29,
+    "segments": 1
+   }
+  ],
+  "canvas": [
+   820,
+   540
+  ]
+ },
+ "blocked": "opaque wall hides the ticket seller",
+ "classification": "BLOCKED"
+}

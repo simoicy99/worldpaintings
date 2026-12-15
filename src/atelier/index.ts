@@ -7,7 +7,7 @@ import { Nav } from './nav';
 import { Painter } from './painter';
 import { dilate, fillPolygon, inpaint, meanColor, type Outline } from './raster';
 import { convexHull, reliefGeometry, type ReliefShape } from './relief';
-import { makeGrain, painterUniforms, reliefMaterial, studyHorizon, type ShaderShared } from './shaders';
+import { CLOTH_NODES, makeGrain, painterUniforms, reliefMaterial, studyHorizon, type ClothPaint, type ShaderShared } from './shaders';
 import { loadSky, skyUniforms } from './sky';
 import { registerSurround, surroundComposite, surroundGuide, surroundRect, type SurroundRect } from './surround';
 import { underfoot } from './underfoot';
@@ -218,6 +218,87 @@ function ownPaint(img: HTMLImageElement, plate: HTMLCanvasElement, reliefs: Reli
     }
     if (acc[3] > 0) r.own.value.copy(srgb([acc[0] / acc[3], acc[1] / acc[3], acc[2] / acc[3]]));
   }
+  if (reliefs.some((r) => r.cloth)) clothPaint(o, p, w, h, reliefs);
+}
+
+/**
+ * Cloth reliefs only: the garment's colour along its height. The original's pixels that belong to a
+ * relief (not covered by a nearer one: an owner mask rasterised far to near, at ownPaint's size) are
+ * splatted linearly into CLOTH_NODES nodes over the outline's height. Background-like pixels are
+ * skipped, nodes are smoothed across neighbours, chroma is lifted a little so a cap reads apart from a
+ * robe, and each node is blended toward the relief's own paint by how much it was actually seen.
+ */
+function clothPaint(img: Uint8ClampedArray, plate: Uint8ClampedArray, w: number, h: number, reliefs: ReliefRecord[]): void {
+  const N = CLOTH_NODES;
+  const owner = new Uint16Array(w * h); // 1 + index of the nearest relief over each pixel, 0 for none
+  const mask = new Uint8Array(w * h);
+  const far = reliefs.map((_, i) => i).sort((a, b) => reliefs[b].depth - reliefs[a].depth);
+  for (const k of far) {
+    mask.fill(0);
+    fillPolygon(mask, w, h, reliefs[k].outline, 1);
+    for (let i = 0; i < mask.length; i++) if (mask[i]) owner[i] = k + 1;
+  }
+  const sums = reliefs.map((r) => (r.cloth ? new Float64Array(N * 3) : null));
+  const weights = reliefs.map((r) => (r.cloth ? new Float64Array(N) : null));
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const i = y * w + x;
+      const k = owner[i] - 1;
+      const cl = k >= 0 ? reliefs[k].cloth : undefined;
+      if (!cl) continue;
+      const d = Math.abs(img[i * 4] - plate[i * 4]) + Math.abs(img[i * 4 + 1] - plate[i * 4 + 1]) + Math.abs(img[i * 4 + 2] - plate[i * 4 + 2]);
+      if (d <= 36) continue; // background-like: too unreliable to paint a garment with
+      const [v0, v1] = cl.band;
+      const t = Math.min(1, Math.max(0, ((y + 0.5) / h - v0) / Math.max(1e-6, v1 - v0))) * (N - 1);
+      const j = Math.min(Math.floor(t), N - 2);
+      const f = t - j;
+      const S = sums[k]!;
+      const W = weights[k]!;
+      for (let q = 0; q < 2; q++) {
+        const wt = q ? f : 1 - f;
+        if (wt <= 0) continue;
+        const n = j + q;
+        W[n] += wt;
+        for (let c = 0; c < 3; c++) S[n * 3 + c] += img[i * 4 + c] * wt;
+      }
+    }
+  }
+  const mean = new THREE.Color();
+  const bin = new THREE.Color();
+  for (let k = 0; k < reliefs.length; k++) {
+    const r = reliefs[k];
+    if (!r.cloth) continue;
+    const S = sums[k]!;
+    const W = weights[k]!;
+    const out = r.cloth.paint.bins.value;
+    let seen = 0;
+    for (let n = 0; n < N; n++) {
+      // 1 2 1 across neighbouring nodes: smooth, and a gap takes its colour from the nodes beside it
+      let sw = 0;
+      const s = [0, 0, 0];
+      for (let q = -1; q <= 1; q++) {
+        const m = n + q;
+        if (m < 0 || m >= N) continue;
+        const g = q === 0 ? 2 : 1;
+        sw += g * W[m];
+        for (let c = 0; c < 3; c++) s[c] += g * S[m * 3 + c];
+      }
+      const evidence = sw / 4;
+      const conf = evidence / (evidence + 1);
+      if (sw > 0) {
+        const lum = (0.3 * s[0] + 0.59 * s[1] + 0.11 * s[2]) / sw;
+        const boost = (v: number) => Math.max(0, Math.min(255, lum + (v / sw - lum) * 1.2));
+        mean.copy(srgb([boost(s[0]), boost(s[1]), boost(s[2])]));
+      }
+      // little evidence leaves the relief's own paint, so an unseen node never shows as a stray colour
+      bin.copy(r.own.value).lerp(mean, conf);
+      out[n * 3] = bin.r;
+      out[n * 3 + 1] = bin.g;
+      out[n * 3 + 2] = bin.b;
+      seen += conf;
+    }
+    r.cloth.paint.on.value = seen > 0 ? 1 : 0;
+  }
 }
 
 const smooth = (a: number, b: number, x: number) => {
@@ -231,6 +312,8 @@ interface ReliefRecord {
   outline: Outline;
   /** the object's own paint (mean of its painted pixels), for its sides and back */
   own: THREE.IUniform<THREE.Color>;
+  /** cloth only: its outline's rows (normalised, top-left) and the colour nodes along them */
+  cloth?: { band: [number, number]; paint: ClothPaint };
 }
 
 /**
@@ -411,8 +494,23 @@ async function createAtelierWorld(scene: THREE.Scene, spec: AtelierSpec): Promis
       }
       const rank = { value: 0 };
       const own = { value: new THREE.Color(o.color) };
-      reliefs.push({ depth: o.depth, rank, outline, own });
-      const mesh = new THREE.Mesh(geo, reliefMaterial(shared, new THREE.Color(o.color), rank, own));
+      let cloth: ReliefRecord['cloth'];
+      if (shape === 'cloth') {
+        // each vertex's height along the outline, read through the painter's own projection
+        const vs = outline.map(([, v]) => v);
+        const band: [number, number] = [Math.min(...vs), Math.max(...vs)];
+        const pos = geo.getAttribute('position') as THREE.BufferAttribute;
+        const at = new Float32Array(pos.count);
+        const q = new THREE.Vector3();
+        for (let i = 0; i < pos.count; i++) {
+          const pr = painter.project(q.set(pos.getX(i), pos.getY(i), pos.getZ(i)));
+          at[i] = pr ? (pr.v - band[0]) / Math.max(1e-6, band[1] - band[0]) : 0;
+        }
+        geo.setAttribute('aBand', new THREE.BufferAttribute(at, 1));
+        cloth = { band, paint: { bins: { value: new Float32Array(CLOTH_NODES * 3) }, on: { value: 0 } } };
+      }
+      reliefs.push({ depth: o.depth, rank, outline, own, cloth });
+      const mesh = new THREE.Mesh(geo, reliefMaterial(shared, new THREE.Color(o.color), rank, own, cloth?.paint));
       mesh.name = `${o.name}:volume`;
       mesh.castShadow = true;
       mesh.receiveShadow = true;

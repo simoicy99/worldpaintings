@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import type { AtelierContext, ReliefShape } from '../../atelier';
-import { v3, type UV } from './util';
+import { lumpGeometry, v3, type UV, type V3 } from './util';
 
 /**
  * The chain of seven boys and the fallen pair.
@@ -468,6 +468,8 @@ const ROCK: UV[] = [
 export function buildFigures(a: AtelierContext): void {
   const chain = a.group('whip-chain');
   const groups = new Map<string, THREE.Group>();
+  // the painted volume's own meshes, captured before anything else joins the part, for raycasting
+  const shellOf = new Map<string, THREE.Object3D[]>();
 
   for (const boy of BOYS) {
     const g = new THREE.Group();
@@ -485,6 +487,7 @@ export function buildFigures(a: AtelierContext): void {
       });
       g.add(r);
       groups.set(`${boy.name}:${part.key}`, r);
+      shellOf.set(`${boy.name}:${part.key}`, [...r.children]);
     }
     const f = a.pixel(boy.foot[0], boy.foot[1], boy.footDepth);
     a.block(f.x, f.z, boy.block);
@@ -496,36 +499,159 @@ export function buildFigures(a: AtelierContext): void {
   // silhouette, so the opening view stays pure Homer.
   const behind = (u: number, v: number, depth: number) => v3(a.pixel(u, v, depth));
 
-  // hat crowns and cap backs
-  const crowns: Array<[string, number, number, number, [number, number, number], string]> = [
+  // hats, hair, neck, shoulder sleeves and X braces of each standing boy, sized from the painted outline
+  const crowns: Array<[string, number, number, number, V3, string]> = [
     ['boy-1-white-shirt:head', 0.3, 0.374, 5.63, [0.075, 0.05, 0.08], '#4f3b22'],
     ['boy-2-dark-jacket:head', 0.36, 0.376, 5.98, [0.08, 0.055, 0.085], '#5e2c1e'],
     ['boy-3-red-braces:head', 0.438, 0.377, 4.88, [0.072, 0.048, 0.078], '#4e4029'],
-    ['boy-4-straw-hat:head', 0.482, 0.33, 4.58, [0.072, 0.05, 0.078], '#7d6e44'],
+    ['boy-4-straw-hat:head', 0.482, 0.318, 4.58, [0.072, 0.06, 0.078], '#b99a56'],
     ['boy-5-stretched:head', 0.678, 0.371, 5.03, [0.07, 0.045, 0.078], '#514a2b'],
-    ['boy-6-leader:head', 0.866, 0.346, 5.23, [0.07, 0.05, 0.075], '#978957'],
+    ['boy-6-leader:head', 0.866, 0.334, 5.23, [0.07, 0.06, 0.075], '#b99a56'],
     ['boy-7-anchor:head', 0.957, 0.354, 5.3, [0.06, 0.058, 0.07], '#a89a7e'],
   ];
-  for (const [key, u, v, d, r, color] of crowns) a.ellipsoid(`${key}:crown`, behind(u, v, d + 0.075), r, color, part(key));
+  const shade = (hex: string, k: number): string => '#' + new THREE.Color(hex).multiplyScalar(k).getHexString();
+  const bboxOf = (outline: UV[]) => {
+    let x0 = Infinity;
+    let x1 = -Infinity;
+    let y0 = Infinity;
+    let y1 = -Infinity;
+    for (const [u, v] of outline) {
+      x0 = Math.min(x0, u);
+      x1 = Math.max(x1, u);
+      y0 = Math.min(y0, v);
+      y1 = Math.max(y1, v);
+    }
+    return { x0, x1, y0, y1, cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, w: x1 - x0, h: y1 - y0 };
+  };
+  /** metres per image unit (u, v) at a given depth, measured from the camera's own projection */
+  const metres = (d: number): { x: number; y: number } => {
+    const o = a.pixel(0.5, 0.5, d);
+    return { x: o.distanceTo(a.pixel(0.6, 0.5, d)) / 0.1, y: o.distanceTo(a.pixel(0.5, 0.6, d)) / 0.1 };
+  };
+  // two shared irregular lumps (one geometry each, scaled per part)
+  const lumpA = lumpGeometry(1.3, 2, 0.14, 0.12);
+  const lumpB = lumpGeometry(4.1, 2, 0.14, 0.12);
+  const lump = (name: string, parent: THREE.Object3D, c: THREE.Vector3, r: V3, color: string, geo: THREE.BufferGeometry): THREE.Mesh => {
+    const m = new THREE.Mesh(geo, a.material(color));
+    m.name = name;
+    m.position.copy(c);
+    m.scale.set(r[0], r[1], r[2]);
+    m.castShadow = true;
+    m.receiveShadow = true;
+    parent.add(m);
+    return m;
+  };
 
-  // hair at the nape under each hat
-  const napes: Array<[string, number, number, number, string]> = [
-    ['boy-1-white-shirt:head', 0.306, 0.402, 5.63, '#6a4a2a'],
-    ['boy-2-dark-jacket:head', 0.364, 0.398, 5.98, '#3e2a1c'],
-    ['boy-3-red-braces:head', 0.442, 0.408, 4.88, '#4a3320'],
-    ['boy-4-straw-hat:head', 0.487, 0.372, 4.58, '#3b2a1d'],
-    ['boy-5-stretched:head', 0.682, 0.396, 5.03, '#33261b'],
-    ['boy-6-leader:head', 0.872, 0.39, 5.23, '#3a2a1c'],
-    ['boy-7-anchor:head', 0.955, 0.372, 5.3, '#6b4a30'],
+  for (const [key, u, v, d, r, color] of crowns) {
+    // the crown sits inside the rear of the hair, so it does not break through the back of it
+    const c = a.pixel(u, v, d + 0.04);
+    lump(`${key}:crown`, part(key), c, [r[0], r[1], Math.min(r[2], 0.065)], color, lumpA);
+  }
+
+  for (const boy of BOYS) {
+    if (boy.name.startsWith('fallen')) continue;
+    const of = (key: string) => boy.parts.find((p) => p.key === key)!;
+    const hOut = of('head');
+    const bOut = of('body');
+    const H = bboxOf(hOut.outline);
+    const B = bboxOf(bOut.outline);
+    const hs = metres(hOut.depth);
+    const hw = (H.w / 2) * hs.x;
+    const hd = hOut.depth;
+    const bd = bOut.depth;
+    const hair = shade(hOut.color, 0.6);
+    const headG = part(`${boy.name}:head`);
+    const bodyG = part(`${boy.name}:body`);
+
+    // one smooth, softly rippled dark surface over the back of the skull, fitted to the head outline
+    // from the hair line to the nape; it lies behind the painted head, so the opening view is unchanged
+    headG.add(a.relief({ name: `${boy.name}:hair`, outline: hOut.outline, depth: hd + 0.03, thickness: 0.16, color: hair, shape: 'cloth', base: false }));
+    // neck: one subtle tapered tube, buried deep inside the head and the shirt
+    // the red-brace and straw-hat boys get a thicker neck whose ends sit 4 cm further back, so the head is carried on it
+    const thick = boy.name === 'boy-3-red-braces' || boy.name === 'boy-4-straw-hat';
+    const back = thick ? 0.04 : 0;
+    const nape = a.pixel(H.cx, H.y1 - 0.1 * H.h, hd + back);
+    const collar = a.pixel(B.cx, B.y0 + 0.05 * B.h, bd + back);
+    a.limb(`${boy.name}:neck`, v3(nape), v3(collar), thick ? 0.047 : hw * 0.34, thick ? 0.047 : hw * 0.42, SKIN, bodyG);
+  }
+
+  // shoulder sleeves: one continuous tapered elliptical tube per arm, swept along a smooth spline through
+  // hand-measured image points (u, v, depth) from inside the torso to inside the arm. Both ends are buried.
+  const SLEEVE = '#786758';
+  const SLEEVES: Array<[string, Array<[number, number, number]>, number[]]> = [
+    ['boy-1-white-shirt:body', [[0.317, 0.448, 5.64], [0.331, 0.453, 5.45]], [0.055, 0.045]],
+    ['boy-3-red-braces:body', [[0.431, 0.455, 4.91], [0.422, 0.455, 5.025], [0.412, 0.461, 5.1]], [0.06, 0.051, 0.044]],
+    ['boy-4-straw-hat:body', [[0.508, 0.414, 4.59], [0.525, 0.422, 4.72]], [0.055, 0.045]],
+    ['boy-5-stretched:body', [[0.676, 0.437, 5.05], [0.658, 0.44, 4.9]], [0.055, 0.045]],
+    ['boy-5-stretched:body', [[0.697, 0.43, 5.05], [0.722, 0.431, 5.1]], [0.055, 0.045]],
+    ['boy-6-leader:body', [[0.861, 0.423, 5.24], [0.845, 0.43, 5.2]], [0.055, 0.045]],
+    ['boy-7-anchor:body', [[0.93, 0.43, 5.31], [0.903, 0.457, 5.13]], [0.055, 0.045]],
   ];
-  for (const [key, u, v, d, color] of napes) a.ellipsoid(`${key}:hair`, behind(u, v, d + 0.08), [0.062, 0.06, 0.07], color, part(key));
+  const RING = 12;
+  const STEPS = 16;
+  SLEEVES.forEach(([key, uvd, radii], k) => {
+    const curve = new THREE.CatmullRomCurve3(uvd.map(([u, v, d]) => a.pixel(u, v, d)), false, 'centripetal');
+    // the spline spaces the control points evenly in its parameter, so the radius is linear between them
+    const radiusAt = (t: number): number => {
+      const f = t * (radii.length - 1);
+      const i = Math.min(radii.length - 2, Math.floor(f));
+      return radii[i] + (radii[i + 1] - radii[i]) * (f - i);
+    };
+    const pos: number[] = [];
+    const idx: number[] = [];
+    for (let i = 0; i <= STEPS; i++) {
+      const t = i / STEPS;
+      const p = curve.getPoint(t);
+      const tan = curve.getTangent(t).normalize();
+      const side = Math.abs(tan.y) > 0.9 ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 1, 0);
+      const n1 = new THREE.Vector3().crossVectors(tan, side).normalize();
+      const n2 = new THREE.Vector3().crossVectors(tan, n1).normalize();
+      const r = radiusAt(t);
+      for (let j = 0; j < RING; j++) {
+        const th = (j / RING) * Math.PI * 2;
+        const q = p.clone().addScaledVector(n1, Math.cos(th) * r).addScaledVector(n2, Math.sin(th) * r * 0.8);
+        pos.push(q.x, q.y, q.z);
+      }
+    }
+    // two centre vertices close the ends as fans
+    const capA = (STEPS + 1) * RING;
+    const capB = capA + 1;
+    const s = curve.getPoint(0);
+    const e = curve.getPoint(1);
+    pos.push(s.x, s.y, s.z, e.x, e.y, e.z);
+    for (let i = 0; i < STEPS; i++) {
+      for (let j = 0; j < RING; j++) {
+        const a0 = i * RING + j;
+        const b0 = i * RING + ((j + 1) % RING);
+        const c = (i + 1) * RING + j;
+        const d = (i + 1) * RING + ((j + 1) % RING);
+        idx.push(a0, b0, c, b0, d, c);
+      }
+    }
+    for (let j = 0; j < RING; j++) {
+      const n = (j + 1) % RING;
+      idx.push(capA, n, j);
+      idx.push(capB, STEPS * RING + j, STEPS * RING + n);
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    geo.setIndex(idx);
+    geo.computeVertexNormals();
+    const mat = a.material(SLEEVE);
+    mat.side = THREE.DoubleSide;
+    const m = new THREE.Mesh(geo, mat);
+    m.name = `${key}:sleeve-${k}`;
+    m.castShadow = true;
+    m.receiveShadow = true;
+    part(key).add(m);
+  });
 
-  // straw hat brims (flat discs behind the painted brim)
+  // straw hat brims (flat discs just behind the painted brim, tilted slightly)
   for (const [key, u, v, d, tilt] of [
-    ['boy-4-straw-hat:head', 0.483, 0.347, 4.58, -0.22],
-    ['boy-6-leader:head', 0.868, 0.362, 5.23, 0.1],
+    ['boy-4-straw-hat:head', 0.483, 0.347, 4.58, -0.16],
+    ['boy-6-leader:head', 0.868, 0.362, 5.23, 0.08],
   ] as Array<[string, number, number, number, number]>) {
-    const brim = a.ellipsoid(`${key}:brim`, behind(u, v, d + 0.125), [0.125, 0.014, 0.12], '#8f8050', part(key));
+    const brim = lump(`${key}:brim`, part(key), a.pixel(u, v, d + 0.095), [0.148, 0.012, 0.158], '#a88a4c', lumpB);
     brim.rotation.z = tilt;
   }
   // the feather in the leader's hat
@@ -537,9 +663,58 @@ export function buildFigures(a: AtelierContext): void {
     ['boy-3-red-braces:body', 4.89 + 0.13, [[0.428, 0.52], [0.452, 0.438]], [[0.452, 0.52], [0.432, 0.44]], '#a8503a'],
     ['boy-5-stretched:body', 5.04 + 0.135, [[0.676, 0.512], [0.7, 0.42]], [[0.706, 0.508], [0.68, 0.422]], '#a8503a'],
   ];
+  // the rear surface of the shirt volume alone, found by casting from behind along the painter's ray;
+  // where the ray misses the shirt, the brace falls back to its original depth
+  const raycaster = new THREE.Raycaster();
+  const rearSurface = (key: string, u: number, v: number, d: number): { p: THREE.Vector3; n: THREE.Vector3 } => {
+    const origin = a.pixel(u, v, d + 3);
+    const dir = a.pixel(u, v, d).sub(origin).normalize();
+    raycaster.set(origin, dir);
+    const hit = raycaster.intersectObjects(shellOf.get(key) ?? [], false)[0];
+    if (!hit || !hit.face) return { p: a.pixel(u, v, d), n: dir.clone().negate() };
+    const n = hit.face.normal.clone().transformDirection(hit.object.matrixWorld);
+    if (n.dot(dir) > 0) n.negate();
+    return { p: hit.point.clone(), n };
+  };
+  // a flat strip of constant width laid across the surface along a polyline, with per-point normals
+  const ribbon = (name: string, pts: THREE.Vector3[], ns: THREE.Vector3[], width: number, color: string, parent: THREE.Object3D): void => {
+    const pos: number[] = [];
+    const t = new THREE.Vector3();
+    const side = new THREE.Vector3();
+    pts.forEach((p, k) => {
+      t.subVectors(pts[Math.min(pts.length - 1, k + 1)], pts[Math.max(0, k - 1)]).normalize();
+      side.crossVectors(ns[k], t).normalize().multiplyScalar(width / 2);
+      pos.push(p.x - side.x, p.y - side.y, p.z - side.z, p.x + side.x, p.y + side.y, p.z + side.z);
+    });
+    const idx: number[] = [];
+    for (let k = 0; k < pts.length - 1; k++) {
+      const i0 = 2 * k;
+      idx.push(i0, i0 + 1, i0 + 2, i0 + 1, i0 + 3, i0 + 2);
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    geo.setIndex(idx);
+    geo.computeVertexNormals();
+    const mat = a.material(color);
+    mat.side = THREE.DoubleSide;
+    const m = new THREE.Mesh(geo, mat);
+    m.name = name;
+    m.castShadow = true;
+    m.receiveShadow = true;
+    parent.add(m);
+  };
   for (const [key, d, s1, s2, color] of braces) {
-    for (const [i, s] of [s1, s2].entries()) {
-      a.limb(`${key}:brace-${i}`, behind(s[0][0], s[0][1], d), behind(s[1][0], s[1][1], d), 0.011, 0.011, color, part(key));
+    for (const [i, [from, to]] of [s1, s2].entries()) {
+      const N = 7;
+      const pts: THREE.Vector3[] = [];
+      const ns: THREE.Vector3[] = [];
+      for (let k = 0; k < N; k++) {
+        const t = k / (N - 1);
+        const s = rearSurface(key, from[0] + (to[0] - from[0]) * t, from[1] + (to[1] - from[1]) * t, d);
+        pts.push(s.p.addScaledVector(s.n, 0.004));
+        ns.push(s.n);
+      }
+      ribbon(`${key}:brace-${i}`, pts, ns, 0.024, color, part(key));
     }
   }
 
